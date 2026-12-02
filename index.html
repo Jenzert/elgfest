@@ -3,6 +3,36 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>// LETT MODUS (standard på TV): mindre GPU-arbeid. Skru av med #full i adressen.
+(function () {
+  try {
+    if (/full/.test(location.hash)) { return; }
+    document.documentElement.classList.add('lett');
+    var st = document.createElement('style'); st.id = 'lettCss';
+    st.textContent = [
+      'html.lett .bg .blob{display:none!important}',
+      'html.lett .bg .spk{animation:none!important}',
+      'html.lett #curtain .sb1,html.lett #curtain .sb2,html.lett #curtain .sb3{filter:none!important;mix-blend-mode:normal!important}',
+      'html.lett #julLights .jbg{filter:none!important}',
+      'html.lett .anm{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}',
+      'html.lett [class*=glow]{filter:none!important}'
+    ].join('\n');
+    (document.head || document.documentElement).appendChild(st);
+    function patch(T) {
+      try {
+        if (!T || !T.WebGLRenderer || T.__lett) { return; }
+        T.__lett = true;
+        var R = T.WebGLRenderer;
+        var W = function (p) { p = p || {}; p.antialias = false; p.powerPreference = 'high-performance'; var r = new R(p); try { var isp = r.setPixelRatio; r.setPixelRatio = function (v) { return isp.call(r, Math.min(v || 1, 1)); }; r.setPixelRatio(1); } catch (e) {} return r; };
+        W.prototype = R.prototype;
+        T.WebGLRenderer = W;
+      } catch (e) {}
+    }
+    var _T;
+    Object.defineProperty(window, 'THREE', { configurable: true, get: function () { return _T; }, set: function (v) { _T = v; Promise.resolve().then(function () { patch(_T); }); } });
+  } catch (e) {}
+})();
+</script>
 <script>// Mobiler får alltid mobilskjermen (også liggende), og bare det de trenger.
 (function () {
   try {
