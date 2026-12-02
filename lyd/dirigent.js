@@ -17,7 +17,7 @@
     var GAME = { refleks: 's2', auk: 's2', quiz: 's2', slag: 's2', staf: 's2', svar: 's2', spion: 's3', raad: 's3', bloff: 's3', hvem: 's3', dilem: 's3', tegn: 's1', tid: 's1', est: 's1', skrev: 's1' };
     var ORDER = ['s1', 's2', 's3'];
     var XF = 2.6; // sekunder krysstoning
-    var VOL = { lobby: 0.42, tenk: 0.26, stress: 0.32, avslor: 0.11, poeng: 0.40, prat: 0.22, skaal: 0.5 };
+    var VOL = { lobby: 0.42, tenk: 0.26, stress: 0.32, avslor: 0.11, poeng: 0.40, prat: 0.22, skaal: 0.42 };
     var musV = 1; try { var sv = parseFloat(localStorage.getItem('elgMusV')); if (sv >= 0 && sv <= 1.5) { musV = sv; } } catch (e) {}
     var dipUntil = 0; // musikken «puster» ut et øyeblikk når noe smeller (stempel, klubbe, bang)
     var REV = /reveal|rev$|res$|^asold$|^rshow$|^shshow$|^gallery$|^duel$/;
@@ -32,6 +32,7 @@
     function inputPh(p) { try { return (E().INPUT_PH || INP0).indexOf(p) >= 0; } catch (e) { return false; } }
     function wantKey(hh) {
       if (hh.phase === 'lobby') { lastGame = null; return 'lobby'; }
+      if (hh.phase === 'end') { return 'lobby'; } // sluttskjermen får «hjem»-låten, som så glir rett over i lobbyen
       var g = hh.game || '';
       if (g !== lastGame) { lastGame = g; rot[g] = GAME[g] || ORDER[Math.floor(Math.random() * 3)]; if (fest() && rot[g] === 's3') { rot[g] = 's1'; } }
       return rot[g];
