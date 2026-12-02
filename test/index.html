@@ -3,6 +3,36 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>// LETT MODUS (standard på TV): mindre GPU-arbeid. Skru av med #full i adressen.
+(function () {
+  try {
+    if (/full/.test(location.hash)) { return; }
+    document.documentElement.classList.add('lett');
+    var st = document.createElement('style'); st.id = 'lettCss';
+    st.textContent = [
+      'html.lett .bg .blob{display:none!important}',
+      'html.lett .bg .spk{animation:none!important}',
+      'html.lett #curtain .sb1,html.lett #curtain .sb2,html.lett #curtain .sb3{filter:none!important;mix-blend-mode:normal!important}',
+      'html.lett #julLights .jbg{filter:none!important}',
+      'html.lett .anm{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}',
+      'html.lett [class*=glow]{filter:none!important}'
+    ].join('\n');
+    (document.head || document.documentElement).appendChild(st);
+    function patch(T) {
+      try {
+        if (!T || !T.WebGLRenderer || T.__lett) { return; }
+        T.__lett = true;
+        var R = T.WebGLRenderer;
+        var W = function (p) { p = p || {}; p.antialias = false; p.powerPreference = 'high-performance'; var r = new R(p); try { var isp = r.setPixelRatio; r.setPixelRatio = function (v) { return isp.call(r, Math.min(v || 1, 1)); }; r.setPixelRatio(1); } catch (e) {} return r; };
+        W.prototype = R.prototype;
+        T.WebGLRenderer = W;
+      } catch (e) {}
+    }
+    var _T;
+    Object.defineProperty(window, 'THREE', { configurable: true, get: function () { return _T; }, set: function (v) { _T = v; Promise.resolve().then(function () { patch(_T); }); } });
+  } catch (e) {}
+})();
+</script>
 <script>// Mobiler får alltid mobilskjermen (også liggende), og bare det de trenger.
 (function () {
   try {
@@ -8242,6 +8272,158 @@ out.forEach(function (x) { var f = AW_FUN[x.t]; if (!f) { return; } x.t = pick(f
 } catch (e) {}
 return out;
 };
+// ================= Flere morsomme spørsmål i alle spill (2026-12-02) =================
+// Egne spørsmål, skrevet etter tips fra partyspill: konkret og gjenkjennelig hverdag, variert form, lett å svare morsomt på.
+(function () {
+function more(a, xs) { if (Array.isArray(a)) { xs.forEach(function (x) { a.push(x); }); } }
+function dedupe(a, i) { if (!Array.isArray(a)) { return; } var seen = {}; for (var j = 0; j < a.length; j++) { var k = String(i == null ? a[j] : a[j][i]).toLowerCase().trim(); if (seen[k]) { a.splice(j, 1); j--; } else { seen[k] = 1; } } }
+function drop(a, i, keys) { if (!Array.isArray(a)) { return; } for (var j = a.length - 1; j >= 0; j--) { var v = i == null ? a[j] : a[j][i]; if (keys.indexOf(v) >= 0) { a.splice(j, 1); } } }
+// Svarduell
+more(PROMPTS, [
+["Det som egentlig står i den lange meldingen fra borettslaget", ["Noen har grillet. Vi vet hvem.", "Sykkelboden er ikke et soverom, Tore.", "Vi har oppdaget at noen er glade. Det må stoppe."]],
+["Den verste tingen å høre fra tannlegen mens munnen er full av utstyr", ["«Oi. Det har jeg aldri sett før.»", "«Har du fortsatt Tinder?»", "«Vent litt, jeg må google noe.»"]],
+["Det GPS-en egentlig tenker når du kjører feil for tredje gang", ["Jeg gir opp. Kjør til Sverige.", "Snu. Snu. SNU.", "Jeg burde ha blitt kalkulator."]],
+["En dårlig grunn til å ringe 113", ["Wifien er nede og jeg får panikk.", "Taco uten rømme.", "Naboen har finere juletre."]],
+["Det verste navnet på et nytt bakeri", ["Tørt & Co", "Gammelt Brød AS", "Smuler fra i går"]],
+["Det du sier når du har sendt «glad i deg» til feil person", ["«Det var autocorrect. Den er glad i deg.»", "«Det var en test. Du besto.»", "«Ja. Og?»"]],
+["En reklameplakat du aldri vil se på Rema", ["Nå: Brukte bananer, halv pris!", "Kassadamen er i dårlig humør. Kjøp mer.", "Poser koster nå 50 kroner. Lykke til."]],
+["Det katten egentlig gjør når du er på jobb", ["Holder møter med naboens katt.", "Bestiller ting på Temu.", "Øver på å se uskyldig ut."]],
+["Hva det egentlig står i vilkårene ingen leser", ["Vi eier nå hytta di.", "Du har sagt ja til å bli med på Farmen.", "Elgen får se alle bildene dine."]],
+["Det verste du kan si når du møter svigerforeldrene for første gang", ["«Jeg kom egentlig bare for maten.»", "«Dere er yngre enn på Facebook.»", "«Er det her jeg skal arve?»"]],
+["Den egentlige grunnen til at bussen er sen", ["Sjåføren venter på at podcasten skal bli ferdig.", "Elgen satt på bakerste rad og nektet å gå av.", "Bussen er sen fordi du kom i tide."]],
+["Det dårligste å skrive på et bursdagskort til sjefen", ["«Gratulerer. Du ser eldre ut i år.»", "«Takk for lønna. Den er liten.»", "«Fra alle oss. Nesten alle.»"]],
+["Ny tittel på en NRK-serie om livet ditt", ["Hjem til jul, men uten jul", "Skam: Voksenutgaven", "Ut i naturen, ned i sofaen"]],
+["Det du egentlig googler klokka tre om natta", ["Kan man bli allergisk mot mandager?", "Er det normalt å være sulten nå?", "Hvordan blir man elg?"]],
+["Det verste du kan høre fra flyverten", ["«Er det noen her som kan fly?»", "«Vi lander der vi lander.»", "«Ta på maskene. Bare for moro skyld.»"]],
+["Det IKEA-bruksanvisningen egentlig prøver å si", ["Du kommer til å ha én skrue til overs. Det er meningen.", "Lykke til med forholdet.", "Ring en svenske."]],
+["Det minst romantiske å si i et frieri", ["«Mamma sa jeg måtte.»", "«Vi får rabatt på bryllupslokalet.»", "«Ringen var på salg.»"]],
+["Det rare naboen egentlig har i garasjen", ["Ni like sykler. Ingen vet hvorfor.", "En hemmelig gjeng med hamstere.", "Elgen. Han bor der."]],
+["Hva som egentlig skjer når du trykker på «Lukk dør»-knappen i heisen", ["Ingenting. Den er pynt.", "Heisen ler av deg.", "Du blir registrert som utålmodig."]],
+["Navnet på det nye norske reality-programmet ingen ba om", ["Kjendis på hytta uten strøm", "Farmen: Barnehageutgaven", "71 grader nord i badekaret"]],
+["Det mest norske å si når solen kommer fram", ["«Nå må vi ut!»", "«Dette varer ikke.»", "«Hvor er solbrillene fra 2019?»"]],
+["Det du sier når du har gått inn i en glassdør foran alle", ["«Jeg testet den.»", "«Den flyttet seg.»", "«Det var med vilje. Kunstprosjekt.»"]],
+["En dårlig grunn til å slå opp", ["Hen bretter dopapiret feil vei.", "Hen liker ikke brunost.", "Hen så siste episode uten meg."]],
+["Den verste aktiviteten på en førstedate", ["Se på gamle bilder av eksen min.", "Dra på IKEA en lørdag.", "Hjelpe mamma å flytte."]],
+["Det verste du kan finne i lomma på en brukt jakke", ["En lapp med navnet ditt.", "En halvspist pølse. Varm.", "Nøkkelen til leiligheten din."]],
+["Det som egentlig står på huskelappen til julenissen", ["Ikke spis all grøten. Igjen.", "Husk hvem som var slemme. Lag liste.", "Reinsdyr nr. 4 har ikke betalt."]],
+["Det du skriver når du har glemt bursdagen til en venn", ["«Jeg ville bare være den siste som gratulerte!»", "«Gratulerer med i går. Og i morgen.»", "«Gaven er forsinket. Den er ikke kjøpt.»"]],
+["Den verste unnskyldningen for å komme for sent på jobb", ["Jeg måtte se ferdig en serie.", "Elgen sto i veien. Han ville snakke.", "Jeg glemte at jeg har jobb."]],
+["Det dårligste å si etter at du har tapt i Elgfest", ["«Jeg lot dere vinne. Med vilje.»", "«Mobilen min er treg.»", "«Elgen er kjøpt og betalt.»"]],
+["Det et gammelt Nokia-mobil ville sagt om iPhonen din", ["Jeg holdt i en uke. Du holder til lunsj.", "Snake var nok for oss.", "Du er pen. Men knekker i bakken."]]
+]);
+more(FINALS, [
+["Det du egentlig sa i søvne i natt", ["«Ikke ta yoghurten min.»", "«Ja, sjef. Nei, sjef.»", "«Jeg er elgen nå.»", "«Én episode til.»", "«Hvem har fjernkontrollen?»"]],
+["Ordet som beskriver denne gjengen best", ["Kaos", "Sultne", "Ustoppelige", "Litt for konkurranselystne", "Elgaktige"]],
+["Det elgen skriver i anmeldelsen av kvelden", ["Terningkast seks. Damer, jeg var best.", "Bra folk. Dårlige svar.", "Brusen var varm. Stemningen var varmere.", "Kommer tilbake. Dere kan ikke stoppe meg.", "Fire av fem gevir."]],
+["Det du sier til deg selv i speilet i morgen tidlig", ["Det gikk bra. Tror jeg.", "Hvorfor sa jeg det?", "Nok elg for i år.", "Du er en vinner. Nesten.", "Kaffe. Nå."]],
+["Den nye nasjonaldagen Norge trenger", ["Taco-tirsdag, men på fredag", "Elgens dag", "Ingen-møter-dagen", "Sove-til-tolv-dagen", "Den store brunostdagen"]]
+]);
+// Hvem i rommet
+more(WHO_Q, [
+'Hvem har lest siste side i en bok først?', 'Hvem ville bodd i en hytte uten strøm frivillig?', 'Hvem tar med matboks på fest?', 'Hvem har snakket med en plante i dag?',
+'Hvem har en spilleliste for når de vasker?', 'Hvem har latet som de ikke var hjemme da det ringte på?', 'Hvem ville vunnet en krangel med en parkeringsautomat?', 'Hvem har over 1000 uleste e-poster?',
+'Hvem ville blitt med i en sekt for gratis vafler?', 'Hvem hadde overlevd lengst på en øde øy med bare mobilen?', 'Hvem har gått tilbake inn i butikken for å si unnskyld til en mannekeng?', 'Hvem har sterkest meninger om hvordan man fyller oppvaskmaskinen?',
+'Hvem googler symptomer og ender opp med fem diagnoser?', 'Hvem har en hemmelig konto bare for å følge med på eksen?', 'Hvem ville kjøpt noe dumt på et nattlig impulskjøp?', 'Hvem har snakket med seg selv i kassakøen?',
+'Hvem ville startet en podkast ingen hører på?', 'Hvem har lagt merke til at noen skiftet frisyre, en måned for sent?', 'Hvem sier «vi må ta en kaffe snart» og mener det aldri?', 'Hvem ville klart seg best på «Kompani Lauritzen»?',
+'Hvem ville spist pizza med kniv og gaffel?', 'Hvem har mest sannsynlig blitt fast i en hengekøye?', 'Hvem ville ringt mamma først hvis de vant i Lotto?', 'Hvem kunne ha jobbet i reklame for Kvikk Lunsj?'
+]);
+// Hvem skrev?
+more(SKREV_Q, [
+['Hva var det siste du googlet?', ['Hvor gammel blir en elg', 'Kan hunder spise taco', 'Hvorfor er jeg sånn', 'Nærmeste kebab']],
+['Hva er den dummeste grunnen du har grått av?', ['En reklame om en gammel mann og en hund', 'Isen falt i bakken', 'Jeg så en and alene', 'Toy Story 3. Hver gang.']],
+['Hva er det rareste du har kjøpt på nett?', ['En singel sokk', 'En elgdress i voksen størrelse', 'Et tonn med ballonger', 'Et kurs i å kjede seg']],
+['Hvilken sang kan du hele teksten til, men skammer deg over?', ['«Barbie Girl»', '«Hit Me Baby One More Time»', '«Dinosaurtoget»-sangen', 'Reklamesangen for Solo']],
+['Hva er ditt dårligste kjøkkeneksperiment?', ['Taco i vaffeljern', 'Brunost i kaffen', 'Pasta kokt i Solo', 'Grillet banan med ketchup']],
+['Hva er den rareste drømmen du husker?', ['Jeg var en elg på jobbintervju', 'Tennene mine var laget av ost', 'Mamma var statsminister', 'Jeg giftet meg med en IKEA-hylle']],
+['Hva ville du gjort med 100 000 kroner i morgen?', ['Kjøpt en elg', 'Betalt studielånet. Litt.', 'Reist til Syden med mamma', 'Brukt alt på taco']],
+['Hva er den verste gaven du har fått?', ['En kalender fra i fjor', 'Et gavekort til et sted som var lagt ned', 'Mine egne gamle sokker', 'En selvbiografi fra onkel']],
+['Hva er det pinligste du har sagt til en lærer?', ['«Mamma!»', '«Glad i deg»', '«Du har fått nye briller? Nei? Ok.»', '«Ses i morgen, kjære.»']],
+['Hvilken vane ville du aldri innrømmet på første date?', ['Jeg snakker med kjøleskapet', 'Jeg spiser frokostblanding til middag', 'Jeg ser på serier på dobbel fart', 'Jeg sover med sokker']]
+]);
+// Elgdilemma
+more(DILEM, [
+['Alltid ha litt for kort dyne', 'Alltid ha bukser som er litt for korte'],
+['Bare kunne kommunisere med emojier i en uke', 'Bare kunne snakke på rim i en uke'],
+['Ha en svær kvise på nesa på bryllupsdagen din', 'Miste stemmen på bryllupsdagen din'],
+['Ha en nabo som spiller trommer', 'Ha en nabo som griller hver dag kl. 06'],
+['Måtte høre «Last Christmas» hver dag hele året', 'Aldri få høre julemusikk igjen'],
+['Ha et ekstra fingerledd', 'Ha en ekstra tå'],
+['At alt du skriver blir lest opp av en robotstemme', 'At alt du sier blir vist som tekst over hodet ditt'],
+['Gå med våte sokker en hel dag', 'Ha sand i skoene en hel dag'],
+['Vite når du skal dø', 'Vite hvordan du skal dø'],
+['Aldri kunne bruke tommelen', 'Aldri kunne bruke lillefingeren'],
+['Bo i en leilighet med bare dører', 'Bo i en leilighet uten dører'],
+['Måtte danse hver gang du hører musikk', 'Måtte synge med hver gang du hører musikk'],
+['Svare «takk i like måte» på alt', 'Svare «hva?» på alt'],
+['Ha lukten av taco som din naturlige kroppslukt', 'Ha lukten av ferskt brød hver gang du åpner munnen'],
+['Få en ny venn hver dag', 'Få en ny elg hver dag']
+]);
+// Bløffbingo (sanne fakta)
+more(BINGO, [
+['Flodhesten kan egentlig ikke ___.', 'Svømme', ['Løpe', 'Gjespe', 'Rape']],
+['Vombaten lager bæsj formet som ___.', 'Terninger', ['Stjerner', 'Hjerter', 'Trekanter']],
+['Flamingoen er rosa på grunn av ___.', 'Maten den spiser', ['Sola', 'Blodet', 'Sjenanse']],
+['Reinsdyr har øyne som skifter ___ mellom sommer og vinter.', 'Farge', ['Form', 'Plass', 'Størrelse']],
+['Krokodiller kan ikke rekke ut ___.', 'Tunga', ['Klørne', 'Halen', 'Øyelokkene']],
+['En sjiraff har like mange nakkevirvler som et ___.', 'Menneske', ['Ekorn', 'Strutsefugl', 'Slange']],
+['Kråker kan bære ___ mot mennesker i årevis.', 'Nag', ['Kvister', 'Mat', 'Brev']],
+['Elgen er en god ___.', 'Svømmer', ['Klatrer', 'Sanger', 'Skiløper']],
+['Bier kan kjenne igjen menneskelige ___.', 'Ansikter', ['Stemmer', 'Sko', 'Navn']],
+['En gullfisk kan bli ___ hvis den står lenge i mørket.', 'Blekere', ['Blind', 'Større', 'Sint']]
+]);
+// Sabotasjequiz (sanne fakta, morsomme feil svar)
+more(QUIZ, [
+['Hvilket land fant opp ostehøvelen?', 'Norge', ['Sverige', 'Sveits', 'Nederland']],
+['Hva het verdens første klonede sau?', 'Dolly', ['Molly', 'Polly', 'Lammert']],
+['Hvilket land har flest tidssoner når alle områdene telles med?', 'Frankrike', ['Russland', 'USA', 'Kina']],
+['Hva kalles en kengurunge?', 'Joey', ['Kiwi', 'Benny', 'Hoppsi']],
+['Hvilket land drikker mest kaffe per innbygger?', 'Finland', ['Norge', 'Italia', 'Brasil']],
+['Hvilket dyr har de største øynene i verden?', 'Kjempeblekksprut', ['Blåhval', 'Struts', 'Elefant']],
+['Hvilken planet har flest kjente måner?', 'Saturn', ['Jupiter', 'Mars', 'Neptun']],
+['Hvilket år kom den første iPhonen?', '2007', ['2004', '2009', '2011']],
+['Hvilken farge har en flamingounge når den klekkes?', 'Gråhvit', ['Rosa', 'Knallgul', 'Grønn']]
+]);
+drop(QUIZ, 0, ['Hvor mange sekunder er det i et minutt?', 'Hva er frossent vann kalt?', 'Hvilket dyr er størst?', 'Hvor mange spillere har et fotballag på banen?']);
+// Gjettometer
+more(EST_Q, [
+[42195, 'Hvor mange meter er et maraton nøyaktig?', 10000, 100000, 'meter'],
+[300, 'Hvor mange tenner kan en hvithai ha i munnen samtidig, cirka?', 20, 1000, 'tenner'],
+[20, 'Hvor mange timer sover en koala i døgnet, cirka?', 1, 24, 'timer'],
+[280, 'Hvor mange dager varer et svangerskap, cirka?', 100, 500, 'dager'],
+[1925, 'Hvilket år ble ostehøvelen patentert?', 1800, 2000, ''],
+[1992, 'Hvilket år ble den første SMS-en sendt?', 1970, 2010, '']
+]);
+drop(EST_Q, 1, ['Hvor mange sekunder er det i én time?', 'Hvor mange minutter er det i et døgn?', 'Hvor mange planeter er det i solsystemet?', 'Ved hvor mange grader koker vann ved havnivå?']);
+// Tidslinja
+more(TID_EV, [
+[1985, 'a-ha topper hitlista i USA med «Take On Me»'],
+[2009, 'Alexander Rybak vinner Eurovision'],
+[1999, 'Verden får panikk for år 2000-feilen'],
+[2020, 'Hele Norge stenger ned og lærer seg Teams'],
+[1984, 'Den første Apple Macintosh kommer ut'],
+[2001, 'Den første iPoden kommer ut']
+]);
+// Elgtegning og Slagordfabrikken
+more(DRAW_PROMPTS, ['En due som skal på jobbintervju', 'Elgen i skranken på NAV', 'Et tannhjul som er forelsket', 'En sur kaktus på date', 'En hamster som har vunnet i Lotto', 'Bestemor på rave', 'En snømann i Syden', 'Kongla på rømmen', 'En brødskive som har sovet over seg', 'En rev som selger bruktbil', 'En pingvin i dress på julebord', 'En vaffel med kjærlighetssorg', 'Naboen som griller i regnvær', 'Et tog som er lei av å vente', 'Elgen tar selfie med kongen']);
+more(SHIRT_DRAW, ['Tegn en sau som er sjef', 'Tegn den perfekte fredagen', 'Tegn elgens kjæledyr', 'Tegn en potet med mening om alt', 'Tegn deg selv som superhelt', 'Tegn verdens dårligste hytte']);
+more(SHIRT_SLOG, ['Det du sier når du skal «bare se én episode til»', 'Et slagord for en gjeng som alltid kommer for sent', 'Det elgen har tatovert på armen', 'Et motto for mandager', 'Det første du sier etter å ha tråkket på LEGO', 'En unnskyldning for å ikke trene']);
+more(BOT_SLOGANS, ['Ikke spør meg før kaffen', 'Født til å snooze', 'Taco er en livsstil', 'Jeg kom, jeg så, jeg la meg', 'Kongla er sjefen']);
+// Auksjon og Tegnestafett
+more(AUK_DRAW, ['Elgens første mobiltelefon', 'En fjernkontroll som aldri blir borte', 'Den aller siste vaffelen', 'En sokk som finner makkeren sin selv', 'Et kart til der alle penner forsvinner', 'Nissens reservenese', 'En termos med evig kakao', 'En hatt som gjør deg usynlig på mandager']);
+more(STAF_GUESS, ['En pirat på ferie', 'Sjefen', 'En robot som danser', 'En gris i bikini', 'Nordlys over hytta', 'En sur måke', 'Mandag morgen', 'Et spøkelse som er redd']);
+// Skogsrådet
+more(RAAD_GOOD, ['Gratis vafler på fredager', 'Varmekabler på alle stier', 'Egen fil for elger som har det travelt', 'Søvnfri mandag for alle', 'Ny lov: Kongla får ferie']);
+more(RAAD_BAD, ['Ulvene får styre spillelista', 'Alle blåbær må registreres', 'Ny avgift på å brøle', 'Ulvene får egen VIP-plass ved bålet', 'Skogen stenger klokka åtte']);
+// Spionen: ny kategori
+if (typeof SPY_CATS === 'object' && SPY_CATS && !SPY_CATS['Ferie']) {
+SPY_CATS['Ferie'] = { g: ['reise', 'fri', 'sommer', 'koffert', 'bilder'], w: {
+'Syden': ['sol', 'solkrem', 'basseng'], 'Hyttetur': ['peis', 'kortspill', 'ved'], 'Interrail': ['tog', 'sekk', 'Europa'], 'Cruise': ['buffet', 'båt', 'dekk'],
+'Telttur': ['sovepose', 'mygg', 'bål'], 'Storbyferie': ['shopping', 'kart', 'museum'], 'Skiferie': ['heis', 'snø', 'vaffel'], 'Bobil': ['camping', 'vei', 'trangt'],
+'Harryhandel': ['Sverige', 'kjøttdeig', 'grensa'], 'Fjelltur': ['varde', 'termos', 'utsikt'] } };
+}
+dedupe(PROMPTS, 0); dedupe(FINALS, 0); dedupe(WHO_Q); dedupe(SKREV_Q, 0); dedupe(DILEM, 0); dedupe(BINGO, 0); dedupe(QUIZ, 0); dedupe(EST_Q, 1); dedupe(TID_EV, 1);
+[DRAW_PROMPTS, SHIRT_DRAW, SHIRT_SLOG, BOT_SLOGANS, AUK_DRAW, STAF_GUESS, RAAD_GOOD, RAAD_BAD].forEach(function (a) { dedupe(a); });
+})();
 // ================= Nye overganger =================
 // newWipe velger en ny overgang når den passer, ellers null (da brukes den vanlige).
 function newWipe(label, sub, icon) {
@@ -11171,3 +11353,51 @@ div.srready.on{text-align:center;font-weight:800;color:#9BE15D;font-size:18px;ma
 #stage.srxMeasure #mooseBox{opacity:0!important;transition:none!important}
 
 </style>
+<script>// Fullskjerm-knapp på TV-siden (ikke på mobil). Skjules i fullskjerm.
+(function () {
+  try {
+    var isTV = typeof mode !== 'undefined' ? mode === 'tv' : !/mobil|phone/.test(location.hash);
+    if (!isTV) { return; }
+    var d = document, el = d.documentElement;
+    var can = el.requestFullscreen || el.webkitRequestFullscreen;
+    if (!can) { return; }
+    var st = d.createElement('style');
+    st.textContent = '#fsBtn{position:fixed;bottom:14px;left:14px;z-index:2147483000;font:700 16px/1 system-ui,-apple-system,sans-serif;color:#1a1230;background:#FFB547;border:0;border-radius:999px;padding:12px 18px;box-shadow:0 4px 0 #b97a1c,0 8px 24px rgba(0,0,0,.4);cursor:pointer;opacity:.95;transition:opacity .4s}#fsBtn:hover{opacity:1}#fsBtn.idle{opacity:.35}#fsBtn.hide{display:none}';
+    d.head.appendChild(st);
+    var b = d.createElement('button'); b.id = 'fsBtn'; b.type = 'button'; b.textContent = '⛶ Fullskjerm';
+    function isFs() { return !!(d.fullscreenElement || d.webkitFullscreenElement); }
+    function upd() { b.classList.toggle('hide', isFs()); }
+    b.addEventListener('click', function (e) { e.stopPropagation(); try { var p = (el.requestFullscreen || el.webkitRequestFullscreen).call(el); if (p && p.catch) { p.catch(function () {}); } } catch (x) {} });
+    d.addEventListener('fullscreenchange', upd); d.addEventListener('webkitfullscreenchange', upd);
+    var t = 0; function wake() { b.classList.remove('idle'); clearTimeout(t); t = setTimeout(function () { b.classList.add('idle'); }, 6000); }
+    d.addEventListener('pointermove', wake, { passive: true }); wake();
+    function add() { d.body.appendChild(b); upd(); }
+    if (d.body) { add(); } else { d.addEventListener('DOMContentLoaded', add); }
+  } catch (e) {}
+})();
+</script>
+<script>// Bakgrunnsmusikk inne i spillene (TV): lav, dukker når elgen snakker, bytter låt etter hver.
+(function () {
+  try {
+    if (typeof mode !== 'undefined' && mode === 'phone') { return; }
+    var L = ['../musikk/spill1.mp3', '../musikk/spill2.mp3', '../musikk/spill3.mp3'], li = Math.floor(Math.random() * L.length);
+    var A = null, vol = 0, MAXV = 0.26, bad = 0;
+    function gH() { try { if (typeof H !== 'undefined' && H && H.players) { return H; } } catch (e) {} return window.__elg && window.__elg.H; }
+    function sndOn() { try { if (typeof SFX !== 'undefined' && SFX.on) { return SFX.on(); } } catch (e) {} try { return localStorage.getItem('elgSnd') !== '0'; } catch (e) { return true; } }
+    function talk() { try { var S2 = (typeof STEMME !== 'undefined' && STEMME) || (window.__elg && window.__elg.STEMME); return !!(S2 && S2.busy && S2.busy()); } catch (e) { return false; } }
+    function want() { var hh = gH(); return bad < 3 && !!hh && hh.phase && hh.phase !== 'lobby' && sndOn() && !document.hidden; }
+    function next() { li = (li + 1) % L.length; if (A) { A.src = MB + L[li]; var p = A.play(); if (p && p.catch) { p.catch(function () {}); } } }
+    var MB = window.__musikkBase || '';
+    function start() {
+      if (!A) { A = new Audio(MB + L[li]); A.preload = 'auto'; A.volume = 0; A.addEventListener('ended', next); A.addEventListener('error', function () { bad++; next(); }); }
+      if (A.paused) { var p = A.play(); if (p && p.catch) { p.catch(function () {}); } }
+    }
+    setInterval(function () {
+      var w = want(); if (w) { start(); }
+      var target = w ? (talk() ? MAXV * 0.35 : MAXV) : 0; vol += (target - vol) * (target > vol ? 0.08 : 0.25); if (Math.abs(target - vol) < 0.004) { vol = target; }
+      if (A) { try { A.volume = Math.max(0, Math.min(1, vol)); } catch (e) {} if (!w && vol === 0 && !A.paused) { A.pause(); } }
+    }, 150);
+    ['pointerdown', 'keydown'].forEach(function (ev) { window.addEventListener(ev, function () { if (want()) { start(); } }, { passive: true }); });
+  } catch (e) {}
+})();
+</script>
