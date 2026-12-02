@@ -11105,7 +11105,7 @@ var id = H.run, t0 = performance.now(), dur = T(Math.min(1500, txt.length * 45))
 return new Promise(function (res) { (function f() { if (id !== H.run) { return res(); } var i = Math.min(txt.length, Math.ceil(txt.length * (performance.now() - t0) / dur)); el.textContent = txt.slice(0, i); if (i < txt.length) { setTimeout(f, 40); } else { res(); } })(); });
 }
 async function stafReveal() {
-var F = H.sf; phase('sreveal'); await wipe('Stafetten'); show('s-staf'); $('s-staf').className = 'scr on';
+var F = H.sf; phase('sreveal'); if (kinoOk()) { await kinoChain(); } else { await wipe('Stafetten'); } show('s-staf'); $('s-staf').className = 'scr on';
 for (var c = 0; c < F.chains.length; c++) { await stafChain(F.chains[c], c + 1, F.chains.length); }
 }
 async function stafVote() {
@@ -11587,6 +11587,24 @@ async function kinoLights() {
   try { await wait(out + 1300); w.classList.add('out'); await wait(380); } finally { setTimeout(function () { if (w.parentNode) { w.remove(); } }, 600); }
 }
 window.kinoLights = kinoLights;
+
+// ---- Tegnestafett: arket hopper fra elg til elg langs rekka før kjedene vises ----
+async function kinoChain() {
+  var w = kqWrap('kqchn', 'kqc'); var ps = kqPlayers(); if (ps.length < 2) { w.remove(); return; }
+  var row = kqE(w, 'kqcrow'), figs = [];
+  ps.forEach(function (p) { var c = kqE(row, 'kqcfig'); c.appendChild(figEl(p.a, 'idle', ps.length > 6 ? 190 : 240, p.c)); c.appendChild(h('b', null, p.n)); figs.push(c); });
+  var sh = kqE(w, 'kqcsheet'); sh.appendChild(h('i', null, '✏️'));
+  var tx = kqE(w, 'kqctx'); kqE(tx, 'kqck', 'Stafetten'); var b = kqE(tx, 'kqcb'); kqLetters(b, 'Hva ble det til?', 0, 0.035);
+  kqE(w, 'kqvig'); kqE(w, 'kqbar t'); kqE(w, 'kqbar b');
+  void w.offsetWidth; w.classList.add('go'); try { SFX.play('whistle'); } catch (e) {}
+  function pos(c) { return { x: row.offsetLeft + c.offsetLeft + c.offsetWidth / 2 - 50, y: row.offsetTop + c.offsetTop - 70 }; }
+  var step = Math.max(260, Math.min(420, 2400 / figs.length));
+  figs.forEach(function (c, i) { later(400 + i * step, function () { if (!w.isConnected) { return; } var q = pos(c); sh.style.transform = 'translate(' + q.x + 'px,' + q.y + 'px) rotate(' + (i % 2 ? 12 : -12) + 'deg)'; figs.forEach(function (x) { x.classList.toggle('has', x === c); }); try { SFX.play(i % 2 ? 'paper' : 'flick'); } catch (e) {} }); });
+  var end = 400 + figs.length * step;
+  later(end, function () { if (!w.isConnected) { return; } w.classList.add('tit'); sh.style.transform = 'translate(590px,360px) scale(1.9) rotate(-4deg)'; try { SFX.play('sting'); } catch (e) {} });
+  try { await wait(end + 1500); w.classList.add('out'); await wait(380); } finally { setTimeout(function () { if (w.parentNode) { w.remove(); } }, 600); }
+}
+window.kinoChain = kinoChain;
 
 function wipe(label, sub, icon) { return cineWrap(wipe0(label, sub, icon)); }
 function wipe0(label, sub, icon) { var nwp = newWipe(label, sub, icon); if (nwp) { return nwp; } if (vcRandomOk(label)) { return vibeCheck({ random: true }).then(function () { return wipe(label, sub, icon); }); } if (label && icon !== false && !H.konWiped && H.phase !== 'lobby' && Math.random() < 0.16 && !/^(Duell!|Pallen|Poengtavla)$/.test(label)) { H.konWiped = 1; later(60000, function () { H.konWiped = 0; }); return konWipe(label, sub); }  if (label && H.game === 'dilem' && /^(Dilemma \d|Siste dilemma)/.test(label)) { return dmWipe(label, sub); } if (label && H.game === 'tid' && /^Kort \d/.test(label)) { return calWipe(label, sub); } if (label && H.game === 'bloff' && /^Kule \d/.test(label)) { return ballWipe(label, sub); } if (label && H.game === 'auk' && /^Skatt nr/.test(label)) { return aukWipe(label, sub); } if (label && H.game === 'hvem' && /^Spørsmål \d/.test(label)) { return spotWipe(label, sub); } if (label === 'Duell!') { return vsWipe(label, sub); } if (label && H.game === 'staf' && /^Stafett \d/.test(label)) { return batonWipe(label, sub); } if (label && H.game === 'skrev' && /^Runde \d/.test(label)) { return envWipe(label, sub); } if (label && H.game === 'quiz' && /^Spørsmål \d/.test(label)) { return flipWipe(label, sub); } if (label && H.game === 'spion' && /^Runde \d/.test(label)) { return spyWipe(label, sub); } if (label && H.game === 'est' && /^(Tall \d|Siste tall)/.test(label)) { return gaugeWipe(label.replace('!', ''), sub); } if (label && kinoOk() && (/^Siste kule/.test(label) || sub === 'Siste spørsmål')) { return kinoFinale(label, sub); } if (label && (/^Siste kule/.test(label) || sub === 'Siste spørsmål')) { return curtain(label.replace('!', ''), sub).then(function () { later(300, curtainOpen); return wait(500); }); } if (label && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) { return slashWipe(label, sub); } var w = $('wipe'); w.querySelector('b').textContent = label || ''; w.querySelector('small').textContent = sub || ''; w.querySelector('.wic').innerHTML = label && icon !== false ? (GICON[H.game] || '') : ''; w.classList.remove('go', 'lab'); void w.offsetWidth; w.classList.add('go'); if (label) { w.classList.add('lab'); } SFX.play('whoosh'); if (label) { setTimeout(function () { SFX.play('sting'); }, T(300)); } return wait(label ? 1150 : 470); }
@@ -12687,4 +12705,19 @@ body.srcineOn #fsBtn{opacity:0;pointer-events:none;transition:opacity .4s}
 .kql5 .kqlsub{left:0;right:0;top:600px;text-align:center;font:800 28px var(--display);color:#F6F1E7;opacity:0}
 .kql5.lo .kqlsub{animation:kqTag .35s ease-out .3s forwards}
 .kql5.lo .kqflash{animation:kqFlashS .3s ease-out 1}
+/* ===== Tegnestafett: arket går rundt ===== */
+.kq.kqc{background:radial-gradient(ellipse 70% 60% at 50% 60%,#3a1f3a 0%,#0e0814 80%)}
+.kqc .kqcrow{left:-40px;right:-40px;top:270px;display:flex;justify-content:center;gap:14px}
+.kqc .kqcfig{position:relative!important;display:flex;flex-direction:column;align-items:center;opacity:.55;transition:opacity .2s,transform .25s cubic-bezier(.2,1.5,.4,1)}
+.kqc .kqcfig b{font:800 22px var(--display);color:#F6F1E7}
+.kqc .kqcfig.has{opacity:1;transform:translateY(-14px)}
+.kqc.tit .kqcfig{opacity:.25;transform:none}
+.kqc .kqcsheet{left:0;top:0;width:100px;height:72px;background:#FFFDF6;border-radius:6px;box-shadow:0 10px 20px rgba(0,0,0,.45);transform:translate(-200px,200px);transition:transform .3s cubic-bezier(.3,1.4,.5,1);z-index:3;background-image:repeating-linear-gradient(180deg,transparent 0 14px,#e3dccb 14px 16px)}
+.kqc .kqcsheet i{position:absolute;right:-20px;top:-26px;font-size:40px;font-style:normal}
+.kqc.tit .kqcsheet{transition:transform .55s cubic-bezier(.2,1.3,.4,1)}
+.kqc .kqctx{left:0;right:0;top:110px;text-align:center;z-index:4}
+.kqc .kqck{position:relative;display:inline-block;padding:6px 20px;border-radius:999px;background:#FFA9E0;color:#120d22;font:800 26px var(--display);text-transform:uppercase;letter-spacing:.14em}
+.kqc .kqcb{position:relative;margin-top:8px;font:800 84px/1 var(--display);color:#F6F1E7;text-shadow:0 5px 0 rgba(0,0,0,.5)}
+.kqc .kqcb span{display:inline-block;opacity:0;transform:translateY(30px)}
+.kqc.tit .kqcb span{animation:kqLet .4s cubic-bezier(.2,1.5,.4,1) forwards}
 </style>
