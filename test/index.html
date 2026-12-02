@@ -9927,8 +9927,8 @@ return pick(others);
 }
 // ---------- filmsnutter ----------
 function srW(ms) { return wait(ms * (window.__srSlow || 1)); }
-function srCine(on) { var c = stage.querySelector('.srcine'); if (!c) { c = h('div', 'srcine'); stage.appendChild(c); void c.offsetWidth; } c.classList.toggle('on', !!on); }
-function srCineOff() { if (typeof stage === 'undefined' || !stage) { return; } stage.classList.remove('srxOn', 'srxMoose', 'srxFreeze', 'srxMeasure'); var mb0 = $('mooseBox'); if (mb0) { mb0.style.left = ''; mb0.style.top = ''; } Array.prototype.forEach.call(stage.querySelectorAll('.srx,.srcine,.srbig,.srarr,.srbear,.srxgun,.srclaw'), function (x) { x.remove(); }); M(function (e) { e.set('gun', 0); }); }
+function srCine(on) { var c = stage.querySelector('.srcine'); if (!c) { c = h('div', 'srcine'); stage.appendChild(c); void c.offsetWidth; } c.classList.toggle('on', !!on); document.body.classList.toggle('srcineOn', !!on); }
+function srCineOff() { if (typeof stage === 'undefined' || !stage) { return; } document.body.classList.remove('srcineOn'); stage.classList.remove('srxOn', 'srxMoose', 'srxFreeze', 'srxMeasure'); var mb0 = $('mooseBox'); if (mb0) { mb0.style.left = ''; mb0.style.top = ''; } Array.prototype.forEach.call(stage.querySelectorAll('.srx,.srcine,.srbig,.srarr,.srbear,.srxgun,.srclaw'), function (x) { x.remove(); }); M(function (e) { e.set('gun', 0); }); }
 function srBig(txt, sub, cls) {
 var rs = $('rSub'); if (rs) { rs.textContent = ''; }
 var b = h('div', 'srbig ' + (cls || '')); b.appendChild(h('b', null, txt)); if (sub) { b.appendChild(h('small', null, sub)); }
@@ -11351,6 +11351,8 @@ div.srready.on{text-align:center;font-weight:800;color:#9BE15D;font-size:18px;ma
 #stage.srxOn #bubble:after{display:none}
 #stage.srxOn #bubble .brest{color:transparent}
 #stage.srxMeasure #mooseBox{opacity:0!important;transition:none!important}
+
+body.srcineOn #fsBtn{opacity:0;pointer-events:none;transition:opacity .4s}
 
 </style>
 <script>// Fullskjerm-knapp på TV-siden (ikke på mobil). Skjules i fullskjerm.
