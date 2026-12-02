@@ -11632,6 +11632,7 @@ n.animate([{ transform: a.toString() }, { transform: 'matrix(1,0,0,1,0,0)' }], {
     var ORDER = ['s1', 's2', 's3'];
     var XF = 2.6; // sekunder krysstoning
     var VOL = { lobby: 0.42, tenk: 0.26, stress: 0.32, avslor: 0.11, poeng: 0.40, prat: 0.22, skaal: 0.5 };
+    var musV = 1; try { var sv = parseFloat(localStorage.getItem('elgMusV')); if (sv >= 0 && sv <= 1.5) { musV = sv; } } catch (e) {}
     var dipUntil = 0; // musikken «puster» ut et øyeblikk når noe smeller (stempel, klubbe, bang)
     var REV = /reveal|rev$|res$|^asold$|^rshow$|^shshow$|^gallery$|^duel$/;
     var FEST = /^(scores|podium|end|shchamp)$/;
@@ -11646,7 +11647,7 @@ n.animate([{ transform: a.toString() }, { transform: 'matrix(1,0,0,1,0,0)' }], {
     function wantKey(hh) {
       if (hh.phase === 'lobby') { lastGame = null; return 'lobby'; }
       var g = hh.game || '';
-      if (g !== lastGame) { lastGame = g; rot[g] = GAME[g] || ORDER[Math.floor(Math.random() * 3)]; }
+      if (g !== lastGame) { lastGame = g; rot[g] = GAME[g] || ORDER[Math.floor(Math.random() * 3)]; if (fest() && rot[g] === 's3') { rot[g] = 's1'; } }
       return rot[g];
     }
     function level(hh) {
@@ -11661,7 +11662,7 @@ n.animate([{ transform: a.toString() }, { transform: 'matrix(1,0,0,1,0,0)' }], {
       if (talk()) { v *= 0.32; }
       if (hh.vc && !hh.vc.old) { v *= 0.15; }
       if (Date.now() < dipUntil) { v *= 0.25; }
-      return Math.min(0.6, v);
+      return Math.min(0.75, v * musV);
     }
     function rate(hh) {
       if (!inputPh(hh.phase) || !hh.endsAt) { return 1; }
@@ -11701,20 +11702,41 @@ n.animate([{ transform: a.toString() }, { transform: 'matrix(1,0,0,1,0,0)' }], {
         if (a._v === 0 && !a.paused && (i !== cur || !on)) { a.pause(); }
       });
       var aud = !A.paused && A._v > 0.01;
+      if (aud && !tipped && A._v > 0.3) { tipped = true; var seen = false; try { seen = sessionStorage.getItem('elgMusTip') === '1'; sessionStorage.setItem('elgMusTip', '1'); } catch (e) {} if (!seen) { toast('🎵 Musikk: M = av/på · + / − = volum', 4500); } }
       window.LOBBY_MP3_OK = aud && A._k === 'lobby';
       window.MUS_MP3_OK = aud;
     }
     setInterval(tick, 120);
     // smell i lydeffektene gir et kort «pust» i musikken, så smellet treffer hardere
-    var HIT = { bang: 700, stamp: 450, gavel: 650, thud: 380, clunk: 350, powerdown: 1200 };
-    setTimeout(function () { try { var S = E().SFX; if (!S || S.dirHooked) { return; } var p0 = S.play; S.dirHooked = 1; S.play = function (n, a) { if (HIT[n]) { dipUntil = Math.max(dipUntil, Date.now() + HIT[n]); } return p0(n, a); }; } catch (e) {} }, 0);
+    // trommevirvler, rangling og fanfarer får også plass: musikken trekker seg unna mens de varer
+    var HIT = { bang: 700, stamp: 450, gavel: 650, thud: 380, clunk: 350, powerdown: 1200, fanfare: 1300, jingle: 2300,
+      drum: function (d) { return (d || 1) * 1000 + 350; }, rattle: function (d) { return Math.min(2500, (d || 1.8) * 1000 + 250); } };
+    setTimeout(function () { try { var S = E().SFX; if (!S || S.dirHooked) { return; } var p0 = S.play; S.dirHooked = 1; S.play = function (n, a) { if (HIT[n]) { var ms = typeof HIT[n] === 'function' ? HIT[n](a) : HIT[n]; dipUntil = Math.max(dipUntil, Date.now() + ms); } return p0(n, a); }; } catch (e) {} }, 0);
     // Safari: lås opp begge spillerne på første trykk, så krysstoning virker uten nye trykk
     function prime() {
       if (primed) { return; } primed = true;
       deck.forEach(function (a) { if (!a._k) { a.src = MB + TR.s1.f; a.volume = 0; var p = a.play(); if (p && p.then) { p.then(function () { if (!a._k) { a.pause(); } }).catch(function () { primed = false; }); } } });
     }
     ['pointerdown', 'keydown', 'touchend'].forEach(function (ev) { window.addEventListener(ev, function () { if (isPhone()) { return; } prime(); var a = deck[cur]; if (a._k && a.paused) { play(a); } }, { passive: true }); });
-    window.__dirigent = { deck: deck, TR: TR, GAME: GAME, cur: function () { return deck[cur]; }, key: function () { return curKey; } };
+    // Musikkvolum fra tastaturet på TV-maskinen: M = musikk av/på, + / - = høyere/lavere (lydeffekter og elgen påvirkes ikke)
+    var toastEl = null, toastT = 0, lastV = 1, tipped = false;
+    function toast(txt, ms) {
+      try {
+        if (!toastEl) { toastEl = document.createElement('div'); toastEl.setAttribute('role', 'status'); toastEl.style.cssText = 'position:fixed;top:18px;left:50%;transform:translateX(-50%);z-index:2147483001;font:700 18px/1 system-ui,-apple-system,sans-serif;color:#1a1230;background:#FFB547;border-radius:999px;padding:12px 20px;box-shadow:0 4px 0 #b97a1c,0 8px 24px rgba(0,0,0,.4);pointer-events:none;transition:opacity .35s;opacity:0'; document.body.appendChild(toastEl); }
+        toastEl.textContent = txt; toastEl.style.opacity = '1'; clearTimeout(toastT); toastT = setTimeout(function () { toastEl.style.opacity = '0'; }, ms || 1400);
+      } catch (e) {}
+    }
+    function setMus(v) { musV = Math.max(0, Math.min(1.5, Math.round(v * 4) / 4)); try { localStorage.setItem('elgMusV', String(musV)); } catch (e) {} toast(musV === 0 ? '🎵 Musikk av (trykk M)' : '🎵 Musikk ' + Math.round(musV * 100) + ' %'); }
+    window.addEventListener('keydown', function (e) {
+      try {
+        if (isPhone() || e.metaKey || e.ctrlKey || e.altKey) { return; }
+        var t = e.target, tag = t && t.tagName; if (tag === 'INPUT' || tag === 'TEXTAREA' || (t && t.isContentEditable)) { return; }
+        if (e.key === 'm' || e.key === 'M') { if (musV > 0) { lastV = musV; setMus(0); } else { setMus(lastV || 1); } }
+        else if (e.key === '+' || e.key === '=') { setMus(musV + 0.25); }
+        else if (e.key === '-' || e.key === '_') { setMus(musV - 0.25); }
+      } catch (x) {}
+    });
+    window.__dirigent = { deck: deck, TR: TR, GAME: GAME, cur: function () { return deck[cur]; }, key: function () { return curKey; }, musV: function () { return musV; }, setMus: setMus };
   } catch (e) {}
 })();
 </script>
