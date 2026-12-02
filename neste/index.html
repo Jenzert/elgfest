@@ -10019,7 +10019,7 @@ else { var o = RF_SH[RF.c]; sign.style.setProperty('--c', o[0]); sign.appendChil
 pushState();
 H.players.forEach(function (p) { if (!p.bot) { return; } if (isKon) { if (Math.random() < 0.2) { later(300 + Math.random() * 700, function () { if (H.rf === RF && RF.taps[p.k] == null) { RF.taps[p.k] = { c: Math.floor(Math.random() * 4), t: Date.now() - RF.goAt }; rfTapFx(p.k); pushState(); } }); } return; } var dly = 380 + Math.random() * 900; later(dly, function () { if (H.rf === RF && RF.taps[p.k] == null) { RF.taps[p.k] = { c: Math.random() < 0.86 ? RF.c : Math.floor(Math.random() * 4), t: Date.now() - RF.goAt }; rfTapFx(p.k); pushState(); } }); });
 await until(function () { return !isKon && H.players.every(function (p) { return RF.taps[p.k] != null; }); }, isKon ? 2600 : 3200);
-phase('rres'); RF.go = false; s.classList.add('on-w'); Array.prototype.forEach.call($('wStage').children, function (f) { f.classList.remove('done'); });
+phase('rres'); kinoDrum(1100, '#4FE0A0'); RF.go = false; s.classList.add('on-w'); Array.prototype.forEach.call($('wStage').children, function (f) { f.classList.remove('done'); });
 // score
 var mult = n === total ? 2 : 1, ok = [], hm = {}, pts = [500, 350, 250, 150];
 H.players.forEach(function (p) { var t = RF.taps[p.k]; if (t && !t.early && !isKon && t.c === RF.c) { ok.push(p.k); } });
@@ -10895,7 +10895,7 @@ if (idle < T(AIDLE) * 0.5) { gs = 0; }
 if ((L.n && idle > T(AIDLE)) || (!L.n && el > T(9000)) || el > T(ABID_MAX) || H.skip) { H.skip = false; break; }
 await wait(250);
 }
-L.done = true; phase('asold'); s.classList.remove('on-b', 'g1', 'g2');
+L.done = true; phase('asold'); kinoDrum(1100, '#B6F07A'); s.classList.remove('on-b', 'g1', 'g2');
 if (L.by) {
 $('aGo').className = 'agoing s1 s2 s3';
 var ham = $('aHam'); ham.classList.remove('go'); void ham.offsetWidth; ham.classList.add('go'); await wait(380);
@@ -11127,7 +11127,7 @@ var strip = $('sfStrip'), m = h('div', 'sfm ' + (it.t === 'd' ? 'dr' : 'tx')); m
 if (it.t === 'd') { var c = h('canvas'); c.width = c.height = 160; paintStrokes(c.getContext('2d'), it.s || [], 160, 1); m.appendChild(c); } else { m.appendChild(h('span', null, it.x)); }
 if (strip.children.length) { strip.appendChild(h('i', 'sfar', '→')); } strip.appendChild(m);
 }
-async function stafChain(ch, n, total) {
+async function stafChain(ch, n, total) { kinoDrum(1100, '#FFA9E0');
 var O = P(ch.owner) || { n: '?', a: 0, c: '#888' }, sc = $('s-staf'), strip = $('sfStrip'), stg = $('sfStage');
 info('');
 if (n > 1) { await wipe('Stafett ' + n, 'Startet av ' + O.n); }
