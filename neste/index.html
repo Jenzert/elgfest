@@ -4512,6 +4512,12 @@ var flick = idleOk && c31 > 18 && c31 < 18.9 ? Math.sin((c31 - 18) / 0.45 * Math
 var peek = idleOk ? smooth(24, 24.5, c31) * (1 - smooth(26.4, 27, c31)) : 0;
 if (groove > 0) { var gb = Math.sin(t * Math.PI * 2 * 2.0); head.rotation.x += 0.07 * gb * groove; head.rotation.z += 0.04 * Math.sin(t * Math.PI * 2) * groove; body.position.y += 0.05 * Math.abs(gb) * groove; neckPivot.rotation.z += 0.03 * Math.sin(t * Math.PI * 2) * groove; opts.lid = Math.max(opts.lid, 0.45 * groove); smirk = 1; }
 if (flick !== 0 && ears[1]) { ears[1].g.rotation.z += ears[1].sd * 0.35 * flick; }
+/* ANIM-PATCH */ var yawn = idleOk ? smooth(12.5, 13.3, c31) * (1 - smooth(14.2, 15, c31)) : 0;
+var sniffW = idleOk ? smooth(19.5, 19.8, c31) * (1 - smooth(20.7, 21, c31)) : 0; head.userData.sniff = sniffW > 0 ? sniffW * (0.5 + 0.5 * Math.abs(Math.sin(t * 14))) : 0;
+var roam = idleOk ? smooth(28, 28.4, c31) * (1 - smooth(30.1, 30.5, c31)) : 0;
+if (yawn > 0) { open = lerp(open, 1.05, yawn); smirk = lerp(smirk, 0.2, yawn); opts.lid = Math.max(opts.lid, 0.85 * yawn); opts.browL = lerp(opts.browL, 1.25, yawn); opts.browR = lerp(opts.browR, 1.1, yawn); head.rotation.x -= 0.22 * yawn; neckPivot.rotation.x -= 0.06 * yawn; ears.forEach(function (e) { e.g.rotation.z += e.sd * 0.25 * yawn; }); }
+if (sniffW > 0) { head.rotation.x -= 0.1 * sniffW; head.rotation.x += 0.025 * Math.sin(t * 14) * sniffW; opts.lid = Math.max(opts.lid, 0.35 * sniffW); opts.lookY = lerp(opts.lookY != null ? opts.lookY : 0.2, 0.36, sniffW); }
+if (roam > 0) { var rp = (c31 - 28) / 2.5, rl = rp < 0.45 ? -0.9 : rp < 0.8 ? 0.9 : 0; opts.look = lerp(opts.look, rl, roam); head.rotation.y += 0.22 * rl * roam; opts.browL = lerp(opts.browL, 1.05, roam); }
 if (peek > 0) { opts.browL = lerp(opts.browL, 1.35, peek); opts.browR = lerp(opts.browR, 1.15, peek); opts.look = lerp(opts.look, -yaw * 0.55, peek); opts.lookY = lerp(0.2, 0.32, peek); head.rotation.x += 0.16 * peek; smirk = lerp(smirk, 0.6, peek); }
 FROWN += ((mood === 'sur' ? 1 : 0) - FROWN) * 0.2;
 MHW += (mw - MHW) * 0.4;
@@ -4587,7 +4593,7 @@ if (state.full && !LADY) { var wk2 = state.walk || 0; rArmPivot.visible = false;
 fizz.forEach(function (b) { var ph = (t * 0.8 + b.ph) % 1; b.m.visible = cheers > 0.05 || (t % 7) < 2.5; b.m.position.set(b.x + 0.05 * Math.sin(t * 6 + b.ph * 9), 0.75 + ph * 1.1, b.z); b.m.scale.setScalar(1 - ph * 0.6); });
 var flick = (c > 2.4 && c < 2.7) ? Math.sin((c - 2.4) / 0.3 * Math.PI * 2) : 0;
 ears[1].g.rotation.x = 0.2 + 0.35 * flick;
-nostrils.forEach(function (n) { n.scale.set(0.09 * (1 + 0.25 * mouthOpen), 0.16 * (1 + 0.15 * mouthOpen), 0.05); });
+nostrils.forEach(function (n) { var sf = 1 + 0.45 * (head.userData.sniff || 0); n.scale.set(0.09 * (1 + 0.25 * mouthOpen) * sf, 0.16 * (1 + 0.15 * mouthOpen) * sf, 0.05); });
 bellPivot.rotation.z = 0.1 * Math.sin(t * Math.PI * 2 / per + 1.9) - rig.rotation.z * 1.5; bellPivot.rotation.x = 0.06 * Math.sin(t * 2.3) + 0.2 * nod + (mood === 'ler' ? 0.12 * Math.sin(t * 15) : 0);
 pullPivot.rotation.z = 0.25 * Math.sin(t * Math.PI * 2 / per + 0.9) - rig.rotation.z * 2; medal.rotation.z = 0.06 * Math.sin(t * Math.PI * 2 / per + 1.2);
 if (kon) {
