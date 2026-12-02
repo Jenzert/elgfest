@@ -10923,3 +10923,28 @@ if (!w && vol === 0) { window.LOBBY_MP3_OK = false; }
   } catch (e) {}
 })();
 </script>
+<script>// Bakgrunnsmusikk inne i spillene (TV): lav, dukker når elgen snakker, bytter låt etter hver.
+(function () {
+  try {
+    if (typeof mode !== 'undefined' && mode === 'phone') { return; }
+    var L = ['musikk/spill1.mp3', 'musikk/spill2.mp3', 'musikk/spill3.mp3'], li = Math.floor(Math.random() * L.length);
+    var A = null, vol = 0, MAXV = 0.26, bad = 0;
+    function gH() { try { if (typeof H !== 'undefined' && H && H.players) { return H; } } catch (e) {} return window.__elg && window.__elg.H; }
+    function sndOn() { try { if (typeof SFX !== 'undefined' && SFX.on) { return SFX.on(); } } catch (e) {} try { return localStorage.getItem('elgSnd') !== '0'; } catch (e) { return true; } }
+    function talk() { try { var S2 = (typeof STEMME !== 'undefined' && STEMME) || (window.__elg && window.__elg.STEMME); return !!(S2 && S2.busy && S2.busy()); } catch (e) { return false; } }
+    function want() { var hh = gH(); return bad < 3 && !!hh && hh.phase && hh.phase !== 'lobby' && sndOn() && !document.hidden; }
+    function next() { li = (li + 1) % L.length; if (A) { A.src = MB + L[li]; var p = A.play(); if (p && p.catch) { p.catch(function () {}); } } }
+    var MB = window.__musikkBase || '';
+    function start() {
+      if (!A) { A = new Audio(MB + L[li]); A.preload = 'auto'; A.volume = 0; A.addEventListener('ended', next); A.addEventListener('error', function () { bad++; next(); }); }
+      if (A.paused) { var p = A.play(); if (p && p.catch) { p.catch(function () {}); } }
+    }
+    setInterval(function () {
+      var w = want(); if (w) { start(); }
+      var target = w ? (talk() ? MAXV * 0.35 : MAXV) : 0; vol += (target - vol) * (target > vol ? 0.08 : 0.25); if (Math.abs(target - vol) < 0.004) { vol = target; }
+      if (A) { try { A.volume = Math.max(0, Math.min(1, vol)); } catch (e) {} if (!w && vol === 0 && !A.paused) { A.pause(); } }
+    }, 150);
+    ['pointerdown', 'keydown'].forEach(function (ev) { window.addEventListener(ev, function () { if (want()) { start(); } }, { passive: true }); });
+  } catch (e) {}
+})();
+</script>
