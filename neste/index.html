@@ -9312,7 +9312,7 @@ for (var i = 0; i < H.fin.order.length; i++) { var k = H.fin.order[i]; var c = h
 phase('fvote'); s.querySelector('.vote').style.opacity = 1; timer('fvTimer', 'fvSecs', FVOTE_MS); say(LINES.fvote);
 H.players.forEach(function (p) { if (p.bot) { later(1200 + Math.random() * 7000, function () { if (H.phase === 'fvote' && H.fin.votes[p.k] == null) { var o = H.fin.order.filter(function (k) { return k !== p.k; }); if (o.length) { H.fin.votes[p.k] = pick(o); pushState(); } } }); } });
 await until(function () { return H.players.every(function (p) { return H.fin.votes[p.k] != null || H.fin.order.filter(function (k) { return k !== p.k; }).length === 0; }); }, FVOTE_MS);
-stopTimer(); s.querySelector('.vote').style.opacity = 0; phase('freveal');
+stopTimer(); s.querySelector('.vote').style.opacity = 0; phase('freveal'); kinoDrum(1100, '#3DD9C1');
 var cnt = {}; var vk = shuffle(Object.keys(H.fin.votes));
 for (var j = 0; j < vk.length; j++) { var to = H.fin.votes[vk[j]]; cnt[to] = (cnt[to] || 0) + 1; var tg = voterTag(vk[j], 46); var ft2 = cards[to].querySelector('.ft'); ft2.insertBefore(tg, ft2.lastChild); void tg.offsetWidth; tg.classList.add('in'); await wait(280); }
 await wait(600);
@@ -9688,7 +9688,7 @@ guessers.forEach(function (k) { var p = P(k); if (p && p.bot) { later(1500 + Mat
 await until(function () { return guessers.every(function (k) { return D.picks[k] != null || !P(k); }); }, GUESS_MS);
 stopTimer(); s.classList.remove('on-g');
 }
-phase('dreveal'); $('dWho').textContent = ''; $('dSub').textContent = '';
+phase('dreveal'); kinoDrum(1100, '#FF8FA3'); $('dWho').textContent = ''; $('dSub').textContent = '';
 $('dHead').textContent = 'Hvem lurte hvem?';
 if (!cards.length) { var bx = $('dOpts'); var c1 = h('div', 'dopt in'); c1.appendChild(h('div', 'tx', it.t)); c1.appendChild(h('div', 'vt')); c1.appendChild(h('div', 'au')); c1.appendChild(h('div', 'lb')); bx.appendChild(c1); cards.push(c1); }
 // tally
@@ -9799,7 +9799,7 @@ all.forEach(function (k) { var p = P(k); if (p && p.bot) { later(1500 + Math.ran
 await until(function () { return all.every(function (k) { return D.picks[k] != null || !P(k) || D.opts.every(function (o) { return o.by.indexOf(k) >= 0; }); }); }, BPICK_MS);
 stopTimer(); s.classList.remove('on-g');
 // reveal
-phase('dreveal'); $('bSub').textContent = 'Hvem lurte hvem?';
+phase('dreveal'); kinoDrum(1100, '#FF8FA3'); $('bSub').textContent = 'Hvem lurte hvem?';
 var pickers = D.opts.map(function () { return []; }); Object.keys(D.picks).forEach(function (k) { pickers[D.picks[k]].push(k); });
 var order = D.opts.map(function (o, i) { return i; }).filter(function (i) { return !D.opts[i].truth; });
 var quiet = order.filter(function (i) { return !pickers[i].length; }); order = order.filter(function (i) { return pickers[i].length; }).sort(function (a, b) { return pickers[a].length - pickers[b].length; });
@@ -9876,7 +9876,7 @@ H.players.forEach(function (p) { if (p.bot) { later(1200 + Math.random() * 5000,
 await until(function () { return H.players.every(function (p) { return W.guesses[p.k] != null; }); }, WGUESS_MS);
 stopTimer(); s.classList.remove('on-v');
 // reveal: votes rain down as tokens
-phase('wreveal'); $('wSub').textContent = 'Stemmene faller …'; Array.prototype.forEach.call(st.children, function (f) { f.classList.remove('done'); });
+phase('wreveal'); kinoDrum(1100, '#FFD166'); $('wSub').textContent = 'Stemmene faller …'; Array.prototype.forEach.call(st.children, function (f) { f.classList.remove('done'); });
 var cnt = {}, vk = shuffle(Object.keys(W.votes).filter(function (k) { return P(k) && figs[W.votes[k]]; }));
 for (var i = 0; i < vk.length; i++) {
 var to = W.votes[vk[i]], vp = P(vk[i]), col = figs[to].querySelector('.col');
@@ -9948,7 +9948,7 @@ H.players.forEach(function (p) { if (p.bot) { later(900 + Math.random() * 4500, 
 await until(function () { return H.players.every(function (p) { return D.guess[p.k] != null; }); }, DM_GUESS_MS);
 stopTimer();
 // reveal
-phase('dmrev'); box.classList.add('rev'); $('wSub').textContent = 'Sidene fylles …'; dots.classList.add('gone');
+phase('dmrev'); kinoDrum(1100, '#FF9F6B'); box.classList.add('rev'); $('wSub').textContent = 'Sidene fylles …'; dots.classList.add('gone');
 var cnt = [0, 0], ks = shuffle(Object.keys(D.pick).filter(function (k) { return P(k); })), tot = ks.length || 1;
 for (var i = 0; i < ks.length; i++) {
 var c = D.pick[ks[i]], p = P(ks[i]), pile = cards[c].querySelector('.dmpile');
@@ -11022,7 +11022,7 @@ void s.offsetWidth; s.classList.add('on-p'); await wait(900);
 phase('svote'); s.classList.add('on-v'); timer('shTimer', 'shSecs', SVOTE_MS); say(pick(SHIRT_LINES.vote));
 H.players.forEach(function (p) { if (p.bot) { later(1200 + Math.random() * 5000, function () { if (H.sm === M && H.phase === 'svote' && M.votes[p.k] == null) { M.votes[p.k] = Math.random() < 0.5 ? 'a' : 'b'; pushState(); } }); } });
 await until(function () { return H.players.every(function (p) { return M.votes[p.k] != null; }); }, SVOTE_MS);
-stopTimer(); s.classList.remove('on-v'); phase('shreveal');
+stopTimer(); s.classList.remove('on-v'); phase('shreveal'); kinoDrum(1100, '#7FD1FF');
 var ks = shuffle(Object.keys(M.votes)), va = 0, vb = 0;
 for (var i = 0; i < ks.length; i++) { var side = M.votes[ks[i]], tg = voterTag(ks[i], 46); (side === 'a' ? sa : sb).querySelector('.stags').appendChild(tg); void tg.offsetWidth; tg.classList.add('in'); if (side === 'a') { va++; } else { vb++; } await wait(260); }
 await wait(500);
