@@ -10987,3 +10987,19 @@ if (!w && vol === 0) { window.LOBBY_MP3_OK = false; }
 #stage .bg:after{animation:none!important}
 .scr:not(.on) *{animation-play-state:paused!important}
 </style>
+<script>// Holder skjermen våken (mobil og TV) så koblingen ikke ryker når en mobil låser seg.
+(function () {
+  try {
+    if (!('wakeLock' in navigator)) { return; }
+    var lock = null, busy = false;
+    function req() {
+      if (busy || document.visibilityState !== 'visible' || (lock && !lock.released)) { return; }
+      busy = true;
+      navigator.wakeLock.request('screen').then(function (l) { lock = l; busy = false; l.addEventListener('release', function () { lock = null; }); }).catch(function () { busy = false; });
+    }
+    ['pointerdown', 'keydown', 'touchend'].forEach(function (ev) { window.addEventListener(ev, req, { passive: true }); });
+    document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') { req(); } });
+    req();
+  } catch (e) {}
+})();
+</script>
