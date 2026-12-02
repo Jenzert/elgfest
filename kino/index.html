@@ -11534,7 +11534,7 @@ async function kinoFinale(label, sub) {
   var bulbs = kqE(w, 'kqbulbs'); for (var i = 0; i < 12; i++) { kqE(bulbs, 'kqbulb', null, '--d:' + (0.1 + i * 0.09).toFixed(2) + 's'); }
   var fl = kqE(w, 'kqflames'); for (var j = 0; j < 22; j++) { kqE(fl, 'kqflame', null, 'left:' + (j * 4.8 - 2).toFixed(1) + '%;--d:' + (Math.random() * 0.4).toFixed(2) + 's;--h:' + (90 + Math.random() * 90).toFixed(0) + 'px;--c:' + (j % 3 ? '#FF7A3D' : '#FFD166')); }
   kqE(w, 'kqvig');
-  var tx = kqE(w, 'kqftx'); var b = kqE(tx, 'kqfb'); kqLetters(b, big, 0, 0.04); if (sub) { kqE(tx, 'kqfs', sub); }
+  var tx = kqE(w, 'kqftx'); var b = kqE(tx, 'kqfb'); if (big.length > 10) { b.style.fontSize = '118px'; } kqLetters(b, big, 0, 0.04); if (sub) { kqE(tx, 'kqfs', sub); }
   kqE(w, 'kqbar t'); kqE(w, 'kqbar b'); kqE(w, 'kqflash');
   void w.offsetWidth; w.classList.add('go');
   try { SFX.play('drum', 1.4); } catch (e) {}
@@ -12589,7 +12589,7 @@ body.srcineOn #fsBtn{opacity:0;pointer-events:none;transition:opacity .4s}
 .kqf.go .kqbulb:after{animation:kqBulb .2s steps(1) var(--d) forwards}
 @keyframes kqBulb{to{opacity:1}}
 .kqf .kqflames{left:0;right:0;bottom:70px;height:200px}
-.kqf .kqflame{bottom:0;width:90px;height:var(--h);background:var(--c);clip-path:polygon(50% 0,64% 30%,80% 22%,78% 55%,100% 100%,0 100%,22% 55%,20% 22%,36% 30%);transform-origin:50% 100%;transform:scaleY(0);opacity:.85}
+.kqf .kqflame{bottom:0;width:90px;height:var(--h);background:var(--c);clip-path:polygon(50% 0,63% 26%,72% 16%,82% 42%,95% 68%,86% 100%,14% 100%,5% 68%,18% 42%,28% 16%,37% 26%);border-radius:0 0 40% 40%;transform-origin:50% 100%;transform:scaleY(0);opacity:.85}
 .kqf.go .kqflame{animation:kqFlameUp .5s ease-out .9s forwards,kqFlicker .28s ease-in-out calc(1.4s + var(--d)) infinite alternate}
 @keyframes kqFlameUp{to{transform:scaleY(1)}}
 @keyframes kqFlicker{from{transform:scaleY(1) scaleX(1)}to{transform:scaleY(.78) scaleX(1.08)}}
@@ -12604,4 +12604,6 @@ body.srcineOn #fsBtn{opacity:0;pointer-events:none;transition:opacity .4s}
 .kqf.hit .kqfs{animation:kqFinStamp .28s cubic-bezier(.6,0,.4,1) .4s forwards}
 @keyframes kqFinStamp{to{opacity:1;transform:scale(1) rotate(-5deg)}}
 .kqf.hit .kqflash{animation:kqFlash .35s ease-out 1}
+.kqd.hit .kqflash{animation:kqFlashS .3s ease-out 1}
+@keyframes kqFlashS{0%{opacity:.28}100%{opacity:0}}
 </style>
