@@ -1,5 +1,8 @@
+# Bruk: python3 lag_julelobby.py INN.mp3 UT.wav [slutt-sekund]  (så ffmpeg -i UT.wav -af alimiter=limit=0.97:level=false -b:a 160k UT.mp3)
+# Legger syntetiske dombjeller i takt (librosa beat-tracking) oppå en låt.
 import librosa, numpy as np, soundfile as sf, sys
 src, dst = sys.argv[1], sys.argv[2]
+end = float(sys.argv[3]) if len(sys.argv) > 3 else 141.0  # der låtens stillhet begynner
 y, sr = librosa.load(src, sr=44100, mono=False)
 mono = librosa.to_mono(y)
 tempo, beats = librosa.beat.beat_track(y=mono, sr=sr, units='time', tightness=200)
@@ -18,11 +21,15 @@ def bell(dur=0.22, amp=1.0):
     s = (out*0.6 + nz*0.5)
     return s*amp
 L = y.shape[1]; layer = np.zeros(L)
-end = 141.0
+med = np.median(np.diff(beats)); skipped = 0
 for i in range(len(beats)-1):
     b0, b1 = beats[i], beats[i+1]
     if b0 > end - 1: break
-    for k, (pos, a) in enumerate([(0, 1.0), (0.5, 0.55)]):
+    # usikker takt (sprang i beat-trackingen): ingen bjeller der, heller stille enn i utakt
+    dprev = b0 - beats[i-1] if i > 0 else med
+    if abs(b1 - b0 - med) > 0.03 * med or abs(dprev - med) > 0.03 * med:
+        skipped += 1; continue
+    for k, (pos, a) in enumerate([(0, 0.85), (0.5, 0.75)]):
         t0 = b0 + (b1-b0)*pos
         for j in range(3):  # rist
             st = int((t0 + j*0.012 + rng.uniform(0, 0.006))*sr)
@@ -37,4 +44,4 @@ out = y + np.stack([layer*0.9, layer*1.0])
 pk = np.max(np.abs(out))
 print("orig peak", np.max(np.abs(y)))
 sf.write(dst, out.T, sr)
-print('peak', pk)
+print('peak', pk, 'hoppet over', skipped)
