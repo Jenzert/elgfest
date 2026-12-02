@@ -89,7 +89,7 @@
       }
       var api = {
         name: name,
-        emit: function (type, data) { var m = { t: 'e', type: type, data: data }; if (type === 'state') { last.state = m; } conns.forEach(function (c) { send(c, m); }); return Promise.resolve(); },
+        emit: function (type, data) { var m = { t: 'e', type: type, data: data }; if (type === 'state') { last.state = m; } conns.forEach(function (c) { send(c, m); }); if (type === 'state' && data && data.ph === 'lobby' && Object.keys(peers).length) { var pn = data.pl ? data.pl.length : 0; if (pn < Object.keys(peers).length) { setTimeout(function () { ev.fire('peers', { peers: list() }); }, 0); } } return Promise.resolve(); },
         on: function (t, f) { return ev.on('e:' + t, f); },
         onPeers: function (f) { return ev.on('peers', f); },
         peers: list,
