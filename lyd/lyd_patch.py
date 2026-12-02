@@ -28,5 +28,9 @@ js = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'dirigent.js'
 pre = "<script>window.__musikkBase=%r;</script>\n" % base if base else ''
 i = h.rindex('</script>') + len('</script>')
 h = h[:i] + '\n' + pre + '<script>' + js + '</script>\n' + h[i:]
+# 6) undersider: stemmefilene ligger også i rotmappa
+if base:
+    for k in range(4):
+        h = h.replace('"stemme/s%d.mp3"' % k, '"%sstemme/s%d.mp3"' % (base, k))
 open(dst, 'w', encoding='utf-8').write(h)
 print('ok', len(h))
