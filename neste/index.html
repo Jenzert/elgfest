@@ -4203,7 +4203,7 @@ var hPalm = new THREE.Mesh(new THREE.SphereGeometry(1, 32, 24), furDark); hPalm.
 // bare når posen faktisk endrer seg. Hånda og mansjetten følger enden av kurva.
 var ARMS = (function () {
 var V = THREE.Vector3;
-function rF(t) { return lerp(1.08, 0.6, smooth(0, 1, t)) + 0.13 * gauss(t, 0.5, 0.1) + 0.1 * gauss(t, 0.08, 0.1); }
+function rF(t) { /*ARMER2-DELTA*/ if (LADY) { return 0.84 * (lerp(1.0, 0.56, smooth(0, 1, t)) + 0.11 * gauss(t, 0.24, 0.12) - 0.07 * gauss(t, 0.47, 0.05) + 0.07 * gauss(t, 0.66, 0.1) + 0.08 * gauss(t, 0.05, 0.08)); } return lerp(1.08, 0.6, smooth(0, 1, t)) + 0.13 * gauss(t, 0.5, 0.1) + 0.1 * gauss(t, 0.08, 0.1); }
 // skriver rett inn i de eksisterende bufferne (ingen ny geometri per frame, ca. 1 ms per arm)
 function tubeInto(geo, curve, n, R, rFn) {
 var fr = curve.computeFrenetFrames(n, false), pa = geo.attributes.position.array, na = geo.attributes.normal.array, o = 0, p = new THREE.Vector3();
@@ -4223,7 +4223,7 @@ var sl = pv.children[0], cf = pv.children[1];
 // samme oppløsning som før, så vi kan skrive rett inn i de gamle bufferne
 var g0 = knitTube(new THREE.CatmullRomCurve3(rest, false, 'centripetal'), 70, rF, 40); sl.geometry.dispose(); sl.geometry = g0;
 // skulderledd: en myk kule der ermet går inn i kroppen, så det ikke ser ut som en løs pølse
-var cap = new THREE.Mesh(new THREE.SphereGeometry(1, 32, 20), sl.material); cap.scale.set(1.12, 1.0, 1.12); cap.position.set(0, 0.05, 0); pv.add(cap);
+var cap = new THREE.Mesh(new THREE.SphereGeometry(1, 32, 20), sl.material); cap.scale.set(1.12, 1.0, 1.12); if (LADY) { cap.scale.set(0.9, 0.86, 0.9); cap.position.y = -0.05; } cap.position.set(0, 0.05, 0); pv.add(cap);
 return { pv: pv, sl: sl, cf: cf, hd: hd, off: off, ax: ax, rest: rest.map(function (p) { return p.clone(); }), q0: hd.quaternion.clone(), q: new THREE.Quaternion(), key: '', morphed: false, cap: cap };
 }
 var hangR = [new V(0.1, 0.1, 0), new V(-0.55, -1.5, 0.15), new V(-0.75, -3.1, 0.35), new V(-0.7, -4.7, 0.6), new V(-0.55, -5.8, 0.85)];
@@ -4238,7 +4238,7 @@ if (k === A.key) { return false; } A.key = k;
 var c = new THREE.CatmullRomCurve3(P, false, 'centripetal');
 tubeInto(A.sl.geometry, c, 70, 40, rF);
 var w = c.getPointAt(1), wt = c.getTangentAt(1);
-tubeInto(A.cf.geometry, new THREE.CatmullRomCurve3([w.clone().addScaledVector(wt, -0.35), w.clone().addScaledVector(wt, 0.12)]), 6, 48, function () { return 0.68; });
+tubeInto(A.cf.geometry, new THREE.CatmullRomCurve3([w.clone().addScaledVector(wt, -0.35), w.clone().addScaledVector(wt, 0.12)]), 6, 48, function () { return LADY ? 0.5 : 0.68; });
 A.hd.position.copy(w).addScaledVector(wt, A.off); A.q.setFromUnitVectors(A.ax, wt); return true;
 }
 function mix(a, b, w) { return a.map(function (p, i) { return p.clone().lerp(b[i], w); }); }
