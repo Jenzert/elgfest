@@ -11439,7 +11439,8 @@ refleks: function (m, b, f) {
   return [[250, 'tick'], [700, 'tick'], [1150, 'tick'], [1600, 'buzz'], [1600, 'bang']];
 },
 dilem: function (m, b) {
-  var fl = kqE(b, 'kqroad'); kqE(fl, 'kqrl'); kqE(fl, 'kqrr'); kqE(fl, 'kqrs');
+  kqE(b, 'kqgrass');
+  var rd = kqE(m, 'kqroad2'); rd.innerHTML = '<svg viewBox="0 0 1280 720" preserveAspectRatio="none"><path d="M500 760 L780 760 L690 470 L590 470 Z M590 470 L690 470 L420 250 L370 262 Z M590 470 L690 470 L910 262 L860 250 Z" fill="#5a5468"/><path class="kqrdash" d="M640 750 L640 480 M640 480 L410 268 M640 480 L870 268" stroke="#FFD166" stroke-width="8" stroke-dasharray="26 22" fill="none"/></svg>';
   var a = kqE(m, 'kqsign a'); a.appendChild(h('b', null, 'A')); var bb = kqE(m, 'kqsign b'); bb.appendChild(h('b', null, 'B'));
   kqE(m, 'kqdq', '?');
   return [[500, 'pluck'], [900, 'pluck'], [1400, 'flick'], [1500, 'thud']];
@@ -12720,4 +12721,12 @@ body.srcineOn #fsBtn{opacity:0;pointer-events:none;transition:opacity .4s}
 .kqc .kqcb{position:relative;margin-top:8px;font:800 84px/1 var(--display);color:#F6F1E7;text-shadow:0 5px 0 rgba(0,0,0,.5)}
 .kqc .kqcb span{display:inline-block;opacity:0;transform:translateY(30px)}
 .kqc.tit .kqcb span{animation:kqLet .4s cubic-bezier(.2,1.5,.4,1) forwards}
+/* Dilemma: tydelig veiskille */
+.kq .kqgrass{left:-60%;right:-60%;top:45%;bottom:-60%;background:linear-gradient(180deg,#1f3a1e,#2c4a2a)}
+.kq .kqroad2{inset:0}
+.kq .kqroad2 svg{width:100%;height:100%;display:block}
+.kq.go .kqrdash{animation:kqDash 1.2s linear infinite}
+@keyframes kqDash{to{stroke-dashoffset:-96}}
+.kq-dilem .kqsign{top:90px}
+.kq-dilem .kqsign.a{left:250px}.kq-dilem .kqsign.b{right:250px}
 </style>
