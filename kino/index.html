@@ -4512,6 +4512,12 @@ var flick = idleOk && c31 > 18 && c31 < 18.9 ? Math.sin((c31 - 18) / 0.45 * Math
 var peek = idleOk ? smooth(24, 24.5, c31) * (1 - smooth(26.4, 27, c31)) : 0;
 if (groove > 0) { var gb = Math.sin(t * Math.PI * 2 * 2.0); head.rotation.x += 0.07 * gb * groove; head.rotation.z += 0.04 * Math.sin(t * Math.PI * 2) * groove; body.position.y += 0.05 * Math.abs(gb) * groove; neckPivot.rotation.z += 0.03 * Math.sin(t * Math.PI * 2) * groove; opts.lid = Math.max(opts.lid, 0.45 * groove); smirk = 1; }
 if (flick !== 0 && ears[1]) { ears[1].g.rotation.z += ears[1].sd * 0.35 * flick; }
+/* ANIM-PATCH */ var yawn = idleOk ? smooth(12.5, 13.3, c31) * (1 - smooth(14.2, 15, c31)) : 0;
+var sniffW = idleOk ? smooth(19.5, 19.8, c31) * (1 - smooth(20.7, 21, c31)) : 0; head.userData.sniff = sniffW > 0 ? sniffW * (0.5 + 0.5 * Math.abs(Math.sin(t * 14))) : 0;
+var roam = idleOk ? smooth(28, 28.4, c31) * (1 - smooth(30.1, 30.5, c31)) : 0;
+if (yawn > 0) { open = lerp(open, 1.05, yawn); smirk = lerp(smirk, 0.2, yawn); opts.lid = Math.max(opts.lid, 0.85 * yawn); opts.browL = lerp(opts.browL, 1.25, yawn); opts.browR = lerp(opts.browR, 1.1, yawn); head.rotation.x -= 0.22 * yawn; neckPivot.rotation.x -= 0.06 * yawn; ears.forEach(function (e) { e.g.rotation.z += e.sd * 0.25 * yawn; }); }
+if (sniffW > 0) { head.rotation.x -= 0.1 * sniffW; head.rotation.x += 0.025 * Math.sin(t * 14) * sniffW; opts.lid = Math.max(opts.lid, 0.35 * sniffW); opts.lookY = lerp(opts.lookY != null ? opts.lookY : 0.2, 0.36, sniffW); }
+if (roam > 0) { var rp = (c31 - 28) / 2.5, rl = rp < 0.45 ? -0.9 : rp < 0.8 ? 0.9 : 0; opts.look = lerp(opts.look, rl, roam); head.rotation.y += 0.22 * rl * roam; opts.browL = lerp(opts.browL, 1.05, roam); }
 if (peek > 0) { opts.browL = lerp(opts.browL, 1.35, peek); opts.browR = lerp(opts.browR, 1.15, peek); opts.look = lerp(opts.look, -yaw * 0.55, peek); opts.lookY = lerp(0.2, 0.32, peek); head.rotation.x += 0.16 * peek; smirk = lerp(smirk, 0.6, peek); }
 FROWN += ((mood === 'sur' ? 1 : 0) - FROWN) * 0.2;
 MHW += (mw - MHW) * 0.4;
@@ -4587,7 +4593,7 @@ if (state.full && !LADY) { var wk2 = state.walk || 0; rArmPivot.visible = false;
 fizz.forEach(function (b) { var ph = (t * 0.8 + b.ph) % 1; b.m.visible = cheers > 0.05 || (t % 7) < 2.5; b.m.position.set(b.x + 0.05 * Math.sin(t * 6 + b.ph * 9), 0.75 + ph * 1.1, b.z); b.m.scale.setScalar(1 - ph * 0.6); });
 var flick = (c > 2.4 && c < 2.7) ? Math.sin((c - 2.4) / 0.3 * Math.PI * 2) : 0;
 ears[1].g.rotation.x = 0.2 + 0.35 * flick;
-nostrils.forEach(function (n) { n.scale.set(0.09 * (1 + 0.25 * mouthOpen), 0.16 * (1 + 0.15 * mouthOpen), 0.05); });
+nostrils.forEach(function (n) { var sf = 1 + 0.45 * (head.userData.sniff || 0); n.scale.set(0.09 * (1 + 0.25 * mouthOpen) * sf, 0.16 * (1 + 0.15 * mouthOpen) * sf, 0.05); });
 bellPivot.rotation.z = 0.1 * Math.sin(t * Math.PI * 2 / per + 1.9) - rig.rotation.z * 1.5; bellPivot.rotation.x = 0.06 * Math.sin(t * 2.3) + 0.2 * nod + (mood === 'ler' ? 0.12 * Math.sin(t * 15) : 0);
 pullPivot.rotation.z = 0.25 * Math.sin(t * Math.PI * 2 / per + 0.9) - rig.rotation.z * 2; medal.rotation.z = 0.06 * Math.sin(t * Math.PI * 2 / per + 1.2);
 if (kon) {
@@ -9996,7 +10002,7 @@ async function rfRound(n, total, isKon) {
 var RF = H.rf = { id: 'rf' + n + Math.random().toString(36).slice(2, 6), go: false, taps: {}, c: Math.floor(Math.random() * 4), kon: isKon };
 var s = $('s-who');
 if (n === 1) {
-phase('show'); await wipe('Elgreflekser', 'Se på TV-en!');
+phase('show'); if (kinoOk()) { await kinoLights(); } else { await wipe('Elgreflekser', 'Se på TV-en!'); }
 s.className = 'scr rfscr'; show('s-who');
 var st = $('wStage'); st.textContent = ''; H.rfFigs = {};
 var N = H.players.length, span = 860, AV = N <= 5 ? 124 : 90, step = Math.min(AV + 50, span / N), x0 = (span - step * (N - 1)) / 2;
@@ -10840,7 +10846,7 @@ var lots = shuffle(D.items.filter(function (it) { return it.s && it.s.length && 
 if (lots.length < 2) { say('For få skatter. Auksjonen er avlyst.', 'sjokk'); await wait(3000); await scores('Sluttstilling'); await endScreen(); return; }
 var A = H.ak = { cash: {}, lots: lots, cur: null };
 H.players.forEach(function (p) { A.cash[p.k] = 1000; p.s = 1000; });
-for (var i = 0; i < lots.length; i++) { await aukLot(lots[i], i + 1, lots.length); }
+if (kinoOk()) { await kinoGallery(lots); } for (var i = 0; i < lots.length; i++) { await aukLot(lots[i], i + 1, lots.length); }
 await aukAppraise(lots);
 H.ak = null;
 await scores('Sluttstilling');
@@ -11544,6 +11550,43 @@ async function kinoFinale(label, sub) {
   try { await wait(2900); w.classList.add('out'); await wait(380); } finally { setTimeout(function () { if (w.parentNode) { w.remove(); } }, 600); }
 }
 window.kinoFinale = kinoFinale;
+
+// ---- Auksjon: vernissasje. Kamera glir langs galleriveggen med de ekte tegningene, lyskasterne slås på én etter én ----
+async function kinoGallery(lots) {
+  var w = kqWrap('kqgal', 'kqg'); var list = (lots || []).slice(0, 6); if (!list.length) { w.remove(); return; }
+  var wall = kqE(w, 'kqgwall'); var row = kqE(wall, 'kqgrow');
+  list.forEach(function (it, i) {
+    var f = kqE(row, 'kqgf'); f.style.setProperty('--i', i);
+    var bm = kqE(f, 'kqgbeam'); later(500 + i * 380, function () { bm.classList.add('on'); });
+    var fr = kqE(f, 'kqgframe'); var cv = document.createElement('canvas'); cv.width = 400; cv.height = 400; fr.appendChild(cv);
+    try { var ctx = cv.getContext('2d'); ctx.fillStyle = '#FFFDF6'; ctx.fillRect(0, 0, 400, 400); paintStrokes(ctx, it.s, 400, 1); } catch (e) {}
+    kqE(f, 'kqgplate', 'Nr. ' + (i + 1));
+  });
+  var rope = kqE(w, 'kqgrope'); kqE(rope, 'kqgpost l'); kqE(rope, 'kqgpost r'); kqE(rope, 'kqgcord');
+  var tx = kqE(w, 'kqgtx'); kqE(tx, 'kqgk', 'Vernissasje'); var b = kqE(tx, 'kqgb'); kqLetters(b, 'Kveldens skatter', 0.2, 0.035);
+  kqE(w, 'kqvig'); kqE(w, 'kqbar t'); kqE(w, 'kqbar b');
+  w.style.setProperty('--pan', Math.max(0, list.length * 300 - 1100) + 'px');
+  void w.offsetWidth; w.classList.add('go');
+  try { SFX.play('whoosh'); } catch (e) {}
+  list.forEach(function (it, i) { later(500 + i * 380, function () { try { SFX.play('clunk'); } catch (e) {} }); });
+  later(500 + list.length * 380 + 150, function () { try { SFX.play('gavel'); SFX.play('sting'); } catch (e) {} });
+  try { await wait(Math.max(3600, 1400 + list.length * 380 + 1500)); w.classList.add('out'); await wait(400); } finally { setTimeout(function () { if (w.parentNode) { w.remove(); } }, 600); }
+}
+window.kinoGallery = kinoGallery;
+
+// ---- Reflekser: startlys som i Formel 1. Fem røde lys tennes, alle slukker, KJØR! ----
+async function kinoLights() {
+  var w = kqWrap('kqlit', 'kql5'); var g = kqE(w, 'kqlgantry');
+  for (var i = 0; i < 5; i++) { var c = kqE(g, 'kqlcol'); c.style.setProperty('--d', (0.5 + i * 0.42).toFixed(2) + 's'); kqE(c, 'kqllamp'); kqE(c, 'kqllamp'); }
+  kqE(w, 'kqlgo', 'KJØR!'); kqE(w, 'kqlsub', 'Se på TV-en. Trykk riktig, og først.');
+  kqE(w, 'kqvig'); kqE(w, 'kqbar t'); kqE(w, 'kqbar b'); kqE(w, 'kqflash');
+  void w.offsetWidth; w.classList.add('go');
+  for (var k = 0; k < 5; k++) { later(500 + k * 420, function () { try { SFX.play('tick'); } catch (e) {} }); }
+  var out = 500 + 4 * 420 + 900;
+  later(out, function () { if (!w.isConnected) { return; } w.classList.add('lo'); try { SFX.play('bang'); SFX.play('whistle'); } catch (e) {} });
+  try { await wait(out + 1300); w.classList.add('out'); await wait(380); } finally { setTimeout(function () { if (w.parentNode) { w.remove(); } }, 600); }
+}
+window.kinoLights = kinoLights;
 
 function wipe(label, sub, icon) { return cineWrap(wipe0(label, sub, icon)); }
 function wipe0(label, sub, icon) { var nwp = newWipe(label, sub, icon); if (nwp) { return nwp; } if (vcRandomOk(label)) { return vibeCheck({ random: true }).then(function () { return wipe(label, sub, icon); }); } if (label && icon !== false && !H.konWiped && H.phase !== 'lobby' && Math.random() < 0.16 && !/^(Duell!|Pallen|Poengtavla)$/.test(label)) { H.konWiped = 1; later(60000, function () { H.konWiped = 0; }); return konWipe(label, sub); }  if (label && H.game === 'dilem' && /^(Dilemma \d|Siste dilemma)/.test(label)) { return dmWipe(label, sub); } if (label && H.game === 'tid' && /^Kort \d/.test(label)) { return calWipe(label, sub); } if (label && H.game === 'bloff' && /^Kule \d/.test(label)) { return ballWipe(label, sub); } if (label && H.game === 'auk' && /^Skatt nr/.test(label)) { return aukWipe(label, sub); } if (label && H.game === 'hvem' && /^Spørsmål \d/.test(label)) { return spotWipe(label, sub); } if (label === 'Duell!') { return vsWipe(label, sub); } if (label && H.game === 'staf' && /^Stafett \d/.test(label)) { return batonWipe(label, sub); } if (label && H.game === 'skrev' && /^Runde \d/.test(label)) { return envWipe(label, sub); } if (label && H.game === 'quiz' && /^Spørsmål \d/.test(label)) { return flipWipe(label, sub); } if (label && H.game === 'spion' && /^Runde \d/.test(label)) { return spyWipe(label, sub); } if (label && H.game === 'est' && /^(Tall \d|Siste tall)/.test(label)) { return gaugeWipe(label.replace('!', ''), sub); } if (label && kinoOk() && (/^Siste kule/.test(label) || sub === 'Siste spørsmål')) { return kinoFinale(label, sub); } if (label && (/^Siste kule/.test(label) || sub === 'Siste spørsmål')) { return curtain(label.replace('!', ''), sub).then(function () { later(300, curtainOpen); return wait(500); }); } if (label && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) { return slashWipe(label, sub); } var w = $('wipe'); w.querySelector('b').textContent = label || ''; w.querySelector('small').textContent = sub || ''; w.querySelector('.wic').innerHTML = label && icon !== false ? (GICON[H.game] || '') : ''; w.classList.remove('go', 'lab'); void w.offsetWidth; w.classList.add('go'); if (label) { w.classList.add('lab'); } SFX.play('whoosh'); if (label) { setTimeout(function () { SFX.play('sting'); }, T(300)); } return wait(label ? 1150 : 470); }
@@ -12606,4 +12649,42 @@ body.srcineOn #fsBtn{opacity:0;pointer-events:none;transition:opacity .4s}
 .kqf.hit .kqflash{animation:kqFlash .35s ease-out 1}
 .kqd.hit .kqflash{animation:kqFlashS .3s ease-out 1}
 @keyframes kqFlashS{0%{opacity:.28}100%{opacity:0}}
+/* ===== Auksjon: vernissasje ===== */
+.kq.kqg{background:#14080c}
+.kqg .kqgwall{inset:0;background:repeating-linear-gradient(90deg,#4a1420 0 46px,#541824 46px 92px);perspective:1200px}
+.kqg .kqgrow{left:120px;top:150px;display:flex;gap:80px;transform:translateX(0)}
+.kqg.go .kqgrow{animation:kqPan 4.2s cubic-bezier(.4,0,.3,1) forwards}
+@keyframes kqPan{from{transform:translateX(60px)}to{transform:translateX(calc(var(--pan) * -1))}}
+.kqg .kqgf{position:relative!important;width:220px;height:330px}
+.kqg .kqgbeam{left:-40px;top:-150px;width:300px;height:470px;background:linear-gradient(180deg,rgba(255,240,200,.05),rgba(255,240,200,.32));clip-path:polygon(42% 0,58% 0,100% 100%,0 100%);opacity:0}
+.kqg .kqgbeam.on{opacity:1}
+.kqg .kqgframe{left:0;top:20px;width:220px;height:220px;border:16px solid #D9A93E;box-shadow:inset 0 0 0 4px #8a6420,0 20px 40px rgba(0,0,0,.6);background:#FFFDF6;transform:rotate(calc((var(--i) - 2) * 1deg))}
+.kqg .kqgframe:after{content:'';position:absolute;inset:0;background:#000;opacity:.68}
+.kqg.go .kqgframe:after{animation:kqLit .2s steps(1) calc(.5s + var(--i) * .38s) forwards}
+@keyframes kqLit{to{opacity:0}}
+.kqg .kqgframe canvas{width:100%;height:100%;display:block}
+.kqg .kqgplate{left:60px;top:262px;width:100px;padding:4px 0;text-align:center;background:#C9A24A;color:#2a1a08;border-radius:4px;font:800 18px var(--display)}
+.kqg .kqgrope{left:0;right:0;bottom:70px;height:160px}
+.kqg .kqgpost{bottom:0;width:26px;height:150px;background:linear-gradient(90deg,#b8902e,#f2d27a,#b8902e);border-radius:13px 13px 4px 4px}
+.kqg .kqgpost.l{left:120px}.kqg .kqgpost.r{right:120px}
+.kqg .kqgcord{left:140px;right:140px;bottom:60px;height:70px;border-bottom:16px solid #9a1626;border-radius:0 0 50% 50%}
+.kqg .kqgtx{left:0;right:0;top:500px;text-align:center;z-index:3}
+.kqg .kqgk{position:relative;display:inline-block;padding:6px 20px;border-radius:999px;background:#B6F07A;color:#120d22;font:800 26px var(--display);text-transform:uppercase;letter-spacing:.14em;opacity:0}
+.kqg.go .kqgk{animation:kqTag .35s ease-out .3s forwards}
+.kqg .kqgb{position:relative;margin-top:6px;font:800 74px/1 var(--display);color:#F6F1E7;text-shadow:0 5px 0 rgba(0,0,0,.5)}
+.kqg .kqgb span{display:inline-block;opacity:0;transform:translateY(30px)}
+.kqg.go .kqgb span{animation:kqLet .4s cubic-bezier(.2,1.5,.4,1) forwards}
+/* ===== Reflekser: startlys ===== */
+.kq.kql5{background:radial-gradient(ellipse 70% 60% at 50% 40%,#1a1f24 0%,#07090b 80%)}
+.kql5 .kqlgantry{left:240px;right:240px;top:150px;height:250px;background:#15181c;border-radius:20px;border:8px solid #2a2f35;display:flex;justify-content:space-around;align-items:center;padding:0 20px}
+.kql5 .kqlcol{position:relative!important;width:110px;height:210px;background:#0a0c0e;border-radius:16px;display:flex;flex-direction:column;justify-content:space-around;align-items:center}
+.kql5 .kqllamp{position:relative!important;width:76px;height:76px;border-radius:50%;background:#3a0d0d;box-shadow:inset 0 0 0 5px #1a0505}
+.kql5 .kqllamp:after{content:'';position:absolute;inset:-18px;border-radius:50%;background:radial-gradient(circle,#ff5a4a 0 40%,rgba(255,60,40,.45) 42%,transparent 70%);opacity:0}
+.kql5.go .kqllamp:after{animation:kqBulb .1s steps(1) var(--d) forwards}
+.kql5.lo .kqllamp:after{animation:none;opacity:0}
+.kql5 .kqlgo{left:0;right:0;top:420px;text-align:center;font:800 170px/1 var(--display);color:#4FE0A0;opacity:0;transform:scale(.3)}
+.kql5.lo .kqlgo{animation:kqFinLet .35s cubic-bezier(.2,1.7,.4,1) forwards}
+.kql5 .kqlsub{left:0;right:0;top:600px;text-align:center;font:800 28px var(--display);color:#F6F1E7;opacity:0}
+.kql5.lo .kqlsub{animation:kqTag .35s ease-out .3s forwards}
+.kql5.lo .kqflash{animation:kqFlashS .3s ease-out 1}
 </style>
