@@ -4321,7 +4321,33 @@ c.multiplyScalar(0.92 + 0.14 * (noise(x * 2, y * 2, z * 2) * 0.5 + 0.5)); cl.pus
 }
 g.setAttribute('color', new THREE.Float32BufferAttribute(cl, 3)); g.computeVertexNormals();
 var m = phys(0xffffff, { vertexColors: true, roughness: 0.9, sheen: 0.6, sheenRoughness: 0.45, sheenColor: new THREE.Color(LADY === 1 ? 0x8a6040 : 0x6a4a34), bumpMap: furTex, bumpScale: 0.06, envMapIntensity: 0.3 });
-var lt = new THREE.Mesh(g, m); lt.position.copy(torso.position); body.add(lt); torso.visible = false; if (typeof swHem !== 'undefined') { swHem.visible = false; }
+var lt = new THREE.Mesh(g, m); lt.position.copy(torso.position); body.add(lt); torso.visible = false;
+// DAMER-PATCH: julekjole i fløyel fra brystet og ned
+(function () {
+var top = -1.45, dp = fp.filter(function (q) { return q[1] < top; }); dp.unshift([lerp(2.95, 3.15, (top + 0.95) / -0.85), top]);
+var dpts = []; for (var i = dp.length - 1; i >= 0; i--) { dpts.push(new THREE.Vector2(dp[i][0], dp[i][1])); }
+var dcv = new THREE.SplineCurve(dpts), dd = []; for (i = 0; i <= 70; i++) { dd.push(dcv.getPoint(i / 70)); }
+var dg = new THREE.LatheGeometry(dd, 120, Math.PI, Math.PI * 2), DP = dg.attributes.position, dcl = [];
+var dc0 = new THREE.Color(LADY === 1 ? 0x5e0c22 : 0x0c4f57), dc1 = new THREE.Color(LADY === 1 ? 0x96203f : 0x1d8a8a);
+for (var j = 0; j < DP.count; j++) {
+var x = DP.getX(j), y = DP.getY(j), z = DP.getZ(j), an = Math.atan2(x, z), r = Math.hypot(x, z) || 1;
+var bump = 0.22 * gauss(an, 0, 0.75) * gauss(y, -2.2, 0.95);
+var flare = 1 + 0.16 * smooth(-4.6, -9, y) + 0.05 * Math.sin(an * 7) * smooth(-6, -9, y);
+var rr = (r + bump + 0.09) * flare / r; DP.setXYZ(j, x * rr, y, z * rr * 0.7);
+var rib = 0.5 + 0.5 * Math.sin(an * 46);
+var c = dc0.clone().lerp(dc1, 0.35 * gauss(an, 0, 0.9) * gauss(y, -2.6, 1.4) + 0.12 * rib); c.multiplyScalar(0.9 + 0.1 * rib); dcl.push(c.r, c.g, c.b);
+}
+dg.setAttribute('color', new THREE.Float32BufferAttribute(dcl, 3)); dg.computeVertexNormals();
+var dm = phys(0xffffff, { vertexColors: true, roughness: 0.55, sheen: 1, sheenRoughness: 0.35, sheenColor: new THREE.Color(LADY === 1 ? 0xe86a86 : 0x8ff0e6), envMapIntensity: 0.45 });
+var dress = new THREE.Mesh(dg, dm); dress.position.copy(torso.position); dress.castShadow = true; body.add(dress);
+// kant øverst: en rund list som følger kjolekanten
+var tr = dd[0].x + 0.09 + 0.22 * 0, trim = new THREE.Mesh(new THREE.TorusGeometry(1, 0.07, 10, 120), phys(LADY === 1 ? 0xffc65a : 0xdfe6f0, { roughness: 0.3, metalness: 0.85, envMapIntensity: 1 }));
+trim.rotation.x = Math.PI / 2; trim.scale.set(tr * 1.01, tr * 0.7 * 1.01 + 0.06, 1); trim.position.copy(torso.position); trim.position.y += top; body.add(trim);
+// liten brosje midt foran
+var br = new THREE.Mesh(new THREE.IcosahedronGeometry(0.17, 1), new THREE.MeshPhysicalMaterial({ color: LADY === 1 ? 0xffd166 : 0xbff5ff, roughness: 0.05, metalness: 0.3, clearcoat: 1, emissive: LADY === 1 ? 0x3a2000 : 0x0a3040 }));
+br.position.copy(torso.position); br.position.y += top - 0.05; br.position.z += tr * 0.7 + 0.22; body.add(br);
+})();
+ if (typeof swHem !== 'undefined') { swHem.visible = false; }
 // fluffy cream tufts where the bib meets the neck
 for (var q = 0; q < 0; q++) { var qa = (q / 10 - 0.5) * 1.5, qx = Math.sin(qa) * 1.25, qy = -0.85 - 0.25 * Math.cos(qa * 2);
 var tf = new THREE.Mesh(new THREE.ConeGeometry(0.22, 0.75, 8), phys(cB.getHex(), { roughness: 0.9, sheen: 1, sheenColor: new THREE.Color(0xffffff), bumpMap: furTex, bumpScale: 0.05 }));
