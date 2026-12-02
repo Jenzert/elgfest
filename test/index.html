@@ -89,7 +89,7 @@
       }
       var api = {
         name: name,
-        emit: function (type, data) { var m = { t: 'e', type: type, data: data }; if (type === 'state') { last.state = m; } conns.forEach(function (c) { send(c, m); }); return Promise.resolve(); },
+        emit: function (type, data) { var m = { t: 'e', type: type, data: data }; if (type === 'state') { last.state = m; } conns.forEach(function (c) { send(c, m); }); if (type === 'state' && data && data.ph === 'lobby' && Object.keys(peers).length) { var pn = data.pl ? data.pl.length : 0; if (pn < Object.keys(peers).length) { setTimeout(function () { ev.fire('peers', { peers: list() }); }, 0); } } return Promise.resolve(); },
         on: function (t, f) { return ev.on('e:' + t, f); },
         onPeers: function (f) { return ev.on('peers', f); },
         peers: list,
@@ -3005,214 +3005,6 @@ background:linear-gradient(90deg,transparent 172px,#FFD166 172px 232px,transpare
 .giftw.open .jgrays{opacity:1;transform:scale(1)}
 .jggbody:before{content:"";position:absolute;left:8px;right:8px;top:-4px;height:26px;border-radius:8px 8px 40% 40%;background:radial-gradient(ellipse at 50% 0,#0d0817,#1A1430 70%);opacity:0;transition:opacity .2s .1s}
 .giftw.open .jggbody:before{opacity:1}
-/* ===== Skogsrådet: én natt (02.12.2026) ===== */
-#s-raad .nsky{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;border-radius:inherit}
-#s-raad .nsky::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#3d6aa8 0%,#7fb0d9 45%,#f2c98a 100%);opacity:.0;transition:opacity 2.4s}
-#s-raad .nsky::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#05061a 0%,#111a46 55%,#1d2a5e 100%);opacity:0;transition:opacity 2.4s}
-#s-raad .nsky.night::after{opacity:.92}
-#s-raad .nsky.dawn::before{opacity:.55;transition:opacity 1.2s}
-#s-raad .nsun,#s-raad .nmoon,#s-raad .nstars,#s-raad .ntrees,#s-raad .neyes,#s-raad .nfog{position:absolute;z-index:1}
-#s-raad .nmoon{right:150px;top:60px;width:110px;height:110px;border-radius:50%;background:radial-gradient(circle at 38% 38%,#fffbe8,#f4e6b0 55%,#d9c27a);box-shadow:0 0 60px 20px rgba(255,240,190,.35),0 0 160px 60px rgba(160,170,255,.18);transform:translateY(420px);opacity:0;transition:transform 3s cubic-bezier(.2,.7,.2,1),opacity 1.5s}
-#s-raad .night .nmoon{transform:none;opacity:1}
-#s-raad .nmoon::after{content:"";position:absolute;left:24%;top:30%;width:18%;height:18%;border-radius:50%;background:rgba(170,150,90,.35);box-shadow:30px 22px 0 -4px rgba(170,150,90,.3),8px 40px 0 -6px rgba(170,150,90,.25)}
-#s-raad .nsun{left:50%;top:520px;width:200px;height:200px;margin-left:-100px;border-radius:50%;background:radial-gradient(circle,#fff6c9,#ffc85a 55%,rgba(255,150,60,0) 72%);opacity:0;transition:none}
-#s-raad .dawn .nsun{animation:srSun 3.2s cubic-bezier(.2,.7,.2,1) both}
-@keyframes srSun{0%{opacity:0;transform:translateY(180px) scale(.8)}40%{opacity:1}100%{opacity:0;transform:translateY(-260px) scale(1.4)}}
-#s-raad .nstars{inset:0;opacity:0;transition:opacity 2s;background-image:radial-gradient(1.6px 1.6px at 8% 12%,#fff,transparent),radial-gradient(1.2px 1.2px at 22% 30%,#fff,transparent),radial-gradient(2px 2px at 35% 8%,#fff,transparent),radial-gradient(1.4px 1.4px at 48% 22%,#fff,transparent),radial-gradient(1.8px 1.8px at 61% 6%,#fff,transparent),radial-gradient(1.2px 1.2px at 70% 34%,#fff,transparent),radial-gradient(1.6px 1.6px at 83% 18%,#fff,transparent),radial-gradient(1.2px 1.2px at 93% 40%,#fff,transparent),radial-gradient(1.4px 1.4px at 14% 44%,#fff,transparent),radial-gradient(1.2px 1.2px at 56% 44%,#fff,transparent),radial-gradient(1.8px 1.8px at 28% 52%,#fff,transparent),radial-gradient(1.2px 1.2px at 76% 52%,#fff,transparent);animation:srTw 3s ease-in-out infinite alternate}
-#s-raad .night .nstars{opacity:1}
-@keyframes srTw{to{filter:brightness(.6)}}
-#s-raad .ntrees{left:-20px;right:-20px;bottom:0;height:300px;opacity:.0;transition:opacity 2s;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300' preserveAspectRatio='none'%3E%3Cg fill='%23060a20'%3E%3Cpath d='M20 300 L50 120 L80 300Z M70 300 L110 60 L150 300Z M140 300 L165 150 L190 300Z M300 300 L330 90 L360 300Z M350 300 L380 140 L410 300Z M250 300 L270 170 L290 300Z M-10 300 L10 170 L30 300Z'/%3E%3C/g%3E%3C/svg%3E") bottom/100% 100% no-repeat}
-#s-raad .night .ntrees{opacity:.9}
-#s-raad .neyes{inset:0;opacity:0;transition:opacity .6s}
-#s-raad .neyes.on{opacity:1}
-#s-raad .neyes::before,#s-raad .neyes::after{content:"";position:absolute;width:12px;height:7px;border-radius:50%;background:#ff5a3c;box-shadow:22px 0 0 #ff5a3c,0 0 16px 4px rgba(255,80,40,.7),22px 0 16px 4px rgba(255,80,40,.7);animation:srBlink 2.2s infinite}
-#s-raad .neyes::before{left:150px;top:560px}
-#s-raad .neyes::after{right:170px;top:540px;animation-delay:-.9s}
-@keyframes srBlink{0%,44%,52%,100%{transform:scaleY(1)}48%{transform:scaleY(.1)}}
-#s-raad .nfog{left:-10%;right:-10%;bottom:0;height:260px;background:radial-gradient(ellipse at 30% 100%,rgba(200,210,255,.22),transparent 60%),radial-gradient(ellipse at 75% 100%,rgba(200,210,255,.18),transparent 60%);opacity:0;transition:opacity 2s;animation:srFog 14s ease-in-out infinite alternate}
-#s-raad .night .nfog{opacity:1}
-@keyframes srFog{to{transform:translateX(6%)}}
-#s-raad .nraven{position:absolute;z-index:2;top:110px;left:-80px;font-size:56px;filter:drop-shadow(0 0 10px rgba(255,255,255,.3));animation:srRaven 3.6s linear forwards}
-@keyframes srRaven{0%{transform:translate(0,40px) scaleX(-1)}50%{transform:translate(700px,-20px) scaleX(-1)}100%{transform:translate(1450px,30px) scaleX(-1)}}
-#s-raad .nzz{position:absolute;z-index:2;left:820px;top:430px;font:900 34px var(--display);color:#b9c4ff;letter-spacing:.2em;animation:srZz 3.4s ease-out forwards}
-@keyframes srZz{0%{opacity:0;transform:translateY(20px)}20%{opacity:1}100%{opacity:0;transform:translate(60px,-90px) rotate(-12deg)}}
-#s-raad .rbar,#s-raad .rrow,#s-raad .nmoss{z-index:2}
-#s-raad.srnight .rbar p{color:#dfe4ff}
-#s-raad.srnight .fig .fa{filter:brightness(.55) saturate(.6);transition:filter 2s}
-#s-raad.srnight .fig .fn{opacity:.7}
-#s-raad .fig .fa{transition:filter 1.5s}
-/* mosen med de tre kortene */
-#s-raad .nmoss{position:absolute;left:560px;top:96px;width:420px;height:190px}
-#s-raad .nmound{position:absolute;left:10px;right:10px;bottom:6px;height:70px;border-radius:50% 50% 46% 46%/70% 70% 30% 30%;background:radial-gradient(ellipse at 50% 30%,#6aa84f,#3b6e2a 60%,#24451a);box-shadow:inset 0 -10px 18px rgba(0,0,0,.35),0 14px 24px rgba(0,0,0,.35)}
-#s-raad .nmound::before{content:"";position:absolute;inset:6px 20px auto;height:20px;border-radius:50%;background:repeating-radial-gradient(circle at 20% 50%,rgba(160,220,110,.5) 0 3px,transparent 3px 9px);opacity:.6}
-#s-raad .nmlab{position:absolute;left:0;right:0;bottom:-26px;text-align:center;font-weight:800;font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:var(--cream);opacity:.75}
-#s-raad .srtc.m{position:absolute;left:calc(84px + var(--i) * 92px);transform:rotate(calc((var(--i) - 1) * 7deg))}
-#s-raad .srtc.m{top:calc(8px + (var(--i) - 1) * (var(--i) - 1) * 8px)}
-/* rollekort på TV-en */
-.srtc{width:64px;height:90px;perspective:500px;flex:none}
-.srtc.m{width:74px;height:104px}
-.srtc.hid{visibility:hidden}
-.srtc.land{animation:srLand .35s cubic-bezier(.3,1.6,.5,1)}
-@keyframes srLand{0%{scale:1.2}100%{scale:1}}
-.srti{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.3,1.4,.5,1)}
-.flip>.srti{transform:rotateY(180deg)}
-.srtb,.srtf{position:absolute;inset:0;border-radius:10px;-webkit-backface-visibility:hidden;backface-visibility:hidden;overflow:hidden}
-.srtb{background:radial-gradient(circle at 50% 30%,#3b2f78,#1a1440 70%);border:3px solid #FFD166;box-shadow:0 6px 0 rgba(0,0,0,.35),0 10px 16px rgba(0,0,0,.35)}
-.srtb svg{position:absolute;inset:6%;width:88%;height:88%}
-.srtf{transform:rotateY(180deg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:#F6F1E7;border:3px solid #F6F1E7;box-shadow:0 6px 0 rgba(0,0,0,.35),0 10px 16px rgba(0,0,0,.35);text-align:center}
-.t-ulv .srtf{background:linear-gradient(160deg,#c43d33,#4a1210);border-color:#FF8A7A}
-.t-elg .srtf{background:linear-gradient(160deg,#5fae3a,#1e4a16);border-color:#B5EE80}
-.t-lemen .srtf{background:linear-gradient(160deg,#e0a12a,#6b3f0c);border-color:#FFE08A}
-.r-ravn .srtf{background:linear-gradient(160deg,#5b4a9a,#1a1238);border-color:#FF8A7A}
-.r-bjorn .srtf{background:linear-gradient(160deg,#8a5a2e,#2e1a0b);border-color:#B5EE80}
-.srtf i{font-style:normal;line-height:1}
-.srtc .srtf i{font-size:36px}.srtc.m .srtf i{font-size:40px}
-.srtc .srtf b{font-size:13px;font-weight:900;letter-spacing:.01em;white-space:nowrap}.srtc.m .srtf b{font-size:14px}
-.srfly{position:absolute;z-index:45;width:56px;height:78px;margin:0;border-radius:10px;background:radial-gradient(circle at 50% 30%,#3b2f78,#1a1440 70%);border:3px solid #FFD166;box-shadow:0 10px 20px rgba(0,0,0,.45);transform-origin:0 0;pointer-events:none}
-.srfly svg{position:absolute;inset:6%;width:88%;height:88%}
-#s-raad .fig .col .srtc{margin-bottom:4px}
-#s-raad .fig.dead .srtc{opacity:1}
-#s-raad .fig.dead{opacity:.5}
-/* kino-striper og store titler */
-.srcine{position:absolute;inset:0;z-index:48;pointer-events:none}
-.srcine::before,.srcine::after{content:"";position:absolute;left:0;right:0;height:72px;background:#000;transition:transform .6s cubic-bezier(.5,0,.2,1)}
-.srcine::before{top:0;transform:translateY(-100%)}.srcine::after{bottom:0;transform:translateY(100%)}
-.srcine.on::before,.srcine.on::after{transform:none}
-.srbig{position:absolute;z-index:62;left:0;right:0;top:250px;text-align:center;pointer-events:none;color:#F6F1E7;animation:srBigIn .7s cubic-bezier(.2,1.4,.4,1) both}
-.srbig b{display:block;font:900 110px/1 var(--display);letter-spacing:.02em;text-shadow:0 6px 0 rgba(0,0,0,.35),0 0 40px rgba(0,0,0,.6)}
-.srbig small{display:block;margin-top:12px;font-size:28px;font-weight:800;letter-spacing:.06em;opacity:.92;text-shadow:0 2px 8px rgba(0,0,0,.7)}
-.srbig.night b{color:#dfe4ff;text-shadow:0 0 30px rgba(140,160,255,.8),0 6px 0 rgba(0,0,0,.4)}
-.srbig.day b{color:#FFD166;text-shadow:0 0 40px rgba(255,200,80,.7),0 6px 0 rgba(0,0,0,.3)}
-.srbig.count b{font-size:220px;color:#FF6B5A}
-.srbig.pulse b{animation:srPulse .5s cubic-bezier(.2,1.6,.4,1)}
-@keyframes srPulse{0%{scale:1.6;opacity:.3}100%{scale:1;opacity:1}}
-.srbig.name{top:470px}.srbig.name b{font-size:84px;color:#FFD166}
-.srbig.bear b{color:#e9b27a;font-size:96px}
-.srbig.truth b{font-size:96px}
-.srbig.win{top:200px}.srbig.win b{font-size:100px}
-.srbig.win.t-ulv b{color:#FF8A7A}.srbig.win.t-elg b{color:#B5EE80}.srbig.win.t-lemen b{color:#FFE08A}
-.srbig.out{animation:srBigOut .5s ease-in both}
-@keyframes srBigIn{0%{opacity:0;transform:scale(1.5);filter:blur(10px)}100%{opacity:1;transform:none;filter:none}}
-@keyframes srBigOut{to{opacity:0;transform:scale(.9) translateY(-20px);filter:blur(6px)}}
-/* spotlys når noen jages ut */
-#s-raad.srfocus .fig:not(.srspot){filter:brightness(.35);transition:filter .8s}
-#s-raad .fig.srspot{z-index:5}
-#s-raad .fig.srspot .spot{opacity:1!important;background:radial-gradient(ellipse at 50% 100%,rgba(255,240,190,.9),rgba(255,240,190,0) 70%)!important;transform:scale(1.6)}
-#s-raad .fig.srspot .fa{animation:srShiver .12s linear infinite}
-@keyframes srShiver{0%,100%{translate:0 0}50%{translate:1.5px 0}}
-.srarr{position:absolute;inset:0;width:1280px;height:720px;z-index:40;pointer-events:none;overflow:visible;transition:opacity .6s}
-.srarr.out{opacity:0}
-.srarr path{fill:none;stroke-width:5;stroke-linecap:round;filter:drop-shadow(0 2px 3px rgba(0,0,0,.5));opacity:.9}
-#s-raad .fig .srvc{background:#FF6B5A;color:#fff;font-weight:900;font-size:16px;border-radius:999px;padding:4px 12px;white-space:nowrap;animation:popwob .4s cubic-bezier(.3,1.6,.5,1)}
-/* ===== scenen: elgen bak den som jages ut ===== */
-.srx{position:absolute;inset:0;z-index:50;overflow:hidden;opacity:0;transition:opacity .35s;pointer-events:none}
-.srx.on{opacity:1}.srx.off{opacity:0;transition:opacity .6s}
-.srxbg{position:absolute;inset:-4%;background:radial-gradient(ellipse at 62% 22%,#2c3f7a 0%,#141b3e 45%,#05060f 100%);transform-origin:55% 45%;transition:transform 7s cubic-bezier(.2,.6,.3,1),filter .4s}
-.srx.push .srxbg{transform:scale(1.08)}
-.srxmoon{position:absolute;left:58%;top:8%;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle at 40% 40%,#fffdf0,#efe3b5 60%,#cdb97a);box-shadow:0 0 80px 30px rgba(255,240,200,.35),0 0 220px 90px rgba(150,170,255,.2);filter:blur(.4px)}
-.srxrays{position:absolute;left:30%;top:-10%;width:70%;height:120%;background:conic-gradient(from 200deg at 62% 14%,transparent 0deg,rgba(220,230,255,.12) 8deg,transparent 14deg,rgba(220,230,255,.08) 22deg,transparent 30deg,rgba(220,230,255,.1) 40deg,transparent 48deg);filter:blur(6px);animation:srRays 8s ease-in-out infinite alternate;mix-blend-mode:screen}
-@keyframes srRays{to{opacity:.55;transform:rotate(2deg)}}
-.srxtrees{position:absolute;left:-5%;right:-5%;bottom:0;background-repeat:repeat-x;background-position:bottom}
-.srxtrees.far{height:78%;opacity:.55;filter:blur(2.5px);background-size:420px 100%;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 500' preserveAspectRatio='none'%3E%3Cg fill='%23111a3a'%3E%3Cpath d='M40 500 L70 120 L100 500Z M120 500 L160 40 L200 500Z M230 500 L255 180 L280 500Z M300 500 L345 70 L390 500Z'/%3E%3C/g%3E%3C/svg%3E")}
-.srxtrees.near{height:100%;filter:blur(1px);background-size:640px 100%;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 720' preserveAspectRatio='none'%3E%3Cg fill='%2304050c'%3E%3Cpath d='M-20 720 L40 60 L100 720Z M520 720 L590 0 L660 720Z M470 720 L500 300 L530 720Z'/%3E%3Crect x='0' y='690' width='640' height='30'/%3E%3C/g%3E%3C/svg%3E")}
-.srxfog{position:absolute;left:-20%;right:-20%;height:240px;bottom:-40px;background:radial-gradient(ellipse at 30% 60%,rgba(190,200,240,.32),transparent 62%),radial-gradient(ellipse at 72% 50%,rgba(190,200,240,.26),transparent 60%);filter:blur(10px);animation:srFogX 9s ease-in-out infinite alternate}
-.srxfog.b{bottom:120px;opacity:.5;animation-duration:13s;animation-direction:alternate-reverse}
-.srxfog.front{z-index:56;bottom:-90px;height:200px;opacity:.7}
-@keyframes srFogX{to{transform:translateX(10%)}}
-.srxcut{position:absolute;inset:0;background:#000;animation:srCut .9s ease-out both}
-@keyframes srCut{0%{opacity:1}60%{opacity:1}100%{opacity:0}}
-.srxhero{position:absolute;z-index:54;left:600px;bottom:66px;width:400px;height:500px;transform-origin:50% 100%;transition:transform 7s cubic-bezier(.2,.6,.3,1)}
-.srx.push .srxhero{transform:scale(1.06)}
-.srxhero>.fav,.srxhero>svg,.srxhero>div:not(.srxshadow):not(.srxstars){position:absolute;left:0;bottom:0}
-.srxhero .srxshadow{position:absolute;left:30px;right:30px;bottom:-6px;height:36px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.7),transparent)}
-.srxhero>*:not(.srxshadow):not(.srxstars){filter:drop-shadow(-8px -4px 0 rgba(170,190,255,.18)) drop-shadow(0 0 24px rgba(120,140,255,.25)) brightness(.92)}
-.srxhero.tremble>*:not(.srxshadow):not(.srxstars){animation:srShiver .1s linear infinite}
-.srxhero .srxlook{transform:rotate(-4deg);transition:transform .5s}
-.srxhero.fall{transition:transform 1s cubic-bezier(.6,0,.9,.4);transform-origin:50% 96%;transform:translate(60px,10px) rotate(76deg)!important}
-.srxstars{position:absolute;left:50%;top:-10px;font-size:54px;animation:srStars 1.6s linear infinite;z-index:2}
-@keyframes srStars{0%{transform:translateX(-50%) rotate(0)}100%{transform:translateX(-50%) rotate(360deg)}}
-.srxvig{position:absolute;inset:0;z-index:57;background:radial-gradient(ellipse at 55% 50%,transparent 40%,rgba(0,0,0,.75) 100%)}
-.srxgrain{position:absolute;inset:-50%;z-index:57;opacity:.13;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");animation:srGrain .5s steps(4) infinite}
-@keyframes srGrain{0%{transform:translate(0,0)}25%{transform:translate(-5%,3%)}50%{transform:translate(4%,-4%)}75%{transform:translate(-2%,5%)}}
-.srxbars i{position:absolute;left:0;right:0;height:78px;background:#000;z-index:59}
-.srxbars i:first-child{top:0}.srxbars i:last-child{bottom:0}
-.srxcap{position:absolute;z-index:60;left:60px;bottom:100px;color:#F6F1E7;text-shadow:0 2px 10px #000;animation:srCap 3.2s ease-out both}
-.srxcap small{display:block;font:700 18px/1 ui-monospace,Menlo,monospace;letter-spacing:.2em;opacity:.8;text-transform:uppercase}
-.srxcap b{display:block;font:900 52px/1.1 var(--display)}
-@keyframes srCap{0%,15%{opacity:0;transform:translateY(10px)}30%,80%{opacity:1;transform:none}100%{opacity:0}}
-.srx.slow .srxbg{filter:saturate(.4) brightness(.85)}
-.srx.slow .srxhero>*:not(.srxshadow){filter:saturate(.5) brightness(.85) drop-shadow(0 0 24px rgba(120,140,255,.25))}
-.srx.flash::after{content:"";position:absolute;inset:0;z-index:61;background:#fff;animation:srFlash .14s ease-out}
-@keyframes srFlash{0%{opacity:1}100%{opacity:.2}}
-.srx.freeze .srxbg,.srx.freeze .srxhero{filter:grayscale(1) contrast(1.4) brightness(1.1)}
-.srx.freeze .srxgrain{opacity:.3}
-.srxpang{position:absolute;z-index:60;left:300px;top:150px;font:900 150px/1 var(--display);color:#FFE27A;-webkit-text-stroke:6px #1b1d24;letter-spacing:.02em;transform:rotate(-8deg);animation:srPang 1.6s cubic-bezier(.2,1.5,.4,1) both;text-shadow:0 10px 0 rgba(0,0,0,.4)}
-@keyframes srPang{0%{opacity:0;transform:rotate(-8deg) scale(2.4)}12%{opacity:1;transform:rotate(-8deg) scale(1)}80%{opacity:1}100%{opacity:0;transform:rotate(-8deg) scale(1.08)}}
-.mflash.big{transform:scale(2.2)}
-.tracer.srxtr{z-index:58;height:5px}
-.msmoke.srxsmoke{z-index:58}
-.hitfx.srxhit{z-index:58;transform:scale(1.6)}
-.pistol.srxgun{z-index:58;filter:drop-shadow(0 6px 10px rgba(0,0,0,.6)) brightness(.9)}
-/* elgen i scenen */
-#stage.srxOn #mooseBox{z-index:52;opacity:0;transition:opacity .2s}
-#stage.srxOn #bubble{z-index:63}
-#stage.srxOn.corner #mooseBox{left:330px;top:60px;transform:scale(1.1)}
-#stage.srxMoose.corner #mooseBox{opacity:1;transform:scale(1.1);transition:opacity 1.4s ease-out,transform 1.8s cubic-bezier(.2,.7,.2,1);filter:brightness(.8) contrast(1.05) drop-shadow(0 0 30px rgba(130,150,255,.35))}
-/* rolle-avsløring */
-.srrev{position:absolute;z-index:60;left:820px;top:150px;width:290px;height:400px;perspective:1200px;animation:srRevIn .6s cubic-bezier(.2,1.4,.4,1) both}
-@keyframes srRevIn{0%{opacity:0;transform:translateY(60px) rotate(-6deg) scale(.7)}100%{opacity:1;transform:rotate(3deg)}}
-.srrev .srtb,.srrev .srtf{border-radius:26px;border-width:7px}
-.srrev .srtf{gap:6px;padding:18px}
-.srrev .srtf small{font-size:20px;font-weight:800;opacity:.9}
-.srrev .srtf i{font-size:130px;filter:drop-shadow(0 10px 16px rgba(0,0,0,.4))}
-.srrev .srtf b{font:900 54px/1 var(--display)}
-.srrev .srtf span{font-size:18px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;opacity:.85}
-.srrev .srti{transition:transform 1s cubic-bezier(.3,1.3,.5,1)}
-.srx.srxlite{background:rgba(5,6,20,.6);backdrop-filter:blur(2px)}
-.srx.srxlite .srrev{left:495px}
-/* bjørnen */
-.srbear{position:absolute;z-index:57;left:0;top:300px;font-size:220px;line-height:1;filter:drop-shadow(0 20px 20px rgba(0,0,0,.5));pointer-events:none}
-.srclaw{position:absolute;z-index:58;width:0;height:0}
-.srclaw i{position:absolute;left:-90px;width:200px;height:12px;border-radius:6px;background:linear-gradient(90deg,transparent,#fff 30%,#fff 70%,transparent);box-shadow:0 0 18px #ffb;transform:rotate(-35deg) scaleX(0);animation:srClaw .35s ease-out forwards}
-.srclaw i:nth-child(1){top:-40px}.srclaw i:nth-child(2){top:0;animation-delay:.05s}.srclaw i:nth-child(3){top:40px;animation-delay:.1s}
-@keyframes srClaw{to{transform:rotate(-35deg) scaleX(1)}}
-@media (prefers-reduced-motion:reduce){.srxgrain,.srxfog,.srxrays,#s-raad .nfog,#s-raad .nstars{animation:none}}
-/* ===== mobilen ===== */
-.ph.srnph{background:radial-gradient(ellipse at 50% 0%,#24306b,#0b0d24 70%)!important}
-.ph.srnph .step{color:#dfe4ff}
-.srpc{width:236px;height:350px;margin:14px auto 6px;perspective:900px;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.srpc .srtb,.srpc .srtf{border-radius:22px;border-width:5px}
-.srpc .srtb svg{inset:10% 14% 22%;width:72%;height:68%}
-.srpc .srtap{position:absolute;left:0;right:0;bottom:22px;text-align:center;color:#FFD166;font-weight:800;font-size:15px;animation:srTapB 1.6s ease-in-out infinite}
-@keyframes srTapB{50%{opacity:.45}}
-.srpc .srtf{padding:14px 16px;gap:4px;justify-content:flex-start}
-.srpc .srtf small{font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;opacity:.85;margin-top:4px}
-.srpc .srtf i{font-size:68px;filter:drop-shadow(0 6px 10px rgba(0,0,0,.35))}
-.srpc .srtf b{font:900 34px/1 var(--display)}
-.srpc .srtf em{font-style:normal;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;background:rgba(0,0,0,.28);padding:3px 10px;border-radius:999px}
-.srpc .srtf p{margin:3px 0 0;font-size:13.5px;line-height:1.28;opacity:.95}
-.srpc .srtf p.srgoal{font-weight:800}
-.srhint{text-align:center;font-size:14px;opacity:.8;margin:8px 12px}
-.srnt{text-align:center;font-size:18px;font-weight:800;margin:10px 8px 12px;color:#F6F1E7}
-.srmoss{display:flex;gap:12px;justify-content:center;margin:10px 0}
-.srmb{position:relative;width:84px;height:118px;border-radius:12px;border:3px solid #FFD166;background:radial-gradient(circle at 50% 30%,#3b2f78,#1a1440 70%);padding:0;box-shadow:0 6px 0 rgba(0,0,0,.35)}
-.srmb svg{position:absolute;inset:8%;width:84%;height:84%}
-.srmb span{position:absolute;left:0;right:0;bottom:-26px;font-weight:900;color:#F6F1E7}
-.srwl{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin:8px 0 14px}
-.srw{display:flex;flex-direction:column;align-items:center;gap:4px;font-weight:800;color:#FF8A7A}
-.srmini{width:150px;margin:12px auto;padding:16px;border-radius:18px;display:flex;flex-direction:column;align-items:center;gap:4px;color:#F6F1E7;border:4px solid #F6F1E7}
-.srmini.t-ulv{background:linear-gradient(160deg,#c43d33,#4a1210)}.srmini.t-elg{background:linear-gradient(160deg,#5fae3a,#1e4a16)}.srmini.t-lemen{background:linear-gradient(160deg,#e0a12a,#6b3f0c)}
-.srmini i{font-style:normal;font-size:60px}.srmini b{font:900 26px var(--display)}.srmini small{opacity:.85}
-.srmemo{margin:8px 10px;padding:10px 14px;border-radius:14px;background:rgba(255,107,90,.18);border:2px solid rgba(255,107,90,.5);font-weight:700;text-align:center}
-.ph .srready{display:block;margin:12px auto}
-div.srready.on{text-align:center;font-weight:800;color:#9BE15D;font-size:18px;margin:12px}
-.ph.srph .pgrid .pbtn{opacity:1}
-#stage.srxFreeze #mooseBox{filter:grayscale(1) contrast(1.4) brightness(1.1)!important;transition:none!important}
-#stage.srxOn #bubble{left:50%!important;top:auto!important;bottom:16px;width:auto;max-width:900px;transform:translateX(-50%)!important;background:none!important;color:#FFE9A8!important;font-size:28px;font-weight:700;text-shadow:0 2px 6px #000;box-shadow:none!important;padding:4px 10px}
-#stage.srxOn #bubble:after{display:none}
-#stage.srxOn #bubble .brest{color:transparent}
-#stage.srxMeasure #mooseBox{opacity:0!important;transition:none!important}
-
 </style>
 
 <div id="tv" class="hide">
@@ -4143,27 +3935,30 @@ var t = new THREE.CanvasTexture(cv); t.wrapS = t.wrapT = THREE.RepeatWrapping; t
 }
 var bt = boneTex();
 boneMat.map = bt; boneMat.bumpMap = bt; boneMat.bumpScale = 0.05; boneMat.roughness = 0.68;
+// GEVIR-PATCH: dypere struktur og en svak glans på slitt bein
+boneMat.bumpScale = 0.14; boneMat.roughness = 0.58; boneMat.clearcoat = 0.22; boneMat.clearcoatRoughness = 0.55; boneMat.envMapIntensity = 0.2; boneMat.sheen = 0.25;
 var pts = [[118, 106], [96, 98], [74, 98], [52, 97], [32, 93], [16, 84], [6, 70], [16, 67], [5, 54], [18, 52], [9, 37], [24, 40], [20, 23], [34, 32], [37, 15], [48, 28], [56, 11], [62, 28], [73, 14], [76, 33], [89, 23], [88, 45], [97, 42], [100, 62], [110, 84], [126, 96]];
 var cv3 = new THREE.CatmullRomCurve3(pts.map(function (p) { return new THREE.Vector3((p[0] - 118) / 34, -(p[1] - 104) / 34, 0); }), true, 'centripetal', 0.5);
 var ash = new THREE.Shape(cv3.getPoints(260).map(function (v) { return new THREE.Vector2(v.x, v.y); }));
 var ag = refine(new THREE.ExtrudeGeometry(ash, { depth: 0.12, bevelEnabled: true, bevelSize: 0.1, bevelThickness: 0.12, bevelSegments: 6, steps: 1, curveSegments: 4 }), 0.1);
 var ap = ag.attributes.position, acols = [];
-var cBase = new THREE.Color(0x3a2616), cMidA = new THREE.Color(0x7d5c3a), cTip = new THREE.Color(0xe0cba0);
+var cBase = new THREE.Color(0x35220f), cMidA = new THREE.Color(0x6f4f30), cTip = new THREE.Color(0xe8d6b0);
 for (var a2 = 0; a2 < ap.count; a2++) {
 var ax = ap.getX(a2), ay = ap.getY(a2), az = ap.getZ(a2) - 0.06;
 var r = Math.sqrt(ax * ax + ay * ay);
 var thick = 1 - 0.5 * smooth(0.4, 3.2, r);
 var lump = 0.05 * noise(ax * 1.7, ay * 1.7, 0.3) + 0.025 * noise(ax * 4.1, ay * 3.3, 1.7);
-var zz = az * thick * (1 + 2.5 * lump) + 0.17 * r * r * 0.5 + 0.22 * smooth(2.3, 3.5, r) + 0.06 * ax * ay * 0.3;
+var groove = Math.sin(Math.atan2(ay, ax) * 16 + r * 2.2 + 3 * lump) * smooth(0.6, 2.4, r);
+var zz = az * thick * 1.65 * (1 + 2.5 * lump) + (az > 0 ? 1 : -1) * 0.022 * groove + 0.17 * r * r * 0.5 + 0.22 * smooth(2.3, 3.5, r) + 0.06 * ax * ay * 0.3;
 ap.setZ(a2, zz);
-var cc = cBase.clone().lerp(cMidA, smooth(0.15, 1.5, r)).lerp(cTip, smooth(2.4, 3.5, r));
-cc.multiplyScalar(0.85 + 0.3 * (lump * 6 + 0.5));
+var cc = cBase.clone().lerp(cMidA, smooth(0.15, 1.3, r)).lerp(cTip, smooth(2.85, 3.75, r));
+cc.multiplyScalar((0.82 + 0.36 * (lump * 6 + 0.5)) * (1 - 0.1 * Math.max(0, -groove)));
 acols.push(cc.r, cc.g, cc.b);
 }
 ag.setAttribute('color', new THREE.Float32BufferAttribute(acols, 3));
 smoothNormals(ag);
 var beamCurve = new THREE.QuadraticBezierCurve3(new THREE.Vector3(0, 0, 0), new THREE.Vector3(0.25, 0.08, 0), new THREE.Vector3(0.42, 0.22, -0.04));
-var beamG = new THREE.TubeGeometry(beamCurve, 12, 0.15, 14);
+var beamG = new THREE.TubeGeometry(beamCurve, 12, 0.19, 16);
 var antlers = [];
 [-1, 1].forEach(function (sd) {
 var ag2 = new THREE.Group(); ag2.position.set(sd * 0.6, 1.62, -0.25); head.add(ag2);
@@ -4259,6 +4054,85 @@ rHang.add(new THREE.Mesh(knitTube(new THREE.CatmullRomCurve3([hW.clone().addScal
 var hHand = new THREE.Group(); hHand.position.copy(hW).addScaledVector(hT, 0.35); hHand.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), hT); rHang.add(hHand);
 var hPalm = new THREE.Mesh(new THREE.SphereGeometry(1, 32, 24), furDark); hPalm.scale.set(0.5, 0.44, 0.52); hHand.add(hPalm);
 [-1, 1].forEach(function (sd) { var tq2 = new THREE.Mesh(toeGeo, hoofMat); tq2.position.set(sd * 0.2, 0.05, 0.25); tq2.rotation.set(0.35, sd * 0.1, 0); hHand.add(tq2); });
+// ---------- ARMER-PATCH: armer som henger på kroppen ----------
+// Ermet er en strikket tube langs en kurve med 5 punkter. I stedet for å bare vri hele den stive armen
+// lerpes kurvepunktene mellom poser (hengende langs kroppen, peke, klem rundt skuldrene), og tuben bygges på nytt
+// bare når posen faktisk endrer seg. Hånda og mansjetten følger enden av kurva.
+var ARMS = (function () {
+var V = THREE.Vector3;
+function rF(t) { return lerp(1.08, 0.6, smooth(0, 1, t)) + 0.13 * gauss(t, 0.5, 0.1) + 0.1 * gauss(t, 0.08, 0.1); }
+// skriver rett inn i de eksisterende bufferne (ingen ny geometri per frame, ca. 1 ms per arm)
+function tubeInto(geo, curve, n, R, rFn) {
+var fr = curve.computeFrenetFrames(n, false), pa = geo.attributes.position.array, na = geo.attributes.normal.array, o = 0, p = new THREE.Vector3();
+for (var i = 0; i <= n; i++) {
+var t = i / n, rr = rFn(t), N = fr.normals[i], B = fr.binormals[i]; curve.getPointAt(t, p);
+for (var k = 0; k <= R; k++) {
+var a = k / R * Math.PI * 2, ca = Math.cos(a), sa = Math.sin(a), wob = 1 + 0.035 * Math.sin(t * 40 + a * 2) * Math.sin(a * 3);
+var nx = ca * N.x + sa * B.x, ny = ca * N.y + sa * B.y, nz = ca * N.z + sa * B.z;
+pa[o] = p.x + rr * wob * nx; pa[o + 1] = p.y + rr * wob * ny; pa[o + 2] = p.z + rr * wob * nz;
+na[o] = nx; na[o + 1] = ny; na[o + 2] = nz; o += 3;
+}
+}
+geo.attributes.position.needsUpdate = true; geo.attributes.normal.needsUpdate = true; geo.computeBoundingSphere();
+}
+function mk(pv, hd, off, ax, rest) {
+var sl = pv.children[0], cf = pv.children[1];
+// samme oppløsning som før, så vi kan skrive rett inn i de gamle bufferne
+var g0 = knitTube(new THREE.CatmullRomCurve3(rest, false, 'centripetal'), 70, rF, 40); sl.geometry.dispose(); sl.geometry = g0;
+// skulderledd: en myk kule der ermet går inn i kroppen, så det ikke ser ut som en løs pølse
+var cap = new THREE.Mesh(new THREE.SphereGeometry(1, 32, 20), sl.material); cap.scale.set(1.12, 1.0, 1.12); cap.position.set(0, 0.05, 0); pv.add(cap);
+return { pv: pv, sl: sl, cf: cf, hd: hd, off: off, ax: ax, rest: rest.map(function (p) { return p.clone(); }), q0: hd.quaternion.clone(), q: new THREE.Quaternion(), key: '', morphed: false, cap: cap };
+}
+var hangR = [new V(0.1, 0.1, 0), new V(-0.55, -1.5, 0.15), new V(-0.75, -3.1, 0.35), new V(-0.7, -4.7, 0.6), new V(-0.55, -5.8, 0.85)];
+var hangL = hangR.map(function (p) { return new V(-p.x, p.y, p.z); });
+var L = mk(armPivot, hand, 0.35, new V(0, 1, 0), armCurve.points);
+var R = mk(rArmPivot, rHand, 0.3, new V(0, 0, 1), rCurve.points);
+// rHang (helkropp) får samme skulderledd
+var capH = new THREE.Mesh(new THREE.SphereGeometry(1, 32, 20), sleeveMat); capH.scale.set(1.12, 1.0, 1.12); capH.position.set(0.05, 0.12, 0); rHang.add(capH);
+function set(A, P) {
+var k = ''; for (var i = 0; i < P.length; i++) { k += P[i].x.toFixed(3) + ',' + P[i].y.toFixed(3) + ',' + P[i].z.toFixed(3) + ';'; }
+if (k === A.key) { return false; } A.key = k;
+var c = new THREE.CatmullRomCurve3(P, false, 'centripetal');
+tubeInto(A.sl.geometry, c, 70, 40, rF);
+var w = c.getPointAt(1), wt = c.getTangentAt(1);
+tubeInto(A.cf.geometry, new THREE.CatmullRomCurve3([w.clone().addScaledVector(wt, -0.35), w.clone().addScaledVector(wt, 0.12)]), 6, 48, function () { return 0.68; });
+A.hd.position.copy(w).addScaledVector(wt, A.off); A.q.setFromUnitVectors(A.ax, wt); return true;
+}
+function mix(a, b, w) { return a.map(function (p, i) { return p.clone().lerp(b[i], w); }); }
+var _a = new V(), _b = new V(), _c = new V();
+// klem: armen går opp over den nærmeste skuldra hennes, bak nakken, og hoven legger seg på den andre skuldra
+function hugPts(A, g) {
+var pv = g.pivots(); pv[0].getWorldPosition(_a); pv[1].getWorldPosition(_b); A.pv.getWorldPosition(_c);
+var near = _a.distanceToSquared(_c) < _b.distanceToSquared(_c) ? _a : _b, far = near === _a ? _b : _a;
+var N = A.pv.worldToLocal(near.clone()), F = A.pv.worldToLocal(far.clone());
+var M = N.clone().lerp(F, 0.5);
+return [new V(0, 0, 0), N.clone().multiplyScalar(0.4).add(new V(0, 1.0, -0.2)), N.clone().add(new V(0, 1.25, -0.35)), M.add(new V(0, 1.55, -1.1)), N.clone().lerp(F, 0.88).add(new V(0, 1.05, -0.35))];
+}
+return {
+frame: function (o) {
+// o: { lady, point, hug, guests, full }
+var Rp, Lp;
+if (o.lady) { L.jw = (L.jw || 0) + ((o.jub ? 1 : 0) - (L.jw || 0)) * 0.12; if (Math.abs(L.jw - (o.jub ? 1 : 0)) < 0.004) { L.jw = o.jub ? 1 : 0; } Rp = hangR; Lp = L.jw > 0 ? mix(hangL, L.rest, smooth(0, 1, L.jw)) : hangL; if (o.jub) { var js = smooth(0, 1, L.jw); armPivot.rotation.x = lerp(-0.05, armPivot.rotation.x, js); armPivot.rotation.z -= 0.25 * (1 - js); } }
+else { Rp = mix(hangR, R.rest, smooth(0, 1, o.point)); Lp = L.rest; }
+if (!o.lady && o.hug > 0.001 && !o.full) {
+var gR = null, gL = null; o.guests.forEach(function (g) { if (g.pivots) { if (g.side < 0) { gR = g; } else { gL = g; } } });
+armG.updateWorldMatrix(true, true);
+var hw = smooth(0, 0.6, o.hug), arc = 2.4 * Math.sin(Math.PI * hw);
+function lift(A, P) { if (arc < 0.001) { return P; } A.pv.getWorldPosition(_c); var U = A.pv.worldToLocal(_c.clone().add(new V(0, 1, 0))); return P.map(function (p, i) { return p.clone().addScaledVector(U, arc * i / 4); }); }
+if (gR) { Rp = lift(R, mix(Rp, hugPts(R, gR), hw)); }
+if (gL) { Lp = lift(L, mix(Lp, hugPts(L, gL), hw)); }
+}
+if (set(R, Rp)) { rHandRest.copy(R.q); }
+set(L, Lp);
+L.morphed = Lp !== L.rest;
+if (L.morphed) { hand.quaternion.copy(L.q); } else if (L.wasMorphed) { hand.quaternion.copy(L.q0); }
+L.wasMorphed = L.morphed;
+// brusboksen forsvinner mykt når elgen legger hoven rundt dama
+if (!o.lady) { var cs = 1.2 * (1 - smooth(0.15, 0.6, o.hug)); can.scale.setScalar(Math.max(0.001, cs)); can.visible = cs > 0.01; }
+},
+L: L, R: R
+};
+})();
 // ---------- Kongla: the pine cone buddy can sit in the antlers or come out of the pocket ----------
 var kon = null, _kv = new THREE.Vector3();
 // Elgen løfter høyre hånd og sikter mot spillerne (state.gun = 1). state.gunKick = performance.now() gir rekyl.
@@ -4276,7 +4150,7 @@ if (!LADY && typeof makeKongle === 'function') { try { kon = makeKongle(THREE); 
 var guests = [];
 if (LADY) {
 antlers.forEach(function (a) { a.visible = false; }); pickPivot.visible = false; can.visible = false; fizz.forEach(function (b) { b.m.visible = false; });
-medal.visible = false; hair.visible = false; rArmPivot.visible = false;
+medal.visible = false; hair.visible = false; rArmPivot.visible = true;
 // no clothes or bling on the ladies: soft fur instead of the sweater, no chain or zip
 chainG.visible = false; zip.visible = false;
 var ladyFur = phys(LADY === 1 ? 0x3c2012 : 0x2a160d, { roughness: 0.92, sheen: 1, sheenRoughness: 0.45, sheenColor: new THREE.Color(LADY === 1 ? 0xb07a50 : 0x8a5a3c), bumpMap: furTex, bumpScale: 0.06, envMapIntensity: 0.3 });
@@ -4298,8 +4172,8 @@ var x = P.getX(j), y = P.getY(j), z = P.getZ(j), an = Math.atan2(x, z), r = Math
 // soft chest curve and a little fluff ridge along the bib edge
 var bib = gauss(an, 0, 0.42 - 0.16 * smooth(-1.5, -6, y)) * smooth(0.3, -0.9, y) * (1 - 0.5 * smooth(-4, -7, y));
 var bump = 0.22 * gauss(an, 0, 0.75) * gauss(y, -2.2, 0.95) + 0.035 * Math.sin(an * 22 + y * 3) * gauss(Math.abs(an), 0.5, 0.2) * smooth(0, -1, y);
-var rr = (r + bump) / r; P.setXYZ(j, x * rr, y, z * rr * 0.62);
-var c = cA.clone().lerp(cD, 0.7 * smooth(0.7, 2.2, Math.abs(an))).lerp(cB, 0.9 * bib);
+var rr = (r + bump) / r; P.setXYZ(j, x * rr, y, z * rr * 0.7);
+var c = cA.clone().lerp(cD, 0.7 * smooth(0.7, 2.2, Math.abs(an))).lerp(cB, 0.62 * bib);
 c.multiplyScalar(0.92 + 0.14 * (noise(x * 2, y * 2, z * 2) * 0.5 + 0.5)); cl.push(c.r, c.g, c.b);
 }
 g.setAttribute('color', new THREE.Float32BufferAttribute(cl, 3)); g.computeVertexNormals();
@@ -4312,6 +4186,23 @@ tf.position.set(qx, qy, 1.0 + 0.35 * Math.cos(qa)); tf.rotation.set(Math.PI - 0.
 })();
 // slimmer, longer neck; a dainty dewlap; no mane spikes
 neck.scale.set(0.74, 1, 0.74); nape.scale.set(0.85, 1.15, 0.9); bellPivot.visible = false; bell.scale.set(0.16, 0.4, 0.18); chestFur.visible = false;
+// REALISME-PATCH: halsen blir bred nede (nakkemuskler inn i skuldrene) og smalner mot hodet
+(function () {
+var prof = [[1.9, -0.6], [1.78, 0.15], [1.6, 0.6], [1.38, 1.05], [1.16, 1.55], [1.02, 2.1], [0.93, 2.7], [0.88, 3.2], [0.7, 3.65]], pts = [];
+var cv = new THREE.SplineCurve(prof.map(function (p) { return new THREE.Vector2(p[0], p[1]); }));
+for (var i = 0; i <= 40; i++) { pts.push(cv.getPoint(i / 40)); }
+var g = new THREE.LatheGeometry(pts, 64), P = g.attributes.position;
+for (var j = 0; j < P.count; j++) { var x = P.getX(j), y = P.getY(j), z = P.getZ(j);
+// strupen litt fram, manken/nakken litt bak og høyere: elgen har en kraftig nakke
+var back = 1 + 0.14 * smooth(0, -1, z / Math.max(0.3, Math.hypot(x, z))) * smooth(1.2, 2.2, y) * (1 - smooth(2.6, 3.4, y));
+// nederst flat som overkroppen, så halsen går inn i brystet uten kant
+var flat = lerp(0.42, 0.78, smooth(0.7, 1.9, y));
+P.setXYZ(j, x, y, z * flat * back + 0.06 * smooth(1.5, 3.4, y)); }
+g.computeVertexNormals();
+var nf = new THREE.Mesh(g, neck.material); nf.position.set(0, 0, -0.22); nf.castShadow = true; neckPivot.add(nf);
+neck.visible = false;
+})();
+
 neckPivot.children.forEach(function (o) { if (o.userData.mane) { o.scale.set(0.7, 0.85, 0.75); o.position.z += -0.4; } });
 // a soft swept fringe of fur on top of her head
 (function () {
@@ -4518,10 +4409,11 @@ rArmPivot.getWorldQuaternion(_pq); _pd.applyQuaternion(_pq.invert());
 _pt.setFromUnitVectors(_pz, _pd); rHand.quaternion.slerp(_pt, point);
 if (state.gun) { var gk = state.gunKick ? Math.max(0, 1 - (performance.now() - state.gunKick) / 320) : 0; rHand.rotateZ(GUN_ROLL * point); rHand.rotateX(-0.9 * gk * gk); } else { rHand.rotateZ(-0.5 * point + 0.12 * Math.sin(t * 9) * point); } rHand.rotateX(-0.08 * Math.max(0, Math.sin(t * 7)) * point);
 }
-if (it >= 0) { armPivot.rotation.z += 1.25 * openA + 0.85 * hugA; armPivot.rotation.x += -0.3 * openA; armPivot.rotation.y += 0.95 * hugA; rArmPivot.rotation.z -= 1.25 * openA + 0.85 * hugA; rArmPivot.rotation.x += -0.3 * openA; rArmPivot.rotation.y -= 0.95 * hugA; }
+if (it >= 0) { var opA = smooth(0, 0.8, it); armPivot.rotation.z += 1.25 * opA; armPivot.rotation.x += -0.3 * opA; rArmPivot.rotation.z -= 1.25 * opA; rArmPivot.rotation.x += -0.3 * opA; var hk = smooth(0.45, 1, hugA); armPivot.rotation.x *= 1 - hk; armPivot.rotation.y *= 1 - hk; armPivot.rotation.z *= 1 - hk; rArmPivot.rotation.x *= 1 - hk; rArmPivot.rotation.y *= 1 - hk; rArmPivot.rotation.z *= 1 - hk; }
 if (LADY) { var lean = state.hug || 0; rig.rotation.z = -OPT.side * 0.1 * lean + 0.02 * Math.sin(t * 1.3); head.rotation.z += -OPT.side * 0.12 * lean; armPivot.rotation.x = -0.05; }
 if (LADY && mood === 'jubel') { armPivot.rotation.x = -1.0 + 0.3 * Math.sin(t * 9); armPivot.rotation.z += 0.25; } if (mood === 'sjokk') { armPivot.rotation.x = 0.22; hand.rotation.z = -0.5; } if (mood === 'ler') { armPivot.rotation.x = -0.12 + 0.05 * Math.sin(t * 8); }
 if (!state.full && !LADY) { rHang.visible = false; rArmPivot.visible = true; }
+ARMS.frame({ lady: LADY, point: ptSm, hug: it >= 0 ? hugA : 0, guests: guests, full: !!state.full, jub: LADY && mood === 'jubel' });
 if (state.full && !LADY) { var wk2 = state.walk || 0; rArmPivot.visible = false; rHang.visible = true; rHang.rotation.x = -0.42 * Math.sin(t * 7.0) * wk2 + 0.03 * Math.sin(t * 1.5); rHang.rotation.z = -0.06; armPivot.rotation.x += -0.12 * Math.sin(t * 7.0) * wk2; }
 fizz.forEach(function (b) { var ph = (t * 0.8 + b.ph) % 1; b.m.visible = cheers > 0.05 || (t % 7) < 2.5; b.m.position.set(b.x + 0.05 * Math.sin(t * 6 + b.ph * 9), 0.75 + ph * 1.1, b.z); b.m.scale.setScalar(1 - ph * 0.6); });
 var flick = (c > 2.4 && c < 2.7) ? Math.sin((c - 2.4) / 0.3 * Math.PI * 2) : 0;
@@ -4546,6 +4438,7 @@ raf = requestAnimationFrame(frame);
 if (!HOST) { raf = requestAnimationFrame(frame); }
 return {
 renderer: renderer, scene: scene, camera: camera, side: OPT.side || 0, tick: frame,
+pivots: function () { return [armPivot, rArmPivot]; },
 addGuest: function (g) { guests.push(g); g.set('vis', false); if (julHat.visible && g.jul) { g.jul(true); } },
 jul: function (on) { julHat.visible = !!on; if (!LADY) { julCan(!!on); hair.visible = !on; } guests.forEach(function (gg) { if (gg.jul) { gg.jul(on); } }); },
 resize: function (w2, h2) { W = w2; H = h2; renderer.setSize(w2, h2, false); camera.aspect = w2 / h2; camera.updateProjectionMatrix(); },
@@ -5377,7 +5270,7 @@ guessOk: 'Men {n} gjettet ordet! Spionen vinner likevel.',
 guessNo: 'Og {n} gjettet feil. Gjengen vinner!'
 };
 // ---------- Skogsrådet ----------
-GAMES.push({ id: 'raad', sh: 'Skogsrådet', name: 'Skogsrådet', tag: 'Én natt. Én avstemning. Én ulv for mye.', who: '4–8 spillere', acc: '#FF6B5A', open: true });
+GAMES.push({ id: 'raad', sh: 'Skogsrådet', name: 'Skogsrådet', tag: 'Hemmelige roller. Finn ulvene før de tar skogen.', who: '4–8 spillere', acc: '#FF6B5A', open: true });
 var RAAD_GOOD = ['Gratis saltstein til alle', 'Fredet blåbærtue', 'Stille-time i skogen', 'Elgfelt ved hver vei', 'Lov om fellesbad i tjernet', 'Mer mose til alle', 'Forbud mot høylytte hogstmaskiner', 'Felles vinterlager', 'Gratis epler fra hagene i bygda', 'Fartsdumper for biler, ikke for elger', 'Ny lekeplass ved bekken', 'Månedlig dansekveld i lysningen', 'Tak over foringsplassen', 'Egen elgfil på riksveien', 'Konglekonkurranse hver høst'];
 var RAAD_BAD = ['Ulvene får nøkkel til fjøset', 'Nattpatrulje ledet av ulver', 'Skilt: «Ingen elg etter mørkets frembrudd»', 'Hyleforbud oppheves', 'Ulvene styrer kartet', 'Saueregisteret blir offentlig', 'Alle stier går forbi ulvehiet', 'Ny skatt: én hjort i måneden', 'Ulvene får fullmakt', 'Ulvene får vakt på alle bruer', 'Alle dyr må ringe på før de går inn i skogen', 'Ulvene lager matplanen', 'Hytta til ulvene flyttes midt i elgstien', 'Ulv som trafikkonstabel', 'Ny regel: Sauer går først'];
 // Skogsrådet: rollene (egne navn for Elgfest)
@@ -5385,11 +5278,11 @@ var SR_ROLES = {
 ulv: { n: 'Ulv', i: '🐺', team: 'ulv', t: 'Ulvelaget', d: 'Om natta ser du hvem de andre ulvene er. Er du alene, får du kikke på ett kort under mosen.', g: 'Ikke bli jaget ut. Lyv så det renner.' },
 ravn: { n: 'Ravnen', i: '🐦‍⬛', team: 'ulv', t: 'Ulvelaget', d: 'Du ser hvem ulvene er. De vet ikke hvem du er.', g: 'Hjelp ulvene å slippe unna. Blir du jaget ut selv, gjør det ingenting.' },
 bjorn: { n: 'Bjørnen', i: '🐻', team: 'elg', t: 'Elgelaget', d: 'Blir du jaget ut, våkner du og river med deg den du stemte på.', g: 'Få jaget ut minst én ulv.' },
-lemen: { n: 'Lemenet', i: '🐹', team: 'lemen', t: 'Alene', d: 'Du er lei av livet i skogen og vil bare ut.', g: 'Du vinner hvis DU blir jaget ut. Vær litt mistenkelig.' },
+lemen: { n: 'Lemenet', i: '🐹', team: 'lemen', t: 'Alene', d: 'Du vil bare ut av skogen. Etter første runde blir du en vanlig elg.', g: 'Du vinner hvis DU blir jaget ut i første runde. Vær litt mistenkelig!' },
 elg: { n: 'Elg', i: '🫎', team: 'elg', t: 'Elgelaget', d: 'Ingen spesialkrefter. Bare sunn fornuft og et stort hode.', g: 'Få jaget ut minst én ulv.' }
 };
 var RAAD_LINES = {
-title: 'Skogsrådet. Én natt. Én avstemning. Noen av dere er ulver, og jeg har med meg pistolen.',
+title: 'Skogsrådet. Noen av dere er ulver. Finn dem før de tar skogen. Og jeg har med meg pistolen.',
 role: 'Rollene deles ut. Se på kortet ditt i hemmelighet. Ikke vis det til naboen.',
 night: ['Natta faller. Alle ser ned i mobilen. Ingen kikker på naboen.', 'Det blir mørkt i skogen. Gjør det mobilen sier, og vær stille.'],
 nWolf: 'Ulvene våkner og ser hverandre i øynene. Nydelig.', nWolf0: 'Ulvene våkner … hvis det finnes noen.',
@@ -5399,6 +5292,8 @@ morning: ['God morgen, skog. Noen her er ulv. Snakk sammen.', 'Sola står opp. O
 day: ['Diskuter! Hvem oppførte seg rart i natt? Trykk «Klar» når dere vil stemme.', 'Snakk høyt. Anklag hverandre. Det er sunt.'],
 nudge: ['Ulvene smiler. Det er aldri et godt tegn.', 'Jeg har ladd pistolen. Bare så dere vet det.', 'Halvveis. Noen har sagt noe veldig mistenkelig. Kanskje.'],
 vote: 'Tre, to, en … pek ut den som skal jages ut!',
+again: ['Runde {n}. Natta faller igjen. Ulvene er sultne.', 'Runde {n}. Skogen sover. Nesten alle.'],
+notSafe: ['Skogen er ikke trygg ennå. Det er fortsatt ulv blant oss.', 'Ulven lever. Vi tar en runde til.'],
 nobody: 'Ingen fikk mer enn én stemme. Ingen jages ut i dag. Jeg legger fra meg pistolen. Skuffet.',
 outSay: ['Skogsrådet har talt. {n} må ut av skogen.', '{n}. Rådet er enig. Nesten.'],
 psst: ['Psst. {n}.', 'Hei, {n}. Snu deg ikke.', '{n}. Ikke ta det personlig.'],
@@ -5406,7 +5301,7 @@ last: ['Siste ord? Nei? Fint.', 'Skogen husker deg.', 'Rådet har talt.'],
 bear: 'Bjørnen våkner! {b} river med seg {v}.',
 reveal: { ulv: 'Det VAR en ulv! Bra jobba, skog.', ravn: '{n} var Ravnen. Ulvenes lille hjelper. Ingen savner deg.', bjorn: '{n} var Bjørnen! Og bjørnen går ikke alene …', lemen: '{n} var Lemenet! Det var akkurat det det ville. Gratulerer?', elg: '{n} var en helt vanlig elg. Uskyldig. Oi.' },
 endBig: { elg: 'Elgene vant!', elg0: 'Elgene vant!', ulv: 'Ulvene vant!', ravn: 'Ravnen vant!', lemen: 'Lemenet vant!', elglem: 'Elgene og lemenet vant!', none: 'Ingen vant' },
-end: { elg: 'Elgene vant! Ulven ble tatt. Ulvene var {w}.', elg0: 'Ingen ulver i skogen i natt, og ingen uskyldige ble jaget ut. Elgene vant!', ulv: 'Ulvene vant! Dere jaget ut feil. Ulvene var {w}.', ravn: 'Ingen ulver i natt, men dere jaget ut en uskyldig. Ravnen ler.', lemen: 'Lemenet fikk viljen sin! Alle andre tapte. Ulvene var {w}.', elglem: 'Ulven ble tatt, og lemenet fikk viljen sin. Begge vinner!', none: 'Ingen vant. Skogen er forvirret. Det er jeg også.' }
+end: { elg: 'Elgene vant! Alle ulvene er ute av skogen. Ulvene var {w}.', elg0: 'Ingen ulver i skogen i natt, og ingen uskyldige ble jaget ut. Elgene vant!', ulv: 'Ulvene vant! De er like mange som dere, eller tiden er ute. Ulvene var {w}.', ravn: 'Ingen ulver i natt, men dere jaget ut en uskyldig. Ravnen ler.', lemen: 'Lemenet ble jaget ut i første runde og fikk viljen sin! Alle andre tapte. Ulvene var {w}.', elglem: 'Ulven ble tatt, og lemenet fikk viljen sin. Begge vinner!', none: 'Ingen vant. Skogen er forvirret. Det er jeg også.' }
 };
 var SR_BACK_SVG = '<svg viewBox="0 0 60 84" aria-hidden="true"><rect x="3" y="3" width="54" height="78" rx="7" fill="none" stroke="#FFD166" stroke-width="2" opacity=".7"/><path d="M30 14 L42 34 H36 L46 50 H38 L48 66 H12 L22 50 H14 L24 34 H18 Z" fill="#FFD166" opacity=".85"/><rect x="27" y="66" width="6" height="8" fill="#FFD166" opacity=".85"/><circle cx="46" cy="14" r="5" fill="#F6F1E7" opacity=".8"/><circle cx="48.5" cy="12.5" r="4.4" fill="#2a1f55"/></svg>';
 // ---------- Tidslinja ----------
@@ -7055,16 +6950,20 @@ function memo() {
 var t = null;
 if (my === 'ulv') { var pk = rd.peek && rd.peek[S.key]; t = mates.length ? 'I natt så du: ' + mates.map(PN).join(' og ') + ' er ulv.' : pk ? 'Du er eneste ulv. Under mosen lå: ' + SR_ROLES[pk.r].n + ' ' + SR_ROLES[pk.r].i + '.' : 'Du er eneste ulv.'; }
 else if (my === 'ravn') { t = wolves.length ? 'I natt så du ulvene: ' + wolves.map(PN).join(' og ') + '.' : 'I natt så du ingen ulver. Begge ligger under mosen!'; }
+if (rd.lt === S.key) { t = 'Du var Lemenet, men du overlevde første runde. Nå er du en vanlig elg 🫎 og vil ha ulvene ut.'; }
 if (t) { ph.appendChild(h('div', 'srmemo', t)); }
 }
 function grid(list, sel, onPick) {
 var g = h('div', 'pgrid'); list.forEach(function (k, n) { var pl = PL(k); if (!pl) { return; } var b = h('button', 'pbtn' + (sel === k ? ' pick' : '')); b.type = 'button'; b.style.animationDelay = (n * 0.05) + 's'; b.appendChild(figEl(pl.a, 'idle', 86, pl.c)); b.appendChild(h('span', null, pl.n)); b.addEventListener('click', function () { onPick(k); }); g.appendChild(b); }); ph.appendChild(g);
 }
-ph = shell(); ph.classList.add('srph'); if (ps.ph === 'rnight') { ph.classList.add('srnph'); }
+ph = shell(); ph.classList.add('srph');
+var AL = rd.al || rd.order;
+if (AL.indexOf(S.key) < 0 && ps.ph !== 'rshow') { centerMsg(ph, '💫', 'Du er ute av skogen', 'Ikke si noe om rollen din! Se på TV-en.'); return; } if (ps.ph === 'rnight') { ph.classList.add('srnph'); }
 if (ps.ph === 'rrole') { ph.appendChild(h('div', 'step', 'Din hemmelige rolle')); ph.appendChild(card(!!S.rdShow, true)); ph.appendChild(h('p', 'srhint', 'Hold mobilen inntil deg. Trykk på kortet for å snu det.')); timeline(ph); return; }
 if (ps.ph === 'rnight') {
 var done = S.voted[rd.id];
 ph.appendChild(h('div', 'step', '🌙 Natt ' + rd.n));
+if (my === 'lemen' && rd.n === 1) { ph.appendChild(h('p', 'srhint', '🐹 Husk: bare i første runde vinner du ved å bli jaget ut.')); }
 if (my === 'ulv' && !mates.length) {
 var pk2 = rd.peek && rd.peek[S.key];
 if (pk2 || done != null) { var pc = SR_ROLES[(pk2 || {}).r] || null; ph.appendChild(h('div', 'srnt', 'Du er eneste ulv.')); if (pc) { var mc = h('div', 'srmini t-' + pc.team); mc.appendChild(h('i', null, pc.i)); mc.appendChild(h('b', null, pc.n)); mc.appendChild(h('small', null, 'ligger under mosen')); ph.appendChild(mc); } else { ph.appendChild(h('p', 'srhint', 'Kortet snus …')); } timeline(ph); return; }
@@ -7081,19 +6980,19 @@ timeline(ph); return;
 }
 if (done != null) { ph.appendChild(h('div', 'srnt', 'Zzz … Du sover. Vent på morgenen.')); ph.appendChild(h('p', 'srhint', 'Hvem du pekte på, vet bare du.')); timeline(ph); return; }
 ph.appendChild(h('div', 'srnt', 'Du sover. Pek på den du tror er ulv. Det er bare for deg, ingen andre ser det.'));
-grid(rd.order.filter(function (k) { return k !== S.key; }), null, function (k) { S.voted[rd.id] = k; send({ rd: { id: rd.id, a: 'hunch', k: k } }); render(true); });
+grid(AL.filter(function (k) { return k !== S.key; }), null, function (k) { S.voted[rd.id] = k; send({ rd: { id: rd.id, a: 'hunch', k: k } }); render(true); });
 timeline(ph); return;
 }
 if (ps.ph === 'rday') {
 ph.appendChild(h('div', 'step', '☀️ Diskuter! Hvem er ulv?')); memo();
-if (S.voted[rd.id] != null) { ph.appendChild(h('div', 'srready on', '✓ Klar · ' + (rd.rc || 0) + ' av ' + rd.order.length)); }
+if (S.voted[rd.id] != null) { ph.appendChild(h('div', 'srready on', '✓ Klar · ' + (rd.rc || 0) + ' av ' + AL.length)); }
 else { var rb = h('button', 'send srready', 'Klar til å stemme'); rb.type = 'button'; rb.addEventListener('click', function () { S.voted[rd.id] = 1; send({ rd: { id: rd.id, a: 'ready' } }); render(true); }); ph.appendChild(rb); }
 hidden(); timeline(ph); return;
 }
 if (ps.ph === 'rvote') {
 if (S.voted[rd.id] != null) { centerMsg(ph, '👉', 'Du pekte på ' + PN(S.voted[rd.id]), 'Se på TV-en.'); timeline(ph); return; }
 ph.appendChild(h('div', 'step', 'Hvem skal jages ut av skogen?'));
-grid(rd.order.filter(function (k) { return k !== S.key; }), null, function (k) { S.voted[rd.id] = k; send({ rd: { id: rd.id, a: 'vote', k: k } }); render(true); });
+grid(AL.filter(function (k) { return k !== S.key; }), null, function (k) { S.voted[rd.id] = k; send({ rd: { id: rd.id, a: 'vote', k: k } }); render(true); });
 if (my === 'bjorn') { ph.appendChild(h('p', 'srhint', '🐻 Blir du jaget ut, tar du med deg den du peker på.')); }
 timeline(ph); return;
 }
@@ -7461,12 +7360,12 @@ if (ESx && H.phase === 'eguess' && pr.eg && pr.eg.id === ESx.id && ESx.ans[k] ==
 var TLx = H.tl;
 if (TLx && H.phase === 'tplace' && pr.tp && pr.tp.id === TLx.id && TLx.ans[k] == null && TLx.tls[k] && typeof pr.tp.i === 'number' && pr.tp.i >= 0 && pr.tp.i <= TLx.tls[k].length) { TLx.ans[k] = pr.tp.i | 0; changed = true; tidProgress(); }
 var RD = H.rd;
-if (RD && pr.rd && pr.rd.id === RD.vid && RD.roles[k]) { var rq = pr.rd;
+if (RD && pr.rd && pr.rd.id === RD.vid && RD.roles[k] && (!RD.alive || RD.alive[k])) { var rq = pr.rd;
 if (RD.st === 'night' && RD.act[k] == null) {
 if (rq.a === 'peek' && RD.roles[k] === 'ulv' && srLone(RD) && typeof rq.i === 'number' && rq.i >= 0 && rq.i < 3) { RD.peek[k] = { i: rq.i | 0, r: RD.moss[rq.i | 0] }; RD.act[k] = 1; changed = true; srProg(); }
 else if (rq.a === 'ok' || (rq.a === 'hunch' && P(rq.k))) { RD.act[k] = 1; changed = true; srProg(); } }
 else if (RD.st === 'day' && rq.a === 'ready' && !RD.ready[k]) { RD.ready[k] = 1; changed = true; srProg(); }
-else if (RD.st === 'vote' && rq.a === 'vote' && RD.votes[k] == null && P(rq.k) && rq.k !== k && RD.roles[rq.k]) { RD.votes[k] = rq.k; changed = true; srProg(); } }
+else if (RD.st === 'vote' && rq.a === 'vote' && RD.votes[k] == null && P(rq.k) && rq.k !== k && RD.roles[rq.k] && (!RD.alive || RD.alive[rq.k])) { RD.votes[k] = rq.k; changed = true; srProg(); } }
 var X = H.sp;
 if (X && H.phase === 'sphint' && pr.sh && pr.sh.id === X.id && X.hints[k] == null) { var shx = clean(pr.sh.x, 24); if (shx) { X.hints[k] = shx; changed = true; } }
 if (X && H.phase === 'spvote' && pr.spv && pr.spv.id === X.id && X.votes[k] == null && P(pr.spv.k) && pr.spv.k !== k) { X.votes[k] = pr.spv.k; changed = true; }
@@ -7517,7 +7416,7 @@ if (H.myr && H.myr.ph === H.phase) { ps.my = { id: H.myr.id, m: H.myr.m }; }
 if (H.es && H.phase === 'eguess') { ps.es = { id: H.es.id, q: H.es.q[1], lo: H.es.q[2], hi: H.es.q[3], u: H.es.q[4] }; }
 if (H.es && H.phase === 'ereveal' && H.es.res) { ps.er = { id: H.es.id, a: H.es.q[0], u: H.es.q[4], res: H.es.res, n: Object.keys(H.es.res).length }; }
 if (H.tl && (H.phase === 'tplace' || H.phase === 'treveal')) { ps.tl = { id: H.tl.id, ev: H.tl.ev[1], mine: H.tl.tls, y: H.phase === 'treveal' ? H.tl.ev[0] : null }; }
-if (H.rd && /^r(role|night|day|vote|show)$/.test(H.phase)) { var RD2 = H.rd; ps.rd = { id: RD2.vid, st: RD2.st, n: RD2.n, order: RD2.order, roles: RD2.roles, peek: RD2.peek, rc: Object.keys(RD2.ready).length }; }
+if (H.rd && /^r(role|night|day|vote|show)$/.test(H.phase)) { var RD2 = H.rd; ps.rd = { id: RD2.vid, st: RD2.st, n: RD2.n, order: RD2.order, roles: RD2.roles, peek: RD2.peek, rc: Object.keys(RD2.ready).length, al: srAlive(RD2), lt: RD2.lemTurned || null }; }
 if (H.sp && (H.phase === 'sphint' || H.phase === 'spvote' || H.phase === 'spguess')) { ps.sp = { id: H.sp.id, c: H.sp.c, w: H.sp.w, spy: H.sp.spy, st: H.sp.st, o: H.phase === 'spguess' ? H.sp.o : null }; }
 if (H.wr && (H.phase === 'wvote' || H.phase === 'wguess')) { ps.wq = { id: H.wr.id, q: H.wr.q, st: H.wr.st }; }
 if (H.ak && H.ak.cur && H.phase === 'abid') { var L = H.ak.cur; ps.ab = { id: L.id, t: L.it.t, a: L.it.k, hi: L.hi, by: L.by, c: H.ak.cash }; }
@@ -8490,7 +8389,7 @@ quiz: ['Sånn funker det. Svar raskt og riktig på mobilen.', 'Den som ligger si
 auk: ['Sånn funker det. Hver av dere tegner en skatt.', 'Så auksjonerer jeg skattene, og dere byr på de andres.', 'Til slutt takserer jeg alt. Kjøpte du søppel dyrt, ler jeg.'],
 staf: ['Sånn funker det. Alle skriver en rar setning.', 'Så går den videre. Neste tegner setningen, neste gjetter hva tegningen er. Og sånn fortsetter det.', 'Til slutt ser vi hvor galt det gikk. Det går alltid galt.'],
 spion: ['Sånn funker det. Spionen vet ikke ordet. Resten av dere gjør det.', 'Gi et hint på ett ord. Ikke for lett, da skjønner spionen det.', 'Så stemmer dere ut spionen. Blir spionen tatt, kan den redde seg ved å gjette ordet.'],
-raad: ['Sånn funker det. Alle får en hemmelig rolle. Noen er ulver, og ravnen hjelper dem.', 'Om natta ser ulvene hverandre. Så diskuterer dere, og alle peker samtidig på én de vil jage ut.', 'Elgene vinner hvis en ulv blir jaget ut. Lemenet vinner hvis det blir jaget ut selv. Og bjørnen tar alltid med seg noen.'],
+raad: ['Sånn funker det. Alle får en hemmelig rolle. Noen er ulver, og ravnen hjelper dem.', 'Om natta ser ulvene hverandre. Så diskuterer dere, og alle peker samtidig på én de vil jage ut. Vi tar runder til alle ulvene er ute.', 'Ulvene vinner hvis de blir like mange som dere. Lemenet vinner hvis det blir jaget ut i første runde. Og bjørnen tar alltid med seg noen.'],
 tid: ['Alle får den samme hendelsen. Plasser den på tidslinja di på mobilen.', 'Historie var aldri min greie. Jeg er en elg.'],
 est: ['Sånn funker det. Alle får samme spørsmål, og svaret er et tall.', 'Dra spaken på mobilen og lås svaret.', 'Nærmest får mest. Treffer du blink, får du bonus. Ingen googling. Jeg ser dere.'],
 skrev: ['Sånn funker det. Svar ærlig på et spørsmål om deg selv.', 'Svarene vises ett og ett på TV-en. Gjett hvem som skrev hva.', 'Og prøv å lure de andre. Det er lov. Jeg oppfordrer til det.'],
@@ -8969,7 +8868,7 @@ H.game = id; renderGames(); var sel = $('games').querySelector('.sel'); if (sel)
 say(id === 'tegn' ? 'Elgtegning. Ta fram den indre kunstneren. Eller den ytre. Jeg er ikke kresen.' : id === 'bloff' ? 'Bløffbingo. Jeg forteller sannheten. Dere lyver. Som vanlig.' : id === 'hvem' ? 'Hvem i rommet. Nå får vi vite hva dere egentlig mener om hverandre.' : id === 'slag' ? 'Slagordfabrikken. Dere lager t-skjorter. Jeg bestemmer hva som er mote.' : id === 'quiz' ? 'Sabotasjequiz. Vit mye, svar fort, og pass deg for sistemann.' : id === 'auk' ? 'Auksjon i skogen. Dere tegner, dere byr, jeg tar provisjon.' : id === 'staf' ? 'Tegnestafett. Hviskeleken, bare med tusj og dårlige evner.' : id === 'tid' ? 'Tidslinja. Historietime med elgen. Jeg var der selv. Nesten.' : id === 'est' ? 'Gjettometeret. Tall. Mange tall. Gjett i vei.' : id === 'skrev' ? 'Hvem skrev? Nå blir vi kjent. Litt for godt kjent.' : id === 'dilem' ? 'Elgdilemma. Velg side. Og gjett hva de andre valgte.' : id === 'refleks' ? 'Elgreflekser. Raske fingre. Rolig hjerte.' : id === 'raad' ? 'Skogsrådet. Én natt. Noen av dere er ulver. Og jeg har pistolen.' : id === 'spion' ? 'Elgspionen. Én av dere aner ingenting. Akkurat som meg på mandager.' : 'Svarduell. Det morsomste svaret vinner. Det er alltid meg.', 'chill');
 pushState();
 }
-var RULES = { dilem: ['Velg mellom to ting på mobilen', 'Gjett hva flertallet valgte', 'Riktig gjetning gir poeng'], refleks: ['Se på TV-en, ikke mobilen', 'Trykk samme farge og form på mobilen', 'Raskest får mest. Ikke trykk på Kongla!'], skrev: ['Svar ærlig på et spørsmål om deg selv', 'Ett og ett svar vises på TV-en', 'Gjett hvem som skrev det. Lur de andre!'], svar: ['Svar på to spørsmål på mobilen', 'To svar møtes i duell', 'Alle stemmer på det morsomste'], tegn: ['Tegn en hemmelig setning', 'Finn på falske titler', 'Gjett hvilken som er ekte'], bloff: ['Fyll hullet med en løgn', 'Finn den sanne kula', 'Poeng for å lure andre'], hvem: ['Stem på den som passer best', 'Gjett hvem som fikk flest', 'Riktig gjetning gir poeng'], slag: ['Tegn noe og skriv slagord', 'Elgen blander alt', 'Stem fram beste t-skjorte'], quiz: ['Svar raskt på mobilen', 'Sistemann får sabotere', 'Siste spørsmål gir dobbelt'], auk: ['Tegn en skatt', 'By på de andres skatter', 'Elgen takserer til slutt'], staf: ['Skriv en rar setning', 'Neste tegner, neste gjetter', 'Se hvor galt det gikk'], tid: ['Alle får samme hendelse', 'Plasser den på tidslinja di på mobilen', 'Riktig plass: kortet er ditt'], est: ['Alle får samme spørsmål med et tall som svar', 'Dra spaken på mobilen og lås svaret', 'Nærmest får mest. Treffer du blink, får du bonus'], raad: ['Alle får en hemmelig rolle på mobilen', 'Én natt, så diskuterer dere', 'Pek ut én. Elgene vil ha ulven, lemenet vil ut selv'], spion: ['Alle får et hemmelig ord, bortsett fra spionen', 'Gi et hint på ett ord', 'Stem ut spionen. Spionen kan redde seg ved å gjette ordet'] };
+var RULES = { dilem: ['Velg mellom to ting på mobilen', 'Gjett hva flertallet valgte', 'Riktig gjetning gir poeng'], refleks: ['Se på TV-en, ikke mobilen', 'Trykk samme farge og form på mobilen', 'Raskest får mest. Ikke trykk på Kongla!'], skrev: ['Svar ærlig på et spørsmål om deg selv', 'Ett og ett svar vises på TV-en', 'Gjett hvem som skrev det. Lur de andre!'], svar: ['Svar på to spørsmål på mobilen', 'To svar møtes i duell', 'Alle stemmer på det morsomste'], tegn: ['Tegn en hemmelig setning', 'Finn på falske titler', 'Gjett hvilken som er ekte'], bloff: ['Fyll hullet med en løgn', 'Finn den sanne kula', 'Poeng for å lure andre'], hvem: ['Stem på den som passer best', 'Gjett hvem som fikk flest', 'Riktig gjetning gir poeng'], slag: ['Tegn noe og skriv slagord', 'Elgen blander alt', 'Stem fram beste t-skjorte'], quiz: ['Svar raskt på mobilen', 'Sistemann får sabotere', 'Siste spørsmål gir dobbelt'], auk: ['Tegn en skatt', 'By på de andres skatter', 'Elgen takserer til slutt'], staf: ['Skriv en rar setning', 'Neste tegner, neste gjetter', 'Se hvor galt det gikk'], tid: ['Alle får samme hendelse', 'Plasser den på tidslinja di på mobilen', 'Riktig plass: kortet er ditt'], est: ['Alle får samme spørsmål med et tall som svar', 'Dra spaken på mobilen og lås svaret', 'Nærmest får mest. Treffer du blink, får du bonus'], raad: ['Alle får en hemmelig rolle på mobilen', 'Natt, diskusjon, så peker alle ut én som jages ut', 'Elgene vinner når alle ulvene er ute. Lemenet vinner hvis det ryker i første runde'], spion: ['Alle får et hemmelig ord, bortsett fra spionen', 'Gi et hint på ett ord', 'Stem ut spionen. Spionen kan redde seg ved å gjette ordet'] };
 async function ladyIntro(line) { show('s-title'); $('s-title').classList.remove('go'); $('titleBig').textContent = ''; $('titleSub').textContent = ''; $('titleRules').textContent = ''; setLayout('wide'); withLadies(true); await wait(700); await loveBeat(); say(line, 'chill', 2600); await wait(4200); withLadies(false); setLayout('corner'); await wait(500); }
 function floatReact(p, ei) { SFX.play('pop');
 var e = REACTS[ei] || REACTS[0]; if (!stage.animate) { return; }
@@ -9724,7 +9623,7 @@ await wait(300);
 
 // ================= Skogsrådet: én natt i skogen (fra 02.12.2026) =================
 // Hemmelige roller på mobilen, én natt, diskusjon og én avstemning. Den som jages ut, får besøk av elgen.
-var SRN_MS = 22000, SRD_MS = 180000, SRV_MS = 25000, SRR_MS = 11000, SR_ROUNDS = 2;
+var SRN_MS = 22000, SRD_MS = 180000, SRV_MS = 25000, SRR_MS = 11000, SR_ROUNDS = 1, SR_MAXR = 5;
 function rid() { return 'r' + Math.random().toString(36).slice(2, 8); }
 function srDeck(N) { var d = ['ulv', 'ulv', 'ravn', 'bjorn', 'lemen']; while (d.length < N + 3) { d.push('elg'); } return d; }
 function srTeam(r) { return SR_ROLES[r] ? SR_ROLES[r].team : 'elg'; }
@@ -9735,8 +9634,9 @@ H.run++; H.players.forEach(function (p) { p.s = 0; p.gain = 0; p.aw = null; p.kf
 var go = (async function () {
 phase('intro'); await lobbyOut(); await crt(); setLayout('corner'); info('Skogsrådet · rom ' + H.code);
 await ladyIntro('Damer, i natt kommer ulvene.');
-await titleCard('Skogsrådet', 'Én natt. Én avstemning.', RAAD_LINES.title, RULES.raad);
-for (var n = 1; n <= SR_ROUNDS; n++) { await srRound(n); if (n < SR_ROUNDS) { await scores('Stillingen'); } }
+await titleCard('Skogsrådet', 'Finn ulvene', RAAD_LINES.title, RULES.raad);
+var R = srSetup(); for (var n = 1; n <= SR_MAXR && !R.win; n++) { await srRound(R, n); }
+await srReveal(R);
 H.rd = null; srCineOff();
 await scores('Sluttstilling');
 await endScreen();
@@ -9768,59 +9668,79 @@ inr.appendChild(bk); inr.appendChild(fr); c.appendChild(inr); return c;
 function srStep(R, st, ph, ms, sub) { R.st = st; R.vid = rid(); phase(ph); $('rSub').textContent = sub; if (ms) { timer('rTimer', 'rSecs', ms); $('s-raad').classList.add('on-v'); } pushState(); }
 function srProg() {
 var R = H.rd; if (!R) { return; }
-var al = R.order.filter(function (k) { return P(k); }), m = R.st === 'night' ? R.act : R.st === 'day' ? R.ready : R.st === 'vote' ? R.votes : null;
+var al = srAlive(R), m = R.st === 'night' ? R.act : R.st === 'day' ? R.ready : R.st === 'vote' ? R.votes : null;
 if (!m) { return; } var n = al.filter(function (k) { return m[k] != null; }).length;
 $('rSub').textContent = R.st === 'night' ? 'Natt i skogen · ' + n + ' av ' + al.length + ' har gjort det mobilen sier' : R.st === 'day' ? 'Diskuter høyt! Hvem er ulv? · ' + n + ' av ' + al.length + ' klare til å stemme' : 'Pek ut den som skal jages ut · ' + n + ' av ' + al.length + ' har stemt';
 Object.keys(R.figs).forEach(function (k) { R.figs[k].classList.toggle('done', m[k] != null); });
 }
-async function srRound(n) {
+function srSetup() {
 var keys = H.players.map(function (p) { return p.k; }), N = keys.length, deck = shuffle(srDeck(N)), roles = {};
 keys.forEach(function (k, i) { roles[k] = deck[i]; });
 if (window.__srForce && roles.me) { var fk = keys.filter(function (q) { return roles[q] === window.__srForce; })[0]; if (fk) { roles[fk] = roles.me; } else { deck[N] = roles.me; } roles.me = window.__srForce; if (window.__srForce === 'ulv') { keys.forEach(function (q) { if (q !== 'me' && roles[q] === 'ulv') { roles[q] = 'elg'; } }); } }
-var R = H.rd = { vid: rid(), st: 'role', n: n, order: keys, roles: roles, moss: deck.slice(N, N + 3), act: {}, peek: {}, ready: {}, votes: {}, out: [], win: null, sus: pick(keys) };
-if (n > 1) { await wipe('Natt ' + n, 'Nye roller', '🌙'); }
+var alive = {}; keys.forEach(function (k) { alive[k] = true; });
+return (H.rd = { vid: rid(), st: 'role', n: 1, order: keys, roles: roles, orig: Object.assign({}, roles), alive: alive, moss: deck.slice(N, N + 3), act: {}, peek: {}, ready: {}, votes: {}, out: [], outAll: [], win: null, sus: pick(keys) });
+}
+function srAlive(R) { return R.order.filter(function (k) { return R.alive[k] && P(k); }); }
+async function srRound(R, n) {
+R.n = n; R.act = {}; R.ready = {}; R.votes = {}; R.out = []; R.sus = pick(srAlive(R)); H.rd = R;
+if (n === 1) {
 srScreen(R); $('rSub').textContent = '';
 // 1) kortene deles ut
 phase('rrole'); R.st = 'role'; pushState(); say(RAAD_LINES.role, 'lur');
 await srDeal(R);
 timer('rTimer', 'rSecs', SRR_MS); $('s-raad').classList.add('on-v'); $('rSub').textContent = 'Trykk på kortet på mobilen og se rollen din. I hemmelighet.';
 await wait(SRR_MS); stopTimer(); $('s-raad').classList.remove('on-v');
+} else {
+say(fill(pick(RAAD_LINES.again), { n: n }), 'lur'); await wait(600);
+}
 // 2) natta faller
 await srNightFall(R);
 srStep(R, 'night', 'rnight', SRN_MS, ''); srProg();
-R.order.forEach(function (k) { var p = P(k); if (p && p.bot) { later(3000 + Math.random() * 9000, function () { if (H.rd === R && R.st === 'night' && R.act[k] == null) { if (R.roles[k] === 'ulv' && srLone(R)) { var i = Math.floor(Math.random() * 3); R.peek[k] = { i: i, r: R.moss[i] }; } R.act[k] = 1; srProg(); pushState(); } }); } });
+srAlive(R).forEach(function (k) { var p = P(k); if (p && p.bot) { later(3000 + Math.random() * 9000, function () { if (H.rd === R && R.st === 'night' && R.act[k] == null) { if (R.roles[k] === 'ulv' && srLone(R)) { var i = Math.floor(Math.random() * 3); R.peek[k] = { i: i, r: R.moss[i] }; } R.act[k] = 1; srProg(); pushState(); } }); } });
 var nt0 = Date.now(), nightGo = srNightTale(R);
-await until(function () { return Date.now() - nt0 > T(15000) && R.order.every(function (k) { return R.act[k] != null || !P(k); }); }, SRN_MS);
+await until(function () { return Date.now() - nt0 > T(15000) && srAlive(R).every(function (k) { return R.act[k] != null; }); }, SRN_MS);
 stopTimer(); $('s-raad').classList.remove('on-v'); R.st = 'dawn'; R.vid = rid(); await nightGo.catch(function () {});
 // 3) morgen
 await srMorning(R);
 srStep(R, 'day', 'rday', SRD_MS, ''); srProg(); say(pick(RAAD_LINES.day), 'chill');
-R.order.forEach(function (k) { var p = P(k); if (p && p.bot) { later(4000 + Math.random() * 9000, function () { if (H.rd === R && R.st === 'day' && !R.ready[k]) { R.ready[k] = 1; srProg(); pushState(); } }); } });
+srAlive(R).forEach(function (k) { var p = P(k); if (p && p.bot) { later(4000 + Math.random() * 9000, function () { if (H.rd === R && R.st === 'day' && !R.ready[k]) { R.ready[k] = 1; srProg(); pushState(); } }); } });
 later(SRD_MS * 0.45, function () { if (H.rd === R && R.st === 'day') { say(pick(RAAD_LINES.nudge), 'lur'); } });
-await until(function () { return R.order.every(function (k) { return R.ready[k] || !P(k); }); }, SRD_MS);
+await until(function () { return srAlive(R).every(function (k) { return R.ready[k]; }); }, SRD_MS);
 stopTimer(); $('s-raad').classList.remove('on-v');
 // 4) avstemning
 await srVoteIntro(R);
 srStep(R, 'vote', 'rvote', SRV_MS, ''); srProg();
-R.order.forEach(function (k) { var p = P(k); if (p && p.bot) { later(2000 + Math.random() * 7000, function () { if (H.rd === R && R.st === 'vote' && R.votes[k] == null) { R.votes[k] = srBotVote(R, k); srProg(); pushState(); } }); } });
-await until(function () { return R.order.every(function (k) { return R.votes[k] != null || !P(k); }); }, SRV_MS);
+srAlive(R).forEach(function (k) { var p = P(k); if (p && p.bot) { later(2000 + Math.random() * 7000, function () { if (H.rd === R && R.st === 'vote' && R.votes[k] == null) { R.votes[k] = srBotVote(R, k); srProg(); pushState(); } }); } });
+await until(function () { return srAlive(R).every(function (k) { return R.votes[k] != null; }); }, SRV_MS);
 stopTimer(); $('s-raad').classList.remove('on-v');
-R.order.forEach(function (k) { if (R.votes[k] == null && P(k)) { R.votes[k] = pick(R.order.filter(function (q) { return q !== k; })); } });
+srAlive(R).forEach(function (k) { if (R.votes[k] == null) { R.votes[k] = pick(srAlive(R).filter(function (q) { return q !== k; })); } });
 R.st = 'show'; R.vid = rid(); phase('rshow');
 await srVoteReveal(R);
 // 5) den/de som jages ut
 if (!R.out.length) { await srNobody(R); }
-for (var i = 0; i < R.out.length; i++) { await srExecute(R, R.out[i], false); var vk = R.out[i]; if (R.roles[vk] === 'bjorn' && R.votes[vk] && R.out.indexOf(R.votes[vk]) < 0) { R.out.push(R.votes[vk]); R.bearBy = vk; await srBear(R, vk, R.votes[vk]); } }
-// 6) sannheten
-await srReveal(R);
+for (var i = 0; i < R.out.length; i++) { var vk = R.out[i]; await srExecute(R, vk, false); R.alive[vk] = false; R.outAll.push(vk); if (R.roles[vk] === 'lemen' && n === 1) { R.lemWin = vk; } if (R.roles[vk] === 'bjorn' && R.votes[vk] && R.out.indexOf(R.votes[vk]) < 0 && R.alive[R.votes[vk]]) { R.out.push(R.votes[vk]); R.bearBy = vk; await srBear(R, vk, R.votes[vk]); R.alive[R.votes[vk]] = false; R.outAll.push(R.votes[vk]); if (R.roles[R.votes[vk]] === 'lemen' && n === 1) { R.lemWin = R.votes[vk]; } } }
+// lemenet: etter første runde er det bare en elg
+if (n === 1) { R.order.forEach(function (k) { if (R.roles[k] === 'lemen' && R.alive[k]) { R.roles[k] = 'elg'; R.lemTurned = k; } }); }
+R.win = srCheck(R, n); pushState();
+if (!R.win) { var w = srAlive(R).filter(function (k) { return R.roles[k] === 'ulv'; }).length; $('rSub').textContent = ''; var cb = srBig('Skogen er ikke trygg', srAlive(R).length + ' igjen · minst én ulv lever fortsatt', 'night'); say(pick(RAAD_LINES.notSafe), 'lur'); await wait(3200); cb.out(); await wait(500); }
+}
+// hvem vant? null = spillet fortsetter
+function srCheck(R, n) {
+var al = srAlive(R), wa = al.filter(function (k) { return R.roles[k] === 'ulv'; }).length, others = al.length - wa, w0 = srWolves(R).length;
+var outRoles = R.outAll.map(function (k) { return R.orig[k]; });
+if (!w0) { if (R.lemWin) { return 'lemen'; } if (!R.outAll.length) { return 'elg0'; } return R.order.some(function (k) { return R.orig[k] === 'ravn'; }) ? 'ravn' : 'none'; }
+if (!wa) { return R.lemWin ? 'elglem' : 'elg'; }
+if (R.lemWin) { return 'lemen'; }
+if (wa >= others || n >= SR_MAXR || al.length <= 2) { return 'ulv'; }
+return null;
 }
 function srBotVote(R, k) {
-var me = R.roles[k], others = R.order.filter(function (q) { return q !== k && P(q); });
+var me = R.roles[k], others = srAlive(R).filter(function (q) { return q !== k; });
 if (me === 'ulv' || me === 'ravn') { var c = others.filter(function (q) { return R.roles[q] !== 'ulv'; }); return pick(c.length ? c : others); }
 if (me === 'lemen') { return pick(others); }
 var wolves = others.filter(function (q) { return R.roles[q] === 'ulv'; });
 if (wolves.length && Math.random() < 0.3) { return pick(wolves); }
-if (R.sus !== k && Math.random() < 0.5) { return R.sus; }
+if (R.sus !== k && R.alive[R.sus] && Math.random() < 0.5) { return R.sus; }
 return pick(others);
 }
 // ---------- filmsnutter ----------
@@ -9847,7 +9767,7 @@ await wait(700);
 async function srNightFall(R) {
 var s = $('s-raad'); srCine(true); SFX.play('swoon');
 s.classList.remove('srday'); s.classList.add('srnight'); $('nSky').classList.add('night');
-var b = srBig('Natt ' + R.n, 'Natta faller over skogen', 'night'); mood('lur');
+var b = srBig('Natt ' + R.n, R.n > 1 ? srAlive(R).length + ' igjen i skogen' : 'Natta faller over skogen', 'night'); mood('lur');
 say(pick(RAAD_LINES.night), 'lur'); await wait(3400); b.out(); await wait(500);
 }
 async function srNightTale(R) {
@@ -9877,7 +9797,7 @@ async function srVoteReveal(R) {
 var cnt = {}, svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); svg.setAttribute('class', 'srarr'); svg.setAttribute('viewBox', '0 0 1280 720'); stage.appendChild(svg);
 $('rSub').textContent = 'Stemmene telles …'; SFX.play('drum', 1.6); await wait(1300);
 for (var i = 0; i < R.order.length; i++) {
-var k = R.order[i], t = R.votes[k]; if (!t || !R.figs[k] || !R.figs[t]) { continue; }
+var k = R.order[i], t = R.votes[k]; if (!t || !R.alive[k] || !R.figs[k] || !R.figs[t]) { continue; }
 cnt[t] = (cnt[t] || 0) + 1;
 var a = stagePos(R.figs[k].querySelector('.fa')), b = stagePos(R.figs[t].querySelector('.fa')), x1 = a.x + a.w / 2, y1 = a.y + 8, x2 = b.x + b.w / 2, y2 = b.y + 4, mx = (x1 + x2) / 2, my = Math.min(y1, y2) - 70 - Math.abs(x2 - x1) * 0.18;
 var path = document.createElementNS('http://www.w3.org/2000/svg', 'path'); path.setAttribute('d', 'M' + x1 + ' ' + y1 + ' Q' + mx + ' ' + my + ' ' + x2 + ' ' + (y2 - 6)); path.style.stroke = P(k).c; svg.appendChild(path);
@@ -9909,15 +9829,17 @@ var hero = h('div', 'srxhero'), fig = figEl(p.a, 'wow', 400, p.c); hero.appendCh
 x.appendChild(h('div', 'srxfog front')); x.appendChild(h('div', 'srxvig')); x.appendChild(h('div', 'srxgrain'));
 var bars = h('div', 'srxbars'); bars.appendChild(h('i')); bars.appendChild(h('i')); x.appendChild(bars);
 var cap2 = h('div', 'srxcap'); cap2.appendChild(h('small', null, 'Skogen, kl. 03:12')); cap2.appendChild(h('b', null, p.n)); x.appendChild(cap2);
-stage.appendChild(x); stage.classList.add('srxOn'); void x.offsetWidth; x.classList.add('on'); SFX.play('whoosh');
-await srW(900); x.classList.add('push'); hero.classList.add('tremble');
+var mb = $('mooseBox'); stage.classList.add('srxOn', 'srxMeasure', 'srxMoose'); mood('lur'); M(function (e) { e.set('gun', 1); e.set('gunKick', 0); });
+stage.appendChild(x); void x.offsetWidth; x.classList.add('on'); SFX.play('whoosh');
+await srW(650);
+// sikt: flytt elgen sidelengs og figuren opp/ned så pistolen havner rett ved hodet
+var hq0 = stagePos(fig), hd = elgHand(), hcx = hq0.x + hq0.w * 0.5, hy0 = hq0.y + hq0.h * 0.28;
+if (mb) { mb.style.left = (parseFloat(getComputedStyle(mb).left) + (hcx - hq0.w * 0.2 - 104 - hd.x)) + 'px'; }
+var dyh = Math.max(-140, Math.min(160, (hd.y - 44) - hy0)); hero.style.bottom = (66 - dyh) + 'px';
+await srW(250); x.classList.add('push'); hero.classList.add('tremble');
 SFX.play('thud'); await srW(700); SFX.play('thud'); await srW(900);
 // c) elgen trer fram av tåka, rett bak figuren, med pistolen mot hodet
-var mb = $('mooseBox'); mood('lur'); M(function (e) { e.set('gun', 1); e.set('gunKick', 0); });
-stage.classList.add('srxMeasure', 'srxMoose'); await srW(800);
-var hq0 = stagePos(fig), hd = elgHand(), tx = hq0.x + hq0.w * 0.2 - 118, ty = hq0.y + hq0.h * 0.27 + 46;
-if (mb) { mb.style.left = (parseFloat(getComputedStyle(mb).left) + (tx - hd.x)) + 'px'; mb.style.top = (parseFloat(getComputedStyle(mb).top) + (ty - hd.y)) + 'px'; void mb.offsetWidth; }
-await srW(60); stage.classList.remove('srxMeasure'); SFX.play('thud');
+stage.classList.remove('srxMeasure'); SFX.play('thud');
 await srW(1300); say(fill(pick(RAAD_LINES.psst), { n: p.n }), 'lur');
 await srW(1400); SFX.play('clunk');
 var gw = h('div', 'pistol srxgun'); gw.innerHTML = PISTOL_SVG; stage.appendChild(gw); var live = true, kick = 0;
@@ -9946,7 +9868,7 @@ await srW(900);
 live = false; gw.remove(); M(function (e) { e.set('gun', 0); });
 await srRoleReveal(R, k, x);
 // f) tilbake til brettet
-x.classList.add('off'); stage.classList.remove('srxMoose'); await srW(700); x.remove(); stage.classList.remove('srxOn'); if (mb) { mb.style.transition = 'none'; mb.style.left = ''; mb.style.top = ''; void mb.offsetWidth; mb.style.transition = ''; }
+x.classList.add('off'); await srW(700); stage.classList.add('mhide'); if (mb) { mb.style.transition = 'none'; } stage.classList.remove('srxMoose', 'srxOn', 'srxMeasure'); if (mb) { mb.style.left = ''; mb.style.top = ''; void mb.offsetWidth; } x.remove(); await srW(120); if (mb) { mb.style.transition = ''; } stage.classList.remove('mhide');
 f.classList.remove('srspot'); $('s-raad').classList.remove('srfocus'); f.classList.add('dead'); var fa = f.querySelector('.fa'); if (fa && fa.firstChild) { figMood(fa.firstChild, 'sad'); }
 var col = f.querySelector('.col'); if (col) { col.appendChild(h('div', 'kostars', '💫')); }
 R.cards[k].classList.add('flip'); srCine(false); mood('chill'); await srW(700);
@@ -9973,17 +9895,13 @@ var cl = h('div', 'srclaw'); cl.style.left = (q.x + q.w / 2) + 'px'; cl.style.to
 SFX.play('bang'); shake($('s-raad'), 20); f.classList.add('shot'); var fa = f.querySelector('.fa'); if (fa && fa.firstChild) { figMood(fa.firstChild, 'sad'); }
 await wait(900); bear.animate([{ opacity: 1 }, { opacity: 0, transform: 'translate(1500px,0)' }], { duration: T(700), fill: 'forwards' }); later(700, function () { bear.remove(); });
 f.classList.remove('shot'); f.classList.add('dead'); var col = f.querySelector('.col'); if (col) { col.appendChild(h('div', 'kostars', '💫')); }
-var host = h('div', 'srx on srxlite'); stage.appendChild(host); stage.classList.add('srxOn');
-await srRoleReveal(R, vk, host); host.classList.add('off'); await wait(600); host.remove(); stage.classList.remove('srxOn');
+var host = h('div', 'srx on srxlite'); stage.appendChild(host);
+await srRoleReveal(R, vk, host); host.classList.add('off'); await wait(600); host.remove();
 R.cards[vk].classList.add('flip'); srCine(false); await wait(500);
 }
 function srResult(R) {
-var out = R.out, rs = out.map(function (k) { return R.roles[k]; }), ulvOut = rs.indexOf('ulv') >= 0, lemOut = rs.indexOf('lemen') >= 0, wolvesIn = srWolves(R).length, ravnIn = R.order.some(function (k) { return R.roles[k] === 'ravn'; });
-var win = {}, head;
-if (ulvOut) { win.elg = 1; head = 'elg'; }
-else if (!wolvesIn) { if (!out.length || rs.every(function (r) { return r === 'ravn'; })) { win.elg = 1; head = 'elg0'; } else if (!lemOut && ravnIn) { win.ulv = 1; head = 'ravn'; } else if (!lemOut) { head = 'none'; } }
-else if (!lemOut) { win.ulv = 1; head = 'ulv'; }
-if (lemOut) { win.lemen = 1; head = head === 'elg' ? 'elglem' : 'lemen'; }
+var head = R.win || srCheck(R, SR_MAXR) || 'none', win = {};
+if (head === 'elg' || head === 'elg0' || head === 'elglem') { win.elg = 1; } if (head === 'ulv' || head === 'ravn') { win.ulv = 1; } if (head === 'lemen' || head === 'elglem') { win.lemen = 1; }
 return { win: win, head: head };
 }
 async function srReveal(R) {
@@ -9994,11 +9912,11 @@ var res = srResult(R), w = res.win; R.win = res.head;
 var line = RAAD_LINES.end[res.head] || RAAD_LINES.end.none, wolves = srWolves(R).map(function (k) { return P(k) ? P(k).n : ''; }).filter(Boolean);
 var tm = {};
 R.order.forEach(function (k) { var p = P(k), f = R.figs[k]; if (!p || !f) { return; } var tw = srTeam(R.roles[k]), won = !!w[tw], pts = 0;
-if (won) { pts = R.roles[k] === 'lemen' ? 1500 : 1000; } if (R.votes[k] && R.roles[R.votes[k]] === 'ulv' && R.roles[k] !== 'ulv') { pts += 250; }
+if (won) { pts = R.roles[k] === 'lemen' ? 1500 : 1000; } if (R.alive[k] && won && tw !== 'ulv') { pts += 250; }
 if (pts) { p.s += pts; p.gain += pts; f.querySelector('.fg').appendChild(h('div', 'ok', '+' + pts)); }
 f.classList.add(won ? 'win' : 'lose');
-if (typeof sip === 'function') { if (R.out.indexOf(k) >= 0 && R.roles[k] !== 'lemen') { sip(k, 2, 'Jaget ut av skogen'); } else if (!won) { sip(k, 1, 'Tapte i Skogsrådet'); } }
-var o = SR_ROLES[R.roles[k]]; tm[k] = won ? [o.i, 'Du vant!', 'Du var ' + o.n + '. ' + (pts ? '+' + pts + ' poeng.' : ''), 1] : [o.i, 'Du tapte', 'Du var ' + o.n + '. Bedre lykke neste natt.', 0];
+if (typeof sip === 'function') { if (R.outAll.indexOf(k) >= 0 && R.roles[k] !== 'lemen') { sip(k, 2, 'Jaget ut av skogen'); } else if (!won) { sip(k, 1, 'Tapte i Skogsrådet'); } }
+var o = SR_ROLES[R.orig[k]] || SR_ROLES.elg; tm[k] = won ? [o.i, 'Du vant!', 'Du var ' + o.n + '. ' + (pts ? '+' + pts + ' poeng.' : ''), 1] : [o.i, 'Du tapte', 'Du var ' + o.n + '. Bedre lykke neste gang.', 0];
 });
 var hb = srBig(RAAD_LINES.endBig[res.head] || 'Ingen vant', wolves.length ? 'Ulv' + (wolves.length > 1 ? 'ene' : 'en') + ': ' + wolves.join(' og ') : 'Begge ulvene lå under mosen', 'win t-' + (w.ulv ? 'ulv' : w.lemen && !w.elg ? 'lemen' : 'elg'));
 $('s-raad').classList.add('on-w'); SFX.play('fanfare'); shake($('s-raad'), 10); myRes(tm);
@@ -10008,7 +9926,7 @@ $('s-raad').classList.remove('on-w');
 // testkrok: spill av én utstemming direkte (brukes bare av testskript)
 function srTest(ro, bear) {
 H.run++; var keys = H.players.map(function (p) { return p.k; }), roles = {}; keys.forEach(function (k, i) { roles[k] = i === 0 ? (ro || 'ulv') : i === 1 ? 'ulv' : 'elg'; });
-var R = H.rd = { vid: rid(), st: 'show', n: 1, order: keys, roles: roles, moss: ['elg', 'ravn', 'lemen'], act: {}, peek: {}, ready: {}, votes: {}, out: [keys[0]], cnt: {}, win: null };
+var alive = {}; keys.forEach(function (k) { alive[k] = true; }); var R = H.rd = { vid: rid(), st: 'show', n: 1, order: keys, roles: roles, orig: Object.assign({}, roles), alive: alive, moss: ['elg', 'ravn', 'lemen'], act: {}, peek: {}, ready: {}, votes: {}, out: [keys[0]], outAll: [keys[0]], cnt: {}, win: null };
 R.votes[keys[0]] = keys[2]; R.cnt[keys[0]] = 3;
 setLayout('corner'); srScreen(R); phase('rshow');
 return (async function () { await wait(1200); await srExecute(R, keys[0]); if (roles[keys[0]] === 'bjorn') { R.out.push(keys[2]); await srBear(R, keys[0], keys[2]); } await srReveal(R); window.__done = 1; })().catch(function (e) { console.error(e); window.__done = 1; });
@@ -10760,7 +10678,13 @@ function flipWipe(label, sub) { var w = $('flipw'); w.querySelector('.xfback b')
 function aukWipe(label, sub) { var w = $('aukw'); w.querySelector('.ptag b').textContent = label; w.querySelector('.asub').textContent = sub || ''; w.classList.remove('go', 'out', 'hit'); void w.offsetWidth; w.classList.add('go'); SFX.play('whoosh'); later(720, function () { w.classList.add('hit'); twHit(w); SFX.play('gavel'); SFX.play('sting'); }); return wait(1750).then(function () { w.classList.add('out'); later(450, function () { w.classList.remove('go', 'out', 'hit'); }); return wait(280); }); }
 function spyWipe(label, sub) { var w = $('spyw'); w.querySelector('.ftab').textContent = label; w.querySelector('.fsub').textContent = sub || ''; w.classList.remove('go', 'out', 'hit'); void w.offsetWidth; w.classList.add('go'); SFX.play('whoosh'); later(760, function () { w.classList.add('hit'); twHit(w); SFX.play('typer'); }); return wait(1750).then(function () { w.classList.add('out'); later(450, function () { w.classList.remove('go', 'out', 'hit'); }); return wait(280); }); }
 function ballWipe(label, sub) { var w = $('ballw'); w.querySelector('b').textContent = label; w.querySelector('.bsub').textContent = sub || ''; w.querySelector('.bbw').style.setProperty('--bc', pick(['#FFD166', '#7CC8FF', '#9BE07A', '#C3A6FF', '#FF7A3D'])); w.classList.remove('go', 'out'); void w.offsetWidth; w.classList.add('go'); SFX.play('rattle', 0.8); later(850, function () { SFX.play('thud'); }); return wait(1600).then(function () { w.classList.add('out'); SFX.play('whoosh'); later(520, function () { w.classList.remove('go', 'out'); }); return wait(300); }); }
-function wipe(label, sub, icon) { var nwp = newWipe(label, sub, icon); if (nwp) { return nwp; } if (vcRandomOk(label)) { return vibeCheck({ random: true }).then(function () { return wipe(label, sub, icon); }); } if (label && icon !== false && !H.konWiped && H.phase !== 'lobby' && Math.random() < 0.16 && !/^(Duell!|Pallen|Poengtavla)$/.test(label)) { H.konWiped = 1; later(60000, function () { H.konWiped = 0; }); return konWipe(label, sub); }  if (label && H.game === 'dilem' && /^(Dilemma \d|Siste dilemma)/.test(label)) { return dmWipe(label, sub); } if (label && H.game === 'tid' && /^Kort \d/.test(label)) { return calWipe(label, sub); } if (label && H.game === 'bloff' && /^Kule \d/.test(label)) { return ballWipe(label, sub); } if (label && H.game === 'auk' && /^Skatt nr/.test(label)) { return aukWipe(label, sub); } if (label && H.game === 'hvem' && /^Spørsmål \d/.test(label)) { return spotWipe(label, sub); } if (label === 'Duell!') { return vsWipe(label, sub); } if (label && H.game === 'staf' && /^Stafett \d/.test(label)) { return batonWipe(label, sub); } if (label && H.game === 'skrev' && /^Runde \d/.test(label)) { return envWipe(label, sub); } if (label && H.game === 'quiz' && /^Spørsmål \d/.test(label)) { return flipWipe(label, sub); } if (label && H.game === 'spion' && /^Runde \d/.test(label)) { return spyWipe(label, sub); } if (label && H.game === 'est' && /^(Tall \d|Siste tall)/.test(label)) { return gaugeWipe(label.replace('!', ''), sub); } if (label && (/^Siste kule/.test(label) || sub === 'Siste spørsmål')) { return curtain(label.replace('!', ''), sub).then(function () { later(300, curtainOpen); return wait(500); }); } var w = $('wipe'); w.querySelector('b').textContent = label || ''; w.querySelector('small').textContent = sub || ''; w.querySelector('.wic').innerHTML = label && icon !== false ? (GICON[H.game] || '') : ''; w.classList.remove('go', 'lab'); void w.offsetWidth; w.classList.add('go'); if (label) { w.classList.add('lab'); } SFX.play('whoosh'); if (label) { setTimeout(function () { SFX.play('sting'); }, T(300)); } return wait(label ? 1150 : 470); }
+function cineWrap(p) {
+try { var st = document.getElementById('stage'); if (st) { var c = document.getElementById('cine'); if (!c) { c = document.createElement('div'); c.id = 'cine'; c.appendChild(document.createElement('i')); st.appendChild(c); } cineWrap.n = (cineWrap.n || 0) + 1; st.classList.add('cine'); } } catch (e) {}
+function off() { cineWrap.n = Math.max(0, (cineWrap.n || 1) - 1); if (!cineWrap.n) { setTimeout(function () { if (!cineWrap.n) { var st = document.getElementById('stage'); if (st) { st.classList.remove('cine'); } } }, 180); } }
+return Promise.resolve(p).then(function (v) { off(); return v; }, function (e) { off(); throw e; });
+}
+function wipe(label, sub, icon) { return cineWrap(wipe0(label, sub, icon)); }
+function wipe0(label, sub, icon) { var nwp = newWipe(label, sub, icon); if (nwp) { return nwp; } if (vcRandomOk(label)) { return vibeCheck({ random: true }).then(function () { return wipe(label, sub, icon); }); } if (label && icon !== false && !H.konWiped && H.phase !== 'lobby' && Math.random() < 0.16 && !/^(Duell!|Pallen|Poengtavla)$/.test(label)) { H.konWiped = 1; later(60000, function () { H.konWiped = 0; }); return konWipe(label, sub); }  if (label && H.game === 'dilem' && /^(Dilemma \d|Siste dilemma)/.test(label)) { return dmWipe(label, sub); } if (label && H.game === 'tid' && /^Kort \d/.test(label)) { return calWipe(label, sub); } if (label && H.game === 'bloff' && /^Kule \d/.test(label)) { return ballWipe(label, sub); } if (label && H.game === 'auk' && /^Skatt nr/.test(label)) { return aukWipe(label, sub); } if (label && H.game === 'hvem' && /^Spørsmål \d/.test(label)) { return spotWipe(label, sub); } if (label === 'Duell!') { return vsWipe(label, sub); } if (label && H.game === 'staf' && /^Stafett \d/.test(label)) { return batonWipe(label, sub); } if (label && H.game === 'skrev' && /^Runde \d/.test(label)) { return envWipe(label, sub); } if (label && H.game === 'quiz' && /^Spørsmål \d/.test(label)) { return flipWipe(label, sub); } if (label && H.game === 'spion' && /^Runde \d/.test(label)) { return spyWipe(label, sub); } if (label && H.game === 'est' && /^(Tall \d|Siste tall)/.test(label)) { return gaugeWipe(label.replace('!', ''), sub); } if (label && (/^Siste kule/.test(label) || sub === 'Siste spørsmål')) { return curtain(label.replace('!', ''), sub).then(function () { later(300, curtainOpen); return wait(500); }); } var w = $('wipe'); w.querySelector('b').textContent = label || ''; w.querySelector('small').textContent = sub || ''; w.querySelector('.wic').innerHTML = label && icon !== false ? (GICON[H.game] || '') : ''; w.classList.remove('go', 'lab'); void w.offsetWidth; w.classList.add('go'); if (label) { w.classList.add('lab'); } SFX.play('whoosh'); if (label) { setTimeout(function () { SFX.play('sting'); }, T(300)); } return wait(label ? 1150 : 470); }
 var BRAND = ['#FFB547', '#3DD9C1', '#F6F1E7', '#C9A7FF', '#FF8FA3'];
 
 // ---- controls ----
@@ -11001,3 +10925,249 @@ if (!w && vol === 0) { window.LOBBY_MP3_OK = false; }
 /* /karakter_patch */
 </script>
 
+<style id="cleanCss">
+/* ===== CLEAN: roligere flater ===== */
+.bg .blob{opacity:.08!important;filter:blur(90px)}
+.bg .grid{opacity:.45}
+.bg .spk:nth-child(2n){display:none}
+.chip .ava,.gcard.sel .gi,.dwho .wh .ava,.tile.typing .av,.code .cl{animation:none!important}
+.timer b{background-image:none!important;animation:none!important}
+.brow .bar b:after{display:none}
+.timer.low{animation:none}
+#s-title .big{text-shadow:0 6px 0 rgba(0,0,0,.28)}
+.pcard{box-shadow:0 10px 30px rgba(0,0,0,.28)}
+.pcard:before{opacity:.75}
+.acard{box-shadow:0 12px 28px rgba(0,0,0,.28)}
+.on-v .acard{animation:none}
+.vs{text-shadow:none}
+.bubble{box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.ph{background:radial-gradient(ellipse 90% 30% at 50% 0%,#261d4a 0%,transparent 70%)}
+.ph .opt{border-width:2px}
+.ph .big{animation:none}
+/* lobby: mindre støy */
+.code{animation:none!important;box-shadow:none!important}
+.code .cl{text-shadow:0 3px 0 rgba(0,0,0,.35)!important;animation:none!important}
+#julBtn{border-style:solid!important;border-width:1px!important}
+.gcard{background:transparent!important;border-color:transparent!important;box-shadow:none!important}
+.gcard:hover{background:rgba(255,255,255,.05)!important}
+.gcard.sel{background:color-mix(in srgb,var(--acc) 18%,transparent)!important;border-color:var(--acc)!important}
+.hint{font-size:13px;opacity:.7}
+.chip.free{opacity:.45}
+/* ===== KINO: striper og vignett under overganger ===== */
+#cine{position:absolute;inset:0;z-index:95;pointer-events:none}
+#cine:before,#cine:after{content:'';position:absolute;left:0;right:0;height:62px;background:#07050d;transition:transform .55s cubic-bezier(.6,0,.2,1)}
+#cine:before{top:0;transform:translateY(-100%)}
+#cine:after{bottom:0;transform:translateY(100%)}
+#cine i{position:absolute;inset:0;background:radial-gradient(ellipse 75% 70% at 50% 50%,transparent 55%,rgba(5,3,12,.55) 100%);opacity:0;transition:opacity .5s}
+#stage.cine #cine:before,#stage.cine #cine:after{transform:none}
+#stage.cine #cine i{opacity:1}
+@media (prefers-reduced-motion:reduce){#cine{display:none}}
+/* ===== Skogsrådet: én natt (02.12.2026) ===== */
+#s-raad .nsky{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;border-radius:inherit}
+#s-raad .nsky::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#3d6aa8 0%,#7fb0d9 45%,#f2c98a 100%);opacity:.0;transition:opacity 2.4s}
+#s-raad .nsky::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#05061a 0%,#111a46 55%,#1d2a5e 100%);opacity:0;transition:opacity 2.4s}
+#s-raad .nsky.night::after{opacity:.92}
+#s-raad .nsky.dawn::before{opacity:.55;transition:opacity 1.2s}
+#s-raad .nsun,#s-raad .nmoon,#s-raad .nstars,#s-raad .ntrees,#s-raad .neyes,#s-raad .nfog{position:absolute;z-index:1}
+#s-raad .nmoon{right:150px;top:60px;width:110px;height:110px;border-radius:50%;background:radial-gradient(circle at 38% 38%,#fffbe8,#f4e6b0 55%,#d9c27a);box-shadow:0 0 60px 20px rgba(255,240,190,.35),0 0 160px 60px rgba(160,170,255,.18);transform:translateY(420px);opacity:0;transition:transform 3s cubic-bezier(.2,.7,.2,1),opacity 1.5s}
+#s-raad .night .nmoon{transform:none;opacity:1}
+#s-raad .nmoon::after{content:"";position:absolute;left:24%;top:30%;width:18%;height:18%;border-radius:50%;background:rgba(170,150,90,.35);box-shadow:30px 22px 0 -4px rgba(170,150,90,.3),8px 40px 0 -6px rgba(170,150,90,.25)}
+#s-raad .nsun{left:50%;top:520px;width:200px;height:200px;margin-left:-100px;border-radius:50%;background:radial-gradient(circle,#fff6c9,#ffc85a 55%,rgba(255,150,60,0) 72%);opacity:0;transition:none}
+#s-raad .dawn .nsun{animation:srSun 3.2s cubic-bezier(.2,.7,.2,1) both}
+@keyframes srSun{0%{opacity:0;transform:translateY(180px) scale(.8)}40%{opacity:1}100%{opacity:0;transform:translateY(-260px) scale(1.4)}}
+#s-raad .nstars{inset:0;opacity:0;transition:opacity 2s;background-image:radial-gradient(1.6px 1.6px at 8% 12%,#fff,transparent),radial-gradient(1.2px 1.2px at 22% 30%,#fff,transparent),radial-gradient(2px 2px at 35% 8%,#fff,transparent),radial-gradient(1.4px 1.4px at 48% 22%,#fff,transparent),radial-gradient(1.8px 1.8px at 61% 6%,#fff,transparent),radial-gradient(1.2px 1.2px at 70% 34%,#fff,transparent),radial-gradient(1.6px 1.6px at 83% 18%,#fff,transparent),radial-gradient(1.2px 1.2px at 93% 40%,#fff,transparent),radial-gradient(1.4px 1.4px at 14% 44%,#fff,transparent),radial-gradient(1.2px 1.2px at 56% 44%,#fff,transparent),radial-gradient(1.8px 1.8px at 28% 52%,#fff,transparent),radial-gradient(1.2px 1.2px at 76% 52%,#fff,transparent);animation:srTw 3s ease-in-out infinite alternate}
+#s-raad .night .nstars{opacity:1}
+@keyframes srTw{to{filter:brightness(.6)}}
+#s-raad .ntrees{left:-20px;right:-20px;bottom:0;height:300px;opacity:.0;transition:opacity 2s;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300' preserveAspectRatio='none'%3E%3Cg fill='%23060a20'%3E%3Cpath d='M20 300 L50 120 L80 300Z M70 300 L110 60 L150 300Z M140 300 L165 150 L190 300Z M300 300 L330 90 L360 300Z M350 300 L380 140 L410 300Z M250 300 L270 170 L290 300Z M-10 300 L10 170 L30 300Z'/%3E%3C/g%3E%3C/svg%3E") bottom/100% 100% no-repeat}
+#s-raad .night .ntrees{opacity:.9}
+#s-raad .neyes{inset:0;opacity:0;transition:opacity .6s}
+#s-raad .neyes.on{opacity:1}
+#s-raad .neyes::before,#s-raad .neyes::after{content:"";position:absolute;width:12px;height:7px;border-radius:50%;background:#ff5a3c;box-shadow:22px 0 0 #ff5a3c,0 0 16px 4px rgba(255,80,40,.7),22px 0 16px 4px rgba(255,80,40,.7);animation:srBlink 2.2s infinite}
+#s-raad .neyes::before{left:150px;top:560px}
+#s-raad .neyes::after{right:170px;top:540px;animation-delay:-.9s}
+@keyframes srBlink{0%,44%,52%,100%{transform:scaleY(1)}48%{transform:scaleY(.1)}}
+#s-raad .nfog{left:-10%;right:-10%;bottom:0;height:260px;background:radial-gradient(ellipse at 30% 100%,rgba(200,210,255,.22),transparent 60%),radial-gradient(ellipse at 75% 100%,rgba(200,210,255,.18),transparent 60%);opacity:0;transition:opacity 2s;animation:srFog 14s ease-in-out infinite alternate}
+#s-raad .night .nfog{opacity:1}
+@keyframes srFog{to{transform:translateX(6%)}}
+#s-raad .nraven{position:absolute;z-index:2;top:110px;left:-80px;font-size:56px;filter:drop-shadow(0 0 10px rgba(255,255,255,.3));animation:srRaven 3.6s linear forwards}
+@keyframes srRaven{0%{transform:translate(0,40px) scaleX(-1)}50%{transform:translate(700px,-20px) scaleX(-1)}100%{transform:translate(1450px,30px) scaleX(-1)}}
+#s-raad .nzz{position:absolute;z-index:2;left:820px;top:430px;font:900 34px var(--display);color:#b9c4ff;letter-spacing:.2em;animation:srZz 3.4s ease-out forwards}
+@keyframes srZz{0%{opacity:0;transform:translateY(20px)}20%{opacity:1}100%{opacity:0;transform:translate(60px,-90px) rotate(-12deg)}}
+#s-raad .rbar,#s-raad .rrow,#s-raad .nmoss{z-index:2}
+#s-raad.srnight .rbar p{color:#dfe4ff}
+#s-raad.srnight .fig .fa{filter:brightness(.55) saturate(.6);transition:filter 2s}
+#s-raad.srnight .fig .fn{opacity:.7}
+#s-raad .fig .fa{transition:filter 1.5s}
+/* mosen med de tre kortene */
+#s-raad .nmoss{position:absolute;left:560px;top:96px;width:420px;height:190px}
+#s-raad .nmound{position:absolute;left:10px;right:10px;bottom:6px;height:70px;border-radius:50% 50% 46% 46%/70% 70% 30% 30%;background:radial-gradient(ellipse at 50% 30%,#6aa84f,#3b6e2a 60%,#24451a);box-shadow:inset 0 -10px 18px rgba(0,0,0,.35),0 14px 24px rgba(0,0,0,.35)}
+#s-raad .nmound::before{content:"";position:absolute;inset:6px 20px auto;height:20px;border-radius:50%;background:repeating-radial-gradient(circle at 20% 50%,rgba(160,220,110,.5) 0 3px,transparent 3px 9px);opacity:.6}
+#s-raad .nmlab{position:absolute;left:0;right:0;bottom:-26px;text-align:center;font-weight:800;font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:var(--cream);opacity:.75}
+#s-raad .srtc.m{position:absolute;left:calc(84px + var(--i) * 92px);transform:rotate(calc((var(--i) - 1) * 7deg))}
+#s-raad .srtc.m{top:calc(8px + (var(--i) - 1) * (var(--i) - 1) * 8px)}
+/* rollekort på TV-en */
+.srtc{width:64px;height:90px;perspective:500px;flex:none}
+.srtc.m{width:74px;height:104px}
+.srtc.hid{visibility:hidden}
+.srtc.land{animation:srLand .35s cubic-bezier(.3,1.6,.5,1)}
+@keyframes srLand{0%{scale:1.2}100%{scale:1}}
+.srti{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.3,1.4,.5,1)}
+.flip>.srti{transform:rotateY(180deg)}
+.srtb,.srtf{position:absolute;inset:0;border-radius:10px;-webkit-backface-visibility:hidden;backface-visibility:hidden;overflow:hidden}
+.srtb{background:radial-gradient(circle at 50% 30%,#3b2f78,#1a1440 70%);border:3px solid #FFD166;box-shadow:0 6px 0 rgba(0,0,0,.35),0 10px 16px rgba(0,0,0,.35)}
+.srtb svg{position:absolute;inset:6%;width:88%;height:88%}
+.srtf{transform:rotateY(180deg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:#F6F1E7;border:3px solid #F6F1E7;box-shadow:0 6px 0 rgba(0,0,0,.35),0 10px 16px rgba(0,0,0,.35);text-align:center}
+.t-ulv .srtf{background:linear-gradient(160deg,#c43d33,#4a1210);border-color:#FF8A7A}
+.t-elg .srtf{background:linear-gradient(160deg,#5fae3a,#1e4a16);border-color:#B5EE80}
+.t-lemen .srtf{background:linear-gradient(160deg,#e0a12a,#6b3f0c);border-color:#FFE08A}
+.r-ravn .srtf{background:linear-gradient(160deg,#5b4a9a,#1a1238);border-color:#FF8A7A}
+.r-bjorn .srtf{background:linear-gradient(160deg,#8a5a2e,#2e1a0b);border-color:#B5EE80}
+.srtf i{font-style:normal;line-height:1}
+.srtc .srtf i{font-size:36px}.srtc.m .srtf i{font-size:40px}
+.srtc .srtf b{font-size:13px;font-weight:900;letter-spacing:.01em;white-space:nowrap}.srtc.m .srtf b{font-size:14px}
+.srfly{position:absolute;z-index:45;width:56px;height:78px;margin:0;border-radius:10px;background:radial-gradient(circle at 50% 30%,#3b2f78,#1a1440 70%);border:3px solid #FFD166;box-shadow:0 10px 20px rgba(0,0,0,.45);transform-origin:0 0;pointer-events:none}
+.srfly svg{position:absolute;inset:6%;width:88%;height:88%}
+#s-raad .fig .col .srtc{margin-bottom:4px}
+#s-raad .fig.dead .srtc{opacity:1}
+#s-raad .fig.dead{opacity:.5}
+/* kino-striper og store titler */
+.srcine{position:absolute;inset:0;z-index:48;pointer-events:none}
+.srcine::before,.srcine::after{content:"";position:absolute;left:0;right:0;height:72px;background:#000;transition:transform .6s cubic-bezier(.5,0,.2,1)}
+.srcine::before{top:0;transform:translateY(-100%)}.srcine::after{bottom:0;transform:translateY(100%)}
+.srcine.on::before,.srcine.on::after{transform:none}
+.srbig{position:absolute;z-index:62;left:0;right:0;top:250px;text-align:center;pointer-events:none;color:#F6F1E7;animation:srBigIn .7s cubic-bezier(.2,1.4,.4,1) both}
+.srbig b{display:block;font:900 110px/1 var(--display);letter-spacing:.02em;text-shadow:0 6px 0 rgba(0,0,0,.35),0 0 40px rgba(0,0,0,.6)}
+.srbig small{display:block;margin-top:12px;font-size:28px;font-weight:800;letter-spacing:.06em;opacity:.92;text-shadow:0 2px 8px rgba(0,0,0,.7)}
+.srbig.night b{color:#dfe4ff;text-shadow:0 0 30px rgba(140,160,255,.8),0 6px 0 rgba(0,0,0,.4)}
+.srbig.day b{color:#FFD166;text-shadow:0 0 40px rgba(255,200,80,.7),0 6px 0 rgba(0,0,0,.3)}
+.srbig.count b{font-size:220px;color:#FF6B5A}
+.srbig.pulse b{animation:srPulse .5s cubic-bezier(.2,1.6,.4,1)}
+@keyframes srPulse{0%{scale:1.6;opacity:.3}100%{scale:1;opacity:1}}
+.srbig.name{top:470px}.srbig.name b{font-size:84px;color:#FFD166}
+.srbig.bear b{color:#e9b27a;font-size:96px}
+.srbig.truth b{font-size:96px}
+.srbig.win{top:200px}.srbig.win b{font-size:100px}
+.srbig.win.t-ulv b{color:#FF8A7A}.srbig.win.t-elg b{color:#B5EE80}.srbig.win.t-lemen b{color:#FFE08A}
+.srbig.out{animation:srBigOut .5s ease-in both}
+@keyframes srBigIn{0%{opacity:0;transform:scale(1.5);filter:blur(10px)}100%{opacity:1;transform:none;filter:none}}
+@keyframes srBigOut{to{opacity:0;transform:scale(.9) translateY(-20px);filter:blur(6px)}}
+/* spotlys når noen jages ut */
+#s-raad.srfocus .fig:not(.srspot){filter:brightness(.35);transition:filter .8s}
+#s-raad .fig.srspot{z-index:5}
+#s-raad .fig.srspot .spot{opacity:1!important;background:radial-gradient(ellipse at 50% 100%,rgba(255,240,190,.9),rgba(255,240,190,0) 70%)!important;transform:scale(1.6)}
+#s-raad .fig.srspot .fa{animation:srShiver .12s linear infinite}
+@keyframes srShiver{0%,100%{translate:0 0}50%{translate:1.5px 0}}
+.srarr{position:absolute;inset:0;width:1280px;height:720px;z-index:40;pointer-events:none;overflow:visible;transition:opacity .6s}
+.srarr.out{opacity:0}
+.srarr path{fill:none;stroke-width:5;stroke-linecap:round;filter:drop-shadow(0 2px 3px rgba(0,0,0,.5));opacity:.9}
+#s-raad .fig .srvc{background:#FF6B5A;color:#fff;font-weight:900;font-size:16px;border-radius:999px;padding:4px 12px;white-space:nowrap;animation:popwob .4s cubic-bezier(.3,1.6,.5,1)}
+/* ===== scenen: elgen bak den som jages ut ===== */
+.srx{position:absolute;inset:0;z-index:50;overflow:hidden;opacity:0;transition:opacity .35s;pointer-events:none}
+.srx.on{opacity:1}.srx.off{opacity:0;transition:opacity .6s}
+.srxbg{position:absolute;inset:-4%;background:radial-gradient(ellipse at 62% 22%,#2c3f7a 0%,#141b3e 45%,#05060f 100%);transform-origin:55% 45%;transition:transform 7s cubic-bezier(.2,.6,.3,1),filter .4s}
+.srx.push .srxbg{transform:scale(1.08)}
+.srxmoon{position:absolute;left:58%;top:8%;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle at 40% 40%,#fffdf0,#efe3b5 60%,#cdb97a);box-shadow:0 0 80px 30px rgba(255,240,200,.35),0 0 220px 90px rgba(150,170,255,.2);filter:blur(.4px)}
+.srxrays{position:absolute;left:30%;top:-10%;width:70%;height:120%;background:conic-gradient(from 200deg at 62% 14%,transparent 0deg,rgba(220,230,255,.12) 8deg,transparent 14deg,rgba(220,230,255,.08) 22deg,transparent 30deg,rgba(220,230,255,.1) 40deg,transparent 48deg);filter:blur(6px);animation:srRays 8s ease-in-out infinite alternate;mix-blend-mode:screen}
+@keyframes srRays{to{opacity:.55;transform:rotate(2deg)}}
+.srxtrees{position:absolute;left:-5%;right:-5%;bottom:0;background-repeat:repeat-x;background-position:bottom}
+.srxtrees.far{height:78%;opacity:.55;filter:blur(2.5px);background-size:420px 100%;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 500' preserveAspectRatio='none'%3E%3Cg fill='%23111a3a'%3E%3Cpath d='M40 500 L70 120 L100 500Z M120 500 L160 40 L200 500Z M230 500 L255 180 L280 500Z M300 500 L345 70 L390 500Z'/%3E%3C/g%3E%3C/svg%3E")}
+.srxtrees.near{height:100%;filter:blur(1px);background-size:640px 100%;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 720' preserveAspectRatio='none'%3E%3Cg fill='%2304050c'%3E%3Cpath d='M-20 720 L40 60 L100 720Z M520 720 L590 0 L660 720Z M470 720 L500 300 L530 720Z'/%3E%3Crect x='0' y='690' width='640' height='30'/%3E%3C/g%3E%3C/svg%3E")}
+.srxfog{position:absolute;left:-20%;right:-20%;height:240px;bottom:-40px;background:radial-gradient(ellipse at 30% 60%,rgba(190,200,240,.32),transparent 62%),radial-gradient(ellipse at 72% 50%,rgba(190,200,240,.26),transparent 60%);filter:blur(10px);animation:srFogX 9s ease-in-out infinite alternate}
+.srxfog.b{bottom:120px;opacity:.5;animation-duration:13s;animation-direction:alternate-reverse}
+.srxfog.front{z-index:56;bottom:-90px;height:200px;opacity:.7}
+@keyframes srFogX{to{transform:translateX(10%)}}
+.srxcut{position:absolute;inset:0;background:#000;animation:srCut .9s ease-out both}
+@keyframes srCut{0%{opacity:1}60%{opacity:1}100%{opacity:0}}
+.srxhero{position:absolute;z-index:54;left:600px;bottom:66px;width:400px;height:500px;transform-origin:50% 100%;transition:transform 7s cubic-bezier(.2,.6,.3,1)}
+.srx.push .srxhero{transform:scale(1.06)}
+.srxhero>.fav,.srxhero>svg,.srxhero>div:not(.srxshadow):not(.srxstars){position:absolute;left:0;bottom:0}
+.srxhero .srxshadow{position:absolute;left:30px;right:30px;bottom:-6px;height:36px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.7),transparent)}
+.srxhero>*:not(.srxshadow):not(.srxstars){filter:drop-shadow(-8px -4px 0 rgba(170,190,255,.18)) drop-shadow(0 0 24px rgba(120,140,255,.25)) brightness(.92)}
+.srxhero.tremble>*:not(.srxshadow):not(.srxstars){animation:srShiver .1s linear infinite}
+.srxhero .srxlook{transform:rotate(-4deg);transition:transform .5s}
+.srxhero.fall{transition:transform 1s cubic-bezier(.6,0,.9,.4);transform-origin:50% 96%;transform:translate(60px,10px) rotate(76deg)!important}
+.srxstars{position:absolute;left:50%;top:-10px;font-size:54px;animation:srStars 1.6s linear infinite;z-index:2}
+@keyframes srStars{0%{transform:translateX(-50%) rotate(0)}100%{transform:translateX(-50%) rotate(360deg)}}
+.srxvig{position:absolute;inset:0;z-index:57;background:radial-gradient(ellipse at 55% 50%,transparent 40%,rgba(0,0,0,.75) 100%)}
+.srxgrain{position:absolute;inset:-50%;z-index:57;opacity:.13;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");animation:srGrain .5s steps(4) infinite}
+@keyframes srGrain{0%{transform:translate(0,0)}25%{transform:translate(-5%,3%)}50%{transform:translate(4%,-4%)}75%{transform:translate(-2%,5%)}}
+.srxbars i{position:absolute;left:0;right:0;height:78px;background:#000;z-index:59}
+.srxbars i:first-child{top:0}.srxbars i:last-child{bottom:0}
+.srxcap{position:absolute;z-index:60;left:60px;bottom:100px;color:#F6F1E7;text-shadow:0 2px 10px #000;animation:srCap 3.2s ease-out both}
+.srxcap small{display:block;font:700 18px/1 ui-monospace,Menlo,monospace;letter-spacing:.2em;opacity:.8;text-transform:uppercase}
+.srxcap b{display:block;font:900 52px/1.1 var(--display)}
+@keyframes srCap{0%,15%{opacity:0;transform:translateY(10px)}30%,80%{opacity:1;transform:none}100%{opacity:0}}
+.srx.slow .srxbg{filter:saturate(.4) brightness(.85)}
+.srx.slow .srxhero>*:not(.srxshadow){filter:saturate(.5) brightness(.85) drop-shadow(0 0 24px rgba(120,140,255,.25))}
+.srx.flash::after{content:"";position:absolute;inset:0;z-index:61;background:#fff;animation:srFlash .14s ease-out}
+@keyframes srFlash{0%{opacity:1}100%{opacity:.2}}
+.srx.freeze .srxbg,.srx.freeze .srxhero{filter:grayscale(1) contrast(1.4) brightness(1.1)}
+.srx.freeze .srxgrain{opacity:.3}
+.srxpang{position:absolute;z-index:60;left:300px;top:150px;font:900 150px/1 var(--display);color:#FFE27A;-webkit-text-stroke:6px #1b1d24;letter-spacing:.02em;transform:rotate(-8deg);animation:srPang 1.6s cubic-bezier(.2,1.5,.4,1) both;text-shadow:0 10px 0 rgba(0,0,0,.4)}
+@keyframes srPang{0%{opacity:0;transform:rotate(-8deg) scale(2.4)}12%{opacity:1;transform:rotate(-8deg) scale(1)}80%{opacity:1}100%{opacity:0;transform:rotate(-8deg) scale(1.08)}}
+.mflash.big{transform:scale(2.2)}
+.tracer.srxtr{z-index:58;height:5px}
+.msmoke.srxsmoke{z-index:58}
+.hitfx.srxhit{z-index:58;transform:scale(1.6)}
+.pistol.srxgun{z-index:58;filter:drop-shadow(0 6px 10px rgba(0,0,0,.6)) brightness(.9)}
+/* elgen i scenen */
+#stage.srxOn #mooseBox{z-index:52;opacity:0;transition:opacity .2s}
+#stage.srxOn #bubble{z-index:63}
+#stage.srxOn.corner #mooseBox{left:330px;top:130px;transform:scale(1.1)}
+#stage.srxMoose.corner #mooseBox{opacity:1;transform:scale(1.1);transition:opacity 1.4s ease-out,transform 1.8s cubic-bezier(.2,.7,.2,1);filter:brightness(.8) contrast(1.05) drop-shadow(0 0 30px rgba(130,150,255,.35))}
+/* rolle-avsløring */
+.srrev{position:absolute;z-index:60;left:820px;top:150px;width:290px;height:400px;perspective:1200px;animation:srRevIn .6s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes srRevIn{0%{opacity:0;transform:translateY(60px) rotate(-6deg) scale(.7)}100%{opacity:1;transform:rotate(3deg)}}
+.srrev .srtb,.srrev .srtf{border-radius:26px;border-width:7px}
+.srrev .srtf{gap:6px;padding:18px}
+.srrev .srtf small{font-size:20px;font-weight:800;opacity:.9}
+.srrev .srtf i{font-size:130px;filter:drop-shadow(0 10px 16px rgba(0,0,0,.4))}
+.srrev .srtf b{font:900 54px/1 var(--display)}
+.srrev .srtf span{font-size:18px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;opacity:.85}
+.srrev .srti{transition:transform 1s cubic-bezier(.3,1.3,.5,1)}
+.srx.srxlite{background:rgba(5,6,20,.6);backdrop-filter:blur(2px)}
+.srx.srxlite .srrev{left:495px}
+/* bjørnen */
+.srbear{position:absolute;z-index:57;left:0;top:300px;font-size:220px;line-height:1;filter:drop-shadow(0 20px 20px rgba(0,0,0,.5));pointer-events:none}
+.srclaw{position:absolute;z-index:58;width:0;height:0}
+.srclaw i{position:absolute;left:-90px;width:200px;height:12px;border-radius:6px;background:linear-gradient(90deg,transparent,#fff 30%,#fff 70%,transparent);box-shadow:0 0 18px #ffb;transform:rotate(-35deg) scaleX(0);animation:srClaw .35s ease-out forwards}
+.srclaw i:nth-child(1){top:-40px}.srclaw i:nth-child(2){top:0;animation-delay:.05s}.srclaw i:nth-child(3){top:40px;animation-delay:.1s}
+@keyframes srClaw{to{transform:rotate(-35deg) scaleX(1)}}
+@media (prefers-reduced-motion:reduce){.srxgrain,.srxfog,.srxrays,#s-raad .nfog,#s-raad .nstars{animation:none}}
+/* ===== mobilen ===== */
+.ph.srnph{background:radial-gradient(ellipse at 50% 0%,#24306b,#0b0d24 70%)!important}
+.ph.srnph .step{color:#dfe4ff}
+.srpc{width:236px;height:350px;margin:14px auto 6px;perspective:900px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.srpc .srtb,.srpc .srtf{border-radius:22px;border-width:5px}
+.srpc .srtb svg{inset:10% 14% 22%;width:72%;height:68%}
+.srpc .srtap{position:absolute;left:0;right:0;bottom:22px;text-align:center;color:#FFD166;font-weight:800;font-size:15px;animation:srTapB 1.6s ease-in-out infinite}
+@keyframes srTapB{50%{opacity:.45}}
+.srpc .srtf{padding:14px 16px;gap:4px;justify-content:flex-start}
+.srpc .srtf small{font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;opacity:.85;margin-top:4px}
+.srpc .srtf i{font-size:68px;filter:drop-shadow(0 6px 10px rgba(0,0,0,.35))}
+.srpc .srtf b{font:900 34px/1 var(--display)}
+.srpc .srtf em{font-style:normal;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;background:rgba(0,0,0,.28);padding:3px 10px;border-radius:999px}
+.srpc .srtf p{margin:3px 0 0;font-size:13.5px;line-height:1.28;opacity:.95}
+.srpc .srtf p.srgoal{font-weight:800}
+.srhint{text-align:center;font-size:14px;opacity:.8;margin:8px 12px}
+.srnt{text-align:center;font-size:18px;font-weight:800;margin:10px 8px 12px;color:#F6F1E7}
+.srmoss{display:flex;gap:12px;justify-content:center;margin:10px 0}
+.srmb{position:relative;width:84px;height:118px;border-radius:12px;border:3px solid #FFD166;background:radial-gradient(circle at 50% 30%,#3b2f78,#1a1440 70%);padding:0;box-shadow:0 6px 0 rgba(0,0,0,.35)}
+.srmb svg{position:absolute;inset:8%;width:84%;height:84%}
+.srmb span{position:absolute;left:0;right:0;bottom:-26px;font-weight:900;color:#F6F1E7}
+.srwl{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin:8px 0 14px}
+.srw{display:flex;flex-direction:column;align-items:center;gap:4px;font-weight:800;color:#FF8A7A}
+.srmini{width:150px;margin:12px auto;padding:16px;border-radius:18px;display:flex;flex-direction:column;align-items:center;gap:4px;color:#F6F1E7;border:4px solid #F6F1E7}
+.srmini.t-ulv{background:linear-gradient(160deg,#c43d33,#4a1210)}.srmini.t-elg{background:linear-gradient(160deg,#5fae3a,#1e4a16)}.srmini.t-lemen{background:linear-gradient(160deg,#e0a12a,#6b3f0c)}
+.srmini i{font-style:normal;font-size:60px}.srmini b{font:900 26px var(--display)}.srmini small{opacity:.85}
+.srmemo{margin:8px 10px;padding:10px 14px;border-radius:14px;background:rgba(255,107,90,.18);border:2px solid rgba(255,107,90,.5);font-weight:700;text-align:center}
+.ph .srready{display:block;margin:12px auto}
+div.srready.on{text-align:center;font-weight:800;color:#9BE15D;font-size:18px;margin:12px}
+.ph.srph .pgrid .pbtn{opacity:1}
+#stage.srxFreeze #mooseBox{filter:grayscale(1) contrast(1.4) brightness(1.1)!important;transition:none!important}
+#stage.srxOn #bubble{left:50%!important;top:auto!important;bottom:16px;width:auto;max-width:900px;transform:translateX(-50%)!important;background:none!important;color:#FFE9A8!important;font-size:28px;font-weight:700;text-shadow:0 2px 6px #000;box-shadow:none!important;padding:4px 10px}
+#stage.srxOn #bubble:after{display:none}
+#stage.srxOn #bubble .brest{color:transparent}
+#stage.srxMeasure #mooseBox{opacity:0!important;transition:none!important}
+
+</style>
