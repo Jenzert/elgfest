@@ -23,11 +23,12 @@
         if (!T || !T.WebGLRenderer || T.__lett) { return; }
         T.__lett = true;
         var R = T.WebGLRenderer;
-        var W = function (p) { p = p || {}; p.antialias = false; p.powerPreference = 'high-performance'; var r = new R(p); try { var isp = r.setPixelRatio; r.setPixelRatio = function (v) { return isp.call(r, Math.min(v || 1, 1)); }; r.setPixelRatio(1); } catch (e) {} return r; };
+        var W = function (p) { p = p || {}; p.antialias = false; p.powerPreference = 'high-performance'; var r = new R(p); try { var isp = r.setPixelRatio; r.setPixelRatio = function (v) { return isp.call(r, Math.min(v || 1, 1)); }; r.setPixelRatio(1); } catch (e) {} try { var ore = r.render; r.render = function (sc, cam) { if (FR & 1) { return; } return ore.call(r, sc, cam); }; } catch (e) {} return r; };
         W.prototype = R.prototype;
         T.WebGLRenderer = W;
       } catch (e) {}
     }
+    var FR = 0; (function tick() { FR++; requestAnimationFrame(tick); })();
     var _T;
     Object.defineProperty(window, 'THREE', { configurable: true, get: function () { return _T; }, set: function (v) { _T = v; Promise.resolve().then(function () { patch(_T); }); } });
   } catch (e) {}
