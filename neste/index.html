@@ -11296,6 +11296,30 @@ say(fill(RAAD_LINES.reveal[r], { n: p.n }), r === 'elg' ? 'lei' : 'ler');
 if (r === 'lemen' && typeof confetti === 'function') { confetti(); }
 await srW(3600);
 }
+// TV: «Sannheten» – alle kort som ikke er snudd, flyr inn på rad og snus ett for ett
+async function srkTruth(R) {
+var ks = R.order.filter(function (k) { var c = R.cards[k]; return c && !c.classList.contains('flip') && P(k); });
+if (!ks.length || typeof stage === 'undefined' || !stage) { return; }
+var ov = h('div', 'ktruth'); stage.appendChild(ov); void ov.offsetWidth; ov.classList.add('on');
+var N = ks.length, gap = 18, W = Math.min(190, Math.floor((1160 - (N - 1) * gap) / N)), H = Math.round(W * 1.4), x0 = (1280 - (N * W + (N - 1) * gap)) / 2, y0 = 372 - H / 2;
+var els = ks.map(function (k, i) {
+var r = R.roles[k], o = SR_ROLES[r] || SR_ROLES.elg, c = h('div', 'ktc kauto t-' + o.team + ' r-' + r), inr = h('div', 'srti'), bk = h('div', 'srtb kb'), fr = h('div', 'srtf kf'), x = x0 + i * (W + gap);
+bk.innerHTML = SRK.back(); fr.innerHTML = SRK.front(r, o, { who: P(k).n }); inr.appendChild(bk); inr.appendChild(fr); c.appendChild(inr);
+c.style.cssText = 'left:' + x + 'px;top:' + y0 + 'px;width:' + W + 'px;height:' + H + 'px;font-size:' + (W / 25).toFixed(2) + 'px';
+ov.appendChild(c); var q = stagePos(R.cards[k]);
+c.animate([{ transform: 'translate(' + (q.x - x) + 'px,' + (q.y - y0) + 'px) scale(' + (q.w / W).toFixed(3) + ')', opacity: 0.4 }, { transform: 'none', opacity: 1 }], { duration: T(700), delay: i * 70, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'backwards' });
+R.cards[k].classList.add('hid'); return c;
+});
+SFX.play('whoosh'); await wait(950 + N * 70);
+for (var i = 0; i < els.length; i++) {
+var c = els[i], r = R.roles[ks[i]]; c.classList.add('flip'); SFX.play('flick');
+(function (c, r) { later(320, function () { c.classList.add(r === 'ulv' ? 'kbad' : r === 'ravn' ? 'kbad2' : 'kgood'); if (r === 'ulv') { SFX.play('stamp'); shake(c, 6); } }); })(c, r);
+await wait(r === 'ulv' ? 650 : 430);
+}
+await wait(2200);
+ks.forEach(function (k) { R.cards[k].classList.remove('hid'); R.cards[k].classList.add('flip'); });
+ov.classList.remove('on'); await wait(550); ov.remove();
+}
 
 // KORT-JS-SLUTT
 function srStep(R, st, ph, ms, sub) { R.st = st; R.vid = rid(); phase(ph); $('rSub').textContent = sub; if (ms) { timer('rTimer', 'rSecs', ms); $('s-raad').classList.add('on-v'); } pushState(); }
@@ -11517,7 +11541,7 @@ return { win: win, head: head };
 }
 async function srReveal(R) {
 srCine(true); var t = srBig('Sannheten', 'Alle kort snus', 'truth'); SFX.play('drum', 1.4); await wait(1800); t.out();
-for (var i = 0; i < R.order.length; i++) { var k = R.order[i], c = R.cards[k]; if (c && !c.classList.contains('flip')) { c.classList.add('flip'); SFX.play('flick'); await wait(380); } }
+await srkTruth(R);
 await wait(400); $('nMoss').classList.add('show'); R.mcards.forEach(function (c, i) { later(i * 300, function () { c.classList.add('flip'); SFX.play('flick'); }); }); await wait(1300);
 var res = srResult(R), w = res.win; R.win = res.head;
 var line = RAAD_LINES.end[res.head] || RAAD_LINES.end.none, wolves = srWolves(R).map(function (k) { return P(k) ? P(k).n : ''; }).filter(Boolean);
@@ -15346,7 +15370,7 @@ var FOOT = '<svg viewBox="0 0 120 12" aria-hidden="true"><g fill="none" stroke="
 // forsiden. o = SR_ROLES[role]; opt.who = «X var»-tekst, opt.full = med beskrivelse
 function front(role, o, opt) {
 opt = opt || {};
-return '<div class="kfr">' + corners() + '<div class="knum">' + (NUM[role] || '') + '</div><div class="ktop">' + (opt.who || 'Du er') + '</div>' +
+return '<div class="kfr' + (opt.full ? ' kfull' : '') + '">' + corners() + '<div class="knum">' + (NUM[role] || '') + '</div><div class="ktop">' + (opt.who || 'Du er') + '</div>' +
 '<div class="kwin">' + art(role) + '<div class="kvig"></div></div>' +
 '<div class="kname"><div class="knm">' + o.n + '</div></div><div class="kteam"><div class="ktm">' + o.t + '</div></div>' +
 (opt.full ? '<div class="ktxt"><div class="kp1">' + o.d + '</div><div class="kgoal">' + o.g + '</div></div>' : '') +
@@ -15530,6 +15554,23 @@ html.lett .kAur,html.lett .kFog,html.lett .kTw{animation:none}
 .flip .srtf.kf{visibility:visible}
 .flip .srtb.kb{visibility:hidden}
 .kspin .srtb.kb,.kspin .srtf.kf{visibility:visible!important;transition:none}
+/* ---------- TV: «Sannheten» – kortene på rad ---------- */
+.ktruth{position:absolute;inset:0;z-index:59;pointer-events:none;background:radial-gradient(ellipse at 50% 52%,rgba(40,28,80,.55),rgba(3,3,12,.9) 75%);opacity:0;transition:opacity .5s}
+.ktruth.on{opacity:1}
+.ktruth::before{content:"";position:absolute;left:50%;top:52%;width:1500px;height:1500px;margin:-750px 0 0 -750px;background:repeating-conic-gradient(from 0deg,rgba(255,220,140,.12) 0 4deg,transparent 4deg 16deg);-webkit-mask:radial-gradient(circle,#000 5%,transparent 55%);mask:radial-gradient(circle,#000 5%,transparent 55%);animation:kRot 40s linear infinite}
+.ktc{position:absolute;perspective:1000px}
+.ktc .srti{transition:transform .6s cubic-bezier(.3,1.3,.5,1)}
+.ktc .kname .knm{font-size:2.6em}
+.ktc .ktop{font-size:1.5em;letter-spacing:.12em;color:#fff;font-weight:900}
+.ktc .kfr{transition:box-shadow .3s}
+.ktc.kgood .kfr{box-shadow:0 0 0 2px var(--kc),0 0 26px 4px var(--kc)}
+.ktc.kbad .kfr,.ktc.kbad2 .kfr{box-shadow:0 0 0 3px #ff5a3c,0 0 44px 10px rgba(255,60,40,.75)}
+.ktc.kbad{animation:kBad .55s cubic-bezier(.2,1.6,.4,1)}
+@keyframes kBad{0%{transform:scale(1)}35%{transform:scale(1.16) rotate(-3deg)}100%{transform:scale(1.06)}}
+.ktc.kbad{transform:scale(1.06)}
+
+.kfr:not(.kfull) .kwin{height:56%}
+.srtc.kt .kfr .kwin{height:62%}
 
 /* KORT-CSS-SLUTT */
 </style>
