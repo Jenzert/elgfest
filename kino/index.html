@@ -12629,6 +12629,8 @@ async function kinoFinale(label, sub) {
   var w = kqWrap('kqfin', 'kqf'); var big = (label || 'Siste runde').replace(/!$/, '');
   var bulbs = kqE(w, 'kqbulbs'); for (var i = 0; i < 12; i++) { kqE(bulbs, 'kqbulb', null, '--d:' + (0.1 + i * 0.09).toFixed(2) + 's'); }
   var fl = kqE(w, 'kqflames'); for (var j = 0; j < 22; j++) { kqE(fl, 'kqflame', null, 'left:' + (j * 4.8 - 2).toFixed(1) + '%;--d:' + (Math.random() * 0.4).toFixed(2) + 's;--h:' + (90 + Math.random() * 90).toFixed(0) + 'px;--c:' + (j % 3 ? '#FF7A3D' : '#FFD166')); }
+  for (var em = 0; em < 34; em++) { kqE(w, 'kqember', null, 'left:' + kqRnd(2, 98).toFixed(1) + '%;--d:' + kqRnd(0.9, 3.2).toFixed(2) + 's;--x:' + kqRnd(-80, 80).toFixed(0) + 'px;--s:' + kqRnd(3, 8).toFixed(1) + 'px'); }
+  kqE(w, 'kqpyro l'); kqE(w, 'kqpyro r'); kqE(w, 'kqheat');
   kqE(w, 'kqvig');
   var tx = kqE(w, 'kqftx'); var b = kqE(tx, 'kqfb'); if (big.length > 10) { b.style.fontSize = '118px'; } kqLetters(b, big, 0, 0.04); if (sub) { kqE(tx, 'kqfs', sub); }
   kqE(w, 'kqbar t'); kqE(w, 'kqbar b'); kqE(w, 'kqflash');
@@ -15988,4 +15990,19 @@ html.lett .srx.freeze .srxbg,html.lett .srx.freeze .srxhero{filter:none!importan
 .kqr.k3 .kqrshade{left:0;top:0;bottom:0;width:720px;background:linear-gradient(90deg,rgba(7,6,13,.85) 0%,rgba(7,6,13,.55) 55%,rgba(7,6,13,0) 100%)}
 .kqr.k3 .kqrtx{left:90px;top:200px;width:620px}
 .kqr.k3 .kqrn{font-size:96px}
+/* Siste runde: ekte ild, glør, pyro og gulltekst */
+.kqf .kqflame{width:130px;margin-left:-20px;clip-path:none;border-radius:50% 50% 38% 38%/72% 72% 28% 28%;background:radial-gradient(ellipse 46% 72% at 50% 100%,#fffbe8 0%,#ffe08a 18%,#ffae3d 38%,#ff6a2a 56%,rgba(214,48,40,.55) 72%,rgba(214,48,40,0) 88%);filter:blur(4px);mix-blend-mode:screen;opacity:.95}
+.kqf .kqflames{bottom:60px;height:240px}
+.kqf .kqflames::after{content:'';position:absolute;left:0;right:0;bottom:-40px;height:120px;background:radial-gradient(ellipse 60% 100% at 50% 100%,rgba(255,140,50,.55),rgba(255,140,50,0));filter:blur(8px)}
+.kqf .kqheat{left:0;right:0;bottom:0;height:420px;background:linear-gradient(0deg,rgba(255,110,40,.28),rgba(255,110,40,0));opacity:0;transition:opacity .6s .9s}
+.kqf.go .kqheat{opacity:1}
+.kqf .kqember{bottom:120px;width:var(--s);height:var(--s);border-radius:50%;background:#ffd27a;box-shadow:0 0 8px 2px rgba(255,150,60,.9);opacity:0}
+.kqf.go .kqember{animation:kqEmber 2.6s ease-out var(--d) infinite}
+@keyframes kqEmber{0%{opacity:0;transform:translate(0,0)}12%{opacity:1}100%{opacity:0;transform:translate(var(--x),-520px)}}
+.kqf .kqpyro{bottom:70px;width:90px;height:520px;transform-origin:50% 100%;transform:scaleY(0);opacity:0;background:radial-gradient(ellipse 30% 50% at 50% 100%,#fff 0%,#ffe9a8 20%,rgba(255,200,90,.5) 45%,rgba(255,200,90,0) 70%),repeating-linear-gradient(180deg,rgba(255,240,200,.9) 0 3px,rgba(255,240,200,0) 3px 14px);-webkit-mask:linear-gradient(0deg,#000 30%,transparent);mask:linear-gradient(0deg,#000 30%,transparent);filter:blur(1.5px);mix-blend-mode:screen}
+.kqf .kqpyro.l{left:120px}.kqf .kqpyro.r{right:120px}
+.kqf.hit .kqpyro{animation:kqPyro 1.3s cubic-bezier(.2,.8,.3,1) forwards}
+@keyframes kqPyro{0%{opacity:1;transform:scaleY(0)}25%{opacity:1;transform:scaleY(1)}100%{opacity:0;transform:scaleY(1.05)}}
+.kqf .kqfb{text-shadow:none;filter:drop-shadow(0 8px 0 #6a160f) drop-shadow(0 0 30px rgba(255,170,60,.45))}
+.kqf .kqfb span{background:linear-gradient(180deg,#fffbea 0%,#ffe08a 42%,#d8901e 52%,#ffd77a 70%,#fff0c0 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 </style>
