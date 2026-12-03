@@ -11740,6 +11740,7 @@ function kqMenu() {
     ['Utstillingen', 'Snora klippes', 4, function () { return kinoOpening([]); }],
     ['Prisutdeling', 'Kveldens priser', 6, kqDemo(function (ps) { var a = [['🚀', 'Rakettrunden', '+380 poeng på én runde'], ['🎯', 'Stødig som en elg', 'Poeng i 4 runder'], ['📈', 'Comebacket', 'Klatret 3 plasser']]; return kinoAwards(a.slice(0, ps.length).map(function (x, i) { return { k: ps[i].k, e: x[0], t: x[1], d: x[2] }; })); })]
   ];
+  sc.push(['Rulletekst', 'Slutten på kvelden', 20, function () { return kinoCredits(); }]);
   return [['Kino', sc], ['Kino: trailere', tr]];
 }
 window.kqMenu = kqMenu;
@@ -11834,6 +11835,28 @@ window.kinoOpening = kinoOpening;
   }
   setInterval(warm, 1500);
 })();
+
+// ---- Rulletekst: slutten på kvelden (knapp i animasjonsmenyen) ----
+async function kinoCredits() {
+  var ps = H.players.slice().sort(function (a, b) { return (b.s || 0) - (a.s || 0); });
+  var w = kqWrap('kqcred', 'kqcr');
+  for (var i = 0; i < 40; i++) { kqE(w, 'kqcrstar', null, 'left:' + kqRnd(0, 100).toFixed(1) + '%;top:' + kqRnd(0, 100).toFixed(1) + '%;--d:' + kqRnd(0, 3).toFixed(2) + 's'); }
+  var clip = kqE(w, 'kqcrclip'), roll = kqE(clip, 'kqcrroll');
+  function sec(k, lines) { var s = kqE(roll, 'kqcrsec'); kqE(s, 'kqcrk', k); lines.forEach(function (l) { kqE(s, 'kqcrl', l); }); }
+  var t = kqE(roll, 'kqcrtitle'); kqE(t, 'kqcrlogo', '🦌'); kqE(t, 'kqcrb', 'Elgfest'); kqE(t, 'kqcrsub', 'Julebordet ' + new Date().getFullYear());
+  sec('Regi', ['Elgen']); sec('I hovedrollene', ps.length ? ps.map(function (p) { return p.n + (p.s ? '  ·  ' + p.s + ' poeng' : ''); }) : ['Alle dere']);
+  try { if (H.awd && H.awd.length) { sec('Kveldens priser', H.awd.map(function (x) { var p = P(x.k); return x.e + ' ' + x.t + ': ' + (p ? p.n : '?'); })); } } catch (e) {}
+  sec('Elgstemme', ['Elgen selv']); sec('Kongla', ['Kongla']); sec('Spesialeffekter', ['Konfetti, lyskastere og altfor mange trommevirvler']);
+  try { if (FM && FM.on) { sec('Catering', ['Slurkene dine']); } } catch (e) {}
+  sec('Takk for i kveld', ['Ingen elger ble skadet under innspillingen']);
+  var parade = kqE(w, 'kqcrpar'); ps.slice(0, 8).forEach(function (p, i) { var f = kqE(parade, 'kqcrfig', null, '--i:' + i); f.appendChild(kqFig(p.a, 'happy', 150, p.c)); });
+  kqE(w, 'kqvig'); kqE(w, 'kqbar t'); kqE(w, 'kqbar b');
+  void w.offsetWidth; w.classList.add('go'); try { SFX.play('fanfare'); } catch (e) {}
+  var dist = roll.offsetHeight + 370, dur = Math.max(9000, Math.min(26000, dist / 95 * 1000));
+  later(60, function () { roll.style.transition = 'transform ' + (T(dur) / 1000).toFixed(2) + 's linear'; roll.style.transform = 'translateY(' + (-dist) + 'px)'; });
+  try { await wait(dur + 400); w.classList.add('out'); await wait(450); } finally { setTimeout(function () { if (w.parentNode) { w.remove(); } }, 700); }
+}
+window.kinoCredits = kinoCredits;
 
 function wipe(label, sub, icon) { return cineWrap(wipe0(label, sub, icon)); }
 function wipe0(label, sub, icon) { var nwp = newWipe(label, sub, icon); if (nwp) { return nwp; } if (vcRandomOk(label)) { return vibeCheck({ random: true }).then(function () { return wipe(label, sub, icon); }); } if (label && icon !== false && !H.konWiped && H.phase !== 'lobby' && Math.random() < 0.16 && !/^(Duell!|Pallen|Poengtavla)$/.test(label)) { H.konWiped = 1; later(60000, function () { H.konWiped = 0; }); return konWipe(label, sub); }  if (label && H.game === 'dilem' && /^(Dilemma \d|Siste dilemma)/.test(label)) { return dmWipe(label, sub); } if (label && H.game === 'tid' && /^Kort \d/.test(label)) { return calWipe(label, sub); } if (label && H.game === 'bloff' && /^Kule \d/.test(label)) { return ballWipe(label, sub); } if (label && H.game === 'auk' && /^Skatt nr/.test(label)) { return aukWipe(label, sub); } if (label && H.game === 'hvem' && /^Spørsmål \d/.test(label)) { return spotWipe(label, sub); } if (label === 'Duell!') { return vsWipe(label, sub); } if (label && H.game === 'staf' && /^Stafett \d/.test(label)) { return batonWipe(label, sub); } if (label && H.game === 'skrev' && /^Runde \d/.test(label)) { return envWipe(label, sub); } if (label && H.game === 'quiz' && /^Spørsmål \d/.test(label)) { return flipWipe(label, sub); } if (label && H.game === 'spion' && /^Runde \d/.test(label)) { return spyWipe(label, sub); } if (label && H.game === 'est' && /^(Tall \d|Siste tall)/.test(label)) { return gaugeWipe(label.replace('!', ''), sub); } if (label && kinoOk() && (/^Siste kule/.test(label) || sub === 'Siste spørsmål')) { return kinoFinale(label, sub); } if (label && (/^Siste kule/.test(label) || sub === 'Siste spørsmål')) { return curtain(label.replace('!', ''), sub).then(function () { later(300, curtainOpen); return wait(500); }); } if (label && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) { return slashWipe(label, sub); } var w = $('wipe'); w.querySelector('b').textContent = label || ''; w.querySelector('small').textContent = sub || ''; w.querySelector('.wic').innerHTML = label && icon !== false ? (GICON[H.game] || '') : ''; w.classList.remove('go', 'lab'); void w.offsetWidth; w.classList.add('go'); if (label) { w.classList.add('lab'); } SFX.play('whoosh'); if (label) { setTimeout(function () { SFX.play('sting'); }, T(300)); } return wait(label ? 1150 : 470); }
@@ -13174,4 +13197,25 @@ body.srcineOn #fsBtn{opacity:0;pointer-events:none;transition:opacity .4s}
 /* lett modus (standard på TV): færre pynteanimasjoner som går i loop */
 html.lett .kq .kqdust,html.lett .kqld .kqldsp{display:none}
 html.lett .kqa .kqabeam,html.lett .kqrw .kqrwb,html.lett .kqsl .kqslbulb{animation:none!important;opacity:.7}
+/* ---- Rulletekst ---- */
+.kq.kqcr{background:#07060d}
+.kqcr .kqcrstar{width:3px;height:3px;border-radius:50%;background:#F6F1E7;opacity:.2}
+.kqcr.go .kqcrstar{animation:kqRwB 2.4s steps(2) var(--d) infinite}
+.kqcr .kqcrclip{left:0;right:0;top:78px;height:360px;overflow:hidden;-webkit-mask-image:linear-gradient(180deg,transparent,#000 12%,#000 85%,transparent);mask-image:linear-gradient(180deg,transparent,#000 12%,#000 85%,transparent)}
+.kqcr .kqcrroll{left:0;right:0;top:360px;text-align:center;transform:translateY(0)}
+.kqcr .kqcrroll>div{position:relative!important}
+.kqcr .kqcrtitle{margin-bottom:120px}
+.kqcr .kqcrtitle>div,.kqcr .kqcrsec>div{position:relative!important}
+.kqcr .kqcrlogo{font-size:110px;line-height:1}
+.kqcr .kqcrb{font:800 120px/1 var(--display);color:#FFD166;text-transform:uppercase;letter-spacing:-2px;text-shadow:0 6px 0 rgba(0,0,0,.5)}
+.kqcr .kqcrsub{margin-top:8px;font:700 28px var(--display);color:#F6F1E7;letter-spacing:.2em;text-transform:uppercase}
+.kqcr .kqcrsec{margin-bottom:70px}
+.kqcr .kqcrk{font:800 18px var(--display);letter-spacing:.4em;text-transform:uppercase;color:#FFD166;margin-bottom:10px}
+.kqcr .kqcrl{font:700 36px/1.35 var(--display);color:#F6F1E7}
+.kqcr .kqcrpar{left:0;right:0;bottom:86px;height:190px;display:flex;justify-content:center;gap:16px;z-index:3}
+.kqcr .kqcrpar .kqcrfig{position:relative!important;width:110px;height:180px;opacity:0;transform:translateY(60px)}
+.kqcr.go .kqcrfig{animation:kqCrIn .5s cubic-bezier(.2,1.4,.4,1) calc(.6s + var(--i) * .12s) forwards,kqCrHop .9s ease-in-out calc(1.2s + var(--i) * .15s) infinite alternate}
+@keyframes kqCrIn{to{opacity:1;transform:none}}
+@keyframes kqCrHop{from{transform:translateY(0)}to{transform:translateY(-14px)}}
+@media (prefers-reduced-motion:reduce){.kq.kqcr{display:none}}
 </style>
