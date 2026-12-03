@@ -13522,6 +13522,44 @@ function kw3Mode(m) {
   K.wash.color.setHex(spy ? 0x6a8a5a : 0xff3a5a); K.wash.intensity = spy ? 5 : 14;
   K.spots.forEach(function (sp) { sp.L.color.setHex(spy ? 0xb8f08a : 0xfff2dc); sp.cone.material.color.setHex(spy ? 0xb8f08a : 0xffffff); sp.pool.material.color.setHex(spy ? 0xb8f08a : 0xffffff); });
 }
+// ---- Påske: vinnerscenen i 3D får påskefjell-kulisse, sollys, store påskeegg på scenen og kylling på elgen ----
+function paskKW3Tex() {
+var c = document.createElement('canvas'); c.width = 2048; c.height = 1024; var x = c.getContext('2d'), i;
+var g = x.createLinearGradient(0, 0, 0, 1024); g.addColorStop(0, '#1d3f9a'); g.addColorStop(0.45, '#3f7ad8'); g.addColorStop(0.68, '#8fc0f0'); g.addColorStop(0.84, '#ffd28a'); g.addColorStop(1, '#ff9a50'); x.fillStyle = g; x.fillRect(0, 0, 2048, 1024);
+var sg = x.createRadialGradient(1024, 760, 0, 1024, 760, 380); sg.addColorStop(0, 'rgba(255,252,230,1)'); sg.addColorStop(0.12, 'rgba(255,240,170,1)'); sg.addColorStop(0.3, 'rgba(255,200,110,.5)'); sg.addColorStop(1, 'rgba(255,170,80,0)'); x.fillStyle = sg; x.fillRect(0, 0, 2048, 1024);
+x.save(); x.translate(1024, 760); for (i = 0; i < 28; i++) { x.rotate(Math.PI * 2 / 28); x.fillStyle = 'rgba(255,240,190,' + (i % 2 ? 0.07 : 0.12) + ')'; x.beginPath(); x.moveTo(0, 0); x.lineTo(1400, -60); x.lineTo(1400, 60); x.fill(); } x.restore();
+function range(base, amp, col, snow, seed) { var pts = [], n = 14; for (i = 0; i <= n; i++) { var px = i / n * 2048, h = base - amp * (0.45 + 0.55 * Math.abs(Math.sin(i * 1.7 + seed)) * (0.6 + 0.4 * Math.sin(i * 0.9 + seed * 2))); pts.push([px + (i % 2 ? 30 : -20), h]); }
+x.fillStyle = col; x.beginPath(); x.moveTo(0, 1024); pts.forEach(function (p) { x.lineTo(p[0], p[1]); }); x.lineTo(2048, 1024); x.fill();
+if (snow) { x.fillStyle = snow; pts.forEach(function (p, k) { if (k && k < pts.length - 1 && p[1] < pts[k - 1][1] && p[1] < pts[k + 1][1]) { var a = pts[k - 1], b = pts[k + 1], l = 0.35; x.beginPath(); x.moveTo(p[0] + (a[0] - p[0]) * l, p[1] + (a[1] - p[1]) * l); x.lineTo(p[0], p[1]); x.lineTo(p[0] + (b[0] - p[0]) * l, p[1] + (b[1] - p[1]) * l); x.lineTo(p[0] + (b[0] - p[0]) * l * 0.5, p[1] + (b[1] - p[1]) * l * 0.75); x.lineTo(p[0] + 8, p[1] + 34); x.lineTo(p[0] - 14, p[1] + 22); x.fill(); } }); } }
+range(880, 300, '#6f74b8', '#fbfbff', 1.1); range(930, 180, '#3f4c92', '#eef2ff', 2.9); range(990, 70, '#f4f6ff', null, 5.3);
+x.fillStyle = '#1e3b2c'; for (i = 0; i < 40; i++) { var tx = (i * 53.7) % 2048, ty = 1000 + (i % 3) * 10, th = 50 + (i * 37 % 40); x.beginPath(); x.moveTo(tx, ty - th); x.lineTo(tx - th * 0.32, ty); x.lineTo(tx + th * 0.32, ty); x.fill(); }
+var t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding; t.anisotropy = 4; return t;
+}
+function paskKW3Egg(col1, col2, seed) {
+var c = document.createElement('canvas'); c.width = 512; c.height = 256; var x = c.getContext('2d'); x.fillStyle = col1; x.fillRect(0, 0, 512, 256);
+x.fillStyle = col2; x.fillRect(0, 110, 512, 36); x.strokeStyle = '#FFFDF6'; x.lineWidth = 7; x.beginPath(); for (var i = 0; i <= 24; i++) { x.lineTo(i * 512 / 24, (i % 2 ? 70 : 90) - (seed % 2) * 6); } x.stroke(); x.beginPath(); for (i = 0; i <= 24; i++) { x.lineTo(i * 512 / 24, i % 2 ? 175 : 195); } x.stroke();
+x.fillStyle = '#FFFDF6'; for (i = 0; i < 16; i++) { x.beginPath(); x.arc(i * 32 + 16, 128, 6, 0, 7); x.fill(); }
+var t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding;
+var pts = []; for (i = 0; i <= 48; i++) { var a = i / 48 * Math.PI; pts.push(new THREE.Vector2(Math.max(0.0001, Math.sin(a) * (1 + 0.13 * Math.cos(a))), -Math.cos(a) * 1.35)); }
+var m = new THREE.Mesh(new THREE.LatheGeometry(pts, 48), new THREE.MeshPhysicalMaterial({ map: t, roughness: 0.35, clearcoat: 1, clearcoatRoughness: 0.15, envMapIntensity: 0.8 })); m.castShadow = true; return m;
+}
+function paskKW3(on) {
+var K = KW3; if (!K) { return; }
+if (!K.pk) {
+K.pk = { map: K.cu.material.map, fog: K.sc.fog.color.getHex(), fogD: K.sc.fog.density, bulb: K.bulbs.children[0] && K.bulbs.children[0].material.color.getHex(), tex: null, g: new THREE.Group() };
+[[-10.5, 0, -1.5, 2.1, '#FFD54A', '#E8467C', 0.2], [10.8, 0, -1.2, 2.3, '#A7E8BD', '#6C4CF0', -0.25], [-12.6, 0, 1.6, 1.1, '#C3B1FF', '#FF9F1C', 0.5], [12.4, 0, 2.4, 1.0, '#FFB3C7', '#3FB37F', -0.4], [-8.6, 0, 4.2, 0.6, '#9AD8FF', '#FFD54A', 0.9], [8.9, 0, 4.6, 0.55, '#FFD54A', '#3E9BE0', -0.8]].forEach(function (q, i) { var e = paskKW3Egg(q[4], q[5], i); e.scale.setScalar(q[3]); e.position.set(q[0], 1.35 * q[3], q[2]); e.rotation.set(0.12 * Math.sin(i), q[6], 0.1 * Math.cos(i * 2)); K.pk.g.add(e); });
+var sunL = new THREE.PointLight(0xffd58a, 0, 40, 1.6); sunL.position.set(0, 9, -2); K.pk.g.add(sunL); K.pk.sun = sunL;
+K.pk.g.visible = false; K.sc.add(K.pk.g);
+}
+var P0 = K.pk; if (on && !P0.tex) { P0.tex = paskKW3Tex(); }
+K.cu.material.map = on ? P0.tex : P0.map; K.cu.material.emissiveMap = on ? P0.tex : null; K.cu.material.emissive.setHex(on ? 0x6a6660 : 0x000000); K.cu.material.needsUpdate = true;
+K.sc.fog.color.setHex(on ? 0x2a2440 : P0.fog); K.sc.fog.density = on ? 0.018 : P0.fogD;
+if (K.bulbs.children[0]) { K.bulbs.children[0].material.color.setHex(on ? 0xfff3b0 : P0.bulb); }
+P0.g.visible = !!on; P0.sun.intensity = on ? 3 : 0;
+if (on) { K.wash.color.setHex(0xffc94a); K.wash.intensity = 5; }
+try { if (K.e && K.e.pask) { K.e.pask(!!on); } } catch (e) {}
+}
+(function () { var m0 = kw3Mode; kw3Mode = function (m) { m0(m); try { paskKW3(typeof PASK !== 'undefined' && PASK.on && m !== 'spy'); } catch (e) {} }; })();
 function kw3CrownOn(i) { var K = KW3; if (!K) { return; } K.crown.visible = true; K.crownFrom = i; K.crownTo = i; K.crownT = -1; }
 function kw3CrownFly(a, b) { var K = KW3; if (!K) { return; } K.crownFrom = a; K.crownTo = b; K.crownT = (performance.now() - K.t0) / 1000; try { SFX.play('whoosh'); } catch (e) {} }
 function kw3Run() { var K = KW3; if (!K) { return; } K.runT = (performance.now() - K.t0) / 1000; }
@@ -14482,6 +14520,9 @@ html.pask #phone:before,html.pask #sideFrame:before{content:"";position:absolute
 @keyframes pkGar{from{background-position:0 0}to{background-position:8px 1px}}
 html.pask #phone,html.pask #sideFrame{position:relative}
 @media (prefers-reduced-motion:reduce){html.pask #phone:before,html.pask #sideFrame:before{animation:none}}
+
+/* pallen som påskeegg */
+html.pask .pblk{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2260%22%20height%3D%2226%22%20viewBox%3D%220%200%2060%2026%22%3E%3Cpath%20d%3D%22M0%208%20L15%2018%20L30%208%20L45%2018%20L60%208%22%20fill%3D%22none%22%20stroke%3D%22%23FFFDF6%22%20stroke-width%3D%225%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E"),linear-gradient(transparent 104px,rgba(255,253,246,.85) 104px 112px,rgba(232,70,124,.75) 112px 136px,rgba(255,253,246,.85) 136px 144px,transparent 144px),url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2240%22%20height%3D%2220%22%20viewBox%3D%220%200%2040%2020%22%3E%3Ccircle%20cx%3D%2210%22%20cy%3D%2210%22%20r%3D%224.5%22%20fill%3D%22%23FFFDF6%22/%3E%3Ccircle%20cx%3D%2230%22%20cy%3D%2210%22%20r%3D%224.5%22%20fill%3D%22%23FFFDF6%22%20opacity%3D%22.7%22/%3E%3C/svg%3E"),linear-gradient(rgba(255,255,255,.18),rgba(0,0,0,.08))!important;background-position:0 64px,0 0,0 160px,0 0!important;background-size:60px 26px,100% 100%,40px 20px,100% 100%!important;background-repeat:repeat-x,no-repeat,repeat-x,no-repeat!important}
 /* påske-entré */
 #paskEnt{position:absolute;inset:0;z-index:80;overflow:hidden;background:#05060f;cursor:pointer;animation:pkEIn .5s ease both}
 #paskEnt.out{opacity:0;transition:opacity .6s ease}
