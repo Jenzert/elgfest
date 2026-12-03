@@ -3237,6 +3237,7 @@ html.lett .kino .kb{animation:none;transform:rotate(var(--r))}
 
 <section class="scr on" id="s-lobby" aria-label="Lobby">
 <button id="julBtn" type="button" aria-pressed="false"><span class="jico" aria-hidden="true">🎄</span><span class="jtx"><b>Julebord-pakke</b><small>Trykk for juleversjonen</small></span><span class="jsw">AV</span></button>
+<button id="paskBtn" type="button" aria-pressed="false"><span class="jico" aria-hidden="true">🐣</span><span class="jtx"><b>Påskepakke</b><small>Trykk for påskeversjonen</small></span><span class="jsw">AV</span></button>
 <div class="col">
 <div class="games" id="games" role="group" aria-label="Velg spill"></div>
 <div class="gcap" id="gcap" aria-live="polite"></div>
@@ -4260,6 +4261,36 @@ var julBallG = new THREE.IcosahedronGeometry(0.2, 4), jbb = julBallG.attributes.
 for (jb = 0; jb < jbb.count; jb++) { var jv = new THREE.Vector3().fromBufferAttribute(jbb, jb), jn = 1 + 0.13 * noise(jv.x * 21, jv.y * 21, jv.z * 21); jbb.setXYZ(jb, jv.x * jn, jv.y * jn, jv.z * jn); }
 julBallG.computeVertexNormals(); julBall.add(new THREE.Mesh(julBallG, julWhite));
 julHat.traverse(function (o) { if (o.isMesh) { o.castShadow = false; o.receiveShadow = false; } });
+// ---------- påske: en påskekylling med solbriller som sitter på hodet (skjult til påskepakken er på) ----------
+var paskHat = new THREE.Group(); paskHat.visible = false; head.add(paskHat);
+paskHat.position.set(LADY ? 0 : 0.02, LADY ? 1.42 : 1.42, LADY ? -0.02 : -0.06); paskHat.scale.setScalar(LADY ? 1.1 : 1.45);
+var pkYel = phys(0xffcf33, { roughness: 0.92, sheen: 1, sheenRoughness: 0.35, sheenColor: new THREE.Color(0xfff2a8), envMapIntensity: 0.4, bumpMap: furTex, bumpScale: 0.12 });
+var pkOra = phys(0xff8a1c, { roughness: 0.45, clearcoat: 0.6, envMapIntensity: 0.5 });
+var pkBlk = phys(0x0d0a14, { roughness: 0.15, clearcoat: 1, envMapIntensity: 0.9 });
+function pkFluff(r, amp, det) { var g = new THREE.IcosahedronGeometry(r, det || 4), a = g.attributes.position; for (var i = 0; i < a.count; i++) { var v = new THREE.Vector3().fromBufferAttribute(a, i), f = 1 + amp * noise(v.x * 9 / r, v.y * 9 / r, v.z * 9 / r); a.setXYZ(i, v.x * f, v.y * f, v.z * f); } g.computeVertexNormals(); return g; }
+var pkNest = new THREE.Mesh(new THREE.TorusGeometry(0.36, 0.11, 10, 40), phys(0xb07a3a, { roughness: 1, bumpMap: furTex, bumpScale: 0.3 })); pkNest.rotation.x = Math.PI / 2; pkNest.scale.set(1, 1, 0.8); pkNest.position.y = 0.02; paskHat.add(pkNest);
+var pkBody = new THREE.Mesh(pkFluff(0.34, 0.06), pkYel); pkBody.scale.set(1, 0.9, 1.05); pkBody.position.y = 0.22; paskHat.add(pkBody);
+var pkHead = new THREE.Group(); pkHead.position.set(0, 0.56, 0.06); paskHat.add(pkHead);
+pkHead.add(new THREE.Mesh(pkFluff(0.24, 0.07), pkYel));
+var pkBeak = new THREE.Mesh(new THREE.ConeGeometry(0.07, 0.16, 16), pkOra); pkBeak.rotation.x = Math.PI / 2; pkBeak.position.set(0, -0.03, 0.26); pkHead.add(pkBeak);
+var pkShade = new THREE.Group(); pkShade.position.set(0, 0.04, 0.2); pkHead.add(pkShade);
+[-1, 1].forEach(function (sd) { var l = new THREE.Mesh(new THREE.CircleGeometry(0.085, 24), pkBlk); l.position.set(sd * 0.09, 0, 0.02); l.rotation.y = sd * 0.35; l.scale.y = 0.8; pkShade.add(l); });
+var pkBr = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.022, 0.02), pkBlk); pkBr.position.set(0, 0.05, 0.02); pkShade.add(pkBr);
+var pkTuft = new THREE.Group(); pkTuft.position.set(0, 0.22, 0); pkHead.add(pkTuft);
+[-0.4, 0, 0.45].forEach(function (a, i) { var t = new THREE.Mesh(new THREE.ConeGeometry(0.035, 0.18, 8), pkYel); t.position.set(Math.sin(a) * 0.05, 0.06, 0); t.rotation.z = -a; t.scale.setScalar(i === 1 ? 1.2 : 0.9); pkTuft.add(t); });
+var pkWings = [-1, 1].map(function (sd) { var w = new THREE.Mesh(pkFluff(0.15, 0.08, 3), pkYel); w.scale.set(0.45, 0.8, 1); w.position.set(sd * 0.31, 0.24, -0.02); w.rotation.z = sd * 0.3; paskHat.add(w); return w; });
+[-1, 1].forEach(function (sd) { var ft = new THREE.Mesh(new THREE.ConeGeometry(0.05, 0.14, 3), pkOra); ft.rotation.x = Math.PI / 2; ft.position.set(sd * 0.12, -0.04, 0.3); ft.scale.y = 0.5; paskHat.add(ft); });
+paskHat.traverse(function (o) { if (o.isMesh) { o.castShadow = false; o.receiveShadow = false; } });
+function paskCan(on) {
+if (!on) { julCan(false); return; }
+var cv = canTex.image, x = cv.getContext('2d'), i;
+var g = x.createLinearGradient(0, 0, 0, 256); g.addColorStop(0, '#FFB01F'); g.addColorStop(1, '#E2620B'); x.globalAlpha = 1; x.fillStyle = g; x.fillRect(0, 0, 512, 256);
+x.fillStyle = '#FFF4C2'; for (i = 0; i < 30; i++) { x.globalAlpha = 0.2 + Math.random() * 0.4; x.beginPath(); x.ellipse(Math.random() * 512, Math.random() * 256, 4 + Math.random() * 5, 6 + Math.random() * 7, 0, 0, 7); x.fill(); }
+x.globalAlpha = 1; x.fillStyle = '#3FB37F'; x.fillRect(0, 26, 512, 10); x.fillRect(0, 220, 512, 8);
+x.font = '900 78px sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle';
+[[128, 0], [384, 0]].forEach(function (p) { x.save(); x.translate(p[0], 128); x.rotate(-0.12); x.fillStyle = '#7a2a05'; x.fillText('PÅSKE', 4, 4); x.fillStyle = '#FFFDF6'; x.fillText('PÅSKE', 0, 0); x.restore(); });
+canTex.needsUpdate = true;
+}
 function julCan(on) {
 var cv = canTex.image, x = cv.getContext('2d'), i;
 var g = x.createLinearGradient(0, 0, 0, 256); g.addColorStop(0, on ? '#b3121b' : '#3a2a6e'); g.addColorStop(1, on ? '#5e0910' : '#1d1440'); x.globalAlpha = 1; x.fillStyle = g; x.fillRect(0, 0, 512, 256);
@@ -4575,6 +4606,7 @@ body.rotation.z = -0.04 * shrug;
 ears.forEach(function (e) { e.g.rotation.z = e.sd * (0.42 + 0.08 * Math.sin(t * 2.3 + e.sd) + 0.2 * shrug); });
 antlers.forEach(function (a, ai) { a.rotation.z = 0.01 * Math.sin(t * 9 + ai); });
 var spk = (t % 3.3) / 3.3; sparkle.scale.setScalar(spk < 0.12 ? Math.sin(spk / 0.12 * Math.PI) + 0.001 : 0.001); sparkle.rotation.z = t * 2;
+if (paskHat.visible) { var pkt = t % 6.5; paskHat.rotation.z = 0.04 * Math.sin(t * 1.6) + 0.04 * nod; pkBody.scale.y = 0.9 + 0.025 * Math.sin(t * 4.2); pkHead.rotation.x = pkt > 5.2 && pkt < 5.9 ? 0.5 * Math.sin((pkt - 5.2) / 0.7 * Math.PI * 3) : 0.06 * Math.sin(t * 2.1); pkHead.rotation.y = 0.35 * Math.sin(t * 0.7); pkWings[0].rotation.z = -0.3 - (pkt > 3 && pkt < 3.6 ? 0.6 * Math.abs(Math.sin((pkt - 3) * 18)) : 0); pkWings[1].rotation.z = 0.3 + (pkt > 3 && pkt < 3.6 ? 0.6 * Math.abs(Math.sin((pkt - 3) * 18)) : 0); }
 if (julHat.visible) { julHat.rotation.z = 0.1 + 0.035 * Math.sin(t * 1.7) + 0.05 * nod; julHat.rotation.x = -0.18 + 0.03 * Math.sin(t * 2.3 + 1); julBall.position.y = julCurve.getPointAt(1).y + 0.04 * Math.sin(t * 3.1); julBall.rotation.z = 0.3 * Math.sin(t * 2.2); }
 hair.rotation.z = -0.06 * Math.sin(t * Math.PI * 2 / per + 2.4); hair.rotation.x = 0.05 * Math.sin(t * 2.1) + 0.12 * nod;
 // eyes find the camera through the sway, then drift off sly
@@ -4728,7 +4760,8 @@ if (!HOST) { raf = requestAnimationFrame(frame); }
 return { dress: DRESS, state: state,
 renderer: renderer, scene: scene, camera: camera, side: OPT.side || 0, tick: frame,
 pivots: function () { return [armPivot, rArmPivot]; },
-addGuest: function (g) { guests.push(g); g.set('vis', false); if (julHat.visible && g.jul) { g.jul(true); } },
+addGuest: function (g) { guests.push(g); g.set('vis', false); if (julHat.visible && g.jul) { g.jul(true); } if (paskHat.visible && g.pask) { g.pask(true); } },
+pask: function (on) { paskHat.visible = !!on; if (!LADY) { paskCan(!!on); hair.visible = !on && !julHat.visible; } guests.forEach(function (gg) { if (gg.pask) { gg.pask(on); } }); },
 jul: function (on) { julHat.visible = !!on; if (!LADY) { julCan(!!on); hair.visible = !on; } guests.forEach(function (gg) { if (gg.jul) { gg.jul(on); } }); },
 resize: function (w2, h2) { W = w2; H = h2; renderer.setSize(w2, h2, false); camera.aspect = w2 / h2; camera.updateProjectionMatrix(); },
 intro: function (on) { state.intro = on ? Math.max(0.001, (performance.now() - t0) / 1000) : 0; },
@@ -7152,7 +7185,7 @@ pv.addEventListener('click', function () { go(-1); }); nx.addEventListener('clic
 row.appendChild(pv); row.appendChild(mid); row.appendChild(nx); bx.appendChild(row); if (pvg) { bx.appendChild(h('small', 'vipd', pvg.tag + ' · ' + pvg.who + (PVM[pvg.id] ? ' · ca. ' + PVM[pvg.id] + ' min' : ''))); }
 var n = ps.pl.length, ok = n >= 3; var st = h('button', 'send vipgo', ok ? 'Alle er med!' : 'Venter på ' + (3 - n) + ' til'); st.type = 'button'; st.disabled = !ok;
 st.addEventListener('click', function () { if (st.disabled) { return; } st.disabled = true; S.goN = (S.goN || 0) + 1; send({ go: S.goN }); st.textContent = 'Starter…'; });
-bx.appendChild(st); bx.appendChild(h('small', 'viph', 'Velg spill og start når alle har kommet inn')); bx.appendChild(fmVipBtn(ps)); bx.appendChild(julVipBtn(ps)); return bx;
+bx.appendChild(st); bx.appendChild(h('small', 'viph', 'Velg spill og start når alle har kommet inn')); bx.appendChild(fmVipBtn(ps)); bx.appendChild(julVipBtn(ps)); bx.appendChild(paskVipBtn(ps)); return bx;
 }
 function reactBar(ph) {
 var bar = h('div', 'reacts'); bar.appendChild(h('small', null, 'Reager på TV-en'));
@@ -7277,7 +7310,24 @@ if (mode === 'phone' && !!ps.jul !== JUL.on) { julSet(!!ps.jul, true); }
 var ph = root.querySelector('.ph'); if (!ph) { return; }
 if (ps.ph === 'lobby' && ps.jul && ps.vip !== S.key && !ph.querySelector('.jullob')) { var b = h('div', 'fmlob jullob'); b.appendChild(h('b', null, '🎄 Julebord-pakken er på')); b.appendChild(h('small', null, 'Alle spillene handler om jul, kollegaer og ribbe i kveld.')); ph.appendChild(b); }
 }
-function render(force) { render0(force); fmAfter(); julAfter(); }
+function paskVipBtn(ps) {
+var on = !!ps.pask; var b = h('button', 'fmvip paskvip' + (on ? ' on' : '')); b.type = 'button'; b.setAttribute('aria-pressed', on ? 'true' : 'false');
+b.appendChild(h('span', null, '🐣')); var t = h('span', 'fmvt'); t.appendChild(h('b', null, 'Påskepakke ' + (on ? 'PÅ' : 'AV'))); t.appendChild(h('small', null, on ? 'Påskekrim, Kvikk Lunsj og svigers · trykk for å slå av' : 'Trykk for påskeversjonen av alle spillene')); b.appendChild(t);
+b.addEventListener('click', function () { S.paskN = (S.paskN || 0) + 1; send({ pask: { n: S.paskN } }); if (navigator.vibrate) { try { navigator.vibrate(12); } catch (e) {} } }); return b;
+}
+function paskAfter() {
+var ps = S.ps; if (!ps) { return; }
+if (mode === 'phone' && !!ps.pask !== PASK.on) { paskSet(!!ps.pask, true); }
+var ph = root.querySelector('.ph'); if (!ph) { return; }
+if (ps.ph === 'lobby' && ps.pask && ps.vip !== S.key && !ph.querySelector('.pasklob')) { var b = h('div', 'fmlob pasklob'); b.appendChild(h('b', null, '🐣 Påskepakken er på')); b.appendChild(h('small', null, 'Alle spillene handler om påskefjellet, påskekrim og Kvikk Lunsj i kveld.')); ph.appendChild(b); }
+if (mode === 'phone') { if (S.paskE0 === undefined) { S.paskE0 = ps.paskE || 0; } if (ps.paskE && ps.paskE !== S.paskE0 && ps.paskE !== PASK.seenE) { PASK.seenE = ps.paskE; paskPhoneHatch(); } }
+}
+function paskPhoneHatch() {
+var ph = document.getElementById('phone') || document.body; var w = h('div', 'paskhatch'); var egg = h('div', 'phegg'); egg.appendChild(h('i', 'top')); egg.appendChild(h('i', 'bot')); egg.appendChild(h('b', 'chick', '🐣')); w.appendChild(egg); w.appendChild(h('p', null, 'Se på TV-en!')); ph.appendChild(w);
+if (navigator.vibrate) { try { navigator.vibrate([20, 120, 20, 120, 60]); } catch (e) {} }
+setTimeout(function () { w.classList.add('crack'); }, 900); setTimeout(function () { w.classList.add('out'); }, 3600); setTimeout(function () { w.remove(); }, 4200);
+}
+function render(force) { render0(force); fmAfter(); julAfter(); paskAfter(); }
 function render0(force) {
 var ps = S.ps, m = me(), sig;
 if (ps && ps.pl) { ps.pl.forEach(function (q) { if (q.k === S.key && S.look) { LOOK[q.c] = S.look; } else if (lookOk(q.lk)) { LOOK[q.c] = q.lk; } else { delete LOOK[q.c]; } }); }
@@ -7316,7 +7366,7 @@ else if (ps.ph === 'swrite' && ps.sw && ps.sw[S.key]) { sig = 'sw' + ps.sw[S.key
 else if (ps.ph === 'sfvote' && ps.sfv) { sig = 'sfv' + ps.sfv.id + (S.voted[ps.sfv.id] != null ? 'v' : ''); }
 else if (ps.ph === 'sguess' && ps.sg && ps.sg[S.key]) { sig = 'sg' + ps.sg[S.key].id + (S.sent[ps.sg[S.key].id] ? 'd' : ''); }
 else if (ps.ph === 'podium') { sig = 'pod' + (ps.pt ? 't' : '') + (ps.pod || []).join(','); }
-else { sig = 'o' + ps.ph + (ps.ph === 'scores' || ps.ph === 'end' ? JSON.stringify(rank()) + (ps.aw ? 'A' : '') : '') + ps.pl.length + (ps.ph === 'lobby' ? ps.g + (ps.vip || '') + (ps.fm ? 'f' + ps.fm.on + ps.fm.max : '') + (ps.jul ? 'j' : '') + (S.edit ? 'E' : '') : ''); }
+else { sig = 'o' + ps.ph + (ps.ph === 'scores' || ps.ph === 'end' ? JSON.stringify(rank()) + (ps.aw ? 'A' : '') : '') + ps.pl.length + (ps.ph === 'lobby' ? ps.g + (ps.vip || '') + (ps.fm ? 'f' + ps.fm.on + ps.fm.max : '') + (ps.jul ? 'j' : '') + (ps.pask ? 'p' : '') + (S.edit ? 'E' : '') : ''); }
 if (sig === S.sig && !force) { updTimer(); return; }
 S.sig = sig;
 var ph;
@@ -7964,7 +8014,7 @@ function handleInput(k, pr) {
 if (!pr || pr.role !== 'p') { return; }
 var p = P(k);
 if (!p) { var n = clean(pr.n, 14); if (n) { addPlayer(k, n, false, null, pr.lk && pr.lk.v); var np0 = P(k); if (np0 && pr.lk && typeof pr.lk.n === 'number') { np0.lkN = pr.lk.n; } } return; }
-var changed = false; if (fmInput(k, p, pr)) { changed = true; } if (julInput(k, p, pr)) { changed = true; }
+var changed = false; if (fmInput(k, p, pr)) { changed = true; } if (julInput(k, p, pr)) { changed = true; } if (paskInput(k, p, pr)) { changed = true; }
 if (H.phase === 'lobby' && k === vipKey()) {
 if (pr.gp && typeof pr.gp.n === 'number' && pr.gp.n > (p.gpN || 0)) { p.gpN = pr.gp.n; var og = GAMES.filter(function (g) { return g.open; }), gi0 = og.map(function (g) { return g.id; }).indexOf(H.game); var ng = og[((gi0 < 0 ? 0 : gi0) + (pr.gp.d > 0 ? 1 : -1) + og.length) % og.length]; if (ng) { pickGame(ng.id); } }
 if (typeof pr.go === 'number' && pr.go > (p.goN || 0)) { p.goN = pr.go; if (H.players.length >= 3) { $('startBtn').click(); } else { say('Vi trenger minst tre spillere. Få med en venn til.', 'chill'); } }
@@ -8039,7 +8089,7 @@ if (H.phase === 'write') { ps.asg = {}; H.matchups.forEach(function (m) { m.p.fo
 if (H.phase === 'vote' && H.cur) { ps.du = { id: H.cur.id, t: H.cur.t, a: H.cur.ans[H.cur.p[0]] || '', b: H.cur.ans[H.cur.p[1]] || '', au: H.cur.p }; }
 if (H.phase === 'fwrite' && H.fin) { ps.fq = { id: H.fin.id, t: H.fin.t }; }
 if (H.phase === 'fvote' && H.fin) { ps.fo = { id: H.fin.id, t: H.fin.t, o: H.fin.order.map(function (k) { return { k: k, x: H.fin.ans[k] }; }) }; }
-if (tileFor && H.waitK) { ps.wk = H.waitK; } if (H.phase === 'podium') { ps.pod = H.pod; ps.pt = !!H.podTaunt; } if (H.vc) { ps.vc = H.vc.old ? { id: H.vc.id, old: 1 } : { id: H.vc.id, st: H.vc.st, cur: H.vc.cur, r: H.vc.r, w: H.vc.w, b: H.vc.b, ch: H.vc.ch || null }; } ps.g = H.game; fmState(ps); julState(ps); if (H.phase === 'lobby') { ps.gn = gameById(H.game).name; ps.vip = vipKey(); } if (H.phase === 'end') { ps.vip = vipKey(); }
+if (tileFor && H.waitK) { ps.wk = H.waitK; } if (H.phase === 'podium') { ps.pod = H.pod; ps.pt = !!H.podTaunt; } if (H.vc) { ps.vc = H.vc.old ? { id: H.vc.id, old: 1 } : { id: H.vc.id, st: H.vc.st, cur: H.vc.cur, r: H.vc.r, w: H.vc.w, b: H.vc.b, ch: H.vc.ch || null }; } ps.g = H.game; fmState(ps); julState(ps); paskState(ps); if (H.phase === 'lobby') { ps.gn = gameById(H.game).name; ps.vip = vipKey(); } if (H.phase === 'end') { ps.vip = vipKey(); }
 var D = H.dg;
 if (D && H.phase === 'draw') { ps.dw = {}; D.items.forEach(function (it) { ps.dw[it.k] = { id: it.id, t: it.t }; }); }
 if (D && D.cur && H.phase === 'lie') { ps.dl = { id: D.cur.id, a: D.cur.k, bad: D.badN, q: D.cur.q }; }
@@ -9089,6 +9139,7 @@ dedupe(PROMPTS, 0); dedupe(FINALS, 0); dedupe(WHO_Q); dedupe(SKREV_Q, 0); dedupe
 // newWipe velger en ny overgang når den passer, ellers null (da brukes den vanlige).
 function newWipe(label, sub, icon) {
 if (REDUCE) { return null; }
+if (PASK.on && label && sub !== 'Neste spill' && !/^(Pallen|Poengtavla|Duell!)$/.test(label) && Math.random() < 0.45) { return eggWipe(label, sub); }
 if (JUL.on && label && sub !== 'Neste spill' && !/^(Pallen|Poengtavla|Duell!)$/.test(label) && Math.random() < 0.45) { return giftWipe(label, sub); }
 if (label === 'Poengtavla') { return flapWipe(label, sub); }
 if (label === 'Pallen') { return podWipe(label, sub); }
@@ -9109,6 +9160,22 @@ later(520, function () { SFX.play('thud'); });
 later(760, function () { w.classList.add('shake'); SFX.play('rattle', 0.6); });
 later(1150, function () { w.classList.add('open'); SFX.play('jingle'); if (typeof twHit === 'function') { twHit(w, 640, 330, ['#E2453C', '#2FA84F', '#FFD166', '#FFFDF6']); } });
 return wait(2500).then(function () { w.classList.add('out'); later(600, function () { w.remove(); }); return wait(260); });
+}
+// ---- Påske: et stort påskeegg ruller inn, sprekker, og rundeskiltet stiger opp med en kylling ----
+function eggWipe(label, sub) {
+var w = owEl('eggw', 'eggw');
+for (var i = 0; i < 34; i++) { var f = h('i', 'egfl'); f.style.left = (Math.random() * 1280).toFixed(0) + 'px'; f.style.setProperty('--d', (Math.random() * 2).toFixed(2) + 's'); f.style.setProperty('--s', (3 + Math.random() * 5).toFixed(1) + 'px'); f.style.setProperty('--x', ((Math.random() - 0.5) * 140).toFixed(0) + 'px'); w.appendChild(f); }
+w.appendChild(h('div', 'egrays')); w.appendChild(h('div', 'egsnow'));
+var eg = h('div', 'egbox'), card = h('div', 'egcard'); card.appendChild(h('b', null, label || '')); if (sub) { card.appendChild(h('small', null, sub)); }
+eg.appendChild(card); eg.appendChild(h('div', 'egshadow')); var bot = h('div', 'eghalf bot'), top = h('div', 'eghalf top'); eg.appendChild(bot); eg.appendChild(top);
+var ck = h('div', 'egchick'); ck.appendChild(h('i', 'b')); ck.appendChild(h('i', 'hd')); ck.appendChild(h('i', 'sh')); ck.appendChild(h('i', 'bk')); eg.appendChild(ck);
+eg.appendChild(h('div', 'egcrack')); w.appendChild(eg);
+void w.offsetWidth; w.classList.add('go'); SFX.play('whoosh');
+later(560, function () { SFX.play('thud'); });
+later(820, function () { w.classList.add('shake'); SFX.play('paskknock'); });
+later(1150, function () { w.classList.add('crk'); SFX.play('paskcrack'); });
+later(1450, function () { w.classList.add('open'); SFX.play('paskpip'); SFX.play('sting'); if (typeof twHit === 'function') { twHit(w, 640, 360, ['#FFD43B', '#FF9F1C', '#A7E8BD', '#C3B1FF', '#FFB3C7']); } });
+return wait(2700).then(function () { w.classList.add('out'); later(600, function () { w.remove(); }); return wait(260); });
 }
 function owEl(id, cls) { var w = $(id); if (w) { w.remove(); } w = h('div', 'ow ' + cls); w.id = id; w.setAttribute('aria-hidden', 'true'); stage.appendChild(w); return w; }
 // ---- Poengtavla: flippetavle som på en gammel togstasjon ----
@@ -9557,6 +9624,569 @@ JUL.raf = requestAnimationFrame(fr);
 }
 // bjelleklang når det sveiper mellom skjermer
 setTimeout(function () { if (typeof SFX === 'undefined' || SFX.julHooked) { return; } var p0 = SFX.play; SFX.julHooked = 1; SFX.play = function (n, a) { p0(n, a); if (JUL.on && n === 'whoosh') { p0('sleigh'); } }; }, 0);
+// ---------- Påskepakken: innhold ----------
+var PASK_DATA = {
+PROMPTS: [
+["Det svigerfar skriver i hytteboka når ingen ser", ["«Vaskefordelingen på denne hytta er et brudd på menneskerettighetene.»", "«Noen har brukt opp kaminveden. Jeg vet hvem. Jeg sier ingenting. Enda.»", "«Dag 4. De tror jeg sover. Jeg hører alt gjennom veggen.»"]],
+["Det verste å finne i et påskeegg", ["En lapp fra eksen: «Jeg vet hvor hytta di er.»", "Et ekte egg. Fra 2019.", "Tanta di sitt løsgebiss. Med karamell i."]],
+["Det som egentlig skjedde på utedoen i påsken", ["Noen falt nesten oppi. Vi snakker ikke om hvem.", "Det ble en dypere samtale enn noen terapitime.", "Svigermor oppdaget at det ikke var lås. For sent."]],
+["Grunnen til at det står en politibil utenfor hytta", ["Påskekrimmen gikk litt for langt.", "Noen ringte og meldte fra om «en elg som danser naken på verandaen».", "Onkel Tore prøvde å grille med bensin. Igjen."]],
+["Det du sier når du har brukt opp alle Kvikk Lunsj-ene på hytta", ["«Det var påskeharen. Han har problemer.»", "«Jeg tok dem for å beskytte dere mot sukker. Dere kan takke meg.»", "«Hvilke Kvikk Lunsj? Det har aldri vært Kvikk Lunsj her.»"]],
+["Hva påskeharen gjør resten av året", ["Sitter i fengsel for å ha brutt seg inn i hjemmene til folk.", "Selger egg svart på Finn.", "Er OnlyFans-modell. For harer."]],
+["Det mest uanstendige du kan gjøre med en Kvikk Lunsj", ["Slikke av sjokoladen og legge kjeksen tilbake i papiret.", "Spise den uten å knekke den først. Som et dyr.", "Smøre den med leverpostei."]],
+["Hvem som egentlig er morderen i årets påskekrim", ["Butleren. Det er alltid butleren. Også når det ikke er en butler.", "Bestemor. Hun hadde motiv, mulighet og ingen alibi etter bingoen.", "Du. Du bare har ikke lest siste kapittel ennå."]],
+["Det du hører gjennom veggen på hytta klokka tre om natta", ["Pappa som ser på skiskyting i reprise. På full guffe.", "To voksne mennesker som krangler om hvem som skal på do først.", "Noe som høres ut som en elg. Det er ikke en elg."]],
+["Den verste meldinga å få fra en du har vært på påskefjellet med", ["«Hei, jeg tror jeg tok med meg trusa di hjem.»", "«Har du hørt fra legen? Jeg også fikk utslett.»", "«Du sa mange ting i boblebadet i går. Mente du dem?»"]],
+["Grunnen til at du aldri får komme tilbake til svigers sin hytte", ["Jeg brukte svigermors bunad som skiunderlag.", "Jeg sa høyt at hytta lukter gammel ost og sorg.", "Jeg tisset ut et hjerte i snøen. Rett foran stuevinduet."]],
+["Det som står i fjellvettreglene som ingen leser", ["Regel 10: Ikke ligg med noen fra nabohytta. Det blir rart på skiløypa.", "Regel 11: Ikke tro at du klarer deg uten brennevin.", "Regel 12: Hvis du hører banjo, løp."]],
+["Hva som egentlig er i termosen til onkel", ["Kaffe. Med en dæsj kaffe. Med en dæsj brennevin.", "Ingen vet. Det koker fortsatt.", "Tårene fra alle han har slått i kortspill."]],
+["Det sjefen legger ut på Instagram fra påskefjellet", ["Et bilde av sixpacken sin med teksten «Påskeegg 😉».", "«Jobber litt fra hytta, for jeg er ikke som dere.»", "Femten bilder av den samme fjelltoppen. Alle med filter."]],
+["Den verste tingen å si foran svigerforeldrene på påskemiddagen", ["«Vi øvde på å lage barnebarn i gjesterommet deres.»", "«Lammet er litt tørt. Som ekteskapet deres.»", "«Jeg er egentlig bare her for kjelleren med vin.»"]],
+["Det påskekyllingen sier når den ser deg", ["«Ikke se på meg. Jeg ble født i går.»", "«Du skylder meg penger fra i fjor.»", "«Mamma? Nei. Ikke du. Absolutt ikke du.»"]],
+["Hvorfor badstua på hytta er stengt resten av påsken", ["Noen kastet øl på steinene. Ingen visste at det var Grandiosa.", "Noen satt der naken med en kollega. Kollegaen var sjefen.", "Svigerfar satt der i seks timer. Han lever. Tror vi."]],
+["Den dummeste grunnen til at Røde Kors måtte hente deg på fjellet", ["Jeg gikk tom for appelsin og fikk panikk.", "Jeg fulgte et kryss på kartet. Det var en kaffeflekk.", "Jeg ville sjekke om det var dekning på toppen. Det var det ikke."]],
+["Det du skriver i hytteboka for å skremme neste gjest", ["«Ikke åpne fryseren. Han som ligger der er ikke ferdig ennå.»", "«Takk for oss! PS: Vi så det sitte i hjørnet hver natt. Det smilte.»", "«Vi fant ikke kaffefilteret. Brukte en sokk. Den er tilbake i skuffen.»"]],
+["Hva du egentlig gjør når du sier du går på skitur", ["Går 200 meter, setter meg bak en stein og drikker vin fra termos.", "Kjører til nærmeste bensinstasjon og spiser tre pølser.", "Ligger i snøen og gråter litt. Det er godt for huden."]],
+["Det dummeste du har tatt med på hytta i stedet for dopapir", ["Påskekrimmen. Siste kapittel. Nå vet ingen hvem som gjorde det.", "Hytteboka fra 1987.", "Svigers sin «Velkommen»-duk."]],
+["Hvorfor påskeegget til lillebror er tomt", ["Pappa trengte godteriet mer. Det var en tøff uke.", "Påskeharen har kostnadskutt i år.", "Fordi livet er sånn. Han må lære det tidlig."]],
+["Det du sier til nabohytta når du har brent ned grillen deres", ["«Den så allerede brent ut. Jeg bare fullførte jobben.»", "«Har dere forsikring? Kult. Ikke noe mer å si da.»", "«Det var en elg. En stor elg. Den løp den veien.»"]],
+["Hva som egentlig skjer i sporet bak deg i skiløypa", ["En pensjonist på 84 som kommer til å kjøre forbi deg. Og gliste.", "Svigerfar som har lagt deg inn i påskekrimmen sin.", "Noe som smeller. Det var buksa di."]],
+["Grunnen til at du sitter alene på solveggen", ["Jeg har solkrem med faktor null og masse selvtillit.", "Alle andre vet hva jeg gjorde i boblebadet.", "Jeg har spist fire egg og en hel pakke Kvikk Lunsj. Ingen vil sitte i vindretningen."]],
+["Det sjefen sier når du ringer og sier du er «snøfast» i påsken", ["«Jeg ser deg på Instagram. Du er i Spania.»", "«Det er 18 grader i Oslo, Jens.»", "«Greit. Men da tar du julebordet neste år.»"]],
+["Det verste du kan finne i ryggsekken etter påskefjellet", ["En sokk som har levd sitt eget liv i ni dager.", "En halv appelsin. Fra i fjor.", "Et nummer på en serviett. Det står «Ring meg, Hansi fra Tyrol»."]],
+["Hva svigermor egentlig gjemmer i påskeegget sitt", ["Valium. Det er lenge til påskeaften er over.", "Et brev med alt hun mener om deg.", "Restene av det første ekteskapet hennes."]],
+["Det den fulle onkelen roper fra toppen av slalåmbakken", ["«DETTE ER FOR DEG, ODDVAR!» Ingen vet hvem Oddvar er.", "«JEG HAR ALDRI STÅTT PÅ SKI FØR!» Det merkes.", "«SE PÅ MEG, MAMMA!» Mamma døde i 2004."]],
+["Grunnen til at kyllingen gikk over veien", ["Han så påskeharen komme med den beste festen i bygda.", "Han rømte fra påskeegget før han ble godteri.", "For å komme seg bort fra deg."]],
+["Det du hvisker til påskeharen", ["«Jeg vet hvor du gjemte eggene. Hold munn, så holder jeg munn.»", "«Er det et egg i lomma di, eller er du bare glad for å se meg?»", "«Du er søtere enn jeg trodde. Er du singel?»"]],
+["Det pinligste du kan si i en heis full av folk i Hemsedal", ["«Kjenner dere lukta? Det er meg. Det er seriøst meg.»", "«Jeg har ikke pult siden forrige påske.»", "«Jeg tror jeg glemte barnet i stolheisen.»"]],
+["Hva som står på lappen som henger på døra til utedoen", ["«Ingen spaserer inn uten å banke. Unntak: elger.»", "«Hvis du hører noe nedenfra: IKKE SVAR.»", "«Den som brukte opp dopapiret: vi vet. Vi vet ALT.»"]],
+["Den beste unnskyldningen for å ikke gå på skitur", ["«Jeg har en mental strekk.»", "«Jeg må passe på at påskekrimmen ikke stikker av.»", "«Jeg er allergisk mot oppoverbakker.»"]],
+["Det som egentlig skjedde i boblebadet etter klokka ett", ["Fire voksne folk lagde et brettspill med regler ingen husker.", "Noen fant ut at boblene ikke var bobler.", "Vi så nordlys. Sier vi. Ingen så nordlys."]],
+["Hvorfor hunden ikke vil være på hytta lenger", ["Den så hva onkel gjorde med påskelammet.", "Den har fått nok av å bli kalt påskeharen.", "Den har sett deg naken i badstua. To ganger."]],
+["Det som vil stå i avisa om påsken deres", ["«Hyttefelt evakuert etter mislykket påskeeggjakt med fyrverkeri.»", "«Elg funnet i boblebad. Hevder han er invitert.»", "«Mann satt fast i stolheis i seks timer. Sier det var hans beste påske.»"]],
+["Det mamma aldri får vite om påsken", ["At jeg spiste påskelammet rått fordi jeg trodde det var tartar.", "At jeg byttet bort skiene for to Kvikk Lunsj og en appelsin.", "At jeg kysset pappa sin kompis i bakken. Han heter Rolf. Han er 60."]],
+["Den verste tingen å skrive på en gul påskelapp på kjøleskapet", ["«Den som spiste eggene mine skal dø i en løypeulykke.»", "«Jeg har sett hva du gjør med agurken.»", "«Noen har tatt en bit av smøret. Med tenner.»"]],
+["Det du sier når du kommer hjem fra påskeferien helt rød i ansiktet", ["«Solkrem er for svake mennesker.»", "«Dette er ikke solbrent. Dette er skam.»", "«Jeg ble kysset av en påskekylling. Det var bare en dum ting som skjedde.»"]]
+],
+FINALS: [
+['Det du kommer til å angre mest på etter påsken', ['At jeg spiste femten egg på én dag.', 'At jeg sa ja til «en rolig skitur» med svigerfar.', 'At jeg fortalte hele hytta hvem jeg var forelsket i.', 'Boblebadet. Bare boblebadet.', 'At jeg trodde jeg kunne hoppe i Holmenkollen.']],
+['Beskriv påsken med tre ord', ['Sol, sukker, svigers.', 'Snø, sprit, skam.', 'Kvikk Lunsj, kaos.', 'Utedoen var full.', 'Vi snakker ikke om det.']],
+['Hva elgen egentlig gjorde i påsken i fjor', ['Han gjemte seg i påskeegget til svigermor.', 'Han ble kåret til Årets påskehare i Trysil.', 'Han spiste alle appelsinene i Gudbrandsdalen.', 'Han løste påskekrimmen. Han var morderen.', 'Han sto på ski. Med geviret først.']],
+['Det du skriver i hyttechatten etter påske', ['«Hvem tok med seg skiene mine?»', '«Takk for i år. Beklager til naboene.»', '«Har noen sett lommeboka mi og verdigheten min?»', '«Slett bildene fra badstua. Nå.»', '«Samme tid neste år? Nei.»']],
+['Det påskeharen ønsker seg', ['En påske uten deg.', 'Fagforening.', 'At folk slutter å spørre om han legger egg.', 'Et alibi.', 'Ferie. I Syden. Uten egg.']],
+['Hvem som egentlig drepte stemningen i påsken', ['Svigerfar med lysbildeshow fra 1983.', 'Han som sa «Det er jo bare en Kvikk Lunsj».', 'Påskeharen. Med kniv. I gangen.', 'Den som slo av wifien.', 'Elgen. Han innrømmer ingenting.']]
+],
+DRAW_PROMPTS: [
+'Påskeharen i avhør', 'Elgen på solveggen', 'En kylling med solbriller', 'Påskeegg med sixpack', 'Svigerfar i boblebadet', 'Kvikk Lunsj på ski', 'En appelsin med depresjon', 'Utedo med utsikt',
+'Påskekrim: liket på hytta', 'Skiløper som har gått seg vill', 'Påskeharen på fyllekjøring med slede', 'Hytte begravd i snø', 'En påskelilje som er sur', 'Elgen i stolheisen', 'Røde Kors redder en kylling', 'Snømann på påskeferie',
+'Pappa som smører ski i tre timer', 'Et egg som klekker ut noe skummelt', 'Kylling i badstua', 'Påskelam på flukt', 'Termos som eksploderer', 'Elgen i anorakk', 'Påskeegg på rømmen', 'Detektiv som spiser Kvikk Lunsj',
+'Snøscooter med attitude', 'Fjellvettregel nummer 11', 'Hyttebok full av hemmeligheter', 'Bestemor i slalåmbakken', 'En hare som legger egg og er forvirret', 'Utedo i snøstorm', 'Kongla i påskeegg', 'Brunost på sydentur',
+'Kyllingen som ble for full', 'Elgen leter etter påskeegg', 'Solbrent ansikt med skibrilleskille', 'En skitrekk-kø fra helvete', 'Påskeharens fengselsbilde', 'Hyttegjengen som spiller Yatzy på liv og død', 'Skiene som stakk av', 'Appelsin i lyset fra lommelykta'
+],
+BINGO: [
+['I Sverige kler barna seg ut som ___ på skjærtorsdag og går fra dør til dør.', 'Påskekjerringer (heks)', ['Kyllinger med hjelm', 'Biskoper', 'Snømenn']],
+['På greske Korfu kaster folk ___ ut av vinduene på påskeaften.', 'Store leirkrukker', ['Rå egg', 'Gamle møbler', 'Lammeribbe']],
+['I Polen er det tradisjon å ___ på hverandre andre påskedag.', 'Helle vann', ['Kaste mel', 'Rope fornærmelser', 'Bite i øret']],
+['I landsbyen Haux i Frankrike lager de hver påske en kjempestor ___.', 'Omelett med tusenvis av egg', ['Sjokoladehare på tre meter', 'Påskelilje av smør', 'Gryte med lammelår']],
+['I Australia prøver mange å bytte ut påskeharen med ___.', 'Bilbyen, et lite pungdyr', ['Kenguruen', 'Koalaen', 'Kakaduen']],
+['I Finland går barna rundt med ___ og ønsker god påske, i bytte mot godteri.', 'Pyntede kvister', ['Sjokoladeegg', 'Pinner med bjeller', 'Kopper med vann']],
+['På Bermuda feirer folk langfredag med å ___.', 'Fly hjemmelagde drager', ['Hoppe i havet med klærne på', 'Spise rå fisk', 'Male husene gule']],
+['I Firenze får de en vogn full av ___ til å eksplodere foran katedralen påskedag.', 'Fyrverkeri', ['Konfetti og mel', 'Råtne egg', 'Vannballonger']],
+['I Tsjekkia slår gutter jentene lett med ___ andre påskedag, for helse og skjønnhet.', 'Flettede vidjekvister', ['Fisker', 'Pølser', 'Gamle aviser']],
+['I Norge trykker en meieri-gigant ___ på melkekartongene i påsken.', 'Påskenøtter og krimgåter', ['Bilder av savnede kyllinger', 'Skikart over Hemsedal', 'Påskeoppskrifter med fisk']],
+['I Guatemala lager folk lange «tepper» i gatene av ___.', 'Farget sagflis og blomster', ['Sjokolade', 'Gamle klær', 'Malt eggeskall']],
+['I hagen til Det hvite hus arrangeres det hver påske et ___.', 'Eggrulle-løp', ['Sjokoladeegg-kast', 'Kyllingveddeløp', 'Kanin-skjønnhetskonkurranse']],
+['I Ungarn sprayer gutter ___ på jentene andre påskedag.', 'Parfyme', ['Fløtekrem', 'Gul maling', 'Hårspray']],
+['I Ukraina dekoreres påskeegg med ___ før de dyppes i farge.', 'Bivoks', ['Neglelakk', 'Lim og glitter', 'Tannkrem']],
+['I Verges i Spania danser folk utkledd som ___ gjennom gatene på skjærtorsdag.', 'Skjeletter', ['Påskeharer', 'Romerske soldater', 'Kyllinger']]
+],
+WHO_Q: [
+'Hvem havner først i boblebadet?', 'Hvem spiser flest Kvikk Lunsj på én dag?', 'Hvem går seg vill på en merket løype?', 'Hvem løser påskekrimmen før side 20?',
+'Hvem blir solbrent på dag én?', 'Hvem sover lengst på hytta?', 'Hvem skriver det lengste innlegget i hytteboka?', 'Hvem nekter å gå på utedoen?',
+'Hvem ville vært morderen i en påskekrim?', 'Hvem tar med for lite klær til fjellet?', 'Hvem krangler mest i Yatzy?', 'Hvem smører skiene i tre timer og går i ti minutter?',
+'Hvem ville blitt hentet av Røde Kors først?', 'Hvem har med seg mest sprit i ryggsekken?', 'Hvem spiser påskeegget før påske?', 'Hvem havner i en romanse i heiskøen?',
+'Hvem tar flest selfies på toppen?', 'Hvem ville vært den beste påskeharen?', 'Hvem ligger på solveggen hele dagen?', 'Hvem roper «Hopp!» og så hopper ikke?',
+'Hvem sjekker opp noen fra nabohytta?', 'Hvem stjeler godteri fra barnas påskeegg?', 'Hvem drar til Syden i stedet for fjellet?', 'Hvem får mest snø i trusa?',
+'Hvem holder seg våken lengst på påskeaften?', 'Hvem ville overlevd lengst i en snøhule?', 'Hvem gråter mest når påsken er over?'
+],
+QUIZ: [
+['Hvilket år kom Kvikk Lunsj på markedet?', '1937', ['1952', '1925', '1969']],
+['Hvilken bok startet tradisjonen med påskekrim i Norge i 1923?', '«Bergenstoget plyndret i natt»', ['«Mord på Finse»', '«Doktor Glas»', '«Fjellets hemmelighet»']],
+['Hvilken ukedag er det alltid på første påskedag?', 'Søndag', ['Lørdag', 'Mandag', 'Fredag']],
+['Hva minnes kristne på langfredag?', 'Korsfestelsen av Jesus', ['At Jesus ble født', 'Den siste nattverden', 'At Jesus red inn i Jerusalem']],
+['Hva heter søndagen før påske?', 'Palmesøndag', ['Fastesøndag', 'Askesøndag', 'Treenighetssøndag']],
+['Hvilket dyr kommer med påskeeggene i tysk tradisjon?', 'Haren', ['Høna', 'Lammet', 'Reven']],
+['Hvilket land laget gullsmeden Fabergé sine berømte påskeegg i?', 'Russland', ['Frankrike', 'Sveits', 'Østerrike']],
+['Hva heter Norges høyeste fjell?', 'Galdhøpiggen', ['Glittertind', 'Snøhetta', 'Store Skagastølstind']],
+['Hva heter de store steinstatuene på Påskeøya?', 'Moai', ['Tiki', 'Inukshuk', 'Totem']],
+['Hvor mange dager varer fasten før påske, uten søndagene?', '40', ['30', '33', '50']],
+['Hvilken kommune holder den samiske påskefestivalen med reinkappkjøring?', 'Kautokeino', ['Røros', 'Tromsø', 'Kirkenes']],
+['Hva betyr den røde T-en du ser på steiner i fjellet?', 'Merket sti fra Turistforeningen', ['Trygt å slå opp telt', 'Tidligere skredfare', 'Toalett i nærheten']],
+['Hva heter den belgiske detektiven til Agatha Christie?', 'Hercule Poirot', ['Jules Maigret', 'Philip Marlowe', 'Inspektør Clouseau']],
+['Hvem skapte Sherlock Holmes?', 'Arthur Conan Doyle', ['Agatha Christie', 'Edgar Allan Poe', 'Charles Dickens']],
+['Hva heter etterforskeren i Jo Nesbøs krimbøker?', 'Harry Hole', ['Varg Veum', 'Kurt Wallander', 'Cato Isaksen']],
+['Hvilken fugl er påskekyllingen en unge av?', 'Høne', ['And', 'Gås', 'Struts']],
+['Hvilken farge har en vanlig påskelilje?', 'Gul', ['Hvit', 'Lilla', 'Oransje']],
+['Hva heter dagen før langfredag?', 'Skjærtorsdag', ['Hvitetorsdag', 'Fastetorsdag', 'Askeonsdag']],
+['Hvilken organisasjon står bak fjellvettreglene sammen med Turistforeningen?', 'Røde Kors', ['Redningsselskapet', 'Sivilforsvaret', 'Statens vegvesen']],
+['Hvilket spill med fem terninger spilles på mange hytter i påsken?', 'Yatzy', ['Monopol', 'Ludo', 'Trivial Pursuit']]
+],
+EST_Q: [
+[2469, 'Hvor høyt er Galdhøpiggen, Norges høyeste fjell?', 1000, 4000, 'meter'],
+[1937, 'Hvilket år kom Kvikk Lunsj for første gang?', 1900, 2000, 'år'],
+[1923, 'Hvilket år kom den første påskekrimmen, «Bergenstoget plyndret i natt»?', 1880, 1980, 'år'],
+[887, 'Omtrent hvor mange moai-statuer finnes det på Påskeøya?', 50, 3000, 'statuer'],
+[50, 'Hvor mange keiserlige påskeegg laget Fabergé til den russiske tsarfamilien?', 5, 200, 'egg'],
+[1722, 'Hvilket år kom europeerne til Påskeøya, på første påskedag?', 1500, 1900, 'år'],
+[300, 'Omtrent hvor mange egg legger en vanlig verpehøne i løpet av ett år?', 20, 800, 'egg'],
+[1952, 'Hvilket år kom fjellvettreglene?', 1900, 2010, 'år'],
+[255, 'Hva er verdensrekorden i fart på ski, i km/t (rundet av)?', 50, 400, 'km/t'],
+[1868, 'Hvilket år ble Den Norske Turistforening stiftet?', 1800, 1950, 'år']
+],
+SKREV_Q: [
+['Hva er det verste som har skjedd deg på en hytte?', ['Gikk tom for dopapir på dag én', 'Sovnet på verandaen og våknet i snøfonna', 'Brente meg på vedovnen. To ganger.', 'Måtte dele seng med svigerfar']],
+['Hva er det pinligste som har skjedd deg i en slalåmbakke?', ['Falt av T-kroken foran en skoleklasse', 'Skled ned hele bakken på rumpa', 'Kjørte inn i skiskolen', 'Mistet buksa i stolheisen']],
+['Hva er den rareste påsketradisjonen i familien din?', ['Vi ser samme krimfilm hvert år og later som vi ikke vet slutten', 'Pappa gjemmer påskeegg, og glemmer hvor', 'Vi drar på hytta og ser på TV', 'Mamma maler egg som ligner på naboene']],
+['Hva er det dummeste du har tatt med på hytta?', ['Høye hæler', 'En hel Grandiosa og ingen ovn', 'Sommerdyna', 'Eksen']],
+['Hvis du var morderen i en påskekrim, hvordan ville du blitt avslørt?', ['Glemte å slette nettleserhistorikken', 'Kvikk Lunsj-papir på åstedet', 'Fikk hikke i avhøret', 'Tilsto fordi det var så stille']],
+['Hva er din største påskesynd?', ['Spiste barnas godteri', 'Sa jeg var på skitur, var på kafé', 'Juksa i Yatzy hele påsken', 'Har aldri lest ferdig en påskekrim']],
+['Hva er det verste du har sagt til svigerforeldre?', ['«Jeg trodde dere var eldre»', '«Hytta trenger nytt alt»', '«Er det her dere har sex?»', '«Jeg liker ikke lam»']],
+['Hva er det sprøeste du har gjort for et påskeegg?', ['Klatret opp i et tre i snøstorm', 'Byttet bort lillesøsters egg', 'Gravde i en fonn i to timer', 'Løy om at jeg var åtte år']],
+['Hva er ditt beste triks for å slippe skitur?', ['Lager matpakke så sakte at alle drar uten meg', 'Later som skiene er skjeve', 'Får plutselig vondt i kneet', 'Sier jeg skal «ta oppvasken»']],
+['Hvilken påskefigur ligner du mest på?', ['Påskeharen: rask og litt skummel', 'Kyllingen: søt, men nyklekt', 'Påskelammet: rolig til noen spiser deg', 'Påskeheksa: bråkete og flyr rundt']],
+['Hva er den verste beskjeden du har fått på fjellet?', ['«Det er ikke strøm i hytta»', '«Svigers kommer også»', '«Utedoen er full»', '«Vi har glemt kaffen»']],
+['Hva gjør du egentlig hele påsken?', ['Ligger på solveggen og ser på folk som går på ski', 'Spiser appelsin og løser kryssord', 'Drikker og later som jeg er sporty', 'Prøver å finne dekning']]
+],
+DILEM: [
+['Kvikk Lunsj', 'Appelsin'],
+['Påskefjellet', 'Syden'],
+['Utedo i minus 20', 'Dele bad med svigers'],
+['Lese påskekrim', 'Leve påskekrim'],
+['Solveggen hele dagen', 'Skitur hele dagen'],
+['Påskeegg med bare lakris', 'Påskeegg med bare marsipan'],
+['Bo i snøhule en natt', 'Bo på hytta med eksen en uke'],
+['Være påskeharen', 'Være påskekyllingen'],
+['Gå på ski uten staver', 'Gå på ski uten briller i sol'],
+['Ingen sjokolade i påsken', 'Ingen dopapir i påsken'],
+['Stå fast i stolheisen i to timer', 'Stå i heiskø i fire timer'],
+['Lammelår', 'Pølser på bål'],
+['Alltid vite hvem morderen er', 'Aldri vite hvem morderen er'],
+['Svigerfar i badstua', 'Svigermor i boblebadet'],
+['Påske uten wifi', 'Påske uten kaffe'],
+['Bli solbrent i ansiktet', 'Få frostskader i tærne'],
+['Smøre ski med svigerfar', 'Gå skitur med svigermor'],
+['Brunost på Kvikk Lunsj', 'Appelsin på pizza'],
+['Spise ett egg i timen i et døgn', 'Spise et helt påskelam alene'],
+['Hytte uten strøm', 'Hytte uten vann']
+],
+SHIRT_DRAW: ['Tegn årets påskehare', 'Tegn svigerfar som påskeegg', 'Tegn favorittsjokoladen din på fjellet', 'Tegn elgen på påskefjellet', 'Tegn morderen i årets påskekrim', 'Tegn en kylling med attitude', 'Tegn hytta etter påskeaften', 'Tegn en ny påskefigur'],
+SHIRT_SLOG: ['Et slagord for påsken', 'Noe påskeharen ville sagt', 'Et kort til svigers', 'Det første du sier etter boblebadet', 'Et motto for solveggen', 'Noe du aldri skriver i hytteboka', 'En overskrift om årets påskekrim', 'Det bestefar sier hver påske'],
+BOT_SLOGANS: ['Sol i blikket, sprit i sekken', 'Jeg kom for Kvikk Lunsj', 'Påskeharen er uskyldig', 'Snill nok i år', 'Ut på tur, aldri sur', 'Solveggen er min kardio', 'Morderen er alltid svigerfar', 'Ingen egg, ingen nåde', 'Fjellvett? Aldri hørt om det', 'Utedo-veteran', 'Det var ikke meg i badstua', 'Appelsin er frukt nok', 'Kyllinger før gutter', 'Skiene er bare pynt', 'Skål for sola', 'Påske, ikke måske'],
+AUK_DRAW: ['Påskeharens magiske kurv', 'Et gullegg fra tsaren', 'Svigerfars hemmelige termos', 'Elgens solbriller', 'Den siste Kvikk Lunsj-en på fjellet', 'Verdens fineste påskeegg', 'En forhekset hyttebok', 'Bestemors påskelam-oppskrift', 'En appelsin som aldri råtner', 'Det forsvunne beviset i påskekrimmen', 'Påskelilja fra hytta', 'Et egg med ukjent innhold'],
+TID_EV: [
+[1722, 'Europeere kommer til Påskeøya på første påskedag'], [1868, 'Den Norske Turistforening blir stiftet'], [1873, 'Det første sjokoladeegget blir solgt i Storbritannia'], [1878, 'Det første eggrulle-løpet holdes ved Det hvite hus'],
+[1885, 'Fabergé lager sitt første keiserlige påskeegg'], [1887, 'Sherlock Holmes dukker opp i sin første bok'], [1892, 'Det første Holmenkollrennet blir arrangert'], [1902, 'Boka om Petter Kanin kommer ut'],
+[1916, 'Påskeopprøret i Irland'], [1920, 'Agatha Christie gir ut sin første bok med Hercule Poirot'], [1923, '«Bergenstoget plyndret i natt» starter påskekrim-tradisjonen'], [1924, 'De første olympiske vinterlekene holdes i Chamonix'],
+[1937, 'Kvikk Lunsj kommer i butikkene'], [1952, 'Fjellvettreglene blir laget'], [1973, 'Filmen «Jesus Christ Superstar» har premiere'], [1974, 'Kinderegget kommer på markedet'],
+[1979, '«Life of Brian» med Monty Python har premiere'], [1994, 'De olympiske vinterlekene på Lillehammer'], [1997, 'Jo Nesbø gir ut den første boka om Harry Hole'], [2016, 'Ny verdensrekord i fart på ski: nesten 255 km/t']
+]
+};
+var PASK_SPY = {
+'Påskefjellet': { g: ['snø', 'sol', 'ferie', 'kaldt', 'tur'], w: { 'Hytta': ['peis', 'hyttebok', 'vedovn'], 'Utedoen': ['kaldt', 'lukt', 'hjerte'], 'Stolheisen': ['høyt', 'bøyle', 'vind'], 'Solveggen': ['appelsin', 'stol', 'brun'], 'Skiløypa': ['spor', 'staver', 'smøring'], 'Badstua': ['varmt', 'benk', 'svette'], 'Boblebadet': ['bobler', 'damp', 'naken'], 'Snøhula': ['spade', 'trangt', 'stille'] } },
+'Påskemat': { g: ['godt', 'mett', 'april', 'tradisjon', 'tur'], w: { 'Kvikk Lunsj': ['knekke', 'kjeks', 'papir'], 'Appelsin': ['skrelle', 'saft', 'båter'], 'Påskeegg': ['godteri', 'papp', 'gjemme'], 'Påskelam': ['ovn', 'hvitløk', 'stek'], 'Pølse på bål': ['pinne', 'brent', 'lompe'], 'Solbærtoddy': ['varm', 'termos', 'lilla'], 'Brunost': ['høvel', 'søt', 'skive'], 'Eggerøre': ['frokost', 'smør', 'gul'] } },
+'Påske': { g: ['vår', 'gult', 'fri', 'familie', 'kos'], w: { 'Påskeharen': ['ører', 'egg', 'hopper'], 'Påskekyllingen': ['dun', 'liten', 'pip'], 'Påskelilja': ['blomst', 'vase', 'gul'], 'Påskekrimmen': ['mord', 'bok', 'gåte'], 'Palmesøndag': ['blader', 'kirke', 'esel'], 'Påskeheksa': ['kost', 'flyr', 'Sverige'], 'Påskeegget': ['skall', 'male', 'gjemt'], 'Påskeferien': ['skole', 'fri', 'trafikk'] } },
+'Påskekrim': { g: ['mord', 'spor', 'mistenkt', 'gåte', 'bok'], w: { 'Åstedet': ['sperrebånd', 'blod', 'bevis'], 'Avhørsrommet': ['lampe', 'speil', 'stol'], 'Biblioteket': ['bøker', 'stige', 'stille'], 'Togkupeen': ['skinner', 'billett', 'konduktør'], 'Vinkjelleren': ['flasker', 'mørkt', 'kaldt'], 'Butlerens rom': ['dress', 'sølvtøy', 'hemmelig'], 'Lensmannskontoret': ['kaffe', 'skrivebord', 'kart'], 'Hytteloftet': ['støv', 'kister', 'knirk'] } }
+};
+var PASK_LINES = {
+lobby: ['God påske, folkens. Koden står der borte. Sola venter ikke. Det gjør jeg.', 'Påskefjellet. Endelig får jeg se dere uten skibriller-skille.', 'Den som kommer sist inn, tømmer utedoen. Bare så det er sagt.', 'Jeg har en kylling på hodet. Det er det nærmeste dere kommer naturen i kveld.', 'Ingen stress. Snøen smelter ikke raskere om dere maser.', 'Hvis noen sovner nå, gjemmer jeg dem som påskeegg.', 'Noen leter fortsatt etter mobilen. Den ligger ved siden av appelsinene.', 'Nei, jeg er ikke påskeharen. Spør én gang til.'],
+lobbyFew: ['Vi trenger minst tre. Ring nabohytta.', 'To spillere. Det er ikke påske. Det er en skitur med svigers.', 'Tomt her. Som skiløypa klokka åtte om morran.'],
+lobbyFull: ['Nok folk. Trykk på start før sola går ned.', '{k} spillere. Nå ligner det en hyttetur.', 'Start spillet. Kvikk Lunsj-en blir ikke ferskere.'],
+lobbyFour: 'Fire spillere. Koselig. Like mange som det er plass til på utedoen.',
+join: ['{n} er her. God påske, eller noe.', 'Hei, {n}. Jeg hørte om deg på hytta i fjor.', '{n} kom. Påsken er reddet. Kanskje.', 'Velkommen, {n}. Ikke rør Kvikk Lunsj-en min.', 'Se, {n}. Rett fra solveggen, ser jeg.', '{n} er inne. Prøv å ikke gå deg vill.', '{n}! Det er plass ved siden av svigerfar.'],
+intro: ['Damer. God påske. Nå kan fjellet starte.', 'Ja, de er med meg. Nei, de er ikke påskeharer.'],
+end: ['{n} vinner påsken! Damer, se hvem som er årets påskehare.', '{n} er kveldens vinner! Premien er en Kvikk Lunsj. Halv.', 'Og vinneren er {n}! Påskeharen har notert. Han ser alt.'],
+scores: ['{n} leder. Ikke bli solbrent.', '{n} er på topp. Foreløpig. Påsken er lang.']
+};
+var PASK_FM_RULES = [
+'Ingen får si «påske» før neste slurkerunde. Den som sier det, tar 1.',
+'Alle må si «God påske!» før de drikker. Glemmer du det, tar du 1 til.',
+'Ingen får peke. Det er påskekrim, og pekefingre er bevis. Feil koster 1.',
+'Den som sier «Kvikk Lunsj», må knekke en usynlig sjokolade og ta 1.',
+'Alle skåler med hånda over øynene, som mot sola. Feil koster 1.',
+'Ingen får si «ski» eller «hytte». Ja, det er vanskelig. Det koster 1.'
+];
+var PASK_FM_LINES = {
+on: ['Påske og festmodus. Nå blir det påskekrim.', 'Festmodus i påsken. Jeg tar ikke ansvar. Jeg er en elg med kylling på hodet.'],
+intro: ['Slurkerunde. Påskeharen har ført regnskap. Han har vært streng.', 'Glassene opp. Det er påske, men ingen slipper unna.', 'Elgen har lest siste kapittel. Det ser ikke bra ut.'],
+skal: ['Skål! Og god påske. Trykk på mobilen når du har drukket.', 'Drikk opp. Påskeharen ser alt. Jeg også.']
+};
+var PASK_CARDS = [
+{ id: 'psol', e: '☀️', t: 'Solveggen', d: 'Alle lener seg tilbake, lukker øynene mot sola og tar 1.', w: 3, run: function () { H.players.forEach(function (p) { sip(p.k, 1, 'Solveggen', true); }); } },
+{ id: 'pegg', e: '🥚', t: 'Påskeegget', d: '', w: 2, run: function (c) { var p = pick(H.players); c.d = p.n + ' fant det største påskeegget! Inni er det 3 slurker å dele ut.'; fmGiveLater(p.k, 3, 'Fant påskeegget'); } },
+{ id: 'pkrim', e: '🔪', t: 'Påskekrim', d: '', w: 2, ok: function () { return H.players.length >= 3; }, run: function (c) { var p = pick(H.players); c.d = 'Liket ble funnet på utedoen. ' + p.n + ' er hovedmistenkt og tar 2. Alle andre: tell til tre og pek på den dere tror egentlig gjorde det. Den med flest fingre tar 1.'; sip(p.k, 2, 'Hovedmistenkt'); } },
+{ id: 'pkyll', e: '🐣', t: 'Påskekyllingen', d: '', w: 2, ok: function () { return fmBottom().length === 1 && H.players.length >= 3; }, run: function (c) { var b = fmBottom()[0]; c.d = b.n + ' har færrest poeng og er kveldens påskekylling. Kyllingen piper og deler ut 2 slurker.'; fmGiveLater(b.k, 2, 'Påskekyllingen'); } },
+{ id: 'pvend', e: '🏔️', t: 'Vend i tide', d: '', w: 2, ok: function () { return fmTop().length === 1; }, run: function (c) { var t = fmTop()[0]; c.d = 'Fjellvettregel: det er ingen skam å snu. ' + t.n + ' leder og må gå ned fra toppen med 2 slurker.'; sip(t.k, 2, 'Vend i tide'); } },
+{ id: 'plunsj', e: '🍫', t: 'Kvikk Lunsj-pausen', d: 'Alle knekker en usynlig Kvikk Lunsj i takt. Den siste som knekker, tar 2.', w: 2, run: function () {} }
+];
+// ---------- Påskepakken: av/på, innholdsbytte, påskefjell, eggegirlander og dun ----------
+var PASK = { on: false, save: null, fl: null, raf: 0, n: 0 };
+var PASK_SAY = {
+on: ['Påskepakken er på. Kyllingen er på hodet. Forventningene er på fjellet.', 'God påske! Nå handler alt om Kvikk Lunsj, svigers og mord.', 'Påske! Sola skinner, egget er klekket, og noen her er morderen.'],
+off: ['Påske av. Kyllingen fløy. Tilbake til hverdagen.', 'Greit. Ingen påske. Påskeharen er skuffet. Ikke jeg.']
+};
+function paskSave() {
+if (PASK.save) { return PASK.save; }
+if (JUL.on) { return null; }
+var sv = PASK.save = { L: {}, F: {}, S: {} };
+Object.keys(JUL_ARR).forEach(function (k) { sv[k] = JUL_ARR[k].slice(); });
+Object.keys(PASK_LINES).forEach(function (k) { sv.L[k] = Array.isArray(LINES[k]) ? LINES[k].slice() : LINES[k]; });
+Object.keys(PASK_FM_LINES).forEach(function (k) { sv.F[k] = FM_LINES[k].slice(); });
+Object.keys(SPY_CATS).forEach(function (k) { sv.S[k] = SPY_CATS[k]; });
+return sv;
+}
+function paskSwap(on) {
+var S0 = paskSave(); if (!S0) { return; }
+Object.keys(JUL_ARR).forEach(function (k) {
+var src = !on ? S0[k] : k === 'FM_CARDS' ? S0.FM_CARDS.concat(PASK_CARDS) : k === 'FM_RULES' ? PASK_FM_RULES : PASK_DATA[k];
+if (src) { julArr(JUL_ARR[k], src); }
+});
+Object.keys(PASK_LINES).forEach(function (k) { var v = on ? PASK_LINES[k] : S0.L[k]; if (Array.isArray(LINES[k])) { julArr(LINES[k], v); } else { LINES[k] = v; } });
+Object.keys(PASK_FM_LINES).forEach(function (k) { julArr(FM_LINES[k], on ? PASK_FM_LINES[k] : S0.F[k]); });
+Object.keys(SPY_CATS).forEach(function (k) { delete SPY_CATS[k]; });
+var sc = on ? PASK_SPY : S0.S; Object.keys(sc).forEach(function (k) { SPY_CATS[k] = sc[k]; });
+}
+function paskSet(on, quiet) {
+on = !!on; if (on === PASK.on) { return; }
+if (on && JUL.on) { julSet(false, true); }
+paskSave(); PASK.on = on; paskSwap(on);
+document.documentElement.classList.toggle('pask', on);
+try { if (typeof elg !== 'undefined' && elg && elg.pask) { elg.pask(on); } } catch (e) {}
+paskFluff(on); paskLobby(!quiet);
+}
+// julebord og påske kan ikke være på samtidig
+(function () { var j0 = julSet; julSet = function (on, quiet) { if (on && PASK.on) { paskSet(false, true); } paskSave(); j0(on, quiet); if (on) { paskLobby(); } }; })();
+function paskCycle() {
+if (H.phase !== 'lobby') { return; }
+var to = !PASK.on;
+if (to && typeof paskEntre === 'function' && !REDUCE && !PASK.busy) { paskEntre(function () { paskSet(true); say(pick(PASK_SAY.on), 'ler'); pushState(); }); pushState(); return; }
+paskSet(to); say(pick(PASK.on ? PASK_SAY.on : PASK_SAY.off), PASK.on ? 'ler' : 'chill'); SFX.play(PASK.on ? 'paskpip' : 'pluck'); pushState();
+}
+function paskLobby(pop) {
+var b = $('paskBtn'); if (!b) { return; }
+b.classList.toggle('on', PASK.on); b.setAttribute('aria-pressed', PASK.on ? 'true' : 'false');
+b.querySelector('small').textContent = PASK.on ? 'Påskekrim, Kvikk Lunsj og svigers' : 'Trykk for påskeversjonen';
+b.querySelector('.jsw').textContent = PASK.on ? 'PÅ' : 'AV';
+if (pop) { b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop'); if (PASK.on && typeof burst === 'function') { var q = stagePos(b); burst(q.x + 30, q.y + q.h / 2, 22, ['#FFD43B', '#FF9F1C', '#A7E8BD', '#C3B1FF', '#FFFDF6'], 120); } }
+}
+function paskState(ps) { ps.pask = PASK.on ? 1 : 0; if (PASK.ent) { ps.paskE = PASK.ent; } }
+function paskInput(k, p, pr) {
+if (pr.pask && typeof pr.pask.n === 'number' && pr.pask.n > (p.paskN || 0)) { p.paskN = pr.pask.n; if (H.phase === 'lobby' && k === vipKey()) { paskCycle(); } return true; }
+return false;
+}
+// påskefjellet bak alt: sol, fjell med snø og en hytte med lys i vinduet
+(function () {
+var bg = document.querySelector('#stage .bg') || document.querySelector('.bg'); if (!bg || $('paskSky')) { return; }
+var d = document.createElement('div'); d.id = 'paskSky'; d.setAttribute('aria-hidden', 'true');
+var ridge = function (pts, fill) { return '<path d="M0 720 L' + pts.map(function (p) { return p[0] + ' ' + p[1]; }).join(' L') + ' L1280 720 Z" fill="' + fill + '"/>'; };
+var far = [[0, 330], [70, 290], [150, 315], [240, 240], [310, 275], [400, 225], [470, 270], [560, 300], [640, 255], [720, 285], [800, 235], [880, 280], [960, 250], [1040, 205], [1120, 260], [1200, 240], [1280, 290]];
+var near = [[0, 360], [110, 330], [210, 345], [330, 305], [430, 340], [540, 320], [660, 350], [780, 315], [900, 345], [1010, 310], [1130, 340], [1280, 325]];
+var caps = '';
+far.forEach(function (p, i) { if (i && i < far.length - 1 && p[1] < far[i - 1][1] && p[1] < far[i + 1][1]) { var a = far[i - 1], b = far[i + 1], l = 0.32; caps += '<path d="M' + (p[0] + (a[0] - p[0]) * l) + ' ' + (p[1] + (a[1] - p[1]) * l) + ' L' + p[0] + ' ' + p[1] + ' L' + (p[0] + (b[0] - p[0]) * l) + ' ' + (p[1] + (b[1] - p[1]) * l) + ' L' + (p[0] + (b[0] - p[0]) * l * 0.55) + ' ' + (p[1] + (b[1] - p[1]) * l * 0.9) + ' L' + (p[0] + 6) + ' ' + (p[1] + 18) + ' L' + (p[0] - 8) + ' ' + (p[1] + 12) + ' Z" fill="url(#pkCap)"/>'; } });
+d.innerHTML = '<div class="psun"><i></i></div><div class="prays"></div><svg viewBox="0 0 1280 720" width="1280" height="720" preserveAspectRatio="none"><defs>' +
+'<linearGradient id="pkFar" x1="0" y1="0" x2="0" y2="1"><stop offset=".28" stop-color="#8a7bc8"/><stop offset=".55" stop-color="#3a2f6b"/></linearGradient>' +
+'<linearGradient id="pkNear" x1="0" y1="0" x2="0" y2="1"><stop offset=".4" stop-color="#5b4f93"/><stop offset=".6" stop-color="#2a2150"/></linearGradient>' +
+'<linearGradient id="pkCap" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffaf0"/><stop offset="1" stop-color="#ffe2b8" stop-opacity=".75"/></linearGradient></defs>' +
+ridge(far, 'url(#pkFar)') + caps + ridge(near, 'url(#pkNear)') +
+'<g class="phut" transform="translate(1225 318) scale(.8)"><path d="M-34 0 L0 -26 L34 0 Z" fill="#3a2440"/><path d="M-36 1 L0 -28 L36 1" fill="none" stroke="#fffaf0" stroke-width="5" stroke-linejoin="round"/><rect x="-28" y="0" width="56" height="30" fill="#7a3b2e"/><rect class="pwin" x="-18" y="8" width="12" height="11" fill="#FFC34D"/><rect class="pwin" x="6" y="8" width="12" height="11" fill="#FFC34D"/><rect x="14" y="-24" width="7" height="14" fill="#3a2440"/></g>' +
+'</svg>';
+bg.appendChild(d);
+// eggegirlander i taket
+var g = $('julLights'); var st = document.getElementById('stage') || document.body;
+var e = document.createElement('div'); e.id = 'paskEggs'; e.setAttribute('aria-hidden', 'true');
+var W = 1280, segs = [[-20, 330], [330, 690], [690, 1010], [1010, 1300]], cols = [['#FFD43B', '#FF9F1C'], ['#A7E8BD', '#3FB37F'], ['#C3B1FF', '#8A6CFF'], ['#FFB3C7', '#FF6F91'], ['#9AD8FF', '#3E9BE0']], dd = '', eg = '', n = 0;
+segs.forEach(function (s, si) {
+var x0 = s[0], x1 = s[1], sag = 22 + (si % 2) * 8, y0 = 6;
+dd += 'M' + x0 + ' ' + y0 + ' Q' + ((x0 + x1) / 2) + ' ' + (y0 + sag * 2) + ' ' + x1 + ' ' + y0 + ' ';
+var k = Math.round((x1 - x0) / 52);
+for (var i = 1; i < k; i++) {
+var t = i / k, x = (1 - t) * (1 - t) * x0 + 2 * (1 - t) * t * ((x0 + x1) / 2) + t * t * x1, y = (1 - t) * (1 - t) * y0 + 2 * (1 - t) * t * (y0 + sag * 2) + t * t * y0;
+var c = cols[n % cols.length], rot = (t - 0.5) * -30, pat = n % 3;
+var deco = pat === 0 ? '<path d="M-9 14 Q-4 10 0 14 T9 14" fill="none" stroke="#fff" stroke-width="2" opacity=".85"/><path d="M-8 20 Q-4 17 0 20 T8 20" fill="none" stroke="' + c[1] + '" stroke-width="2"/>' : pat === 1 ? '<circle cx="-4" cy="12" r="2" fill="#fff"/><circle cx="4" cy="17" r="2" fill="#fff"/><circle cx="-3" cy="22" r="1.6" fill="#fff"/><circle cx="5" cy="9" r="1.4" fill="#fff"/>' : '<rect x="-10" y="14" width="20" height="4" fill="' + c[1] + '"/><path d="M-9 20 L-6 23 L-3 20 L0 23 L3 20 L6 23 L9 20" fill="none" stroke="#fff" stroke-width="1.6"/>';
+eg += '<g class="pe" style="animation-delay:' + (-(n % 7) * 0.45).toFixed(2) + 's" transform="translate(' + x.toFixed(1) + ' ' + y.toFixed(1) + ') rotate(' + rot.toFixed(0) + ')"><g class="pei"><line x1="0" y1="-2" x2="0" y2="4" stroke="#2a2440" stroke-width="1.5"/><ellipse cx="0" cy="17" rx="11.5" ry="15" fill="' + c[0] + '"/>' + deco + '<ellipse cx="-4" cy="10" rx="3" ry="5" fill="#fff" opacity=".45"/><ellipse cx="0" cy="17" rx="11.5" ry="15" fill="none" stroke="rgba(0,0,0,.18)" stroke-width="1.5"/></g></g>';
+n++;
+}
+});
+e.innerHTML = '<svg viewBox="0 0 ' + W + ' 90" width="' + W + '" height="90" aria-hidden="true"><path d="' + dd + '" fill="none" stroke="#2a2440" stroke-width="2.5"/><path d="' + dd + '" fill="none" stroke="#FFD43B" stroke-width="1" stroke-dasharray="2 6" opacity=".8"/>' + eg + '</svg>';
+if (g && g.parentNode) { g.parentNode.insertBefore(e, g.nextSibling); } else { st.appendChild(e); }
+var cv = document.createElement('canvas'); cv.id = 'paskFluff'; cv.width = 1280; cv.height = 720; cv.setAttribute('aria-hidden', 'true');
+e.parentNode.insertBefore(cv, e);
+})();
+// dun og solglitter som svever over TV-en
+function paskFluff(on) {
+var cv = $('paskFluff'); if (!cv) { return; }
+cancelAnimationFrame(PASK.raf); PASK.raf = 0;
+var x = cv.getContext('2d'); x.clearRect(0, 0, 1280, 720); if (!on) { return; }
+if (!PASK.fl) { PASK.fl = []; for (var i = 0; i < 46; i++) { PASK.fl.push({ x: Math.random() * 1280, y: Math.random() * 720, r: 1.2 + Math.random() * 2.4, v: 0.12 + Math.random() * 0.3, p: Math.random() * 6.28, w: 0.4 + Math.random() * 0.9, c: Math.random() < 0.6 ? '#FFE27A' : '#FFFDF6', g: Math.random() < 0.3 }); } }
+var last = performance.now();
+function fr(now) {
+var dt = Math.min(50, now - last) / 16.7; last = now; x.clearRect(0, 0, 1280, 720);
+PASK.fl.forEach(function (f) {
+if (!REDUCE) { f.y -= f.v * 0.5 * dt; f.p += 0.01 * dt; f.x += Math.sin(f.p) * f.w * 0.6 * dt; }
+if (f.y < -10) { f.y = 730; f.x = Math.random() * 1280; } if (f.x < -10) { f.x = 1290; } if (f.x > 1290) { f.x = -10; }
+var tw = f.g ? 0.5 + 0.5 * Math.sin(now / 300 + f.p * 9) : 1;
+x.globalAlpha = (0.25 + Math.min(0.5, f.r * 0.12)) * tw; x.fillStyle = f.c; x.beginPath(); x.arc(f.x, f.y, f.r, 0, 6.283); x.fill();
+if (f.g && f.c !== '#FFFDF6') { x.globalAlpha = 0.12 * tw; x.beginPath(); x.arc(f.x, f.y, f.r * 2.2, 0, 6.283); x.fill(); }
+});
+x.globalAlpha = 1;
+if (!REDUCE) { PASK.raf = requestAnimationFrame(fr); }
+}
+PASK.raf = requestAnimationFrame(fr);
+}
+// lite pip når det sveiper mellom skjermer
+setTimeout(function () { if (typeof SFX === 'undefined' || SFX.paskHooked) { return; } var p0 = SFX.play; SFX.paskHooked = 1; SFX.play = function (n, a) { p0(n, a); if (PASK.on && n === 'whoosh' && Math.random() < 0.6) { p0('paskpip'); } }; }, 0);
+// ---------- Påske-entré: natt på fjellet, egget banker, sola står opp, egget smeller, påskekyllingen og navneplakaten ----------
+function paskBuildEntre(cv, W, Hh) {
+var T3 = THREE, R = new T3.WebGLRenderer({ canvas: cv, antialias: true, powerPreference: 'high-performance', preserveDrawingBuffer: !!window.__paskKeep });
+R.setPixelRatio(Math.min(1.5, window.devicePixelRatio || 1)); R.setSize(W, Hh, false);
+R.outputEncoding = T3.sRGBEncoding; R.toneMapping = T3.ACESFilmicToneMapping; R.toneMappingExposure = 1.0; R.shadowMap.enabled = true; R.shadowMap.type = T3.PCFSoftShadowMap;
+var sc = new T3.Scene(), cam = new T3.PerspectiveCamera(40, W / Hh, 0.1, 2000);
+function sr(seed) { return function () { seed |= 0; seed = seed + 0x6D2B79F5 | 0; var t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function hn(x, y) { var s = Math.sin(x * 127.1 + y * 311.7) * 43758.5453; return s - Math.floor(s); }
+function vn(x, y) { var ix = Math.floor(x), iy = Math.floor(y), fx = x - ix, fy = y - iy; fx = fx * fx * (3 - 2 * fx); fy = fy * fy * (3 - 2 * fy); var a = hn(ix, iy), b = hn(ix + 1, iy), c = hn(ix, iy + 1), d = hn(ix + 1, iy + 1); return a + (b - a) * fx + (c - a) * fy + (a - b - c + d) * fx * fy; }
+function fbm(x, y, o) { var s = 0, a = 0.5, f = 1; for (var i = 0; i < (o || 4); i++) { s += a * vn(x * f, y * f); f *= 2.03; a *= 0.5; } return s; }
+function ss(a, b, x) { var t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); }
+function lerp(a, b, t) { return a + (b - a) * t; }
+function ctex(w, h, fn) { var c = document.createElement('canvas'); c.width = w; c.height = h; fn(c.getContext('2d'), w, h); var t = new T3.CanvasTexture(c); t.encoding = T3.sRGBEncoding; return t; }
+function glowTex(stops) { return ctex(256, 256, function (x) { var g = x.createRadialGradient(128, 128, 0, 128, 128, 128); stops.forEach(function (s) { g.addColorStop(s[0], s[1]); }); x.fillStyle = g; x.fillRect(0, 0, 256, 256); }); }
+// himmel
+var skyU = { uTop: { value: new T3.Color() }, uHor: { value: new T3.Color() }, uBot: { value: new T3.Color() }, uSun: { value: new T3.Vector3(0, 0.1, -1) }, uSunC: { value: new T3.Color() }, uSunA: { value: 0 } };
+var sky = new T3.Mesh(new T3.SphereGeometry(900, 48, 24), new T3.ShaderMaterial({ uniforms: skyU, side: T3.BackSide, depthWrite: false, fog: false,
+vertexShader: 'varying vec3 vP; void main(){ vP = (modelMatrix*vec4(position,1.)).xyz; gl_Position = projectionMatrix*viewMatrix*vec4(vP,1.); }',
+fragmentShader: 'uniform vec3 uTop,uHor,uBot,uSunC; uniform vec3 uSun; uniform float uSunA; varying vec3 vP; void main(){ vec3 d=normalize(vP); float h=d.y; vec3 c=h>0.? mix(uHor,uTop,pow(smoothstep(0.,.6,h),.7)) : mix(uHor,uBot,smoothstep(0.,-.2,h)); float s=max(dot(d,normalize(uSun)),0.); c+=uSunC*uSunA*(pow(s,6.)*.55+pow(s,60.)*.8+pow(s,900.)*3.); gl_FragColor=vec4(c,1.);\n#include <tonemapping_fragment>\n#include <encodings_fragment>\n}' }));
+sky.renderOrder = -10; sc.add(sky);
+sc.fog = new T3.Fog(0x1b2350, 40, 420);
+// stjerner
+var sg = new T3.BufferGeometry(), sp = [], rs = sr(7); for (var i = 0; i < 900; i++) { var u = rs() * Math.PI * 2, v = 0.06 + rs() * 0.9, rr = 850; sp.push(Math.cos(u) * Math.cos(v * 1.4) * rr, Math.sin(v * 1.4) * rr, Math.sin(u) * Math.cos(v * 1.4) * rr); }
+sg.setAttribute('position', new T3.Float32BufferAttribute(sp, 3));
+var starM = new T3.PointsMaterial({ color: 0xfff6e0, size: 2.2, sizeAttenuation: false, transparent: true, fog: false, depthWrite: false }); var stars = new T3.Points(sg, starM); sc.add(stars);
+// lys
+var hemi = new T3.HemisphereLight(0x8090ff, 0x20203a, 0.5); sc.add(hemi);
+var sun = new T3.DirectionalLight(0xffc27a, 0); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); var shc = sun.shadow.camera; shc.left = -8; shc.right = 8; shc.top = 8; shc.bottom = -8; shc.near = 1; shc.far = 120; sun.shadow.bias = -0.0006; sc.add(sun); sc.add(sun.target);
+var moon = new T3.DirectionalLight(0x8aa4ff, 0.55); moon.position.set(-30, 40, 20); sc.add(moon);
+var key = new T3.PointLight(0xffe2b0, 0, 18, 2); sc.add(key);
+var eggL = new T3.PointLight(0xffc04a, 0, 14, 2); eggL.position.set(0, 1.4, 0.4); sc.add(eggL);
+// snø
+var gg = new T3.PlaneGeometry(500, 500, 160, 160); gg.rotateX(-Math.PI / 2); var gp = gg.attributes.position;
+for (i = 0; i < gp.count; i++) { var gx = gp.getX(i), gz = gp.getZ(i), d0 = Math.sqrt(gx * gx + gz * gz); var hgt = (fbm(gx * 0.05, gz * 0.05, 4) - 0.5) * 2.2 * ss(4, 22, d0) + ss(30, 160, -gz) * fbm(gx * 0.02, gz * 0.02) * 18 + 0.25 * Math.exp(-d0 * d0 / 6); gp.setY(i, hgt + (fbm(gx * 0.9, gz * 0.9, 2) - 0.5) * 0.06); }
+gg.computeVertexNormals();
+var snowM = new T3.MeshStandardMaterial({ color: 0xf4f7ff, roughness: 0.82, metalness: 0 }); var ground = new T3.Mesh(gg, snowM); ground.receiveShadow = true; sc.add(ground);
+// glitrende snø
+var gl2 = new T3.BufferGeometry(), gpos = [], rg = sr(11); for (i = 0; i < 700; i++) { var a = rg() * Math.PI * 2, r2 = 1.5 + Math.pow(rg(), 0.7) * 16; gpos.push(Math.cos(a) * r2, 0.06, Math.sin(a) * r2 - 1); } gl2.setAttribute('position', new T3.Float32BufferAttribute(gpos, 3));
+var glintM = new T3.PointsMaterial({ color: 0xffffff, size: 0.05, transparent: true, opacity: 0, depthWrite: false, blending: T3.AdditiveBlending }); sc.add(new T3.Points(gl2, glintM));
+// fjell
+function peak(px, pz, r, hgt, seed, snowAt) {
+var g = new T3.ConeGeometry(r, hgt, 72, 28, true), p = g.attributes.position, col = [], c = new T3.Color();
+for (var i = 0; i < p.count; i++) { var x = p.getX(i), y = p.getY(i), z = p.getZ(i), yn = y / hgt + 0.5, an = Math.atan2(z, x), rad = Math.sqrt(x * x + z * z);
+var f = 1 + 0.55 * (fbm(an * 2.2 + seed, yn * 2.5 + seed, 5) - 0.5) + 0.25 * (fbm(an * 9 + seed, yn * 8, 3) - 0.5) * (1 - yn);
+var yy = y + (fbm(an * 3 + seed * 2, seed, 3) - 0.5) * hgt * 0.35 * (1 - yn) * 0 ; var ridgeT = Math.pow(Math.abs(Math.sin(an * 2.5 + seed)), 3) * 0.25 * yn;
+p.setXYZ(i, Math.cos(an) * rad * f * (1 - ridgeT), yy, Math.sin(an) * rad * f * (1 - ridgeT));
+var sn = yn > snowAt - 0.22 * fbm(an * 6 + seed, yn * 7, 3) + 0.08 * Math.sin(an * 11 + seed); var gully = fbm(an * 14 + seed, yn * 3, 2) > 0.6 && yn > snowAt - 0.35;
+c.set(sn || gully ? 0xf4f6ff : (fbm(an * 20, yn * 10 + seed, 2) > 0.55 ? 0x4a5070 : 0x2c3048)); col.push(c.r, c.g, c.b); }
+g.setAttribute('color', new T3.Float32BufferAttribute(col, 3)); g.computeVertexNormals();
+var m = new T3.Mesh(g, new T3.MeshStandardMaterial({ vertexColors: true, roughness: 0.92, flatShading: true })); m.position.set(px, hgt / 2 - 6, pz); m.rotation.y = seed; sc.add(m); return m;
+}
+[[-260, -420, 190, 230, 1.3, 0.5], [-60, -460, 220, 270, 2.7, 0.46], [170, -430, 200, 240, 4.1, 0.5], [400, -470, 230, 260, 5.9, 0.48], [-480, -440, 220, 210, 6.6, 0.52],
+[-150, -260, 110, 120, 7.3, 0.55], [60, -240, 95, 105, 8.8, 0.58], [260, -280, 120, 135, 9.4, 0.55], [-330, -250, 100, 95, 10.2, 0.6], [470, -260, 110, 110, 11.7, 0.58],
+[-90, -140, 55, 42, 12.5, 0.7], [110, -150, 60, 50, 13.1, 0.66], [-230, -130, 50, 38, 14.8, 0.72], [260, -140, 55, 44, 15.3, 0.7]].forEach(function (q) { peak(q[0], q[1], q[2], q[3], q[4], q[5]); });
+// hytte
+var hut = new T3.Group(); hut.position.set(-7.5, 0, -11); hut.rotation.y = 0.5; sc.add(hut);
+var wood = new T3.MeshStandardMaterial({ color: 0x6b3424, roughness: 0.8 }), dark = new T3.MeshStandardMaterial({ color: 0x2a1c22, roughness: 0.9 });
+var hb = new T3.Mesh(new T3.BoxGeometry(5, 2.6, 3.6), wood); hb.position.y = 1.3; hb.castShadow = hb.receiveShadow = true; hut.add(hb);
+var rsh = new T3.Shape(); rsh.moveTo(-2.9, 0); rsh.lineTo(0, 1.9); rsh.lineTo(2.9, 0); rsh.lineTo(-2.9, 0);
+var roof = new T3.Mesh(new T3.ExtrudeGeometry(rsh, { depth: 4.2, bevelEnabled: false }), dark); roof.position.set(0, 2.6, -2.1); roof.castShadow = true; hut.add(roof);
+[-1, 1].forEach(function (sd) { var s = new T3.Mesh(new T3.BoxGeometry(3.6, 0.32, 4.4), snowM); s.position.set(sd * 1.42, 3.55, 0); s.rotation.z = -sd * 0.58; s.castShadow = true; hut.add(s); });
+var ch = new T3.Mesh(new T3.BoxGeometry(0.6, 1.4, 0.6), dark); ch.position.set(1.3, 4.2, -0.4); hut.add(ch);
+var winM = new T3.MeshStandardMaterial({ color: 0x331a00, emissive: 0xffb84a, emissiveIntensity: 2.2 });
+[[-1.3, 1.4], [1.3, 1.4]].forEach(function (p) { var w = new T3.Mesh(new T3.PlaneGeometry(0.9, 0.8), winM); w.position.set(p[0], p[1], 1.81); hut.add(w); var f = new T3.Mesh(new T3.BoxGeometry(1.05, 0.95, 0.06), new T3.MeshStandardMaterial({ color: 0xfff6e8 })); f.position.set(p[0], p[1], 1.79); hut.add(f); });
+var door = new T3.Mesh(new T3.PlaneGeometry(0.8, 1.6), dark); door.position.set(0, 0.8, 1.81); hut.add(door);
+var hutL = new T3.PointLight(0xffa640, 2.4, 12, 2); hutL.position.set(0, 1.4, 3); hut.add(hutL);
+var winGlow = new T3.Sprite(new T3.SpriteMaterial({ map: glowTex([[0, 'rgba(255,190,90,.9)'], [0.4, 'rgba(255,150,50,.25)'], [1, 'rgba(255,120,40,0)']]), blending: T3.AdditiveBlending, depthWrite: false, transparent: true })); winGlow.scale.set(7, 4, 1); winGlow.position.set(0, 1.4, 2.2); hut.add(winGlow);
+// trær
+var tg = new T3.MeshStandardMaterial({ color: 0x1d3b2c, roughness: 0.9, flatShading: true }), rt = sr(5);
+[[-13, -6], [-11, -15], [-4, -18], [6, -14], [10, -9], [14, -16], [-16, -11], [12, -4], [-10, -3], [18, -8], [-19, -2], [3, -22], [-7, -24], [20, -20]].forEach(function (p) {
+var t = new T3.Group(), s = 0.8 + rt() * 1.0; t.position.set(p[0], 0, p[1]); t.scale.setScalar(s); sc.add(t);
+for (var k = 0; k < 4; k++) { var c = new T3.Mesh(new T3.ConeGeometry(1.5 - k * 0.3, 1.8, 7), tg); c.position.y = 1.2 + k * 1.0; c.castShadow = true; t.add(c); var sn = new T3.Mesh(new T3.ConeGeometry(1.0 - k * 0.2, 0.6, 7), snowM); sn.position.y = c.position.y + 0.55; t.add(sn); }
+});
+// egget
+var EGH = 1.35, EGR = 0.98;
+function eggPts(a0, a1, n) { var pts = []; for (var i = 0; i <= n; i++) { var a = a0 + (a1 - a0) * i / n; pts.push(new T3.Vector2(Math.max(0.0001, Math.sin(a) * EGR * (1 + 0.13 * Math.cos(a))), -Math.cos(a) * EGH)); } return pts; }
+function eggUV(g) { var p = g.attributes.position, uv = g.attributes.uv; for (var i = 0; i < p.count; i++) { uv.setY(i, Math.acos(Math.max(-1, Math.min(1, -p.getY(i) / EGH))) / Math.PI); } uv.needsUpdate = true; return g; }
+var eggTex = ctex(1024, 512, function (x, w, h) {
+var g = x.createLinearGradient(0, h, 0, 0); g.addColorStop(0, '#FFB23E'); g.addColorStop(0.5, '#FFD54A'); g.addColorStop(1, '#FFE98A'); x.fillStyle = g; x.fillRect(0, 0, w, h);
+function band(y, hh, col) { x.fillStyle = col; x.fillRect(0, h - y - hh / 2, w, hh); }
+band(h * 0.5, 54, '#E8467C'); band(h * 0.5, 10, '#FFF4E0');
+x.strokeStyle = '#FFFDF6'; x.lineWidth = 9; x.beginPath(); for (var i = 0; i <= 40; i++) { x.lineTo(i * w / 40, h - h * 0.5 + (i % 2 ? 40 : 60)); } x.stroke();
+x.beginPath(); for (i = 0; i <= 40; i++) { x.lineTo(i * w / 40, h - h * 0.5 - (i % 2 ? 40 : 60)); } x.stroke();
+band(h * 0.27, 34, '#3FB37F'); band(h * 0.73, 34, '#6C4CF0');
+x.fillStyle = '#FFFDF6'; for (i = 0; i < 32; i++) { x.beginPath(); x.arc((i + 0.5) * w / 32, h - h * 0.27, 7, 0, 7); x.fill(); x.beginPath(); x.arc((i + 0.5) * w / 32, h - h * 0.73, 7, 0, 7); x.fill(); }
+x.fillStyle = '#E8467C'; for (i = 0; i < 16; i++) { var cx = (i + 0.5) * w / 16; [0.15, 0.86].forEach(function (yy) { x.save(); x.translate(cx, h - h * yy); for (var k = 0; k < 5; k++) { x.rotate(Math.PI * 2 / 5); x.beginPath(); x.ellipse(0, 9, 5, 9, 0, 0, 7); x.fill(); } x.restore(); }); }
+});
+eggTex.wrapS = T3.RepeatWrapping;
+var crackCv = document.createElement('canvas'); crackCv.width = 1024; crackCv.height = 512; var crackTex = new T3.CanvasTexture(crackCv); crackTex.wrapS = T3.RepeatWrapping;
+var crackPath = [], rc = sr(23), cyv = 0.56; (function () { var x = 0, y = 512 - 512 * cyv; crackPath.push([x, y]); while (x < 1024) { x += 10 + rc() * 16; y = 512 - 512 * cyv + (rc() - 0.5) * 26; crackPath.push([x, y]); } })();
+var crackBr = []; for (i = 0; i < 9; i++) { var bi = 1 + Math.floor(rc() * (crackPath.length - 2)), b0 = crackPath[bi], br = [b0], bx = b0[0], by = b0[1], dir = rc() < 0.5 ? -1 : 1; for (var k2 = 0; k2 < 4; k2++) { bx += (rc() - 0.5) * 30; by += dir * (6 + rc() * 10); br.push([bx, by]); } crackBr.push([bi / crackPath.length, br]); }
+var crackP = -1;
+function drawCrack(p) {
+if (Math.abs(p - crackP) < 0.01) { return; } crackP = p; var x = crackCv.getContext('2d'); x.fillStyle = '#000'; x.fillRect(0, 0, 1024, 512); if (p <= 0) { crackTex.needsUpdate = true; return; }
+x.lineJoin = 'round'; x.lineCap = 'round';
+function seg(pts, f) { var n = Math.max(1, Math.floor((pts.length - 1) * f)); x.beginPath(); x.moveTo(pts[0][0], pts[0][1]); for (var i = 1; i <= n; i++) { x.lineTo(pts[i][0], pts[i][1]); } x.stroke(); }
+[[11, 'rgba(255,170,40,.3)'], [4.5, 'rgba(255,210,110,.9)'], [1.6, '#fff6d8']].forEach(function (s) { x.lineWidth = s[0]; x.strokeStyle = s[1]; seg(crackPath, Math.min(1, p * 1.3)); crackBr.forEach(function (b) { if (p * 1.3 > b[0] + 0.15) { seg(b[1], Math.min(1, (p * 1.3 - b[0] - 0.15) * 3)); } }); });
+crackTex.needsUpdate = true;
+}
+drawCrack(0);
+var eggM = new T3.MeshPhysicalMaterial({ map: eggTex, roughness: 0.38, sheen: 0.4, sheenColor: new T3.Color(0xffffff), clearcoat: 1, clearcoatRoughness: 0.12, emissive: 0xffd27a, emissiveMap: crackTex, emissiveIntensity: 0 });
+var egg = new T3.Group(); sc.add(egg);
+var eggMesh = new T3.Mesh(eggUV(new T3.LatheGeometry(eggPts(0, Math.PI, 96), 96)), eggM); eggMesh.position.y = EGH; eggMesh.castShadow = true; egg.add(eggMesh);
+var shellM = eggM.clone(); shellM.side = T3.DoubleSide; shellM.emissiveIntensity = 0;
+var shell = new T3.Group(); shell.visible = false; egg.add(shell);
+var acut = Math.acos(-(cyv * 2 - 1)) ;
+var shB = new T3.Mesh(eggUV(new T3.LatheGeometry(eggPts(0, Math.PI * (1 - cyv) + 0.02, 60), 96)), shellM); shB.position.y = EGH; shB.castShadow = true; shell.add(shB);
+var inner = new T3.Mesh(new T3.LatheGeometry(eggPts(0, Math.PI * (1 - cyv), 40).map(function (p) { return new T3.Vector2(p.x * 0.96, p.y * 0.98); }), 64), new T3.MeshStandardMaterial({ color: 0xfff1dc, roughness: 0.7, side: T3.BackSide, emissive: 0xffc070, emissiveIntensity: 0.25 })); inner.position.y = EGH; shell.add(inner);
+var rimY = EGH - Math.cos(Math.PI * (1 - cyv)) * EGH, rimR = Math.sin(Math.PI * (1 - cyv)) * EGR * (1 + 0.13 * Math.cos(Math.PI * (1 - cyv)));
+var rr3 = sr(31); for (i = 0; i < 22; i++) { var an = i / 22 * Math.PI * 2 + rr3() * 0.1, tri = new T3.Mesh(new T3.ConeGeometry(0.12 + rr3() * 0.06, 0.18 + rr3() * 0.22, 3, 1, true), shellM); tri.position.set(Math.cos(an) * rimR * 0.99, rimY + 0.08, Math.sin(an) * rimR * 0.99); tri.scale.z = 0.25; tri.lookAt(0, rimY + 0.08, 0); tri.rotateX(Math.PI / 2); tri.rotation.z += (rr3() - 0.5) * 0.3; shell.add(tri); }
+var mound = new T3.Mesh(new T3.SphereGeometry(2.2, 40, 16, 0, Math.PI * 2, 0, Math.PI / 2), snowM); mound.scale.set(1, 0.16, 1); mound.receiveShadow = true; sc.add(mound);
+// skallbiter
+var shards = [], rsh2 = sr(41);
+for (i = 0; i < 46; i++) {
+var ph0 = rsh2() * Math.PI * 2, th0 = rsh2() * Math.PI * (1 - cyv) * 0.98, pw = 0.35 + rsh2() * 0.35, tw = 0.25 + rsh2() * 0.3;
+var sgm = new T3.SphereGeometry(1, 6, 4, ph0, pw, th0, tw), q = sgm.attributes.position;
+var c0 = new T3.Vector3(); for (var j = 0; j < q.count; j++) { var vx = q.getX(j), vy = q.getY(j), vz = q.getZ(j), aa = Math.acos(Math.max(-1, Math.min(1, -vy))), rad = Math.sin(aa) * EGR * (1 + 0.13 * Math.cos(aa)), rl = Math.sqrt(vx * vx + vz * vz) || 1; q.setXYZ(j, vx / rl * rad, -Math.cos(aa) * EGH * -1 * -1, vz / rl * rad); }
+sgm.computeVertexNormals(); sgm.computeBoundingSphere(); c0.copy(sgm.boundingSphere.center); sgm.translate(-c0.x, -c0.y, -c0.z);
+var m = new T3.Mesh(sgm, shellM); m.castShadow = true; m.visible = false; sc.add(m);
+var dirv = new T3.Vector3(c0.x, 0, c0.z).normalize();
+shards.push({ m: m, p0: new T3.Vector3(c0.x, c0.y + EGH, c0.z), v: new T3.Vector3(dirv.x * (2 + rsh2() * 4), 4 + rsh2() * 6.5, dirv.z * (2 + rsh2() * 4) + 0.8), w: new T3.Vector3(rsh2() * 12 - 6, rsh2() * 12 - 6, rsh2() * 12 - 6) });
+}
+// konfetti
+var NC = 420, conf = new T3.InstancedMesh(new T3.PlaneGeometry(0.07, 0.12), new T3.MeshStandardMaterial({ side: T3.DoubleSide, roughness: 0.5, metalness: 0.2 }), NC), cdat = [], rcf = sr(53), pal = [0xFFD43B, 0xFF9F1C, 0xA7E8BD, 0xC3B1FF, 0xFFB3C7, 0x9AD8FF, 0xFFFDF6], tc = new T3.Color();
+for (i = 0; i < NC; i++) { var a3 = rcf() * Math.PI * 2, el = 0.35 + rcf() * 1.1, spd = 5 + rcf() * 9; cdat.push({ v: new T3.Vector3(Math.cos(a3) * Math.cos(el) * spd, Math.sin(el) * spd + 3, Math.sin(a3) * Math.cos(el) * spd + 1.2), k: 1.2 + rcf() * 1.6, vt: 0.6 + rcf() * 0.8, f: rcf() * 6, s: 0.7 + rcf() * 0.7, r: new T3.Vector3(rcf() * 9, rcf() * 9, rcf() * 9) }); tc.setHex(pal[i % pal.length]); conf.setColorAt(i, tc); }
+conf.visible = false; sc.add(conf); var dmy = new T3.Object3D();
+// påskekyllingen
+var chick = new T3.Group(); chick.visible = false; sc.add(chick);
+var fur = ctex(256, 256, function (x) { x.fillStyle = '#808080'; x.fillRect(0, 0, 256, 256); for (var i = 0; i < 4000; i++) { var v = 90 + Math.random() * 120 | 0; x.strokeStyle = 'rgb(' + v + ',' + v + ',' + v + ')'; x.lineWidth = 1; var px = Math.random() * 256, py = Math.random() * 256; x.beginPath(); x.moveTo(px, py); x.lineTo(px + (Math.random() - 0.5) * 4, py + 3 + Math.random() * 5); x.stroke(); } }); fur.encoding = T3.LinearEncoding; fur.wrapS = fur.wrapT = T3.RepeatWrapping; fur.repeat.set(3, 3);
+var yel = new T3.MeshPhysicalMaterial({ color: 0xffcf33, roughness: 0.95, sheen: 1, sheenRoughness: 0.3, sheenColor: new T3.Color(0xfff4b0), bumpMap: fur, bumpScale: 0.035 });
+var ora = new T3.MeshPhysicalMaterial({ color: 0xff8a1c, roughness: 0.4, clearcoat: 0.6 });
+var blk = new T3.MeshPhysicalMaterial({ color: 0x07060c, roughness: 0.05, metalness: 0.4, clearcoat: 1 });
+function fluff(r, amp, det, seed) { var g = new T3.IcosahedronGeometry(r, det || 5), a = g.attributes.position, v = new T3.Vector3(); for (var i = 0; i < a.count; i++) { v.fromBufferAttribute(a, i); var f = 1 + amp * (fbm(v.x * 7 / r + seed, v.y * 7 / r + v.z * 5 / r, 3) - 0.5); a.setXYZ(i, v.x * f, v.y * f, v.z * f); } g.computeVertexNormals(); return g; }
+var cBody = new T3.Mesh(fluff(0.62, 0.09, 5, 1), yel); cBody.scale.set(1, 0.92, 1.02); cBody.position.y = 0.62; cBody.castShadow = true; chick.add(cBody);
+var cHead = new T3.Group(); cHead.position.set(0, 1.28, 0.08); chick.add(cHead);
+var hm = new T3.Mesh(fluff(0.44, 0.08, 5, 4), yel); hm.castShadow = true; cHead.add(hm);
+var beak = new T3.Group(); beak.position.set(0, -0.1, 0.46); cHead.add(beak);
+var bu = new T3.Mesh(new T3.ConeGeometry(0.11, 0.26, 20), ora); bu.rotation.x = Math.PI / 2; bu.scale.set(1.2, 1, 0.7); bu.position.y = 0.02; beak.add(bu);
+var bl = new T3.Mesh(new T3.ConeGeometry(0.09, 0.18, 20), ora); bl.rotation.x = Math.PI / 2; bl.scale.set(1.1, 1, 0.6); bl.position.set(0, -0.05, -0.02); beak.add(bl);
+var shades = new T3.Group(); shades.position.set(0, 0.1, 0.43); cHead.add(shades);
+[-1, 1].forEach(function (sd) { var l = new T3.Mesh(new T3.CylinderGeometry(0.16, 0.16, 0.05, 32), blk); l.rotation.set(Math.PI / 2, 0, 0); l.scale.set(1.2, 1, 0.85); l.position.set(sd * 0.175, 0, -0.04 * 1); shades.add(l); var hl = new T3.Mesh(new T3.PlaneGeometry(0.07, 0.025), new T3.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.85 })); hl.position.set(sd * 0.175 - 0.06, 0.05, 0.0); hl.rotation.z = 0.5; shades.add(hl); });
+var brg = new T3.Mesh(new T3.BoxGeometry(0.6, 0.035, 0.04), blk); brg.position.set(0, 0.09, 0.0); shades.add(brg);
+var tuft = new T3.Group(); tuft.position.set(0, 0.4, -0.02); cHead.add(tuft);
+[-0.45, -0.1, 0.25, 0.55].forEach(function (a, i) { var t = new T3.Mesh(new T3.ConeGeometry(0.05, 0.3, 8), yel); t.position.set(Math.sin(a) * 0.06, 0.1, 0); t.rotation.z = -a; t.rotation.x = -0.2; t.scale.setScalar(i === 1 ? 1.25 : 0.9); tuft.add(t); });
+var wings = [-1, 1].map(function (sd) { var p = new T3.Group(); p.position.set(sd * 0.56, 0.78, -0.02); chick.add(p); var w = new T3.Mesh(fluff(0.26, 0.12, 4, 7 + sd), yel); w.scale.set(0.42, 0.95, 0.85); w.position.set(sd * 0.05, -0.18, 0); w.castShadow = true; p.add(w); return p; });
+[-1, 1].forEach(function (sd) { var cheek = new T3.Mesh(new T3.SphereGeometry(0.07, 16, 12), new T3.MeshBasicMaterial({ color: 0xff8fa3, transparent: true, opacity: 0.55 })); cheek.position.set(sd * 0.3, -0.12, 0.33); cheek.scale.z = 0.3; cHead.add(cheek); });
+// sol
+var sunTex = glowTex([[0, 'rgba(255,255,240,1)'], [0.08, 'rgba(255,245,200,1)'], [0.18, 'rgba(255,210,120,.65)'], [0.45, 'rgba(255,150,60,.18)'], [1, 'rgba(255,120,40,0)']]);
+var sunSpr = new T3.Sprite(new T3.SpriteMaterial({ map: sunTex, blending: T3.AdditiveBlending, depthWrite: false, transparent: true, fog: false })); sunSpr.scale.set(220, 220, 1); sc.add(sunSpr);
+var eggGlow = new T3.Sprite(new T3.SpriteMaterial({ map: glowTex([[0, 'rgba(255,235,170,1)'], [0.25, 'rgba(255,200,90,.5)'], [1, 'rgba(255,160,60,0)']]), blending: T3.AdditiveBlending, depthWrite: false, transparent: true, opacity: 0 })); eggGlow.position.set(0, 1.5, 0.5); eggGlow.scale.set(5, 5, 1); sc.add(eggGlow);
+// kamera
+var SH = [
+{ a: 0, b: 2.7, p0: [3.2, 1.7, 13], p1: [2.4, 1.55, 10.2], l0: [-1.6, 2.6, -6], l1: [-1.2, 2.2, -4] },
+{ a: 2.7, b: 4.7, p0: [1.7, 0.75, 4.4], p1: [1.25, 0.85, 3.7], l0: [0, 1.5, 0], l1: [0, 1.45, 0] },
+{ a: 4.7, b: 6.75, p0: [0.9, 0.9, 7.8], p1: [0.6, 1.25, 9.6], l0: [0, 3.2, -20], l1: [0, 3.6, -20] },
+{ a: 6.75, b: 9.6, orbit: [0.75, -0.55], r: [4.6, 4.0], y: [1.3, 1.85], l: [0, 1.75, 0] },
+{ a: 9.6, b: 14, p0: [1.0, 2.05, 4.6], p1: [0.55, 2.2, 3.2], l0: [0.15, 2.1, 0], l1: [0.1, 2.15, 0] }
+];
+var V = function (a) { return new T3.Vector3(a[0], a[1], a[2]); }, lk = new T3.Vector3(), tmp = new T3.Vector3(), sunPos = new T3.Vector3();
+var cN = new T3.Color(), cD = new T3.Color(), cE = new T3.Color(), c3 = new T3.Color();
+function mix3(a, b, c, t1, t2) { cN.set(a); cD.set(b); cE.set(c); c3.copy(cN).lerp(cD, t1).lerp(cE, t2); return c3; }
+var lastT = -1, info = { sun: new T3.Vector3(), sunVis: 0, flash: 0 };
+function render(t) {
+var dawn = ss(4.6, 6.2, t), day = ss(6.0, 9.0, t), boom = t >= 6.0, bt = t - 6.0;
+// himmel og lys
+skyU.uTop.value.copy(mix3(0x02040f, 0x1d2a66, 0x2f6fc6, dawn, day)); skyU.uHor.value.copy(mix3(0x141a3f, 0xff8a3a, 0xffcf8a, dawn, day)); skyU.uBot.value.copy(mix3(0x0a0c1c, 0x40284a, 0x7a6a8a, dawn, day));
+var el = lerp(-0.05, 0.16, ss(4.7, 8.5, t)); sunPos.set(0.18, el, -1).normalize(); skyU.uSun.value.copy(sunPos); skyU.uSunC.value.set(0xffb060).lerp(c3.set(0xfff0c0), day); skyU.uSunA.value = ss(4.5, 6.0, t) * (1 + 0.6 * day);
+sc.fog.color.copy(mix3(0x141a3f, 0xc86a4a, 0xf0c8a0, dawn, day)); sc.fog.near = lerp(30, 60, day); sc.fog.far = lerp(300, 650, day);
+starM.opacity = 1 - ss(4.8, 6.4, t);
+sunSpr.position.copy(sunPos).multiplyScalar(800); sunSpr.material.opacity = ss(4.9, 6.0, t); sunSpr.scale.setScalar(lerp(260, 200, day));
+sun.position.copy(sunPos).multiplyScalar(60); sun.target.position.set(0, 0, 0); sun.intensity = ss(4.9, 6.5, t) * lerp(2.2, 2.8, day); sun.color.set(0xff9a4a).lerp(c3.set(0xfff0d0), day);
+moon.intensity = lerp(0.55, 0.05, dawn); hemi.color.copy(mix3(0x6070c0, 0xffb090, 0xbfdcff, dawn, day)); hemi.groundColor.copy(mix3(0x101028, 0x5a3a50, 0x9a8aa0, dawn, day)); hemi.intensity = lerp(0.45, 0.85, Math.max(dawn * 0.7, day));
+hutL.intensity = lerp(2.6, 0.6, day); winM.emissiveIntensity = lerp(2.4, 0.8, day); winGlow.material.opacity = lerp(1, 0.2, day);
+glintM.opacity = 0.9 * day; glintM.size = 0.04 + 0.03 * Math.sin(t * 9);
+// egget
+var wob = (t > 2.9 && t < 3.3 ? Math.sin((t - 2.9) * 40) * (3.3 - t) * 0.35 : 0) + (t > 3.6 && t < 4.1 ? Math.sin((t - 3.6) * 38) * (4.1 - t) * 0.5 : 0) + (t > 4.4 && t < 6 ? Math.sin(t * 30) * 0.05 * ss(4.4, 5.9, t) : 0) + (t > 5.3 && t < 5.7 ? Math.sin((t - 5.3) * 45) * (5.7 - t) * 0.6 : 0);
+egg.rotation.z = wob * 0.4; egg.rotation.x = wob * 0.15; egg.position.y = t > 5.85 && t < 6 ? (t - 5.85) * 0.6 : 0;
+var cp = t < 3.6 ? 0 : t < 4.2 ? lerp(0.1, 0.3, ss(3.6, 3.75, t)) : t < 5.3 ? lerp(0.3, 0.65, ss(4.2, 4.4, t)) : lerp(0.65, 1, ss(5.3, 5.5, t)); drawCrack(cp);
+eggM.emissiveIntensity = cp * (2.2 + 0.6 * Math.sin(t * 18)); eggL.intensity = boom ? 9 * Math.exp(-bt * 1.6) + 1.2 : cp * 3.5 * (0.85 + 0.15 * Math.sin(t * 23)); eggGlow.material.opacity = boom ? 0.9 * Math.exp(-bt * 2.5) : cp * 0.35;
+eggMesh.visible = !boom; shell.visible = boom; shellM.emissiveIntensity = 0;
+shards.forEach(function (s) { s.m.visible = boom; if (!boom) { return; } var tt = bt, y = s.p0.y + s.v.y * tt - 4.9 * tt * tt; var land = (s.v.y + Math.sqrt(s.v.y * s.v.y + 19.6 * (s.p0.y - 0.06))) / 9.8; if (tt > land) { tt = land; y = 0.06; } s.m.position.set(s.p0.x + s.v.x * tt, y, s.p0.z + s.v.z * tt); s.m.rotation.set(s.w.x * tt, s.w.y * tt, s.w.z * tt); });
+conf.visible = boom; if (boom) { for (var i = 0; i < NC; i++) { var d = cdat[i], e = Math.exp(-d.k * bt), f1 = (1 - e) / d.k; var px = d.v.x * f1 + 0.25 * Math.sin(bt * 3 + d.f) * ss(0, 1, bt), pz = d.v.z * f1, py = 1.6 + d.v.y * f1 - d.vt * (bt - f1) * 3; if (py < 0.03) { py = 0.03; } dmy.position.set(px, py, pz); dmy.rotation.set(d.r.x * bt + d.f, d.r.y * bt, d.r.z * bt); dmy.scale.setScalar(py <= 0.03 ? d.s * 0.9 : d.s); dmy.updateMatrix(); conf.setMatrixAt(i, dmy.matrix); } conf.instanceMatrix.needsUpdate = true; }
+// kyllingen
+chick.visible = boom; if (boom) { var pop = bt < 0.55 ? ss(0, 0.55, bt) * 1.12 : 1 + 0.12 * Math.exp(-(bt - 0.55) * 5) * Math.cos((bt - 0.55) * 14); chick.position.set(0, lerp(0.2, 1.05, Math.min(1, pop)), 0); chick.scale.setScalar(Math.max(0.01, Math.min(pop, 1.15))); var fl = t > 7.4 && t < 8.3 ? Math.abs(Math.sin((t - 7.4) * 16)) * 0.9 : t > 10.2 && t < 10.7 ? Math.abs(Math.sin((t - 10.2) * 18)) * 0.7 : 0.08 * Math.sin(t * 3); wings[0].rotation.z = -0.15 - fl; wings[1].rotation.z = 0.15 + fl; cHead.rotation.y = t < 8.6 ? 0.5 * Math.sin((t - 6) * 1.7) * ss(6.4, 7, t) : lerp(0.25, 0, ss(8.6, 9.6, t)) + 0.05 * Math.sin(t * 2); cHead.rotation.z = t > 9.6 && t < 10.2 ? 0.22 * Math.sin((t - 9.6) * 5.2) : 0.05 * Math.sin(t * 1.3); cHead.rotation.x = t > 11 && t < 11.4 ? -0.25 * Math.sin((t - 11) * 7.8) : 0; cBody.scale.y = 0.92 + 0.02 * Math.sin(t * 5); }
+// kamera
+var sh = SH[SH.length - 1]; for (var s2 = 0; s2 < SH.length; s2++) { if (t < SH[s2].b) { sh = SH[s2]; break; } }
+var u = ss(sh.a, sh.b, t) * 0.7 + Math.max(0, Math.min(1, (t - sh.a) / (sh.b - sh.a))) * 0.3;
+if (sh.orbit) { var an = lerp(sh.orbit[0], sh.orbit[1], u), rr = lerp(sh.r[0], sh.r[1], u); cam.position.set(Math.sin(an) * rr, lerp(sh.y[0], sh.y[1], u), Math.cos(an) * rr); lk.set(sh.l[0], sh.l[1], sh.l[2]); }
+else { cam.position.copy(V(sh.p0)).lerp(V(sh.p1), u); lk.copy(V(sh.l0)).lerp(V(sh.l1), u); }
+var shk = (t > 2.9 && t < 3.15 ? 0.03 : 0) + (t > 3.6 && t < 3.9 ? 0.05 : 0) + (t > 5.3 && t < 5.6 ? 0.06 : 0) + (boom ? 0.22 * Math.exp(-bt * 3.2) : 0);
+if (shk) { cam.position.x += (vn(t * 40, 1) - 0.5) * shk; cam.position.y += (vn(t * 40, 7) - 0.5) * shk; }
+cam.lookAt(lk); cam.fov = sh === SH[4] ? lerp(36, 30, u) : sh === SH[1] ? 34 : 40; cam.updateProjectionMatrix();
+key.position.copy(cam.position).add(tmp.set(1.2, 1.5, 0)); key.intensity = boom ? lerp(0.5, 1.6, ss(6.0, 7.0, t)) : 0.55; key.color.set(boom ? 0xffe2b0 : 0xb8c8ff);
+sun.shadow.camera.updateProjectionMatrix();
+R.render(sc, cam);
+tmp.copy(sunPos).multiplyScalar(800).project(cam); info.sun.set((tmp.x * 0.5 + 0.5) * W, (-tmp.y * 0.5 + 0.5) * Hh, tmp.z); info.sunVis = tmp.z < 1 && Math.abs(tmp.x) < 1.3 && Math.abs(tmp.y) < 1.3 ? ss(5.0, 6.2, t) : 0;
+return info;
+}
+function dispose() { try { sc.traverse(function (o) { if (o.geometry) { o.geometry.dispose(); } if (o.material) { (Array.isArray(o.material) ? o.material : [o.material]).forEach(function (m) { if (m.map) { m.map.dispose(); } m.dispose(); }); } }); R.dispose(); R.forceContextLoss(); } catch (e) {} }
+function warm() { try { chick.visible = shell.visible = conf.visible = true; shards.forEach(function (s) { s.m.visible = true; }); eggMesh.visible = true; cam.position.set(0, 2, 8); cam.lookAt(0, 1, 0); R.compile(sc, cam); } catch (e) {} render(0); }
+function lite() { try { R.setPixelRatio(0.75); R.shadowMap.enabled = false; sun.castShadow = false; sc.traverse(function (o) { if (o.material && o.material.needsUpdate !== undefined) { o.material.needsUpdate = true; } }); } catch (e) {} }
+return { render: render, dispose: dispose, warm: warm, lite: lite, R: R };
+}
+var PASK_ENT_LEN = 13.4;
+function paskHud(root) {
+var o = { root: root }, el = function (t, c, x) { var e = document.createElement(t); if (c) { e.className = c; } if (x) { e.textContent = x; } return e; };
+o.flare = el('div', 'pkflare'); for (var i = 0; i < 6; i++) { o.flare.appendChild(el('i', 'f' + i)); } root.appendChild(o.flare);
+o.rays = el('div', 'pkgod'); root.appendChild(o.rays);
+o.flash = el('div', 'pkflash'); root.appendChild(o.flash);
+o.vig = el('div', 'pkvig'); root.appendChild(o.vig);
+o.bars = el('div', 'pkbars'); o.bars.appendChild(el('i', 't')); o.bars.appendChild(el('i', 'b')); root.appendChild(o.bars);
+o.stamp = el('div', 'pkstamp'); o.stamp.appendChild(el('b', null, 'PÅSKEFJELLET')); o.stampT = el('span', null, 'Skjærtorsdag · 04:59'); o.stamp.appendChild(o.stampT); root.appendChild(o.stamp);
+o.cap = el('div', 'pkcap'); root.appendChild(o.cap);
+var q1 = pick(['«Fem sekunder gammel. Allerede lei av svigers.»', '«Noen i dette rommet er morderen. Og det er ikke meg.»', '«Sol, Kvikk Lunsj og mord. God påske.»', '«Jeg klekket for dette? Greit. Skål.»']);
+o.plate = el('div', 'pkplate'); o.plate.appendChild(el('div', 'band')); var nm = el('div', 'nm'); nm.appendChild(el('small', null, pick(['Kveldens modus · rett fra egget', 'Påskekrim · Kvikk Lunsj · svigers', 'Nyklekt · solbrent · farlig']))); nm.appendChild(el('b', null, 'PÅSKE')); nm.appendChild(el('b', null, 'PAKKEN')); nm.appendChild(el('em', null, q1)); o.plate.appendChild(nm);
+var st = el('div', 'stats'); [['Sol', 100], ['Kvikk Lunsj', 98], ['Påskekrim', 87], ['Fjellvett', 4]].forEach(function (r) { var d = el('div'); d.appendChild(el('b', null, r[0])); d.appendChild(el('i', null, String(r[1]))); var s = el('span'), u = el('u'); u.style.setProperty('--w', r[1] + '%'); s.appendChild(u); d.appendChild(s); st.appendChild(d); }); o.plate.appendChild(st); root.appendChild(o.plate);
+o.skip = el('div', 'pkskip', 'Trykk for å hoppe over'); root.appendChild(o.skip);
+var caps = [[0.5, 2.5, 'Kapittel 1: Noe ligger i snøen.'], [2.85, 4.6, 'Kapittel 2: Det banker.'], [4.8, 5.9, 'Kapittel 3: Sola kommer.']];
+o.set = function (t, inf) {
+var f = inf.sunVis; o.flare.style.opacity = f.toFixed(3); o.rays.style.opacity = (f * 0.85).toFixed(3);
+if (f > 0) { var sx = inf.sun.x, sy = inf.sun.y, cx = 640, cy = 360; o.rays.style.transform = 'translate(' + sx.toFixed(1) + 'px,' + sy.toFixed(1) + 'px) rotate(' + (t * 6).toFixed(1) + 'deg)'; Array.prototype.forEach.call(o.flare.children, function (e, i) { var k = [0, 0.35, 0.6, 1.1, 1.4, 1.75][i]; e.style.transform = 'translate(' + (sx + (cx - sx) * k).toFixed(1) + 'px,' + (sy + (cy - sy) * k).toFixed(1) + 'px)'; }); }
+var fl = t >= 6 ? Math.exp(-(t - 6) * 4) : t > 5.85 ? (t - 5.85) / 0.15 * 0.6 : 0; if (t > PASK_ENT_LEN - 0.7) { fl = Math.max(fl, Math.min(1, (t - (PASK_ENT_LEN - 0.7)) / 0.45)); } o.flash.style.opacity = fl.toFixed(3);
+o.vig.style.opacity = (1 - 0.6 * Math.min(1, Math.max(0, (t - 6) / 2))).toFixed(3);
+o.stamp.classList.toggle('on', t > 0.3 && t < 6.2); o.stampT.textContent = t < 5.9 ? 'Skjærtorsdag · 04:59' : 'Skjærtorsdag · 05:00';
+var c = ''; caps.forEach(function (q) { if (t > q[0] && t < q[1]) { c = q[2]; } }); if (o.cap.textContent !== c) { o.cap.textContent = c; o.cap.classList.remove('on'); if (c) { void o.cap.offsetWidth; o.cap.classList.add('on'); } }
+o.plate.classList.toggle('on', t > 9.7 && t < PASK_ENT_LEN - 0.5); o.plate.classList.toggle('out', t >= PASK_ENT_LEN - 0.5);
+};
+return o;
+}
+function paskEntre(done) {
+if (PASK.busy) { return; } PASK.busy = 1; PASK.ent = Date.now();
+try { if (window.__moduser) { window.__moduser.close(); } } catch (e) {}
+var st = document.getElementById('stage') || document.body, ov = document.createElement('div'); ov.id = 'paskEnt'; ov.setAttribute('aria-label', 'Påskepakken: filmatisk entré'); st.appendChild(ov);
+var cv = document.createElement('canvas'); cv.width = 1280; cv.height = 720; ov.appendChild(cv);
+var E; try { E = paskBuildEntre(cv, 1280, 720); E.warm(); } catch (e) { try { console.warn('påske-entré feilet', e); } catch (e2) {} ov.remove(); PASK.busy = 0; done(); return; }
+var hud = paskHud(ov), t0 = performance.now(), tt = 0, raf = 0, fin = false;
+var cues = [[0.05, function () { SFX.play('paskwind', 5); }], [2.9, function () { SFX.play('paskknock'); }], [3.6, function () { SFX.play('paskknock'); SFX.play('paskcrack'); }], [4.2, function () { SFX.play('paskcrack'); }], [4.75, function () { SFX.play('drum', 1.2); SFX.play('paskwind', 2); }], [5.3, function () { SFX.play('paskknock'); SFX.play('paskcrack'); }], [6.0, function () { SFX.play('boom'); SFX.play('paskfan'); }], [6.35, function () { SFX.play('paskpip'); }], [7.4, function () { SFX.play('paskpip'); }], [9.7, function () { SFX.play('whoosh'); later(300, function () { SFX.play('sting'); }); }], [10.2, function () { SFX.play('paskpip'); }], [PASK_ENT_LEN - 0.7, function () { SFX.play('whoosh'); }]], ci = 0;
+function end() { if (fin) { return; } fin = true; cancelAnimationFrame(raf); try { done(); } catch (e) {} ov.classList.add('out'); setTimeout(function () { E.dispose(); ov.remove(); PASK.busy = 0; }, 650); }
+ov.addEventListener('click', function () { if (tt < PASK_ENT_LEN - 1.2) { tt = PASK_ENT_LEN - 1.2; ci = cues.length - 1; } });
+var last = 0, slow = 0, lited = false;
+function fr(now) { var dt = last ? (now - last) / 1000 : 0; last = now; if (dt > 0.07) { slow++; } else { slow = 0; } if (slow >= 4 && !lited) { lited = true; E.lite(); } tt = Math.max(tt, 0) + Math.min(Math.max(dt, 0), 0.1); while (ci < cues.length && tt >= cues[ci][0]) { try { cues[ci][1](); } catch (e) {} ci++; } var inf = E.render(Math.min(tt, PASK_ENT_LEN)); hud.set(tt, inf); if (tt >= PASK_ENT_LEN) { end(); return; } raf = requestAnimationFrame(fr); }
+raf = requestAnimationFrame(fr);
+}
 function konPeek() {
 if (!KON.ok() || H.vc || document.hidden) { return; }
 var figs = Array.prototype.filter.call(stage.querySelectorAll('.figw'), function (f) { var r = f.getBoundingClientRect(); return r.width > 30 && f.offsetParent && !f.closest('.vcov'); });
@@ -10410,7 +11040,7 @@ stopTimer(); s.classList.remove('on-v');
 phase('hreveal'); $('wSub').textContent = 'Gjetningene faller …'; Array.prototype.forEach.call(st.children, function (f) { f.classList.remove('done'); });
 var cnt = {}, gk = shuffle(Object.keys(cur.g).filter(function (k) { return P(k) && figs[cur.g[k]]; }));
 for (var i = 0; i < gk.length; i++) { var to = cur.g[gk[i]], vp = P(gk[i]), col = figs[to].querySelector('.col'); var tk = avaEl(vp.a, 'happy', AV > 100 ? 40 : 32, vp.c); tk.classList.add('tok'); col.appendChild(tk); cnt[to] = (cnt[to] || 0) + 1; figs[to].querySelector('.fc').textContent = cnt[to]; figs[to].style.setProperty('--colh', (col.offsetHeight + 8) + 'px'); if (tk.animate) { tk.animate([{ transform: 'translateY(-420px) rotate(' + (Math.random() * 360 - 180) + 'deg)', opacity: 0 }, { transform: 'translateY(8px) rotate(0)', opacity: 1, offset: 0.8 }, { transform: 'none', opacity: 1 }], { duration: T(520), easing: 'cubic-bezier(.5,0,.8,.4)' }); } SFX.play('tick', i % 2); await wait(Math.max(160, 380 - i * 30)); }
-await wait(700); $('wSub').textContent = 'Og det var …'; SFX.play('drum'); kinoDrum(1300, '#FF9EC7'); await wait(1300);
+if (kinoOk()) { await wait(500); $('wSub').textContent = 'Og det var …'; await kinoMatch(cur.x, ak); } else { await wait(700); $('wSub').textContent = 'Og det var …'; SFX.play('drum'); kinoDrum(1300, '#FF9EC7'); await wait(1300); }
 var ap = P(ak), af = figs[ak];
 s.classList.add('on-w'); af.classList.add('win'); af.querySelector('.col').appendChild(h('div', 'crownE', '✍️')); figMood(af.querySelector('.fa').firstChild, 'happy'); af.querySelector('.fa').firstChild.classList.add('cheer');
 Object.keys(figs).forEach(function (k) { if (k !== ak) { figs[k].classList.add('lose'); } });
@@ -11599,6 +12229,11 @@ fmpour: function () { noise(1.1, 700, 260, 0.22, 0, 1.5); for (var i = 0; i < 10
 fmclink: function () { tone('sine', 2650, 0, 0.55, 0.12); tone('sine', 3980, 0, 0.35, 0.06, 0.01); tone('sine', 2480, 0, 0.5, 0.1, 0.13); tone('sine', 3720, 0, 0.3, 0.05, 0.14); },
 fmglug: function () { tone('sine', 190, 120, 0.12, 0.22); tone('sine', 230, 140, 0.1, 0.18, 0.13); },
 fmflip: function () { noise(0.14, 1800, 3200, 0.3, 0, 1); tone('triangle', 520, 880, 0.12, 0.08, 0.05); },
+paskpip: function () { [[1568, 0], [1976, 0.09], [2349, 0.18]].forEach(function (q) { tone('sine', q[0], q[0] * 1.25, 0.09, 0.05, q[1]); }); },
+paskwind: function (a) { var d = a || 3; noise(d, 300, 900, 0.07, 0, 0.8); noise(d * 0.8, 600, 1500, 0.04, d * 0.15, 1.2); },
+paskknock: function () { noise(0.06, 200, 700, 0.35, 0, 2); tone('sine', 140, 60, 0.12, 0.25, 0); },
+paskcrack: function () { for (var i = 0; i < 6; i++) { noise(0.03 + Math.random() * 0.03, 2000 + Math.random() * 3000, 7000, 0.18, i * 0.035 + Math.random() * 0.02, 6); } tone('square', 900, 300, 0.05, 0.04, 0); },
+paskfan: function () { var N = [[523, 0], [659, 0.12], [784, 0.24], [1047, 0.36], [784, 0.6], [1047, 0.72]]; N.forEach(function (q, i) { var L = i === N.length - 1 ? 1.1 : 0.22; tone('sawtooth', q[0], q[0], L, 0.045, q[1]); tone('triangle', q[0] * 2, q[0] * 2, L, 0.05, q[1]); tone('sine', q[0] / 2, q[0] / 2, L, 0.06, q[1]); }); },
 jingle: function () { var N = [[659, 0], [659, 0.15], [659, 0.3], [659, 0.6], [659, 0.75], [659, 0.9], [659, 1.2], [784, 1.35], [523, 1.5], [587, 1.65], [659, 1.8]]; N.forEach(function (q, i) { tone('sine', q[0] * 2, 0, i === N.length - 1 ? 0.9 : 0.45, 0.1, q[1]); tone('sine', q[0] * 4.2, 0, 0.18, 0.025, q[1]); tone('triangle', q[0], 0, 0.25, 0.05, q[1]); noise(0.08, 7000, 9500, 0.05, q[1], 4); }); },
 sleigh: function () { for (var i = 0; i < 5; i++) { noise(0.07, 6500 + Math.random() * 1500, 9500, 0.06, i * 0.065, 5); tone('sine', 2400 + Math.random() * 900, 0, 0.16, 0.018, i * 0.065); } },
 powerdown: function () { tone('sawtooth', 820, 38, 0.55, 0.2); tone('sine', 1600, 60, 0.35, 0.12); noise(0.08, 3000, 1200, 0.35, 0, 1); tone('sine', 55, 0, 0.5, 0.25, 0.05); },
@@ -12043,6 +12678,7 @@ function kqMenu() {
     ['Målfoto', 'Gjettometeret', 4, kqDemo(function (ps) { var a = {}; a[ps[0].k] = 3890; a[ps[1].k] = 4710; if (ps[2]) { a[ps[2].k] = 6200; } return kinoMeasure(a, [4444, '', 500, 10000, 'trinn']); })],
     ['Fotofinish', 'Elgreflekser', 4, kqDemo(function (ps) { var t = 380 + Math.floor(Math.random() * 60), l = ps.slice(0, 5).map(function (p, i) { t += i === 1 ? 12 + Math.floor(Math.random() * 30) : 90 + Math.floor(Math.random() * 160); return [p.k, t]; }); return kinoPhoto(l, 1); })],
     ['Forsiden', 'Hvem i rommet', 5, kqDemo(function (ps) { return kinoAvis([ps[0].k], 'Hvem sovner først på festen?', 4); })],
+    ['Håndskriftanalysen', 'Hvem skrev?', 5, kqDemo(function (ps) { return kinoMatch('Jeg har en gang spist en hel pizza alene i dusjen', ps[1].k); })],
     ['Løgndetektoren', 'Bløffbingo', 4, kqDemo(function () { return kinoLie([{ x: 'Ost', truth: false }, { x: 'En gammel sykkel', truth: false }, { x: 'Tre elger', truth: false }, { x: 'En pinnsvinfamilie', truth: true }]); })],
     ['Spionen avsløres', 'Elgspionen', 5, kqDemo(function (ps) { return kinoSpy(ps[2] || ps[0], Math.random() < 0.6); })],
     ['Prisutdeling', 'Kveldens priser', 6, kqDemo(function (ps) { var a = [['🚀', 'Rakettrunden', '+380 poeng på én runde'], ['🎯', 'Stødig som en elg', 'Poeng i 4 runder'], ['📈', 'Comebacket', 'Klatret 3 plasser']]; return kinoAwards(a.slice(0, ps.length).map(function (x, i) { return { k: ps[i].k, e: x[0], t: x[1], d: x[2] }; })); })]
@@ -12407,6 +13043,34 @@ async function kinoAvis(top, q, votes) {
 }
 window.kinoAvis = kinoAvis;
 
+// ---- Hvem skrev?: Skogspolitiets håndskriftanalyse – databasen søker og låser på forfatteren ----
+async function kinoMatch(txt, ak) {
+  var ap = P(ak); if (!ap) { return; }
+  var ps = kqPlayers(); if (ps.length < 2) { return; }
+  var w = kqWrap('kqmatch', 'kqma');
+  kqE(w, 'kqmagrid');
+  var hd = kqE(w, 'kqmahd'); kqE(hd, 'kqmalogo', 'Skogspolitiet'); kqE(hd, 'kqmasub', 'Håndskriftanalyse · sak nr. ' + (1000 + Math.floor(Math.random() * 9000)));
+  var L = kqE(w, 'kqmaL'); var note = kqE(L, 'kqmanote'); kqE(note, 'kqmatx', '«' + String(txt || '').slice(0, 90) + '»');
+  var fp = kqE(L, 'kqmafp'); kqE(L, 'kqmascan'); kqE(L, 'kqmalab', 'Bevis A · fingeravtrykk funnet');
+  var R = kqE(w, 'kqmaR'); var box = kqE(R, 'kqmabox'); var nm = kqE(R, 'kqmanm', '…'); var pc = kqE(R, 'kqmapc', 'Søker … 0 %');
+  var figs = {}; ps.forEach(function (p) { var f = kqE(box, 'kqmaf'); f.appendChild(kqFig(p.a, 'idle', 250, p.c)); figs[p.k] = f; });
+  kqE(box, 'kqmacorn tl'); kqE(box, 'kqmacorn tr'); kqE(box, 'kqmacorn bl'); kqE(box, 'kqmacorn br');
+  var hit = kqE(R, 'kqmahit', 'Treff');
+  kqE(w, 'kqvig'); kqE(w, 'kqbar t'); kqE(w, 'kqbar b');
+  void w.offsetWidth; w.classList.add('go'); try { SFX.play('whoosh'); } catch (e) {}
+  var seq = [], others = ps.filter(function (p) { return p.k !== ak; });
+  for (var i = 0; i < 16; i++) { seq.push(others[i % others.length].k); if (i % 3 === 2) { seq.push(ak); } }
+  seq = seq.slice(0, 15); seq.push(ak);
+  var t = 700, d = 55, cur = null;
+  seq.forEach(function (k, i) {
+    var last = i === seq.length - 1;
+    later(t, function () { if (!w.isConnected) { return; } if (cur) { cur.classList.remove('on'); } cur = figs[k]; cur.classList.add('on'); var p = P(k); nm.textContent = p ? p.n : '?'; pc.textContent = last ? '99,7 % samsvar' : 'Søker … ' + Math.min(96, Math.round(i / seq.length * 100 + Math.random() * 9)) + ' %'; try { SFX.play('tick'); } catch (e) {} if (last) { w.classList.add('lock'); try { SFX.play('ding'); } catch (e) {} later(260, function () { if (w.isConnected) { hit.classList.add('on'); try { SFX.play('stamp'); } catch (e) {} } }); } });
+    t += d; d = Math.min(260, d * 1.17);
+  });
+  try { await wait(t + 1900); w.classList.add('out'); await wait(420); } finally { setTimeout(function () { if (w.parentNode) { w.remove(); } }, 600); }
+}
+window.kinoMatch = kinoMatch;
+
 // ---- Skogsrådet i 3D: bullet time med den ekte elgen, revolver, kula i sakte film rundt kamera ----
 var KB3 = null;
 function kb3Ok() { try { return kinoOk() && typeof THREE !== 'undefined' && typeof buildElg === 'function' && !/kino2d/.test(location.hash); } catch (e) { return false; } }
@@ -12760,7 +13424,7 @@ function wipe0(label, sub, icon) { var nwp = newWipe(label, sub, icon); if (nwp)
 var BRAND = ['#FFB547', '#3DD9C1', '#F6F1E7', '#C9A7FF', '#FF8FA3'];
 
 // ---- controls ----
-$('fmBtn').addEventListener('click', fmCycle); fmLobby(); $('julBtn').addEventListener('click', julCycle); julLobby();
+$('fmBtn').addEventListener('click', fmCycle); fmLobby(); $('julBtn').addEventListener('click', julCycle); julLobby(); $('paskBtn').addEventListener('click', paskCycle); paskLobby();
 $('startBtn').addEventListener('click', function () { if (H.players.length >= 3 && H.phase === 'lobby') { if (H.game === 'tegn') { runDraw(); } else if (H.game === 'bloff') { runBingo(); } else if (H.game === 'hvem') { runWho(); } else if (H.game === 'slag') { runShirt(); } else if (H.game === 'quiz') { runQuiz(); } else if (H.game === 'auk') { runAuk(); } else if (H.game === 'staf') { runStaf(); } else if (H.game === 'spion') { runSpy(); } else if (H.game === 'raad') { runRaad(); } else if (H.game === 'tid') { runTid(); } else if (H.game === 'est') { runEst(); } else if (H.game === 'skrev') { runSkrev(); } else if (H.game === 'refleks') { runRefleks(); } else if (H.game === 'dilem') { runDilem(); } else { runGame(); } } });
 // Demo uten kode: fyller rommet med bot-elger og starter spillet, så man kan se alt rett på TV-en
 function dvDemo() { if (H.phase !== 'lobby') { return; } var n = 0; while (H.players.length < 4 && n++ < 8) { addBot(); } setTimeout(function () { var sb = $('startBtn'); sb.disabled = false; sb.click(); }, 400); }
@@ -12918,7 +13582,7 @@ renderGames(); renderLobby(); STEMME.build();
 var lastLL = ''; function lobbyLine() { var n = H.players.length, pool = LINES.lobby.slice(1); pool = pool.concat(n < 3 ? LINES.lobbyFew : LINES.lobbyFull.concat(LINES.lobbyFull)); if (n === 4) { pool.push(LINES.lobbyFour); } var l = pick(pool); if (l === lastLL) { l = pick(pool); } lastLL = l; return l.replace('{k}', n); }
 var li = 0; setInterval(function () { if (H.phase === 'lobby' && !H.vc && Date.now() - H.lastJoin > 6000 && !bubble.classList.contains('on')) { say(lobbyLine()); } }, 9000);
 setTimeout(function () { say(LINES.lobby[li++]); }, 900);
-window.__elg = { SFX: SFX, INPUT_PH: INPUT_PH, getMode: function () { return mode; }, giftWipe: giftWipe, JUL: JUL, julSet: julSet, julCycle: julCycle, jelg: function () { return elg; }, STEMME: STEMME, podWipe: podWipe, nextWipe: nextWipe, gameById: gameById, flapWipe: flapWipe, brushWipe: brushWipe, bubbleWipe: bubbleWipe, FM: FM, slurk: slurk, sip: sip, fmCycle: fmCycle, fmGiveLater: fmGiveLater, fmEndBoard: fmEndBoard, scores: scores, endScreen: endScreen, setLayout: setLayout, H: H, wipe: wipe, addBot: addBot, openDemo: openDemo, handleInput: handleInput, pickGame: pickGame, podium: podium, tauntFx: tauntFx, figEl: figEl, vibeCheck: vibeCheck, vibeCheckOld: vibeCheckOld, konWipe: konWipe, konPeek: konPeek, KON: KON, M: M, publicState: publicState };
+window.__elg = { PASK: PASK, paskSet: paskSet, paskCycle: paskCycle, paskEntre: paskEntre, paskBuildEntre: paskBuildEntre, paskHud: paskHud, eggWipe: eggWipe, SFX: SFX, INPUT_PH: INPUT_PH, getMode: function () { return mode; }, giftWipe: giftWipe, JUL: JUL, julSet: julSet, julCycle: julCycle, jelg: function () { return elg; }, STEMME: STEMME, podWipe: podWipe, nextWipe: nextWipe, gameById: gameById, flapWipe: flapWipe, brushWipe: brushWipe, bubbleWipe: bubbleWipe, FM: FM, slurk: slurk, sip: sip, fmCycle: fmCycle, fmGiveLater: fmGiveLater, fmEndBoard: fmEndBoard, scores: scores, endScreen: endScreen, setLayout: setLayout, H: H, wipe: wipe, addBot: addBot, openDemo: openDemo, handleInput: handleInput, pickGame: pickGame, podium: podium, tauntFx: tauntFx, figEl: figEl, vibeCheck: vibeCheck, vibeCheckOld: vibeCheckOld, konWipe: konWipe, konPeek: konPeek, KON: KON, M: M, publicState: publicState };
 }
 
 if (mode === 'phone') { startPhone(); } else { startTV(); }
@@ -13514,6 +14178,7 @@ body.srcineOn #fsBtn{opacity:0;pointer-events:none;transition:opacity .4s}
     var col = lb.querySelector('.col') || lb;
     var MODES = [
       { id: 'julBtn', ico: '🎄', kort: 'Jul', cls: 'j' },
+      { id: 'paskBtn', ico: '🐣', kort: 'Påske', cls: 'p' },
       { id: 'fmBtn', ico: '🍺', kort: 'Fest', cls: 'f' },
       { id: 'stemmeBtn', ico: '🗣️', kort: 'Stemme', cls: 's' }
     ];
@@ -13581,6 +14246,160 @@ body.srcineOn #fsBtn{opacity:0;pointer-events:none;transition:opacity .4s}
 .dmdots span > :first-child{border-radius:50%;box-shadow:0 0 0 3px rgba(246,241,231,.25);transition:box-shadow .25s}
 .dmdots span.on > :first-child,.dmdots.res span.ok > :first-child{box-shadow:0 0 0 4px #3DD9C1,0 6px 0 rgba(0,0,0,.3)}
 .dmdots .dmn{font:800 14px var(--display);color:#F6F1E7;max-width:84px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+</style>
+
+<style id="paskCss">
+/* ===== Påskepakken ===== */
+#paskBtn{position:absolute;left:206px;top:84px;z-index:7;display:flex;align-items:center;gap:10px;height:52px;padding:6px 8px 6px 6px;border-radius:999px;cursor:pointer;text-align:left;background:var(--panel);border:2px dashed var(--line);color:var(--cream);transition:transform .2s,background .3s,border-color .3s,box-shadow .3s}
+#paskBtn .jico{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-size:22px;background:var(--panel2);border:2px solid var(--line);transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
+#paskBtn .jtx{display:flex;flex-direction:column;line-height:1.1}
+#paskBtn .jtx b{font:800 18px var(--display);letter-spacing:-.3px}
+#paskBtn .jtx small{font-size:11.5px;color:var(--muted);white-space:nowrap}
+#paskBtn .jsw{margin-left:6px;font:800 13px var(--display);padding:5px 10px;border-radius:999px;background:var(--panel2);border:2px solid var(--line);color:var(--muted)}
+#paskBtn.on{background:linear-gradient(180deg,#FFC93C,#F08A1C);border:2px solid #FFF4C2;color:#3a1d05;box-shadow:0 6px 0 #9a4a08,0 0 34px rgba(255,190,60,.55)}
+#paskBtn.on .jico{background:#3FB37F;border-color:#FFFDF6;transform:rotate(-10deg) scale(1.08);animation:wob 2.4s ease-in-out infinite}
+#paskBtn.on .jtx small{color:#5a2c06}
+#paskBtn.on .jsw{background:#FFFDF6;color:#B85A0A;border-color:#FFFDF6}
+#paskBtn.pop{animation:fmpop .5s cubic-bezier(.3,1.7,.5,1)}
+#modList #paskBtn{border:2px solid var(--line,#4a3f7a)!important}
+#modList #paskBtn.on{border-color:#FFF4C2!important}
+#modBtn .mchip.on.p{background:#FFE27A;border-color:#FFF4C2}
+#modList > button{min-height:78px!important}
+#modList > button > span:first-child{width:56px!important;height:56px!important}
+#modList{gap:10px}
+/* påskefjellet bak lobbyen */
+#paskSky{position:absolute;inset:0;display:none;pointer-events:none}
+html.pask #paskSky{display:block;animation:pkSkyIn 1.6s ease both}
+@keyframes pkSkyIn{from{opacity:0}to{opacity:1}}
+#paskSky svg{position:absolute;inset:0;opacity:.8}
+#paskSky .psun{position:absolute;left:150px;top:150px;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,#FFF6C8 0,#FFD86B 28%,rgba(255,170,60,.55) 48%,rgba(255,140,60,0) 70%);filter:blur(1px);animation:pkSun 9s ease-in-out infinite alternate}
+#paskSky .psun i{position:absolute;inset:-160px;border-radius:50%;background:radial-gradient(circle,rgba(255,214,120,.35),rgba(255,160,80,0) 62%)}
+@keyframes pkSun{from{transform:translateY(8px) scale(.98)}to{transform:translateY(-6px) scale(1.03)}}
+#paskSky .prays{position:absolute;left:270px;top:270px;width:1600px;height:1600px;margin:-800px 0 0 -800px;background:repeating-conic-gradient(from 0deg,rgba(255,226,140,.10) 0 6deg,transparent 6deg 18deg);-webkit-mask-image:radial-gradient(circle,#000 8%,transparent 46%);mask-image:radial-gradient(circle,#000 8%,transparent 46%);animation:pkRays 80s linear infinite}
+@keyframes pkRays{to{transform:rotate(360deg)}}
+#paskSky .pwin{animation:pkWin 4s ease-in-out infinite}
+@keyframes pkWin{0%,100%{opacity:1}50%{opacity:.7}}
+html.pask .bg .b1{background:#FFC93C;opacity:.22}
+html.pask .bg .b2{background:#7FE0A8;opacity:.14}
+html.pask .bg .b3{background:#B9A2FF;opacity:.22}
+html.pask #stage{background:radial-gradient(ellipse 70% 60% at 50% 42%,#3b2d66 0%,#221a44 60%,#1A1430 100%)}
+#paskEggs{position:absolute;left:0;top:0;width:1280px;height:90px;pointer-events:none;z-index:4;display:none}
+#paskFluff{position:absolute;left:0;top:0;width:1280px;height:720px;pointer-events:none;z-index:4;display:none}
+html.pask #paskEggs,html.pask #paskFluff{display:block}
+#paskEggs .pe{transform-box:fill-box}
+#paskEggs .pei{animation:pkSwing 3.2s ease-in-out infinite;transform-origin:0 0;animation-delay:inherit}
+@keyframes pkSwing{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
+html.pask .logo{top:34px}
+html.pask .logo:after{content:"🐣";position:absolute;left:-30px;top:-14px;font-size:26px;transform:rotate(-14deg);filter:drop-shadow(0 2px 0 rgba(0,0,0,.25))}
+html.pask #s-title .big{text-shadow:0 8px 0 #B85A0A,0 16px 30px rgba(0,0,0,.4)}
+html.pask .rays{background:repeating-conic-gradient(from 0deg,rgba(255,201,60,.14) 0 10deg,transparent 10deg 20deg,rgba(127,224,168,.1) 20deg 30deg,transparent 30deg 40deg)}
+html.pask .info{top:58px}
+/* mobil */
+html.pask #phone:after,html.pask #sideFrame:after{content:"";position:absolute;inset:0;pointer-events:none;z-index:40;opacity:.5;
+background-image:radial-gradient(2px 2px at 20px 30px,#FFE27A 50%,transparent 51%),radial-gradient(1.5px 1.5px at 80px 120px,#fff 50%,transparent 51%),radial-gradient(2.5px 2.5px at 140px 60px,#FFE27A 50%,transparent 51%),radial-gradient(1.5px 1.5px at 200px 160px,#fff 50%,transparent 51%),radial-gradient(2px 2px at 60px 200px,#FFE27A 50%,transparent 51%),radial-gradient(3px 3px at 170px 230px,#fff 50%,transparent 51%);
+background-size:240px 240px;animation:pkphfl 14s linear infinite}
+html.pask #phone{overflow:hidden}
+@keyframes pkphfl{from{background-position:0 240px}to{background-position:40px 0}}
+html.pask .ph .lg{position:relative}
+html.pask .ph .lg:after{content:" 🐣";font-size:.8em}
+.fmvip.paskvip.on{background:linear-gradient(180deg,#FFC93C,#F08A1C);border-color:#FFF4C2;color:#3a1d05;box-shadow:0 5px 0 #9a4a08}
+.fmvip.paskvip.on small{color:#5a2c06}
+.pasklob{color:#3a1d05!important;border-color:#FFF4C2!important;background:linear-gradient(180deg,#FFC93C,#F08A1C)!important}
+.paskhatch{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;background:radial-gradient(circle at 50% 45%,#3b2d66,#120c26 75%);color:#FFF4C2;font:800 22px var(--display,inherit);animation:pkIn .3s ease both}
+.paskhatch.out{opacity:0;transition:opacity .5s}
+@keyframes pkIn{from{opacity:0}}
+.phegg{position:relative;width:130px;height:170px;animation:pkWob .5s ease-in-out 3}
+.phegg .top,.phegg .bot{position:absolute;left:0;width:130px;height:170px;background:radial-gradient(ellipse at 35% 30%,#fff 0,#FFE9A8 18%,#FFB84D 70%,#E0751A 100%);border-radius:50% 50% 50% 50%/60% 60% 40% 40%}
+.phegg .top{clip-path:polygon(0 0,100% 0,100% 44%,84% 52%,68% 42%,52% 54%,36% 42%,20% 52%,0 44%);transition:transform .6s cubic-bezier(.3,1.6,.5,1)}
+.phegg .bot{clip-path:polygon(0 44%,20% 52%,36% 42%,52% 54%,68% 42%,84% 52%,100% 44%,100% 100%,0 100%)}
+.phegg .chick{position:absolute;left:50%;top:42%;font-size:64px;transform:translate(-50%,10px) scale(.2);opacity:0;transition:all .5s cubic-bezier(.3,1.7,.5,1) .15s;font-weight:400}
+.paskhatch.crack .phegg{animation:none}
+.paskhatch.crack .phegg .top{transform:translate(-26px,-80px) rotate(-38deg)}
+.paskhatch.crack .phegg .chick{transform:translate(-50%,-50%) scale(1);opacity:1}
+@keyframes pkWob{0%,100%{transform:rotate(0)}25%{transform:rotate(-9deg)}75%{transform:rotate(9deg)}}
+@media (prefers-reduced-motion:reduce){html.pask #phone:after,html.pask #sideFrame:after,#paskEggs .pei,#paskSky .prays,#paskSky .psun{animation:none}}
+html.lett #paskSky .prays{display:none}
+/* påske-entré */
+#paskEnt{position:absolute;inset:0;z-index:80;overflow:hidden;background:#05060f;cursor:pointer;animation:pkEIn .5s ease both}
+#paskEnt.out{opacity:0;transition:opacity .6s ease}
+@keyframes pkEIn{from{opacity:0}}
+#paskEnt canvas{position:absolute;left:0;top:0;width:1280px;height:720px}
+#paskEnt .pkbars i{position:absolute;left:0;right:0;height:64px;background:#000;z-index:5}
+#paskEnt .pkbars .t{top:0}#paskEnt .pkbars .b{bottom:0}
+#paskEnt .pkvig{position:absolute;inset:0;z-index:2;pointer-events:none;background:radial-gradient(ellipse 75% 70% at 50% 50%,transparent 45%,rgba(2,2,12,.7) 100%)}
+#paskEnt .pkflash{position:absolute;inset:0;z-index:4;pointer-events:none;background:radial-gradient(circle at 50% 50%,#fffdf2,#ffe9a8 55%,#ffc861);opacity:0}
+#paskEnt .pkgod{position:absolute;left:0;top:0;width:2000px;height:2000px;margin:-1000px 0 0 -1000px;z-index:1;pointer-events:none;mix-blend-mode:screen;opacity:0;
+background:repeating-conic-gradient(from 0deg,rgba(255,220,150,.22) 0 3deg,transparent 3deg 11deg,rgba(255,200,120,.12) 11deg 13deg,transparent 13deg 22deg);
+-webkit-mask-image:radial-gradient(circle,#000 0,rgba(0,0,0,.6) 12%,transparent 42%);mask-image:radial-gradient(circle,#000 0,rgba(0,0,0,.6) 12%,transparent 42%)}
+#paskEnt .pkflare{position:absolute;inset:0;z-index:3;pointer-events:none;mix-blend-mode:screen;opacity:0}
+#paskEnt .pkflare i{position:absolute;left:0;top:0;border-radius:50%}
+#paskEnt .pkflare .f0{width:340px;height:16px;margin:-8px 0 0 -170px;border-radius:50%;background:radial-gradient(ellipse,rgba(255,255,255,.95),rgba(255,210,140,.4) 40%,transparent 70%)}
+#paskEnt .pkflare .f1{width:70px;height:70px;margin:-35px 0 0 -35px;background:radial-gradient(circle,rgba(255,200,120,.0) 50%,rgba(255,190,110,.45) 70%,transparent 74%)}
+#paskEnt .pkflare .f2{width:26px;height:26px;margin:-13px 0 0 -13px;background:rgba(160,255,200,.35)}
+#paskEnt .pkflare .f3{width:120px;height:120px;margin:-60px 0 0 -60px;background:radial-gradient(circle,rgba(190,170,255,.28),transparent 70%)}
+#paskEnt .pkflare .f4{width:46px;height:46px;margin:-23px 0 0 -23px;background:radial-gradient(circle,rgba(255,150,190,.4),transparent 70%)}
+#paskEnt .pkflare .f5{width:210px;height:210px;margin:-105px 0 0 -105px;background:radial-gradient(circle,transparent 60%,rgba(255,220,160,.18) 66%,transparent 72%)}
+#paskEnt .pkstamp{position:absolute;left:48px;top:86px;z-index:6;font:700 15px/1.35 ui-monospace,Menlo,monospace;letter-spacing:.22em;color:#fff3d6;text-shadow:0 2px 8px #000;opacity:0;transform:translateY(-6px);transition:all .6s ease}
+#paskEnt .pkstamp b{display:block;font-weight:800;color:#FFD54A}
+#paskEnt .pkstamp.on{opacity:.92;transform:none}
+#paskEnt .pkcap{position:absolute;left:0;right:0;bottom:92px;z-index:6;text-align:center;font:italic 700 30px/1.2 "Bricolage Grotesque",Georgia,serif;color:#fff8e6;text-shadow:0 2px 12px rgba(0,0,0,.9);opacity:0}
+#paskEnt .pkcap.on{animation:pkCap 1.9s ease forwards}
+@keyframes pkCap{0%{opacity:0;letter-spacing:.06em;filter:blur(4px)}22%{opacity:1;letter-spacing:0;filter:none}80%{opacity:1}100%{opacity:.85}}
+#paskEnt .pkplate{position:absolute;inset:0;z-index:6;pointer-events:none}
+#paskEnt .pkplate .band{position:absolute;left:-10%;right:-10%;top:452px;height:150px;background:linear-gradient(90deg,rgba(240,138,28,0),rgba(240,138,28,.88) 18%,rgba(255,201,60,.94) 50%,rgba(240,138,28,.88) 82%,rgba(240,138,28,0));transform:rotate(-6deg) scaleX(0);transform-origin:0 50%;box-shadow:0 0 60px rgba(255,190,60,.45);transition:transform .4s cubic-bezier(.7,0,.2,1)}
+#paskEnt .pkplate .band:after{content:"";position:absolute;left:0;right:0;top:10px;bottom:10px;border-top:2px dashed rgba(255,253,246,.75);border-bottom:2px dashed rgba(255,253,246,.75)}
+#paskEnt .pkplate.on .band{transform:rotate(-6deg) scaleX(1)}
+#paskEnt .pkplate .nm{position:absolute;left:70px;top:418px;transform:rotate(-6deg) translateX(-40px);opacity:0;transition:all .4s .25s cubic-bezier(.2,1.6,.4,1);transform-origin:0 50%}
+#paskEnt .pkplate.on .nm{opacity:1;transform:rotate(-6deg)}
+#paskEnt .pkplate .nm small{display:block;font:800 19px/1 "Bricolage Grotesque",sans-serif;letter-spacing:.3em;text-transform:uppercase;color:#FFF4C2;text-shadow:0 2px 8px #000,0 0 2px #000;margin:0 0 8px 6px}
+#paskEnt .pkplate .nm b{font:italic 900 132px/.9 "Bricolage Grotesque","Arial Black",sans-serif;letter-spacing:-3px;color:#FFFDF6;-webkit-text-stroke:3px #5a2c06;text-shadow:0 0 18px rgba(255,230,140,.9),6px 8px 0 #7a3a08}
+#paskEnt .pkplate .nm b+b{color:#3FB37F;-webkit-text-stroke:3px #0f3a24;text-shadow:0 0 18px rgba(170,255,200,.6),6px 8px 0 #0f3a24}
+#paskEnt .pkplate .nm em{display:block;font:700 22px/1.2 "Bricolage Grotesque",sans-serif;font-style:italic;color:#fff;margin:10px 0 0 10px;text-shadow:0 2px 6px #000}
+#paskEnt .pkplate .stats{position:absolute;right:60px;top:110px;width:300px;padding:16px 20px 12px;background:rgba(30,16,4,.66);border:1px solid rgba(255,210,110,.55);border-radius:8px;box-shadow:0 0 40px rgba(255,190,60,.25);opacity:0;transform:translateX(40px);transition:all .4s .55s cubic-bezier(.2,1.3,.4,1);backdrop-filter:blur(3px)}
+#paskEnt .pkplate.on .stats{opacity:1;transform:none}
+#paskEnt .pkplate .stats div{display:grid;grid-template-columns:1fr 54px;gap:4px 10px;align-items:center;margin:0 0 9px;font:800 15px/1 "Bricolage Grotesque",sans-serif;letter-spacing:.14em;color:#ffe9b8;text-transform:uppercase}
+#paskEnt .pkplate .stats div span{grid-column:1/3;height:9px;border-radius:5px;background:rgba(255,255,255,.1);overflow:hidden}
+#paskEnt .pkplate .stats div span u{display:block;height:100%;width:0;background:linear-gradient(90deg,#F08A1C,#FFD43B,#FFFDF6);box-shadow:0 0 12px #FFC93C;transition:width .9s cubic-bezier(.2,.8,.2,1)}
+#paskEnt .pkplate.on .stats div span u{width:var(--w)}
+#paskEnt .pkplate.on .stats div:nth-child(2) span u{transition-delay:.85s}#paskEnt .pkplate.on .stats div:nth-child(1) span u{transition-delay:.7s}#paskEnt .pkplate.on .stats div:nth-child(3) span u{transition-delay:1s}#paskEnt .pkplate.on .stats div:nth-child(4) span u{transition-delay:1.15s}
+#paskEnt .pkplate .stats div i{font-style:normal;text-align:right;color:#fff}
+#paskEnt .pkplate.out{opacity:0;transition:opacity .45s}
+#paskEnt .pkskip{position:absolute;right:24px;bottom:20px;z-index:7;font:700 13px var(--display,sans-serif);color:rgba(255,255,255,.55)}
+/* påske-overgang: egget */
+.eggw{background:radial-gradient(ellipse 80% 70% at 50% 40%,#FFE08A 0%,#F7A53B 55%,#9a4a08 100%);opacity:0;transition:opacity .25s;overflow:hidden}
+.eggw:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(-45deg,rgba(255,255,255,.07) 0 24px,transparent 24px 48px)}
+.eggw.go{opacity:1}.eggw.out{opacity:0;transition:opacity .5s}
+.eggw .egfl{position:absolute;bottom:-12px;width:var(--s);height:var(--s);border-radius:50%;background:#FFFDF6;opacity:.75;animation:egfl 3s linear var(--d) infinite}
+@keyframes egfl{to{transform:translate(var(--x),-760px)}}
+.eggw .egsnow{position:absolute;left:-40px;right:-40px;bottom:-60px;height:200px;border-radius:50% 50% 0 0/40% 40% 0 0;background:linear-gradient(#FFFDF6,#e6e9ff);box-shadow:0 -10px 40px rgba(255,255,255,.4)}
+.egbox{position:absolute;left:520px;top:250px;width:240px;height:310px;transform:translateX(-900px) rotate(-360deg)}
+.eggw.go .egbox{animation:egroll .62s cubic-bezier(.3,1.1,.5,1) forwards}
+@keyframes egroll{to{transform:none}}
+.eggw.shake .egbox{animation:egshake .32s ease-in-out}
+.eggw.crk .egbox,.eggw.open .egbox{transform:none}
+@keyframes egshake{0%,100%{transform:none}25%{transform:rotate(-7deg)}55%{transform:rotate(6deg)}80%{transform:rotate(-3deg)}}
+.egshadow{position:absolute;left:10px;right:10px;bottom:-14px;height:30px;border-radius:50%;background:rgba(80,40,0,.35);filter:blur(6px)}
+.eghalf{position:absolute;inset:0;border:6px solid #1A1430;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;
+background:linear-gradient(180deg,transparent 30%,#E8467C 30% 37%,#FFFDF6 37% 39%,transparent 39% 62%,#6C4CF0 62% 68%,transparent 68%),radial-gradient(circle at 20% 50%,#fff 0 5px,transparent 6px) 0 47%/34px 30px repeat-x,radial-gradient(ellipse at 35% 25%,#FFF6C8 0,#FFD54A 35%,#FFB23E 100%);
+box-shadow:inset -18px -14px 0 rgba(0,0,0,.08),inset 14px 10px 0 rgba(255,255,255,.35)}
+.eghalf.top{clip-path:polygon(0 0,100% 0,100% 50%,88% 56%,76% 46%,63% 57%,50% 47%,37% 58%,24% 46%,12% 56%,0 50%);z-index:3;transition:transform .7s cubic-bezier(.3,.9,.4,1)}
+.eghalf.bot{clip-path:polygon(0 50%,12% 56%,24% 46%,37% 58%,50% 47%,63% 57%,76% 46%,88% 56%,100% 50%,100% 100%,0 100%);z-index:2}
+.egcrack{position:absolute;left:0;right:0;top:44%;height:16%;z-index:4;opacity:0;background:linear-gradient(90deg,transparent,#fff6c8 20%,#fff 50%,#fff6c8 80%,transparent);clip-path:polygon(0 40%,12% 75%,24% 15%,37% 85%,50% 25%,63% 80%,76% 15%,88% 75%,100% 40%,100% 55%,88% 90%,76% 30%,63% 95%,50% 40%,37% 100%,24% 30%,12% 90%,0 55%);filter:drop-shadow(0 0 8px #ffd27a)}
+.eggw.crk .egcrack{opacity:1;transition:opacity .15s}
+.eggw.open .egcrack{opacity:0}
+.eggw.open .eghalf.top{transform:translate(-230px,-470px) rotate(-70deg)}
+.egchick{position:absolute;left:50%;top:40%;z-index:2;width:120px;height:120px;margin-left:-60px;transform:translateY(60px) scale(.3);opacity:0;transition:transform .55s cubic-bezier(.3,1.8,.5,1) .1s,opacity .2s .1s}
+.eggw.open .egchick{transform:translateY(-70px) scale(1);opacity:1}
+.egchick .b{position:absolute;left:10px;top:44px;width:100px;height:84px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#FFF2A6,#FFCF33 60%,#F2A900);border:5px solid #1A1430}
+.egchick .hd{position:absolute;left:24px;top:0;width:72px;height:66px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#FFF2A6,#FFCF33 60%,#F2A900);border:5px solid #1A1430}
+.egchick .sh{position:absolute;left:28px;top:22px;width:64px;height:16px;background:radial-gradient(ellipse at 25% 50%,#0d0a14 0 13px,transparent 14px),radial-gradient(ellipse at 75% 50%,#0d0a14 0 13px,transparent 14px),linear-gradient(#0d0a14,#0d0a14) 50% 20%/100% 3px no-repeat}
+.egchick .bk{position:absolute;left:52px;top:40px;width:0;height:0;border-left:9px solid transparent;border-right:9px solid transparent;border-top:13px solid #FF8A1C}
+.egcard{position:absolute;left:50%;top:80px;z-index:1;min-width:300px;max-width:760px;width:max-content;transform:translate(-50%,40px) scale(.5);opacity:0;background:#FFFDF6;color:#1A1430;border:6px solid #1A1430;border-radius:26px;padding:18px 40px 20px;text-align:center;box-shadow:0 0 0 8px #3FB37F,0 30px 60px rgba(0,0,0,.4);transition:transform .7s cubic-bezier(.3,1.5,.5,1) .2s,opacity .2s .2s}
+.egcard b{display:block;font:800 64px/1 var(--display);letter-spacing:-1.5px;color:#C2560A}
+.egcard small{display:block;margin-top:8px;font:700 22px var(--body);color:#2c7a52}
+.eggw.open .egcard{transform:translate(-50%,-300px) scale(1) rotate(-2deg);opacity:1;z-index:5}
+.egrays{position:absolute;left:640px;top:330px;width:1500px;height:1500px;margin:-750px 0 0 -750px;border-radius:50%;background:repeating-conic-gradient(from 0deg,rgba(255,253,246,.25) 0 9deg,transparent 9deg 18deg);mask-image:radial-gradient(circle,#000 15%,transparent 60%);-webkit-mask-image:radial-gradient(circle,#000 15%,transparent 60%);opacity:0;transform:scale(.3);transition:opacity .4s,transform .8s cubic-bezier(.3,1.3,.5,1);animation:spin 30s linear infinite}
+.eggw.open .egrays{opacity:1;transform:scale(1)}
 </style>
 <style id="kinoCss">
 /* ===== Kino (kino_patch.py): filmtrailer per spill + vinner-cutscene. Bare transform/opacity. ===== */
@@ -14480,4 +15299,43 @@ html.lett .srx.freeze .srxbg,html.lett .srx.freeze .srxhero{filter:none!importan
 .kqav.go .kqavbulb{animation:kqAvBulb .35s ease-out var(--d) 1 forwards}
 @keyframes kqAvBulb{0%{opacity:0;transform:scale(.3)}25%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.2)}}
 @media (prefers-reduced-motion:reduce){.kq.kqav{display:none}}
+/* ---- Hvem skrev? håndskriftanalyse ---- */
+.kq.kqma{background:radial-gradient(ellipse 80% 70% at 50% 45%,#0e2a33 0%,#061218 75%);font-family:var(--display);color:#bff6e6}
+.kqma .kqmagrid{inset:0;background:linear-gradient(rgba(127,255,212,.06) 1px,transparent 1px) 0 0/40px 40px,linear-gradient(90deg,rgba(127,255,212,.06) 1px,transparent 1px) 0 0/40px 40px}
+.kqma .kqmahd{left:90px;top:98px;right:90px;height:60px;border-bottom:1px solid rgba(127,255,212,.35)}
+.kqma .kqmalogo{left:0;top:4px;font:900 30px/1 var(--display);letter-spacing:.16em;text-transform:uppercase;color:#7FFFD4}
+.kqma .kqmasub{right:0;top:12px;font:600 15px/1 ui-monospace,Menlo,monospace;letter-spacing:.12em;color:rgba(191,246,230,.7);text-transform:uppercase}
+.kqma .kqmaL{left:110px;top:190px;width:500px;height:420px;opacity:0;transform:translateX(-40px)}
+.kqma.go .kqmaL{animation:kqMaIn .5s cubic-bezier(.2,.8,.3,1) .15s forwards}
+.kqma .kqmaR{right:110px;top:180px;width:430px;height:440px;opacity:0;transform:translateX(40px)}
+.kqma.go .kqmaR{animation:kqMaIn .5s cubic-bezier(.2,.8,.3,1) .3s forwards}
+@keyframes kqMaIn{to{opacity:1;transform:none}}
+.kqma .kqmanote{left:20px;top:10px;width:440px;min-height:170px;padding:26px 28px;background:linear-gradient(175deg,#fbf6e6,#efe5c8);color:#1d1a16;transform:rotate(-2.5deg);box-shadow:0 18px 40px rgba(0,0,0,.5);background-image:repeating-linear-gradient(180deg,rgba(0,0,0,0) 0 31px,rgba(60,90,160,.25) 31px 32px),linear-gradient(175deg,#fbf6e6,#efe5c8)}
+.kqma .kqmatx{position:relative!important;font:italic 700 30px/32px Georgia,serif}
+.kqma .kqmafp{left:370px;top:150px;width:110px;height:140px;border-radius:50% 50% 46% 46%;background:repeating-radial-gradient(ellipse 50% 62% at 50% 55%,rgba(127,255,212,.0) 0 5px,rgba(127,255,212,.75) 5px 7px);-webkit-mask:radial-gradient(ellipse 50% 50% at 50% 50%,#000 60%,transparent 72%);mask:radial-gradient(ellipse 50% 50% at 50% 50%,#000 60%,transparent 72%);opacity:0;filter:drop-shadow(0 0 6px rgba(127,255,212,.7))}
+.kqma.go .kqmafp{animation:kqMaFp .7s ease-out .8s forwards}
+@keyframes kqMaFp{0%{opacity:0;transform:scale(1.3)}100%{opacity:.9;transform:none}}
+.kqma .kqmascan{left:0;top:0;width:500px;height:4px;background:#7FFFD4;box-shadow:0 0 18px 4px rgba(127,255,212,.7);opacity:0}
+.kqma.go .kqmascan{animation:kqMaScan 1.1s ease-in-out .5s 2 alternate}
+@keyframes kqMaScan{0%{opacity:1;transform:translateY(0)}100%{opacity:1;transform:translateY(400px)}}
+.kqma.lock .kqmascan{opacity:0!important;animation:none}
+.kqma .kqmalab{left:20px;top:400px;font:600 14px ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;color:rgba(191,246,230,.75)}
+.kqma .kqmabox{left:40px;top:0;width:340px;height:320px;overflow:hidden;background:radial-gradient(ellipse 60% 70% at 50% 100%,#1b4a52,#0a2329 75%);border:2px solid rgba(127,255,212,.5);box-shadow:inset 0 0 40px rgba(0,0,0,.6)}
+.kqma .kqmaf{left:50%;bottom:-16px;transform:translateX(-50%);opacity:0;filter:sepia(.4) hue-rotate(110deg) saturate(1.4) brightness(.95)}
+.kqma .kqmaf.on{opacity:1}
+.kqma.lock .kqmaf.on{filter:none;animation:kqMaPop .4s cubic-bezier(.2,1.5,.4,1)}
+@keyframes kqMaPop{0%{transform:translateX(-50%) scale(1.15)}100%{transform:translateX(-50%) scale(1)}}
+.kqma .kqmabox::after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(180deg,rgba(0,0,0,.18) 0 2px,rgba(0,0,0,0) 2px 4px);pointer-events:none}
+.kqma .kqmacorn{width:28px;height:28px;border:4px solid #7FFFD4;z-index:2;transition:all .25s}
+.kqma .kqmacorn.tl{left:8px;top:8px;border-right:0;border-bottom:0}.kqma .kqmacorn.tr{right:8px;top:8px;border-left:0;border-bottom:0}
+.kqma .kqmacorn.bl{left:8px;bottom:8px;border-right:0;border-top:0}.kqma .kqmacorn.br{right:8px;bottom:8px;border-left:0;border-top:0}
+.kqma.lock .kqmacorn{border-color:#9BE15D;width:44px;height:44px}
+.kqma.lock .kqmabox{border-color:#9BE15D;box-shadow:inset 0 0 40px rgba(0,0,0,.4),0 0 40px rgba(155,225,93,.45)}
+.kqma .kqmanm{left:40px;top:334px;width:340px;text-align:center;font:900 34px/1 var(--display);color:#F6F1E7;letter-spacing:.02em}
+.kqma .kqmapc{left:40px;top:378px;width:340px;text-align:center;font:600 16px ui-monospace,Menlo,monospace;letter-spacing:.12em;color:rgba(191,246,230,.8)}
+.kqma.lock .kqmapc{color:#9BE15D}
+.kqma .kqmahit{left:190px;top:-34px;font:900 54px/1 var(--display);color:#9BE15D;border:6px solid #9BE15D;border-radius:12px;padding:8px 18px 4px;text-transform:uppercase;letter-spacing:.08em;transform:rotate(-12deg) scale(2.6);opacity:0;z-index:3;text-shadow:0 0 20px rgba(155,225,93,.6);background:rgba(6,18,24,.55)}
+.kqma .kqmahit.on{animation:kqMaHit .26s cubic-bezier(.6,0,.4,1) forwards}
+@keyframes kqMaHit{to{transform:rotate(-12deg) scale(1);opacity:1}}
+@media (prefers-reduced-motion:reduce){.kq.kqma{display:none}}
 </style>
