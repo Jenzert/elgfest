@@ -11344,6 +11344,15 @@ z.classList.remove('on');
 z.animate([{ transform: 'translate(0,0) scale(1)', opacity: 1 }, { transform: from, opacity: 0 }], { duration: T(550), easing: 'cubic-bezier(.6,0,.4,1)', fill: 'forwards' });
 await srW(560); z.remove();
 }
+// TV: natta faller – ulven stiger opp på åsen og uler, tittelkort i sølv
+async function srkNightFall(R) {
+var s = $('s-raad'); srCine(true); SFX.play('swoon');
+s.classList.remove('srday'); s.classList.add('srnight'); $('nSky').classList.add('night');
+var nf = h('div', 'knf'); nf.innerHTML = '<div class="knfw">' + SRK.beast('ulv', '20 0 132 150') + '</div>'; stage.appendChild(nf); void nf.offsetWidth; nf.classList.add('on');
+var b = srBig('Natt ' + R.n, R.n > 1 ? srAlive(R).length + ' igjen i skogen' : 'Natta faller over skogen', 'night'); mood('lur');
+say(pick(RAAD_LINES.night), 'lur'); later(1100, function () { nf.classList.add('howl'); SFX.play('swoon'); });
+await wait(3400); b.out(); nf.classList.remove('on'); later(900, function () { nf.remove(); }); await wait(500);
+}
 
 // KORT-JS-SLUTT
 function srStep(R, st, ph, ms, sub) { R.st = st; R.vid = rid(); phase(ph); $('rSub').textContent = sub; if (ms) { timer('rTimer', 'rSecs', ms); $('s-raad').classList.add('on-v'); } pushState(); }
@@ -11375,7 +11384,7 @@ await wait(SRR_MS); stopTimer(); $('s-raad').classList.remove('on-v');
 say(fill(pick(RAAD_LINES.again), { n: n }), 'lur'); await wait(600);
 }
 // 2) natta faller
-await srNightFall(R);
+await srkNightFall(R);
 srStep(R, 'night', 'rnight', SRN_MS, ''); srProg();
 srAlive(R).forEach(function (k) { var p = P(k); if (p && p.bot) { later(3000 + Math.random() * 9000, function () { if (H.rd === R && R.st === 'night' && R.act[k] == null) { if (R.roles[k] === 'ulv' && srLone(R)) { var i = Math.floor(Math.random() * 3); R.peek[k] = { i: i, r: R.moss[i] }; } R.act[k] = 1; srProg(); pushState(); } }); } });
 var nt0 = Date.now(), nightGo = srNightTale(R);
@@ -14896,6 +14905,35 @@ html.lett .ktc .kfoil,html.lett .ktc .kglare,html.lett .kdc .kfoil,html.lett .kd
 .kdtx small{display:block;font:800 22px/1 Inter,system-ui,sans-serif;letter-spacing:.4em;text-transform:uppercase;color:#f4ead2}
 .kdtx b{display:block;margin-top:10px;font:900 130px/1 Cinzel,Georgia,serif;letter-spacing:.03em;background:linear-gradient(180deg,#fffbe6 0%,#ffe08a 38%,#c98a22 52%,#ffe7a0 70%,#a86a14 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 4px 0 #3a2206) drop-shadow(0 12px 30px rgba(0,0,0,.8))}
 .kdtx span{display:inline-block;margin-top:14px;font:800 18px/1 Inter,system-ui,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:#1a1008;background:linear-gradient(180deg,#fff,var(--kc));padding:9px 26px 8px;clip-path:polygon(0 0,100% 0,95% 50%,100% 100%,0 100%,5% 50%)}
+/* ===== Skogsrådet som helhet: tittelkort i tarot-stil ===== */
+#stage .srbig b{font:900 118px/1.02 Cinzel,Georgia,serif;letter-spacing:.03em;background:linear-gradient(180deg,#fffbe6 0%,#ffe08a 38%,#c98a22 52%,#ffe7a0 70%,#a86a14 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;text-shadow:none;filter:drop-shadow(0 5px 0 #3a2206) drop-shadow(0 14px 30px rgba(0,0,0,.75))}
+#stage .srbig small{font:800 22px/1.2 Inter,system-ui,sans-serif;letter-spacing:.32em;text-transform:uppercase;margin-top:16px;color:#f4ead2}
+#stage .srbig::before,#stage .srbig::after{content:"";display:block;width:440px;height:20px;margin:0 auto;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 20'%3E%3Cg fill='none' stroke='%23e9c46a' stroke-width='1.5'%3E%3Cpath d='M10 10H180M240 10H410'/%3E%3Cpath d='M210 2L218 10L210 18L202 10Z' fill='%23e9c46a'/%3E%3Ccircle cx='190' cy='10' r='3' fill='%23e9c46a'/%3E%3Ccircle cx='230' cy='10' r='3' fill='%23e9c46a'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat;animation:kOrn .9s cubic-bezier(.2,.8,.2,1) .15s both}
+#stage .srbig::before{margin-bottom:18px}
+#stage .srbig::after{margin-top:18px}
+@keyframes kOrn{0%{opacity:0;transform:scaleX(.2)}100%{opacity:1;transform:none}}
+#stage .srbig.night b{background-image:linear-gradient(180deg,#ffffff 0%,#e4e9ff 40%,#8f9ee0 55%,#dfe5ff 72%,#6a78c0 100%);filter:drop-shadow(0 4px 0 #141a3a) drop-shadow(0 0 30px rgba(140,160,255,.65))}
+#stage .srbig.night::before,#stage .srbig.night::after{filter:hue-rotate(190deg) saturate(.3) brightness(1.4)}
+#stage .srbig.count b{font-size:230px;background-image:linear-gradient(180deg,#fff1d0 0%,#ffb07a 40%,#e0301e 60%,#ff8a5a 80%,#8a1008 100%);filter:drop-shadow(0 6px 0 #3a0804) drop-shadow(0 0 40px rgba(255,80,40,.6))}
+#stage .srbig.count::before,#stage .srbig.count::after{display:none}
+#stage .srbig.bear b{background-image:linear-gradient(180deg,#fff3d0,#ffc46a 40%,#a85a14 60%,#ffd08a 80%,#6a3208)}
+#stage .srbig.win.t-ulv b{background-image:linear-gradient(180deg,#ffe2d0,#ff8a5a 40%,#b0201a 60%,#ff9a7a 80%,#6a0a08)}
+#stage .srbig.win.t-elg b{background-image:linear-gradient(180deg,#f0fff0,#b6ffd2 38%,#2f8a4a 55%,#c8ffd8 75%,#145030)}
+/* nattfall: ulven på åsen */
+.knf{position:absolute;inset:0;z-index:49;pointer-events:none}
+.knfw{position:absolute;right:28px;bottom:84px;width:200px;height:227px;opacity:0;transform:translateY(120px);transition:opacity 1s,transform 1.4s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(0 0 18px rgba(255,140,100,.35))}
+.knf.on .knfw{opacity:1;transform:none}
+.knfw .kbeast{width:100%;height:100%;display:block;transform-origin:60% 95%;transition:transform 1.2s ease-out}
+.knf.howl .kbeast{transform:rotate(-4deg) scale(1.03)}
+/* mobilen: natt og avstemning i samme stil */
+.ph.srnph::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(1.4px 1.4px at 12% 18%,#fff,transparent),radial-gradient(1px 1px at 30% 8%,#fff,transparent),radial-gradient(1.6px 1.6px at 72% 14%,#fff,transparent),radial-gradient(1px 1px at 88% 30%,#fff,transparent),radial-gradient(1.2px 1.2px at 52% 26%,#fff,transparent),radial-gradient(1px 1px at 8% 44%,#fff,transparent),radial-gradient(1.3px 1.3px at 94% 52%,#fff,transparent);opacity:.75;z-index:0}
+.ph.srnph::after{content:"";position:absolute;right:16px;top:150px;width:40px;height:40px;border-radius:50%;background:radial-gradient(circle at 38% 38%,#fffbe8,#e8dcae 60%,#bfae70);box-shadow:0 0 30px 10px rgba(255,240,190,.25);pointer-events:none;z-index:0}
+.ph.srph>*{position:relative;z-index:1}
+.ph.srph .step{font:900 19px/1.15 Cinzel,Georgia,serif;letter-spacing:.06em;text-transform:none;color:#ffe08a;text-align:center;margin:4px 0 6px}
+.ph.srnph .step{color:#dfe4ff}
+.ph.srph .pgrid .pbtn{background:linear-gradient(170deg,#1b1526,#0b0812) padding-box,linear-gradient(135deg,#fff3c2,#d9a441 30%,#7a4e12 50%,#ffe9a0 70%,#b57a22) border-box;border:2px solid transparent}
+.ph.srph .pgrid .pbtn:active{transform:scale(.96)}
+.ph.srph .srnt{font-family:Cinzel,Georgia,serif;font-weight:900;color:#f4ead2}
 
 /* KORT-CSS-SLUTT */
 </style>
