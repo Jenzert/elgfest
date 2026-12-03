@@ -11044,7 +11044,7 @@ await wait(3200);
 }
 async function shirtMatch(A, B, final) {
 var id = 'm' + Math.random().toString(36).slice(2, 7); var M = H.sm = { id: id, a: A, b: B, votes: {} };
-phase('shshow'); await wipe(final ? 'Finale!' : '');
+phase('shshow'); if (final && kinoOk()) { await kinoFinale('Finale!', 'Siste t-skjorte'); } else { await wipe(final ? 'Finale!' : ''); }
 var s = $('s-shirt'); s.className = 'scr on'; var st = $('shStage'); st.textContent = ''; $('shHead').textContent = final ? 'Finalen' : 'Hvilken vil du ha?';
 var sa = makeShirt(A, A.c), sb = makeShirt(B, B.c); sa.classList.add('L'); sb.classList.add('R'); st.appendChild(sa); st.appendChild(sb); st.appendChild(h('div', 'svs', 'VS'));
 void s.offsetWidth; s.classList.add('on-p'); await wait(900);
