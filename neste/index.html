@@ -7416,7 +7416,7 @@ if ((R.st === 'give' || R.st === 'gave') && R.giver) { var gv = ps.pl.filter(fun
 if ((R.st === 'card' || R.st === 'pointed') && R.card) { var cc = h('div', 'fmpc'); cc.appendChild(h('span', null, R.card.e)); cc.appendChild(h('b', null, R.card.t)); cc.appendChild(h('p', null, R.card.d)); cc.appendChild(fmTagEl(R.card.d)); ph.appendChild(h('div', 'step', 'Elgen trakk et kort')); ph.appendChild(cc); return; }
 centerMsg(ph, '🍺', 'Slurkerunde!', 'Se på TV-en. Elgen gjør opp regnskapet.'); return;
 }
-if (sig.indexOf('my') === 0 && ps.my) { var myr = ps.my.m[S.key]; ph = shell(); var myc = centerMsg(ph, myr[0], myr[1], myr[2]); if (myc) { myc.classList.add(myr[3] ? 'pgood' : 'pbad'); if (!myr[3]) { figMood(myc.querySelector('.pava'), 'sad'); } } if (navigator.vibrate && myr[3]) { try { navigator.vibrate(30); } catch (e) {} } return; }
+if (sig.indexOf('my') === 0 && ps.my) { var myr = ps.my.m[S.key]; ph = shell(); var myc = myr[4] && typeof srkEnd === 'function' ? srkEnd(ph, myr) : centerMsg(ph, myr[0], myr[1], myr[2]); if (myc) { myc.classList.add(myr[3] ? 'pgood' : 'pbad'); if (!myr[3]) { figMood(myc.querySelector('.pava'), 'sad'); } } if (navigator.vibrate && myr[3]) { try { navigator.vibrate(30); } catch (e) {} } return; }
 if (sig.indexOf('vc') === 0 && ps.vc) { var vc = ps.vc, vid = vc.id, mine = S.vcPick && S.vcPick[vid], res = vc.r && vc.r[S.key]; ph = shell(); ph.classList.add('vcp2'); root.classList.add('vcdark');
 if (vc.st === 'dark' || !vc.st) { var dk = h('div', 'vcp-dark'); dk.appendChild(h('b', null, '👀')); dk.appendChild(h('h2', null, 'Pssst.')); dk.appendChild(h('p', null, 'Noe skjer på TV-en. Se opp!')); ph.appendChild(dk); return; }
 if (vc.st === 'pick' && !mine) { var pb = h('div', 'vcp-pick'); var kk = devImg(120, 'vcp-k'); pb.appendChild(kk); pb.appendChild(h('h2', null, 'VIBE CHECK')); pb.appendChild(h('p', null, 'Djevelelgen vil vite: hvilken vibe har du nå?')); var gr = h('div', 'vcp-grid');
@@ -11557,7 +11557,7 @@ if (won) { pts = R.roles[k] === 'lemen' ? 1500 : 1000; } if (R.alive[k] && won &
 if (pts) { p.s += pts; p.gain += pts; f.querySelector('.fg').appendChild(h('div', 'ok', '+' + pts)); }
 f.classList.add(won ? 'win' : 'lose');
 if (typeof sip === 'function') { if (R.outAll.indexOf(k) >= 0 && R.roles[k] !== 'lemen') { sip(k, 2, 'Jaget ut av skogen'); } else if (!won) { sip(k, 1, 'Tapte i Skogsrådet'); } }
-var o = SR_ROLES[R.orig[k]] || SR_ROLES.elg; tm[k] = won ? [o.i, 'Du vant!', 'Du var ' + o.n + '. ' + (pts ? '+' + pts + ' poeng.' : ''), 1] : [o.i, 'Du tapte', 'Du var ' + o.n + '. Bedre lykke neste gang.', 0];
+var o = SR_ROLES[R.orig[k]] || SR_ROLES.elg; tm[k] = won ? [o.i, 'Du vant!', 'Du var ' + o.n + '. ' + (pts ? '+' + pts + ' poeng.' : ''), 1, R.orig[k]] : [o.i, 'Du tapte', 'Du var ' + o.n + '. Bedre lykke neste gang.', 0, R.orig[k]];
 });
 var hb = srBig(RAAD_LINES.endBig[res.head] || 'Ingen vant', wolves.length ? 'Ulv' + (wolves.length > 1 ? 'ene' : 'en') + ': ' + wolves.join(' og ') : 'Begge ulvene lå under mosen', 'win t-' + (w.ulv ? 'ulv' : w.lemen && !w.elg ? 'lemen' : 'elg'));
 $('s-raad').classList.add('on-w'); SFX.play('fanfare'); shake($('s-raad'), 10); myRes(tm);
@@ -14658,6 +14658,14 @@ function srkMini(role, label) {
 var o = SR_ROLES[role] || SR_ROLES.elg, c = kh('div', 'srmini kmini kauto t-' + o.team + ' r-' + role);
 c.innerHTML = SRK.front(role, o, { who: 'Under mosen' }); c.appendChild(kh('small', 'kml', label)); return c;
 }
+// mobilen: sluttskjermen i Skogsrådet viser kortet ditt
+function srkEnd(ph, myr) {
+var role = myr[4], o = SR_ROLES[role] || SR_ROLES.elg, w = !!myr[3], box = kh('div', 'kend ' + (w ? 'kwon' : 'klost'));
+var c = kh('div', 'srmini kmini kendc kauto t-' + o.team + ' r-' + role); c.innerHTML = SRK.front(role, o, { who: 'Du var' });
+box.appendChild(kh('div', 'kaura')); box.appendChild(c); box.appendChild(kh('div', 'kendt', myr[1])); box.appendChild(kh('div', 'kends', myr[2]));
+ph.appendChild(box); if (w) { srkSparks(box, 18, 170); }
+return null;
+}
 
 // KORT-MOB-SLUTT</script>
 <style>/* KORT-CSS-START */
@@ -14813,6 +14821,17 @@ html.lett .kRip,html.lett .kRay{animation:none}
 .kraven .kwf,.kraven .kwn{transform-origin:40px 28px;animation:kFlap .32s ease-in-out infinite alternate}
 .kraven .kwf{animation-delay:-.05s}
 @keyframes kFlap{0%{transform:scaleY(1)}100%{transform:scaleY(-.55)}}
+/* mobilen: sluttskjermen */
+.kend{position:relative;display:flex;flex-direction:column;align-items:center;margin:18px auto 8px;text-align:center}
+.kend .kaura{opacity:.3;top:150px}
+.kend.klost .kaura{opacity:.08;filter:grayscale(1)}
+.srmini.kmini.kendc{width:200px;height:280px;font-size:8px;margin:0;animation:kEndIn 1.1s cubic-bezier(.2,1.2,.3,1) both}
+.klost .kendc{filter:saturate(.45) brightness(.8)}
+@keyframes kEndIn{0%{opacity:0;transform:translateY(60px) rotateY(-180deg) scale(.6)}100%{opacity:1;transform:none}}
+.kendt{margin-top:16px;font:900 34px/1.05 Cinzel,Georgia,serif;background:linear-gradient(180deg,#fffbe6,#ffe08a 40%,#c98a22 55%,#ffe7a0 75%,#a86a14);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 2px 0 #3a2206);animation:kEndT .6s .6s both}
+.klost .kendt{background:none;color:#cfc8e8;-webkit-text-fill-color:#cfc8e8;filter:none}
+.kends{margin:8px 18px 0;font-size:15px;line-height:1.35;color:rgba(244,234,210,.9);animation:kEndT .6s .8s both}
+@keyframes kEndT{0%{opacity:0;transform:translateY(10px)}100%{opacity:1;transform:none}}
 
 /* KORT-CSS-SLUTT */
 </style>
