@@ -6391,7 +6391,7 @@ function lookOf(c) { var v = LOOK[c]; return lookOk(v) ? lookPad(v) : lookPad(nu
 var CHAR_THE = ['reven', 'grevlingen', 'ugla', 'haren', 'bjørnen', 'ekornet', 'pinnsvinet', 'frosken'];
 var FIG3 = (function () {
 if (typeof THREE === 'undefined') { return null; }
-var R = null, cache = {}, PX = 3.6, ENV = null;
+var R = null, cache = {}, PX = 3.6, ENV = null, RIM_K = 1;
 var V3 = THREE.Vector3;
 function renderer() {
 if (R !== null) { return R; }
@@ -6483,8 +6483,8 @@ sc.add(new THREE.HemisphereLight(0xfff2e0, 0x40305e, 0.55));
 var key = new THREE.DirectionalLight(0xfff4e8, 1.9); key.position.set(-50, 80, 110); sc.add(key);
 var fill = new THREE.DirectionalLight(0xc8dcff, 0.35); fill.position.set(90, 0, 80); sc.add(fill);
 var bounce = new THREE.DirectionalLight(0xffe6d0, 0.55); bounce.position.set(0, -60, 100); sc.add(bounce);
-var rimL = new THREE.DirectionalLight(0xffd9a8, 1.2); rimL.position.set(-90, 40, -80); sc.add(rimL);
-var rimR = new THREE.DirectionalLight(0xc3a8ff, 1.3); rimR.position.set(90, 30, -90); sc.add(rimR);
+var rimL = new THREE.DirectionalLight(0xffd9a8, RIM_K * 2.1); rimL.position.set(-120, 55, -35); sc.add(rimL);
+var rimR = new THREE.DirectionalLight(0xc3a8ff, RIM_K * 2.3); rimR.position.set(120, 40, -45); sc.add(rimR); /* FIGURRIM */
 }
 // render a scene into a PNG covering svg box x0..x1, y0..y1 (svg units, y down; world = (x-50, 70-y))
 function shot(sc, x0, x1, y0, y1) {
@@ -9120,9 +9120,9 @@ txt.split('').forEach(function (ch, i) { var c = h('div', 'fcell'); var top = h(
 board.appendChild(row); var sb = h('div', 'fsub', sub || ''); board.appendChild(sb); board.appendChild(h('i', 'fbolt l')); board.appendChild(h('i', 'fbolt r')); w.appendChild(board);
 void w.offsetWidth; w.classList.add('go'); SFX.play('whoosh');
 function setC(c, ch) { c.el.querySelectorAll('b').forEach(function (b) { b.textContent = ch; }); }
-cells.forEach(function (c) { var n = 5 + c.i * 2, k = 0; later(380, function step() { if (!w.isConnected) { return; } var ch = k >= n ? c.to : FLAP_CH[Math.floor(Math.random() * FLAP_CH.length)]; setC(c, ch); c.el.classList.remove('flip'); void c.el.offsetWidth; c.el.classList.add('flip'); if (k % 2 === 0) { SFX.play('owclack'); } k++; if (k <= n) { setTimeout(step, T(55)); } else { c.el.classList.add('done'); } }); });
+cells.forEach(function (c) { var n = 5 + c.i * 2, k = 0; later(380, function step() { if (!w.isConnected || c.el.classList.contains('done')) { return; } var ch = k >= n ? c.to : FLAP_CH[Math.floor(Math.random() * FLAP_CH.length)]; setC(c, ch); c.el.classList.remove('flip'); void c.el.offsetWidth; c.el.classList.add('flip'); if (k % 2 === 0) { SFX.play('owclack'); } k++; if (k <= n) { setTimeout(step, T(55)); } else { c.el.classList.add('done'); } }); });
 var dur = 380 + (5 + cells.length * 2) * 55 + 250;
-later(dur, function () { w.classList.add('lit'); SFX.play('sting'); });
+later(dur, function () { /* FLAPSIKKER */ cells.forEach(function (c) { if (!c.el.classList.contains('done')) { setC(c, c.to); c.el.classList.add('done'); } }); w.classList.add('lit'); SFX.play('sting'); });
 return wait(dur + 650).then(function () { w.classList.add('out'); later(700, function () { w.remove(); }); return wait(260); });
 }
 // ---- Tegnespill: store penselstrøk maler over skjermen ----
