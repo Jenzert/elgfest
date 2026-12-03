@@ -11296,6 +11296,7 @@ big.appendChild(h('div', 'krays')); inr.appendChild(bk); inr.appendChild(fr); bi
 await srW(650); big.classList.add('kshake'); await srW(800); big.classList.remove('kshake');
 big.classList.add('flip', 'kon', 'kauto'); SFX.play(r === 'ulv' ? 'stamp' : 'ding'); shake(big, 8);
 var fl = h('div', 'kflash'); big.appendChild(fl); big.appendChild(h('div', 'kring')); later(1400, function () { fl.remove(); });
+for (var ei = 0; ei < 16; ei++) { var em = h('div', 'kemb'); em.style.left = (10 + Math.random() * 80) + '%'; em.style.setProperty('--dx', Math.round(Math.random() * 120 - 60) + 'px'); em.style.animationDelay = (Math.random() * 2.6).toFixed(2) + 's'; big.appendChild(em); }
 var se = SRK_SEAL[r] || SRK_SEAL.elg, sl = h('div', 'kseal ' + se[1]); sl.innerHTML = se[0]; later(500, function () { big.appendChild(sl); });
 var q = stagePos(big); burst(q.x + q.w / 2, q.y + q.h / 2, 36, o.team === 'ulv' ? ['#FF6B5A', '#F6F1E7', '#FFD166'] : o.team === 'lemen' ? ['#FFD166', '#F6F1E7', '#B9A7FF'] : ['#9BE15D', '#F6F1E7', '#FFD166'], 260);
 say(fill(RAAD_LINES.reveal[r], { n: p.n }), r === 'elg' ? 'lei' : 'ler');
@@ -14832,6 +14833,14 @@ html.lett .kRip,html.lett .kRay{animation:none}
 .klost .kendt{background:none;color:#cfc8e8;-webkit-text-fill-color:#cfc8e8;filter:none}
 .kends{margin:8px 18px 0;font-size:15px;line-height:1.35;color:rgba(244,234,210,.9);animation:kEndT .6s .8s both}
 @keyframes kEndT{0%{opacity:0;transform:translateY(10px)}100%{opacity:1;transform:none}}
+/* natta: kortene på TV-en ligger i måneskinn */
+#s-raad.srnight .srtc.kt .kback{box-shadow:0 0 0 1px rgba(190,200,255,.25),0 0 14px rgba(140,160,255,.35);animation:kNight 3.2s ease-in-out infinite alternate}
+#s-raad.srnight .srtc.kt.m .kback{animation-delay:-1.1s}
+@keyframes kNight{to{box-shadow:0 0 0 1px rgba(190,200,255,.45),0 0 22px rgba(160,180,255,.6)}}
+html.lett #s-raad.srnight .srtc.kt .kback{animation:none}
+/* avsløringen: glør/gnister som stiger */
+.kemb{position:absolute;left:50%;bottom:10%;width:5px;height:5px;margin-left:-2px;border-radius:50%;background:var(--kc);box-shadow:0 0 8px 2px var(--kc);pointer-events:none;z-index:7;opacity:0;animation:kEmb 2.6s ease-out infinite}
+@keyframes kEmb{0%{opacity:0;transform:translate(0,0) scale(1)}15%{opacity:1}100%{opacity:0;transform:translate(var(--dx),-420px) scale(.3)}}
 
 /* KORT-CSS-SLUTT */
 </style>
