@@ -13244,3 +13244,95 @@ html.lett .kqa .kqabeam,html.lett .kqrw .kqrwb,html.lett .kqsl .kqslbulb{animati
 @keyframes sw2Icon{0%{transform:scale(0) rotate(-120deg)}70%{transform:scale(1.12) rotate(8deg)}100%{transform:scale(1) rotate(-4deg)}}
 @keyframes sw2Sheen{from{background-position:100% 0}to{background-position:0 0}}
 </style>
+
+<style id="modCss">
+/* MODUSER: Julebord-pakke, Festmodus og Elgen snakker samlet bak én knapp i lobbyen */
+#modBtn{position:absolute;left:360px;top:242px;width:340px;min-height:96px;display:flex;align-items:center;gap:12px;padding:12px 12px 12px 12px;border-radius:24px;cursor:pointer;text-align:left;background:var(--panel,#241c46);border:2px dashed var(--line,#4a3f7a);color:var(--cream,#FFF6DC);font:inherit;transition:transform .2s cubic-bezier(.3,1.6,.5,1),border-color .2s}
+#modBtn:hover{transform:translateY(-2px);border-color:var(--acc,#3DD9C1)}
+#modBtn:focus-visible{outline:3px solid var(--amber,#FFB547);outline-offset:3px}
+#modBtn .mico{flex:0 0 auto;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font-size:32px;background:var(--panel2,#2E2452);border:2px solid var(--line,#4a3f7a)}
+#modBtn .mtx{display:flex;flex-direction:column;gap:6px;min-width:0;flex:1}
+#modBtn .mtx small{font-weight:800;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted,#a99fd0)}
+#modBtn .mtx b{font:800 27px/1 var(--display,inherit);letter-spacing:-.5px}
+#modBtn .mchips{display:flex;gap:5px;flex-wrap:nowrap}
+#modBtn .mchip{font-size:12px;font-weight:800;padding:2px 7px 2px 5px;border-radius:999px;background:rgba(255,255,255,.06);border:1.5px dashed rgba(255,255,255,.22);color:#b9b0df;white-space:nowrap}
+#modBtn .mchip:not(.on){filter:grayscale(.7)}
+#modBtn .mchip.on{opacity:1;color:#1b1433;background:#FFD166;border-color:#FFE7A3}
+#modBtn .mchip.on.j{background:#ff8a80;border-color:#ffc2bc}
+#modBtn .mchip.on.s{background:#5fe3cf;border-color:#b5fff3}
+#modBtn .marr{flex:0 0 auto;font:800 26px/1 var(--display,inherit);color:var(--muted,#a99fd0);transition:transform .2s}
+#modBtn:hover .marr{transform:translateX(3px);color:var(--cream,#FFF6DC)}
+#modBtn.has{border-style:solid;border-color:#FFD166;box-shadow:0 0 0 4px rgba(255,209,102,.12)}
+#modCatch{position:absolute;inset:0;z-index:38;display:none;background:linear-gradient(90deg,rgba(14,9,32,0) 0,rgba(14,9,32,0) 34%,rgba(14,9,32,.72) 46%)}
+#modPanel{position:absolute;left:520px;right:60px;top:88px;z-index:39;display:none;flex-direction:column;gap:14px;padding:26px 26px 22px;border-radius:30px;background:linear-gradient(180deg,#2b2156,#1f1842);border:2px solid #4a3f7a;box-shadow:0 30px 60px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.04) inset;color:var(--cream,#FFF6DC)}
+#s-lobby.modopen #modCatch{display:block}
+#s-lobby.modopen #modPanel{display:flex;animation:modIn .32s cubic-bezier(.2,1.3,.4,1)}
+@keyframes modIn{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}
+#modPanel .mhd{display:flex;align-items:flex-end;justify-content:space-between;gap:16px}
+#modPanel .mhd h2{margin:0;font:800 40px/1 var(--display,inherit);letter-spacing:-1px}
+#modPanel .mhd p{margin:6px 0 0;font-size:15px;color:var(--muted,#a99fd0)}
+#modPanel .mx{flex:0 0 auto;font:800 17px var(--display,inherit);padding:10px 20px;border-radius:999px;cursor:pointer;background:var(--cream,#FFF6DC);color:#1b1433;border:none;box-shadow:0 5px 0 #c9bfa3}
+#modPanel .mx:active{transform:translateY(3px);box-shadow:0 2px 0 #c9bfa3}
+#modList{display:flex;flex-direction:column;gap:12px}
+#modList > button{position:relative!important;left:auto!important;top:auto!important;right:auto!important;width:100%!important;height:auto!important;min-height:88px!important;margin:0!important;display:flex!important;align-items:center;gap:16px!important;padding:12px 18px 12px 12px!important;border-radius:22px!important;z-index:auto!important;box-sizing:border-box}
+#modList > button > span:first-child{width:62px!important;height:62px!important;font-size:30px!important;flex:0 0 auto}
+#modList > button b{font-size:25px!important}
+#modList > button small,#modList > button .fms{font-size:14px!important;white-space:normal!important}
+#modList > button > span:last-child{margin-left:auto!important;font-size:15px!important;padding:7px 14px!important}
+#modList #julBtn{border:2px solid var(--line,#4a3f7a)!important}
+#modPanel .mfoot{font-size:13px;color:var(--muted,#a99fd0);margin:2px 4px 0}
+</style>
+<script>
+// MODUSER: samler Julebord-pakke, Festmodus og Elgen snakker bak én knapp i lobbyen (bare TV)
+(function () {
+  try {
+    var lb = document.getElementById('s-lobby'); if (!lb || document.getElementById('modBtn')) { return; }
+    var col = lb.querySelector('.col') || lb;
+    var MODES = [
+      { id: 'julBtn', ico: '🎄', kort: 'Jul', cls: 'j' },
+      { id: 'fmBtn', ico: '🍺', kort: 'Fest', cls: 'f' },
+      { id: 'stemmeBtn', ico: '🗣️', kort: 'Stemme', cls: 's' }
+    ];
+    var btn = document.createElement('button'); btn.id = 'modBtn'; btn.type = 'button'; btn.setAttribute('aria-haspopup', 'dialog');
+    btn.innerHTML = '<span class="mico" aria-hidden="true">🎛️</span><span class="mtx"><small>Kveldens</small><b>Moduser</b><span class="mchips"></span></span><span class="marr" aria-hidden="true">›</span>';
+    var fm = document.getElementById('fmBtn');
+    if (fm && fm.parentNode) { fm.parentNode.insertBefore(btn, fm); } else { col.appendChild(btn); }
+    var catchEl = document.createElement('div'); catchEl.id = 'modCatch';
+    var panel = document.createElement('div'); panel.id = 'modPanel'; panel.setAttribute('role', 'dialog'); panel.setAttribute('aria-label', 'Moduser');
+    panel.innerHTML = '<div class="mhd"><div><h2>Moduser</h2><p>Slå på det som passer kvelden. Trykk igjen for å skru av.</p></div><button type="button" class="mx">Ferdig</button></div><div id="modList"></div><p class="mfoot">Festmodus: trykk flere ganger for å velge maks antall slurker per runde.</p>';
+    lb.appendChild(catchEl); lb.appendChild(panel);
+    var list = panel.querySelector('#modList'), chips = btn.querySelector('.mchips');
+    var obs = window.MutationObserver ? new MutationObserver(function () { pill(); }) : null;
+    function adopt() {
+      var all = true;
+      MODES.forEach(function (m) {
+        var b = document.getElementById(m.id);
+        if (!b) { all = false; return; }
+        if (b.parentNode !== list) {
+          list.appendChild(b);
+          MODES.forEach(function (x) { var e = document.getElementById(x.id); if (e && e.parentNode === list) { list.appendChild(e); } });
+          if (obs) { obs.observe(b, { attributes: true, attributeFilter: ['aria-pressed', 'class'] }); }
+        }
+      });
+      pill(); return all;
+    }
+    function isOn(m) { var b = document.getElementById(m.id); return !!(b && (b.getAttribute('aria-pressed') === 'true' || b.classList.contains('on'))); }
+    function pill() {
+      var n = 0, h = '';
+      MODES.forEach(function (m) { if (!document.getElementById(m.id)) { return; } var on = isOn(m); if (on) { n++; } h += '<span class="mchip ' + m.cls + (on ? ' on' : '') + '">' + m.ico + ' ' + m.kort + '</span>'; });
+      if (chips.innerHTML !== h) { chips.innerHTML = h; }
+      btn.classList.toggle('has', n > 0);
+      btn.setAttribute('aria-label', 'Moduser, ' + n + ' på');
+    }
+    function open() { adopt(); lb.classList.add('modopen'); btn.setAttribute('aria-expanded', 'true'); var f = list.querySelector('button'); if (f) { try { f.focus({ preventScroll: true }); } catch (e) {} } try { if (typeof SFX !== 'undefined') { SFX.play('pluck'); } } catch (e) {} }
+    function close() { lb.classList.remove('modopen'); btn.setAttribute('aria-expanded', 'false'); }
+    btn.addEventListener('click', open);
+    catchEl.addEventListener('click', close);
+    panel.querySelector('.mx').addEventListener('click', function () { close(); try { btn.focus({ preventScroll: true }); } catch (e) {} });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && lb.classList.contains('modopen')) { close(); } });
+    if (obs) { obs.observe(lb, { attributes: true, attributeFilter: ['class'] }); }
+    var tries = 0; (function poll() { if (adopt() || ++tries > 60) { return; } setTimeout(poll, 500); })();
+    window.__moduser = { open: open, close: close };
+  } catch (e) {}
+})();
+</script>
