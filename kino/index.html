@@ -3269,7 +3269,20 @@ html.lett .kino .kb{animation:none;transform:rotate(var(--r))}
 <div class="stamp" id="stamp">FULL PAKKE!</div>
 </section>
 
-<section class="scr" id="s-scores" aria-label="Poengtavle"><h2 id="scoresHead">Stillingen</h2><div class="board" id="board"></div></section>
+<style id="tavleLys">
+.board .brow:before{content:"";position:absolute;left:-40px;width:260px;bottom:8px;height:640px;pointer-events:none;z-index:-1;
+ background:linear-gradient(180deg,rgba(255,236,190,0) 0%,rgba(255,226,160,.20) 55%,rgba(255,209,102,.34) 100%);
+ clip-path:polygon(43% 0,57% 0,100% 100%,0 100%);
+ -webkit-mask-image:linear-gradient(90deg,transparent,#000 35%,#000 65%,transparent);mask-image:linear-gradient(90deg,transparent,#000 35%,#000 65%,transparent);
+ opacity:0;transform:scaleY(.2);transform-origin:50% 100%;transition:opacity .6s ease,transform .9s cubic-bezier(.3,1.2,.4,1)}
+.board.show .brow.lead:before{opacity:1;transform:none;transition-delay:.5s}
+.board .brow:after{content:"";position:absolute;left:10px;top:50%;width:160px;height:44px;margin-top:10px;border-radius:50%;pointer-events:none;z-index:-1;
+ background:radial-gradient(ellipse 50% 50% at 50% 50%,rgba(255,209,102,.55),transparent 70%);opacity:0;transition:opacity .8s ease}
+.board.show .brow.lead:after{opacity:1;transition-delay:.8s}
+#s-scores h2{background:linear-gradient(180deg,#FFF3C4 0%,#FFD166 45%,#E39B2E 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
+ filter:drop-shadow(0 3px 0 rgba(90,50,0,.55)) drop-shadow(0 0 18px rgba(255,190,80,.35));letter-spacing:.01em}
+@media (prefers-reduced-motion:reduce){.board .brow:before{transition:none}}
+</style><section class="scr" id="s-scores" aria-label="Poengtavle"><h2 id="scoresHead">Stillingen</h2><div class="board" id="board"></div></section>
 
 <section class="scr" id="s-fvote" aria-label="Siste stikk">
 <div class="pcard" id="fcard"></div>
@@ -10794,8 +10807,8 @@ figMood(fig, 'sad'); fig.classList.remove('srxlook'); x.classList.add('freeze');
 await srW(700); x.classList.remove('freeze'); stage.classList.remove('srxFreeze');
 hero.classList.remove('tremble'); hero.classList.add('fall'); SFX.play('boing'); hero.appendChild(h('div', 'srxstars', '💫'));
 await srW(1100); SFX.play('thud'); shake(x, 10); if (kinoOk()) { kinoDust(hero); }
-await srW(900); say('Fhu.', 'lur'); gw.classList.remove('on');
-await srW(900);
+if (kinoOk()) { gw.classList.remove('on'); await kinoFelt(x, p); say('Fhu.', 'lur'); await srW(300); } else { await srW(900); say('Fhu.', 'lur'); gw.classList.remove('on');
+await srW(900); }
 // e) rollen avsløres over den som falt
 live = false; gw.remove(); M(function (e) { e.set('gun', 0); });
 await srRoleReveal(R, k, x);
@@ -11636,11 +11649,12 @@ var w = document.createElement('div'); w.id = 'slashw'; w.className = 'slashw' +
 var sl = document.createElement('i'); sl.className = 'sl'; w.appendChild(sl);
 var tx = document.createElement('div'); tx.className = 'st'; var gi = null; try { gi = typeof GICON !== 'undefined' && H.phase !== 'lobby' ? GICON[H.game] : null; } catch (e) {} if (gi) { var ic = document.createElement('span'); ic.className = 'sgi'; ic.innerHTML = gi; tx.appendChild(ic); } var b = document.createElement('b'); b.textContent = label; b.setAttribute('data-t', label); tx.appendChild(b);
 if (sub) { var sm = document.createElement('small'); sm.textContent = sub; tx.appendChild(sm); } w.appendChild(tx);
-var fl = document.createElement('i'); fl.className = 'fl'; w.appendChild(fl);
+var fl = document.createElement('i'); fl.className = 'fl'; w.appendChild(fl); /* KUTTFLARE */ ['lfa', 'lfb', 'lfg'].forEach(function (k) { var e = document.createElement('i'); e.className = 'lf ' + k; w.appendChild(e); });
 st.appendChild(w); void w.offsetWidth; w.classList.add('go');
 try { SFX.play('whoosh'); setTimeout(function () { SFX.play('sting'); }, T(260)); } catch (e) {}
 return wait(1150).then(function () { w.classList.add('out'); setTimeout(function () { if (w.parentNode) { w.remove(); } }, 700); return wait(300); });
 }
+(function () { var d = document.createElement('div'); d.innerHTML = '<style id="kuttFlare">\n.slashw .lf{position:absolute;left:0;right:0;pointer-events:none;opacity:0}\n.slashw .lf.lfa,.slashw .lf.lfb{height:4px;margin-top:-2px;transform:scaleX(0);\n background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--ga,#FFB547) 60%,#fff) 30%,#fff 50%,color-mix(in srgb,var(--ga,#FFB547) 60%,#fff) 70%,transparent);\n box-shadow:0 0 14px 3px color-mix(in srgb,var(--ga,#FFB547) 55%,transparent)}\n.slashw .lf.lfa{top:29%}\n.slashw .lf.lfb{top:71%}\n.slashw .lf.lfg{top:50%;left:50%;width:340px;height:340px;margin:-170px 0 0 -170px;border-radius:50%;\n background:radial-gradient(circle,rgba(255,255,255,.95) 0,rgba(255,250,235,.55) 8%,color-mix(in srgb,var(--ga,#FFB547) 30%,transparent) 26%,transparent 60%)}\n.slashw.go .lf.lfa{animation:kfLine .9s cubic-bezier(.2,.7,.3,1) .2s both}\n.slashw.go .lf.lfb{animation:kfLine .9s cubic-bezier(.2,.7,.3,1) .3s both}\n.slashw.go .lf.lfg{animation:kfGlint .8s cubic-bezier(.4,0,.2,1) .34s both}\n.slashw.out .lf{animation:none;opacity:0}\n@keyframes kfLine{0%{opacity:0;transform:scaleX(0)}25%{opacity:1}100%{opacity:0;transform:scaleX(1.1)}}\n@keyframes kfGlint{0%{opacity:0;transform:translateX(-560px) scale(2.2,.15)}30%{opacity:1}70%{opacity:.9}100%{opacity:0;transform:translateX(560px) scale(2.2,.15)}}\n@media (prefers-reduced-motion:reduce){.slashw .lf{display:none}}\n</style>'; document.head.appendChild(d.firstChild); })();
 // ================= Kino: filmtrailer for hvert spill + vinner-cutscene (kino_patch.py) =================
 // Lett: bare transform og opacity, ingen blur/filter. Skru av med #utenkino i adressen.
 function kinoOk() { try { return !REDUCE && mode !== 'phone' && !/utenkino/.test(location.hash) && !!document.getElementById('stage'); } catch (e) { return false; } }
@@ -12329,6 +12343,20 @@ window.kinoLie = kinoLie;
     } catch (e) {}
   }, 250);
 })();
+
+// ---- Skogsrådet: «FELT» – bildet mister fargene, kameraet kryper inn, stor tekst (Elgfest sin egen variant av et dødsbilde) ----
+async function kinoFelt(x, p) {
+  var w = kqWrap('kqfelt', 'kqfe');
+  kqE(w, 'kqfesat'); kqE(w, 'kqfedark');
+  var band = kqE(w, 'kqfeband'); var big = kqE(band, 'kqfebig', 'FELT'); kqE(band, 'kqfesub', (p && p.n ? p.n : 'Noen') + ' er ute av Skogsrådet');
+  void w.offsetWidth; w.classList.add('go');
+  if (x) { try { var hr = x.querySelector('.srxhero'), xr = x.getBoundingClientRect(), r = hr ? hr.getBoundingClientRect() : null; if (r && xr.width) { x.style.transformOrigin = (((r.left + r.width / 2) - xr.left) / xr.width * 100).toFixed(1) + '% 80%'; } } catch (e) {} x.classList.add('kqfezoom'); }
+  try { SFX.play('thud'); later(250, function () { try { SFX.play('drum', 0.5); } catch (e) {} }); } catch (e) {}
+  later(650, function () { if (w.isConnected) { w.classList.add('txt'); try { SFX.play('stamp'); } catch (e) {} } });
+  try { await wait(2700); w.classList.add('out'); if (x) { x.classList.remove('kqfezoom'); } await wait(450); }
+  finally { setTimeout(function () { if (w.parentNode) { w.remove(); } }, 500); if (x) { x.classList.remove('kqfezoom'); } }
+}
+window.kinoFelt = kinoFelt;
 
 // ---- Skogsrådet i 3D: bullet time med den ekte elgen, revolver, kula i sakte film rundt kamera ----
 var KB3 = null;
@@ -14346,4 +14374,18 @@ html.lett .srx.freeze .srxbg,html.lett .srx.freeze .srxhero{filter:none!importan
 .kqsp.k3 .kqspstamp{top:540px}
 .kqlc.k3 .kqlcf,.kqlc.k3 .kqlccrown,.kqlc.k3 .kqlcarrow,.kqlc.k3 .kqrray{display:none}
 .kqlc .kqw3cv{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
+
+/* Skogsrådet: FELT */
+.kq.kqfe{pointer-events:none;background:transparent;opacity:1}
+.kqfe .kqfesat{inset:0;background:rgba(128,128,128,0);-webkit-backdrop-filter:grayscale(1) brightness(1.55) contrast(1.12);backdrop-filter:grayscale(1) brightness(1.55) contrast(1.12);opacity:0;transition:opacity .9s ease-out}
+.kqfe .kqfedark{inset:0;background:radial-gradient(ellipse 70% 65% at 50% 45%,rgba(0,0,0,0) 55%,rgba(0,0,0,.5) 100%);opacity:0;transition:opacity .9s}
+.kqfe.go .kqfesat{opacity:1}.kqfe.go .kqfedark{opacity:1}
+.kqfe .kqfeband{left:0;right:0;top:300px;height:150px;background:linear-gradient(90deg,rgba(0,0,0,0),rgba(0,0,0,.72) 18%,rgba(0,0,0,.72) 82%,rgba(0,0,0,0));text-align:center;opacity:0;transform:scaleY(.2);transition:opacity .25s,transform .3s cubic-bezier(.2,1.4,.4,1)}
+.kqfe.txt .kqfeband{opacity:1;transform:none}
+.kqfe .kqfebig{position:relative!important;font:900 112px/1.1 Georgia,'Times New Roman',serif;letter-spacing:.12em;color:#C8352E;text-shadow:0 3px 0 #2a0806,0 0 30px rgba(200,53,46,.45);opacity:0;transform:scale(1.35);transition:opacity .35s,transform .9s cubic-bezier(.15,.8,.25,1)}
+.kqfe.txt .kqfebig{opacity:1;transform:none}
+.kqfe .kqfesub{position:relative!important;font:700 22px var(--display);letter-spacing:.28em;text-transform:uppercase;color:rgba(240,232,220,.8);margin-top:-4px}
+.kqfe.out .kqfesat,.kqfe.out .kqfedark,.kqfe.out .kqfeband{opacity:0;transition:opacity .45s}
+.srx.kqfezoom{transform:scale(1.09)!important;transition:transform 2.6s cubic-bezier(.2,.6,.3,1)!important}
+@media (prefers-reduced-motion:reduce){.kq.kqfe{display:none}}
 </style>
