@@ -14508,7 +14508,7 @@ background-size:240px 240px;animation:pkphfl 14s linear infinite}
 html.pask #phone{overflow:hidden}
 @keyframes pkphfl{from{background-position:0 240px}to{background-position:40px 0}}
 html.pask .ph .lg{position:relative}
-html.pask .ph .lg:after{content:" 🐣";font-size:.8em}
+html.pask .ph .lg:after{content:"";display:inline-block;width:.9em;height:.95em;margin-left:.2em;vertical-align:-.1em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 64'%3E%3Ccircle cx='30' cy='24' r='17' fill='%23ffd84a'/%3E%3Ccircle cx='24' cy='21' r='2.6' fill='%23221'/%3E%3Ccircle cx='36' cy='21' r='2.6' fill='%23221'/%3E%3Cpath d='M26 27 L34 27 L30 33Z' fill='%23ff8a2a'/%3E%3Cpath d='M8 34 L15 28 L22 35 L30 27 L38 35 L45 28 L52 34 Q54 62 30 62 Q6 62 8 34Z' fill='%23fffdf6'/%3E%3Cpath d='M10 46 Q30 52 50 46' stroke='%23e8467c' stroke-width='4' fill='none'/%3E%3C/svg%3E") center/contain no-repeat;-webkit-text-fill-color:initial}
 .fmvip.paskvip.on{background:linear-gradient(180deg,#FFC93C,#F08A1C);border-color:#FFF4C2;color:#3a1d05;box-shadow:0 5px 0 #9a4a08}
 .fmvip.paskvip.on small{color:#5a2c06}
 .pasklob{color:#3a1d05!important;border-color:#FFF4C2!important;background:linear-gradient(180deg,#FFC93C,#F08A1C)!important}
@@ -14541,6 +14541,8 @@ html.pask .brow .bar b:before{content:'';display:block;z-index:1;position:absolu
 html.pask .brow .rk{color:#ffe27a;text-shadow:0 2px 0 rgba(0,0,0,.25)}
 html.pask #scoresHead:after{content:'';display:inline-block;vertical-align:-6px;width:56px;height:60px;margin-left:16px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 64'%3E%3Ccircle cx='30' cy='24' r='17' fill='%23ffd84a'/%3E%3Ccircle cx='24' cy='21' r='2.6' fill='%23221'/%3E%3Ccircle cx='36' cy='21' r='2.6' fill='%23221'/%3E%3Cpath d='M26 27 L34 27 L30 33Z' fill='%23ff8a2a'/%3E%3Cpath d='M8 34 L15 28 L22 35 L30 27 L38 35 L45 28 L52 34 Q54 62 30 62 Q6 62 8 34Z' fill='%23fffdf6'/%3E%3Cpath d='M10 46 Q30 52 50 46' stroke='%23e8467c' stroke-width='4' fill='none'/%3E%3C/svg%3E") center/contain no-repeat;transform-origin:50% 90%;animation:paskWob 1.6s ease-in-out infinite;filter:drop-shadow(0 5px 0 rgba(0,0,0,.25))}
 @keyframes paskWob{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg) translateY(-3px)}}
+/* mobil: påskefjell og soloppgang i bunnen av skjermen */
+html.pask #phone,html.pask #sideFrame{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 120' preserveAspectRatio='none'%3E%3Cpath d='M0 120 L0 70 L50 34 L90 62 L140 20 L190 66 L230 44 L270 72 L320 26 L370 60 L400 46 L400 120Z' fill='%23574a8f' fill-opacity='.55'/%3E%3Cpath d='M140 20 L128 31 L140 28 L152 31Z M320 26 L308 37 L320 34 L332 37Z' fill='%23fffdf6' fill-opacity='.75'/%3E%3Cpath d='M0 120 L0 92 L70 66 L130 90 L200 60 L260 88 L330 70 L400 90 L400 120Z' fill='%23302663' fill-opacity='.85'/%3E%3C/svg%3E"),radial-gradient(60% 120px at 50% 100%,rgba(255,200,90,.32),rgba(255,140,90,.12) 60%,transparent);background-repeat:no-repeat;background-position:50% 100%,50% 100%;background-size:100% 120px,100% 260px}
 /* påske-entré */
 #paskEnt{position:absolute;inset:0;z-index:80;overflow:hidden;background:#05060f;cursor:pointer;animation:pkEIn .5s ease both}
 #paskEnt.out{opacity:0;transition:opacity .6s ease}
