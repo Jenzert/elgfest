@@ -7680,7 +7680,7 @@ var usedA = H.players.map(function (q) { return q.a; }), freeA = [0, 1, 2, 3, 4,
 var nc = col || freeColor(); if (bot && !lk && Math.random() < 0.75) { lk = LOOK_OPTS.map(function (o, n) { return n < 2 && Math.random() < 0.4 ? 0 : Math.floor(Math.random() * o[1].length); }); }
 if (lookOk(lk)) { LOOK[nc] = lk.slice(); } else { delete LOOK[nc]; lk = null; }
 H.players.push({ k: k, n: n, c: nc, s: 0, bot: !!bot, gain: 0, a: pick(freeA), lk: lk ? lk.slice() : null, lkN: 0 });
-H.lastJoin = Date.now(); SFX.play('join'); say(fill(pick(LINES.join), { n: n }), 'chill');
+H.lastJoin = Date.now(); SFX.play('join'); say(fill(pick(LINES.join), { n: n }), 'chill'); /* HILSE-PATCH */ try { elgReact('nod'); elgReact('look', 0.6); } catch (e) {}
 renderLobby(); pushState();
 if (!bot) { var np = H.players[H.players.length - 1], jt = h('div', 'jtoast'); jt.style.setProperty('--c', np.c); jt.appendChild(figEl(np.a, 'happy', 64, np.c)); var jx = h('span'); jx.appendChild(h('b', null, np.n)); jx.appendChild(document.createTextNode(' er med!')); jt.appendChild(jx); stage.appendChild(jt); setTimeout(function () { jt.remove(); }, 3200); }
 }
