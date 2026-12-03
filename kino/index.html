@@ -4548,7 +4548,7 @@ if (!LADY) { if (!head.userData.hearts) { var hsh = new THREE.Shape(); hsh.moveT
  var HA = head.userData.HA += ((mood === 'forelsket' ? 1 : 0) - head.userData.HA) * 0.07; head.userData.hearts.forEach(function (hm2, hi) { var hp = (t * 0.32 + hi / 7) % 1, hs = hi % 2 ? 1 : -1, hsz = HA * (0.26 + 0.06 * Math.sin(hi * 3.1)) * smooth(0, 0.18, hp) * (1 - smooth(0.7, 1, hp)) * (1 + 0.12 * Math.sin(t * 7 + hi)); hm2.visible = hsz > 0.004; hm2.position.set(hs * (1.25 + 0.4 * Math.sin(hi * 2.3)) + 0.18 * Math.sin(t * 1.8 + hi * 1.7), -0.2 + hp * 2.6, 0.9 + 0.3 * Math.cos(hi * 1.3)); hm2.rotation.set(0.15 * Math.sin(t + hi), 0.6 * Math.sin(t * 1.6 + hi), -hs * 0.25); hm2.scale.setScalar(hsz + 0.0001); }); }
 var gyT = (mood === 'sjokk' || mood === 'forelsket') ? GY - 0.4 : mood === 'sur' ? GY - 0.3 : GY + 0.04 * wig;
 var grT = (mood === 'sjokk' || mood === 'forelsket') ? 0.55 : mood === 'sur' ? 0.45 : 0.28;
-gyT -= 0.26 * peek; grT += 0.3 * peek; /* ANIM4-PATCH */ var gpk = Math.max(hum || 0, bd || 0, proud || 0); gyT -= 0.24 * gpk; grT += 0.28 * gpk; /* BLIKK-PATCH */ if (mood === 'lur') { gyT -= 0.28; grT += 0.3; } else if (mood === 'lei') { gyT -= 0.3; grT += 0.3; } /* JUBEL-PATCH */ if (mood === 'jubel' && !LADY) { gyT = GY + 1.15; grT = -0.55; } if (mood === 'tenke') { gyT -= 0.12; grT += 0.12; }
+gyT -= 0.26 * peek; grT += 0.3 * peek; /* ANIM4-PATCH */ var gpk = Math.max(hum || 0, bd || 0, proud || 0); gyT -= 0.24 * gpk; grT += 0.28 * gpk; /* BLIKK-PATCH */ if (mood === 'lur') { gyT -= 0.28; grT += 0.3; } else if (mood === 'lei') { gyT -= 0.3; grT += 0.3; } /* JUBEL-PATCH JUBELFIX */ if (mood === 'jubel' && !LADY && !(state.full && (state.walk || 0) > 0.05)) { gyT = GY + 1.15; grT = -0.55; } if (mood === 'tenke') { gyT -= 0.12; grT += 0.12; }
 // smooth crossfade between expressions: when the mood changes, blend from the last pose over ~0.4 s
 var cur = { lid: opts.wink ? opts.lid : opts.lid, squint: opts.squint || 0, look: opts.look, lookY: opts.lookY != null ? opts.lookY : 0.2, browL: opts.browL, browR: opts.browR,
 tiltL: opts.tilt != null ? opts.tilt : -0.2 + opts.browL * 0.5, tiltR: opts.tilt != null ? opts.tilt : -0.2 + opts.browR * 0.5,
@@ -4618,7 +4618,7 @@ var flick = (c > 2.4 && c < 2.7) ? Math.sin((c - 2.4) / 0.3 * Math.PI * 2) : 0;
 ears[1].g.rotation.x = 0.2 + 0.35 * flick;
 nostrils.forEach(function (n) { var sf = 1 + 0.45 * (head.userData.sniff || 0); n.scale.set(0.09 * (1 + 0.25 * mouthOpen) * sf, 0.16 * (1 + 0.15 * mouthOpen) * sf, 0.05); });
 bellPivot.rotation.z = 0.1 * Math.sin(t * Math.PI * 2 / per + 1.9) - rig.rotation.z * 1.5; bellPivot.rotation.x = 0.06 * Math.sin(t * 2.3) + 0.2 * nod + (mood === 'ler' ? 0.12 * Math.sin(t * 15) : 0);
-pullPivot.rotation.z = 0.25 * Math.sin(t * Math.PI * 2 / per + 0.9) - rig.rotation.z * 2; medal.rotation.z = 0.06 * Math.sin(t * Math.PI * 2 / per + 1.2);
+pullPivot.rotation.z = 0.25 * Math.sin(t * Math.PI * 2 / per + 0.9) - rig.rotation.z * 2; medal.rotation.z = 0.06 * Math.sin(t * Math.PI * 2 / per + 1.2); /* KJEDE-PATCH */ var MSd = medal.userData; if (MSd.a == null) { MSd.a = 0; MSd.v = 0; MSd.b = 0; MSd.w = 0; MSd.py = body.position.y; MSd.ph = head.rotation.x; } var mdy = body.position.y - MSd.py, mdh = head.rotation.x - MSd.ph; MSd.py = body.position.y; MSd.ph = head.rotation.x; if (Math.abs(mdy) > 0.3) { mdy = 0; } MSd.v += -0.1 * MSd.a - 0.07 * MSd.v - 2.2 * mdy - 0.25 * mdh; MSd.a = Math.max(-0.7, Math.min(0.7, MSd.a + MSd.v)); MSd.w += -0.08 * MSd.b - 0.06 * MSd.w + 0.6 * mdy * Math.sin(t * 3.1); MSd.b = Math.max(-0.5, Math.min(0.5, MSd.b + MSd.w)); medal.rotation.x = -0.3 + MSd.a; medal.rotation.z += MSd.b; disc.rotation.y = 0.6 * MSd.b;
 if (kon) {
 var km = state.kon && !LADY && it < 0 ? state.kon : null; kon.group.visible = !!km && (km !== 'hand' || ptSm > 0.7);
 if (km) {
@@ -9322,7 +9322,7 @@ async function curtain(label, sub) { var c = $('curtain'); c.querySelector('b').
 function curtainOpen() { kinoWinnerOut(); var c = $('curtain'); c.classList.remove('lab'); c.classList.remove('shut'); SFX.play('whoosh'); }
 async function finalRound() {
 H.round = 3; info('Siste stikk · rom ' + H.code);
-await curtain('Finalen', 'Siste stikk'); later(500, curtainOpen);
+if (!kinoOk()) { await curtain('Finalen', 'Siste stikk'); later(500, curtainOpen); }
 if (kinoOk()) { await kinoFinale('Siste stikk', 'Alle svarer på det samme'); } await titleCard('Siste stikk', 'Alle svarer på det samme', LINES.fin);
 var q = freshTake(FINALS, 1, 'fin')[0];
 H.fin = { id: 'f' + Math.random().toString(36).slice(2, 6), t: q[0], pool: q[1], ans: {}, votes: {}, order: [] };
@@ -11561,8 +11561,29 @@ async function kinoRound() {
   later(450, function () { try { SFX.play('thud'); } catch (e) {} });
   later(800, function () { try { SFX.play('ding'); SFX.play('coin'); } catch (e) {} if (typeof twHit === 'function' && w.isConnected) { twHit(w, 420, 260, [best.c || '#FFD166', '#FFD166', '#F6F1E7']); } });
   try { await wait(2300); w.classList.add('out'); await wait(350); } finally { setTimeout(function () { if (w.parentNode) { w.remove(); } }, 600); }
+  await kinoLeadChange();
 }
 window.kinoRound = kinoRound;
+
+// ---- Ny leder: kronen flyr fra den gamle lederen til den nye ----
+function kqTop(f) { var best = null, tie = false; H.players.forEach(function (p) { var v = f(p); if (!best || v > best.v) { best = { p: p, v: v }; tie = false; } else if (v === best.v) { tie = true; } }); return best && !tie ? best : null; }
+async function kinoLeadChange() {
+  var was = kqTop(function (p) { return (p.s || 0) - (p.gain || 0); }), now = kqTop(function (p) { return p.s || 0; });
+  if (!was || !now || was.p === now.p || was.v <= 0) { return; }
+  var o = was.p, n = now.p;
+  var w = kqWrap('kqlc', 'kqlc'); w.style.setProperty('--pc', n.c || '#FFD166');
+  for (var i = 0; i < 9; i++) { kqE(w, 'kqrray', null, 'transform:rotate(' + (i * 40) + 'deg)'); }
+  var fo = kqE(w, 'kqlcf old'); fo.appendChild(figEl(o.a, 'idle', 260, o.c)); kqE(fo, 'kqlcn', o.n);
+  var fn = kqE(w, 'kqlcf new'); fn.appendChild(figEl(n.a, 'idle', 260, n.c)); kqE(fn, 'kqlcn', n.n);
+  var cr = kqE(w, 'kqlccrown', '👑'); var ar = kqE(w, 'kqlcarrow', '➜');
+  var tx = kqE(w, 'kqlctx'); var b = kqE(tx, 'kqlcb'); kqLetters(b, 'Ny leder!', 0, 0.05); kqE(tx, 'kqlcs', n.n + ' tar over toppen');
+  kqE(w, 'kqvig'); kqE(w, 'kqbar t'); kqE(w, 'kqbar b');
+  void w.offsetWidth; w.classList.add('go'); try { SFX.play('whoosh'); } catch (e) {}
+  later(700, function () { if (!w.isConnected) { return; } w.classList.add('fly'); try { SFX.play('dvriser'); } catch (e) {} });
+  later(1450, function () { if (!w.isConnected) { return; } w.classList.add('tit'); try { SFX.play('thud'); SFX.play('sting'); SFX.play('fanfare'); } catch (e) {} if (typeof twHit === 'function') { twHit(w, 880, 260, [n.c || '#FFD166', '#FFD166', '#F6F1E7']); } });
+  try { await wait(3000); w.classList.add('out'); await wait(350); } finally { setTimeout(function () { if (w.parentNode) { w.remove(); } }, 600); }
+}
+window.kinoLeadChange = kinoLeadChange;
 
 // ---- Finale: lyspærer tennes én etter én, flammer langs scenekanten, og SISTE RUNDE smeller inn ----
 async function kinoFinale(label, sub) {
@@ -11707,6 +11728,7 @@ function kqMenu() {
     ['Filmnedtelling', 'Før første trailer', 2, function () { return kinoLeader(); }],
     ['Og vinneren er …', 'Lyskasteren leter', 7, kqDemo(function () { return kinoWinner().then(function () { return wait(900); }).then(kinoWinnerOut); })],
     ['Rundens elg', 'Før poengtavla', 3, kqDemo(function () { return kinoRound(); })],
+    ['Ny leder!', 'Kronen bytter hode', 4, kqDemo(function (ps) { ps.forEach(function (p) { p.gain = 0; }); ps[0].s = 500; ps[1].s = 450; ps[1].gain = 200; return kinoLeadChange(); })],
     ['Siste runde', 'Finale', 4, function () { return kinoFinale('Siste runde', 'Dobbel poeng!'); }],
     ['Trommevirvel', 'Avsløring', 2, function () { kinoDrum(1600, '#FFD166'); return wait(1900); }],
     ['Startlys', 'Elgreflekser', 3, function () { return kinoLights(); }],
@@ -13060,4 +13082,29 @@ body.srcineOn #fsBtn{opacity:0;pointer-events:none;transition:opacity .4s}
 .kqap.tit .kqapb span{animation:kqAn .35s cubic-bezier(.2,1.5,.4,1) forwards}
 .kqap.tit .kqaplens{transform:translate(1400px,-300px)!important;transition-duration:.6s}
 @media (prefers-reduced-motion:reduce){.kq.kqap{display:none}}
+/* ---- Ny leder ---- */
+.kq.kqlc{background:radial-gradient(ellipse 60% 70% at 50% 55%,#2a1f45 0%,#0d0918 65%,#07060d 100%)}
+.kqlc .kqrray{left:940px;top:430px;width:1600px;height:110px;margin:-55px 0 0 -800px;background:linear-gradient(90deg,transparent,rgba(255,209,102,.12),transparent);opacity:0;transition:opacity .4s}
+.kqlc.tit .kqrray{opacity:1}
+.kqlc .kqlcf{top:300px;width:300px;height:330px;display:flex;flex-direction:column;align-items:center;transition:transform .5s cubic-bezier(.2,1.4,.4,1),opacity .4s}
+.kqlc .kqlcf>*{position:relative!important}
+.kqlc .kqlcf.old{left:190px;transform:translateX(-500px)}.kqlc .kqlcf.new{left:790px;transform:translateX(500px)}
+.kqlc.go .kqlcf{transform:none}
+.kqlc.fly .kqlcf.old{opacity:.45;transform:translateY(20px) scale(.92)}
+.kqlc.tit .kqlcf.new{animation:kqLcHop .5s cubic-bezier(.2,1.6,.4,1)}
+@keyframes kqLcHop{0%{transform:none}40%{transform:translateY(-50px) scale(1.06)}100%{transform:none}}
+.kqlc .kqlcn{margin-top:4px;font:800 28px var(--display);color:#F6F1E7;white-space:nowrap}
+.kqlc .kqlccrown{left:300px;top:240px;font-size:90px;line-height:1;transform:translate(0,0) rotate(-10deg);opacity:0;transition:transform .75s cubic-bezier(.45,0,.3,1),opacity .3s}
+.kqlc.go .kqlccrown{opacity:1}
+.kqlc.fly .kqlccrown{transform:translate(600px,-150px) rotate(200deg) scale(1.3)}
+.kqlc.tit .kqlccrown{transform:translate(600px,0) rotate(370deg);transition:transform .35s cubic-bezier(.6,0,.4,1.6)}
+.kqlc .kqlcarrow{left:560px;top:420px;width:160px;text-align:center;font:800 90px/1 var(--display);color:var(--pc);opacity:0;transform:translateX(-40px);transition:opacity .3s .5s,transform .5s .5s}
+.kqlc.go .kqlcarrow{opacity:.8;transform:none}
+.kqlc .kqlctx{left:0;right:0;top:96px;text-align:center;z-index:6}
+.kqlc .kqlcb{position:relative!important;font:800 96px/1 var(--display);color:#FFD166;text-transform:uppercase;white-space:nowrap;text-shadow:0 6px 0 rgba(0,0,0,.5)}
+.kqlc .kqlcb span{display:inline-block;opacity:0;transform:translateY(-40px) scale(1.5)}
+.kqlc.tit .kqlcb span{animation:kqAn .35s cubic-bezier(.2,1.5,.4,1) forwards}
+.kqlc .kqlcs{position:relative!important;margin-top:6px;font:700 24px var(--display);color:#F6F1E7;opacity:0;transition:opacity .4s .3s}
+.kqlc.tit .kqlcs{opacity:1}
+@media (prefers-reduced-motion:reduce){.kq.kqlc{display:none}}
 </style>
