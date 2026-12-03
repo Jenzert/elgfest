@@ -5393,8 +5393,9 @@ var POST = (function () {
 try {
 if (!R.capabilities.isWebGL2 || /[?#&]utenpost/.test(location.href)) { return null; }
 R.toneMapping = THREE.NoToneMapping; Object.keys(spots).forEach(function (k) { var m = spots[k].beam.material; m.fragmentShader = m.fragmentShader.replace('gl_FragColor = vec4(uC * a, 1.0);', 'gl_FragColor = vec4(pow(uC * a, vec3(2.2)) * 1.5, 1.0);'); m.needsUpdate = true; }); var sz = new THREE.Vector2(); R.getDrawingBufferSize(sz);
-var hdr = new THREE.WebGLRenderTarget(sz.x, sz.y, { type: THREE.HalfFloatType, samples: 4 });
-var lv = [2, 4, 8, 16].map(function (d) { var w = Math.max(8, Math.round(sz.x / d)), h = Math.max(8, Math.round(sz.y / d)); return { a: new THREE.WebGLRenderTarget(w, h, { type: THREE.HalfFloatType }), b: new THREE.WebGLRenderTarget(w, h, { type: THREE.HalfFloatType }), w: w, h: h }; });
+var dvLett = document.documentElement.classList.contains('lett') && !/full/.test(location.hash);
+var hdr = new THREE.WebGLRenderTarget(sz.x, sz.y, { type: THREE.HalfFloatType, samples: dvLett ? 0 : 4 });
+var lv = (dvLett ? [4, 8, 16, 32] : [2, 4, 8, 16]).map(function (d) { var w = Math.max(8, Math.round(sz.x / d)), h = Math.max(8, Math.round(sz.y / d)); return { a: new THREE.WebGLRenderTarget(w, h, { type: THREE.HalfFloatType }), b: new THREE.WebGLRenderTarget(w, h, { type: THREE.HalfFloatType }), w: w, h: h }; });
 var qc = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1), qs = new THREE.Scene(), quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2)); qs.add(quad); quad.frustumCulled = false;
 var VS = 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }';
 function M(fs, u) { return new THREE.ShaderMaterial({ uniforms: u, vertexShader: VS, fragmentShader: fs, depthTest: false, depthWrite: false, toneMapped: false }); }
