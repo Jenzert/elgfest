@@ -3184,7 +3184,28 @@ background:linear-gradient(90deg,transparent 172px,#FFD166 172px 232px,transpare
 
 <div id="tv" class="hide">
 <div id="stageWrap"><div id="stage" role="application" aria-label="Elgfest på TV-en">
-<div class="bg"><div class="grid"></div><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
+<div class="bg"><div class="grid"></div><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="kino"><b class="kb k1"></b><b class="kb k2"></b><b class="kb k3"></b><i class="kd" style="left:150px;top:420px;animation-delay:-1.0s;animation-duration:11.0s"></i><i class="kd" style="left:210px;top:300px;animation-delay:-4.0s;animation-duration:13.0s"></i><i class="kd" style="left:300px;top:500px;animation-delay:-7.0s;animation-duration:10.0s"></i><i class="kd" style="left:560px;top:260px;animation-delay:-2.0s;animation-duration:14.0s"></i><i class="kd" style="left:640px;top:430px;animation-delay:-9.0s;animation-duration:12.0s"></i><i class="kd" style="left:720px;top:340px;animation-delay:-5.0s;animation-duration:15.0s"></i><i class="kd" style="left:980px;top:300px;animation-delay:-3.0s;animation-duration:12.0s"></i><i class="kd" style="left:1050px;top:470px;animation-delay:-8.0s;animation-duration:11.0s"></i><i class="kd" style="left:1120px;top:380px;animation-delay:-6.0s;animation-duration:13.0s"></i><i class="kd" style="left:860px;top:520px;animation-delay:-10.0s;animation-duration:14.0s"></i></div></div><style id="kinoScene">
+.bg .kino{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity 1.2s ease}
+#stage:not(:has(#s-lobby.on)):not(:has(#s-title.on)) .bg .kino{opacity:1}
+.kino .kb{position:absolute;top:-40px;width:560px;height:820px;margin-left:-280px;transform-origin:50% 0;
+ background:linear-gradient(180deg,color-mix(in srgb,var(--gacc,#FFB547) 45%,#fff) 0%,color-mix(in srgb,var(--gacc,#FFB547) 60%,transparent) 30%,transparent 88%);
+ clip-path:polygon(46% 0,54% 0,100% 100%,0 100%);
+ -webkit-mask-image:linear-gradient(90deg,transparent 4%,#000 38%,#000 62%,transparent 96%);mask-image:linear-gradient(90deg,transparent 4%,#000 38%,#000 62%,transparent 96%);
+ opacity:.15;animation:kSway 11s ease-in-out infinite alternate;will-change:transform}
+.kino .k1{left:170px;--r:-22deg}
+.kino .k2{left:640px;--r:0deg;opacity:.1;animation-duration:14s;animation-delay:-5s}
+.kino .k3{left:1110px;--r:22deg;animation-delay:-8s}
+@keyframes kSway{from{transform:rotate(calc(var(--r) - 4deg))}to{transform:rotate(calc(var(--r) + 4deg))}}
+.kino:before{content:"";position:absolute;left:12%;right:12%;bottom:-150px;height:330px;
+ background:radial-gradient(ellipse 50% 50% at 50% 50%,color-mix(in srgb,var(--gacc,#FFB547) 34%,transparent),transparent 70%);opacity:.75}
+.kino:after{content:"";position:absolute;inset:0;
+ background:radial-gradient(ellipse 78% 74% at 50% 46%,transparent 52%,rgba(6,3,16,.62) 100%),linear-gradient(180deg,rgba(6,3,16,.45),transparent 16%,transparent 86%,rgba(6,3,16,.4))}
+.kino .kd{position:absolute;width:3px;height:3px;border-radius:50%;background:#FFF1D6;box-shadow:0 0 6px 1px rgba(255,225,170,.55);opacity:0;animation:kDust 12s linear infinite}
+@keyframes kDust{0%{transform:translate(0,0);opacity:0}15%{opacity:.7}80%{opacity:.5}100%{transform:translate(24px,-170px);opacity:0}}
+html.lett .kino .kd{display:none}
+html.lett .kino .kb{animation:none;transform:rotate(var(--r))}
+@media (prefers-reduced-motion:reduce){.kino .kb,.kino .kd{animation:none}}
+</style>
 <div class="logo">Elgfest</div><canvas id="julSnow" width="1280" height="720" aria-hidden="true"></canvas><div id="julLights" aria-hidden="true"></div>
 <div class="info" id="info"></div>
 <div id="mooseBox"><canvas id="moose" width="420" height="560" role="img" aria-label="Elgen, programlederen: frekk festelg med gevir, solbriller, gullkjede og strikket genser"></canvas></div>
@@ -12053,7 +12074,7 @@ async function kinoMeasure(ans, q) {
   var w = kqWrap('kqmeas', 'kqme');
   kqE(w, 'kqmegrid');
   var hd = kqE(w, 'kqmehd'); kqLetters(hd, 'Målfoto', 0.15, 0.05);
-  var nd = kqE(w, 'kqmend'); kqE(nd, 'kqmenv', estFmt(v)); kqE(nd, 'kqmenu', q[4] || '');
+  var nd = kqE(w, 'kqmend'); kqE(nd, 'kqmenv', estFmt(v)); var nu = kqE(nd, 'kqmenu', q[4] || ''); nu.style.setProperty('--um', (Math.max(60, estFmt(v).length * 15) + 14) + 'px');
   var lanes = [top[1], top[0]].map(function (k, i) {
     var p = P(k), d = dist(k), side = ans[k] < v ? -1 : 1, len = d0 === d1 && d === 0 ? 0 : Math.round(60 + (d / dmax) * 440);
     if (d === 0) { len = 0; }
@@ -12064,9 +12085,10 @@ async function kinoMeasure(ans, q) {
     for (var t = 20; t < len; t += 20) { kqE(tp, t % 100 ? 'kqmetk' : 'kqmetk big', null, (side < 0 ? 'right:' : 'left:') + t + 'px'); }
     var tag = kqE(ln, 'kqmetag', '0', 'left:' + (640 + side * (len / 2) - 90) + 'px');
     kqE(ln, 'kqmeguess', estFmt(ans[k]), 'left:' + (640 + side * (len + 52) - 70) + 'px');
-    return { k: k, d: d, ln: ln, tp: tp, tag: tag, fig: fig };
+    return { k: k, d: d, ln: ln, tp: tp, tag: tag, fig: fig, mid: 640 + side * (len / 2), side: side };
   });
   var stamp = kqE(w, 'kqmestamp ' + (nail ? 'nail' : tie ? 'tie' : 'win'), nail ? 'Blink!' : tie ? 'Dødt løp!' : 'Nærmest!');
+  stamp.style.left = (tie || nail ? 640 : lanes[1].side > 0 ? Math.max(lanes[1].mid, 885) : Math.min(lanes[1].mid, 395)) + 'px';
   kqE(w, 'kqvig'); kqE(w, 'kqbar t'); kqE(w, 'kqbar b');
   void w.offsetWidth; w.classList.add('go');
   try { SFX.play('whoosh'); } catch (e) {}
@@ -13737,7 +13759,7 @@ html.lett .srx.freeze .srxbg,html.lett .srx.freeze .srxhero{filter:none!importan
 .kqme .kqmend{left:634px;top:150px;width:12px;height:436px;border-radius:6px;background:linear-gradient(180deg,#FFD166,#E2453C);box-shadow:0 0 0 4px rgba(255,209,102,.18);transform:translateY(-640px);transition:transform .45s cubic-bezier(.3,1.5,.5,1);z-index:3}
 .kqme.go .kqmend{transform:none}
 .kqme .kqmenv{left:50%;top:-6px;width:300px;margin-left:-150px;text-align:center;font:900 52px/1 var(--display);color:#F6F1E7;white-space:nowrap;transform:translateY(-52px)}
-.kqme .kqmenu{left:50%;bottom:-34px;width:300px;margin-left:-150px;text-align:center;font:700 20px var(--display);color:rgba(246,241,231,.65);white-space:nowrap}
+.kqme .kqmenu{left:50%;top:-40px;margin-left:var(--um,130px);width:200px;text-align:left;font:700 22px var(--display);color:rgba(246,241,231,.7);white-space:nowrap}
 .kqme .kqmelane{left:0;right:0;height:160px;opacity:0;transition:opacity .25s}
 .kqme .kqmelane.on{opacity:1}
 .kqme .kqmelane.dim{opacity:.38;transition:opacity .3s}
