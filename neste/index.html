@@ -12128,14 +12128,14 @@ n.animate([{ transform: a.toString() }, { transform: 'matrix(1,0,0,1,0,0)' }], {
     var can = el.requestFullscreen || el.webkitRequestFullscreen;
     if (!can) { return; }
     var st = d.createElement('style');
-    st.textContent = '#fsBtn{position:fixed;bottom:14px;left:14px;z-index:2147483000;font:700 16px/1 system-ui,-apple-system,sans-serif;color:#1a1230;background:#FFB547;border:0;border-radius:999px;padding:12px 18px;box-shadow:0 4px 0 #b97a1c,0 8px 24px rgba(0,0,0,.4);cursor:pointer;opacity:.95;transition:opacity .4s}#fsBtn:hover{opacity:1}#fsBtn.idle{opacity:.35}#fsBtn.hide{display:none}';
+    st.textContent = '#fsBtn{position:fixed;bottom:14px;left:14px;z-index:2147483000;font:700 16px/1 system-ui,-apple-system,sans-serif;color:#1a1230;background:#FFB547;border:0;border-radius:999px;padding:12px 18px;box-shadow:0 4px 0 #b97a1c,0 8px 24px rgba(0,0,0,.4);cursor:pointer;opacity:.95;transition:opacity .4s}#fsBtn:hover{opacity:1}#fsBtn.idle{opacity:.35}#fsBtn.idle.spill{opacity:.12}#fsBtn.hide{display:none}';
     d.head.appendChild(st);
     var b = d.createElement('button'); b.id = 'fsBtn'; b.type = 'button'; b.textContent = '⛶ Fullskjerm';
     function isFs() { return !!(d.fullscreenElement || d.webkitFullscreenElement); }
     function upd() { b.classList.toggle('hide', isFs()); }
     b.addEventListener('click', function (e) { e.stopPropagation(); try { var p = (el.requestFullscreen || el.webkitRequestFullscreen).call(el); if (p && p.catch) { p.catch(function () {}); } } catch (x) {} });
     d.addEventListener('fullscreenchange', upd); d.addEventListener('webkitfullscreenchange', upd);
-    var t = 0; function wake() { b.classList.remove('idle'); clearTimeout(t); t = setTimeout(function () { b.classList.add('idle'); }, 6000); }
+    var t = 0; function spill() { try { var h = (window.__elg && window.__elg.H) || (typeof H !== 'undefined' ? H : null); return !!(h && h.phase && h.phase !== 'lobby'); } catch (x) { return false; } } /*FSDEMP*/ function wake() { b.classList.remove('idle'); var sp = spill(); b.classList.toggle('spill', sp); clearTimeout(t); t = setTimeout(function () { b.classList.toggle('spill', spill()); b.classList.add('idle'); }, sp ? 2500 : 6000); } setInterval(function () { if (b.classList.contains('idle')) { b.classList.toggle('spill', spill()); } }, 2000);
     d.addEventListener('pointermove', wake, { passive: true }); wake();
     function add() { d.body.appendChild(b); upd(); }
     if (d.body) { add(); } else { d.addEventListener('DOMContentLoaded', add); }
