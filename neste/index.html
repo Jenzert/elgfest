@@ -9991,9 +9991,9 @@ c.set(sn || gully ? 0xf4f6ff : (fbm(an * 20, yn * 10 + seed, 2) > 0.55 ? 0x4a507
 g.setAttribute('color', new T3.Float32BufferAttribute(col, 3)); g.computeVertexNormals();
 var m = new T3.Mesh(g, new T3.MeshStandardMaterial({ vertexColors: true, roughness: 0.92, flatShading: true })); m.position.set(px, hgt / 2 - 6, pz); m.rotation.y = seed; sc.add(m); return m;
 }
-[[-260, -420, 190, 230, 1.3, 0.5], [-60, -460, 220, 270, 2.7, 0.46], [170, -430, 200, 240, 4.1, 0.5], [400, -470, 230, 260, 5.9, 0.48], [-480, -440, 220, 210, 6.6, 0.52],
-[-150, -260, 110, 120, 7.3, 0.55], [60, -240, 95, 105, 8.8, 0.58], [260, -280, 120, 135, 9.4, 0.55], [-330, -250, 100, 95, 10.2, 0.6], [470, -260, 110, 110, 11.7, 0.58],
-[-90, -140, 55, 42, 12.5, 0.7], [110, -150, 60, 50, 13.1, 0.66], [-230, -130, 50, 38, 14.8, 0.72], [260, -140, 55, 44, 15.3, 0.7]].forEach(function (q) { peak(q[0], q[1], q[2], q[3], q[4], q[5]); });
+[[-480, -430, 230, 250, 1.3, 0.5], [-190, -470, 230, 290, 2.7, 0.46], [360, -450, 220, 270, 4.1, 0.5], [620, -470, 240, 250, 5.9, 0.48], [-760, -460, 240, 230, 6.6, 0.52],
+[-170, -250, 105, 115, 7.3, 0.55], [-360, -270, 110, 120, 8.8, 0.58], [290, -270, 115, 130, 9.4, 0.55], [-560, -250, 110, 100, 10.2, 0.6], [520, -260, 110, 110, 11.7, 0.58],
+[-110, -140, 55, 42, 12.5, 0.7], [150, -150, 60, 50, 13.1, 0.66], [-250, -130, 50, 38, 14.8, 0.72], [300, -140, 55, 44, 15.3, 0.7]].forEach(function (q) { peak(q[0], q[1], q[2], q[3], q[4], q[5]); });
 // hytte
 var hut = new T3.Group(); hut.position.set(-7.5, 0, -11); hut.rotation.y = 0.5; sc.add(hut);
 var wood = new T3.MeshStandardMaterial({ color: 0x6b3424, roughness: 0.8 }), dark = new T3.MeshStandardMaterial({ color: 0x2a1c22, roughness: 0.9 });
@@ -10106,8 +10106,8 @@ function render(t) {
 var dawn = ss(4.6, 6.2, t), day = ss(6.0, 9.0, t), boom = t >= 6.0, bt = t - 6.0;
 // himmel og lys
 skyU.uTop.value.copy(mix3(0x02040f, 0x1d2a66, 0x2f6fc6, dawn, day)); skyU.uHor.value.copy(mix3(0x141a3f, 0xff8a3a, 0xffcf8a, dawn, day)); skyU.uBot.value.copy(mix3(0x0a0c1c, 0x40284a, 0x7a6a8a, dawn, day));
-var el = lerp(-0.05, 0.16, ss(4.7, 8.5, t)); sunPos.set(0.18, el, -1).normalize(); skyU.uSun.value.copy(sunPos); skyU.uSunC.value.set(0xffb060).lerp(c3.set(0xfff0c0), day); skyU.uSunA.value = ss(4.5, 6.0, t) * (1 + 0.6 * day);
-sc.fog.color.copy(mix3(0x141a3f, 0xc86a4a, 0xf0c8a0, dawn, day)); sc.fog.near = lerp(30, 60, day); sc.fog.far = lerp(300, 650, day);
+var el = lerp(-0.03, 0.3, ss(4.8, 8.6, t)); sunPos.set(0.18, el, -1).normalize(); skyU.uSun.value.copy(sunPos); skyU.uSunC.value.set(0xffb060).lerp(c3.set(0xfff0c0), day); skyU.uSunA.value = ss(4.5, 6.0, t) * (1 + 0.6 * day);
+sc.fog.color.copy(mix3(0x141a3f, 0xc86a4a, 0xf0c8a0, dawn, day)); sc.fog.near = lerp(60, 120, day); sc.fog.far = lerp(1000, 1500, day);
 starM.opacity = 1 - ss(4.8, 6.4, t);
 sunSpr.position.copy(sunPos).multiplyScalar(800); sunSpr.material.opacity = ss(4.9, 6.0, t); sunSpr.scale.setScalar(lerp(260, 200, day));
 sun.position.copy(sunPos).multiplyScalar(60); sun.target.position.set(0, 0, 0); sun.intensity = ss(4.9, 6.5, t) * lerp(2.2, 2.8, day); sun.color.set(0xff9a4a).lerp(c3.set(0xfff0d0), day);
