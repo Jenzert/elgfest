@@ -11301,7 +11301,7 @@ var se = SRK_SEAL[r] || SRK_SEAL.elg, sl = h('div', 'kseal ' + se[1]); sl.innerH
 var q = stagePos(big); burst(q.x + q.w / 2, q.y + q.h / 2, 36, o.team === 'ulv' ? ['#FF6B5A', '#F6F1E7', '#FFD166'] : o.team === 'lemen' ? ['#FFD166', '#F6F1E7', '#B9A7FF'] : ['#9BE15D', '#F6F1E7', '#FFD166'], 260);
 say(fill(RAAD_LINES.reveal[r], { n: p.n }), r === 'elg' ? 'lei' : 'ler');
 if (r === 'lemen' && typeof confetti === 'function') { confetti(); }
-await srW(3600);
+await srW(1000); await srkDive(big, r, o, p.n); await srW(1500);
 }
 // TV: «Sannheten» – alle kort som ikke er snudd, flyr inn på rad og snus ett for ett
 async function srkTruth(R) {
@@ -11326,6 +11326,23 @@ await wait(r === 'ulv' ? 650 : 430);
 await wait(2200);
 ks.forEach(function (k) { R.cards[k].classList.remove('hid'); R.cards[k].classList.add('flip'); });
 ov.classList.remove('on'); await wait(550); ov.remove();
+}
+
+// TV: kameraet dykker inn i kortets bilde – scenen fyller skjermen et øyeblikk
+async function srkDive(big, r, o, name) {
+if (window.__srkNoDive || typeof stage === 'undefined' || !stage) { return; }
+var win = big.querySelector('.srtf .kwin'); if (!win) { return; }
+var q = stagePos(win), z = h('div', 'kdive t-' + o.team + ' r-' + r);
+z.innerHTML = SRK.art(r, 1) + '<div class="kdvig"></div><div class="kdtx"><small>' + name + ' var</small><b>' + o.n + '</b><span>' + o.t + '</span></div>';
+stage.appendChild(z);
+var sx = q.w / 1280, sy = q.h / 720, from = 'translate(' + q.x + 'px,' + q.y + 'px) scale(' + sx.toFixed(4) + ',' + sy.toFixed(4) + ')';
+SFX.play('whoosh');
+var a = z.animate([{ transform: from, borderRadius: '40%', opacity: 0.6 }, { transform: 'translate(0,0) scale(1)', borderRadius: '0%', opacity: 1 }], { duration: T(650), easing: 'cubic-bezier(.6,0,.2,1)', fill: 'forwards' });
+await srW(700); z.classList.add('on'); if (r === 'ulv') { SFX.play('rattle'); } else { SFX.play('ding'); }
+await srW(1900);
+z.classList.remove('on');
+z.animate([{ transform: 'translate(0,0) scale(1)', opacity: 1 }, { transform: from, opacity: 0 }], { duration: T(550), easing: 'cubic-bezier(.6,0,.4,1)', fill: 'forwards' });
+await srW(560); z.remove();
 }
 
 // KORT-JS-SLUTT
@@ -14518,7 +14535,7 @@ elg: 'M22 98C20 92 24 86 30 82C38 76 48 70 58 66C62 64 66 64 68 66L74 60L74 68C8
 };
 // pelsdotter som stikker ut av silhuetten (tegnes med samme lyskant)
 var FUR = {
-ulv: 'M97 58L91 61L95 55L88 56L95 50L90 48L99 44ZM121 54L128 56L123 60L131 64L124 67L132 72L125 75L130 80L121 82ZM33 131L25 128L32 128L28 123L37 127ZM70 95L64 97L69 92L64 90L72 88Z',
+ulv: 'M121 54L128 56L123 60L131 64L124 67L132 72L125 75L130 80L121 82ZM33 131L25 128L32 128L28 123L37 127Z',
 bjorn: 'M86 61L88 56.5L91 60L94 55.5L97 59.5L101 55.5L103 59L107 56L109 60ZM94 119L96 123L99 119.5L102 124L105 120L109 124L112 120L116 123L118 119.5ZM167 86L171 87.5L167 90L171 93L166 94Z',
 elg: 'M60 108L56 121L61 115L62 125L65 114ZM88 57L91 50L95 55L99 48L102 54L106 49L109 56Z',
 ravn: 'M83 76L77 80L81 74L76 73L82 71Z',
@@ -14542,9 +14559,9 @@ bjorn: { s0: '#0c0603', s1: '#4a2a10', s2: '#c27a2c', moon: ['#fff3d0', '#ffc46a
 lemen: { s0: '#2a1240', s1: '#c4572a', s2: '#ffc65a', moon: ['#fffbe0', '#ffe27a', '#ffae3a'], mx: 150, my: 120, mr: 30, rim: '#ffe7a0', far: '#7a3a2a', mid: '#3a1a14', gnd: '#1c0c08', fog: '#ffd27a' },
 elg: { s0: '#020a10', s1: '#0b2a2a', s2: '#1f5a4a', moon: ['#f4fff6', '#cfeeda', '#86b9a0'], mx: 160, my: 34, mr: 13, rim: '#b6ffd2', far: '#0e2a24', mid: '#071612', gnd: '#030a08', fog: '#9bffcf' }
 };
-function art(role) {
-var t = TH[role] || TH.elg, u = 'k' + (++uid), an = AN[role] || AN.elg, s = '';
-s += '<svg class="kart" viewBox="0 0 200 170" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>' +
+function art(role, wide) {
+var t = TH[role] || TH.elg, u = 'k' + (++uid), an = AN[role] || AN.elg, s = '', X0 = wide ? -51 : 0, XW = wide ? 302 : 200, XS = XW / 200;
+s += '<svg class="kart" viewBox="' + X0 + ' 0 ' + XW + ' 170" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>' +
 '<linearGradient id="' + u + 's" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + t.s0 + '"/><stop offset=".62" stop-color="' + t.s1 + '"/><stop offset="1" stop-color="' + t.s2 + '"/></linearGradient>' +
 '<radialGradient id="' + u + 'm" cx=".4" cy=".38" r=".7"><stop offset="0" stop-color="' + t.moon[0] + '"/><stop offset=".55" stop-color="' + t.moon[1] + '"/><stop offset="1" stop-color="' + t.moon[2] + '"/></radialGradient>' +
 '<radialGradient id="' + u + 'g"><stop offset="0" stop-color="' + t.moon[1] + '" stop-opacity=".55"/><stop offset=".45" stop-color="' + t.moon[2] + '" stop-opacity=".18"/><stop offset="1" stop-color="' + t.moon[2] + '" stop-opacity="0"/></radialGradient>' +
@@ -14552,29 +14569,29 @@ s += '<svg class="kart" viewBox="0 0 200 170" preserveAspectRatio="xMidYMid slic
 '<linearGradient id="' + u + 'b" x1="' + (t.mx > 100 ? 1 : 0) + '" y1="0" x2="' + (t.mx > 100 ? 0 : 1) + '" y2="1"><stop offset="0" stop-color="' + t.mid + '"/><stop offset=".6" stop-color="' + t.gnd + '"/></linearGradient>' +
 '<linearGradient id="' + u + 'r" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + t.moon[1] + '" stop-opacity=".16"/><stop offset="1" stop-color="' + t.moon[1] + '" stop-opacity="0"/></linearGradient>' +
 '<linearGradient id="' + u + 'w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + t.s2 + '" stop-opacity=".55"/><stop offset="1" stop-color="' + t.s0 + '"/></linearGradient>' +
-'<clipPath id="' + u + 'c"><rect y="146" width="200" height="30"/></clipPath>' +
+'<clipPath id="' + u + 'c"><rect x="' + X0 + '" y="146" width="' + XW + '" height="30"/></clipPath>' +
 (role === 'elg' ? '<linearGradient id="' + u + 'a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7affc4" stop-opacity="0"/><stop offset=".55" stop-color="#4dffa8" stop-opacity=".55"/><stop offset="1" stop-color="#2ad1ff" stop-opacity="0"/></linearGradient>' : '') +
-'</defs><rect width="200" height="170" fill="url(#' + u + 's)"/>' + stars(role.length * 977 + 3, role === 'lemen' ? 14 : 46, role === 'lemen' ? 60 : 110);
-if (role === 'elg') { s += '<g class="kAur" fill="url(#' + u + 'a)"><path d="M-10 70C30 30 60 60 100 30S170 20 210 40V90C170 70 140 90 100 70S30 100 -10 110Z" opacity=".9"/><path d="M-10 40C40 10 80 40 120 14S180 0 210 10V44C170 30 140 52 110 40S40 60 -10 76Z" opacity=".55"/></g>'; }
+'</defs><rect x="' + X0 + '" width="' + XW + '" height="170" fill="url(#' + u + 's)"/>' + '<g transform="translate(' + X0 + ' 0) scale(' + XS + ' 1)">' + stars(role.length * 977 + 3, role === 'lemen' ? 14 : 46, role === 'lemen' ? 60 : 110) + '</g>';
+if (role === 'elg') { s += '<g transform="translate(' + X0 + ' 0) scale(' + XS + ' 1)"><g class="kAur" fill="url(#' + u + 'a)"><path d="M-10 70C30 30 60 60 100 30S170 20 210 40V90C170 70 140 90 100 70S30 100 -10 110Z" opacity=".9"/><path d="M-10 40C40 10 80 40 120 14S180 0 210 10V44C170 30 140 52 110 40S40 60 -10 76Z" opacity=".55"/></g></g>'; }
 s += '<circle cx="' + t.mx + '" cy="' + t.my + '" r="' + t.mr * 2.6 + '" fill="url(#' + u + 'g)"/><circle cx="' + t.mx + '" cy="' + t.my + '" r="' + t.mr + '" fill="url(#' + u + 'm)"/>';
 if (role !== 'lemen') { s += '<g fill="' + t.moon[2] + '" opacity=".28"><circle cx="' + (t.mx - t.mr * 0.3) + '" cy="' + (t.my - t.mr * 0.2) + '" r="' + t.mr * 0.18 + '"/><circle cx="' + (t.mx + t.mr * 0.3) + '" cy="' + (t.my + t.mr * 0.25) + '" r="' + t.mr * 0.12 + '"/><circle cx="' + (t.mx + t.mr * 0.05) + '" cy="' + (t.my + t.mr * 0.5) + '" r="' + t.mr * 0.08 + '"/></g>'; }
 else { s += '<g stroke="' + t.moon[1] + '" stroke-width="1.4" opacity=".5">' + [0, 1, 2, 3, 4, 5, 6, 7, 8].map(function (i) { var a = Math.PI + i * Math.PI / 8, r1 = t.mr * 1.25, r2 = t.mr * 2.1; return '<line x1="' + (t.mx + Math.cos(a) * r1).toFixed(1) + '" y1="' + (t.my + Math.sin(a) * r1).toFixed(1) + '" x2="' + (t.mx + Math.cos(a) * r2).toFixed(1) + '" y2="' + (t.my + Math.sin(a) * r2).toFixed(1) + '"/>'; }).join('') + '</g>'; }
 if (role !== 'lemen') { s += '<g fill="url(#' + u + 'r)" class="kRay">' + [-1, 0, 1].map(function (i) { var a = (t.mx > 100 ? 2.2 : 0.95) + i * 0.16, x2 = t.mx + Math.cos(a) * 260, y2 = t.my + Math.sin(a) * 260, b = a + 0.05; return '<path d="M' + t.mx + ' ' + t.my + 'L' + x2.toFixed(0) + ' ' + y2.toFixed(0) + 'L' + (t.mx + Math.cos(b) * 260).toFixed(0) + ' ' + (t.my + Math.sin(b) * 260).toFixed(0) + 'Z"/>'; }).join('') + '</g>'; }
 // lag på lag med skog
-s += '<path d="' + forest(role.length * 31 + 7, 132, 16, 26, 44, 0.5, -10, 210) + '" fill="' + t.far + '" opacity=".85"/>';
-s += '<rect y="118" width="200" height="40" fill="url(#' + u + 'f)"/>';
-if (role === 'lemen') { s += '<path d="' + forest(91, 150, 9, 34, 56, 0.5, 70, 215) + '" fill="' + t.mid + '"/><path d="M-5 104L40 98L62 106L70 172H-5Z" fill="' + t.gnd + '"/><path d="M-5 104L40 98L62 106" fill="none" stroke="' + t.rim + '" stroke-width="1" opacity=".6"/>'; }
-else if (role === 'ravn') { s += '<path d="' + forest(17, 160, 10, 40, 60, 0.48, -10, 210) + '" fill="' + t.mid + '"/><path d="M20 122C70 117 130 124 196 118L198 125C130 131 70 125 22 128Z" fill="' + t.gnd + '"/><path d="M150 121L170 104L172 106L156 121ZM60 124L52 134L55 135L64 125Z" fill="' + t.gnd + '"/>'; }
-else if (role === 'elg') { s += '<path d="' + forest(23, 146, 9, 40, 62, 0.46, -20, 220) + '" fill="' + t.mid + '"/><rect y="146" width="200" height="30" fill="url(#' + u + 'w)"/>' +
-'<g clip-path="url(#' + u + 'c)" opacity=".3"><path d="' + an + '" fill="' + t.gnd + '" transform="translate(0 292) scale(1 -1)"/><path d="' + forest(23, 146, 9, 40, 62, 0.46, -20, 220) + '" fill="' + t.mid + '" transform="translate(0 292) scale(1 -1)"/></g>' +
+s += '<path d="' + forest(role.length * 31 + 7, 132, Math.round(16 * XS), 26, 44, 0.5, X0 - 10, X0 + XW + 10) + '" fill="' + t.far + '" opacity=".85"/>';
+s += '<rect x="' + X0 + '" y="118" width="' + XW + '" height="40" fill="url(#' + u + 'f)"/>';
+if (role === 'lemen') { s += '<path d="' + forest(91, 150, Math.round(9 * XS), 34, 56, 0.5, 70, X0 + XW + 15) + '" fill="' + t.mid + '"/><path d="M' + (X0 - 5) + ' 104L40 98L62 106L70 172H' + (X0 - 5) + 'Z" fill="' + t.gnd + '"/><path d="M-5 104L40 98L62 106" fill="none" stroke="' + t.rim + '" stroke-width="1" opacity=".6"/>'; }
+else if (role === 'ravn') { s += '<path d="' + forest(17, 160, Math.round(10 * XS), 40, 60, 0.48, X0 - 10, X0 + XW + 10) + '" fill="' + t.mid + '"/><path d="M20 122C70 117 130 124 196 118L198 125C130 131 70 125 22 128Z" fill="' + t.gnd + '"/><path d="M150 121L170 104L172 106L156 121ZM60 124L52 134L55 135L64 125Z" fill="' + t.gnd + '"/>'; }
+else if (role === 'elg') { s += '<path d="' + forest(23, 146, Math.round(9 * XS), 40, 62, 0.46, X0 - 20, X0 + XW + 20) + '" fill="' + t.mid + '"/><rect x="' + X0 + '" y="146" width="' + XW + '" height="30" fill="url(#' + u + 'w)"/>' +
+'<g clip-path="url(#' + u + 'c)" opacity=".3"><path d="' + an + '" fill="' + t.gnd + '" transform="translate(0 292) scale(1 -1)"/><path d="' + forest(23, 146, Math.round(9 * XS), 40, 62, 0.46, X0 - 20, X0 + XW + 20) + '" fill="' + t.mid + '" transform="translate(0 292) scale(1 -1)"/></g>' +
 '<g stroke="' + t.rim + '" stroke-linecap="round" opacity=".45" class="kRip"><path d="M30 150H62M96 152H120M140 149H176M50 157H80M118 160H150M20 165H40M160 164H188" stroke-width=".7"/></g>' +
 '<path d="M0 146C4 136 6 132 8 128L9 146M12 146C14 138 16 136 18 130L17 146M186 146C188 138 190 134 193 130L192 146M195 146C196 140 198 138 200 134V146Z" fill="' + t.gnd + '"/>'; }
-else { s += '<path d="' + forest(role.length * 13 + 5, 160, 8, 46, 70, 0.46, -20, 220) + '" fill="' + t.mid + '"/><path d="M-5 146C40 141 80 144 120 142S180 140 205 144V172H-5Z" fill="' + t.gnd + '"/><path d="' + grass(role.length * 7, 145, -2, 202) + '" fill="' + t.gnd + '"/>'; }
+else { s += '<path d="' + forest(role.length * 13 + 5, 160, Math.round(8 * XS), 46, 70, 0.46, X0 - 20, X0 + XW + 20) + '" fill="' + t.mid + '"/><rect x="' + X0 + '" y="144" width="' + XW + '" height="30" fill="' + t.gnd + '"/><path d="M-5 146C40 141 80 144 120 142S180 140 205 144V172H-5Z" fill="' + t.gnd + '"/><path d="' + grass(role.length * 7, 145, X0 - 2, X0 + XW + 2) + '" fill="' + t.gnd + '"/>'; }
 // dyret: lys kant mot månen + mørk silhuett
 var fur = FUR[role] || '', ln = LINES[role] || '';
 s += '<g class="kAn"><path d="' + an + '" fill="none" stroke="' + t.rim + '" stroke-width="5" stroke-linejoin="round" opacity=".16"/><path d="' + an + '" fill="none" stroke="' + t.rim + '" stroke-width="1.5" stroke-linejoin="round"/>' + (an + fur).split(/(?=M)/).map(function (p) { return '<path d="' + p + '" fill="url(#' + u + 'b)"/>'; }).join('') + (ln ? '<path d="' + ln + '" fill="none" stroke="' + t.rim + '" stroke-width=".6" stroke-linecap="round" opacity=".22"/>' : '') + (EYE[role] || '') + '</g>';
 if (role === 'lemen') { s += '<g stroke="' + t.rim + '" stroke-width="1.6" stroke-linecap="round" opacity=".7"><line x1="64" y1="78" x2="44" y2="82"/><line x1="66" y1="88" x2="40" y2="94"/><line x1="70" y1="70" x2="54" y2="70"/></g>'; }
-s += '<rect y="128" width="200" height="42" fill="url(#' + u + 'f)" class="kFog"/></svg>';
+s += '<rect x="' + X0 + '" y="128" width="' + XW + '" height="42" fill="url(#' + u + 'f)" class="kFog"/></svg>';
 return s;
 }
 var NUM = { ulv: 'I', ravn: 'II', bjorn: 'III', lemen: 'IV', elg: 'V' };
@@ -14842,6 +14859,17 @@ html.lett #s-raad.srnight .srtc.kt .kback{animation:none}
 .kemb{position:absolute;left:50%;bottom:10%;width:5px;height:5px;margin-left:-2px;border-radius:50%;background:var(--kc);box-shadow:0 0 8px 2px var(--kc);pointer-events:none;z-index:7;opacity:0;animation:kEmb 2.6s ease-out infinite}
 @keyframes kEmb{0%{opacity:0;transform:translate(0,0) scale(1)}15%{opacity:1}100%{opacity:0;transform:translate(var(--dx),-420px) scale(.3)}}
 html.lett .ktc .kfoil,html.lett .ktc .kglare,html.lett .kdc .kfoil,html.lett .kdc .kglare{animation:none}
+/* TV: dykk inn i kortets bilde */
+.kdive{position:absolute;left:0;top:0;width:1280px;height:720px;z-index:70;transform-origin:0 0;overflow:hidden;pointer-events:none;background:#000}
+.kdive .kart{position:absolute;inset:0;width:100%;height:100%}
+.kdive .kart .kAn{transform-origin:50% 80%;transition:transform 2.6s ease-out}
+.kdive.on .kart .kAn{transform:scale(1.06)}
+.kdvig{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,transparent 45%,rgba(0,0,0,.75)),linear-gradient(0deg,rgba(0,0,0,.7),transparent 40%)}
+.kdtx{position:absolute;left:0;right:0;bottom:70px;text-align:center;opacity:0;transform:translateY(20px);transition:opacity .5s,transform .7s cubic-bezier(.2,1.2,.3,1)}
+.kdive.on .kdtx{opacity:1;transform:none}
+.kdtx small{display:block;font:800 22px/1 Inter,system-ui,sans-serif;letter-spacing:.4em;text-transform:uppercase;color:#f4ead2}
+.kdtx b{display:block;margin-top:10px;font:900 130px/1 Cinzel,Georgia,serif;letter-spacing:.03em;background:linear-gradient(180deg,#fffbe6 0%,#ffe08a 38%,#c98a22 52%,#ffe7a0 70%,#a86a14 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 4px 0 #3a2206) drop-shadow(0 12px 30px rgba(0,0,0,.8))}
+.kdtx span{display:inline-block;margin-top:14px;font:800 18px/1 Inter,system-ui,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:#1a1008;background:linear-gradient(180deg,#fff,var(--kc));padding:9px 26px 8px;clip-path:polygon(0 0,100% 0,95% 50%,100% 100%,0 100%,5% 50%)}
 
 /* KORT-CSS-SLUTT */
 </style>
