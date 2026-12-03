@@ -9945,7 +9945,7 @@ if (!REDUCE) { PASK.raf = requestAnimationFrame(fr); }
 PASK.raf = requestAnimationFrame(fr);
 }
 // lite pip når det sveiper mellom skjermer
-setTimeout(function () { if (typeof SFX === 'undefined' || SFX.paskHooked) { return; } var p0 = SFX.play; SFX.paskHooked = 1; SFX.play = function (n, a) { p0(n, a); if (PASK.on && n === 'whoosh' && Math.random() < 0.6) { p0('paskpip'); } }; }, 0);
+setTimeout(function () { if (typeof SFX === 'undefined' || SFX.paskHooked) { return; } var p0 = SFX.play; SFX.paskHooked = 1; SFX.play = function (n, a) { p0(n, a); if (PASK.on && n === 'whoosh' && Math.random() < 0.6) { p0('paskpip'); } if (PASK.on && n === 'fanfare') { setTimeout(function () { p0('paskpip'); }, 450); setTimeout(function () { p0('paskpip'); }, 800); } }; }, 0);
 // ---------- Påske-entré: natt på fjellet, egget banker, sola står opp, egget smeller, påskekyllingen og navneplakaten ----------
 function paskBuildEntre(cv, W, Hh) {
 var T3 = THREE, R = new T3.WebGLRenderer({ canvas: cv, antialias: true, powerPreference: 'high-performance', preserveDrawingBuffer: !!window.__paskKeep });
@@ -11301,7 +11301,7 @@ var se = SRK_SEAL[r] || SRK_SEAL.elg, sl = h('div', 'kseal ' + se[1]); sl.innerH
 var q = stagePos(big); burst(q.x + q.w / 2, q.y + q.h / 2, 36, o.team === 'ulv' ? ['#FF6B5A', '#F6F1E7', '#FFD166'] : o.team === 'lemen' ? ['#FFD166', '#F6F1E7', '#B9A7FF'] : ['#9BE15D', '#F6F1E7', '#FFD166'], 260);
 say(fill(RAAD_LINES.reveal[r], { n: p.n }), r === 'elg' ? 'lei' : 'ler');
 if (r === 'lemen' && typeof confetti === 'function') { confetti(); }
-await srW(3600);
+await srW(1000); await srkDive(big, r, o, p.n); await srW(1500);
 }
 // TV: «Sannheten» – alle kort som ikke er snudd, flyr inn på rad og snus ett for ett
 async function srkTruth(R) {
@@ -11326,6 +11326,41 @@ await wait(r === 'ulv' ? 650 : 430);
 await wait(2200);
 ks.forEach(function (k) { R.cards[k].classList.remove('hid'); R.cards[k].classList.add('flip'); });
 ov.classList.remove('on'); await wait(550); ov.remove();
+}
+
+// TV: kameraet dykker inn i kortets bilde – scenen fyller skjermen et øyeblikk
+async function srkDive(big, r, o, name) {
+if (window.__srkNoDive || typeof stage === 'undefined' || !stage) { return; }
+var win = big.querySelector('.srtf .kwin'); if (!win) { return; }
+var q = stagePos(win), z = h('div', 'kdive t-' + o.team + ' r-' + r);
+z.innerHTML = SRK.art(r, 1) + '<div class="kdvig"></div><div class="kdtx"><small>' + name + ' var</small><b>' + o.n + '</b><span>' + o.t + '</span></div>';
+stage.appendChild(z);
+var sx = q.w / 1280, sy = q.h / 720, from = 'translate(' + q.x + 'px,' + q.y + 'px) scale(' + sx.toFixed(4) + ',' + sy.toFixed(4) + ')';
+SFX.play('whoosh');
+var a = z.animate([{ transform: from, borderRadius: '40%', opacity: 0.6 }, { transform: 'translate(0,0) scale(1)', borderRadius: '0%', opacity: 1 }], { duration: T(650), easing: 'cubic-bezier(.6,0,.2,1)', fill: 'forwards' });
+await srW(700); z.classList.add('on'); if (r === 'ulv') { SFX.play('rattle'); } else { SFX.play('ding'); }
+await srW(1900);
+z.classList.remove('on');
+z.animate([{ transform: 'translate(0,0) scale(1)', opacity: 1 }, { transform: from, opacity: 0 }], { duration: T(550), easing: 'cubic-bezier(.6,0,.4,1)', fill: 'forwards' });
+await srW(560); z.remove();
+}
+// TV: natta faller – ulven stiger opp på åsen og uler, tittelkort i sølv
+async function srkNightFall(R) {
+var s = $('s-raad'); srCine(true); SFX.play('swoon');
+s.classList.remove('srday'); s.classList.add('srnight'); $('nSky').classList.add('night');
+var nf = h('div', 'knf'); nf.innerHTML = '<div class="knfw">' + SRK.beast('ulv', '20 0 132 150') + '</div>'; stage.appendChild(nf); void nf.offsetWidth; nf.classList.add('on');
+var b = srBig('Natt ' + R.n, R.n > 1 ? srAlive(R).length + ' igjen i skogen' : 'Natta faller over skogen', 'night'); mood('lur');
+say(pick(RAAD_LINES.night), 'lur'); later(1100, function () { nf.classList.add('howl'); SFX.play('swoon'); });
+await wait(3400); b.out(); nf.classList.remove('on'); later(900, function () { nf.remove(); }); await wait(500);
+}
+// TV: morgen – sola stiger med stråler, fugler flyr ut av skogen
+async function srkMorning(R) {
+var s = $('s-raad'); SFX.play('whistle'); $('nSky').classList.remove('night'); $('nSky').classList.add('dawn');
+s.classList.remove('srnight'); s.classList.add('srday');
+var m = h('div', 'kmorn'); m.innerHTML = '<div class="kmr"></div><div class="kms"></div>' + [0, 1, 2, 3, 4].map(function (i) { return '<div class="kmb" style="--i:' + i + '">' + SRK.flyRaven() + '</div>'; }).join('');
+stage.appendChild(m); void m.offsetWidth; m.classList.add('on');
+var b = srBig('God morgen', 'Noen her lyver', 'day'); say(pick(RAAD_LINES.morning), 'ler');
+await wait(3000); b.out(); m.classList.remove('on'); m.classList.add('off'); srCine(false); later(900, function () { m.remove(); }); await wait(500); $('nSky').classList.remove('dawn');
 }
 
 // KORT-JS-SLUTT
@@ -11358,14 +11393,14 @@ await wait(SRR_MS); stopTimer(); $('s-raad').classList.remove('on-v');
 say(fill(pick(RAAD_LINES.again), { n: n }), 'lur'); await wait(600);
 }
 // 2) natta faller
-await srNightFall(R);
+await srkNightFall(R);
 srStep(R, 'night', 'rnight', SRN_MS, ''); srProg();
 srAlive(R).forEach(function (k) { var p = P(k); if (p && p.bot) { later(3000 + Math.random() * 9000, function () { if (H.rd === R && R.st === 'night' && R.act[k] == null) { if (R.roles[k] === 'ulv' && srLone(R)) { var i = Math.floor(Math.random() * 3); R.peek[k] = { i: i, r: R.moss[i] }; } R.act[k] = 1; srProg(); pushState(); } }); } });
 var nt0 = Date.now(), nightGo = srNightTale(R);
 await until(function () { return Date.now() - nt0 > T(15000) && srAlive(R).every(function (k) { return R.act[k] != null; }); }, SRN_MS);
 stopTimer(); $('s-raad').classList.remove('on-v'); R.st = 'dawn'; R.vid = rid(); await nightGo.catch(function () {});
 // 3) morgen
-await srMorning(R);
+await srkMorning(R);
 srStep(R, 'day', 'rday', SRD_MS, ''); srProg(); say(pick(RAAD_LINES.day), 'chill');
 srAlive(R).forEach(function (k) { var p = P(k); if (p && p.bot) { later(4000 + Math.random() * 9000, function () { if (H.rd === R && R.st === 'day' && !R.ready[k]) { R.ready[k] = 1; srProg(); pushState(); } }); } });
 later(SRD_MS * 0.45, function () { if (H.rd === R && R.st === 'day') { say(pick(RAAD_LINES.nudge), 'lur'); } });
@@ -11913,7 +11948,7 @@ L.done = true; phase('asold'); kinoDrum(1100, '#B6F07A'); s.classList.remove('on
 if (L.by) {
 $('aGo').className = 'agoing s1 s2 s3';
 var ham = $('aHam'); ham.classList.remove('go'); void ham.offsetWidth; ham.classList.add('go'); await wait(380);
-var st = $('aStamp'); st.textContent = 'Solgt'; st.classList.remove('go'); void st.offsetWidth; st.classList.add('go'); SFX.play('stamp'); shake(s, 9);
+var st = $('aStamp'); st.textContent = 'Solgt'; st.classList.remove('go'); void st.offsetWidth; st.classList.add('go'); SFX.play('stamp'); kinoSpot($('aCv')); shake(s, 9);
 var q = stagePos($('aCv')); burst(q.x + q.w / 2, q.y + q.h / 2, 30, ['#B6F07A', '#F6F1E7', '#FFD166'], 200);
 var abY = $('aBy'), abS = abY.lastChild, abF = abY.firstChild; if (abS) { abS.textContent = P(L.by).n + ' kjøpte den!'; } abY.classList.add('sold'); if (abF && abF.classList) { figMood(abF, 'happy'); abF.classList.remove('act-hop'); void abF.offsetWidth; abF.classList.add('act-spin'); } later(2600, function () { abY.classList.remove('sold'); });
 aukCash(L.by, -L.hi); aukCash(it.k, L.hi); it.own = L.by; it.paid = L.hi;
@@ -12132,7 +12167,7 @@ stopTimer(); phase('sfvres');
 var cnt = F.chains.map(function () { return 0; }); Object.keys(F.votes).forEach(function (k) { cnt[F.votes[k]]++; });
 var best = Math.max.apply(null, cnt);
 if (!best) { say('Ingen stemte. Dere er like ille som stafettene.', 'sur'); await wait(2500); return; }
-F.chains.forEach(function (ch, i) { if (cnt[i] === best) { ch.card.classList.add('win'); var ks = []; ch.it.forEach(function (x) { if (ks.indexOf(x.k) < 0) { ks.push(x.k); } }); ks.forEach(function (k) { var p = P(k); if (p) { p.s += 200 * cnt[i]; p.gain += 200 * cnt[i]; } }); ch.card.appendChild(h('div', 'sfvp', '+' + 200 * cnt[i] + ' til alle i stafetten')); var q = stagePos(ch.card); burst(q.x + q.w / 2, q.y + q.h / 2, 34, ['#FFA9E0', '#F6F1E7', '#FFB547'], 200); } else { ch.card.classList.add('dim'); } });
+F.chains.forEach(function (ch, i) { if (cnt[i] === best) { ch.card.classList.add('win'); kinoSpot(ch.card); var ks = []; ch.it.forEach(function (x) { if (ks.indexOf(x.k) < 0) { ks.push(x.k); } }); ks.forEach(function (k) { var p = P(k); if (p) { p.s += 200 * cnt[i]; p.gain += 200 * cnt[i]; } }); ch.card.appendChild(h('div', 'sfvp', '+' + 200 * cnt[i] + ' til alle i stafetten')); var q = stagePos(ch.card); burst(q.x + q.w / 2, q.y + q.h / 2, 34, ['#FFA9E0', '#F6F1E7', '#FFB547'], 200); } else { ch.card.classList.add('dim'); } });
 confetti(); say('Vinneren er den mest ødelagte stafetten. Gratulerer, tror jeg.', 'ler'); await wait(4200); mood('chill'); sc.classList.remove('vote');
 }
 function sfVoteShow(k) { var F = H.sf, p = P(k), ch = F.chains[F.votes[k]]; if (!p || !ch || !ch.card) { return; } var a = figEl(p.a, 'happy', 46, p.c); a.classList.add('act-hop'); ch.card.querySelector('.vt').appendChild(a); }
@@ -12558,11 +12593,12 @@ async function kinoRound() {
   var fw = kqE(w, 'kqrfig'); fw.appendChild(kqFig(best.a, 'happy', 330, best.c)); kqE(fw, 'kqrmed', '🏅');
   var tx = kqE(w, 'kqrtx'); kqE(tx, 'kqrk', 'Rundens elg'); var nb = kqE(tx, 'kqrn'); kqLetters(nb, best.n, 0.35, 0.04); kqE(tx, 'kqrp', '+' + best.gain + ' poeng'); try { if (FM && FM.on) { kqE(tx, 'kqrfm', '🍺 Skål for ' + best.n + '!'); } } catch (e) {}
   kqE(w, 'kqbar t'); kqE(w, 'kqbar b');
+  var W3 = null; try { W3 = typeof kw3Ready === 'function' ? kw3Ready([best], [best.k], 'win') : null; } catch (e) { W3 = null; } if (W3) { w.classList.add('k3'); kqE(w, 'kqrshade'); w.insertBefore(W3.cv, w.firstChild); kw3Start(); kw3Aim(0); }
   void w.offsetWidth; w.classList.add('go');
   try { SFX.play('whoosh'); } catch (e) {}
   later(450, function () { try { SFX.play('thud'); } catch (e) {} });
-  later(800, function () { try { SFX.play('ding'); SFX.play('coin'); } catch (e) {} if (typeof twHit === 'function' && w.isConnected) { twHit(w, 420, 260, [best.c || '#FFD166', '#FFD166', '#F6F1E7']); } });
-  try { await wait(2300); w.classList.add('out'); await wait(350); } finally { setTimeout(function () { if (w.parentNode) { w.remove(); } }, 600); }
+  later(800, function () { if (W3 && w.isConnected) { kw3Won(); } try { SFX.play('ding'); SFX.play('coin'); } catch (e) {} if (typeof twHit === 'function' && w.isConnected) { var q3 = W3 ? kw3Pos(0) : null; twHit(w, q3 ? q3.x : 420, q3 ? q3.y : 260, [best.c || '#FFD166', '#FFD166', '#F6F1E7']); } });
+  try { await wait(W3 ? 2700 : 2300); w.classList.add('out'); await wait(350); } finally { if (W3) { kw3Stop(); } setTimeout(function () { if (w.parentNode) { w.remove(); } }, 600); }
   await kinoLeadChange();
 }
 window.kinoRound = kinoRound;
@@ -14439,6 +14475,11 @@ html.pask .ph .lg:after{content:" 🐣";font-size:.8em}
 @keyframes pkWob{0%,100%{transform:rotate(0)}25%{transform:rotate(-9deg)}75%{transform:rotate(9deg)}}
 @media (prefers-reduced-motion:reduce){html.pask #phone:after,html.pask #sideFrame:after,#paskEggs .pei,#paskSky .prays,#paskSky .psun{animation:none}}
 html.lett #paskSky .prays{display:none}
+
+html.pask #phone:before,html.pask #sideFrame:before{content:"";position:absolute;left:0;right:0;top:-4px;height:26px;opacity:.9;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22200%22%20height%3D%2238%22%20viewBox%3D%220%200%20200%2038%22%3E%3Cpath%20d%3D%22M0%204%20Q100%2022%20200%204%22%20fill%3D%22none%22%20stroke%3D%22%232a2440%22%20stroke-width%3D%221.5%22/%3E%3Cg%20transform%3D%22translate%2820%2010.2%29%20rotate%28-12%29%22%3E%3Cline%20x1%3D%220%22%20y1%3D%22-3%22%20x2%3D%220%22%20y2%3D%222%22%20stroke%3D%22%232a2440%22/%3E%3Cellipse%20cx%3D%220%22%20cy%3D%2211%22%20rx%3D%227%22%20ry%3D%229.5%22%20fill%3D%22%23FFD43B%22/%3E%3Crect%20x%3D%22-7%22%20y%3D%229%22%20width%3D%2214%22%20height%3D%223%22%20fill%3D%22%23E8467C%22/%3E%3Cellipse%20cx%3D%22-2.5%22%20cy%3D%227%22%20rx%3D%221.8%22%20ry%3D%223%22%20fill%3D%22%23fff%22%20opacity%3D%22.5%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%2860%2014.6%29%20rotate%28-6%29%22%3E%3Cline%20x1%3D%220%22%20y1%3D%22-3%22%20x2%3D%220%22%20y2%3D%222%22%20stroke%3D%22%232a2440%22/%3E%3Cellipse%20cx%3D%220%22%20cy%3D%2211%22%20rx%3D%227%22%20ry%3D%229.5%22%20fill%3D%22%23A7E8BD%22/%3E%3Crect%20x%3D%22-7%22%20y%3D%229%22%20width%3D%2214%22%20height%3D%223%22%20fill%3D%22%236C4CF0%22/%3E%3Cellipse%20cx%3D%22-2.5%22%20cy%3D%227%22%20rx%3D%221.8%22%20ry%3D%223%22%20fill%3D%22%23fff%22%20opacity%3D%22.5%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%28100%2016.0%29%20rotate%280%29%22%3E%3Cline%20x1%3D%220%22%20y1%3D%22-3%22%20x2%3D%220%22%20y2%3D%222%22%20stroke%3D%22%232a2440%22/%3E%3Cellipse%20cx%3D%220%22%20cy%3D%2211%22%20rx%3D%227%22%20ry%3D%229.5%22%20fill%3D%22%23C3B1FF%22/%3E%3Crect%20x%3D%22-7%22%20y%3D%229%22%20width%3D%2214%22%20height%3D%223%22%20fill%3D%22%23FF9F1C%22/%3E%3Cellipse%20cx%3D%22-2.5%22%20cy%3D%227%22%20rx%3D%221.8%22%20ry%3D%223%22%20fill%3D%22%23fff%22%20opacity%3D%22.5%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%28140%2014.6%29%20rotate%286%29%22%3E%3Cline%20x1%3D%220%22%20y1%3D%22-3%22%20x2%3D%220%22%20y2%3D%222%22%20stroke%3D%22%232a2440%22/%3E%3Cellipse%20cx%3D%220%22%20cy%3D%2211%22%20rx%3D%227%22%20ry%3D%229.5%22%20fill%3D%22%23FFB3C7%22/%3E%3Crect%20x%3D%22-7%22%20y%3D%229%22%20width%3D%2214%22%20height%3D%223%22%20fill%3D%22%233FB37F%22/%3E%3Cellipse%20cx%3D%22-2.5%22%20cy%3D%227%22%20rx%3D%221.8%22%20ry%3D%223%22%20fill%3D%22%23fff%22%20opacity%3D%22.5%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%28180%2010.2%29%20rotate%2812%29%22%3E%3Cline%20x1%3D%220%22%20y1%3D%22-3%22%20x2%3D%220%22%20y2%3D%222%22%20stroke%3D%22%232a2440%22/%3E%3Cellipse%20cx%3D%220%22%20cy%3D%2211%22%20rx%3D%227%22%20ry%3D%229.5%22%20fill%3D%22%239AD8FF%22/%3E%3Crect%20x%3D%22-7%22%20y%3D%229%22%20width%3D%2214%22%20height%3D%223%22%20fill%3D%22%23FFD43B%22/%3E%3Cellipse%20cx%3D%22-2.5%22%20cy%3D%227%22%20rx%3D%221.8%22%20ry%3D%223%22%20fill%3D%22%23fff%22%20opacity%3D%22.5%22/%3E%3C/g%3E%3C/svg%3E") 0 0/138px 26px repeat-x;pointer-events:none;z-index:41;animation:pkGar 6s ease-in-out infinite alternate}
+@keyframes pkGar{from{background-position:0 0}to{background-position:8px 1px}}
+html.pask #phone,html.pask #sideFrame{position:relative}
+@media (prefers-reduced-motion:reduce){html.pask #phone:before,html.pask #sideFrame:before{animation:none}}
 /* påske-entré */
 #paskEnt{position:absolute;inset:0;z-index:80;overflow:hidden;background:#05060f;cursor:pointer;animation:pkEIn .5s ease both}
 #paskEnt.out{opacity:0;transition:opacity .6s ease}
@@ -14543,9 +14584,9 @@ elg: 'M22 98C20 92 24 86 30 82C38 76 48 70 58 66C62 64 66 64 68 66L74 60L74 68C8
 };
 // pelsdotter som stikker ut av silhuetten (tegnes med samme lyskant)
 var FUR = {
-ulv: 'M97 58L91 61L95 55L88 56L95 50L90 48L99 44ZM121 54L128 56L123 60L131 64L124 67L132 72L125 75L130 80L121 82ZM33 131L25 128L32 128L28 123L37 127ZM70 95L64 97L69 92L64 90L72 88Z',
-bjorn: 'M86 61L88 56.5L91 60L94 55.5L97 59.5L101 55.5L103 59L107 56L109 60ZM94 119L96 123L99 119.5L102 124L105 120L109 124L112 120L116 123L118 119.5ZM167 86L171 87.5L167 90L171 93L166 94Z',
-elg: 'M60 108L56 121L61 115L62 125L65 114ZM88 57L91 50L95 55L99 48L102 54L106 49L109 56Z',
+ulv: 'M121 54L128 56L123 60L131 64L124 67L132 72L125 75L130 80L121 82ZM33 131L25 128L32 128L28 123L37 127Z',
+bjorn: 'M94 119L96 123L99 119.5L102 124L105 120L109 124L112 120L116 123L118 119.5ZM167 86L171 87.5L167 90L171 93L166 94Z',
+elg: 'M60 108L56 121L61 115L62 125L65 114',
 ravn: 'M83 76L77 80L81 74L76 73L82 71Z',
 lemen: 'M84 94L78 92L83 90Z'
 };
@@ -14567,9 +14608,9 @@ bjorn: { s0: '#0c0603', s1: '#4a2a10', s2: '#c27a2c', moon: ['#fff3d0', '#ffc46a
 lemen: { s0: '#2a1240', s1: '#c4572a', s2: '#ffc65a', moon: ['#fffbe0', '#ffe27a', '#ffae3a'], mx: 150, my: 120, mr: 30, rim: '#ffe7a0', far: '#7a3a2a', mid: '#3a1a14', gnd: '#1c0c08', fog: '#ffd27a' },
 elg: { s0: '#020a10', s1: '#0b2a2a', s2: '#1f5a4a', moon: ['#f4fff6', '#cfeeda', '#86b9a0'], mx: 160, my: 34, mr: 13, rim: '#b6ffd2', far: '#0e2a24', mid: '#071612', gnd: '#030a08', fog: '#9bffcf' }
 };
-function art(role) {
-var t = TH[role] || TH.elg, u = 'k' + (++uid), an = AN[role] || AN.elg, s = '';
-s += '<svg class="kart" viewBox="0 0 200 170" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>' +
+function art(role, wide) {
+var t = TH[role] || TH.elg, u = 'k' + (++uid), an = AN[role] || AN.elg, s = '', X0 = wide ? -51 : 0, XW = wide ? 302 : 200, XS = XW / 200;
+s += '<svg class="kart" viewBox="' + X0 + ' 0 ' + XW + ' 170" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>' +
 '<linearGradient id="' + u + 's" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + t.s0 + '"/><stop offset=".62" stop-color="' + t.s1 + '"/><stop offset="1" stop-color="' + t.s2 + '"/></linearGradient>' +
 '<radialGradient id="' + u + 'm" cx=".4" cy=".38" r=".7"><stop offset="0" stop-color="' + t.moon[0] + '"/><stop offset=".55" stop-color="' + t.moon[1] + '"/><stop offset="1" stop-color="' + t.moon[2] + '"/></radialGradient>' +
 '<radialGradient id="' + u + 'g"><stop offset="0" stop-color="' + t.moon[1] + '" stop-opacity=".55"/><stop offset=".45" stop-color="' + t.moon[2] + '" stop-opacity=".18"/><stop offset="1" stop-color="' + t.moon[2] + '" stop-opacity="0"/></radialGradient>' +
@@ -14577,29 +14618,29 @@ s += '<svg class="kart" viewBox="0 0 200 170" preserveAspectRatio="xMidYMid slic
 '<linearGradient id="' + u + 'b" x1="' + (t.mx > 100 ? 1 : 0) + '" y1="0" x2="' + (t.mx > 100 ? 0 : 1) + '" y2="1"><stop offset="0" stop-color="' + t.mid + '"/><stop offset=".6" stop-color="' + t.gnd + '"/></linearGradient>' +
 '<linearGradient id="' + u + 'r" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + t.moon[1] + '" stop-opacity=".16"/><stop offset="1" stop-color="' + t.moon[1] + '" stop-opacity="0"/></linearGradient>' +
 '<linearGradient id="' + u + 'w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + t.s2 + '" stop-opacity=".55"/><stop offset="1" stop-color="' + t.s0 + '"/></linearGradient>' +
-'<clipPath id="' + u + 'c"><rect y="146" width="200" height="30"/></clipPath>' +
+'<clipPath id="' + u + 'c"><rect x="' + X0 + '" y="146" width="' + XW + '" height="30"/></clipPath>' +
 (role === 'elg' ? '<linearGradient id="' + u + 'a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7affc4" stop-opacity="0"/><stop offset=".55" stop-color="#4dffa8" stop-opacity=".55"/><stop offset="1" stop-color="#2ad1ff" stop-opacity="0"/></linearGradient>' : '') +
-'</defs><rect width="200" height="170" fill="url(#' + u + 's)"/>' + stars(role.length * 977 + 3, role === 'lemen' ? 14 : 46, role === 'lemen' ? 60 : 110);
-if (role === 'elg') { s += '<g class="kAur" fill="url(#' + u + 'a)"><path d="M-10 70C30 30 60 60 100 30S170 20 210 40V90C170 70 140 90 100 70S30 100 -10 110Z" opacity=".9"/><path d="M-10 40C40 10 80 40 120 14S180 0 210 10V44C170 30 140 52 110 40S40 60 -10 76Z" opacity=".55"/></g>'; }
+'</defs><rect x="' + X0 + '" width="' + XW + '" height="170" fill="url(#' + u + 's)"/>' + '<g transform="translate(' + X0 + ' 0) scale(' + XS + ' 1)">' + stars(role.length * 977 + 3, role === 'lemen' ? 14 : 46, role === 'lemen' ? 60 : 110) + '</g>';
+if (role === 'elg') { s += '<g transform="translate(' + X0 + ' 0) scale(' + XS + ' 1)"><g class="kAur" fill="url(#' + u + 'a)"><path d="M-10 70C30 30 60 60 100 30S170 20 210 40V90C170 70 140 90 100 70S30 100 -10 110Z" opacity=".9"/><path d="M-10 40C40 10 80 40 120 14S180 0 210 10V44C170 30 140 52 110 40S40 60 -10 76Z" opacity=".55"/></g></g>'; }
 s += '<circle cx="' + t.mx + '" cy="' + t.my + '" r="' + t.mr * 2.6 + '" fill="url(#' + u + 'g)"/><circle cx="' + t.mx + '" cy="' + t.my + '" r="' + t.mr + '" fill="url(#' + u + 'm)"/>';
 if (role !== 'lemen') { s += '<g fill="' + t.moon[2] + '" opacity=".28"><circle cx="' + (t.mx - t.mr * 0.3) + '" cy="' + (t.my - t.mr * 0.2) + '" r="' + t.mr * 0.18 + '"/><circle cx="' + (t.mx + t.mr * 0.3) + '" cy="' + (t.my + t.mr * 0.25) + '" r="' + t.mr * 0.12 + '"/><circle cx="' + (t.mx + t.mr * 0.05) + '" cy="' + (t.my + t.mr * 0.5) + '" r="' + t.mr * 0.08 + '"/></g>'; }
 else { s += '<g stroke="' + t.moon[1] + '" stroke-width="1.4" opacity=".5">' + [0, 1, 2, 3, 4, 5, 6, 7, 8].map(function (i) { var a = Math.PI + i * Math.PI / 8, r1 = t.mr * 1.25, r2 = t.mr * 2.1; return '<line x1="' + (t.mx + Math.cos(a) * r1).toFixed(1) + '" y1="' + (t.my + Math.sin(a) * r1).toFixed(1) + '" x2="' + (t.mx + Math.cos(a) * r2).toFixed(1) + '" y2="' + (t.my + Math.sin(a) * r2).toFixed(1) + '"/>'; }).join('') + '</g>'; }
 if (role !== 'lemen') { s += '<g fill="url(#' + u + 'r)" class="kRay">' + [-1, 0, 1].map(function (i) { var a = (t.mx > 100 ? 2.2 : 0.95) + i * 0.16, x2 = t.mx + Math.cos(a) * 260, y2 = t.my + Math.sin(a) * 260, b = a + 0.05; return '<path d="M' + t.mx + ' ' + t.my + 'L' + x2.toFixed(0) + ' ' + y2.toFixed(0) + 'L' + (t.mx + Math.cos(b) * 260).toFixed(0) + ' ' + (t.my + Math.sin(b) * 260).toFixed(0) + 'Z"/>'; }).join('') + '</g>'; }
 // lag på lag med skog
-s += '<path d="' + forest(role.length * 31 + 7, 132, 16, 26, 44, 0.5, -10, 210) + '" fill="' + t.far + '" opacity=".85"/>';
-s += '<rect y="118" width="200" height="40" fill="url(#' + u + 'f)"/>';
-if (role === 'lemen') { s += '<path d="' + forest(91, 150, 9, 34, 56, 0.5, 70, 215) + '" fill="' + t.mid + '"/><path d="M-5 104L40 98L62 106L70 172H-5Z" fill="' + t.gnd + '"/><path d="M-5 104L40 98L62 106" fill="none" stroke="' + t.rim + '" stroke-width="1" opacity=".6"/>'; }
-else if (role === 'ravn') { s += '<path d="' + forest(17, 160, 10, 40, 60, 0.48, -10, 210) + '" fill="' + t.mid + '"/><path d="M20 122C70 117 130 124 196 118L198 125C130 131 70 125 22 128Z" fill="' + t.gnd + '"/><path d="M150 121L170 104L172 106L156 121ZM60 124L52 134L55 135L64 125Z" fill="' + t.gnd + '"/>'; }
-else if (role === 'elg') { s += '<path d="' + forest(23, 146, 9, 40, 62, 0.46, -20, 220) + '" fill="' + t.mid + '"/><rect y="146" width="200" height="30" fill="url(#' + u + 'w)"/>' +
-'<g clip-path="url(#' + u + 'c)" opacity=".3"><path d="' + an + '" fill="' + t.gnd + '" transform="translate(0 292) scale(1 -1)"/><path d="' + forest(23, 146, 9, 40, 62, 0.46, -20, 220) + '" fill="' + t.mid + '" transform="translate(0 292) scale(1 -1)"/></g>' +
+s += '<path d="' + forest(role.length * 31 + 7, 132, Math.round(16 * XS), 26, 44, 0.5, X0 - 10, X0 + XW + 10) + '" fill="' + t.far + '" opacity=".85"/>';
+s += '<rect x="' + X0 + '" y="118" width="' + XW + '" height="40" fill="url(#' + u + 'f)"/>';
+if (role === 'lemen') { s += '<path d="' + forest(91, 150, Math.round(9 * XS), 34, 56, 0.5, 70, X0 + XW + 15) + '" fill="' + t.mid + '"/><path d="M' + (X0 - 5) + ' 104L40 98L62 106L70 172H' + (X0 - 5) + 'Z" fill="' + t.gnd + '"/><path d="M-5 104L40 98L62 106" fill="none" stroke="' + t.rim + '" stroke-width="1" opacity=".6"/>'; }
+else if (role === 'ravn') { s += '<path d="' + forest(17, 160, Math.round(10 * XS), 40, 60, 0.48, X0 - 10, X0 + XW + 10) + '" fill="' + t.mid + '"/><path d="M20 122C70 117 130 124 196 118L198 125C130 131 70 125 22 128Z" fill="' + t.gnd + '"/><path d="M150 121L170 104L172 106L156 121ZM60 124L52 134L55 135L64 125Z" fill="' + t.gnd + '"/>'; }
+else if (role === 'elg') { s += '<path d="' + forest(23, 146, Math.round(9 * XS), 40, 62, 0.46, X0 - 20, X0 + XW + 20) + '" fill="' + t.mid + '"/><rect x="' + X0 + '" y="146" width="' + XW + '" height="30" fill="url(#' + u + 'w)"/>' +
+'<g clip-path="url(#' + u + 'c)" opacity=".3"><path d="' + an + '" fill="' + t.gnd + '" transform="translate(0 292) scale(1 -1)"/><path d="' + forest(23, 146, Math.round(9 * XS), 40, 62, 0.46, X0 - 20, X0 + XW + 20) + '" fill="' + t.mid + '" transform="translate(0 292) scale(1 -1)"/></g>' +
 '<g stroke="' + t.rim + '" stroke-linecap="round" opacity=".45" class="kRip"><path d="M30 150H62M96 152H120M140 149H176M50 157H80M118 160H150M20 165H40M160 164H188" stroke-width=".7"/></g>' +
 '<path d="M0 146C4 136 6 132 8 128L9 146M12 146C14 138 16 136 18 130L17 146M186 146C188 138 190 134 193 130L192 146M195 146C196 140 198 138 200 134V146Z" fill="' + t.gnd + '"/>'; }
-else { s += '<path d="' + forest(role.length * 13 + 5, 160, 8, 46, 70, 0.46, -20, 220) + '" fill="' + t.mid + '"/><path d="M-5 146C40 141 80 144 120 142S180 140 205 144V172H-5Z" fill="' + t.gnd + '"/><path d="' + grass(role.length * 7, 145, -2, 202) + '" fill="' + t.gnd + '"/>'; }
+else { s += '<path d="' + forest(role.length * 13 + 5, 160, Math.round(8 * XS), 46, 70, 0.46, X0 - 20, X0 + XW + 20) + '" fill="' + t.mid + '"/><rect x="' + X0 + '" y="144" width="' + XW + '" height="30" fill="' + t.gnd + '"/><path d="M-5 146C40 141 80 144 120 142S180 140 205 144V172H-5Z" fill="' + t.gnd + '"/><path d="' + grass(role.length * 7, 145, X0 - 2, X0 + XW + 2) + '" fill="' + t.gnd + '"/>'; }
 // dyret: lys kant mot månen + mørk silhuett
 var fur = FUR[role] || '', ln = LINES[role] || '';
 s += '<g class="kAn"><path d="' + an + '" fill="none" stroke="' + t.rim + '" stroke-width="5" stroke-linejoin="round" opacity=".16"/><path d="' + an + '" fill="none" stroke="' + t.rim + '" stroke-width="1.5" stroke-linejoin="round"/>' + (an + fur).split(/(?=M)/).map(function (p) { return '<path d="' + p + '" fill="url(#' + u + 'b)"/>'; }).join('') + (ln ? '<path d="' + ln + '" fill="none" stroke="' + t.rim + '" stroke-width=".6" stroke-linecap="round" opacity=".22"/>' : '') + (EYE[role] || '') + '</g>';
 if (role === 'lemen') { s += '<g stroke="' + t.rim + '" stroke-width="1.6" stroke-linecap="round" opacity=".7"><line x1="64" y1="78" x2="44" y2="82"/><line x1="66" y1="88" x2="40" y2="94"/><line x1="70" y1="70" x2="54" y2="70"/></g>'; }
-s += '<rect y="128" width="200" height="42" fill="url(#' + u + 'f)" class="kFog"/></svg>';
+s += '<rect x="' + X0 + '" y="128" width="' + XW + '" height="42" fill="url(#' + u + 'f)" class="kFog"/></svg>';
 return s;
 }
 var NUM = { ulv: 'I', ravn: 'II', bjorn: 'III', lemen: 'IV', elg: 'V' };
@@ -14867,6 +14908,60 @@ html.lett #s-raad.srnight .srtc.kt .kback{animation:none}
 .kemb{position:absolute;left:50%;bottom:10%;width:5px;height:5px;margin-left:-2px;border-radius:50%;background:var(--kc);box-shadow:0 0 8px 2px var(--kc);pointer-events:none;z-index:7;opacity:0;animation:kEmb 2.6s ease-out infinite}
 @keyframes kEmb{0%{opacity:0;transform:translate(0,0) scale(1)}15%{opacity:1}100%{opacity:0;transform:translate(var(--dx),-420px) scale(.3)}}
 html.lett .ktc .kfoil,html.lett .ktc .kglare,html.lett .kdc .kfoil,html.lett .kdc .kglare{animation:none}
+/* TV: dykk inn i kortets bilde */
+.kdive{position:absolute;left:0;top:0;width:1280px;height:720px;z-index:70;transform-origin:0 0;overflow:hidden;pointer-events:none;background:#000}
+.kdive .kart{position:absolute;inset:0;width:100%;height:100%}
+.kdive .kart .kAn{transform-origin:50% 80%;transition:transform 2.6s ease-out}
+.kdive.on .kart .kAn{transform:scale(1.06)}
+.kdvig{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,transparent 45%,rgba(0,0,0,.75)),linear-gradient(0deg,rgba(0,0,0,.7),transparent 40%)}
+.kdtx{position:absolute;left:0;right:0;bottom:70px;text-align:center;opacity:0;transform:translateY(20px);transition:opacity .5s,transform .7s cubic-bezier(.2,1.2,.3,1)}
+.kdive.on .kdtx{opacity:1;transform:none}
+.kdtx small{display:block;font:800 22px/1 Inter,system-ui,sans-serif;letter-spacing:.4em;text-transform:uppercase;color:#f4ead2}
+.kdtx b{display:block;margin-top:10px;font:900 130px/1 Cinzel,Georgia,serif;letter-spacing:.03em;background:linear-gradient(180deg,#fffbe6 0%,#ffe08a 38%,#c98a22 52%,#ffe7a0 70%,#a86a14 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 4px 0 #3a2206) drop-shadow(0 12px 30px rgba(0,0,0,.8))}
+.kdtx span{display:inline-block;margin-top:14px;font:800 18px/1 Inter,system-ui,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:#1a1008;background:linear-gradient(180deg,#fff,var(--kc));padding:9px 26px 8px;clip-path:polygon(0 0,100% 0,95% 50%,100% 100%,0 100%,5% 50%)}
+/* ===== Skogsrådet som helhet: tittelkort i tarot-stil ===== */
+#stage .srbig b{font:900 118px/1.02 Cinzel,Georgia,serif;letter-spacing:.03em;background:linear-gradient(180deg,#fffbe6 0%,#ffe08a 38%,#c98a22 52%,#ffe7a0 70%,#a86a14 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;text-shadow:none;filter:drop-shadow(0 5px 0 #3a2206) drop-shadow(0 14px 30px rgba(0,0,0,.75))}
+#stage .srbig small{font:800 22px/1.2 Inter,system-ui,sans-serif;letter-spacing:.32em;text-transform:uppercase;margin-top:16px;color:#f4ead2}
+#stage .srbig::before,#stage .srbig::after{content:"";display:block;width:440px;height:20px;margin:0 auto;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 20'%3E%3Cg fill='none' stroke='%23e9c46a' stroke-width='1.5'%3E%3Cpath d='M10 10H180M240 10H410'/%3E%3Cpath d='M210 2L218 10L210 18L202 10Z' fill='%23e9c46a'/%3E%3Ccircle cx='190' cy='10' r='3' fill='%23e9c46a'/%3E%3Ccircle cx='230' cy='10' r='3' fill='%23e9c46a'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat;animation:kOrn .9s cubic-bezier(.2,.8,.2,1) .15s both}
+#stage .srbig::before{margin-bottom:18px}
+#stage .srbig::after{margin-top:18px}
+@keyframes kOrn{0%{opacity:0;transform:scaleX(.2)}100%{opacity:1;transform:none}}
+#stage .srbig.night b{background-image:linear-gradient(180deg,#ffffff 0%,#e4e9ff 40%,#8f9ee0 55%,#dfe5ff 72%,#6a78c0 100%);filter:drop-shadow(0 4px 0 #141a3a) drop-shadow(0 0 30px rgba(140,160,255,.65))}
+#stage .srbig.night::before,#stage .srbig.night::after{filter:hue-rotate(190deg) saturate(.3) brightness(1.4)}
+#stage .srbig.count b{font-size:230px;background-image:linear-gradient(180deg,#fff1d0 0%,#ffb07a 40%,#e0301e 60%,#ff8a5a 80%,#8a1008 100%);filter:drop-shadow(0 6px 0 #3a0804) drop-shadow(0 0 40px rgba(255,80,40,.6))}
+#stage .srbig.count::before,#stage .srbig.count::after{display:none}
+#stage .srbig.bear b{background-image:linear-gradient(180deg,#fff3d0,#ffc46a 40%,#a85a14 60%,#ffd08a 80%,#6a3208)}
+#stage .srbig.win.t-ulv b{background-image:linear-gradient(180deg,#ffe2d0,#ff8a5a 40%,#b0201a 60%,#ff9a7a 80%,#6a0a08)}
+#stage .srbig.win.t-elg b{background-image:linear-gradient(180deg,#f0fff0,#b6ffd2 38%,#2f8a4a 55%,#c8ffd8 75%,#145030)}
+/* nattfall: ulven på åsen */
+.knf{position:absolute;inset:0;z-index:49;pointer-events:none}
+.knfw{position:absolute;right:28px;bottom:84px;width:200px;height:227px;opacity:0;transform:translateY(120px);transition:opacity 1s,transform 1.4s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(0 0 18px rgba(255,140,100,.35))}
+.knf.on .knfw{opacity:1;transform:none}
+.knfw .kbeast{width:100%;height:100%;display:block;transform-origin:60% 95%;transition:transform 1.2s ease-out}
+.knf.howl .kbeast{transform:rotate(-4deg) scale(1.03)}
+/* mobilen: natt og avstemning i samme stil */
+.ph.srnph::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(1.4px 1.4px at 12% 18%,#fff,transparent),radial-gradient(1px 1px at 30% 8%,#fff,transparent),radial-gradient(1.6px 1.6px at 72% 14%,#fff,transparent),radial-gradient(1px 1px at 88% 30%,#fff,transparent),radial-gradient(1.2px 1.2px at 52% 26%,#fff,transparent),radial-gradient(1px 1px at 8% 44%,#fff,transparent),radial-gradient(1.3px 1.3px at 94% 52%,#fff,transparent);opacity:.75;z-index:0}
+.ph.srnph::after{content:"";position:absolute;right:16px;top:150px;width:40px;height:40px;border-radius:50%;background:radial-gradient(circle at 38% 38%,#fffbe8,#e8dcae 60%,#bfae70);box-shadow:0 0 30px 10px rgba(255,240,190,.25);pointer-events:none;z-index:0}
+.ph.srph>*{position:relative;z-index:1}
+.ph.srph .step{font:900 19px/1.15 Cinzel,Georgia,serif;letter-spacing:.06em;text-transform:none;color:#ffe08a;text-align:center;margin:4px 0 6px}
+.ph.srnph .step{color:#dfe4ff}
+.ph.srph .pgrid .pbtn{background:linear-gradient(170deg,#1b1526,#0b0812) padding-box,linear-gradient(135deg,#fff3c2,#d9a441 30%,#7a4e12 50%,#ffe9a0 70%,#b57a22) border-box;border:2px solid transparent}
+.ph.srph .pgrid .pbtn:active{transform:scale(.96)}
+.ph.srph .srnt{font-family:Cinzel,Georgia,serif;font-weight:900;color:#f4ead2}
+/* morgen: sola stiger */
+.kmorn{position:absolute;inset:0;z-index:49;pointer-events:none;overflow:hidden;background:linear-gradient(0deg,rgba(255,170,80,.28),transparent 60%);opacity:0;transition:opacity .8s}
+.kmorn.on{opacity:1}
+.kmorn.off{opacity:0;transition:opacity .9s}
+.kms{position:absolute;left:50%;bottom:-200px;width:340px;height:340px;margin-left:-170px;border-radius:50%;background:radial-gradient(circle,#fffbe0,#ffd27a 45%,rgba(255,150,60,.0) 70%);transform:translateY(160px);transition:transform 3s cubic-bezier(.2,.7,.2,1)}
+.kmorn.on .kms{transform:none}
+.kmr{position:absolute;left:50%;bottom:-30px;width:1800px;height:1800px;margin:0 0 -900px -900px;border-radius:50%;background:repeating-conic-gradient(from 0deg,rgba(255,220,140,.22) 0 5deg,transparent 5deg 15deg);-webkit-mask:radial-gradient(circle,#000 6%,transparent 50%);mask:radial-gradient(circle,#000 6%,transparent 50%);opacity:0;transition:opacity 1.4s .4s;animation:kRot 40s linear infinite}
+.kmorn.on .kmr{opacity:1}
+.kmb{position:absolute;left:calc(46% + var(--i) * 3%);top:calc(470px + var(--i) * 12px);width:64px;height:40px;opacity:0;animation:kBird 3.2s cubic-bezier(.3,.6,.4,1) calc(.3s + var(--i) * .18s) both}
+.kmb .kraven path{fill:#2a1a10}
+.kmb:nth-child(odd){--dx:-1}
+@keyframes kBird{0%{opacity:0;transform:translate(0,0) scale(.5)}15%{opacity:.9}100%{opacity:0;transform:translate(calc(var(--dx,1) * (380px + var(--i) * 60px)),-380px) scale(1.1)}}
+html.lett .kmr{animation:none}
+.kmb .kraven{transform:none}.kmb:nth-child(odd) .kraven{transform:scaleX(-1)}
 
 /* KORT-CSS-SLUTT */
 </style>
@@ -15888,4 +15983,9 @@ html.lett .srx.freeze .srxbg,html.lett .srx.freeze .srxhero{filter:none!importan
 .kqsa .kqsabn{position:relative!important;font:900 96px/1 var(--display);color:#FFD166;text-transform:uppercase;letter-spacing:.02em;-webkit-text-stroke:5px #1A1430;paint-order:stroke fill;text-shadow:0 8px 0 #1A1430,0 0 40px rgba(255,209,102,.5)}
 .kqsa .kqsabd{position:relative!important;margin-top:10px;font:700 24px var(--display);color:#F6F1E7;text-shadow:0 2px 8px rgba(0,0,0,.8)}
 @media (prefers-reduced-motion:reduce){.kq.kqsa{display:none}}
+/* Rundens elg på 3D-scenen */
+.kqr.k3 .kqrray,.kqr.k3 .kqrfig{display:none}
+.kqr.k3 .kqrshade{left:0;top:0;bottom:0;width:720px;background:linear-gradient(90deg,rgba(7,6,13,.85) 0%,rgba(7,6,13,.55) 55%,rgba(7,6,13,0) 100%)}
+.kqr.k3 .kqrtx{left:90px;top:200px;width:620px}
+.kqr.k3 .kqrn{font-size:96px}
 </style>
