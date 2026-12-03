@@ -3180,11 +3180,35 @@ background:linear-gradient(90deg,transparent 172px,#FFD166 172px 232px,transpare
 .dvent .stats div i{font-style:normal;text-align:right;color:#fff}
 .dvent.out{transition:opacity .45s;opacity:0}
 
+
+.dvvig{position:absolute;inset:0;z-index:2;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,rgba(0,0,0,0) 40%,rgba(120,0,0,.55) 85%,rgba(40,0,0,.85));opacity:0;animation:dvvig .8s ease-out infinite}
+@keyframes dvvig{0%{opacity:.9}18%{opacity:.35}30%{opacity:.75}100%{opacity:.25}}
+.dvburn{position:absolute;z-index:5;pointer-events:none;font:italic 900 54px/1 "Bricolage Grotesque","Arial Black",sans-serif;color:#ffefe0;-webkit-text-stroke:2px #4a0006;text-shadow:0 0 14px #ff3a0a,0 0 40px #ff1a00;transform:translate(-50%,-50%) rotate(-8deg) scale(2.4);opacity:0;animation:dvburn 1.6s cubic-bezier(.2,1.4,.4,1) both;white-space:nowrap}
+.dvburn.g{color:#fff6d0;-webkit-text-stroke-color:#5a3a00;text-shadow:0 0 14px #ffb020,0 0 40px #ff8a00}
+@keyframes dvburn{0%{opacity:0;transform:translate(-50%,-50%) rotate(-8deg) scale(2.4)}18%{opacity:1;transform:translate(-50%,-50%) rotate(-8deg) scale(1)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-60%) rotate(-8deg) scale(1.05)}}
+.dvchug .dvchc.go{text-shadow:0 0 30px #ff3a0a,0 0 90px #ff1a00}
+.dvbye{position:absolute;left:0;right:0;top:300px;text-align:center;z-index:6;pointer-events:none;font:italic 900 96px/1 "Bricolage Grotesque","Arial Black",sans-serif;color:#fff0e0;-webkit-text-stroke:3px #3a0004;text-shadow:0 0 20px #ff3a0a,0 0 70px #ff1a00;animation:dvbye 2.2s ease-out both}
+.dvbye small{display:block;font:700 22px/1.4 "Bricolage Grotesque",sans-serif;letter-spacing:.3em;-webkit-text-stroke:0;color:#ffb08a;text-shadow:0 2px 8px #000}
+@keyframes dvbye{0%{opacity:0;transform:scale(1.3);filter:blur(6px)}15%{opacity:1;transform:scale(1);filter:none}75%{opacity:1}100%{opacity:0;transform:translateY(-30px)}}
+
 </style>
 
 <div id="tv" class="hide">
 <div id="stageWrap"><div id="stage" role="application" aria-label="Elgfest på TV-en">
-<div class="bg"><div class="grid"></div><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="kino"><b class="kb k1"></b><b class="kb k2"></b><b class="kb k3"></b><i class="kd" style="left:150px;top:420px;animation-delay:-1.0s;animation-duration:11.0s"></i><i class="kd" style="left:210px;top:300px;animation-delay:-4.0s;animation-duration:13.0s"></i><i class="kd" style="left:300px;top:500px;animation-delay:-7.0s;animation-duration:10.0s"></i><i class="kd" style="left:560px;top:260px;animation-delay:-2.0s;animation-duration:14.0s"></i><i class="kd" style="left:640px;top:430px;animation-delay:-9.0s;animation-duration:12.0s"></i><i class="kd" style="left:720px;top:340px;animation-delay:-5.0s;animation-duration:15.0s"></i><i class="kd" style="left:980px;top:300px;animation-delay:-3.0s;animation-duration:12.0s"></i><i class="kd" style="left:1050px;top:470px;animation-delay:-8.0s;animation-duration:11.0s"></i><i class="kd" style="left:1120px;top:380px;animation-delay:-6.0s;animation-duration:13.0s"></i><i class="kd" style="left:860px;top:520px;animation-delay:-10.0s;animation-duration:14.0s"></i></div></div><style id="kinoScene">
+<div class="bg"><div class="grid"></div><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="kino"><b class="kb k1"></b><b class="kb k2"></b><b class="kb k3"></b><b class="kf"></b><i class="kd" style="left:150px;top:420px;animation-delay:-1.0s;animation-duration:11.0s"></i><i class="kd" style="left:210px;top:300px;animation-delay:-4.0s;animation-duration:13.0s"></i><i class="kd" style="left:300px;top:500px;animation-delay:-7.0s;animation-duration:10.0s"></i><i class="kd" style="left:560px;top:260px;animation-delay:-2.0s;animation-duration:14.0s"></i><i class="kd" style="left:640px;top:430px;animation-delay:-9.0s;animation-duration:12.0s"></i><i class="kd" style="left:720px;top:340px;animation-delay:-5.0s;animation-duration:15.0s"></i><i class="kd" style="left:980px;top:300px;animation-delay:-3.0s;animation-duration:12.0s"></i><i class="kd" style="left:1050px;top:470px;animation-delay:-8.0s;animation-duration:11.0s"></i><i class="kd" style="left:1120px;top:380px;animation-delay:-6.0s;animation-duration:13.0s"></i><i class="kd" style="left:860px;top:520px;animation-delay:-10.0s;animation-duration:14.0s"></i></div></div><style id="kinoAvslor">
+.kino .kb{rotate:0deg;transition:rotate 1.3s cubic-bezier(.45,0,.2,1),opacity 1s ease}
+#stage.kRev .kino .k1{rotate:13deg;opacity:.27}
+#stage.kRev .kino .k3{rotate:-13deg;opacity:.27}
+#stage.kRev .kino .k2{opacity:.2}
+#stage.kInp .kino .kb{opacity:.1}
+.kino:before{transition:opacity 1s ease}
+#stage.kRev .kino:before{opacity:1}
+.kino .kf{position:absolute;left:50%;bottom:-60px;width:900px;height:260px;margin-left:-450px;border-radius:50%;
+ background:radial-gradient(ellipse 50% 50% at 50% 50%,rgba(255,244,220,.5),color-mix(in srgb,var(--gacc,#FFB547) 30%,transparent) 40%,transparent 70%);opacity:0}
+#stage.kRev .kino .kf{animation:kFlash 1.4s ease-out .25s both}
+@keyframes kFlash{0%{opacity:0;transform:scale(.6)}25%{opacity:.9}100%{opacity:0;transform:scale(1.15)}}
+@media (prefers-reduced-motion:reduce){.kino .kb{transition:none}#stage.kRev .kino .kf{animation:none}}
+</style><style id="kinoScene">
 .bg .kino{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity 1.2s ease}
 #stage:not(:has(#s-lobby.on)):not(:has(#s-title.on)) .bg .kino{opacity:1}
 .kino .kb{position:absolute;top:-40px;width:560px;height:820px;margin-left:-280px;transform-origin:50% 0;
@@ -5024,10 +5048,40 @@ return { cig: cig, tail: tail, can: can };
 
 // makeDevilStar: Djevelelgen som «stjerne» i vibe check-scenen (samme grensesnitt som makeKongle: group, pose).
 // Bygger elgen med hele kroppen inn i scenens renderer, kler den om (devilDress) og styrer røyken selv.
+// ---- Djevelelgen, realisme (djevel/kvalitet): pels på hodet, røykgule tenner, matt bein-gevir ----
+function devilReal(P, D) {
+var THREE = P.T, g = P.get, rig = g('rig'), head = g('head'), fur = g('furMat');
+var sd = 29; function rnd() { sd = (sd * 16807) % 2147483647; return (sd - 1) / 2147483646; }
+var c = document.createElement('canvas'); c.width = c.height = 256; var x = c.getContext('2d'); x.fillStyle = '#000'; x.fillRect(0, 0, 256, 256);
+for (var i = 0; i < 9000; i++) { var X = rnd() * 256, Y = rnd() * 256, v = Math.floor(70 + rnd() * 185); x.strokeStyle = 'rgba(' + v + ',' + v + ',' + v + ',1)'; x.lineWidth = 0.6 + rnd() * 1.1; x.beginPath(); x.moveTo(X, Y); x.lineTo(X + (rnd() - 0.5) * 2, Y + 1.5 + rnd() * 3); x.stroke(); }
+var nt = new THREE.CanvasTexture(c); nt.wrapS = nt.wrapT = THREE.RepeatWrapping;
+function shellsOn(mesh, o) { var N = o.n, out = [];
+for (var k = 1; k <= N; k++) { (function (L) {
+var col = new THREE.Color(o.base).lerp(new THREE.Color(o.tip), Math.pow(L, 0.9));
+var m = new THREE.MeshStandardMaterial({ color: col, roughness: 0.75, envMapIntensity: 0.25 });
+m.onBeforeCompile = function (sh) { sh.uniforms.uL = { value: L }; sh.uniforms.uLen = { value: o.len }; sh.uniforms.uT = { value: nt }; sh.uniforms.uD = { value: new THREE.Vector2(o.rep[0], o.rep[1]) };
+sh.vertexShader = 'uniform float uL; uniform float uLen; varying vec2 vRuv;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\ntransformed += normalize(objectNormal) * uL * uLen; transformed.y -= uL * uL * uLen * 0.35; vRuv = uv;');
+sh.fragmentShader = 'uniform float uL; uniform sampler2D uT; uniform vec2 uD; varying vec2 vRuv;\n' + sh.fragmentShader.replace('#include <map_fragment>', '#include <map_fragment>\nfloat fz = texture2D(uT, vRuv * uD).r; if (fz < uL * 0.95 + 0.03) discard; diffuseColor.rgb *= mix(0.5, 1.1, uL);'); };
+m.customProgramCacheKey = function () { return 'dvreal'; };
+var sm = new THREE.Mesh(mesh.geometry, m); sm.renderOrder = k; sm.castShadow = false; mesh.add(sm); out.push(sm); })(k / N); }
+return out; }
+var hsl = {}, seen = [];
+(head || rig).traverse(function (o) { if (!o.isMesh || !o.material || Array.isArray(o.material)) { return; } var m = o.material;
+// kort, tett pels over hodet (bare flater med pelsmaterialet og uv)
+if (window.__dvHeadFur && fur && m === fur && o.geometry && o.geometry.attributes.uv && o.geometry.attributes.position.count < 60000 && !o.userData.dvR) { o.userData.dvR = 1; shellsOn(o, { base: 0x0d0a0c, tip: 0x3c3238, len: 0.07, rep: [60, 60], n: 7 }); }
+if (seen.indexOf(m) >= 0 || !m.color || m === g('eyeWhite') || m === g('irisMat') || m.transparent) { return; } seen.push(m); m.color.getHSL(hsl);
+// skinnende hvite tenner blir røykgule og matte
+if (hsl.l > 0.9 && m.map && o.geometry && o.geometry.type === 'PlaneGeometry') { m.color.setHex(0x8a7c68); m.roughness = 0.6; if (m.clearcoat) { m.clearcoat = 0.15; } }
+else if (hsl.l > 0.72 && !m.map && !m.metalness) { m.color.setHSL(0.11, 0.35, 0.42); m.roughness = Math.max(m.roughness || 0, 0.55); if (m.emissive) { m.emissive.setHex(0); } if (m.clearcoat) { m.clearcoat = 0.2; } } });
+// gevir: mørkt, matt bein med svak glans i kantene
+var bone = g('boneMat'); if (bone) { bone.color.setHex(0x221a17); bone.roughness = 0.62; bone.metalness = 0; if (bone.clearcoat != null) { bone.clearcoat = 0.25; bone.clearcoatRoughness = 0.5; } if (bone.emissive) { bone.emissive.setHex(0); } }
+if (fur) { fur.roughness = 0.9; }
+}
+
 function makeDevilStar(THREE, scene, R) {
 var dummyCam = new THREE.PerspectiveCamera(34, 16 / 9, 0.1, 100);
 var n0 = scene.children.length;
-var e = buildElg(THREE, null, 1280, 720, { host: { renderer: R, scene: scene, camera: dummyCam }, dress: devilDress, yaw: 0 });
+var e = buildElg(THREE, null, 1280, 720, { host: { renderer: R, scene: scene, camera: dummyCam }, dress: function (P) { var r = devilDress(P); try { devilReal(P, r); } catch (e) { console.warn(e); } return r; }, yaw: 0 });
 var added = scene.children.slice(n0), rig = added[0];
 var group = new THREE.Group(), inner = new THREE.Group(); group.add(inner);
 added.forEach(function (o) { scene.remove(o); inner.add(o); });
@@ -5040,7 +5094,7 @@ inner.scale.setScalar(S); inner.position.y = -box.min.y * S;
 var hp = new THREE.Vector3(), _v = new THREE.Vector3(), _q = new THREE.Quaternion();
 // røyk: små drag fra gloen + store skyer når han blåser ut
 var smT = (function () { var c = document.createElement('canvas'); c.width = c.height = 128; var x = c.getContext('2d'); for (var i = 0; i < 26; i++) { var X = 64 + (Math.random() - 0.5) * 50, Y = 64 + (Math.random() - 0.5) * 50, r = 14 + Math.random() * 30, gg = x.createRadialGradient(X, Y, 0, X, Y, r); gg.addColorStop(0, 'rgba(255,255,255,.22)'); gg.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = gg; x.fillRect(0, 0, 128, 128); } var t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding; return t; })();
-var puffs = []; for (var i = 0; i < 46; i++) { var sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: smT, transparent: true, opacity: 0, depthWrite: false, color: 0xb8b0c0 })); sp.visible = false; scene.add(sp); puffs.push({ s: sp, t0: -9, life: 1, v: new THREE.Vector3(), s0: 0.1, s1: 0.5, o: 0.5 }); }
+var puffs = []; for (var i = 0; i < 46; i++) { var sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: smT, transparent: true, opacity: 0, depthWrite: false, color: 0x6e646c })); sp.visible = false; scene.add(sp); puffs.push({ s: sp, t0: -9, life: 1, v: new THREE.Vector3(), s0: 0.1, s1: 0.5, o: 0.5 }); }
 var pi = 0, lastPuff = 0, blowAt = -9, blowN = 0, inhaleAt = -9, lastT = 0, lighter = 0;
 function puff(pos, vel, life, s0, s1, o, T) { var p = puffs[pi++ % puffs.length]; p.s.position.copy(pos); p.v.copy(vel); p.t0 = T; p.life = life; p.s0 = s0; p.s1 = s1; p.o = o; p.s.visible = true; p.s.material.rotation = Math.random() * 6; }
 // lighteren: en liten flamme og et varmt lys nedenfra
@@ -5117,7 +5171,7 @@ var amb = new THREE.HemisphereLight(0x9a86ff, 0x1a0a06, 0.0); scene.add(amb);
 // ---- floor: black lacquer with a faint grid of boards ----
 var floorT = cvTex(512, 512, function (x, w, h) { x.fillStyle = '#0d0a14'; x.fillRect(0, 0, w, h); for (var i = 0; i < 8; i++) { x.fillStyle = i % 2 ? '#100c18' : '#0b0911'; x.fillRect(0, i * 64, w, 64); x.fillStyle = 'rgba(0,0,0,.6)'; x.fillRect(0, i * 64, w, 2); } for (var k = 0; k < 900; k++) { x.fillStyle = 'rgba(255,255,255,' + (rnd() * 0.03) + ')'; x.fillRect(rnd() * w, rnd() * h, 2, 1); } });
 floorT.wrapS = floorT.wrapT = THREE.RepeatWrapping; floorT.repeat.set(6, 10);
-var floor = new THREE.Mesh(new THREE.PlaneGeometry(60, 80), new THREE.MeshStandardMaterial({ map: floorT, roughness: 0.32, metalness: 0.35, envMapIntensity: 0.4 }));
+var floor = new THREE.Mesh(new THREE.PlaneGeometry(60, 80), new THREE.MeshStandardMaterial({ map: floorT, roughness: 0.86, metalness: 0.1, envMapIntensity: 0.6 }));
 floor.rotation.x = -Math.PI / 2; floor.position.z = -10; floor.receiveShadow = true; scene.add(floor);
 
 // ---- the back: velvet curtain wall + marquee doorway + neon sign ----
@@ -5230,7 +5284,7 @@ kz: DZ + 1.1, kx: 0, kyaw: 0, mood: 'idle', ko: {}, walkT0: -9, walkFrom: DZ + 1
 cam: { p: new THREE.Vector3(0, 5.6, 19), l: new THREE.Vector3(0, 1.6, -5) }, camFrom: null, camTo: null, camT0: -9, camDur: 1,
 pAim: null, pAimFrom: null, pAimT0: -9, kick: 0 };
 cam.position.copy(st.cam.p); cam.lookAt(st.cam.l);
-var CAMS = { wide: [[0, 5.6, 19], [0, 1.6, -5]], door: [[0, 4.2, 9.5], [0, 2.6, DZ]], track: [[0, 3.9, 14], [0, 2.2, -2]], front: [[0, 3.7, 12.2], [0, 2.45, 0.2]], close: [[0, 3.6, 8.6], [0, 3.0, 1.4]], face: [[0.7, 4.55, DZ + 5.0], [0, 4.35, DZ + 1.1]], take: [[0.3, 4.35, 6.3], [0, 4.0, 2.2]], door2: [[-1.4, 2.2, DZ + 7.5], [0, 3.6, DZ]], wide2: [[0, 7.2, 23], [0, 1.4, -6]], judge: [[0, 4.25, 10.4], [0, 3.6, 2.2]] };
+var CAMS = { wide: [[0, 5.6, 19], [0, 1.6, -5]], door: [[0, 4.2, 9.5], [0, 2.6, DZ]], track: [[0, 3.9, 14], [0, 2.2, -2]], front: [[0, 3.7, 12.2], [0, 2.45, 0.2]], close: [[0, 3.6, 8.6], [0, 3.0, 1.4]], face: [[0.7, 4.55, DZ + 5.0], [0, 4.35, DZ + 1.1]], take: [[0.3, 4.35, 6.3], [0, 4.0, 2.2]], judgeL: [[-1.2, 4.1, 9.8], [-0.45, 3.55, 2.2]], judgeR: [[1.2, 4.1, 9.8], [0.45, 3.55, 2.2]], exit: [[0, 3.6, 12.2], [0, 2.3, 2.2]], door2: [[-1.4, 2.2, DZ + 7.5], [0, 3.6, DZ]], wide2: [[0, 7.2, 23], [0, 1.4, -6]], judge: [[0, 4.25, 10.4], [0, 3.6, 2.2]] };
 function camTo(name, dur) { var c = CAMS[name]; st.camFrom = { p: cam.position.clone(), l: st.cam.l.clone() }; st.camTo = { p: new THREE.Vector3(c[0][0], c[0][1], c[0][2]), l: new THREE.Vector3(c[1][0], c[1][1], c[1][2]) }; st.camT0 = T; st.camDur = dur || 1.5; }
 function lightOn(k) { var s = spots[k]; s.want = 1; s.t0 = T; st.lit = 1; }
 function lightOff(k) { var s = spots[k]; s.want = 0; s.t0 = T; }
@@ -5264,7 +5318,10 @@ function fire(p, at, amp) { p.t = at; p.amp = amp || 1; for (var k = 0; k < 26; 
 var es = { boltT: [], shake: 0, shT: -9, follow: null, fT0: -9, pf: false, last: -9 };
 function boltV(T) { var v = 0; es.boltT.forEach(function (b) { var a = T - b.t; if (a < 0 || a > 0.7) { return; } var f = a < 0.05 ? 1 : a < 0.1 ? 0.12 : a < 0.16 ? 0.85 : a < 0.22 ? 0.2 : a < 0.3 ? 0.6 : Math.max(0, 0.6 - (a - 0.3) * 1.6); v = Math.max(v, f * b.s); }); return v; }
 return {
+pyTs: pyTs,
 cue: function (name, a) {
+if (name === 'pyroSide') { pyro.forEach(function (p) { if (p.sd === a) { fire(p, T + p.i * 0.06, 0.8); } }); return true; }
+if (name === 'pyroRow') { pyro.forEach(function (p) { if (p.i === a) { fire(p, T, 1); } }); return true; }
 if (name === 'bolt') { es.boltT.push({ t: T, s: a || 1 }); st.lit = 1; return true; }
 if (name === 'pyro') { var now = T; pyro.forEach(function (p) { fire(p, a === 'all' ? now + rnd() * 0.08 : now + p.i * 0.13, a === 'all' ? 0.8 : 1); }); return true; }
 if (name === 'pyroFollow') { es.pf = !!a; pyro.forEach(function (p) { p.done = false; }); return true; }
@@ -5301,9 +5358,80 @@ var sa = T - es.shT, sv = es.shake * Math.exp(-sa * 3.2); if (sa >= 0 && sv > 0.
 };
 })();
 
+// ---- Djevelelgens scener (djevel/scener): kamera på ansiktet, helvetesport i gulvet ----
+var SCN = (function () {
+var C0 = new THREE.Vector3(0, 0, 2.2);
+// glødende ring i gulvet
+var ringT = cvTex(256, 256, function (x, w, h) { var g = x.createRadialGradient(w / 2, h / 2, w * 0.05, w / 2, h / 2, w / 2); g.addColorStop(0, 'rgba(255,240,200,1)'); g.addColorStop(0.3, 'rgba(255,150,40,.95)'); g.addColorStop(0.62, 'rgba(220,30,0,.7)'); g.addColorStop(0.85, 'rgba(120,0,0,.25)'); g.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = g; x.fillRect(0, 0, w, h);
+x.globalCompositeOperation = 'destination-out'; for (var i = 0; i < 26; i++) { var a = rnd() * Math.PI * 2, r = w * (0.12 + rnd() * 0.3); x.strokeStyle = 'rgba(0,0,0,' + (0.3 + rnd() * 0.4) + ')'; x.lineWidth = 2 + rnd() * 5; x.beginPath(); x.moveTo(w / 2 + Math.cos(a) * r * 0.3, h / 2 + Math.sin(a) * r * 0.3); x.lineTo(w / 2 + Math.cos(a + 0.2) * r, h / 2 + Math.sin(a + 0.2) * r); x.stroke(); } });
+var holeM = new THREE.MeshBasicMaterial({ map: ringT, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false });
+var hole = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), holeM); hole.rotation.x = -Math.PI / 2; hole.position.set(0, 0.07, 2.2); scene.add(hole);
+var holeL = new THREE.PointLight(0xff4a10, 0, 12, 1.4); holeL.position.set(0, 0.6, 2.6); scene.add(holeL);
+// flammering
+var ringF = []; for (var i = 0; i < 14; i++) { var s = new THREE.Sprite(new THREE.SpriteMaterial({ map: ENT.pyTs[i % 4], transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false, opacity: 0.6 })); s.center.set(0.5, 0); s.visible = false; scene.add(s); ringF.push({ s: s, a: i / 14 * Math.PI * 2, ph: rnd() * 9 }); }
+// røyksøyle
+var smk = []; for (var j = 0; j < 10; j++) { var sm = new THREE.Sprite(new THREE.SpriteMaterial({ map: smokeT, transparent: true, depthWrite: false, opacity: 0, color: 0x4a3a40 })); sm.visible = false; scene.add(sm); smk.push(sm); }
+var sc = { hT: -9, sinkT: -9, sinkD: 1.8, depth: 7.5 };
+return {
+cue: function (name, a) {
+if (name === 'faceCam') { var hpp = K.headPos(), d = (a && a.dist) || 2.6; st.camFrom = { p: cam.position.clone(), l: st.cam.l.clone() }; st.camTo = { p: new THREE.Vector3(hpp.x + ((a && a.x) || 0.25), hpp.y + 0.15, hpp.z + d), l: new THREE.Vector3(hpp.x, hpp.y - 0.15 + ((a && a.up) || 0), hpp.z) }; st.camT0 = T; st.camDur = (a && a.d) || 0.6; return true; }
+if (name === 'hell') { sc.hT = T; C0.set(st.kx, 0, st.kz); hole.position.set(C0.x, 0.07, C0.z); holeL.position.set(C0.x, 0.6, C0.z + 0.6); return true; }
+if (name === 'sink') { sc.sinkT = T; sc.sinkD = a || 1.8; smk.forEach(function (s, k) { s.userData = { t: T + k * 0.12, x: C0.x + (rnd() - 0.5) * 1.2, v: 1.2 + rnd() * 1.1, r: rnd() * 6 }; }); return true; }
+return false;
+},
+frame: function (T) {
+var ht = T - sc.hT, hv = sc.hT < 0 ? 0 : smooth(0, 0.6, ht) * (1 - smooth(sc.sinkD + 1.4, sc.sinkD + 2.6, T - Math.max(sc.sinkT, 0)) * (sc.sinkT > 0 ? 1 : 0));
+var rad = 0.4 + 2.2 * smooth(0, 0.9, ht); hole.scale.set(rad * 2, rad * 2, 1); holeM.opacity = hv * 0.7; holeL.intensity = hv * (5 + Math.sin(T * 17) * 0.8);
+ringF.forEach(function (f, k) { f.s.visible = hv > 0.02; if (!f.s.visible) { return; } var fl = 0.8 + 0.2 * Math.sin(T * 23 + f.ph) * Math.sin(T * 9 + k); f.s.position.set(C0.x + Math.cos(f.a + T * 0.6) * rad * 0.92, 0.02, C0.z + Math.sin(f.a + T * 0.6) * rad * 0.92); f.s.scale.set(0.5, (1.0 + 0.8 * smooth(0, 1, T - Math.max(0, sc.sinkT)) * (sc.sinkT > 0 ? 1 : 0)) * hv * fl, 1); f.s.material.map = ENT.pyTs[(Math.floor(T * 15) + k) % 4]; });
+if (sc.sinkT > 0) { var su = clamp((T - sc.sinkT) / sc.sinkD), e = su * su * (3 - 2 * su); K.group.position.y = -sc.depth * e - 0.25 * Math.sin(T * 40) * (1 - e) * 0.1; K.group.rotation.y = e * 1.2; }
+smk.forEach(function (s) { var u = s.userData; if (!u || T < u.t) { s.visible = false; return; } var a = (T - u.t) / 3.2; if (a > 1) { s.visible = false; return; } s.visible = true; s.position.set(u.x + Math.sin(T + u.r) * 0.3, 0.5 + a * u.v * 4, C0.z + 0.3); var z = 1.5 + a * 4; s.scale.set(z, z, 1); s.material.opacity = 0.55 * Math.min(1, a * 5) * (1 - a); s.material.rotation = u.r + a; });
+}
+};
+})();
+// ---- filmisk etterbehandling (djevel/kvalitet): HDR, glød (bloom), ACES, vignett, filmkorn, linsefarge ----
+var POST = (function () {
+try {
+if (!R.capabilities.isWebGL2 || /[?#&]utenpost/.test(location.href)) { return null; }
+R.toneMapping = THREE.NoToneMapping; Object.keys(spots).forEach(function (k) { var m = spots[k].beam.material; m.fragmentShader = m.fragmentShader.replace('gl_FragColor = vec4(uC * a, 1.0);', 'gl_FragColor = vec4(pow(uC * a, vec3(2.2)) * 1.5, 1.0);'); m.needsUpdate = true; }); var sz = new THREE.Vector2(); R.getDrawingBufferSize(sz);
+var hdr = new THREE.WebGLRenderTarget(sz.x, sz.y, { type: THREE.HalfFloatType, samples: 4 });
+var lv = [2, 4, 8, 16].map(function (d) { var w = Math.max(8, Math.round(sz.x / d)), h = Math.max(8, Math.round(sz.y / d)); return { a: new THREE.WebGLRenderTarget(w, h, { type: THREE.HalfFloatType }), b: new THREE.WebGLRenderTarget(w, h, { type: THREE.HalfFloatType }), w: w, h: h }; });
+var qc = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1), qs = new THREE.Scene(), quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2)); qs.add(quad); quad.frustumCulled = false;
+var VS = 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }';
+function M(fs, u) { return new THREE.ShaderMaterial({ uniforms: u, vertexShader: VS, fragmentShader: fs, depthTest: false, depthWrite: false, toneMapped: false }); }
+var bright = M('uniform sampler2D t; uniform float thr; varying vec2 vUv; void main(){ vec3 c = texture2D(t, vUv).rgb; float l = max(c.r, max(c.g, c.b)); float k = smoothstep(thr, thr * 2.2, l); gl_FragColor = vec4(min(c * k, vec3(12.0)), 1.0); }', { t: { value: null }, thr: { value: 0.9 } });
+var blur = M('uniform sampler2D t; uniform vec2 dir; varying vec2 vUv; void main(){ vec3 s = texture2D(t, vUv).rgb * 0.2270; s += texture2D(t, vUv + dir * 1.3846).rgb * 0.3162; s += texture2D(t, vUv - dir * 1.3846).rgb * 0.3162; s += texture2D(t, vUv + dir * 3.2308).rgb * 0.0703; s += texture2D(t, vUv - dir * 3.2308).rgb * 0.0703; gl_FragColor = vec4(s, 1.0); }', { t: { value: null }, dir: { value: new THREE.Vector2() } });
+var fin = M([
+'uniform sampler2D t; uniform sampler2D b0; uniform sampler2D b1; uniform sampler2D b2; uniform sampler2D b3; uniform float exp0; uniform float bk; uniform float tm; uniform float vig; uniform float grain; uniform float ca; uniform vec3 lift; varying vec2 vUv;',
+'vec3 RRT(vec3 v){ vec3 a = v * (v + 0.0245786) - 0.000090537; vec3 b = v * (0.983729 * v + 0.4329510) + 0.238081; return a / b; }',
+'vec3 aces(vec3 c){ const mat3 I = mat3(vec3(0.59719,0.07600,0.02840), vec3(0.35458,0.90834,0.13383), vec3(0.04823,0.01566,0.83777)); const mat3 O = mat3(vec3(1.60475,-0.10208,-0.00327), vec3(-0.53108,1.10813,-0.07276), vec3(-0.07367,-0.00605,1.07602)); c *= 1.0/0.6; c = I * c; c = RRT(c); c = O * c; return clamp(c, 0.0, 1.0); }',
+'vec3 srgb(vec3 c){ return mix(c * 12.92, 1.055 * pow(c, vec3(1.0/2.4)) - 0.055, step(vec3(0.0031308), c)); }',
+'float h(vec2 p){ return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }',
+'void main(){ vec2 d = vUv - 0.5; float r2 = dot(d, d);',
+' vec3 c; c.g = texture2D(t, vUv).g; c.r = texture2D(t, vUv - d * ca * r2).r; c.b = texture2D(t, vUv + d * ca * r2).b;',
+' vec3 bl = texture2D(b0, vUv).rgb * 0.5 + texture2D(b1, vUv).rgb * 0.7 + texture2D(b2, vUv).rgb * 0.9 + texture2D(b3, vUv).rgb * 1.1;',
+' c = (c + bl * bk) * exp0; c = aces(c); c += lift * (1.0 - c);',
+' c *= mix(1.0, smoothstep(0.95, 0.18, sqrt(r2) * 1.35), vig);',
+' c = srgb(c); c += (h(vUv * 1000.0 + tm) - 0.5) * grain;',
+' gl_FragColor = vec4(c, 1.0); }'].join('\n'), { t: { value: null }, b0: { value: null }, b1: { value: null }, b2: { value: null }, b3: { value: null }, exp0: { value: 1 }, bk: { value: 0.22 }, tm: { value: 0 }, vig: { value: 0.75 }, grain: { value: 0.035 }, ca: { value: 0.018 }, lift: { value: new THREE.Color(0.012, 0.004, 0.006) } });
+function pass(mat, tgt) { quad.material = mat; R.setRenderTarget(tgt); R.render(qs, qc); }
+return {
+fin: fin,
+render: function (T) {
+var ex = R.toneMappingExposure; R.setRenderTarget(hdr); R.render(scene, cam);
+bright.uniforms.t.value = hdr.texture; pass(bright, lv[0].a);
+for (var i = 0; i < lv.length; i++) { var L = lv[i]; if (i > 0) { blur.uniforms.t.value = lv[i - 1].a.texture; blur.uniforms.dir.value.set(0, 0); pass(blur, L.a); }
+blur.uniforms.t.value = L.a.texture; blur.uniforms.dir.value.set(1 / L.w, 0); pass(blur, L.b); blur.uniforms.t.value = L.b.texture; blur.uniforms.dir.value.set(0, 1 / L.h); pass(blur, L.a); }
+var u = fin.uniforms; u.t.value = hdr.texture; u.b0.value = lv[0].a.texture; u.b1.value = lv[1].a.texture; u.b2.value = lv[2].a.texture; u.b3.value = lv[3].a.texture; u.exp0.value = ex * 1.2; u.tm.value = (T * 60) % 97;
+pass(fin, null);
+},
+dispose: function () { hdr.dispose(); lv.forEach(function (L) { L.a.dispose(); L.b.dispose(); }); }
+};
+} catch (e) { return null; }
+})();
+
 var api = {
 cue: function (name, a) {
-if (ENT.cue(name, a)) { return; }
+if (ENT.cue(name, a) || SCN.cue(name, a)) { return; }
 if (name === 'reset') { st.carpet = 0; }
 else if (name === 'l' || name === 'r' || name === 'd' || name === 'f' || name === 'p' || name === 'S') { lightOn(name); }
 else if (name === 'off') { (a || ['l', 'r', 'd', 'f', 'p']).forEach(lightOff); }
@@ -5382,8 +5510,8 @@ if (st.sparkT0 >= 0) { var sdt = 0.016; SPV.forEach(function (p, i) { p.y -= p.v
 // camera
 if (st.camTo) { var cuu = smooth(0, 1, (T - st.camT0) / st.camDur); cam.position.lerpVectors(st.camFrom.p, st.camTo.p, cuu); st.cam.l.lerpVectors(st.camFrom.l, st.camTo.l, cuu); }
 var drift = 0.08; cam.position.x += Math.sin(T * 0.4) * drift * 0.02; cam.lookAt(st.cam.l.x + Math.sin(T * 0.37) * drift, st.cam.l.y + Math.sin(T * 0.53) * drift * 0.5, st.cam.l.z);
-ENT.frame(T);
-if (noDraw !== true) { R.render(scene, cam); }
+ENT.frame(T); SCN.frame(T);
+if (noDraw !== true) { if (POST) { POST.render(T); } else { R.render(scene, cam); } }
 if (live) { raf = requestAnimationFrame(frame); }
 }
 if (live) { raf = requestAnimationFrame(frame); } else { frame(); }
@@ -7983,7 +8111,7 @@ function dvSwing(id) { var cur = document.querySelector('#stage .scr.on'), nx = 
 function show(id) { dvSwing(id); if (typeof stage !== 'undefined' && stage) { stage.classList.toggle('endfx', id === 's-end'); } ['s-lobby', 's-title', 's-write', 's-duel', 's-scores', 's-fvote', 's-end', 's-draw', 's-bingo', 's-who', 's-gal', 's-shirt', 's-pod', 's-quiz', 's-auk', 's-staf', 's-raad'].forEach(function (s) { $(s).classList.toggle('on', s === id); }); }
 var INPUT_PH = ['dpick', 'dguess', 'write', 'vote', 'fwrite', 'fvote', 'draw', 'lie', 'guess', 'wvote', 'wguess', 'sphint', 'spvote', 'spguess', 'tplace', 'eguess', 'rnight', 'rday', 'rvote', 'slog', 'svote', 'qsab', 'qask', 'abid', 'swrite', 'sguess', 'sfvote', 'hwrite', 'hguess', 'rplay'];
 function myRes(m) { H.myr = { id: 'm' + Math.random().toString(36).slice(2, 7), ph: H.phase, m: m }; pushState(); }
-function phase(p) { H.phase = p; H.myr = null; /* ELGBLIKK */ try { if (/reveal$|^r?show$/.test(p) && typeof elgReact === 'function' && document.getElementById('stage').classList.contains('corner')) { setTimeout(function () { if (H.phase === p) { elgReact('look', 0.55); } }, 350); } } catch (e) {} $('ctrl').classList.toggle('hide', INPUT_PH.indexOf(p) < 0); if (INPUT_PH.indexOf(p) < 0) { cdown(0); } pushState(); }
+function phase(p) { H.phase = p; H.myr = null; /* KINOAVSLOR */ try { var kst = document.getElementById('stage'); kst.classList.toggle('kRev', /reveal$|^r?show$|^(qrev|rres|sfvres|shchamp|asold)$/.test(p)); kst.classList.toggle('kInp', typeof INPUT_PH !== 'undefined' && INPUT_PH.indexOf(p) >= 0); } catch (e) {} /* ELGBLIKK */ try { if (/reveal$|^r?show$/.test(p) && typeof elgReact === 'function' && document.getElementById('stage').classList.contains('corner')) { setTimeout(function () { if (H.phase === p) { elgReact('look', 0.55); } }, 350); } } catch (e) {} $('ctrl').classList.toggle('hide', INPUT_PH.indexOf(p) < 0); if (INPUT_PH.indexOf(p) < 0) { cdown(0); } pushState(); }
 function info(t) { $('info').textContent = t || ''; }
 function later(ms, f) { var id = H.run; setTimeout(function () { if (id === H.run) { f(); } }, T(ms)); }
 
@@ -8340,13 +8468,14 @@ for (var ci = 0; ci < order.length; ci++) {
 var p = order[ci], sl = slots[p.k], v = H.vc.v[p.k] || null, side = sl.left ? -1 : 1, jd = vcJudge(p, v, taste, ctx);
 H.vc.cur = p.k; pushState();
 Object.keys(slots).forEach(function (k) { slots[k].el.classList.toggle('on', k === p.k); slots[k].el.classList.toggle('dim', k !== p.k); });
-S.cue('aim', { x: (sl.x - 640) / 640 * 6.5, z: 4.6 }); S.kon('scan', { yaw: 0, side: side }); SFX.play('whoosh');
+S.cue('cam', { n: side < 0 ? 'judgeL' : 'judgeR', d: 0.9 }); S.cue('aim', { x: (sl.x - 640) / 640 * 6.5, z: 4.6 }); S.kon('scan', { yaw: 0, side: side }); SFX.play('whoosh');
 hud.querySelectorAll('.vc2cap').forEach(function (c) { c.remove(); }); var card = vcCard(p, v, sl); hud.appendChild(card.el); if (Math.random() < 0.7) { cap(fill(pick(VC_LINES.scan), { n: p.n }), { away: side }); }
 await wait(300); SFX.play('rattle', 1.1);
 await card.spin(jd.s, per * 0.38);
 SFX.play('thud'); card.done(jd); sl.bub.textContent = v ? vibeOf(v)[1] : '…'; sl.el.classList.add('rv');
 var good = jd.s >= 70, mid = jd.s >= 42 && !good;
 S.kon(good ? (jd.s >= 100 ? 'jubel' : 'point') : mid ? 'shrug' : 'cross', { yaw: 0, side: side, shades: good ? 0 : 1, mouth: good ? 'grin' : null });
+try { var dq = stagePos(sl.f), dst2 = h('div', 'dvburn' + (good ? ' g' : ''), good ? (jd.s >= 100 ? 'HELLIG!' : 'GODKJENT') : mid ? 'MJA.' : 'BRENT!'); dst2.style.left = (dq.x + dq.w / 2) + 'px'; dst2.style.top = Math.max(120, dq.y - 40) + 'px'; hud.appendChild(dst2); later(1700, function () { dst2.remove(); }); if (!mid) { S.cue('pyroSide', side); } if (!good && !mid) { S.cue('shake', 0.3); SFX.play('fire'); } } catch (e) {} /* djevel/scener */
 if (good) { SFX.play(jd.s >= 100 ? 'fanfare' : 'ding'); var q = stagePos(sl.f); burst(q.x + q.w / 2, q.y + 20, jd.s >= 100 ? 34 : 18, ['#FFD166', '#FF8FA3', '#3DD9C1'], 150); figMood(sl.f, 'happy'); } else if (mid) { SFX.play('pluck'); } else { SFX.play('buzz'); figMood(sl.f, 'sad'); }
 H.vc.r[p.k] = [jd.s, jd.t, jd.d, jd.st, v || '']; pushState();
 cap(pick(!v ? VC_LINES.none : jd.s >= 100 ? VC_LINES.perf : good ? VC_LINES.hi : mid ? VC_LINES.mid : VC_LINES.lo), { away: side });
@@ -8363,12 +8492,12 @@ H.vc.st = 'end'; H.vc.w = best ? best.k : null; H.vcBest = best ? best.k : null;
 if (wp) { var ws = slots[wp.k]; S.cue('aim', { x: (ws.x - 640) / 640 * 6.5, z: 4.6 }); S.kon('point', { yaw: 0, side: ws.left ? -1 : 1, shades: 0, mouth: 'grin' }); ws.el.classList.add('win'); figMood(ws.f, 'happy');
 if (inGame && P(wp.k)) { var pp = P(wp.k); pp.s += VC_BONUS; pp.gain = (pp.gain || 0) + VC_BONUS; }
 cap(fill(pick(VC_LINES.win), { n: wp.n }), { top: 330 }); var ban = h('div', 'vc2win'); ban.appendChild(h('small', null, 'Kveldens vibe')); ban.appendChild(h('b', null, wp.n)); if (inGame) { ban.appendChild(h('span', 'vc2plus', '+' + VC_BONUS + ' poeng')); } ban.appendChild(h('em', null, 'Djevelelgen var i ' + vibeOf(taste)[1] + '-humør i dag.')); hud.appendChild(ban);
-pushState(); SFX.play('drum', 0.8); await wait(900); SFX.play('fanfare'); S.cue('spark'); S.cue('kick'); S.kon('jubel', { yaw: 0, mouth: 'grin' }); var wq = stagePos(ws.f); burst(wq.x + wq.w / 2, wq.y + 30, 40, ['#FFD166', '#FF8FA3', '#3DD9C1', '#F6F1E7'], 220); S.cue('flash', 1.2);
+pushState(); SFX.play('drum', 0.8); await wait(900); SFX.play('fanfare'); S.cue('spark'); S.cue('kick'); S.cue('cam', { n: 'judge', d: 0.9 }); S.cue('pyro', 'all'); S.cue('shake', 0.3); S.kon('jubel', { yaw: 0, mouth: 'grin' }); var wq = stagePos(ws.f); burst(wq.x + wq.w / 2, wq.y + 30, 40, ['#FFD166', '#FF8FA3', '#3DD9C1', '#F6F1E7'], 220); S.cue('flash', 1.2);
 await wait(3600);
 } else { pushState(); await wait(1200); }
 // melding til hele gjengen: slapp stemning, gutta må på
-if (players.length > 1) { S.cue('cam', { n: 'take', d: 1.0 }); S.kon('point', { yaw: 0 }); hud.querySelectorAll('.vc2win,.vc2cap').forEach(function (c) { c.style.transition = 'opacity .3s'; c.style.opacity = 0; later(320, function () { c.remove(); }); });
-var stw = pick([['SLAPP', 'STEMNING'], ['OPP Å', 'NIKKE!'], ['MER', 'TRØKK!'], ['GUTTA', 'MÅ PÅ!']]), stp = h('div', 'dvstep'); stp.appendChild(h('small', null, 'Djevelelgen melder')); stp.appendChild(h('b', null, stw[0])); stp.appendChild(h('b', null, stw[1])); hud.appendChild(stp); SFX.play('devhit'); await wait(350); cap(pick(VC_LINES.step)); await wait(3300); stp.classList.add('out'); later(450, function () { stp.remove(); }); }
+if (players.length > 1) { S.cue('faceCam', { dist: 3.4, d: 0.5, up: 0.7 }); S.kon('point', { yaw: 0 }); hud.appendChild(h('div', 'dvvig')); SFX.play('heart'); later(800, function () { SFX.play('heart'); }); later(1600, function () { SFX.play('heart'); }); later(2400, function () { SFX.play('heart'); }); hud.querySelectorAll('.vc2win,.vc2cap').forEach(function (c) { c.style.transition = 'opacity .3s'; c.style.opacity = 0; later(320, function () { c.remove(); }); });
+var stw = pick([['SLAPP', 'STEMNING'], ['OPP Å', 'NIKKE!'], ['MER', 'TRØKK!'], ['GUTTA', 'MÅ PÅ!']]), stp = h('div', 'dvstep'); stp.appendChild(h('small', null, 'Djevelelgen melder')); stp.appendChild(h('b', null, stw[0])); stp.appendChild(h('b', null, stw[1])); hud.appendChild(stp); SFX.play('devhit'); await wait(350); cap(pick(VC_LINES.step)); await wait(3300); stp.classList.add('out'); hud.querySelectorAll('.dvvig').forEach(function (v) { v.remove(); }); S.cue('cam', { n: 'judge', d: 1.1 }); later(450, function () { stp.remove(); }); }
 // Festmodus: Djevelelgen tvinger de underkjente til å chugge (stor nedtelling på TV og mobil)
 H.vcChug = null;
 if (FM.on && H.vc && players.length) {
@@ -8383,18 +8512,23 @@ var all = chug.length === players.length && players.length > 1;
 cap(all ? 'Alle sammen. Glassene opp. Ingen unntak.' : pick(['Dere der. Drikk. Alt. Nå.', 'Underkjent betyr én ting. Bunnen opp.', 'Jeg vil se bunnen av glasset.', 'Du kan ikke forhandle med meg. Chug.']));
 var cg = h('div', 'dvchug'); var cw = h('div', 'dvchw'); 'CHUG!'.split('').forEach(function (ch, i) { var s = h('b', null, ch); s.style.animationDelay = (i * 0.07) + 's'; cw.appendChild(s); }); cg.appendChild(cw);
 cg.appendChild(h('div', 'dvchn', all ? 'ALLE SAMMEN' : chug.map(function (p) { return p.n; }).join(' · ')));
-var num = h('div', 'dvchc', ''); cg.appendChild(num); hud.appendChild(cg); SFX.play('fire'); await wait(1400);
-for (var cn = 5; cn >= 1; cn--) { num.textContent = cn; num.classList.remove('go'); void num.offsetWidth; num.classList.add('go'); SFX.play(cn > 1 ? 'drum' : 'fanfare', cn > 1 ? 0.25 : undefined); if (cn === 3) { S.kon('jubel', { yaw: 0 }); } await wait(900); }
-num.textContent = '🍺'; cw.classList.add('done'); S.cue('spark'); S.cue('blow'); SFX.play('exhale'); cap(pick(['Godt. Jeg er nesten stolt.', 'Sånn ja. Helvete er fornøyd.', 'Det der var vakkert.'])); await wait(2200);
-cg.classList.add('out'); await wait(400); cg.remove();
+var num = h('div', 'dvchc', ''); cg.appendChild(num); hud.appendChild(cg); SFX.play('fire'); S.cue('faceCam', { dist: 7, d: 1.0, up: 1.1 }); await wait(1400);
+for (var cn = 5; cn >= 1; cn--) { num.textContent = cn; num.classList.remove('go'); void num.offsetWidth; num.classList.add('go'); SFX.play(cn > 1 ? 'drum' : 'fanfare', cn > 1 ? 0.25 : undefined); if (cn === 3) { S.kon('jubel', { yaw: 0 }); } S.cue('pyroRow', 5 - cn); SFX.play('heart'); S.cue('faceCam', { dist: 2.8 + cn * 0.8, d: 0.85, up: 0.4 + cn * 0.14 }); S.cue('shake', 0.06 + (5 - cn) * 0.04); await wait(900); }
+num.textContent = '🍺'; cw.classList.add('done'); S.cue('pyro', 'all'); S.cue('shake', 0.5); SFX.play('boom'); S.cue('spark'); S.cue('blow'); SFX.play('exhale'); cap(pick(['Godt. Jeg er nesten stolt.', 'Sånn ja. Helvete er fornøyd.', 'Det der var vakkert.'])); await wait(2200);
+cg.classList.add('out'); S.cue('cam', { n: 'judge', d: 1.0 }); await wait(400); cg.remove();
 Object.keys(slots).forEach(function (k) { slots[k].el.classList.remove('dim', 'on'); });
 }
 }
 
 // lights out, then an iris closes on Djevelelgen and the game comes back
-S.cue('flash', 0); S.kon('bow', { yaw: 0 }); cap('Takk. Djevelelgen er ute.'); S.cue('blow'); SFX.play('exhale'); await wait(1300);
-hud.classList.add('fade'); S.cue('off', ['p', 'l', 'S']); SFX.play('clunk'); await wait(300); S.cue('off', ['r', 'd']); SFX.play('clunk'); await wait(450);
-vcElk(false); var hd = S.konHead(); ov.style.setProperty('--ix', hd.x + 'px'); ov.style.setProperty('--iy', (hd.y + 40) + 'px'); ov.classList.add('iris'); SFX.play('swoon');
+// utgang (djevel/scener): siste blås, knips, helvetesporten åpner seg i gulvet og han synker ned i flammene
+S.cue('flash', 0); S.cue('cam', { n: 'exit', d: 1.2 }); S.kon('pose', { yaw: 0, shades: 1 }); hud.querySelectorAll('.vc2cap,.vc2win').forEach(function (c) { c.remove(); }); cap(pick(['Takk for meg. Djevelelgen er ute.', 'Det var alt. Prøv å ikke kjede meg neste gang.', 'Jeg har sett nok.'])); S.cue('inhale'); SFX.play('inhale'); await wait(REDUCE ? 400 : 1500);
+S.cue('blow'); SFX.play('exhale'); await wait(REDUCE ? 200 : 700);
+SFX.play('snap'); S.cue('hell'); SFX.play('rumble', 3.4); S.cue('shake', 0.22); await wait(REDUCE ? 300 : 900);
+hud.querySelectorAll('.vc2cap').forEach(function (c) { c.remove(); }); var bye = h('div', 'dvbye'); bye.appendChild(document.createTextNode(pick(['Vi ses i helvete.', 'Hold stemningen oppe.', 'Jeg kommer tilbake.', 'Ikke gjør meg skuffet.']))); bye.appendChild(h('small', null, 'Djevelelgen er ute')); hud.appendChild(bye);
+var hd = S.konHead(); S.kon('bow', { yaw: 0 }); S.cue('sink', 2.0); SFX.play('fire'); S.cue('shake', 0.4); await wait(REDUCE ? 600 : 2300);
+hud.classList.add('fade'); S.cue('off', ['p', 'l', 'S', 'f']); SFX.play('clunk'); await wait(300); S.cue('off', ['r', 'd']); SFX.play('clunk'); await wait(REDUCE ? 200 : 650);
+vcElk(false); ov.style.setProperty('--ix', hd.x + 'px'); ov.style.setProperty('--iy', (hd.y + 40) + 'px'); ov.classList.add('iris'); SFX.play('swoon');
 await wait(REDUCE ? 300 : 1250);
 cleanup(); mood('chill'); var wn = wp && inGame ? wp.n : null; later(250, function () { say(wn && Math.random() < 0.6 ? fill(pick(VC_LINES.backW), { n: wn }) : pick(VC_LINES.back), 'himle'); });
 } catch (e) { cleanup(); throw e; }
@@ -9983,6 +10117,7 @@ var names = o.by.map(function (k) { return P(k) ? P(k).n : '?'; }).join(' og '),
 say(fill(vict.length > 1 ? DRAW_LINES.fooled : DRAW_LINES.fooledOne, { n: names, c: vict.length > 2 ? vict.length + ' stykker' : vict.join(' og ') }), 'ler');
 await wait(2500); ball.classList.remove('focus'); ball.classList.add('dim');
 }
+if (kinoOk()) { await kinoLie(D.opts); }
 var ti = D.opts.findIndex(function (o) { return o.truth; }), tb = balls[ti], right = pickers[ti];
 s.classList.add('on-f'); tb.classList.add('focus'); await wait(500);
 for (var r = 0; r < right.length; r++) { addVoter(tb, right[r]); await wait(240); }
@@ -10200,7 +10335,7 @@ H.players.forEach(function (p) { var t = RF.taps[p.k], f = H.rfFigs[p.k], g = 0,
  if (g < 0) { g = Math.max(g, -p.s); } if (g) { p.s += g; p.gain += g; }
  figMood(f.querySelector('.fa').firstChild, fm); var b = h('div', cls, (g > 0 ? '+' + g + ' · ' : g < 0 ? g + ' · ' : '') + lab); f.querySelector('.fg').appendChild(b);
 });
-myRes(hm);
+myRes(hm); if (kinoOk() && !isKon && ok.length) { await kinoPhoto(ok.map(function (k) { return [k, RF.taps[k].t]; }), mult); }
 if (isKon) { var fooled = H.players.filter(function (p) { return RF.taps[p.k] && !RF.taps[p.k].early; }); say(fooled.length ? fill(pick(RF_LINES.kfool), { n: fooled.map(function (p) { return p.n; }).join(' og ') }) : pick(RF_LINES.kclean), fooled.length ? 'ler' : 'chill'); $('wSub').textContent = fooled.length ? 'Kongla-felle! −200 for å trykke' : 'Ingen trykket. Kongla er skuffet.'; }
 else if (ok.length) { var w0 = P(ok[0]); say(fill(pick(RF_LINES.win), { n: w0.n }), 'ler'); $('wSub').textContent = 'Raskest: ' + w0.n + ' på ' + (RF.taps[ok[0]].t / 1000).toFixed(2) + ' s' + (mult > 1 ? ' · dobbel poeng' : ''); var q2 = stagePos(H.rfFigs[ok[0]].querySelector('.fa')); burst(q2.x + q2.w / 2, q2.y + 30, 26, ['#4FE0A0', '#F6F1E7', w0.c], 180); }
 else { say('Ingen traff. Var dere i det hele tatt våkne?', 'sur'); $('wSub').textContent = 'Ingen traff riktig'; }
@@ -10613,6 +10748,7 @@ say(RAAD_LINES.nobody, 'lei'); await wait(3000); M(function (e) { e.set('gun', 0
 // ---------- Hovedscenen: elgen dukker opp bak den som jages ut ----------
 async function srExecute(R, k, bear) {
 var p = P(k); if (!p) { return; }
+if (kinoOk() && !bear && typeof kinoBullet3DPrep === 'function') { try { kinoBullet3DPrep(p); } catch (e) {} }
 srCine(true); $('rSub').textContent = '';
 // a) spotlys og zoom på brettet
 var f = R.figs[k]; f.classList.add('srspot'); $('s-raad').classList.add('srfocus'); SFX.play('drum', 2.2);
@@ -10871,7 +11007,7 @@ await wait(600 + keys.length * 180 + 900);
 s.classList.add('on-r'); SFX.play('drum', 1.2); say(pick(EST_LINES.drum), 'chill'); $('wSub').textContent = 'Og svaret er …'; kinoDrum(1500, '#7CC8FF'); await wait(1500);
 var pin = h('div', 'epin'); pin.style.left = px(q[0]) + 'px'; pin.appendChild(h('b', null, estFmt(q[0]))); st.appendChild(pin);
 yc.textContent = estFmt(q[0]); yc.classList.add('on'); SFX.play('stamp'); shake(qc, 8); shake(st, 6); var pq = stagePos(pin); burst(pq.x, pq.y + 40, 30, ['#7CC8FF', '#F6F1E7', '#FFD166'], 200);
-await wait(900);
+await wait(900); if (kinoOk()) { await kinoMeasure(E.ans, q); }
 // distance lines + scoring
 var dist = {}; keys.forEach(function (k) { dist[k] = Math.abs(E.ans[k] - q[0]); });
 keys.forEach(function (k) { var a = px(E.ans[k]), b = px(q[0]), ln = h('div', 'eline'); ln.style.left = Math.min(a, b) + 'px'; ln.style.width = Math.max(2, Math.abs(a - b)) + 'px'; st.appendChild(ln); });
@@ -11402,6 +11538,9 @@ function tone(type, f0, f1, dur, vol, at) { var a = ac, t = a.currentTime + (at 
 var nb = null; function noiseBuf() { if (!nb) { var n = ac.sampleRate; nb = ac.createBuffer(1, n, n); var d = nb.getChannelData(0); for (var i = 0; i < n; i++) { d[i] = Math.random() * 2 - 1; } } return nb; }
 function noise(dur, f0, f1, vol, at, q) { var a = ac, t = a.currentTime + (at || 0); var src = a.createBufferSource(); src.buffer = noiseBuf(); var bf = a.createBiquadFilter(); bf.type = 'bandpass'; bf.Q.value = q || 1.2; bf.frequency.setValueAtTime(f0, t); bf.frequency.exponentialRampToValueAtTime(f1 || f0, t + dur); var g = a.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + dur * 0.35); g.gain.exponentialRampToValueAtTime(0.0001, t + dur); src.connect(bf); bf.connect(g); g.connect(master); src.start(t); src.stop(t + dur + 0.05); }
 var K = {
+rumble: function (dur) { var d = dur || 2.4; noise(d, 140, 50, 0.6, 0, 0.6); tone('sine', 44, 26, d, 0.55); tone('sawtooth', 55, 32, d * 0.8, 0.07, 0.2); },
+heart: function () { tone('sine', 60, 38, 0.18, 0.8); tone('sine', 58, 36, 0.2, 0.6, 0.22); },
+snap: function () { noise(0.04, 3200, 2600, 0.6, 0, 3); tone('square', 1800, 900, 0.03, 0.08); },
 thunder: function (big) { noise(0.12, 5000, 2500, 0.5, 0, 0.8); noise(big ? 2.8 : 2.2, 260, 50, big ? 0.7 : 0.5, 0.08, 0.5); noise(1.6, 120, 40, 0.5, 0.25, 0.7); tone('sine', 48, 28, 1.8, 0.5, 0.1); },
 boom: function () { tone('sine', 70, 24, 1.4, 0.9); noise(0.5, 900, 120, 0.6, 0, 0.6); noise(1.4, 300, 80, 0.4, 0.15, 0.6); },
 whoosh: function () { noise(0.5, 400, 3200, 0.35, 0, 1.2); noise(0.35, 3000, 900, 0.2, 0.3, 1); },
@@ -11859,10 +11998,11 @@ window.kinoAwards = kinoAwards;
 // ---- Kino i animasjonsmenyen: forhåndsvis alle cutscenes fra lobbyen ----
 function kqDemo(f) {
   return function () {
+    var added = [], nn = 0; try { while (H.players.length < 4 && nn++ < 6) { var b0 = H.players.length; addBot(); if (H.players.length > b0) { added.push(H.players[H.players.length - 1].k); } } } catch (e) {}
     var ps = H.players; if (ps.length < 2) { try { say('Legg til minst to spillere først, så får du se kinoen.', 'chill'); } catch (e) {} return wait(1500); }
     var keep = ps.map(function (p) { return [p, p.s, p.gain]; });
     ps.forEach(function (p, i) { p.s = 100 + Math.floor(Math.random() * 900); p.gain = i === 0 ? 0 : Math.floor(Math.random() * 400); });
-    function back() { keep.forEach(function (x) { x[0].s = x[1]; x[0].gain = x[2]; }); }
+    function back() { keep.forEach(function (x) { x[0].s = x[1]; x[0].gain = x[2]; }); if (added.length) { for (var i = H.players.length - 1; i >= 0; i--) { if (added.indexOf(H.players[i].k) >= 0) { H.players.splice(i, 1); } } try { renderLobby(); pushState(); } catch (e) {} } }
     var pr; try { pr = Promise.resolve(f(ps)); } catch (e) { back(); return; }
     return pr.then(back, back);
   };
@@ -11882,6 +12022,10 @@ function kqMenu() {
     ['Elgen blander', 'Spilleautomat', 4, function () { return kinoSlots(); }],
     ['Takseringen', 'Auksjon', 4, function () { return kinoAppraise([]); }],
     ['Utstillingen', 'Snora klippes', 4, function () { return kinoOpening([]); }],
+    ['Bullet time', 'Skogsrådet', 7, kqDemo(function () { if (!window.__elg || !__elg.srTest) { return wait(300); } window.__done = 0; __elg.srTest('ulv'); return new Promise(function (res) { var t = Date.now(), iv = setInterval(function () { if (window.__done || Date.now() - t > 30000) { clearInterval(iv); try { backToLobby(); } catch (e) {} res(); } }, 200); }); })],
+    ['Målfoto', 'Gjettometeret', 4, kqDemo(function (ps) { var a = {}; a[ps[0].k] = 3890; a[ps[1].k] = 4710; if (ps[2]) { a[ps[2].k] = 6200; } return kinoMeasure(a, [4444, '', 500, 10000, 'trinn']); })],
+    ['Fotofinish', 'Elgreflekser', 4, kqDemo(function (ps) { var t = 380 + Math.floor(Math.random() * 60), l = ps.slice(0, 5).map(function (p, i) { t += i === 1 ? 12 + Math.floor(Math.random() * 30) : 90 + Math.floor(Math.random() * 160); return [p.k, t]; }); return kinoPhoto(l, 1); })],
+    ['Løgndetektoren', 'Bløffbingo', 4, kqDemo(function () { return kinoLie([{ x: 'Ost', truth: false }, { x: 'En gammel sykkel', truth: false }, { x: 'Tre elger', truth: false }, { x: 'En pinnsvinfamilie', truth: true }]); })],
     ['Spionen avsløres', 'Elgspionen', 5, kqDemo(function (ps) { return kinoSpy(ps[2] || ps[0], Math.random() < 0.6); })],
     ['Prisutdeling', 'Kveldens priser', 6, kqDemo(function (ps) { var a = [['🚀', 'Rakettrunden', '+380 poeng på én runde'], ['🎯', 'Stødig som en elg', 'Poeng i 4 runder'], ['📈', 'Comebacket', 'Klatret 3 plasser']]; return kinoAwards(a.slice(0, ps.length).map(function (x, i) { return { k: ps[i].k, e: x[0], t: x[1], d: x[2] }; })); })]
   ];
@@ -12005,6 +12149,7 @@ window.kinoCredits = kinoCredits;
 
 // ---- Skogsrådet: kula i sakte film (bullet time) når elgen skyter ----
 async function kinoBullet(x, m, hx, hy) {
+  if (typeof KB3 !== 'undefined' && KB3 && KB3.ready) { try { if (await kinoBullet3D()) { return; } } catch (e) { if (e === 'stop') { throw e; } } }
   var dx = hx - m.x, dy = hy - m.y, L = Math.sqrt(dx * dx + dy * dy), ang = Math.atan2(dy, dx);
   var ms = 900;
   stage.classList.add('kqbt'); x.classList.add('kqbtx');
@@ -12056,6 +12201,297 @@ async function kinoSpy(sp, caught) {
   try { await wait(3800); w.classList.add('out'); await wait(380); } finally { setTimeout(function () { if (w.parentNode) { w.remove(); } }, 600); }
 }
 window.kinoSpy = kinoSpy;
+
+// ---- Gjettometeret: Målfoto. De to nærmeste måles med målebånd mot fasit-nåla. ----
+async function kinoMeasure(ans, q) {
+  var ks = Object.keys(ans || {}).filter(function (k) { return ans[k] != null && P(k); });
+  if (ks.length < 2 || !q) { return; }
+  var v = q[0], dist = function (k) { return Math.abs(ans[k] - v); };
+  ks.sort(function (a, b) { return dist(a) - dist(b); });
+  var top = ks.slice(0, 2), d0 = dist(top[0]), d1 = dist(top[1]), dmax = Math.max(d1, 1e-9);
+  var nailTol = Math.max(0.5, (q[3] - q[2]) * 0.01), tie = d0 === d1, nail = d0 <= nailTol;
+  var w = kqWrap('kqmeas', 'kqme');
+  kqE(w, 'kqmegrid');
+  var hd = kqE(w, 'kqmehd'); kqLetters(hd, 'Målfoto', 0.15, 0.05);
+  var nd = kqE(w, 'kqmend'); kqE(nd, 'kqmenv', estFmt(v)); var nu = kqE(nd, 'kqmenu', q[4] || ''); nu.style.setProperty('--um', (Math.max(60, estFmt(v).length * 15) + 14) + 'px');
+  var lanes = [top[1], top[0]].map(function (k, i) {
+    var p = P(k), d = dist(k), side = ans[k] < v ? -1 : 1, len = d0 === d1 && d === 0 ? 0 : Math.round(60 + (d / dmax) * 440);
+    if (d === 0) { len = 0; }
+    var ln = kqE(w, 'kqmelane', null, 'top:' + (i === 0 ? 215 : 375) + 'px;--i:' + i);
+    var fig = kqE(ln, 'kqmefig', null, 'left:' + (640 + side * (len + 52) - 70) + 'px'); fig.appendChild(kqFig(p.a, 'idle', 140, p.c));
+    kqE(fig, 'kqmefn', p.n);
+    var tp = kqE(ln, 'kqmetape ' + (side < 0 ? 'l' : 'r'), null, 'width:' + len + 'px;' + (side < 0 ? 'right:640px' : 'left:640px'));
+    for (var t = 20; t < len; t += 20) { kqE(tp, t % 100 ? 'kqmetk' : 'kqmetk big', null, (side < 0 ? 'right:' : 'left:') + t + 'px'); }
+    var tag = kqE(ln, 'kqmetag', '0', 'left:' + (640 + side * (len / 2) - 90) + 'px');
+    kqE(ln, 'kqmeguess', estFmt(ans[k]), 'left:' + (640 + side * (len + 52) - 70) + 'px');
+    return { k: k, d: d, ln: ln, tp: tp, tag: tag, fig: fig, mid: 640 + side * (len / 2), side: side };
+  });
+  var stamp = kqE(w, 'kqmestamp ' + (nail ? 'nail' : tie ? 'tie' : 'win'), nail ? 'Blink!' : tie ? 'Dødt løp!' : 'Nærmest!');
+  stamp.style.left = (tie || nail ? 640 : lanes[1].side > 0 ? Math.max(lanes[1].mid, 885) : Math.min(lanes[1].mid, 395)) + 'px';
+  kqE(w, 'kqvig'); kqE(w, 'kqbar t'); kqE(w, 'kqbar b');
+  void w.offsetWidth; w.classList.add('go');
+  try { SFX.play('whoosh'); } catch (e) {}
+  function roll(L, t0) {
+    later(t0, function () { if (!w.isConnected) { return; } L.ln.classList.add('on'); try { SFX.play('whoosh'); } catch (e) {} });
+    for (var s = 1; s <= 12; s++) { (function (s) { later(t0 + 120 + s * 45, function () { if (!w.isConnected) { return; } L.tag.textContent = estFmt(L.d * s / 12); if (s % 3 === 0) { try { SFX.play('tick'); } catch (e) {} } }); })(s); }
+  }
+  roll(lanes[0], 450); roll(lanes[1], 1350);
+  later(2250, function () {
+    if (!w.isConnected) { return; }
+    var win = lanes[1], lose = lanes[0];
+    w.classList.add('hit'); win.ln.classList.add('best'); if (tie) { lose.ln.classList.add('best'); } else { lose.ln.classList.add('dim'); }
+    try { figMood(win.fig.firstChild, 'happy'); if (tie) { figMood(lose.fig.firstChild, 'happy'); } } catch (e) {}
+    try { SFX.play(nail ? 'bang' : 'ding'); SFX.play('stamp'); } catch (e) {}
+    var qq = stagePos(win.fig); if (typeof twHit === 'function') { twHit(w, qq.x + qq.w / 2, qq.y + qq.h / 2, ['#7CC8FF', '#F6F1E7', '#FFD166']); }
+  });
+  try { await wait(3700); w.classList.add('out'); await wait(380); } finally { setTimeout(function () { if (w.parentNode) { w.remove(); } }, 600); }
+}
+window.kinoMeasure = kinoMeasure;
+
+// ---- Elgreflekser: Fotofinish. Tidslinja skannes, og de raskeste lyser opp i rekkefølge. ----
+async function kinoPhoto(list, mult) {
+  list = (list || []).filter(function (x) { return P(x[0]) && x[1] != null; }).slice(0, 6);
+  if (!list.length) { return; }
+  var tmax = Math.max(800, Math.ceil((list[list.length - 1][1] + 150) / 100) * 100), X0 = 150, W = 980, px = function (t) { return X0 + t / tmax * W; };
+  var w = kqWrap('kqphoto', 'kqph');
+  var hd = kqE(w, 'kqphhd'); kqLetters(hd, 'Fotofinish', 0.15, 0.05);
+  var rl = kqE(w, 'kqphrl');
+  for (var t = 0; t <= tmax; t += 100) { var tk = kqE(rl, t % 500 ? 'kqphtk' : 'kqphtk big', null, 'left:' + (px(t) - X0) + 'px'); if (t % 500 === 0 || tmax <= 1000 && t % 200 === 0) { kqE(tk, 'kqphtn', (t / 1000).toFixed(1).replace('.', ',') + ' s'); } }
+  var LH = Math.min(100, 360 / list.length), rows = list.map(function (x, i) {
+    var p = P(x[0]), r = kqE(w, 'kqphrow', null, 'top:' + (190 + i * LH) + 'px;height:' + LH + 'px');
+    kqE(r, 'kqphtrack');
+    var f = kqE(r, 'kqphfig', null, 'left:' + (px(x[1]) - 40) + 'px;--h:' + LH + 'px'); f.appendChild(kqFig(p.a, 'idle', Math.round(LH * 0.95), p.c));
+    var tm = kqE(r, 'kqphtm', (x[1] / 1000).toFixed(3).replace('.', ',') + ' s', 'left:' + (px(x[1]) + 44) + 'px');
+    kqE(r, 'kqphnm', p.n);
+    return { r: r, f: f, t: x[1] };
+  });
+  var scan = kqE(w, 'kqphscan');
+  var gap = list.length > 1 ? list[1][1] - list[0][1] : null;
+  var msg = gap != null && gap < 60 ? 'HÅRFINT! ' + gap + ' ms' : 'RASKEST!';
+  var stamp = kqE(w, 'kqphstamp' + (gap != null && gap < 60 ? ' close' : ''), msg);
+  kqE(w, 'kqvig'); kqE(w, 'kqbar t'); kqE(w, 'kqbar b');
+  void w.offsetWidth; w.classList.add('go');
+  var SW = 1700, t0 = 500;
+  later(t0, function () { if (!w.isConnected) { return; } scan.style.transitionDuration = T(SW) + 'ms'; scan.classList.add('run'); try { SFX.play('whoosh'); } catch (e) {} });
+  rows.forEach(function (o, i) { later(t0 + (px(o.t) - X0) / W * SW, function () { if (!w.isConnected) { return; } o.r.classList.add('on'); if (i === 0) { o.r.classList.add('best'); try { figMood(o.f.firstChild, 'happy'); } catch (e) {} } try { SFX.play(i === 0 ? 'ding' : 'pop'); } catch (e) {} }); });
+  later(t0 + SW + 250, function () {
+    if (!w.isConnected) { return; }
+    w.classList.add('hit'); try { SFX.play('stamp'); } catch (e) {}
+    var q = stagePos(rows[0].f); if (typeof twHit === 'function') { twHit(w, q.x + q.w / 2, q.y + q.h / 2, ['#4FE0A0', '#F6F1E7', '#FFD166']); }
+  });
+  try { await wait(t0 + SW + 1900); w.classList.add('out'); await wait(380); } finally { setTimeout(function () { if (w.parentNode) { w.remove(); } }, 600); }
+}
+window.kinoPhoto = kinoPhoto;
+
+// ---- Bløffbingo: Løgndetektoren. Nåla rister på løgnene og roer seg på sannheten. ----
+async function kinoLie(opts) {
+  opts = (opts || []).filter(function (o) { return o && o.x; });
+  var tr = opts.filter(function (o) { return o.truth; })[0]; if (!tr) { return; }
+  var lies = opts.filter(function (o) { return !o.truth; }).slice(0, 4), seq = lies.concat([tr]), SEG = 300, L = seq.length * SEG;
+  var w = kqWrap('kqlie', 'kqli');
+  var hd = kqE(w, 'kqlihd'); kqLetters(hd, 'Løgndetektoren', 0.15, 0.04);
+  var box = kqE(w, 'kqlibox'); var strip = kqE(box, 'kqlistrip', null, 'width:' + (L + 820) + 'px');
+  for (var g = 0; g < (L + 820) / 40; g++) { kqE(strip, 'kqligl', null, 'left:' + (g * 40) + 'px'); }
+  var pts = ['0,150', '820,150'], x = 820;
+  seq.forEach(function (o, i) {
+    var lab = kqE(strip, 'kqlilab' + (o.truth ? ' t' : ''), null, 'left:' + (x + 20) + 'px;width:' + (SEG - 40) + 'px'); kqE(lab, 'kqlitx', o.x); kqE(lab, 'kqlist', o.truth ? 'Sant' : 'Løgn');
+    for (var s = 1; s <= 30; s++) { var xx = x + s * SEG / 30, yy = o.truth ? 150 + Math.sin(s / 2.2) * 6 : 150 + (s % 2 ? -1 : 1) * kqRnd(30, 95); pts.push(xx.toFixed(0) + ',' + yy.toFixed(0)); }
+    x += SEG;
+  });
+  pts.push((x + 400) + ',150');
+  var ns = 'http://www.w3.org/2000/svg', sv = document.createElementNS(ns, 'svg'); sv.setAttribute('width', x + 400); sv.setAttribute('height', 300); sv.setAttribute('class', 'kqlisvg');
+  var pl = document.createElementNS(ns, 'polyline'); pl.setAttribute('points', pts.join(' ')); pl.setAttribute('fill', 'none'); pl.setAttribute('stroke', '#1A1430'); pl.setAttribute('stroke-width', '4'); pl.setAttribute('stroke-linejoin', 'round'); sv.appendChild(pl); strip.appendChild(sv);
+  var pen = kqE(w, 'kqlipen'); kqE(pen, 'kqliarm'); kqE(pen, 'kqlitip');
+  var big = kqE(w, 'kqlibig'); kqE(big, 'kqlibk', 'Sannheten er'); kqE(big, 'kqlibt', tr.x);
+  kqE(w, 'kqvig'); kqE(w, 'kqbar t'); kqE(w, 'kqbar b');
+  void w.offsetWidth; w.classList.add('go');
+  var PER = 620, t0 = 500, dur = seq.length * PER;
+  var an = null; try { an = strip.animate([{ transform: 'none' }, { transform: 'translateX(' + (-L) + 'px)' }], { duration: T(dur), delay: T(t0), easing: 'linear', fill: 'forwards' }); } catch (e) {}
+  later(t0, function () { if (!w.isConnected) { return; } if (!an) { strip.style.transform = 'translateX(' + (-L) + 'px)'; } pen.classList.add('jit'); try { SFX.play('rattle', 1); } catch (e) {} });
+  seq.forEach(function (o, i) { later(t0 + (i + 0.5) * PER, function () { if (!w.isConnected) { return; } if (o.truth) { pen.classList.remove('jit'); try { SFX.play('ding'); } catch (e) {} } else { try { SFX.play('buzz'); SFX.play('tick'); } catch (e) {} } }); });
+  var hitP = an && an.finished ? an.finished.catch(function () {}) : wait(t0 + dur); hitP.then(function () { return new Promise(function (r) { setTimeout(r, T(200)); }); }).then(function () { if (!w.isConnected) { return; } pen.classList.remove('jit'); w.classList.add('hit'); try { SFX.play('stamp'); SFX.play('sting'); } catch (e) {} var q = stagePos(big); if (typeof twHit === 'function') { twHit(w, q.x + q.w / 2, q.y + q.h / 2, ['#3DD9C1', '#F6F1E7', '#FFB547']); } });
+  try { await wait(t0 + dur); await hitP; await wait(2000); w.classList.add('out'); await wait(380); } finally { setTimeout(function () { if (w.parentNode) { w.remove(); } }, 600); }
+}
+window.kinoLie = kinoLie;
+
+// ---- Kino først i animasjonsmenyen, og #tv-kino åpner menyen rett på Kino (også på mobil) ----
+(function () {
+  var n = 0, iv = setInterval(function () {
+    var ov = document.querySelector('#stage > .anm'); if (!ov && ++n < 80) { return; } clearInterval(iv); if (!ov) { return; }
+    try {
+      var p = ov.querySelector('p'), gs = Array.prototype.filter.call(ov.querySelectorAll('.angrp'), function (g) { var t = g.querySelector('h3'); return t && /^Kino/.test(t.textContent); });
+      gs.reverse().forEach(function (g) { ov.insertBefore(g, p ? p.nextSibling : ov.firstChild); });
+      if (/kino/.test(location.hash) && !/utenkino/.test(location.hash) && kinoOk()) { setTimeout(function () { try { if (H.phase === 'lobby') { ov.classList.add('on'); ov.scrollTop = 0; } } catch (e) {} }, 1200); }
+    } catch (e) {}
+  }, 250);
+})();
+
+// ---- Skogsrådet i 3D: bullet time med den ekte elgen, revolver, kula i sakte film rundt kamera ----
+var KB3 = null;
+function kb3Ok() { try { return kinoOk() && typeof THREE !== 'undefined' && typeof buildElg === 'function' && !/kino2d/.test(location.hash); } catch (e) { return false; } }
+function kb3Tex(w, h, draw) { var c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); var t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding; return t; }
+function kb3World() {
+  if (KB3) { return KB3; }
+  var W = 1280, Hh = 720;
+  var wrap = h('div', 'kq kqb3'); wrap.id = 'kqb3'; wrap.setAttribute('aria-hidden', 'true');
+  var cv = document.createElement('canvas'); cv.className = 'kqb3cv'; wrap.appendChild(cv);
+  var R = new THREE.WebGLRenderer({ canvas: cv, antialias: true, powerPreference: 'high-performance', preserveDrawingBuffer: !!window.__kb3keep });
+  if (!R.getContext()) { throw new Error('no gl'); }
+  R.setPixelRatio(1); R.setSize(W, Hh, false); R.outputEncoding = THREE.sRGBEncoding; R.toneMapping = THREE.ACESFilmicToneMapping; R.toneMappingExposure = 1.1;
+  R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap; R.setClearColor(0x04060b, 1);
+  var sc = new THREE.Scene(); sc.fog = new THREE.FogExp2(0x060912, 0.045);
+  var cam = new THREE.PerspectiveCamera(38, W / Hh, 0.05, 200);
+  var seed = 7; function rnd() { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }
+  // miljø til metall og briller
+  (function () { var pm = new THREE.PMREMGenerator(R), es = new THREE.Scene(); es.add(new THREE.Mesh(new THREE.SphereGeometry(10, 16, 8), new THREE.MeshBasicMaterial({ color: 0x0a0e18, side: THREE.BackSide })));
+    [[0xffe2b8, -4, 6, 4, 4, 3], [0x7ea8ff, 6, 3, -5, 4, 6], [0xffffff, 0, 8, 0, 3, 3]].forEach(function (q) { var p = new THREE.Mesh(new THREE.PlaneGeometry(q[4], q[5]), new THREE.MeshBasicMaterial({ color: q[0], side: THREE.DoubleSide })); p.position.set(q[1], q[2], q[3]); p.lookAt(0, 0, 0); es.add(p); });
+    sc.environment = pm.fromScene(es, 0.04).texture; })();
+  sc.add(new THREE.HemisphereLight(0x6f86c8, 0x0a0806, 0.35));
+  var moon = new THREE.DirectionalLight(0x9db8ff, 0.9); moon.position.set(-6, 9, -14); sc.add(moon);
+  // bakken: mose og barnåler
+  var gT = kb3Tex(512, 512, function (x, w, hh) { x.fillStyle = '#17200f'; x.fillRect(0, 0, w, hh); for (var i = 0; i < 2600; i++) { x.fillStyle = ['#1f2b14', '#121a0b', '#2a2416', '#0d1208', '#263519'][i % 5]; var r = 1 + rnd() * 5; x.beginPath(); x.arc(rnd() * w, rnd() * hh, r, 0, 7); x.fill(); } });
+  gT.wrapS = gT.wrapT = THREE.RepeatWrapping; gT.repeat.set(14, 14);
+  var ground = new THREE.Mesh(new THREE.PlaneGeometry(90, 90), new THREE.MeshStandardMaterial({ map: gT, roughness: 1 })); ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; sc.add(ground);
+  // trær: stammer og granbar i lag, ut av korridoren der kula går
+  var barkT = kb3Tex(64, 256, function (x, w, hh) { x.fillStyle = '#2a2018'; x.fillRect(0, 0, w, hh); for (var i = 0; i < 140; i++) { x.fillStyle = rnd() < 0.5 ? 'rgba(0,0,0,.35)' : 'rgba(120,100,80,.18)'; x.fillRect(rnd() * w, rnd() * hh, 2 + rnd() * 5, 10 + rnd() * 40); } });
+  var barkM = new THREE.MeshStandardMaterial({ map: barkT, roughness: 1 }), needleM = new THREE.MeshStandardMaterial({ color: 0x0f2414, roughness: 0.95 });
+  for (var i = 0; i < 46; i++) {
+    var tx = (rnd() - 0.5) * 60, tz = -4 - rnd() * 36; if (i % 3 === 0) { tz = 6 + rnd() * 14; tx = (rnd() < 0.5 ? -1 : 1) * (9 + rnd() * 18); }
+    var tr = new THREE.Group(), hgt = 10 + rnd() * 8, rr = 0.22 + rnd() * 0.3;
+    var st = new THREE.Mesh(new THREE.CylinderGeometry(rr * 0.6, rr, hgt, 9), barkM); st.position.y = hgt / 2; st.castShadow = true; tr.add(st);
+    for (var k = 0; k < 5; k++) { var cr = (2.6 - k * 0.42) * (0.8 + rnd() * 0.4), cn = new THREE.Mesh(new THREE.ConeGeometry(cr, 2.8, 10), needleM); cn.position.y = hgt * 0.42 + k * 1.5; cn.rotation.y = rnd() * 3; tr.add(cn); }
+    tr.position.set(tx, 0, tz); sc.add(tr);
+  }
+  // månen og et lysskaft på elgen
+  var moonS = new THREE.Sprite(new THREE.SpriteMaterial({ map: kb3Tex(128, 128, function (x) { var g = x.createRadialGradient(64, 64, 10, 64, 64, 64); g.addColorStop(0, 'rgba(240,244,255,1)'); g.addColorStop(0.35, 'rgba(220,230,255,.9)'); g.addColorStop(0.42, 'rgba(160,190,255,.25)'); g.addColorStop(1, 'rgba(120,150,255,0)'); x.fillStyle = g; x.fillRect(0, 0, 128, 128); }), fog: false, depthWrite: false, toneMapped: false }));
+  moonS.scale.set(14, 14, 1); moonS.position.set(-14, 22, -60); sc.add(moonS);
+  var key = new THREE.SpotLight(0xffecd6, 9, 40, 0.42, 0.55, 1.4); key.position.set(-3.2, 14, 4); key.castShadow = true; key.shadow.mapSize.set(1024, 1024); key.shadow.bias = -0.0004; sc.add(key); sc.add(key.target);
+  var vT = kb3Tex(8, 256, function (x, w, hh) { var g = x.createLinearGradient(0, 0, 0, hh); g.addColorStop(0, 'rgba(255,240,220,.55)'); g.addColorStop(1, 'rgba(255,240,220,0)'); x.fillStyle = g; x.fillRect(0, 0, w, hh); });
+  var beam = new THREE.Mesh(new THREE.CylinderGeometry(0.25, 4.2, 15, 32, 1, true), new THREE.MeshBasicMaterial({ map: vT, transparent: true, opacity: 0.22, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, fog: false }));
+  sc.add(beam);
+  // støv i lufta
+  var dN = 500, dG = new THREE.BufferGeometry(), dP = new Float32Array(dN * 3); for (var d = 0; d < dN; d++) { dP[d * 3] = (rnd() - 0.5) * 22; dP[d * 3 + 1] = rnd() * 9; dP[d * 3 + 2] = (rnd() - 0.5) * 12; }
+  dG.setAttribute('position', new THREE.BufferAttribute(dP, 3));
+  var dotT = kb3Tex(32, 32, function (x) { var g = x.createRadialGradient(16, 16, 0, 16, 16, 16); g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = g; x.fillRect(0, 0, 32, 32); });
+  var dust = new THREE.Points(dG, new THREE.PointsMaterial({ map: dotT, size: 0.06, transparent: true, opacity: 0.7, depthWrite: false, blending: THREE.AdditiveBlending, color: 0xfff1d8 })); sc.add(dust);
+  // elgen (den ekte modellen), med revolver i høyre hånd
+  var dummy = new THREE.PerspectiveCamera(34, 16 / 9, 0.1, 100), n0 = sc.children.length, parts = {};
+  var e = buildElg(THREE, null, W, Hh, { host: { renderer: R, scene: sc, camera: dummy }, yaw: 0, dress: function (P) { parts.hand = P.get('rHand'); parts.rig = P.get('rig'); return parts; } });
+  var added = sc.children.slice(n0), rig = added[0], eg = new THREE.Group(), inner = new THREE.Group(); eg.add(inner); added.forEach(function (o) { sc.remove(o); inner.add(o); }); sc.add(eg);
+  e.set('full', true); e.set('vis', true); e.set('x', 0); e.set('z', 0); e.set('mood', 'lur'); e.set('gun', 1); e.set('gunKick', 0);
+  e.tick(performance.now());
+  var box = new THREE.Box3().setFromObject(rig), hg = Math.max(1, box.max.y - box.min.y), S = 5.9 / hg; inner.scale.setScalar(S); inner.position.y = -box.min.y * S;
+  eg.position.set(-4.2, 0, 0); eg.rotation.y = 0.95; inner.traverse(function (o) { if (o.isMesh) { o.castShadow = true; } });
+  // revolveren
+  var gm = new THREE.MeshStandardMaterial({ color: 0x24262b, metalness: 0.92, roughness: 0.32 }), wood = new THREE.MeshStandardMaterial({ color: 0x4a2a16, roughness: 0.55 }), brass = new THREE.MeshStandardMaterial({ color: 0xd9a441, metalness: 1, roughness: 0.25 });
+  var gun = new THREE.Group(), U = 1 / S * 0.55;
+  function gbox(w, hh, l, m, x, y, z) { var o = new THREE.Mesh(new THREE.BoxGeometry(w, hh, l), m); o.position.set(x, y, z); gun.add(o); return o; }
+  var brl = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.075, 1.25, 16), gm); brl.rotation.x = Math.PI / 2; brl.position.set(0, 0.12, 0.75); gun.add(brl);
+  var rib = gbox(0.06, 0.06, 1.2, gm, 0, 0.21, 0.72);
+  var drum = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.2, 0.36, 12), gm); drum.rotation.x = Math.PI / 2; drum.position.set(0, 0.06, 0.05); gun.add(drum);
+  gbox(0.16, 0.28, 0.5, gm, 0, 0.08, -0.12); var grip = gbox(0.15, 0.62, 0.24, wood, 0, -0.28, -0.3); grip.rotation.x = -0.32;
+  var hm = gbox(0.05, 0.16, 0.1, gm, 0, 0.27, -0.33); hm.rotation.x = -0.6;
+  var tg = new THREE.Mesh(new THREE.TorusGeometry(0.11, 0.022, 6, 14, Math.PI * 1.3), gm); tg.rotation.y = Math.PI / 2; tg.position.set(0, -0.08, 0.02); gun.add(tg);
+  var tip = new THREE.Object3D(); tip.position.set(0, 0.12, 1.4); gun.add(tip);
+  gun.scale.setScalar(U * 3.2); gun.position.set(0, 0, 0.1 / S); gun.traverse(function (o) { if (o.isMesh) { o.castShadow = true; } });
+  if (parts.hand) { parts.hand.add(gun); }
+  // offeret: figuren som et pappskilt med ekte 3D-render, foran et tre
+  var vic = new THREE.Sprite(new THREE.SpriteMaterial({ transparent: true, alphaTest: 0.05 })); vic.center.set(0.5, 0); vic.position.set(4.6, 0, 0.3); vic.scale.set(2.4, 3.36, 1); sc.add(vic);
+  var vShadow = new THREE.Mesh(new THREE.CircleGeometry(0.9, 24), new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.45, depthWrite: false })); vShadow.rotation.x = -Math.PI / 2; vShadow.position.set(4.6, 0.02, 0.3); vShadow.scale.set(1, 0.45, 1); sc.add(vShadow);
+  var vKey = new THREE.SpotLight(0xcfe0ff, 4, 20, 0.35, 0.6, 1.4); vKey.position.set(7, 9, 4); vKey.target.position.set(4.6, 1.5, 0.3); sc.add(vKey); sc.add(vKey.target);
+  // kula, sporet, trykkringer, hylsa, munningsflamme og røyk
+  var bullet = new THREE.Group(); var bb = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 0.13, 16), brass); bb.rotation.z = Math.PI / 2; bullet.add(bb);
+  var bt = new THREE.Mesh(new THREE.SphereGeometry(0.045, 16, 10), new THREE.MeshStandardMaterial({ color: 0xb8743a, metalness: 1, roughness: 0.2 })); bt.scale.set(1.6, 1, 1); bt.position.x = 0.065; bullet.add(bt); sc.add(bullet);
+  var trT = kb3Tex(256, 16, function (x, w, hh) { var g = x.createLinearGradient(0, 0, w, 0); g.addColorStop(0, 'rgba(255,200,120,0)'); g.addColorStop(0.8, 'rgba(255,220,170,.5)'); g.addColorStop(1, 'rgba(255,250,235,.95)'); x.fillStyle = g; x.fillRect(0, 0, w, hh); });
+  var trail = new THREE.Mesh(new THREE.PlaneGeometry(1, 0.05), new THREE.MeshBasicMaterial({ map: trT, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, toneMapped: false })); sc.add(trail);
+  var trail2 = trail.clone(); trail2.rotation.x = Math.PI / 2; trail.add(trail2);
+  var glowS = new THREE.Sprite(new THREE.SpriteMaterial({ map: dotT, color: 0xffc070, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false })); glowS.scale.set(0.5, 0.5, 1); sc.add(glowS);
+  var ringM = new THREE.MeshBasicMaterial({ color: 0xf3f6ff, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false });
+  var rings = []; for (var q = 0; q < 6; q++) { var rg = new THREE.Mesh(new THREE.TorusGeometry(1, 0.025, 8, 48), ringM.clone()); rg.visible = false; sc.add(rg); rings.push(rg); }
+  var casing = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 0.16, 12, 1, true), new THREE.MeshStandardMaterial({ color: 0xe0b050, metalness: 1, roughness: 0.2, side: THREE.DoubleSide })); sc.add(casing);
+  var flT = kb3Tex(256, 256, function (x) { x.translate(128, 128); var g = x.createRadialGradient(0, 0, 0, 0, 0, 128); g.addColorStop(0, 'rgba(255,255,240,1)'); g.addColorStop(0.18, 'rgba(255,220,120,.95)'); g.addColorStop(0.45, 'rgba(255,120,30,.45)'); g.addColorStop(1, 'rgba(255,60,0,0)'); x.fillStyle = g; for (var s2 = 0; s2 < 9; s2++) { x.rotate(Math.PI * 2 / 9); x.beginPath(); x.moveTo(-14, 0); x.lineTo(0, 120 - (s2 % 3) * 26); x.lineTo(14, 0); x.fill(); } x.beginPath(); x.arc(0, 0, 60, 0, 7); x.fill(); });
+  var flash = new THREE.Sprite(new THREE.SpriteMaterial({ map: flT, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false })); sc.add(flash);
+  var flashL = new THREE.PointLight(0xffa848, 0, 14, 1.6); sc.add(flashL);
+  var smT = kb3Tex(128, 128, function (x) { for (var s3 = 0; s3 < 22; s3++) { var X = 64 + (rnd() - 0.5) * 50, Y = 64 + (rnd() - 0.5) * 50, r = 12 + rnd() * 28, g = x.createRadialGradient(X, Y, 0, X, Y, r); g.addColorStop(0, 'rgba(255,255,255,.22)'); g.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = g; x.fillRect(0, 0, 128, 128); } });
+  var puffs = []; for (var s4 = 0; s4 < 14; s4++) { var sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: smT, transparent: true, depthWrite: false, color: 0xc8c4cc, opacity: 0 })); sc.add(sp); puffs.push({ s: sp, v: new THREE.Vector3((rnd() - 0.2) * 0.9, (rnd() - 0.3) * 0.5, (rnd() - 0.5) * 0.9), r: rnd() * 6 }); }
+  // lerret-overlegg: sorte striper, vignett, «Sakte film», hvitt blink
+  kqE(wrap, 'kqvig'); kqE(wrap, 'kqbar t'); kqE(wrap, 'kqbar b'); var lab = kqE(wrap, 'kqb3lab', 'Sakte film · 1/1000 s'); var wf = kqE(wrap, 'kqb3white');
+  KB3 = { wrap: wrap, cv: cv, R: R, sc: sc, cam: cam, e: e, eg: eg, gun: gun, tip: tip, vic: vic, vShadow: vShadow, bullet: bullet, trail: trail, glowS: glowS, rings: rings, casing: casing, flash: flash, flashL: flashL, puffs: puffs, beam: beam, key: key, dust: dust, dP: dP, wf: wf, lab: lab, dummy: dummy, ready: false, k: null };
+  return KB3;
+}
+function kb3Victim(p) {
+  return new Promise(function (res) {
+    try {
+      var svg = figSVG(p.a, 'wow', p.c); if (svg.indexOf('xmlns') < 0) { svg = svg.replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" '); }
+      svg = svg.replace('<svg ', '<svg width="400" height="560" ');
+      var im = new Image(); im.onload = function () { var c = document.createElement('canvas'); c.width = 400; c.height = 560; c.getContext('2d').drawImage(im, 0, 0, 400, 560); var t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding; res(t); }; im.onerror = function () { res(null); };
+      im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+    } catch (e) { res(null); }
+  });
+}
+// kalles når noen jages ut, mens trommene går: bygger scenen i bakgrunnen
+function kinoBullet3DPrep(p) {
+  if (!kb3Ok() || !p) { return; }
+  try {
+    var W3 = kb3World(); W3.ready = false; W3.k = p.k;
+    kb3Victim(p).then(function (t) { if (!t || W3.k !== p.k) { return; } var old = W3.vic.material.map; W3.vic.material.map = t; W3.vic.material.needsUpdate = true; if (old) { old.dispose(); } kb3Pose(0, true); W3.ready = true; });
+  } catch (e) { KB3 = null; if (window.console) { console.warn('kb3', e); } }
+}
+function kb3Sm(a, b, x) { var t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); }
+// stiller alt for tid t (sekunder i bullet time), og rendrer
+var _k3a = null;
+function kb3Pose(t, prime) {
+  var K = KB3; if (!K) { return; }
+  var V = THREE.Vector3; if (!_k3a) { _k3a = { m: new V(), hd: new V(0, 2.55, 0.3), d: new V(), c: new V(), l: new V(), q: new V(), up: new V(0, 1, 0) }; }
+  var A = _k3a;
+  A.hd.set(K.vic.position.x, 2.45, K.vic.position.z);
+  // elgen sikter mot hodet
+  K.e.set('gunAim', [A.hd.x - K.dummy.position.x, A.hd.y - K.dummy.position.y, A.hd.z - K.dummy.position.z]);
+  var n = prime ? 50 : 1; for (var i = 0; i < n; i++) { K.e.tick(performance.now() + (prime ? i * 16 : 0)); K.e.set('gunAim', [A.hd.x - K.dummy.position.x, A.hd.y - K.dummy.position.y, A.hd.z - K.dummy.position.z]); }
+  K.eg.updateMatrixWorld(true); K.tip.getWorldPosition(A.m);
+  A.d.copy(A.hd).sub(A.m); var L = A.d.length(); A.d.normalize();
+  // kula: rolig gjennom luften, så smeller den inn
+  var u = 0.05 + 0.75 * kb3Sm(0.15, 2.05, t) * 0.9 + 0.75 * 0.1 * Math.min(1, t / 2.05); if (t > 2.05) { u = 0.8 + 0.2 * kb3Sm(2.05, 2.3, t); }
+  K.bullet.position.copy(A.m).addScaledVector(A.d, L * u);
+  K.bullet.quaternion.setFromUnitVectors(new V(1, 0, 0), A.d); K.bullet.visible = t < 2.32;
+  K.bullet.rotateX(t * 9);
+  var tl = Math.min(L * u, 1.6); K.trail.scale.set(tl, 1, 1); K.trail.position.copy(K.bullet.position).addScaledVector(A.d, -tl / 2); K.trail.quaternion.setFromUnitVectors(new V(1, 0, 0), A.d); K.trail.visible = K.bullet.visible;
+  K.glowS.position.copy(K.bullet.position); K.glowS.material.opacity = K.bullet.visible ? 0.55 : 0;
+  // trykkringer som legger seg bak kula
+  K.rings.forEach(function (rg, j) { var u0 = 0.12 + j * 0.12, born = u - u0; rg.visible = born > 0 && born < 0.5; if (!rg.visible) { return; } rg.position.copy(A.m).addScaledVector(A.d, L * u0); rg.quaternion.setFromUnitVectors(new V(0, 0, 1), A.d); var s = 0.12 + born * 1.3; rg.scale.setScalar(s); rg.material.opacity = 0.75 * (1 - born / 0.5); });
+  // munningsflamme og røyk
+  var fk = Math.max(0, 1 - t / 0.45); K.flash.position.copy(A.m).addScaledVector(A.d, 0.18); K.flash.scale.setScalar(0.4 + 1.4 * fk); K.flash.material.opacity = fk; K.flash.material.rotation = t * 0.6; K.flashL.position.copy(K.flash.position); K.flashL.intensity = 40 * fk * fk;
+  K.puffs.forEach(function (pf, j) { var age = 0.08 + t * 0.35; pf.s.position.copy(A.m).addScaledVector(A.d, 0.1 + j * 0.035).addScaledVector(pf.v, age); var s = 0.15 + age * 0.9; pf.s.scale.set(s, s, 1); pf.s.material.opacity = 0.5 * Math.max(0, 1 - age / 1.2); pf.s.material.rotation = pf.r + t * 0.2; });
+  // hylsa spretter ut og snurrer, nesten stille i lufta
+  K.casing.position.copy(A.m).addScaledVector(A.d, -0.55).add(new V(-0.25 - t * 0.12, 0.35 + t * 0.22 - t * t * 0.03, 0.4 + t * 0.1)); K.casing.rotation.set(t * 3.1, 0.6, t * 4.3);
+  // lysskaftet over elgen og nøkkellyset
+  K.key.target.position.set(K.eg.position.x, 2.5, K.eg.position.z); K.beam.position.set(K.eg.position.x - 0.4, 7.5, K.eg.position.z + 0.4); K.beam.rotation.z = -0.08;
+  // kamera: tett på kula, snur rundt den (bullet time), så over skulderen på offeret
+  var ang = 1.75 - 2.1 * kb3Sm(0.1, 2.0, t), rad = 1.5 - 0.35 * kb3Sm(0.4, 1.9, t);
+  var side = new V().crossVectors(A.d, A.up).normalize(), upv = new V().crossVectors(side, A.d).normalize();
+  var bp = K.bullet.position, early = 1 - kb3Sm(0.0, 0.55, t);
+  A.c.copy(bp).addScaledVector(side, Math.cos(ang) * rad).addScaledVector(upv, 0.25 + Math.sin(ang) * rad * 0.5).addScaledVector(A.d, -0.4);
+  A.c.addScaledVector(A.d, -2.4 * early).addScaledVector(side, 1.2 * early).add(new V(0, 0.6 * early, 0));
+  A.l.copy(bp).addScaledVector(A.d, 0.4 + 0.6 * kb3Sm(1.2, 2.0, t)); A.l.lerp(A.m, 0.6 * early);
+  var late = kb3Sm(2.0, 2.18, t); if (late > 0) { A.q.copy(A.hd).addScaledVector(A.d, 1.9).addScaledVector(side, 0.9).add(new V(0, 0.25, 0)); A.c.lerp(A.q, late); A.l.lerp(new V().copy(A.hd).addScaledVector(A.d, -2.2), late); }
+  K.cam.position.copy(A.c); K.cam.lookAt(A.l); K.cam.fov = 38 - 8 * kb3Sm(0.2, 1.8, t) + 14 * late; K.cam.updateProjectionMatrix();
+  // støvet henger nesten stille
+  var dp = K.dP; for (var j = 1; j < dp.length; j += 3) { dp[j] += 0.0004 * Math.sin(j + t); } K.dust.geometry.attributes.position.needsUpdate = true;
+  K.R.render(K.sc, K.cam);
+}
+async function kinoBullet3D() {
+  var K = KB3; if (!K || !K.ready) { return false; }
+  var w = K.wrap; w.classList.remove('go', 'out', 'hit'); stage.appendChild(w); void w.offsetWidth;
+  K.e.set('gunKick', performance.now());
+  var D = T(2500) / 1000, t0 = performance.now(), live = true;
+  try { SFX.play('whoosh'); later(150, function () { try { SFX.play('drum', 0.6); } catch (e) {} }); } catch (e) {}
+  kb3Pose(0); w.classList.add('go');
+  (function loop() { if (!live) { return; } var t = (performance.now() - t0) / 1000 / D * 2.5; kb3Pose(Math.min(2.5, t)); if (t > 2.24 && !w.classList.contains('hit')) { w.classList.add('hit'); } requestAnimationFrame(loop); })();
+  try { await wait(2500); w.classList.add('out'); await wait(160); }
+  finally { live = false; setTimeout(function () { if (w.parentNode) { w.remove(); } }, 400); K.ready = false; }
+  return true;
+}
+window.kinoBullet3D = kinoBullet3D; window.kinoBullet3DPrep = kinoBullet3DPrep; window.kb3Pose = kb3Pose;
 
 function wipe(label, sub, icon) { return cineWrap(wipe0(label, sub, icon)); }
 function wipe0(label, sub, icon) { var nwp = newWipe(label, sub, icon); if (nwp) { return nwp; } if (vcRandomOk(label)) { return vibeCheck({ random: true }).then(function () { return wipe(label, sub, icon); }); } if (label && icon !== false && !H.konWiped && H.phase !== 'lobby' && Math.random() < 0.16 && !/^(Duell!|Pallen|Poengtavla)$/.test(label)) { H.konWiped = 1; later(60000, function () { H.konWiped = 0; }); return konWipe(label, sub); }  if (label && H.game === 'dilem' && /^(Dilemma \d|Siste dilemma)/.test(label)) { return dmWipe(label, sub); } if (label && H.game === 'tid' && /^Kort \d/.test(label)) { return calWipe(label, sub); } if (label && H.game === 'bloff' && /^Kule \d/.test(label)) { return ballWipe(label, sub); } if (label && H.game === 'auk' && /^Skatt nr/.test(label)) { return aukWipe(label, sub); } if (label && H.game === 'hvem' && /^Spørsmål \d/.test(label)) { return spotWipe(label, sub); } if (label === 'Duell!') { return vsWipe(label, sub); } if (label && H.game === 'staf' && /^Stafett \d/.test(label)) { return batonWipe(label, sub); } if (label && H.game === 'skrev' && /^Runde \d/.test(label)) { return envWipe(label, sub); } if (label && H.game === 'quiz' && /^Spørsmål \d/.test(label)) { return flipWipe(label, sub); } if (label && H.game === 'spion' && /^Runde \d/.test(label)) { return spyWipe(label, sub); } if (label && H.game === 'est' && /^(Tall \d|Siste tall)/.test(label)) { return gaugeWipe(label.replace('!', ''), sub); } if (label && kinoOk() && (/^Siste kule/.test(label) || sub === 'Siste spørsmål')) { return kinoFinale(label, sub); } if (label && (/^Siste kule/.test(label) || sub === 'Siste spørsmål')) { return curtain(label.replace('!', ''), sub).then(function () { later(300, curtainOpen); return wait(500); }); } if (label && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) { return slashWipe(label, sub); } var w = $('wipe'); w.querySelector('b').textContent = label || ''; w.querySelector('small').textContent = sub || ''; w.querySelector('.wic').innerHTML = label && icon !== false ? (GICON[H.game] || '') : ''; w.classList.remove('go', 'lab'); void w.offsetWidth; w.classList.add('go'); if (label) { w.classList.add('lab'); } SFX.play('whoosh'); if (label) { setTimeout(function () { SFX.play('sting'); }, T(300)); } return wait(label ? 1150 : 470); }
@@ -13618,4 +14054,101 @@ html.lett .srx.freeze .srxbg,html.lett .srx.freeze .srxhero{filter:none!importan
 .kqsp.kqstp .kqspstamp{animation:kqSpStamp .3s cubic-bezier(.5,0,.7,1.4) forwards}
 @keyframes kqSpStamp{to{opacity:.95;transform:rotate(-12deg) scale(1)}}
 @media (prefers-reduced-motion:reduce){.kq.kqsp{display:none}}
+
+/* Gjettometeret: Målfoto */
+.kq.kqme{background:radial-gradient(ellipse 80% 70% at 50% 45%,#0f2a44 0%,#081726 70%,#040b14 100%)}
+.kqme .kqmegrid{inset:0;background-image:linear-gradient(rgba(124,200,255,.08) 2px,transparent 2px),linear-gradient(90deg,rgba(124,200,255,.08) 2px,transparent 2px);background-size:40px 40px;opacity:0;transition:opacity .4s}
+.kqme.go .kqmegrid{opacity:1}
+.kqme .kqmehd{left:70px;top:100px;text-align:left;font:800 40px var(--display);letter-spacing:.12em;text-transform:uppercase;color:#7CC8FF;z-index:5}
+.kqme .kqmehd span{display:inline-block;opacity:0}
+.kqme.go .kqmehd span{animation:kqPre .4s ease-out forwards}
+.kqme .kqmend{left:634px;top:150px;width:12px;height:436px;border-radius:6px;background:linear-gradient(180deg,#FFD166,#E2453C);box-shadow:0 0 0 4px rgba(255,209,102,.18);transform:translateY(-640px);transition:transform .45s cubic-bezier(.3,1.5,.5,1);z-index:3}
+.kqme.go .kqmend{transform:none}
+.kqme .kqmenv{left:50%;top:-6px;width:300px;margin-left:-150px;text-align:center;font:900 52px/1 var(--display);color:#F6F1E7;white-space:nowrap;transform:translateY(-52px)}
+.kqme .kqmenu{left:50%;top:-40px;margin-left:var(--um,130px);width:200px;text-align:left;font:700 22px var(--display);color:rgba(246,241,231,.7);white-space:nowrap}
+.kqme .kqmelane{left:0;right:0;height:160px;opacity:0;transition:opacity .25s}
+.kqme .kqmelane.on{opacity:1}
+.kqme .kqmelane.dim{opacity:.38;transition:opacity .3s}
+.kqme .kqmefig{top:-10px;width:140px;height:150px;display:flex;justify-content:center;align-items:flex-end;transform:translateY(30px) scale(.8);transition:transform .35s cubic-bezier(.2,1.5,.4,1)}
+.kqme .kqmefig>svg,.kqme .kqmefig>div:not(.kqmefn),.kqme .kqmefig>img{position:relative!important}
+.kqme .kqmelane.on .kqmefig{transform:none}
+.kqme .kqmelane.best .kqmefig{transform:translateY(-14px) scale(1.12)}
+.kqme .kqmefn{left:-20px;right:-20px;bottom:-30px;text-align:center;font:800 20px var(--display);color:#F6F1E7;white-space:nowrap}
+.kqme .kqmeguess{top:-44px;width:140px;text-align:center;font:800 22px var(--display);color:#7CC8FF;white-space:nowrap}
+.kqme .kqmetape{top:118px;height:22px;background:#FFD166;border:3px solid #3a2a08;border-radius:4px;transform:scaleX(0);transition:transform .6s cubic-bezier(.3,0,.2,1)}
+.kqme .kqmetape.l{transform-origin:100% 50%}.kqme .kqmetape.r{transform-origin:0 50%}
+.kqme .kqmelane.on .kqmetape{transform:scaleX(1)}
+.kqme .kqmetk{top:0;width:2px;height:7px;background:#3a2a08}.kqme .kqmetk.big{height:13px}
+.kqme .kqmetag{top:78px;width:180px;text-align:center;font:900 30px var(--display);color:#FFD166;white-space:nowrap}
+.kqme .kqmelane.best .kqmetape{background:#7CFFB0}
+.kqme .kqmelane.best .kqmetag{color:#7CFFB0}
+.kqme .kqmestamp{left:50%;top:552px;margin-left:-220px;width:440px;text-align:center;white-space:nowrap;font:900 54px/1.1 var(--display);text-transform:uppercase;border:8px solid;border-radius:14px;opacity:0;transform:rotate(-6deg) scale(2.2);z-index:7}
+.kqme .kqmestamp.win{color:#7CFFB0;border-color:#7CFFB0}.kqme .kqmestamp.tie{color:#FFD166;border-color:#FFD166}.kqme .kqmestamp.nail{color:#FF5A5F;border-color:#FF5A5F}
+.kqme.hit .kqmestamp{animation:kqMeStamp .3s cubic-bezier(.5,0,.7,1.4) forwards}
+@keyframes kqMeStamp{to{opacity:.95;transform:rotate(-6deg) scale(1)}}
+@media (prefers-reduced-motion:reduce){.kq.kqme{display:none}}
+
+/* Elgreflekser: Fotofinish */
+.kq.kqph{background:linear-gradient(180deg,#0b1f18 0%,#07140f 100%)}
+.kqph .kqphhd{left:70px;top:96px;font:800 38px var(--display);letter-spacing:.12em;text-transform:uppercase;color:#4FE0A0;z-index:5}
+.kqph .kqphhd span{display:inline-block;opacity:0}
+.kqph.go .kqphhd span{animation:kqPre .4s ease-out forwards}
+.kqph .kqphrl{left:150px;width:980px;top:150px;height:30px;border-bottom:3px solid rgba(246,241,231,.5);opacity:0;transition:opacity .3s}
+.kqph.go .kqphrl{opacity:1}
+.kqph .kqphtk{bottom:0;width:2px;height:8px;background:rgba(246,241,231,.5)}.kqph .kqphtk.big{height:16px;background:#F6F1E7}
+.kqph .kqphtn{left:-40px;width:80px;top:-24px;text-align:center;font:700 16px var(--display);color:rgba(246,241,231,.75);white-space:nowrap}
+.kqph .kqphrow{left:0;right:0}
+.kqph .kqphtrack{left:150px;width:980px;top:50%;height:2px;background:rgba(246,241,231,.12)}
+.kqph .kqphfig{top:0;width:80px;height:var(--h);display:flex;justify-content:center;align-items:flex-end;opacity:.12;transform:scale(.85);transition:opacity .2s,transform .3s cubic-bezier(.2,1.6,.4,1)}
+.kqph .kqphfig>*{position:relative!important}
+.kqph .kqphrow.on .kqphfig{opacity:1;transform:none}
+.kqph .kqphrow.best .kqphfig{transform:scale(1.15)}
+.kqph .kqphtm{top:50%;margin-top:-16px;font:800 24px var(--display);color:#F6F1E7;white-space:nowrap;opacity:0;transform:translateX(-10px);transition:opacity .2s,transform .2s}
+.kqph .kqphrow.on .kqphtm{opacity:1;transform:none}
+.kqph .kqphrow.best .kqphtm{color:#4FE0A0;font-size:30px;margin-top:-20px}
+.kqph .kqphnm{left:0;width:132px;top:50%;margin-top:-13px;text-align:right;font:700 20px var(--display);color:rgba(246,241,231,.4);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:color .2s}
+.kqph .kqphrow.on .kqphnm{color:#F6F1E7}
+.kqph .kqphscan{left:148px;top:150px;width:4px;height:470px;background:#4FE0A0;box-shadow:0 0 0 6px rgba(79,224,160,.18);opacity:0;transition-property:transform;transition-timing-function:linear}
+.kqph .kqphscan.run{opacity:1;transform:translateX(980px)}
+.kqph.hit .kqphscan{opacity:0;transition:opacity .2s}
+.kqph .kqphstamp{right:90px;top:556px;padding:2px 22px;white-space:nowrap;font:900 44px/1.1 var(--display);color:#4FE0A0;border:7px solid #4FE0A0;border-radius:12px;opacity:0;transform:rotate(-5deg) scale(2.2);z-index:7}
+.kqph .kqphstamp.close{color:#FFD166;border-color:#FFD166}
+.kqph.hit .kqphstamp{animation:kqPhStamp .3s cubic-bezier(.5,0,.7,1.4) forwards}
+@keyframes kqPhStamp{to{opacity:.95;transform:rotate(-5deg) scale(1)}}
+@media (prefers-reduced-motion:reduce){.kq.kqph{display:none}}
+
+/* Bløffbingo: Løgndetektoren */
+.kq.kqli{background:radial-gradient(ellipse 80% 70% at 50% 45%,#2a1830 0%,#160c1c 70%,#0a050d 100%)}
+.kqli .kqlihd{left:70px;top:96px;font:800 38px var(--display);letter-spacing:.1em;text-transform:uppercase;color:#FF8FA3;z-index:5}
+.kqli .kqlihd span{display:inline-block;opacity:0}
+.kqli.go .kqlihd span{animation:kqPre .4s ease-out forwards}
+.kqli .kqlibox{left:80px;top:160px;width:820px;height:300px;overflow:hidden;background:#F3EEDD;border-radius:10px 0 0 10px;box-shadow:inset 0 0 0 3px rgba(0,0,0,.25);transform:translateY(40px);opacity:0;transition:transform .4s cubic-bezier(.2,1.3,.4,1),opacity .3s}
+.kqli.go .kqlibox{transform:none;opacity:1}
+.kqli .kqlistrip{left:0;top:0;height:300px;will-change:transform}
+.kqli .kqligl{top:0;bottom:0;width:1px;background:rgba(226,69,60,.18)}
+.kqli .kqlisvg{left:0;top:0}
+.kqli .kqlilab{top:8px;text-align:center}
+.kqli .kqlitx{position:relative!important;font:800 22px/1.15 var(--display);color:#1A1430;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kqli .kqlist{position:relative!important;display:inline-block;margin-top:4px;padding:0 10px;font:900 18px/1.4 var(--display);letter-spacing:.12em;text-transform:uppercase;color:#E2453C;border:3px solid #E2453C;border-radius:6px;transform:rotate(-4deg)}
+.kqli .kqlilab.t .kqlist{color:#1f9e85;border-color:#1f9e85}
+.kqli .kqlipen{left:900px;top:310px;width:0;height:0;z-index:4}
+.kqli .kqliarm{left:0;top:-8px;width:240px;height:16px;border-radius:8px;background:linear-gradient(180deg,#9aa0a8,#5c6168);transform-origin:240px 8px}
+.kqli .kqlitip{left:-10px;top:-10px;width:20px;height:20px;border-radius:50%;background:#E2453C;box-shadow:0 0 0 4px rgba(226,69,60,.3)}
+.kqli .kqlipen.jit{animation:kqLiJit .09s linear infinite alternate}
+@keyframes kqLiJit{from{transform:translateY(-70px)}to{transform:translateY(70px)}}
+.kqli .kqlibig{left:50%;top:478px;width:760px;margin-left:-380px;text-align:center;z-index:6;opacity:0;transform:scale(.6);transition:opacity .25s,transform .35s cubic-bezier(.2,1.6,.4,1)}
+.kqli.hit .kqlibig{opacity:1;transform:none}
+.kqli .kqlibk{position:relative!important;font:800 20px var(--display);letter-spacing:.2em;text-transform:uppercase;color:rgba(246,241,231,.7)}
+.kqli .kqlibt{position:relative!important;display:inline-block;max-width:760px;margin-top:6px;padding:10px 30px;font:900 42px/1.15 var(--display);color:#1A1430;background:#3DD9C1;border-radius:16px;box-shadow:0 8px 0 #1f9e85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (prefers-reduced-motion:reduce){.kq.kqli{display:none}}
+
+/* Skogsrådet i 3D: bullet time */
+.kq.kqb3{background:#04060b;opacity:0;transition:opacity .12s}
+.kq.kqb3.go{opacity:1}
+.kq.kqb3.out{opacity:0;transition:opacity .16s}
+.kqb3 .kqb3cv{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
+.kqb3 .kqb3lab{right:70px;top:96px;font:800 16px var(--display);letter-spacing:.32em;text-transform:uppercase;color:rgba(230,238,255,.75);z-index:5}
+.kqb3 .kqb3white{inset:0;background:#fff;opacity:0;z-index:6}
+.kqb3.hit .kqb3white{animation:kqB3W .35s ease-out forwards}
+@keyframes kqB3W{0%{opacity:0}30%{opacity:.95}100%{opacity:0}}
 </style>
