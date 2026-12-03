@@ -9962,6 +9962,7 @@ var names = o.by.map(function (k) { return P(k) ? P(k).n : '?'; }).join(' og '),
 say(fill(vict.length > 1 ? DRAW_LINES.fooled : DRAW_LINES.fooledOne, { n: names, c: vict.length > 2 ? vict.length + ' stykker' : vict.join(' og ') }), 'ler');
 await wait(2500); ball.classList.remove('focus'); ball.classList.add('dim');
 }
+if (kinoOk()) { await kinoLie(D.opts); }
 var ti = D.opts.findIndex(function (o) { return o.truth; }), tb = balls[ti], right = pickers[ti];
 s.classList.add('on-f'); tb.classList.add('focus'); await wait(500);
 for (var r = 0; r < right.length; r++) { addVoter(tb, right[r]); await wait(240); }
@@ -11838,10 +11839,11 @@ window.kinoAwards = kinoAwards;
 // ---- Kino i animasjonsmenyen: forhåndsvis alle cutscenes fra lobbyen ----
 function kqDemo(f) {
   return function () {
+    var added = [], nn = 0; try { while (H.players.length < 4 && nn++ < 6) { var b0 = H.players.length; addBot(); if (H.players.length > b0) { added.push(H.players[H.players.length - 1].k); } } } catch (e) {}
     var ps = H.players; if (ps.length < 2) { try { say('Legg til minst to spillere først, så får du se kinoen.', 'chill'); } catch (e) {} return wait(1500); }
     var keep = ps.map(function (p) { return [p, p.s, p.gain]; });
     ps.forEach(function (p, i) { p.s = 100 + Math.floor(Math.random() * 900); p.gain = i === 0 ? 0 : Math.floor(Math.random() * 400); });
-    function back() { keep.forEach(function (x) { x[0].s = x[1]; x[0].gain = x[2]; }); }
+    function back() { keep.forEach(function (x) { x[0].s = x[1]; x[0].gain = x[2]; }); if (added.length) { for (var i = H.players.length - 1; i >= 0; i--) { if (added.indexOf(H.players[i].k) >= 0) { H.players.splice(i, 1); } } try { renderLobby(); pushState(); } catch (e) {} } }
     var pr; try { pr = Promise.resolve(f(ps)); } catch (e) { back(); return; }
     return pr.then(back, back);
   };
@@ -11861,6 +11863,10 @@ function kqMenu() {
     ['Elgen blander', 'Spilleautomat', 4, function () { return kinoSlots(); }],
     ['Takseringen', 'Auksjon', 4, function () { return kinoAppraise([]); }],
     ['Utstillingen', 'Snora klippes', 4, function () { return kinoOpening([]); }],
+    ['Bullet time', 'Skogsrådet', 7, kqDemo(function () { if (!window.__elg || !__elg.srTest) { return wait(300); } window.__done = 0; __elg.srTest('ulv'); return new Promise(function (res) { var t = Date.now(), iv = setInterval(function () { if (window.__done || Date.now() - t > 30000) { clearInterval(iv); try { backToLobby(); } catch (e) {} res(); } }, 200); }); })],
+    ['Målfoto', 'Gjettometeret', 4, kqDemo(function (ps) { var a = {}; a[ps[0].k] = 3890; a[ps[1].k] = 4710; if (ps[2]) { a[ps[2].k] = 6200; } return kinoMeasure(a, [4444, '', 500, 10000, 'trinn']); })],
+    ['Fotofinish', 'Elgreflekser', 4, kqDemo(function (ps) { var t = 380 + Math.floor(Math.random() * 60), l = ps.slice(0, 5).map(function (p, i) { t += i === 1 ? 12 + Math.floor(Math.random() * 30) : 90 + Math.floor(Math.random() * 160); return [p.k, t]; }); return kinoPhoto(l, 1); })],
+    ['Løgndetektoren', 'Bløffbingo', 4, kqDemo(function () { return kinoLie([{ x: 'Ost', truth: false }, { x: 'En gammel sykkel', truth: false }, { x: 'Tre elger', truth: false }, { x: 'En pinnsvinfamilie', truth: true }]); })],
     ['Spionen avsløres', 'Elgspionen', 5, kqDemo(function (ps) { return kinoSpy(ps[2] || ps[0], Math.random() < 0.6); })],
     ['Prisutdeling', 'Kveldens priser', 6, kqDemo(function (ps) { var a = [['🚀', 'Rakettrunden', '+380 poeng på én runde'], ['🎯', 'Stødig som en elg', 'Poeng i 4 runder'], ['📈', 'Comebacket', 'Klatret 3 plasser']]; return kinoAwards(a.slice(0, ps.length).map(function (x, i) { return { k: ps[i].k, e: x[0], t: x[1], d: x[2] }; })); })]
   ];
@@ -12139,10 +12145,11 @@ async function kinoLie(opts) {
   kqE(w, 'kqvig'); kqE(w, 'kqbar t'); kqE(w, 'kqbar b');
   void w.offsetWidth; w.classList.add('go');
   var PER = 620, t0 = 500, dur = seq.length * PER;
-  later(t0, function () { if (!w.isConnected) { return; } strip.style.transitionDuration = T(dur) + 'ms'; strip.style.transform = 'translateX(' + (-L) + 'px)'; pen.classList.add('jit'); try { SFX.play('rattle', 1); } catch (e) {} });
+  var an = null; try { an = strip.animate([{ transform: 'none' }, { transform: 'translateX(' + (-L) + 'px)' }], { duration: T(dur), delay: T(t0), easing: 'linear', fill: 'forwards' }); } catch (e) {}
+  later(t0, function () { if (!w.isConnected) { return; } if (!an) { strip.style.transform = 'translateX(' + (-L) + 'px)'; } pen.classList.add('jit'); try { SFX.play('rattle', 1); } catch (e) {} });
   seq.forEach(function (o, i) { later(t0 + (i + 0.5) * PER, function () { if (!w.isConnected) { return; } if (o.truth) { pen.classList.remove('jit'); try { SFX.play('ding'); } catch (e) {} } else { try { SFX.play('buzz'); SFX.play('tick'); } catch (e) {} } }); });
-  later(t0 + dur + 200, function () { if (!w.isConnected) { return; } w.classList.add('hit'); try { SFX.play('stamp'); SFX.play('sting'); } catch (e) {} var q = stagePos(big); if (typeof twHit === 'function') { twHit(w, q.x + q.w / 2, q.y + q.h / 2, ['#3DD9C1', '#F6F1E7', '#FFB547']); } });
-  try { await wait(t0 + dur + 2000); w.classList.add('out'); await wait(380); } finally { setTimeout(function () { if (w.parentNode) { w.remove(); } }, 600); }
+  var hitP = an && an.finished ? an.finished.catch(function () {}) : wait(t0 + dur); hitP.then(function () { return new Promise(function (r) { setTimeout(r, T(200)); }); }).then(function () { if (!w.isConnected) { return; } pen.classList.remove('jit'); w.classList.add('hit'); try { SFX.play('stamp'); SFX.play('sting'); } catch (e) {} var q = stagePos(big); if (typeof twHit === 'function') { twHit(w, q.x + q.w / 2, q.y + q.h / 2, ['#3DD9C1', '#F6F1E7', '#FFB547']); } });
+  try { await wait(t0 + dur); await hitP; await wait(2000); w.classList.add('out'); await wait(380); } finally { setTimeout(function () { if (w.parentNode) { w.remove(); } }, 600); }
 }
 window.kinoLie = kinoLie;
 
@@ -13787,23 +13794,23 @@ html.lett .srx.freeze .srxbg,html.lett .srx.freeze .srxhero{filter:none!importan
 .kqli .kqlihd{left:70px;top:96px;font:800 38px var(--display);letter-spacing:.1em;text-transform:uppercase;color:#FF8FA3;z-index:5}
 .kqli .kqlihd span{display:inline-block;opacity:0}
 .kqli.go .kqlihd span{animation:kqPre .4s ease-out forwards}
-.kqli .kqlibox{left:80px;top:170px;width:820px;height:300px;overflow:hidden;background:#F3EEDD;border-radius:10px 0 0 10px;box-shadow:inset 0 0 0 3px rgba(0,0,0,.25);transform:translateY(40px);opacity:0;transition:transform .4s cubic-bezier(.2,1.3,.4,1),opacity .3s}
+.kqli .kqlibox{left:80px;top:160px;width:820px;height:300px;overflow:hidden;background:#F3EEDD;border-radius:10px 0 0 10px;box-shadow:inset 0 0 0 3px rgba(0,0,0,.25);transform:translateY(40px);opacity:0;transition:transform .4s cubic-bezier(.2,1.3,.4,1),opacity .3s}
 .kqli.go .kqlibox{transform:none;opacity:1}
-.kqli .kqlistrip{left:0;top:0;height:300px;transition-property:transform;transition-timing-function:linear}
+.kqli .kqlistrip{left:0;top:0;height:300px;will-change:transform}
 .kqli .kqligl{top:0;bottom:0;width:1px;background:rgba(226,69,60,.18)}
 .kqli .kqlisvg{left:0;top:0}
 .kqli .kqlilab{top:8px;text-align:center}
 .kqli .kqlitx{position:relative!important;font:800 22px/1.15 var(--display);color:#1A1430;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .kqli .kqlist{position:relative!important;display:inline-block;margin-top:4px;padding:0 10px;font:900 18px/1.4 var(--display);letter-spacing:.12em;text-transform:uppercase;color:#E2453C;border:3px solid #E2453C;border-radius:6px;transform:rotate(-4deg)}
 .kqli .kqlilab.t .kqlist{color:#1f9e85;border-color:#1f9e85}
-.kqli .kqlipen{left:900px;top:320px;width:0;height:0;z-index:4}
+.kqli .kqlipen{left:900px;top:310px;width:0;height:0;z-index:4}
 .kqli .kqliarm{left:0;top:-8px;width:240px;height:16px;border-radius:8px;background:linear-gradient(180deg,#9aa0a8,#5c6168);transform-origin:240px 8px}
 .kqli .kqlitip{left:-10px;top:-10px;width:20px;height:20px;border-radius:50%;background:#E2453C;box-shadow:0 0 0 4px rgba(226,69,60,.3)}
 .kqli .kqlipen.jit{animation:kqLiJit .09s linear infinite alternate}
 @keyframes kqLiJit{from{transform:translateY(-70px)}to{transform:translateY(70px)}}
-.kqli .kqlibig{left:940px;top:180px;width:300px;text-align:center;opacity:0;transform:scale(.6);transition:opacity .25s,transform .35s cubic-bezier(.2,1.6,.4,1)}
+.kqli .kqlibig{left:50%;top:478px;width:760px;margin-left:-380px;text-align:center;z-index:6;opacity:0;transform:scale(.6);transition:opacity .25s,transform .35s cubic-bezier(.2,1.6,.4,1)}
 .kqli.hit .kqlibig{opacity:1;transform:none}
 .kqli .kqlibk{position:relative!important;font:800 20px var(--display);letter-spacing:.2em;text-transform:uppercase;color:rgba(246,241,231,.7)}
-.kqli .kqlibt{position:relative!important;margin-top:10px;padding:16px 10px;font:900 40px/1.1 var(--display);color:#1A1430;background:#3DD9C1;border-radius:16px;box-shadow:0 8px 0 #1f9e85;overflow-wrap:anywhere}
+.kqli .kqlibt{position:relative!important;display:inline-block;max-width:760px;margin-top:6px;padding:10px 30px;font:900 42px/1.15 var(--display);color:#1A1430;background:#3DD9C1;border-radius:16px;box-shadow:0 8px 0 #1f9e85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media (prefers-reduced-motion:reduce){.kq.kqli{display:none}}
 </style>
