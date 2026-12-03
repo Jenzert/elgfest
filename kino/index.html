@@ -23,7 +23,7 @@
         if (!T || !T.WebGLRenderer || T.__lett) { return; }
         T.__lett = true;
         var R = T.WebGLRenderer;
-        var W = function (p) { p = p || {}; p.antialias = false; p.powerPreference = 'high-performance'; var r = new R(p); try { var isp = r.setPixelRatio; r.setPixelRatio = function (v) { return isp.call(r, Math.min(v || 1, 1)); }; r.setPixelRatio(1); } catch (e) {} try { var ore = r.render; r.render = function (sc, cam) { if (FR & 1) { return; } return ore.call(r, sc, cam); }; } catch (e) {} return r; };
+        var W = function (p) { p = p || {}; p.antialias = false; p.powerPreference = 'high-performance'; var r = new R(p); try { var isp = r.setPixelRatio; r.setPixelRatio = function (v) { return isp.call(r, Math.min(v || 1, 1)); }; r.setPixelRatio(1); } catch (e) {} try { var ore = r.render; var ask = -9, hf = -9; r.render = function (sc, cam) { var cv = r.domElement, hopp = (FR & 1) && (ask === FR - 1 || hf === FR) && !r.__lettAlle && !!(cv && cv.isConnected); ask = FR; if (hopp) { hf = FR; return; } return ore.call(r, sc, cam); }; } catch (e) {} return r; };
         W.prototype = R.prototype;
         T.WebGLRenderer = W;
       } catch (e) {}
@@ -4492,12 +4492,19 @@ var opts = { lid: lerp(0.14, 1, blinkA), look: -yaw * 0.55 + look + sacc, browL:
 var smirk = 1, open = 0.15;
 if (state.talking) { open = 0.25 + 0.7 * Math.abs(Math.sin(t * 10.5)) * (0.55 + 0.45 * Math.abs(Math.sin(t * 3.7))); smirk = 0.7; head.rotation.x += 0.035 * Math.sin(t * 5.2); head.rotation.z += 0.03 * Math.sin(t * 2.6); opts.browL += 0.35 * Math.max(0, Math.sin(t * 1.9)); opts.browR += 0.25 * Math.max(0, Math.sin(t * 1.9 + 0.4)); }
 if (mood === 'ler') { opts = { lid: 1, squint: 1, happy: true, look: 0, browL: 0.6, browR: 0.6, wink: false }; open = 0.9 + 0.25 * Math.abs(Math.sin(t * 16)); smirk = 0.3; head.rotation.x = -0.25 + 0.07 * Math.sin(t * 15); body.position.y += 0.07 * Math.abs(Math.sin(t * 8)); ears.forEach(function (e) { e.g.rotation.z += e.sd * 0.15 * Math.sin(t * 16); }); }
+/* LER-PATCH */ if (mood === 'ler' && head.userData.pm !== 'ler') { head.userData.lerS = head.userData.lerN = ((head.userData.lerN || 0) + 1 + Math.floor(Math.random() * 2)) % 3; } head.userData.pm = mood;
+if (mood === 'ler' && !LADY && head.userData.lerS === 1) { var gq = Math.abs(Math.sin(t * 19)); open = 0.22 + 0.2 * gq; smirk = 1; head.rotation.x = 0.14 + 0.05 * Math.sin(t * 19); head.rotation.z += 0.08; body.position.y += 0.04 * gq - 0.07 * Math.abs(Math.sin(t * 8)); head.userData.sniff = 0.3 + 0.5 * gq; opts.browL = 1.1; opts.browR = 0.95; ears.forEach(function (e) { e.g.rotation.z -= e.sd * 0.18; }); }
+if (mood === 'ler' && !LADY && head.userData.lerS === 2) { var wz = Math.sin(t * 26); open = 1.15; smirk = 0.6; head.rotation.x = -0.32 + 0.03 * wz; head.rotation.z += 0.22 + 0.02 * wz; body.position.y += 0.025 * wz; opts.browL = 1.3; opts.browR = 1.0; ears.forEach(function (e) { e.g.rotation.z += e.sd * 0.25; }); }
+/* SJOKK-PATCH */ if (mood === 'sjokk' && head.userData.pm2 !== 'sjokk') { head.userData.sjT = t; } if (mood === 'sur' && head.userData.pm2 !== 'sur') { head.userData.suT = t; } head.userData.pm2 = mood;
+if (mood === 'sjokk' && !LADY) { var sj = t - (head.userData.sjT || t), dt = Math.exp(-Math.pow((sj - 0.18) / 0.12, 2)); head.rotation.x -= 0.22 * dt; neckPivot.rotation.x -= 0.08 * dt; body.position.y += 0.08 * dt; head.rotation.y += 0.015 * Math.sin(t * 38) * smooth(0.3, 0.6, sj); head.rotation.z += 0.01 * Math.sin(t * 31); ears.forEach(function (e) { e.g.rotation.z = e.sd * (0.02 + 0.06 * Math.sin(t * 45)); }); }
+if (mood === 'sur' && !LADY) { var su = t - (head.userData.suT || t), shk = smooth(0.2, 0.5, su) * (1 - smooth(1.8, 2.2, su)); head.rotation.y += 0.13 * Math.sin(su * Math.PI * 2 * 1.4) * shk; var hf = (su % 2.6), huff = su > 0.6 ? Math.exp(-Math.pow((hf - 0.3) / 0.1, 2)) : 0; head.userData.sniff = Math.max(head.userData.sniff || 0, huff); head.rotation.x -= 0.06 * huff; }
+if (mood === 'jubel' && !LADY) { var hbg = Math.sin(t * Math.PI * 2 * 2.2); head.rotation.x += 0.1 * hbg; neckPivot.rotation.x += 0.05 * hbg; head.rotation.z += 0.05 * Math.sin(t * Math.PI * 2.2); ears.forEach(function (e) { e.g.rotation.z += e.sd * (0.2 + 0.18 * Math.sin(t * 22 + e.sd)); }); opts.browL = 1.25; opts.browR = 1.25; }
 var mw = 0.64;
 if (state.talking && mood === 'chill') { mw = 0.64 - 0.2 * Math.max(0, Math.sin(t * 3.3) * Math.sin(t * 1.9 + 1)); }
 if (mood === 'sjokk') { opts = { lid: 0, look: 0, browL: 1.3, browR: 1.3, wink: false }; open = 1.0; smirk = 0; mw = 0.42; neckPivot.rotation.x -= 0.1; head.rotation.x -= 0.08; ears.forEach(function (e) { e.g.rotation.z = e.sd * 0.1; }); }
 if (mood === 'sur') { opts = { lid: 0.3, squint: 0.6, look: 0.05 * Math.sin(t * 0.7), lookY: 0.3, browL: -0.45, browR: -0.45, tilt: 0.55, wink: false }; open = 0.04; smirk = 0.05; mw = 0.5; head.rotation.x += 0.12; head.rotation.z += 0.04 * Math.sin(t * 0.9); ears.forEach(function (e) { e.g.rotation.z -= e.sd * 0.22; }); }
-if (mood === 'lur') { var sl = Math.sin(t * 1.3); opts = { lid: 0.48, squint: 0.85, look: 0.32 + 0.12 * sl, browL: 1.25 + 0.15 * Math.max(0, Math.sin(t * 5)), browR: -0.55, wink: false }; open = state.talking ? open : 0.06; smirk = 1; head.rotation.z += 0.13; head.rotation.y += 0.12 * sl; head.rotation.x += 0.05; }
-if (mood === 'lei') { var yc = t % 6.5, yw = smooth(4.6, 5.2, yc) - smooth(5.8, 6.4, yc); opts = { lid: lerp(0.62, 1, yw), squint: 0.3 + 0.6 * yw, look: 0.45 + 0.05 * Math.sin(t * 0.5), lookY: 0.02, browL: 0.15 + 0.5 * yw, browR: 0.05 + 0.5 * yw, wink: false }; open = state.talking ? open * 0.6 : lerp(0.04, 1.35, yw); smirk = 0.1; mw = lerp(0.56, 0.4, yw); head.rotation.z -= 0.16; head.rotation.x -= 0.04 + 0.28 * yw;  ears.forEach(function (e) { e.g.rotation.z -= e.sd * 0.3; }); }
+if (mood === 'lur') { var sl = Math.sin(t * 1.3); opts = { lid: 0.34, squint: 0.45, look: 0.32 + 0.12 * sl, browL: 1.25 + 0.15 * Math.max(0, Math.sin(t * 5)), browR: -0.55, wink: false }; open = state.talking ? open : 0.06; smirk = 1; head.rotation.z += 0.13; head.rotation.y += 0.12 * sl; head.rotation.x += 0.05; }
+if (mood === 'lei') { var yc = t % 6.5, yw = smooth(4.6, 5.2, yc) - smooth(5.8, 6.4, yc); opts = { lid: lerp(0.3, 1, yw), squint: 0.05 + 0.85 * yw, look: 0.45 + 0.05 * Math.sin(t * 0.5), lookY: 0.02, browL: 0.15 + 0.5 * yw, browR: 0.05 + 0.5 * yw, wink: false }; open = state.talking ? open * 0.6 : lerp(0.04, 1.35, yw); smirk = 0.1; mw = lerp(0.56, 0.4, yw); head.rotation.z -= 0.16; head.rotation.x -= 0.04 + 0.28 * yw;  ears.forEach(function (e) { e.g.rotation.z -= e.sd * 0.3; }); }
 if (mood === 'forelsket') { opts = { lid: 1, squint: 1, happy: true, look: 0, browL: 1.05 + 0.1 * Math.sin(t * 3), browR: 1.05 + 0.1 * Math.sin(t * 3 + 1), wink: false }; open = state.talking ? open : 0.1; smirk = 1; head.rotation.z += 0.16 * Math.sin(t * 1.7); head.rotation.x -= 0.1; ears.forEach(function (e) { e.g.rotation.z += e.sd * 0.12 * Math.sin(t * 6); }); }
 if (mood === 'himle') { opts = { lid: 0.12, squint: 0.1, look: 0.08 * Math.sin(t * 2.2), lookY: -0.5, browL: 1.1, browR: 0.9, wink: false }; open = 0.06; smirk = 0.15; head.rotation.x -= 0.12; head.rotation.z += 0.06 * Math.sin(t * 2.2); }
 if (mood === 'jubel') { opts = { lid: 1, squint: 1, happy: true, look: 0, browL: 0.9, browR: 0.9, wink: false }; open = 0.75 + 0.2 * Math.abs(Math.sin(t * 9)); smirk = 0.4; head.rotation.x = -0.18 + 0.06 * Math.sin(t * 9); body.position.y += 0.12 * Math.abs(Math.sin(t * 4.5)); }
@@ -4541,7 +4548,7 @@ if (!LADY) { if (!head.userData.hearts) { var hsh = new THREE.Shape(); hsh.moveT
  var HA = head.userData.HA += ((mood === 'forelsket' ? 1 : 0) - head.userData.HA) * 0.07; head.userData.hearts.forEach(function (hm2, hi) { var hp = (t * 0.32 + hi / 7) % 1, hs = hi % 2 ? 1 : -1, hsz = HA * (0.26 + 0.06 * Math.sin(hi * 3.1)) * smooth(0, 0.18, hp) * (1 - smooth(0.7, 1, hp)) * (1 + 0.12 * Math.sin(t * 7 + hi)); hm2.visible = hsz > 0.004; hm2.position.set(hs * (1.25 + 0.4 * Math.sin(hi * 2.3)) + 0.18 * Math.sin(t * 1.8 + hi * 1.7), -0.2 + hp * 2.6, 0.9 + 0.3 * Math.cos(hi * 1.3)); hm2.rotation.set(0.15 * Math.sin(t + hi), 0.6 * Math.sin(t * 1.6 + hi), -hs * 0.25); hm2.scale.setScalar(hsz + 0.0001); }); }
 var gyT = (mood === 'sjokk' || mood === 'forelsket') ? GY - 0.4 : mood === 'sur' ? GY - 0.3 : GY + 0.04 * wig;
 var grT = (mood === 'sjokk' || mood === 'forelsket') ? 0.55 : mood === 'sur' ? 0.45 : 0.28;
-gyT -= 0.26 * peek; grT += 0.3 * peek; if (mood === 'tenke') { gyT -= 0.12; grT += 0.12; }
+gyT -= 0.26 * peek; grT += 0.3 * peek; /* ANIM4-PATCH */ var gpk = Math.max(hum || 0, bd || 0, proud || 0); gyT -= 0.24 * gpk; grT += 0.28 * gpk; /* BLIKK-PATCH */ if (mood === 'lur') { gyT -= 0.28; grT += 0.3; } else if (mood === 'lei') { gyT -= 0.3; grT += 0.3; } /* JUBEL-PATCH */ if (mood === 'jubel' && !LADY) { gyT = GY + 1.15; grT = -0.55; } if (mood === 'tenke') { gyT -= 0.12; grT += 0.12; }
 // smooth crossfade between expressions: when the mood changes, blend from the last pose over ~0.4 s
 var cur = { lid: opts.wink ? opts.lid : opts.lid, squint: opts.squint || 0, look: opts.look, lookY: opts.lookY != null ? opts.lookY : 0.2, browL: opts.browL, browR: opts.browR,
 tiltL: opts.tilt != null ? opts.tilt : -0.2 + opts.browL * 0.5, tiltR: opts.tilt != null ? opts.tilt : -0.2 + opts.browR * 0.5,
@@ -4567,7 +4574,7 @@ var sm = new THREE.MeshStandardMaterial({ color: 0xe8e4f0, roughness: 0.95, tran
 for (var pi2 = 0; pi2 < 6; pi2++) { var pm = new THREE.Mesh(new THREE.IcosahedronGeometry(1, 2), sm.clone()); pm.visible = false; head.add(pm); FX.puffs.push(pm); } }
 ['sjokk', 'tenke', 'sur'].forEach(function (k) { FX.A[k] += ((mood === k ? 1 : 0) - FX.A[k]) * 0.08; });
 var fa = FX.A.sjokk, fp = (t * 0.55) % 1, fx0 = 0.92, fy0 = 1.2 - 0.8 * fp * fp, fs = fa * 0.2 * smooth(0, 0.12, fp) * (1 - smooth(0.85, 1, fp));
-FX.drop.visible = fs > 0.004; FX.drop.position.set(fx0, fy0, hz(fx0, fy0) + 0.06); FX.drop.scale.set(fs + 0.0001, (fs + 0.0001) * (1 + 0.25 * fp), fs + 0.0001); FX.drop.rotation.z = 0.25;
+FX.drop.visible = fs > 0.004; FX.drop.position.set(fx0, fy0, hz(fx0, fy0) + 0.06); FX.drop.scale.set(fs + 0.0001, (fs + 0.0001) * (1 + 0.25 * fp), fs + 0.0001); FX.drop.rotation.z = 0.25; head.userData.lt = mood === 'ler' ? (head.userData.lt || 0) + 1 : 0; if (fs <= 0.004 && head.userData.lt > 80) { var tq = ((head.userData.lt - 80) / 70) % 1, tx = -0.78 - 0.08 * tq, ty = -0.32 - 0.62 * tq * tq, ts = 0.15 * smooth(0, 0.15, tq) * (1 - smooth(0.85, 1, tq)); FX.drop.visible = ts > 0.004; FX.drop.position.set(tx, ty, hz(tx, ty) + 0.05); FX.drop.scale.set(ts + 0.0001, (ts + 0.0001) * 1.2, ts + 0.0001); FX.drop.rotation.z = -0.2; }
 var DOT = [[1.15, 1.05, 1.15, 0.1], [1.5, 1.45, 1.25, 0.16], [1.95, 1.95, 1.3, 0.27]], dc = (t * 0.6) % 1.8;
 FX.dots.forEach(function (dm, di) { var d = DOT[di], ds = FX.A.tenke * d[3] * smooth(di * 0.22, di * 0.22 + 0.18, dc) * (1 - smooth(1.55, 1.8, dc)) * (1 + 0.06 * Math.sin(t * 4 + di)); dm.visible = ds > 0.004; dm.position.set(d[0], d[1] + 0.05 * Math.sin(t * 2 + di), d[2]); dm.scale.set(ds + 0.0001, (ds + 0.0001) * 0.92, ds + 0.0001); });
 FX.puffs.forEach(function (pm, pi2) { var psd = pi2 < 3 ? -1 : 1, pq = ((t * 0.9) + (pi2 % 3) / 3) % 1, ps = FX.A.sur * (0.12 + 0.3 * pq) * smooth(0, 0.15, pq); pm.material.opacity = 0.85 * (1 - smooth(0.4, 1, pq)); pm.visible = ps > 0.004 && pq < 0.98; pm.position.set(psd * (0.95 + 0.5 * pq), 1.35 + 1.1 * pq, -0.15 + 0.1 * Math.sin(pi2 * 2)); pm.scale.setScalar(ps + 0.0001); pm.rotation.set(t + pi2, t * 0.7, 0); }); var sq = head.userData.snz; if (sq >= 0) { FX.puffs.forEach(function (pm, pi2) { var psd = pi2 % 2 ? 1 : -1, k = (pi2 >> 1) / 3, q = Math.min(1, sq * (1.2 - 0.25 * k)), px = psd * (0.38 + 0.35 * q * (0.6 + k)), py = -0.98 - 0.25 * q + 0.15 * k * q; pm.visible = q < 0.97; pm.position.set(px, py, hz(0.38, -0.92) + 0.15 + 1.5 * q * (0.7 + 0.5 * k)); pm.scale.setScalar(0.1 + 0.34 * q * (0.7 + 0.4 * k)); pm.material.opacity = 0.85 * (1 - q); }); } }
@@ -4875,7 +4882,7 @@ function kongleMaker(THREE, w, h) {
 var cv = document.createElement('canvas'), k = buildKongle(THREE, cv, w, h, { keep: true, still: true, dist: 16.5 }); k.renderer.setPixelRatio(1); k.renderer.setSize(w, h, false);
 var per = 2 / (96 / 60);
 var fmt = (function () { try { return cv.toDataURL('image/webp').indexOf('data:image/webp') === 0 ? 'image/webp' : 'image/png'; } catch (e) { return 'image/png'; } })();
-return { frame: function (mood, i, n) { k.renderAt(0.25, i / n * per, mood); return cv.toDataURL(fmt, 0.92); } };
+return { frame: function (mood, i, n, cb) { k.renderAt(0.25, i / n * per, mood); /*KONGLA-BLOB*/ if (cb) { var done = false, fin = function (u) { if (!done) { done = true; cb(u); } }; try { if (cv.toBlob && window.URL && URL.createObjectURL) { cv.toBlob(function (b) { fin(b ? URL.createObjectURL(b) : cv.toDataURL(fmt, 0.92)); }, fmt, 0.92); return; } } catch (e) {} fin(cv.toDataURL(fmt, 0.92)); return; } return cv.toDataURL(fmt, 0.92); } };
 }
 // ---------- Konglas røde løper: a little 3D stage for the vibe check ----------
 // buildVibeStage(THREE, canvas, opt) -> { cue(name, arg), kon(mood, o), at(), render(t), stop() }
@@ -7483,7 +7490,7 @@ function devImg(size, cls) { var im = document.createElement('img'); im.classNam
 var KON = (function () {
 var fr = {}, els = [], tick = 0, mk = null, queue = [], busy = false, N = 24;
 function maker() { if (mk === null) { try { mk = (window.THREE && typeof kongleMaker === 'function') ? kongleMaker(THREE, 400, 500) : false; } catch (e) { mk = false; } } return mk; }
-function pump() { if (busy || !queue.length) { return; } busy = true; setTimeout(function () { var m = queue[0], mm = maker(); if (!mm) { queue = []; busy = false; return; } try { fr[m].push(mm.frame(m, fr[m].length, N)); } catch (e) { queue = []; busy = false; return; } if (fr[m].length >= N) { queue.shift(); } busy = false; pump(); }, 30); }
+function pump() { if (busy || !queue.length) { return; } busy = true; setTimeout(function () { var m = queue[0], mm = maker(); if (!mm) { queue = []; busy = false; return; } try { mm.frame(m, fr[m].length, N, function (u) { fr[m].push(u); if (fr[m].length >= N) { queue.shift(); } busy = false; pump(); }); } catch (e) { queue = []; busy = false; return; } }, 30); }
 function prep(m) { m = m || 'dance'; if (!fr[m]) { fr[m] = []; queue.push(m); pump(); } }
 function frames(m) { m = m || 'dance'; prep(m); return fr[m].length >= N ? fr[m] : null; }
 setInterval(function () { if (!els.length) { return; } tick++; els = els.filter(function (e) { return e.isConnected || e.dataset.new; }); els.forEach(function (e) { delete e.dataset.new; var f = frames(e.dataset.m) || frames('dance'); if (f) { e.src = f[(tick + (+e.dataset.o || 0)) % f.length]; e.classList.remove('off'); } }); }, 52);
@@ -7673,7 +7680,7 @@ var usedA = H.players.map(function (q) { return q.a; }), freeA = [0, 1, 2, 3, 4,
 var nc = col || freeColor(); if (bot && !lk && Math.random() < 0.75) { lk = LOOK_OPTS.map(function (o, n) { return n < 2 && Math.random() < 0.4 ? 0 : Math.floor(Math.random() * o[1].length); }); }
 if (lookOk(lk)) { LOOK[nc] = lk.slice(); } else { delete LOOK[nc]; lk = null; }
 H.players.push({ k: k, n: n, c: nc, s: 0, bot: !!bot, gain: 0, a: pick(freeA), lk: lk ? lk.slice() : null, lkN: 0 });
-H.lastJoin = Date.now(); SFX.play('join'); say(fill(pick(LINES.join), { n: n }), 'chill');
+H.lastJoin = Date.now(); SFX.play('join'); say(fill(pick(LINES.join), { n: n }), 'chill'); /* HILSE-PATCH */ try { elgReact('nod'); elgReact('look', 0.6); } catch (e) {}
 renderLobby(); pushState();
 if (!bot) { var np = H.players[H.players.length - 1], jt = h('div', 'jtoast'); jt.style.setProperty('--c', np.c); jt.appendChild(figEl(np.a, 'happy', 64, np.c)); var jx = h('span'); jx.appendChild(h('b', null, np.n)); jx.appendChild(document.createTextNode(' er med!')); jt.appendChild(jx); stage.appendChild(jt); setTimeout(function () { jt.remove(); }, 3200); }
 }
@@ -10933,7 +10940,7 @@ it.own = it.k; it.paid = 0; say(AUK_LINES.none, 'sjokk');
 await wait(3000); mood('chill'); $('aStamp').classList.remove('go', 'none'); s.classList.remove('on-p'); A.cur = null;
 }
 async function aukAppraise(lots) {
-phase('appr'); await wipe('Takseringen'); info('');
+phase('appr'); if (kinoOk()) { await kinoAppraise(lots); } else { await wipe('Takseringen'); } info('');
 var s = $('s-auk'); s.className = 'scr on-appr'; show('s-auk'); aukWho();
 var g = $('aGrid'); g.textContent = ''; var cards = []; g.appendChild(h('h2', 'agh', 'Elgen takserer'));
 var vals = lots.map(function () { return pick(AUK_VAL); });
@@ -11007,7 +11014,7 @@ var slogs = []; Object.keys(D.slog).forEach(function (k) { Object.keys(D.slog[k]
 var combos = [];
 draws.forEach(function (d, i) { var j = slogs.findIndex(function (x) { return x.k !== d.k; }); if (j < 0) { j = 0; } var s = slogs.splice(j, 1)[0]; if (s) { combos.push({ d: d, t: s.t, w: s.k, c: SHIRTC[i % SHIRTC.length], v: 0 }); } });
 if (combos.length < 2) { say('For få t-skjorter. Moteuka er avlyst.', 'sjokk'); await wait(3000); await scores('Sluttstilling'); await endScreen(); return; }
-await wipe('Elgen blander!'); say(SHIRT_LINES.mix, 'chill'); await mixShow(combos);
+if (kinoOk()) { await kinoSlots(); } else { await wipe('Elgen blander!'); } say(SHIRT_LINES.mix, 'chill'); await mixShow(combos);
 // tournament
 var round = combos.slice(), rn = 1;
 while (round.length > 1) {
@@ -11056,7 +11063,7 @@ await wait(3200); mood('chill');
 return W;
 }
 async function champion(C) {
-phase('shchamp'); await wipe('Vinner-t-skjorta');
+phase('shchamp'); if (kinoOk()) { await kinoRunway(C); } else { await wipe('Vinner-t-skjorta'); }
 var s = $('s-shirt'); s.className = 'scr on'; var st = $('shStage'); st.textContent = ''; $('shHead').textContent = 'Kveldens t-skjorte';
 var sh = makeShirt(C, C.c); sh.classList.add('champ'); st.appendChild(sh); st.appendChild(h('div', 'crown2', '👑'));
 [C.d.k, C.w].forEach(function (k, j) { var p = P(k); if (p && !(j === 1 && k === C.d.k)) { p.s += 1000; p.gain += 1000; } });
@@ -11683,6 +11690,93 @@ async function kinoAwards(list) {
 }
 window.kinoAwards = kinoAwards;
 
+// ---- Kino i animasjonsmenyen: forhåndsvis alle cutscenes fra lobbyen ----
+function kqDemo(f) {
+  return function () {
+    var ps = H.players; if (ps.length < 2) { try { say('Legg til minst to spillere først, så får du se kinoen.', 'chill'); } catch (e) {} return wait(1500); }
+    var keep = ps.map(function (p) { return [p, p.s, p.gain]; });
+    ps.forEach(function (p, i) { p.s = 100 + Math.floor(Math.random() * 900); p.gain = i === 0 ? 0 : Math.floor(Math.random() * 400); });
+    function back() { keep.forEach(function (x) { x[0].s = x[1]; x[0].gain = x[2]; }); }
+    var pr; try { pr = Promise.resolve(f(ps)); } catch (e) { back(); return; }
+    return pr.then(back, back);
+  };
+}
+function kqMenu() {
+  var tr = (typeof GAMES !== 'undefined' ? GAMES : []).filter(function (g) { return g.open; }).map(function (g) { return [g.sh || g.name, 'Trailer', 6, function () { window.__kqLed = 1; return kinoTrailer(g.id); }]; });
+  var sc = [
+    ['Filmnedtelling', 'Før første trailer', 2, function () { return kinoLeader(); }],
+    ['Og vinneren er …', 'Lyskasteren leter', 7, kqDemo(function () { return kinoWinner().then(function () { return wait(900); }).then(kinoWinnerOut); })],
+    ['Rundens elg', 'Før poengtavla', 3, kqDemo(function () { return kinoRound(); })],
+    ['Siste runde', 'Finale', 4, function () { return kinoFinale('Siste runde', 'Dobbel poeng!'); }],
+    ['Trommevirvel', 'Avsløring', 2, function () { kinoDrum(1600, '#FFD166'); return wait(1900); }],
+    ['Startlys', 'Elgreflekser', 3, function () { return kinoLights(); }],
+    ['Arket går rundt', 'Tegnestafett', 4, kqDemo(function () { return kinoChain(); })],
+    ['Catwalk', 'Vinner-t-skjorta', 5, kqDemo(function (ps) { return kinoRunway({ d: { k: ps[0].k, s: [{ p: [12, 62, 28, 22, 45, 58, 62, 20, 78, 60], c: '#E2453C', w: 6 }, { p: [18, 78, 72, 78], c: '#1B1433', w: 5 }] }, w: ps[1].k, t: 'ELG 4 EVER', c: '#7FD1FF' }); })],
+    ['Elgen blander', 'Spilleautomat', 4, function () { return kinoSlots(); }],
+    ['Takseringen', 'Auksjon', 4, function () { return kinoAppraise([]); }],
+    ['Prisutdeling', 'Kveldens priser', 6, kqDemo(function (ps) { var a = [['🚀', 'Rakettrunden', '+380 poeng på én runde'], ['🎯', 'Stødig som en elg', 'Poeng i 4 runder'], ['📈', 'Comebacket', 'Klatret 3 plasser']]; return kinoAwards(a.slice(0, ps.length).map(function (x, i) { return { k: ps[i].k, e: x[0], t: x[1], d: x[2] }; })); })]
+  ];
+  return [['Kino', sc], ['Kino: trailere', tr]];
+}
+window.kqMenu = kqMenu;
+
+// ---- Slagordfabrikken: vinner-t-skjorta går catwalken, blitsene smeller ----
+async function kinoRunway(C) {
+  var w = kqWrap('kqrun', 'kqrw');
+  kqE(w, 'kqrwfloor'); var bl = kqE(w, 'kqrwbulbs');
+  for (var i = 0; i < 9; i++) { var t = i / 8, y = 300 + t * t * 420, dx = 60 + t * 330; ['l', 'r'].forEach(function (s) { kqE(bl, 'kqrwb', null, 'top:' + y.toFixed(0) + 'px;left:' + (s === 'l' ? 640 - dx : 640 + dx).toFixed(0) + 'px;--z:' + (0.4 + t * 0.9).toFixed(2) + ';--d:' + (i * 0.07).toFixed(2) + 's'); }); }
+  var cr = kqE(w, 'kqrwcrowd'); for (var j = 0; j < 22; j++) { var side = j % 2, k = Math.floor(j / 2); kqE(cr, 'kqrwhead', null, 'left:' + (side ? 1010 + (k % 4) * 60 + kqRnd(-10, 10) : 30 + (k % 4) * 60 + kqRnd(-10, 10)).toFixed(0) + 'px;top:' + (330 + Math.floor(k / 4) * 110 + kqRnd(-12, 12)).toFixed(0) + 'px;--s:' + (0.8 + Math.floor(k / 4) * 0.25).toFixed(2)); }
+  var fl = kqE(w, 'kqrwflashes'), flashes = []; for (var f = 0; f < 10; f++) { flashes.push(kqE(fl, 'kqrwfx', null, 'left:' + (f % 2 ? kqRnd(940, 1240) : kqRnd(20, 340)).toFixed(0) + 'px;top:' + kqRnd(260, 640).toFixed(0) + 'px')); }
+  var mdl = kqE(w, 'kqrwmodel'); kqE(mdl, 'kqrwhanger');
+  try { var sh = makeShirt(C, C.c); sh.classList.add('kqrwshirt'); mdl.appendChild(sh); } catch (e) { mdl.appendChild(h('div', 'kqrwfall', '👕')); }
+  kqE(w, 'kqvig'); kqE(w, 'kqbar t'); kqE(w, 'kqbar b');
+  var tx = kqE(w, 'kqrwtx'); kqE(tx, 'kqrwk', 'Catwalk'); var b = kqE(tx, 'kqrwb2'); kqLetters(b, 'Kveldens t-skjorte', 0, 0.035);
+  var A = P(C.d && C.d.k), B = P(C.w); var who = []; if (A) { who.push('Tegnet av ' + A.n); } if (B) { who.push('Slagord av ' + B.n); } if (who.length) { kqE(tx, 'kqrws', who.join(' · ')); }
+  void w.offsetWidth; w.classList.add('go'); try { SFX.play('whoosh'); SFX.play('dvriser'); } catch (e) {}
+  later(80, function () { mdl.classList.add('walk'); });
+  flashes.forEach(function (x, n) { later(500 + n * 230 + kqRnd(0, 120), function () { if (!w.isConnected) { return; } x.classList.remove('pop'); void x.offsetWidth; x.classList.add('pop'); try { SFX.play('flick'); } catch (e) {} }); });
+  later(2700, function () { if (!w.isConnected) { return; } w.classList.add('tit'); try { SFX.play('thud'); SFX.play('sting'); } catch (e) {} if (typeof twHit === 'function') { twHit(w, 640, 150, [C.c || '#FFD166', '#FFD166', '#F6F1E7']); } });
+  try { await wait(4300); w.classList.add('out'); await wait(380); } finally { setTimeout(function () { if (w.parentNode) { w.remove(); } }, 600); }
+}
+window.kinoRunway = kinoRunway;
+
+// ---- Slagordfabrikken: elgen blander – spilleautomat med tre hjul ----
+async function kinoSlots() {
+  var w = kqWrap('kqslot', 'kqsl');
+  for (var i = 0; i < 14; i++) { kqE(w, 'kqslbulb', null, 'left:' + (330 + (i % 7) * 103) + 'px;top:' + (i < 7 ? 150 : 590) + 'px;--d:' + (i * 0.08).toFixed(2) + 's'); }
+  var mac = kqE(w, 'kqslmac'); kqE(mac, 'kqsltop', 'ELG-O-MAT');
+  var icons = ['🎨', '✍️', '👕', '🦌', '⭐', '💥', '🍺', '🎄'], fin = ['🎨', '✍️', '👕'], strips = [];
+  for (var r = 0; r < 3; r++) { var win = kqE(mac, 'kqslwin', null, 'left:' + (40 + r * 190) + 'px'); var st = kqE(win, 'kqslstrip'); for (var k = 0; k < 16; k++) { kqE(st, 'kqslic', k === 13 ? fin[r] : icons[(k * 3 + r * 5) % icons.length]); } st.style.animationDelay = (-r * 0.07).toFixed(2) + 's'; strips.push(st); }
+  var lev = kqE(w, 'kqsllev'); kqE(lev, 'kqslknob');
+  var tx = kqE(w, 'kqsltx'); var b = kqE(tx, 'kqslb'); kqLetters(b, 'Elgen blander!', 0, 0.04); kqE(tx, 'kqsls', 'Tegning + slagord = t-skjorte');
+  kqE(w, 'kqvig'); kqE(w, 'kqbar t'); kqE(w, 'kqbar b');
+  void w.offsetWidth; w.classList.add('go'); try { SFX.play('rattle'); } catch (e) {}
+  later(150, function () { lev.classList.add('pull'); try { SFX.play('clunk'); } catch (e) {} });
+  later(350, function () { strips.forEach(function (s) { s.classList.add('spin'); }); }); later(800, function () { lev.classList.remove('pull'); });
+  strips.forEach(function (s, n) { later(1100 + n * 380, function () { if (!w.isConnected) { return; } s.classList.remove('spin'); s.classList.add('stop'); try { SFX.play('thud'); SFX.play('tick'); } catch (e) {} }); });
+  later(2050, function () { if (!w.isConnected) { return; } w.classList.add('tit'); try { SFX.play('coin'); SFX.play('ding'); SFX.play('sting'); } catch (e) {} if (typeof twHit === 'function') { twHit(w, 640, 330, ['#FFD166', '#FF8FA3', '#F6F1E7']); } });
+  try { await wait(3500); w.classList.add('out'); await wait(380); } finally { setTimeout(function () { if (w.parentNode) { w.remove(); } }, 600); }
+}
+window.kinoSlots = kinoSlots;
+
+// ---- Auksjon: takseringen – lupen glir over maleriet, prislappen ruller ----
+async function kinoAppraise(lots) {
+  var it = (lots || [])[0]; var w = kqWrap('kqapr', 'kqap');
+  var fr = kqE(w, 'kqapframe'); var cv = document.createElement('canvas'); cv.width = 400; cv.height = 400; fr.appendChild(cv);
+  try { var ctx = cv.getContext('2d'); ctx.fillStyle = '#FFFDF6'; ctx.fillRect(0, 0, 400, 400); if (it && it.s) { paintStrokes(ctx, it.s, 400, 1); } else { ctx.font = '220px serif'; ctx.textAlign = 'center'; ctx.fillText('🫎', 200, 280); } } catch (e) {}
+  var lens = kqE(w, 'kqaplens'); kqE(lens, 'kqaphandle');
+  var tag = kqE(w, 'kqaptag'); kqE(tag, 'kqaphole'); var num = kqE(tag, 'kqapnum', 'kr 0');
+  var tx = kqE(w, 'kqaptx'); kqE(tx, 'kqapk', 'Elgen tar fram lupa'); var b = kqE(tx, 'kqapb'); kqLetters(b, 'Takseringen', 0, 0.045);
+  kqE(w, 'kqvig'); kqE(w, 'kqbar t'); kqE(w, 'kqbar b');
+  void w.offsetWidth; w.classList.add('go'); try { SFX.play('whoosh'); } catch (e) {}
+  var path = [[450, 280], [680, 330], [480, 480], [720, 520], [590, 400]];
+  path.forEach(function (q, n) { later(250 + n * 330, function () { if (!w.isConnected) { return; } lens.style.transform = 'translate(' + q[0] + 'px,' + q[1] + 'px)'; try { SFX.play('tick', n % 2); } catch (e) {} }); });
+  var vals = [12, 480, 7300, 25000, 199000, 3, 999999]; vals.forEach(function (v, n) { later(500 + n * 170, function () { num.textContent = 'kr ' + v.toLocaleString('nb-NO'); }); });
+  later(1750, function () { if (!w.isConnected) { return; } num.textContent = 'kr ???'; w.classList.add('tit'); try { SFX.play('gavel'); SFX.play('sting'); } catch (e) {} if (typeof twHit === 'function') { twHit(w, 900, 420, ['#FFD166', '#F6F1E7', '#7BE0A0']); } });
+  try { await wait(3300); w.classList.add('out'); await wait(380); } finally { setTimeout(function () { if (w.parentNode) { w.remove(); } }, 600); }
+}
+window.kinoAppraise = kinoAppraise;
+
 function wipe(label, sub, icon) { return cineWrap(wipe0(label, sub, icon)); }
 function wipe0(label, sub, icon) { var nwp = newWipe(label, sub, icon); if (nwp) { return nwp; } if (vcRandomOk(label)) { return vibeCheck({ random: true }).then(function () { return wipe(label, sub, icon); }); } if (label && icon !== false && !H.konWiped && H.phase !== 'lobby' && Math.random() < 0.16 && !/^(Duell!|Pallen|Poengtavla)$/.test(label)) { H.konWiped = 1; later(60000, function () { H.konWiped = 0; }); return konWipe(label, sub); }  if (label && H.game === 'dilem' && /^(Dilemma \d|Siste dilemma)/.test(label)) { return dmWipe(label, sub); } if (label && H.game === 'tid' && /^Kort \d/.test(label)) { return calWipe(label, sub); } if (label && H.game === 'bloff' && /^Kule \d/.test(label)) { return ballWipe(label, sub); } if (label && H.game === 'auk' && /^Skatt nr/.test(label)) { return aukWipe(label, sub); } if (label && H.game === 'hvem' && /^Spørsmål \d/.test(label)) { return spotWipe(label, sub); } if (label === 'Duell!') { return vsWipe(label, sub); } if (label && H.game === 'staf' && /^Stafett \d/.test(label)) { return batonWipe(label, sub); } if (label && H.game === 'skrev' && /^Runde \d/.test(label)) { return envWipe(label, sub); } if (label && H.game === 'quiz' && /^Spørsmål \d/.test(label)) { return flipWipe(label, sub); } if (label && H.game === 'spion' && /^Runde \d/.test(label)) { return spyWipe(label, sub); } if (label && H.game === 'est' && /^(Tall \d|Siste tall)/.test(label)) { return gaugeWipe(label.replace('!', ''), sub); } if (label && kinoOk() && (/^Siste kule/.test(label) || sub === 'Siste spørsmål')) { return kinoFinale(label, sub); } if (label && (/^Siste kule/.test(label) || sub === 'Siste spørsmål')) { return curtain(label.replace('!', ''), sub).then(function () { later(300, curtainOpen); return wait(500); }); } if (label && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) { return slashWipe(label, sub); } var w = $('wipe'); w.querySelector('b').textContent = label || ''; w.querySelector('small').textContent = sub || ''; w.querySelector('.wic').innerHTML = label && icon !== false ? (GICON[H.game] || '') : ''; w.classList.remove('go', 'lab'); void w.offsetWidth; w.classList.add('go'); if (label) { w.classList.add('lab'); } SFX.play('whoosh'); if (label) { setTimeout(function () { SFX.play('sting'); }, T(300)); } return wait(label ? 1150 : 470); }
 var BRAND = ['#FFB547', '#3DD9C1', '#F6F1E7', '#C9A7FF', '#FF8FA3'];
@@ -11833,7 +11927,7 @@ var A = [
 ['Konfetti', 'Seier', 3, function () { confetti(); SFX.play('fanfare'); }]
 ]]
 ];
-var ov = h('div', 'anm'); ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-label', 'Animasjoner');
+try { if (typeof kqMenu === 'function' && kinoOk()) { A = A.slice(0, -1).concat(kqMenu(), A.slice(-1)); } } catch (e) {} var ov = h('div', 'anm'); ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-label', 'Animasjoner');
 ov.appendChild(h('h2', null, 'Animasjoner')); ov.appendChild(h('p', null, 'Trykk på en knapp for å spille den av. Menyen kommer tilbake etterpå.'));
 var cx = h('button', 'anx', 'Lukk'); cx.type = 'button'; cx.addEventListener('click', function () { ov.classList.remove('on'); }); ov.appendChild(cx);
 var busy = false;
@@ -12888,4 +12982,82 @@ body.srcineOn #fsBtn{opacity:0;pointer-events:none;transition:opacity .4s}
 @keyframes kqFing{0%{opacity:0;transform:translateY(-120px)}20%{opacity:1}75%{transform:translateY(0)}84%{transform:translateY(150px)}100%{opacity:1;transform:translateY(120px)}}
 .kq .kqms{left:0;right:0;top:620px;text-align:center;font:800 40px var(--display);color:#4FE0A0;opacity:0}
 .kq.go .kqms{animation:kqPre .3s ease-out 1.75s forwards}
+/* animasjonsmenyen får plass til kino-knappene */
+.anm{overflow-y:auto;overscroll-behavior:contain}.anm>*{flex-shrink:0}
+/* ---- Catwalk (Slagordfabrikken) ---- */
+.kq.kqrw{background:radial-gradient(ellipse 50% 60% at 50% 30%,#2b1a44 0%,#0d0918 60%,#07060d 100%)}
+.kqrw .kqrwfloor{left:0;top:300px;width:1280px;height:420px;background:linear-gradient(180deg,#3a2a52 0%,#6b2a4a 55%,#b3283f 100%);clip-path:polygon(44% 0,56% 0,100% 100%,0 100%)}
+.kqrw .kqrwfloor:after{content:'';position:absolute;left:0;right:0;top:0;bottom:0;background:linear-gradient(90deg,transparent 47%,rgba(255,240,200,.18) 50%,transparent 53%)}
+.kqrw .kqrwb{width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:#FFE7A0;transform:scale(var(--z));opacity:.25;box-shadow:0 0 12px 4px rgba(255,210,120,.6)}
+.kqrw.go .kqrwb{animation:kqRwB .9s steps(2) var(--d) infinite}
+@keyframes kqRwB{50%{opacity:1}}
+.kqrw .kqrwhead{width:70px;height:90px;border-radius:50% 50% 12px 12px;background:#120d22;transform:scale(var(--s));box-shadow:0 -2px 0 rgba(255,255,255,.08)}
+.kqrw .kqrwfx{width:120px;height:120px;margin:-60px 0 0 -60px;border-radius:50%;background:radial-gradient(circle,#fff 0%,rgba(255,255,255,.7) 20%,transparent 65%);opacity:0;transform:scale(.3)}
+.kqrw .kqrwfx.pop{animation:kqRwFx .35s ease-out forwards}
+@keyframes kqRwFx{0%{opacity:1;transform:scale(.3)}30%{opacity:1;transform:scale(1.2)}100%{opacity:0;transform:scale(1.5)}}
+.kqrw .kqrwmodel{left:470px;top:150px;width:340px;height:380px;transform:translateY(20px) scale(.32);transform-origin:50% 0;transition:transform 2.6s cubic-bezier(.35,.1,.3,1)}
+.kqrw .kqrwmodel.walk{transform:translateY(60px) scale(1)}
+.kqrw .kqrwmodel .shirt{left:0;top:0;transform:none;transition:none}
+.kqrw.go .kqrwmodel .shirt{animation:kqRwSw .65s ease-in-out infinite alternate}
+.kqrw.tit .kqrwmodel .shirt{animation:none}
+@keyframes kqRwSw{from{transform:rotate(-4deg) translateY(0)}to{transform:rotate(4deg) translateY(-10px)}}
+.kqrw .kqrwmodel .cred,.kqrw .kqrwmodel .stags{display:none}
+.kqrw .kqrwhanger{left:150px;top:-46px;width:40px;height:50px;border:6px solid #c9c2b4;border-bottom:none;border-radius:20px 20px 0 0}
+.kqrw .kqrwfall{left:0;right:0;top:40px;text-align:center;font-size:260px;line-height:1}
+.kqrw .kqrwtx{left:0;right:0;top:92px;text-align:center;z-index:6}
+.kqrw .kqrwk{position:relative!important;display:inline-block;font:800 18px var(--display);letter-spacing:.4em;text-transform:uppercase;color:#FFD166;opacity:0;transition:opacity .4s}
+.kqrw.go .kqrwk{opacity:1}
+.kqrw .kqrwb2{position:relative!important;font:800 64px/1.05 var(--display);color:#F6F1E7;text-transform:uppercase;white-space:nowrap;text-shadow:0 5px 0 rgba(0,0,0,.45)}
+.kqrw .kqrwb2 span{display:inline-block;opacity:0;transform:translateY(-40px) scale(1.4)}
+.kqrw.tit .kqrwb2 span{animation:kqAn .35s cubic-bezier(.2,1.5,.4,1) forwards}
+.kqrw .kqrws{position:relative!important;margin-top:6px;font:700 22px var(--display);color:#FFD166;opacity:0;transition:opacity .4s .5s}
+.kqrw.tit .kqrws{opacity:1}
+.kqrw.tit .kqrwmodel{transform:translateY(150px) scale(.95)}
+@media (prefers-reduced-motion:reduce){.kq.kqrw{display:none}}
+/* ---- Spilleautomat (Elgen blander) ---- */
+.kq.kqsl{background:radial-gradient(ellipse 60% 60% at 50% 50%,#3d1d4f 0%,#120a20 65%,#07060d 100%)}
+.kqsl .kqslbulb{width:22px;height:22px;border-radius:50%;background:#FFD166;opacity:.3;box-shadow:0 0 14px 4px rgba(255,209,102,.6)}
+.kqsl.go .kqslbulb{animation:kqRwB .5s steps(2) var(--d) infinite}
+.kqsl .kqslmac{left:330px;top:190px;width:620px;height:370px;border-radius:30px;background:linear-gradient(180deg,#E2453C,#a3173a);border:8px solid #1B1433;box-shadow:0 14px 0 #1B1433,inset 0 6px 0 rgba(255,255,255,.25);transform:scale(.6) translateY(80px);opacity:0;transition:transform .5s cubic-bezier(.2,1.4,.4,1),opacity .3s}
+.kqsl.go .kqslmac{transform:none;opacity:1}
+.kqsl .kqsltop{left:0;right:0;top:-6px;height:70px;text-align:center;font:800 40px/70px var(--display);letter-spacing:.12em;color:#FFD166;text-shadow:0 4px 0 #1B1433}
+.kqsl .kqslwin{top:80px;width:160px;height:220px;border-radius:16px;background:#F6F1E7;border:6px solid #1B1433;overflow:hidden;box-shadow:inset 0 18px 18px -10px rgba(0,0,0,.35),inset 0 -18px 18px -10px rgba(0,0,0,.35)}
+.kqsl .kqslstrip{left:0;right:0;top:0;transform:translateY(0)}
+.kqsl .kqslic{position:relative!important;height:140px;font-size:96px;line-height:140px;text-align:center}
+.kqsl .kqslstrip.spin{animation:kqSlSpin .28s linear infinite}
+.kqsl .kqslstrip.stop{transform:translateY(-1780px);transition:transform .45s cubic-bezier(.2,1.6,.4,1)}
+@keyframes kqSlSpin{from{transform:translateY(-560px)}to{transform:translateY(-1680px)}}
+.kqsl .kqsllev{left:960px;top:230px;width:16px;height:180px;background:#c9c2b4;border-radius:8px;transform-origin:50% 100%;transform:rotate(8deg);transition:transform .3s cubic-bezier(.6,0,.3,1)}
+.kqsl .kqsllev.pull{transform:rotate(155deg)}
+.kqsl .kqslknob{left:-17px;top:-40px;width:50px;height:50px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ff8a80,#E2453C 50%,#7a1712)}
+.kqsl .kqsltx{left:0;right:0;top:575px;text-align:center;z-index:6;opacity:0}
+.kqsl.tit .kqsltx{opacity:1}
+.kqsl .kqslb{position:relative!important;font:800 54px/1 var(--display);color:#F6F1E7;text-transform:uppercase;white-space:nowrap;text-shadow:0 5px 0 rgba(0,0,0,.5)}
+.kqsl .kqslb span{display:inline-block;opacity:0;transform:translateY(30px) scale(1.4)}
+.kqsl.tit .kqslb span{animation:kqAn .35s cubic-bezier(.2,1.5,.4,1) forwards}
+.kqsl .kqsls{position:relative!important;margin-top:4px;font:700 20px var(--display);color:#FFD166}
+.kqsl.tit .kqslmac{transform:translateY(-60px) scale(.9)}
+@media (prefers-reduced-motion:reduce){.kq.kqsl{display:none}}
+.kqsl.tit .kqslbulb{animation:none;opacity:0;transition:opacity .3s}
+/* ---- Takseringen (Auksjon) ---- */
+.kq.kqap{background:radial-gradient(ellipse 55% 65% at 45% 50%,#2c3b2a 0%,#111a12 60%,#07060d 100%)}
+.kqap .kqapframe{left:390px;top:200px;width:400px;height:400px;padding:22px;background:linear-gradient(135deg,#f4cf68,#b8862b 50%,#f4cf68);border-radius:6px;box-shadow:0 20px 40px rgba(0,0,0,.6),inset 0 0 0 6px rgba(0,0,0,.18);transform:rotate(-2deg) scale(.85);opacity:0;transition:transform .6s cubic-bezier(.2,1.4,.4,1),opacity .3s}
+.kq.kqap.go .kqapframe{transform:rotate(-2deg);opacity:1}
+.kqap .kqapframe canvas{position:absolute;left:22px;top:22px;width:356px;height:356px}
+.kqap .kqaplens{left:0;top:0;width:190px;height:190px;margin:-95px 0 0 -95px;border-radius:50%;border:14px solid #2a2238;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.45),rgba(190,230,255,.12) 45%,rgba(255,255,255,.05));box-shadow:0 10px 24px rgba(0,0,0,.5);transform:translate(1400px,700px);transition:transform .32s cubic-bezier(.4,0,.2,1);z-index:3}
+.kqap .kqaphandle{left:150px;top:150px;width:30px;height:120px;border-radius:12px;background:#7a4a2a;transform:rotate(-45deg);transform-origin:50% 0}
+.kqap .kqaptag{left:830px;top:350px;width:330px;height:120px;border-radius:14px 40px 40px 14px;background:#F6F1E7;border:5px solid #1B1433;transform-origin:0 50%;transform:rotate(14deg);box-shadow:0 10px 0 rgba(0,0,0,.35)}
+.kq.kqap.go .kqaptag{animation:kqApTag 1.2s ease-in-out infinite alternate}
+.kq.kqap.tit .kqaptag{animation:kqApTit .45s cubic-bezier(.2,1.6,.4,1) forwards}
+@keyframes kqApTag{from{transform:rotate(14deg)}to{transform:rotate(4deg)}}
+@keyframes kqApTit{0%{transform:rotate(4deg) scale(1)}50%{transform:rotate(-6deg) scale(1.15)}100%{transform:rotate(-3deg) scale(1.08)}}
+.kqap .kqaphole{left:278px;top:42px;width:26px;height:26px;border-radius:50%;background:#111a12;border:4px solid #1B1433}
+.kqap .kqapnum{left:18px;top:0;width:250px;height:110px;font:800 36px/110px var(--display);color:#1B1433;white-space:nowrap}
+.kqap .kqaptx{left:0;right:0;top:92px;text-align:center;z-index:6}
+.kqap .kqapk{position:relative!important;font:800 16px var(--display);letter-spacing:.35em;text-transform:uppercase;color:#7BE0A0}
+.kqap .kqapb{position:relative!important;font:800 70px/1 var(--display);color:#F6F1E7;text-transform:uppercase;text-shadow:0 5px 0 rgba(0,0,0,.5);white-space:nowrap}
+.kqap .kqapb span{display:inline-block;opacity:0;transform:translateY(-30px) scale(1.4)}
+.kqap.tit .kqapb span{animation:kqAn .35s cubic-bezier(.2,1.5,.4,1) forwards}
+.kqap.tit .kqaplens{transform:translate(1400px,-300px)!important;transition-duration:.6s}
+@media (prefers-reduced-motion:reduce){.kq.kqap{display:none}}
 </style>
