@@ -7962,7 +7962,7 @@ function dvSwing(id) { var cur = document.querySelector('#stage .scr.on'), nx = 
 function show(id) { dvSwing(id); if (typeof stage !== 'undefined' && stage) { stage.classList.toggle('endfx', id === 's-end'); } ['s-lobby', 's-title', 's-write', 's-duel', 's-scores', 's-fvote', 's-end', 's-draw', 's-bingo', 's-who', 's-gal', 's-shirt', 's-pod', 's-quiz', 's-auk', 's-staf', 's-raad'].forEach(function (s) { $(s).classList.toggle('on', s === id); }); }
 var INPUT_PH = ['dpick', 'dguess', 'write', 'vote', 'fwrite', 'fvote', 'draw', 'lie', 'guess', 'wvote', 'wguess', 'sphint', 'spvote', 'spguess', 'tplace', 'eguess', 'rnight', 'rday', 'rvote', 'slog', 'svote', 'qsab', 'qask', 'abid', 'swrite', 'sguess', 'sfvote', 'hwrite', 'hguess', 'rplay'];
 function myRes(m) { H.myr = { id: 'm' + Math.random().toString(36).slice(2, 7), ph: H.phase, m: m }; pushState(); }
-function phase(p) { H.phase = p; H.myr = null; $('ctrl').classList.toggle('hide', INPUT_PH.indexOf(p) < 0); if (INPUT_PH.indexOf(p) < 0) { cdown(0); } pushState(); }
+function phase(p) { H.phase = p; H.myr = null; /* ELGBLIKK */ try { if (/reveal$|^r?show$/.test(p) && typeof elgReact === 'function' && document.getElementById('stage').classList.contains('corner')) { setTimeout(function () { if (H.phase === p) { elgReact('look', 0.55); } }, 350); } } catch (e) {} $('ctrl').classList.toggle('hide', INPUT_PH.indexOf(p) < 0); if (INPUT_PH.indexOf(p) < 0) { cdown(0); } pushState(); }
 function info(t) { $('info').textContent = t || ''; }
 function later(ms, f) { var id = H.run; setTimeout(function () { if (id === H.run) { f(); } }, T(ms)); }
 
