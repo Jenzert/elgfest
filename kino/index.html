@@ -10805,8 +10805,8 @@ var hit = h('div', 'hitfx srxhit'); hit.style.left = hx + 'px'; hit.style.top = 
 burst(hx, hy, 34, ['#FFE27A', '#FF7A2D', '#F6F1E7'], 180);
 figMood(fig, 'sad'); fig.classList.remove('srxlook'); x.classList.add('freeze'); stage.classList.add('srxFreeze'); shake(x, 22);
 await srW(700); x.classList.remove('freeze'); stage.classList.remove('srxFreeze');
-hero.classList.remove('tremble'); hero.classList.add('fall'); SFX.play('boing'); hero.appendChild(h('div', 'srxstars', '💫'));
-await srW(1100); SFX.play('thud'); shake(x, 10); if (kinoOk()) { kinoDust(hero); }
+hero.classList.remove('tremble'); if (kinoOk()) { await kinoFeltFall(x, hero, p); } else { hero.classList.add('fall'); SFX.play('boing'); hero.appendChild(h('div', 'srxstars', '💫'));
+await srW(1100); SFX.play('thud'); shake(x, 10); }
 if (kinoOk()) { gw.classList.remove('on'); await kinoFelt(x, p); say('Fhu.', 'lur'); await srW(300); } else { await srW(900); say('Fhu.', 'lur'); gw.classList.remove('on');
 await srW(900); }
 // e) rollen avsløres over den som falt
@@ -12346,15 +12346,30 @@ window.kinoLie = kinoLie;
 })();
 
 // ---- Skogsrådet: «FELT» – bildet mister fargene, kameraet kryper inn, stor tekst (Elgfest sin egen variant av et dødsbilde) ----
-async function kinoFelt(x, p) {
+function kqFeltWrap(x, p) {
   var w = kqWrap('kqfelt', 'kqfe');
-  kqE(w, 'kqfesat'); kqE(w, 'kqfedark');
-  var band = kqE(w, 'kqfeband'); var big = kqE(band, 'kqfebig', 'FELT'); kqE(band, 'kqfesub', (p && p.n ? p.n : 'Noen') + ' er ute av Skogsrådet');
+  kqE(w, 'kqfesat'); kqE(w, 'kqfedark'); kqE(w, 'kqfeflash'); kqE(w, 'kqfegrain');
+  var band = kqE(w, 'kqfeband'); kqE(band, 'kqfebig', 'FELT'); kqE(band, 'kqfesub', (p && p.n ? p.n : 'Noen') + ' er ute av Skogsrådet');
   void w.offsetWidth; w.classList.add('go');
   if (x) { try { var hr = x.querySelector('.srxhero'), xr = x.getBoundingClientRect(), r = hr ? hr.getBoundingClientRect() : null; if (r && xr.width) { x.style.transformOrigin = (((r.left + r.width / 2) - xr.left) / xr.width * 100).toFixed(1) + '% 80%'; } } catch (e) {} x.classList.add('kqfezoom'); }
-  try { SFX.play('thud'); later(250, function () { try { SFX.play('drum', 0.5); } catch (e) {} }); } catch (e) {}
-  later(650, function () { if (w.isConnected) { w.classList.add('txt'); try { SFX.play('stamp'); } catch (e) {} } });
-  try { await wait(2700); w.classList.add('out'); if (x) { x.classList.remove('kqfezoom'); } await wait(450); }
+  return w;
+}
+// Fallet i sakte film: bildet går grått i det kula treffer, figuren faller tregt, hjerteslag
+async function kinoFeltFall(x, hero, p) {
+  var w = kqFeltWrap(x, p); w.classList.add('early');
+  hero.classList.add('kqslow', 'fall'); hero.appendChild(h('div', 'srxstars', '💫'));
+  try { SFX.play('boing'); } catch (e) {}
+  later(700, function () { try { SFX.play('thud'); } catch (e) {} }); later(980, function () { try { SFX.play('thud'); } catch (e) {} });
+  await wait(2250);
+  try { SFX.play('thud'); } catch (e) {} if (x) { shake(x, 12); } try { kinoDust(hero); } catch (e) {}
+}
+window.kinoFeltFall = kinoFeltFall;
+async function kinoFelt(x, p) {
+  var w = document.getElementById('kqfelt'), reuse = !!(w && w.classList.contains('go') && !w.classList.contains('out'));
+  if (!reuse) { w = kqFeltWrap(x, p); try { SFX.play('thud'); } catch (e) {} }
+  try { later(reuse ? 0 : 250, function () { try { SFX.play('drum', 0.5); } catch (e) {} }); } catch (e) {}
+  later(reuse ? 380 : 650, function () { if (w.isConnected) { w.classList.add('txt'); try { SFX.play('stamp'); } catch (e) {} } });
+  try { await wait(reuse ? 2500 : 2700); w.classList.add('out'); if (x) { x.classList.remove('kqfezoom'); } await wait(450); }
   finally { setTimeout(function () { if (w.parentNode) { w.remove(); } }, 500); if (x) { x.classList.remove('kqfezoom'); } }
 }
 window.kinoFelt = kinoFelt;
@@ -14420,7 +14435,15 @@ html.lett .srx.freeze .srxbg,html.lett .srx.freeze .srxhero{filter:none!importan
 .kqfe.txt .kqfebig{opacity:1;transform:none}
 .kqfe .kqfesub{position:relative!important;font:700 22px var(--display);letter-spacing:.28em;text-transform:uppercase;color:rgba(240,232,220,.8);margin-top:-4px}
 .kqfe.out .kqfesat,.kqfe.out .kqfedark,.kqfe.out .kqfeband{opacity:0;transition:opacity .45s}
-.srx.kqfezoom{transform:scale(1.09)!important;transition:transform 2.6s cubic-bezier(.2,.6,.3,1)!important}
+.srx.kqfezoom{transform:scale(1.1)!important;transition:transform 4.2s cubic-bezier(.2,.6,.3,1)!important}
+.srxhero.fall.kqslow{transition:transform 2.3s cubic-bezier(.5,0,.85,.45)!important}
+.kqfe.early .kqfesat,.kqfe.early .kqfedark{transition-duration:.35s}
+.kqfe .kqfeflash{inset:0;background:#fff;opacity:0}
+.kqfe.early.go .kqfeflash{animation:kqFeFl .45s ease-out}
+@keyframes kqFeFl{0%{opacity:.75}100%{opacity:0}}
+.kqfe .kqfegrain{inset:-20%;opacity:0;background:repeating-radial-gradient(circle at 30% 40%,rgba(255,255,255,.05) 0 1px,rgba(0,0,0,0) 1px 3px);transition:opacity .6s}
+.kqfe.go .kqfegrain{opacity:1;animation:kqFeGr .25s steps(3) infinite}
+@keyframes kqFeGr{0%{transform:translate(0,0)}33%{transform:translate(-14px,9px)}66%{transform:translate(11px,-7px)}100%{transform:translate(0,0)}}
 @media (prefers-reduced-motion:reduce){.kq.kqfe{display:none}}
 /* ---- Forsiden (Skogsposten) ---- */
 .kq.kqav{background:radial-gradient(ellipse 80% 70% at 50% 50%,#2a2040 0%,#0d0a18 70%)}
