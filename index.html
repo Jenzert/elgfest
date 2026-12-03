@@ -23,7 +23,7 @@
         if (!T || !T.WebGLRenderer || T.__lett) { return; }
         T.__lett = true;
         var R = T.WebGLRenderer;
-        var W = function (p) { p = p || {}; p.antialias = false; p.powerPreference = 'high-performance'; var r = new R(p); try { var isp = r.setPixelRatio; r.setPixelRatio = function (v) { return isp.call(r, Math.min(v || 1, 1)); }; r.setPixelRatio(1); } catch (e) {} try { var ore = r.render; r.render = function (sc, cam) { if (FR & 1) { return; } return ore.call(r, sc, cam); }; } catch (e) {} return r; };
+        var W = function (p) { p = p || {}; p.antialias = false; p.powerPreference = 'high-performance'; var r = new R(p); try { var isp = r.setPixelRatio; r.setPixelRatio = function (v) { return isp.call(r, Math.min(v || 1, 1)); }; r.setPixelRatio(1); } catch (e) {} try { var ore = r.render; var ask = -9, hf = -9; r.render = function (sc, cam) { var cv = r.domElement, hopp = (FR & 1) && (ask === FR - 1 || hf === FR) && !r.__lettAlle && !!(cv && cv.isConnected); ask = FR; if (hopp) { hf = FR; return; } return ore.call(r, sc, cam); }; } catch (e) {} return r; };
         W.prototype = R.prototype;
         T.WebGLRenderer = W;
       } catch (e) {}
@@ -4713,7 +4713,7 @@ function kongleMaker(THREE, w, h) {
 var cv = document.createElement('canvas'), k = buildKongle(THREE, cv, w, h, { keep: true, still: true, dist: 16.5 }); k.renderer.setPixelRatio(1); k.renderer.setSize(w, h, false);
 var per = 2 / (96 / 60);
 var fmt = (function () { try { return cv.toDataURL('image/webp').indexOf('data:image/webp') === 0 ? 'image/webp' : 'image/png'; } catch (e) { return 'image/png'; } })();
-return { frame: function (mood, i, n) { k.renderAt(0.25, i / n * per, mood); return cv.toDataURL(fmt, 0.92); } };
+return { frame: function (mood, i, n, cb) { k.renderAt(0.25, i / n * per, mood); /*KONGLA-BLOB*/ if (cb) { var done = false, fin = function (u) { if (!done) { done = true; cb(u); } }; try { if (cv.toBlob && window.URL && URL.createObjectURL) { cv.toBlob(function (b) { fin(b ? URL.createObjectURL(b) : cv.toDataURL(fmt, 0.92)); }, fmt, 0.92); return; } } catch (e) {} fin(cv.toDataURL(fmt, 0.92)); return; } return cv.toDataURL(fmt, 0.92); } };
 }
 // ---------- Konglas røde løper: a little 3D stage for the vibe check ----------
 // buildVibeStage(THREE, canvas, opt) -> { cue(name, arg), kon(mood, o), at(), render(t), stop() }
@@ -7098,7 +7098,7 @@ if (cap === true && tt[3]) { var c = part('tcap', tt[3], W / 2, -Hh * 0.18); go(
 var KON = (function () {
 var fr = {}, els = [], tick = 0, mk = null, queue = [], busy = false, N = 24;
 function maker() { if (mk === null) { try { mk = (window.THREE && typeof kongleMaker === 'function') ? kongleMaker(THREE, 400, 500) : false; } catch (e) { mk = false; } } return mk; }
-function pump() { if (busy || !queue.length) { return; } busy = true; setTimeout(function () { var m = queue[0], mm = maker(); if (!mm) { queue = []; busy = false; return; } try { fr[m].push(mm.frame(m, fr[m].length, N)); } catch (e) { queue = []; busy = false; return; } if (fr[m].length >= N) { queue.shift(); } busy = false; pump(); }, 30); }
+function pump() { if (busy || !queue.length) { return; } busy = true; setTimeout(function () { var m = queue[0], mm = maker(); if (!mm) { queue = []; busy = false; return; } try { mm.frame(m, fr[m].length, N, function (u) { fr[m].push(u); if (fr[m].length >= N) { queue.shift(); } busy = false; pump(); }); } catch (e) { queue = []; busy = false; return; } }, 30); }
 function prep(m) { m = m || 'dance'; if (!fr[m]) { fr[m] = []; queue.push(m); pump(); } }
 function frames(m) { m = m || 'dance'; prep(m); return fr[m].length >= N ? fr[m] : null; }
 setInterval(function () { if (!els.length) { return; } tick++; els = els.filter(function (e) { return e.isConnected || e.dataset.new; }); els.forEach(function (e) { delete e.dataset.new; var f = frames(e.dataset.m) || frames('dance'); if (f) { e.src = f[(tick + (+e.dataset.o || 0)) % f.length]; e.classList.remove('off'); } }); }, 52);
