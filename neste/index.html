@@ -11421,7 +11421,7 @@ function w(ms) { return wait(ms); }
 await w(1400); if (H.rd !== R || id !== H.run) { return; }
 eyes.classList.add('on'); SFX.play('swoon'); say(wn ? RAAD_LINES.nWolf : RAAD_LINES.nWolf0, 'lur');
 await w(4200); eyes.classList.remove('on'); if (H.rd !== R || R.st !== 'night') { return; }
-var rv = h('div', 'nraven', '🐦‍⬛'); $('nSky').appendChild(rv); SFX.play('flick'); say(RAAD_LINES.nRaven, 'lur');
+var rv = h('div', 'nraven kr2'); rv.innerHTML = SRK.flyRaven(); $('nSky').appendChild(rv); SFX.play('flick'); say(RAAD_LINES.nRaven, 'lur');
 await w(3800); rv.remove(); if (H.rd !== R || R.st !== 'night') { return; }
 var zz = h('div', 'nzz', 'z z z'); $('nSky').appendChild(zz); say(RAAD_LINES.nSleep, 'chill');
 await w(3600); zz.remove();
@@ -11523,7 +11523,7 @@ async function srBear(R, bk, vk) {
 var b = P(bk), v = P(vk); if (!b || !v) { return; }
 srCine(true); SFX.play('thud'); shake($('s-raad'), 16);
 var t = srBig('BJØRNEN VÅKNER', b.n + ' tar med seg ' + v.n, 'bear'); say(fill(RAAD_LINES.bear, { b: b.n, v: v.n }), 'ler'); await wait(2400); t.out();
-var f = R.figs[vk], q = stagePos(f.querySelector('.fa')), bear = h('div', 'srbear', '🐻'); stage.appendChild(bear);
+var f = R.figs[vk], q = stagePos(f.querySelector('.fa')), bear = h('div', 'srbear kbear'); bear.innerHTML = SRK.beast('bjorn'); stage.appendChild(bear);
 var a = bear.animate([{ transform: 'translate(-300px,0) scale(1)' }, { transform: 'translate(' + (q.x + q.w / 2 - 120) + 'px,0) scale(1.1)', offset: 0.7 }, { transform: 'translate(' + (q.x + q.w / 2 - 120) + 'px,-30px) scale(1.25)' }], { duration: T(1300), easing: 'cubic-bezier(.5,0,.6,1)', fill: 'forwards' });
 SFX.play('rattle'); await wait(1300);
 var cl = h('div', 'srclaw'); cl.style.left = (q.x + q.w / 2) + 'px'; cl.style.top = (q.y + q.h * 0.4) + 'px'; cl.innerHTML = '<i></i><i></i><i></i>'; stage.appendChild(cl); later(1200, function () { cl.remove(); });
@@ -15414,7 +15414,21 @@ var BACK = '<svg class="kbk" viewBox="0 0 120 170" aria-hidden="true"><defs><rad
 '<g fill="url(#kbgold)" font-family="Cinzel,Georgia,serif" font-weight="700" text-anchor="middle"><text x="60" y="140" font-size="9.5" letter-spacing="1.6">SKOGSRÅDET</text><text x="60" y="30" font-size="5" letter-spacing="2.4" opacity=".8">ÉN NATT I SKOGEN</text></g>' +
 '<g fill="none" stroke="url(#kbgold)" stroke-width=".7"><path d="M30 146h60M40 149h40" /><path d="M14 22l8-8M106 22l-8-8M14 148l8 8M106 148l-8 8"/></g></svg>';
 function back() { var u = 'kb' + (++uid); return '<div class="kback">' + BACK.replace(/kbkg/g, u + 'g').replace(/kbgold/g, u + 'o') + '<div class="kfoil kfb"></div><div class="kglare"></div></div>'; }
-return { art: art, front: front, back: back, NUM: NUM, TH: TH };
+// store dyr til filmsnutter (bjørnen som stormer inn, ravnen som flyr over)
+function beast(role, vb) {
+var t = TH[role] || TH.elg, u = 'kx' + (++uid), an = AN[role], fur = '';
+return '<svg class="kbeast" viewBox="' + (vb || '18 44 160 106') + '" aria-hidden="true"><defs><linearGradient id="' + u + '" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + t.mid + '"/><stop offset=".6" stop-color="' + t.gnd + '"/></linearGradient></defs>' +
+'<path d="' + an + '" fill="none" stroke="' + t.rim + '" stroke-width="6" stroke-linejoin="round" opacity=".18"/><path d="' + an + '" fill="none" stroke="' + t.rim + '" stroke-width="1.6" stroke-linejoin="round"/>' +
+(an + fur).split(/(?=M)/).map(function (p) { return '<path d="' + p + '" fill="url(#' + u + ')"/>'; }).join('') + (LINES[role] ? '<path d="' + LINES[role] + '" fill="none" stroke="' + t.rim + '" stroke-width=".7" opacity=".3"/>' : '') + (EYE[role] || '').replace(/r="1\.5"/, 'r="2.2"') + '</svg>';
+}
+function flyRaven() {
+var r = '#d9ccff';
+return '<svg class="kraven" viewBox="0 0 70 44" aria-hidden="true"><g stroke="' + r + '" stroke-width=".8" stroke-linejoin="round">' +
+'<path class="kwf" d="M42 27C36 14 24 6 8 4C15 9 20 14 23 19L15 19C22 23 30 26 38 28Z" fill="#14102a" opacity=".85"/>' +
+'<path d="M16 30C26 26 42 25 52 27L58 25L64 27L58 30C54 33 48 34 42 34C34 35 26 34 20 33L6 38L10 31Z" fill="#0b0818"/>' +
+'<path class="kwn" d="M40 28C34 16 24 10 10 10C16 14 22 18 25 23L17 24C24 27 31 29 38 30Z" fill="#0b0818"/></g><circle cx="55" cy="27" r=".9" fill="#fff"/></svg>';
+}
+return { art: art, front: front, back: back, beast: beast, flyRaven: flyRaven, NUM: NUM, TH: TH };
 })();
 
 // ===== Skogsrådet: nye rollekort, mobil (globalt, kort/) =====
@@ -15603,6 +15617,15 @@ html.lett .kAur,html.lett .kFog,html.lett .kTw{animation:none}
 .kRay{animation:kRay 6s ease-in-out infinite alternate}
 @keyframes kRay{to{opacity:.5}}
 html.lett .kRip,html.lett .kRay{animation:none}
+/* ---------- bjørnen og ravnen i filmsnuttene ---------- */
+.srbear.kbear{font-size:0;width:430px;height:285px;top:250px;filter:drop-shadow(0 18px 18px rgba(0,0,0,.6))}
+.kbear .kbeast{width:100%;height:100%;display:block;transform:scaleX(-1);animation:kGallop .34s ease-in-out infinite alternate}
+@keyframes kGallop{0%{translate:0 0;rotate:-2deg}100%{translate:0 -14px;rotate:2deg}}
+#s-raad .nraven.kr2{font-size:0;width:150px;height:94px;filter:drop-shadow(0 0 12px rgba(200,190,255,.45))}
+.kraven{width:100%;height:100%;display:block;transform:scaleX(-1)}
+.kraven .kwf,.kraven .kwn{transform-origin:40px 28px;animation:kFlap .32s ease-in-out infinite alternate}
+.kraven .kwf{animation-delay:-.05s}
+@keyframes kFlap{0%{transform:scaleY(1)}100%{transform:scaleY(-.55)}}
 
 /* KORT-CSS-SLUTT */
 </style>
