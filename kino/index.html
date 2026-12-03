@@ -11488,6 +11488,8 @@ async function kinoTrailer(id) {
   if (ps.length >= 2) { var cr = kqE(w, 'kqcred'); kqE(cr, 'kqcredk', 'I hovedrollene'); kqE(cr, 'kqcredn', ps.length > 6 ? ps.slice(0, 6).join(' · ') + ' m.fl.' : ps.join(' · ')); }
   var ps = kqPlayers().map(function (p) { return p.n; }).filter(Boolean);
   if (ps.length >= 2) { var cr = kqE(w, 'kqcred'); kqE(cr, 'kqcredk', 'I hovedrollene'); kqE(cr, 'kqcredn', ps.length > 6 ? ps.slice(0, 6).join(' · ') + ' m.fl.' : ps.join(' · ')); }
+  var fmOn = false; try { fmOn = !!(FM && FM.on); } catch (e) {}
+  var rt = kqE(w, 'kqrate' + (fmOn ? ' fm' : '')); kqE(rt, 'kqratek', fmOn ? '18' : 'A'); kqE(rt, 'kqratet', fmOn ? 'Inneholder slurker' : 'Tillatt for alle elger');
   var fl = kqE(w, 'kqflash');
   void w.offsetWidth; w.classList.add('go');
   try { SFX.play('dvriser'); } catch (e) {}
@@ -13218,4 +13220,10 @@ html.lett .kqa .kqabeam,html.lett .kqrw .kqrwb,html.lett .kqsl .kqslbulb{animati
 @keyframes kqCrIn{to{opacity:1;transform:none}}
 @keyframes kqCrHop{from{transform:translateY(0)}to{transform:translateY(-14px)}}
 @media (prefers-reduced-motion:reduce){.kq.kqcr{display:none}}
+/* aldersgrense-merke i traileren */
+.kq .kqrate{right:40px;bottom:96px;z-index:6;display:flex;align-items:center;gap:10px;opacity:0;transition:opacity .4s .6s}
+.kq.tit .kqrate{opacity:1}
+.kq .kqratek{position:relative!important;width:46px;height:46px;border-radius:50%;border:3px solid #3DD9C1;color:#3DD9C1;font:800 22px/40px var(--display);text-align:center}
+.kq .kqrate.fm .kqratek{border-color:#E2453C;color:#E2453C}
+.kq .kqratet{position:relative!important;font:700 15px var(--display);color:rgba(246,241,231,.75);letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
 </style>
