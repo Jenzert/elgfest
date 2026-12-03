@@ -11353,6 +11353,15 @@ var b = srBig('Natt ' + R.n, R.n > 1 ? srAlive(R).length + ' igjen i skogen' : '
 say(pick(RAAD_LINES.night), 'lur'); later(1100, function () { nf.classList.add('howl'); SFX.play('swoon'); });
 await wait(3400); b.out(); nf.classList.remove('on'); later(900, function () { nf.remove(); }); await wait(500);
 }
+// TV: morgen – sola stiger med stråler, fugler flyr ut av skogen
+async function srkMorning(R) {
+var s = $('s-raad'); SFX.play('whistle'); $('nSky').classList.remove('night'); $('nSky').classList.add('dawn');
+s.classList.remove('srnight'); s.classList.add('srday');
+var m = h('div', 'kmorn'); m.innerHTML = '<div class="kmr"></div><div class="kms"></div>' + [0, 1, 2, 3, 4].map(function (i) { return '<div class="kmb" style="--i:' + i + '">' + SRK.flyRaven() + '</div>'; }).join('');
+stage.appendChild(m); void m.offsetWidth; m.classList.add('on');
+var b = srBig('God morgen', 'Noen her lyver', 'day'); say(pick(RAAD_LINES.morning), 'ler');
+await wait(3000); b.out(); m.classList.remove('on'); m.classList.add('off'); srCine(false); later(900, function () { m.remove(); }); await wait(500); $('nSky').classList.remove('dawn');
+}
 
 // KORT-JS-SLUTT
 function srStep(R, st, ph, ms, sub) { R.st = st; R.vid = rid(); phase(ph); $('rSub').textContent = sub; if (ms) { timer('rTimer', 'rSecs', ms); $('s-raad').classList.add('on-v'); } pushState(); }
@@ -11391,7 +11400,7 @@ var nt0 = Date.now(), nightGo = srNightTale(R);
 await until(function () { return Date.now() - nt0 > T(15000) && srAlive(R).every(function (k) { return R.act[k] != null; }); }, SRN_MS);
 stopTimer(); $('s-raad').classList.remove('on-v'); R.st = 'dawn'; R.vid = rid(); await nightGo.catch(function () {});
 // 3) morgen
-await srMorning(R);
+await srkMorning(R);
 srStep(R, 'day', 'rday', SRD_MS, ''); srProg(); say(pick(RAAD_LINES.day), 'chill');
 srAlive(R).forEach(function (k) { var p = P(k); if (p && p.bot) { later(4000 + Math.random() * 9000, function () { if (H.rd === R && R.st === 'day' && !R.ready[k]) { R.ready[k] = 1; srProg(); pushState(); } }); } });
 later(SRD_MS * 0.45, function () { if (H.rd === R && R.st === 'day') { say(pick(RAAD_LINES.nudge), 'lur'); } });
@@ -14934,6 +14943,20 @@ html.lett .ktc .kfoil,html.lett .ktc .kglare,html.lett .kdc .kfoil,html.lett .kd
 .ph.srph .pgrid .pbtn{background:linear-gradient(170deg,#1b1526,#0b0812) padding-box,linear-gradient(135deg,#fff3c2,#d9a441 30%,#7a4e12 50%,#ffe9a0 70%,#b57a22) border-box;border:2px solid transparent}
 .ph.srph .pgrid .pbtn:active{transform:scale(.96)}
 .ph.srph .srnt{font-family:Cinzel,Georgia,serif;font-weight:900;color:#f4ead2}
+/* morgen: sola stiger */
+.kmorn{position:absolute;inset:0;z-index:49;pointer-events:none;overflow:hidden;background:linear-gradient(0deg,rgba(255,170,80,.28),transparent 60%);opacity:0;transition:opacity .8s}
+.kmorn.on{opacity:1}
+.kmorn.off{opacity:0;transition:opacity .9s}
+.kms{position:absolute;left:50%;bottom:-200px;width:340px;height:340px;margin-left:-170px;border-radius:50%;background:radial-gradient(circle,#fffbe0,#ffd27a 45%,rgba(255,150,60,.0) 70%);transform:translateY(160px);transition:transform 3s cubic-bezier(.2,.7,.2,1)}
+.kmorn.on .kms{transform:none}
+.kmr{position:absolute;left:50%;bottom:-30px;width:1800px;height:1800px;margin:0 0 -900px -900px;border-radius:50%;background:repeating-conic-gradient(from 0deg,rgba(255,220,140,.22) 0 5deg,transparent 5deg 15deg);-webkit-mask:radial-gradient(circle,#000 6%,transparent 50%);mask:radial-gradient(circle,#000 6%,transparent 50%);opacity:0;transition:opacity 1.4s .4s;animation:kRot 40s linear infinite}
+.kmorn.on .kmr{opacity:1}
+.kmb{position:absolute;left:calc(46% + var(--i) * 3%);top:calc(470px + var(--i) * 12px);width:64px;height:40px;opacity:0;animation:kBird 3.2s cubic-bezier(.3,.6,.4,1) calc(.3s + var(--i) * .18s) both}
+.kmb .kraven path{fill:#2a1a10}
+.kmb:nth-child(odd){--dx:-1}
+@keyframes kBird{0%{opacity:0;transform:translate(0,0) scale(.5)}15%{opacity:.9}100%{opacity:0;transform:translate(calc(var(--dx,1) * (380px + var(--i) * 60px)),-380px) scale(1.1)}}
+html.lett .kmr{animation:none}
+.kmb .kraven{transform:none}.kmb:nth-child(odd) .kraven{transform:scaleX(-1)}
 
 /* KORT-CSS-SLUTT */
 </style>
