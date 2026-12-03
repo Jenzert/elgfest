@@ -3184,7 +3184,28 @@ background:linear-gradient(90deg,transparent 172px,#FFD166 172px 232px,transpare
 
 <div id="tv" class="hide">
 <div id="stageWrap"><div id="stage" role="application" aria-label="Elgfest på TV-en">
-<div class="bg"><div class="grid"></div><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
+<div class="bg"><div class="grid"></div><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="kino"><b class="kb k1"></b><b class="kb k2"></b><b class="kb k3"></b><i class="kd" style="left:150px;top:420px;animation-delay:-1.0s;animation-duration:11.0s"></i><i class="kd" style="left:210px;top:300px;animation-delay:-4.0s;animation-duration:13.0s"></i><i class="kd" style="left:300px;top:500px;animation-delay:-7.0s;animation-duration:10.0s"></i><i class="kd" style="left:560px;top:260px;animation-delay:-2.0s;animation-duration:14.0s"></i><i class="kd" style="left:640px;top:430px;animation-delay:-9.0s;animation-duration:12.0s"></i><i class="kd" style="left:720px;top:340px;animation-delay:-5.0s;animation-duration:15.0s"></i><i class="kd" style="left:980px;top:300px;animation-delay:-3.0s;animation-duration:12.0s"></i><i class="kd" style="left:1050px;top:470px;animation-delay:-8.0s;animation-duration:11.0s"></i><i class="kd" style="left:1120px;top:380px;animation-delay:-6.0s;animation-duration:13.0s"></i><i class="kd" style="left:860px;top:520px;animation-delay:-10.0s;animation-duration:14.0s"></i></div></div><style id="kinoScene">
+.bg .kino{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity 1.2s ease}
+#stage:not(:has(#s-lobby.on)):not(:has(#s-title.on)) .bg .kino{opacity:1}
+.kino .kb{position:absolute;top:-40px;width:560px;height:820px;margin-left:-280px;transform-origin:50% 0;
+ background:linear-gradient(180deg,color-mix(in srgb,var(--gacc,#FFB547) 45%,#fff) 0%,color-mix(in srgb,var(--gacc,#FFB547) 60%,transparent) 30%,transparent 88%);
+ clip-path:polygon(46% 0,54% 0,100% 100%,0 100%);
+ -webkit-mask-image:linear-gradient(90deg,transparent 4%,#000 38%,#000 62%,transparent 96%);mask-image:linear-gradient(90deg,transparent 4%,#000 38%,#000 62%,transparent 96%);
+ opacity:.15;animation:kSway 11s ease-in-out infinite alternate;will-change:transform}
+.kino .k1{left:170px;--r:-22deg}
+.kino .k2{left:640px;--r:0deg;opacity:.1;animation-duration:14s;animation-delay:-5s}
+.kino .k3{left:1110px;--r:22deg;animation-delay:-8s}
+@keyframes kSway{from{transform:rotate(calc(var(--r) - 4deg))}to{transform:rotate(calc(var(--r) + 4deg))}}
+.kino:before{content:"";position:absolute;left:12%;right:12%;bottom:-150px;height:330px;
+ background:radial-gradient(ellipse 50% 50% at 50% 50%,color-mix(in srgb,var(--gacc,#FFB547) 34%,transparent),transparent 70%);opacity:.75}
+.kino:after{content:"";position:absolute;inset:0;
+ background:radial-gradient(ellipse 78% 74% at 50% 46%,transparent 52%,rgba(6,3,16,.62) 100%),linear-gradient(180deg,rgba(6,3,16,.45),transparent 16%,transparent 86%,rgba(6,3,16,.4))}
+.kino .kd{position:absolute;width:3px;height:3px;border-radius:50%;background:#FFF1D6;box-shadow:0 0 6px 1px rgba(255,225,170,.55);opacity:0;animation:kDust 12s linear infinite}
+@keyframes kDust{0%{transform:translate(0,0);opacity:0}15%{opacity:.7}80%{opacity:.5}100%{transform:translate(24px,-170px);opacity:0}}
+html.lett .kino .kd{display:none}
+html.lett .kino .kb{animation:none;transform:rotate(var(--r))}
+@media (prefers-reduced-motion:reduce){.kino .kb,.kino .kd{animation:none}}
+</style>
 <div class="logo">Elgfest</div><canvas id="julSnow" width="1280" height="720" aria-hidden="true"></canvas><div id="julLights" aria-hidden="true"></div>
 <div class="info" id="info"></div>
 <div id="mooseBox"><canvas id="moose" width="420" height="560" role="img" aria-label="Elgen, programlederen: frekk festelg med gevir, solbriller, gullkjede og strikket genser"></canvas></div>
