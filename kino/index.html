@@ -11948,7 +11948,7 @@ await wait(250);
 L.done = true; phase('asold'); kinoDrum(1100, '#B6F07A'); s.classList.remove('on-b', 'g1', 'g2');
 if (L.by) {
 $('aGo').className = 'agoing s1 s2 s3';
-var ham = $('aHam'); ham.classList.remove('go'); void ham.offsetWidth; ham.classList.add('go'); await wait(380);
+if (kinoOk()) { await kinoGavel(P(L.by), L.hi); } else { var ham = $('aHam'); ham.classList.remove('go'); void ham.offsetWidth; ham.classList.add('go'); await wait(380); }
 var st = $('aStamp'); st.textContent = 'Solgt'; st.classList.remove('go'); void st.offsetWidth; st.classList.add('go'); SFX.play('stamp'); kinoSpot($('aCv')); shake(s, 9);
 var q = stagePos($('aCv')); burst(q.x + q.w / 2, q.y + q.h / 2, 30, ['#B6F07A', '#F6F1E7', '#FFD166'], 200);
 var abY = $('aBy'), abS = abY.lastChild, abF = abY.firstChild; if (abS) { abS.textContent = P(L.by).n + ' kjøpte den!'; } abY.classList.add('sold'); if (abF && abF.classList) { figMood(abF, 'happy'); abF.classList.remove('act-hop'); void abF.offsetWidth; abF.classList.add('act-spin'); } later(2600, function () { abY.classList.remove('sold'); });
@@ -12787,6 +12787,7 @@ function kqMenu() {
     ['Tidsmaskinen', 'Tidslinja', 4, function () { return kinoTime(1937, 'Kvikk Lunsj kommer i butikkene'); }],
     ['Hevnen', 'Sabotasjequiz', 4, kqDemo(function (ps) { return kinoSab(ps[0], ps[1], { e: '🌫️', n: 'Tåke', d: 'Svarene er tåkete i starten' }); })],
     ['Vekta', 'Elgdilemma', 4, kqDemo(function (ps) { var pk = {}; ps.forEach(function (p, i) { pk[p.k] = i === 0 ? 0 : 1; }); return kinoScale(['Alltid være 10 minutter for sent', 'Alltid være 30 minutter for tidlig'], null, pk); })],
+    ['Klubba', 'Auksjon', 4, kqDemo(function (ps) { return kinoGavel(ps[0], 450); })],
     ['Løgndetektoren', 'Bløffbingo', 4, kqDemo(function () { return kinoLie([{ x: 'Ost', truth: false }, { x: 'En gammel sykkel', truth: false }, { x: 'Tre elger', truth: false }, { x: 'En pinnsvinfamilie', truth: true }]); })],
     ['Spionen avsløres', 'Elgspionen', 5, kqDemo(function (ps) { return kinoSpy(ps[2] || ps[0], Math.random() < 0.6); })],
     ['Prisutdeling', 'Kveldens priser', 6, kqDemo(function (ps) { var a = [['🚀', 'Rakettrunden', '+380 poeng på én runde'], ['🎯', 'Stødig som en elg', 'Poeng i 4 runder'], ['📈', 'Comebacket', 'Klatret 3 plasser']]; return kinoAwards(a.slice(0, ps.length).map(function (x, i) { return { k: ps[i].k, e: x[0], t: x[1], d: x[2] }; })); })]
@@ -13265,6 +13266,27 @@ async function kinoScale(q, cnt, pick) {
   try { await wait(t + 2100); w.classList.add('out'); await wait(420); } finally { live = false; setTimeout(function () { if (w.parentNode) { w.remove(); } }, 600); }
 }
 window.kinoScale = kinoScale;
+
+// ---- Auksjon: Klubba – nærbilde av klubba som slår ned i sakte film, SOLGT! ----
+async function kinoGavel(p, v) {
+  if (!p) { return; }
+  var w = kqWrap('kqgavel', 'kqgv');
+  kqE(w, 'kqgvbg'); kqE(w, 'kqgvspot');
+  kqE(w, 'kqgvtable'); var blk = kqE(w, 'kqgvblock'); kqE(blk, 'kqgvbtop');
+  var gv = kqE(w, 'kqgvarm'); var hd = kqE(gv, 'kqgvhead'); kqE(hd, 'kqgvband a'); kqE(hd, 'kqgvband b'); kqE(gv, 'kqgvhandle');
+  for (var r = 0; r < 3; r++) { kqE(w, 'kqgvring', null, '--d:' + (r * 0.09).toFixed(2) + 's'); }
+  for (var d = 0; d < 18; d++) { kqE(w, 'kqgvdust', null, '--a:' + Math.round(kqRnd(-170, -10)) + 'deg;--r:' + Math.round(kqRnd(90, 260)) + 'px;--s:' + kqRnd(4, 10).toFixed(1) + 'px'); }
+  kqE(w, 'kqgvflash');
+  var tx = kqE(w, 'kqgvtx'); kqE(tx, 'kqgvbig', 'Solgt!'); kqE(tx, 'kqgvsub', 'til ' + p.n + ' for 🌰 ' + v);
+  var fg = kqE(w, 'kqgvfig'); fg.appendChild(kqFig(p.a, 'happy', 260, p.c));
+  kqE(w, 'kqvig'); kqE(w, 'kqbar t'); kqE(w, 'kqbar b');
+  void w.offsetWidth; w.classList.add('go'); try { SFX.play('whoosh'); } catch (e) {}
+  later(380, function () { try { SFX.play('tick'); } catch (e) {} });
+  later(820, function () { if (!w.isConnected) { return; } w.classList.add('hit'); try { SFX.play('bang'); SFX.play('stamp'); SFX.play('thud'); } catch (e) {} shake(w, 18); });
+  later(1100, function () { if (w.isConnected) { w.classList.add('txt'); try { SFX.play('ding'); SFX.play('coin'); } catch (e) {} } });
+  try { await wait(2700); w.classList.add('out'); await wait(420); } finally { setTimeout(function () { if (w.parentNode) { w.remove(); } }, 600); }
+}
+window.kinoGavel = kinoGavel;
 
 // ---- Skogsrådet i 3D: bullet time med den ekte elgen, revolver, kula i sakte film rundt kamera ----
 var KB3 = null;
@@ -16110,4 +16132,37 @@ html.lett .kqt .kqtgrain{display:none}
 .kqsc.end .kqscres{animation:kqSaBig .35s cubic-bezier(.2,1.5,.4,1) forwards}
 @media (prefers-reduced-motion:reduce){.kq.kqsc{display:none}}
 .kqsc.end .kqschd{opacity:0;transition:opacity .2s}
+/* ---- Auksjon: Klubba ---- */
+.kq.kqgv{background:#0c0806}
+.kqgv .kqgvbg{inset:0;background:radial-gradient(ellipse 70% 60% at 50% 70%,#3d2414 0%,#140b06 70%)}
+.kqgv .kqgvspot{left:50%;top:-60px;width:900px;height:820px;margin-left:-450px;background:radial-gradient(ellipse 40% 55% at 50% 75%,rgba(255,220,160,.35),rgba(255,220,160,0) 70%)}
+.kqgv .kqgvtable{left:0;right:0;top:520px;bottom:0;background:linear-gradient(180deg,#5a3418 0%,#3a200e 40%,#1e1007 100%);box-shadow:inset 0 3px 0 rgba(255,200,140,.25)}
+.kqgv .kqgvblock{left:470px;top:470px;width:300px;height:80px;border-radius:50%/34%;background:linear-gradient(180deg,#8a5428,#4e2c12);box-shadow:0 18px 30px rgba(0,0,0,.6)}
+.kqgv .kqgvbtop{left:0;top:0;width:300px;height:56px;border-radius:50%;background:radial-gradient(ellipse 50% 50% at 50% 45%,#b77a42,#7a4a22 70%);box-shadow:inset 0 -4px 0 rgba(0,0,0,.25)}
+.kqgv .kqgvarm{left:520px;top:250px;width:680px;height:120px;transform-origin:640px 60px;transform:rotate(18deg)}
+.kqgv.go .kqgvarm{animation:kqGvArm .82s cubic-bezier(.7,0,.95,.6) forwards}
+@keyframes kqGvArm{0%{transform:rotate(16deg)}55%{transform:rotate(30deg)}100%{transform:rotate(-11deg)}}
+.kqgv.hit .kqgvarm{animation:kqGvRb .5s cubic-bezier(.2,1.4,.4,1) forwards}
+@keyframes kqGvRb{0%{transform:rotate(-11deg)}40%{transform:rotate(-3deg)}100%{transform:rotate(-8deg)}}
+.kqgv .kqgvhead{left:0;top:0;width:150px;height:120px;border-radius:24px;background:linear-gradient(90deg,#4a2810 0%,#a8682e 30%,#d89a58 45%,#8a5224 70%,#3e200c 100%);box-shadow:0 20px 30px rgba(0,0,0,.5)}
+.kqgv .kqgvband{top:0;bottom:0;width:14px;background:linear-gradient(90deg,#c89a3a,#ffe09a,#a87a22)}
+.kqgv .kqgvband.a{left:18px}.kqgv .kqgvband.b{right:18px}
+.kqgv .kqgvhandle{left:140px;top:44px;width:540px;height:32px;border-radius:16px;background:linear-gradient(180deg,#d89a58 0%,#9a5e28 50%,#4e2a10 100%)}
+.kqgv .kqgvring{left:620px;top:505px;width:300px;height:80px;margin:-40px 0 0 -150px;border-radius:50%;border:4px solid rgba(255,230,180,.8);opacity:0}
+.kqgv.hit .kqgvring{animation:kqGvRing .7s ease-out var(--d) forwards}
+@keyframes kqGvRing{0%{opacity:1;transform:scale(.4)}100%{opacity:0;transform:scale(2.6)}}
+.kqgv .kqgvdust{left:620px;top:495px;width:var(--s);height:var(--s);border-radius:50%;background:#e8c08a;opacity:0}
+.kqgv.hit .kqgvdust{animation:kqGvDust .8s cubic-bezier(.2,.8,.3,1) forwards}
+@keyframes kqGvDust{0%{opacity:1;transform:rotate(var(--a)) translateX(0)}100%{opacity:0;transform:rotate(var(--a)) translateX(var(--r))}}
+.kqgv .kqgvflash{inset:0;background:radial-gradient(ellipse 40% 35% at 48% 70%,rgba(255,245,220,.9),rgba(255,245,220,0));opacity:0;z-index:3}
+.kqgv.hit .kqgvflash{animation:kqFeFl .4s ease-out}
+.kqgv .kqgvtx{left:70px;top:110px;width:600px;z-index:4}
+.kqgv .kqgvbig{position:relative!important;font:900 130px/1 var(--display);text-transform:uppercase;letter-spacing:-.02em;color:#B6F07A;-webkit-text-stroke:6px #1A1430;paint-order:stroke fill;text-shadow:0 10px 0 #1A1430,0 0 40px rgba(182,240,122,.4);opacity:0;transform:scale(2.2) rotate(-8deg)}
+.kqgv.txt .kqgvbig{animation:kqGvBig .32s cubic-bezier(.2,1.5,.4,1) forwards}
+@keyframes kqGvBig{to{opacity:1;transform:rotate(-6deg)}}
+.kqgv .kqgvsub{position:relative!important;margin-top:12px;font:800 32px var(--display);color:#F6F1E7;text-shadow:0 2px 10px rgba(0,0,0,.8);opacity:0}
+.kqgv.txt .kqgvsub{animation:kqPre .4s ease-out .2s forwards}
+.kqgv .kqgvfig{left:200px;top:330px;opacity:0;transform:translateY(40px)}
+.kqgv.txt .kqgvfig{animation:kqMaIn .45s cubic-bezier(.2,1.3,.4,1) .15s forwards}
+@media (prefers-reduced-motion:reduce){.kq.kqgv{display:none}}
 </style>
