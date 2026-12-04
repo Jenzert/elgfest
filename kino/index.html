@@ -12814,15 +12814,18 @@ async function kinoRunway(C) {
   for (var i = 0; i < 9; i++) { var t = i / 8, y = 300 + t * t * 420, dx = 60 + t * 330; ['l', 'r'].forEach(function (s) { kqE(bl, 'kqrwb', null, 'top:' + y.toFixed(0) + 'px;left:' + (s === 'l' ? 640 - dx : 640 + dx).toFixed(0) + 'px;--z:' + (0.4 + t * 0.9).toFixed(2) + ';--d:' + (i * 0.07).toFixed(2) + 's'); }); }
   var cr = kqE(w, 'kqrwcrowd'); for (var j = 0; j < 22; j++) { var side = j % 2, k = Math.floor(j / 2); kqE(cr, 'kqrwhead', null, 'left:' + (side ? 1010 + (k % 4) * 60 + kqRnd(-10, 10) : 30 + (k % 4) * 60 + kqRnd(-10, 10)).toFixed(0) + 'px;top:' + (330 + Math.floor(k / 4) * 110 + kqRnd(-12, 12)).toFixed(0) + 'px;--s:' + (0.8 + Math.floor(k / 4) * 0.25).toFixed(2)); }
   var fl = kqE(w, 'kqrwflashes'), flashes = []; for (var f = 0; f < 10; f++) { flashes.push(kqE(fl, 'kqrwfx', null, 'left:' + (f % 2 ? kqRnd(940, 1240) : kqRnd(20, 340)).toFixed(0) + 'px;top:' + kqRnd(260, 640).toFixed(0) + 'px')); }
+  for (var q = 0; q < 9; q++) { kqE(cr, 'kqrwph', null, 'left:' + (q % 2 ? kqRnd(1010, 1220) : kqRnd(40, 250)).toFixed(0) + 'px;top:' + kqRnd(300, 520).toFixed(0) + 'px;--d:' + kqRnd(0.3, 1.6).toFixed(2) + 's'); }
+  kqE(w, 'kqrwspot a'); kqE(w, 'kqrwspot b');
+  var mag = kqE(w, 'kqrwmag'); kqE(mag, 'kqrwmh', 'ELGUE'); kqE(mag, 'kqrwiss', 'Nr. 12 · Julebord-utgaven'); kqE(mag, 'kqrwbar', '99,-');
   var mdl = kqE(w, 'kqrwmodel'); kqE(mdl, 'kqrwhanger');
   try { var sh = makeShirt(C, C.c); sh.classList.add('kqrwshirt'); mdl.appendChild(sh); } catch (e) { mdl.appendChild(h('div', 'kqrwfall', '👕')); }
-  kqE(w, 'kqvig'); kqE(w, 'kqbar t'); kqE(w, 'kqbar b');
+  kqE(w, 'kqvig'); kqE(w, 'kqbar t'); kqE(w, 'kqbar b'); kqE(w, 'kqflash');
   var tx = kqE(w, 'kqrwtx'); kqE(tx, 'kqrwk', 'Catwalk'); var b = kqE(tx, 'kqrwb2'); kqLetters(b, 'Kveldens t-skjorte', 0, 0.035);
   var A = P(C.d && C.d.k), B = P(C.w); var who = []; if (A) { who.push('Tegnet av ' + A.n); } if (B) { who.push('Slagord av ' + B.n); } if (who.length) { kqE(tx, 'kqrws', who.join(' · ')); }
   void w.offsetWidth; w.classList.add('go'); try { SFX.play('whoosh'); SFX.play('dvriser'); } catch (e) {}
   later(80, function () { mdl.classList.add('walk'); });
   flashes.forEach(function (x, n) { later(500 + n * 230 + kqRnd(0, 120), function () { if (!w.isConnected) { return; } x.classList.remove('pop'); void x.offsetWidth; x.classList.add('pop'); try { SFX.play('flick'); } catch (e) {} }); });
-  later(2700, function () { if (!w.isConnected) { return; } w.classList.add('tit'); try { SFX.play('thud'); SFX.play('sting'); } catch (e) {} if (typeof twHit === 'function') { twHit(w, 640, 150, [C.c || '#FFD166', '#FFD166', '#F6F1E7']); } });
+  later(2700, function () { if (!w.isConnected) { return; } w.classList.add('tit'); try { SFX.play('flick'); SFX.play('thud'); SFX.play('sting'); } catch (e) {} if (typeof twHit === 'function') { twHit(w, 640, 150, [C.c || '#FFD166', '#FFD166', '#F6F1E7']); } });
   try { await wait(4300); w.classList.add('out'); await wait(380); } finally { setTimeout(function () { if (w.parentNode) { w.remove(); } }, 600); }
 }
 window.kinoRunway = kinoRunway;
@@ -15648,8 +15651,26 @@ html.lett .kmr{animation:none}
 .kqrw.tit .kqrwb2 span{animation:kqAn .35s cubic-bezier(.2,1.5,.4,1) forwards}
 .kqrw .kqrws{position:relative!important;margin-top:6px;font:700 22px var(--display);color:#FFD166;opacity:0;transition:opacity .4s .5s}
 .kqrw.tit .kqrws{opacity:1}
-.kqrw.tit .kqrwmodel{transform:translateY(150px) scale(.95)}
+.kqrw.tit .kqrwmodel{transform:translateY(124px) scale(.6)}
 @media (prefers-reduced-motion:reduce){.kq.kqrw{display:none}}
+.kqrw .kqrwph{width:16px;height:26px;border-radius:3px;background:linear-gradient(180deg,#e8f4ff,#9cc9ff);box-shadow:0 0 16px 4px rgba(160,200,255,.55);opacity:0;transform:translateY(20px)}
+.kqrw.go .kqrwph{animation:kqrwPh .4s ease-out var(--d) forwards}
+@keyframes kqrwPh{to{opacity:.95;transform:none}}
+.kqrw .kqrwspot{top:-40px;width:360px;height:820px;margin-left:-180px;transform-origin:50% 0;background:linear-gradient(180deg,rgba(255,244,214,.55),rgba(255,244,214,.06) 85%,transparent);clip-path:polygon(44% 0,56% 0,100% 100%,0 100%);mix-blend-mode:screen;opacity:0;filter:blur(6px)}
+.kqrw .kqrwspot.a{left:300px;transform:rotate(-24deg)}.kqrw .kqrwspot.b{left:980px;transform:rotate(24deg)}
+.kqrw.go .kqrwspot.a{animation:kqrwSa 2.7s ease-in-out forwards}.kqrw.go .kqrwspot.b{animation:kqrwSb 2.7s ease-in-out forwards}
+@keyframes kqrwSa{0%{opacity:0;transform:rotate(-34deg)}20%{opacity:.8}50%{transform:rotate(-8deg)}100%{opacity:.85;transform:rotate(-20deg)}}
+@keyframes kqrwSb{0%{opacity:0;transform:rotate(34deg)}20%{opacity:.8}50%{transform:rotate(8deg)}100%{opacity:.85;transform:rotate(20deg)}}
+.kqrw .kqrwmodel .shirt{-webkit-box-reflect:below 4px linear-gradient(transparent 58%,rgba(255,255,255,.22))}
+.kqrw .kqflash{z-index:9}
+.kqrw.tit .kqflash{animation:kqFlash .35s ease-out 1}
+.kqrw .kqrwmag{left:420px;top:72px;width:440px;height:568px;background:linear-gradient(180deg,rgba(18,10,30,.35),rgba(18,10,30,.0) 40%,rgba(18,10,30,.55));border:3px solid rgba(255,255,255,.0);opacity:0;transform:scale(1.08)}
+.kqrw.tit .kqrwmag{opacity:1;transform:none;border-color:rgba(255,255,255,.85);transition:opacity .25s,transform .5s cubic-bezier(.2,1.3,.4,1),border-color .3s}
+.kqrw .kqrwmh{left:0;right:0;top:14px;text-align:center;font:900 132px/1 var(--display);letter-spacing:.02em;color:#fff;opacity:.92;text-shadow:0 6px 30px rgba(0,0,0,.5)}
+.kqrw .kqrwiss{left:0;right:0;text-align:center;top:150px;font:800 15px var(--display);letter-spacing:.18em;text-transform:uppercase;color:#FFD166}
+.kqrw .kqrwbar{right:16px;bottom:14px;padding:4px 10px;background:#fff;color:#120d22;font:900 20px var(--display);transform:rotate(-4deg)}
+.kqrw.tit .kqrwtx{z-index:8;top:470px}.kqrw.tit .kqrwk{opacity:0}.kqrw.tit .kqrwb2{font-size:40px;text-shadow:0 3px 12px rgba(0,0,0,.8)}.kqrw.tit .kqrws{font-size:18px}
+html.lett .kqrw .kqrwspot{filter:none}
 /* ---- Spilleautomat (Elgen blander) ---- */
 .kq.kqsl{background:radial-gradient(ellipse 60% 60% at 50% 50%,#3d1d4f 0%,#120a20 65%,#07060d 100%)}
 .kqsl .kqslbulb{width:22px;height:22px;border-radius:50%;background:#FFD166;opacity:.3;box-shadow:0 0 14px 4px rgba(255,209,102,.6)}
