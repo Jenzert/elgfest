@@ -10214,7 +10214,7 @@ stage.appendChild(k2); if (Math.random() < 0.3) { say(pick(KON_LINES.peek), 'chi
 }
 setInterval(function () { if (mode !== 'phone' && H.phase && Date.now() - (H.konT || 0) > 25000 && Math.random() < 0.16) { H.konT = Date.now(); konPeek(); } }, 6000);
 async function scores(title) {
-phase('scores'); if (/^Stillingen/.test(title || '') && kinoOk()) { await kinoRound(); } await wipe('Poengtavla', title || '', false); show('s-scores'); info(''); $('scoresHead').textContent = title;
+if (/^Stillingen/.test(title || '') && kinoOk()) { await kinoRound(); } phase('scores'); await wipe('Poengtavla', title || '', false); show('s-scores'); info(''); $('scoresHead').textContent = title;
 var board = $('board'), bd = board; bd.classList.remove('show'); bd.textContent = '';
 var prev = H.players.slice().sort(function (a, b) { return (b.s - b.gain) - (a.s - a.gain); });
 var now = H.players.slice().sort(function (a, b) { return b.s - a.s; });
@@ -12722,7 +12722,7 @@ async function kinoChain() {
   var step = Math.max(260, Math.min(420, 2400 / figs.length));
   figs.forEach(function (c, i) { later(400 + i * step, function () { if (!w.isConnected) { return; } var q = pos(c); if (i > 0) { var gh = kqE(w, 'kqcghost', null, 'transform:' + sh.style.transform); setTimeout(function () { gh.remove(); }, 700); } sh.style.transform = 'translate(' + q.x + 'px,' + q.y + 'px) rotate(' + (i % 2 ? 12 : -12) + 'deg)'; scrib(i); figs.forEach(function (x) { x.classList.toggle('has', x === c); }); try { SFX.play(i % 2 ? 'paper' : 'flick'); } catch (e) {} }); });
   var end = 400 + figs.length * step;
-  later(end, function () { if (!w.isConnected) { return; } w.classList.add('tit'); sh.style.transform = 'translate(590px,360px) scale(1.9) rotate(-4deg)'; try { SFX.play('sting'); } catch (e) {} });
+  later(end, function () { if (!w.isConnected) { return; } w.classList.add('tit'); sh.style.transform = 'translate(590px,385px) scale(3.1) rotate(-3deg)'; try { SFX.play('sting'); } catch (e) {} });
   try { await wait(end + 1500); w.classList.add('out'); await wait(380); } finally { setTimeout(function () { if (w.parentNode) { w.remove(); } }, 600); }
 }
 window.kinoChain = kinoChain;
@@ -16747,6 +16747,18 @@ html.lett .kqtm .kqtmarc{filter:none}
 @keyframes kqpcSweep{from{transform:translateX(-60%)}to{transform:translateX(60%)}}
 .kqpc-t .kqpcb{font-size:46px;color:#F6F1E7;text-shadow:0 0 24px rgba(255,209,102,.55),0 4px 0 rgba(0,0,0,.5)}
 .kqpc-t .kqpcs{font-size:17px;padding:6px 14px;margin-top:14px;border-radius:999px;background:rgba(255,209,102,.18);color:#FFD166}
+.kqgv .kqgvsub{color:#F6F1E7!important;text-shadow:0 2px 0 rgba(0,0,0,.7),0 0 18px rgba(0,0,0,.9)!important}
+.kqgv .kqgvframe{opacity:.8}
+.kqsc .kqsclab{left:50%!important;right:auto!important;width:max-content;max-width:420px;transform:translateX(-50%);padding:8px 16px;border-radius:14px;background:rgba(12,7,4,.62);box-shadow:0 6px 18px rgba(0,0,0,.45);font-size:22px!important}
+/* Overganger: lysfeie inn og ut av hver kino-scene (ikke trommevirvel-overlegget) */
+.kq:not(.kqd)::after{content:'';position:absolute;inset:0;z-index:98;pointer-events:none;background:linear-gradient(105deg,transparent 35%,rgba(255,236,200,.0) 42%,rgba(255,236,200,.5) 50%,rgba(255,236,200,0) 58%,transparent 65%) no-repeat;background-size:250% 100%;background-position:120% 0;opacity:0}
+.kq.go:not(.kqd)::after{animation:kqSweepIn .7s cubic-bezier(.3,.6,.3,1) .05s both}
+.kq.out:not(.kqd)::after{animation:kqSweepOut .42s ease-in both}
+@keyframes kqSweepIn{0%{opacity:1;background-position:120% 0}100%{opacity:0;background-position:-20% 0}}
+@keyframes kqSweepOut{0%{opacity:0;background-position:120% 0}30%{opacity:1}100%{opacity:1;background-position:-20% 0}}
+@media (prefers-reduced-motion:reduce){.kq::after{display:none}}
+.kqc.tit .kqcsheet{box-shadow:0 4px 6px rgba(0,0,0,.35),0 18px 40px rgba(0,0,0,.6),0 0 0 1px rgba(0,0,0,.08)}
+.kqc.tit .kqcsheet i{font-size:22px;right:-12px;top:-16px}
 </style>
 <script id="kinoMob">
 // Mobilreaksjoner (kino_patch.py): egen global funksjon så telefonene kan bruke den uansett hvordan hovedskriptet kjører
