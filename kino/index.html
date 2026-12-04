@@ -3353,6 +3353,21 @@ html.lett .kino .kb{animation:none;transform:rotate(var(--r))}
 @keyframes msRays{to{--msA:360deg}}
 @keyframes msPed{from{opacity:0;transform:translateY(16px) scaleX(.7)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){:is(#phone,#sideFrame) .pend > .pava:before,:is(#phone,#sideFrame) .pend > .pava:after{animation:none}}
+</style><style id="mobilLobby">
+:is(#phone,#sideFrame) .ph .center > .pava.tapme{overflow:visible;margin-bottom:22px}
+:is(#phone,#sideFrame) .ph .center > .pava.tapme:before{content:"";position:absolute;left:50%;bottom:-24px;width:300px;height:400px;margin-left:-150px;z-index:-1;pointer-events:none;
+ background:conic-gradient(from 162deg at 50% 0,transparent 0deg,rgba(200,180,255,.24) 10deg,rgba(220,200,255,.30) 18deg,rgba(200,180,255,.24) 26deg,transparent 36deg,transparent 360deg);
+ -webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 52%,#000 58%,transparent 100%);mask-image:radial-gradient(ellipse 50% 50% at 50% 52%,#000 58%,transparent 100%);
+ animation:mlCone 1s ease-out both}
+:is(#phone,#sideFrame) .ph .center > .pava.tapme:after{content:"";position:absolute;left:50%;bottom:-30px;width:170px;height:48px;margin-left:-85px;z-index:-1;pointer-events:none;
+ border-radius:50% 50% 12px 12px/16px 16px 8px 8px;
+ background:radial-gradient(ellipse 50% 16px at 50% 16px,#5a4a98 0,#4a3c84 70%,transparent 72%) no-repeat,linear-gradient(90deg,#1c1636 0,#3a2e6c 30%,#2f2556 70%,#17122d 100%);
+ box-shadow:inset 0 -6px 10px rgba(0,0,0,.3),0 12px 22px rgba(0,0,0,.45),0 0 0 0 rgba(61,217,193,.0);
+ animation:mlPed .6s cubic-bezier(.3,1.5,.5,1) .15s both,mlTap 2.6s ease-in-out 1.2s infinite}
+@keyframes mlCone{from{opacity:0}to{opacity:1}}
+@keyframes mlPed{from{opacity:0;transform:translateY(16px) scaleX(.7)}to{opacity:1;transform:none}}
+@keyframes mlTap{0%,100%{box-shadow:inset 0 -6px 10px rgba(0,0,0,.3),0 12px 22px rgba(0,0,0,.45),0 0 0 0 rgba(61,217,193,0)}50%{box-shadow:inset 0 -6px 10px rgba(0,0,0,.3),0 12px 22px rgba(0,0,0,.45),0 0 26px 2px rgba(61,217,193,.35)}}
+@media (prefers-reduced-motion:reduce){:is(#phone,#sideFrame) .ph .center > .pava.tapme:before,:is(#phone,#sideFrame) .ph .center > .pava.tapme:after{animation:none}}
 </style><section class="scr" id="s-title" aria-label="Rundeskilt"><div class="rays"></div><div class="rays r2"></div><div class="tic" id="titleIc"></div><div class="big" id="titleBig">Runde 1</div><div class="sub" id="titleSub"></div><div class="rules" id="titleRules"></div></section>
 
 <section class="scr" id="s-write" aria-label="Skrivetid">
@@ -13243,13 +13258,14 @@ async function kinoLie(opts) {
   var pen = kqE(w, 'kqlipen'); kqE(pen, 'kqliarm'); kqE(pen, 'kqlitip');
   var big = kqE(w, 'kqlibig'); kqE(big, 'kqlibk', 'Sannheten er'); kqE(big, 'kqlibt', tr.x);
   kqE(w, 'kqvig'); kqE(w, 'kqbar t'); kqE(w, 'kqbar b');
-  void w.offsetWidth; w.classList.add('go');
   var PER = 620, t0 = 500, dur = seq.length * PER;
+  var W3 = null; try { W3 = typeof kw3Ready === 'function' ? kw3Ready([], [], 'lie') : null; if (W3) { kw3LieSet({ seq: seq.map(function (o) { return { x: String(o.x), truth: !!o.truth }; }), pts: pts.map(function (q) { var a = q.split(','); return [+a[0], +a[1]]; }), tw: x + 400, L: L, x0: 820, seg: SEG, pen: 820, win: 1100, t0: T(t0) / 1000, dur: T(dur) / 1000, per: T(PER) / 1000, font: (getComputedStyle(document.documentElement).getPropertyValue('--display') || 'sans-serif').trim() || 'sans-serif' }); } } catch (e) { W3 = null; } if (W3) { w.classList.add('k3'); w.insertBefore(W3.cv, w.firstChild); kw3Start(); }
+  void w.offsetWidth; w.classList.add('go');
   var an = null; try { an = strip.animate([{ transform: 'none' }, { transform: 'translateX(' + (-L) + 'px)' }], { duration: T(dur), delay: T(t0), easing: 'linear', fill: 'forwards' }); } catch (e) {}
   later(t0, function () { if (!w.isConnected) { return; } if (!an) { strip.style.transform = 'translateX(' + (-L) + 'px)'; } pen.classList.add('jit'); try { SFX.play('rattle', 1); } catch (e) {} });
   seq.forEach(function (o, i) { later(t0 + (i + 0.5) * PER, function () { if (!w.isConnected) { return; } if (o.truth) { pen.classList.remove('jit'); w.classList.remove('kqlilie'); w.classList.add('kqlitru'); bn.textContent = '68'; try { SFX.play('ding'); } catch (e) {} } else { w.classList.remove('kqlilie'); void w.offsetWidth; w.classList.add('kqlilie'); bn.textContent = String(Math.round(118 + i * 14 + kqRnd(0, 9))); try { SFX.play('buzz'); SFX.play('tick'); } catch (e) {} } }); });
-  var hitP = an && an.finished ? an.finished.catch(function () {}) : wait(t0 + dur); hitP.then(function () { return new Promise(function (r) { setTimeout(r, T(200)); }); }).then(function () { if (!w.isConnected) { return; } pen.classList.remove('jit'); w.classList.add('hit'); try { SFX.play('stamp'); SFX.play('sting'); } catch (e) {} var q = stagePos(big); if (typeof twHit === 'function') { twHit(w, q.x + q.w / 2, q.y + q.h / 2, ['#3DD9C1', '#F6F1E7', '#FFB547']); } });
-  try { await wait(t0 + dur); await hitP; await wait(2000); w.classList.add('out'); await wait(380); } finally { setTimeout(function () { if (w.parentNode) { w.remove(); } }, 600); }
+  var hitP = an && an.finished ? an.finished.catch(function () {}) : wait(t0 + dur); hitP.then(function () { return new Promise(function (r) { setTimeout(r, T(200)); }); }).then(function () { if (!w.isConnected) { return; } pen.classList.remove('jit'); w.classList.add('hit'); if (W3) { kw3LieEv('hit'); } try { SFX.play('stamp'); SFX.play('sting'); } catch (e) {} var q = stagePos(big); if (typeof twHit === 'function') { twHit(w, q.x + q.w / 2, q.y + q.h / 2, ['#3DD9C1', '#F6F1E7', '#FFB547']); } });
+  try { await wait(t0 + dur); await hitP; await wait(2000); w.classList.add('out'); await wait(380); } finally { if (W3) { kw3Stop(); } setTimeout(function () { if (w.parentNode) { w.remove(); } }, 600); }
 }
 window.kinoLie = kinoLie;
 
@@ -13995,7 +14011,7 @@ function kw3Fin(K) {
 // Forvarming: bygger og tegner hver 3D-modus én gang i bakgrunnen (i lobbyen), så shadere og teksturer er klare og første avspilling ikke hakker
 function kw3WarmModes(done) {
   var K = KW3; if (!K || K.busy || K.live || K.modesWarm) { return false; }
-  K.modesWarm = 1; var ms = ['win', 'lead', 'spy', 'ko', 'gavel', 'sab', 'avis', 'scale', 'time', 'fin', 'slot', 'cat', 'apr', 'aw', 'win'], i = 0, ric = window.requestIdleCallback || function (f) { return setTimeout(f, 120); };
+  K.modesWarm = 1; var ms = ['win', 'lead', 'spy', 'ko', 'gavel', 'sab', 'avis', 'scale', 'time', 'fin', 'slot', 'cat', 'apr', 'lie', 'aw', 'win'], i = 0, ric = window.requestIdleCallback || function (f) { return setTimeout(f, 120); };
   var tk = Object.keys(K.tex)[0], tmp = tk ? new THREE.Sprite(new THREE.SpriteMaterial({ map: K.tex[tk], transparent: true, alphaTest: 0.04 })) : null; if (tmp) { tmp.position.set(0, 0, 0.8); tmp.scale.set(2, 3.3, 1); K.sc.add(tmp); }
   function step() {
     if (K.live) { setTimeout(function () { ric(step, { timeout: 2000 }); }, 1500); return; }
@@ -14239,14 +14255,67 @@ function kw3AprFrame(t, dt) {
   var cz = 11.5 - 3.2 * kb3Sm(0, 1.6, t) + 0.6 * out, cx = 0.4 * Math.sin(t * 0.35) + 1.0 * out, am = ti >= 0 ? 0.12 * Math.exp(-7 * ti) : 0;
   K.cam.position.set(cx + am * Math.sin(t * 83), 3.5 - 0.3 * out + am * Math.cos(t * 71), cz); K.cam.lookAt(0.8 * out, A.PY - 0.15 - 0.2 * out, A.PZ); K.cam.fov = 38 - 2 * kb3Sm(0, 1.6, t); K.cam.updateProjectionMatrix();
 }
+// Løgndetektoren i ekte 3D: avhørsrom med svingende lampe, gammel polygraf med papirrull som ruller under nåla, venstre del av kurven er tegnet, svarene står på papiret
+function kw3Lie(K) {
+  var g = new THREE.Group(); K.R.localClippingEnabled = true;
+  var wall = new THREE.Mesh(new THREE.PlaneGeometry(30, 14), new THREE.MeshStandardMaterial({ color: 0x1a2024, roughness: 0.9 })); wall.position.set(0, 7, -5); g.add(wall);
+  var mir = new THREE.Mesh(new THREE.PlaneGeometry(8, 3), new THREE.MeshStandardMaterial({ color: 0x0c1418, metalness: 1, roughness: 0.06, envMapIntensity: 1.2 })); mir.position.set(0.5, 5.4, -4.95); g.add(mir);
+  var mf = new THREE.MeshStandardMaterial({ color: 0x2a3034, metalness: 0.6, roughness: 0.4 }); [[0.5, 6.95, 8.3, 0.15], [0.5, 3.85, 8.3, 0.15]].forEach(function (q) { var b = new THREE.Mesh(new THREE.BoxGeometry(q[2], q[3], 0.15), mf); b.position.set(q[0], q[1], -4.9); g.add(b); }); [-3.55, 4.55].forEach(function (x) { var b = new THREE.Mesh(new THREE.BoxGeometry(0.15, 3.25, 0.15), mf); b.position.set(x, 5.4, -4.9); g.add(b); });
+  var wood = new THREE.MeshStandardMaterial({ color: 0x3a2414, roughness: 0.5, metalness: 0.05 });
+  var top = new THREE.Mesh(new THREE.BoxGeometry(11, 0.22, 4.6), wood); top.position.set(0, 1.9, 0.6); top.receiveShadow = true; g.add(top);
+  [[-5.1, -1.4], [5.1, -1.4], [-5.1, 2.6], [5.1, 2.6]].forEach(function (q) { var l = new THREE.Mesh(new THREE.BoxGeometry(0.2, 1.8, 0.2), wood); l.position.set(q[0], 0.9, q[1]); g.add(l); });
+  var cream = new THREE.MeshStandardMaterial({ color: 0x9aa890, roughness: 0.45, metalness: 0.35 }), chr = new THREE.MeshStandardMaterial({ color: 0xe8e8ee, metalness: 1, roughness: 0.15, envMapIntensity: 2 });
+  var body = new THREE.Mesh(new THREE.BoxGeometry(8.4, 0.95, 1.2), cream); body.position.set(-0.2, 2.49, -1.15); body.castShadow = true; g.add(body);
+  var trim = new THREE.Mesh(new THREE.BoxGeometry(8.5, 0.06, 1.25), chr); trim.position.set(-0.2, 2.97, -1.15); g.add(trim);
+  var dials = []; [-3.2, -1.9, 2.6].forEach(function (x, i) { var dT = kb3Tex(128, 128, function (c) { c.fillStyle = '#f4eed8'; c.beginPath(); c.arc(64, 64, 60, 0, 7); c.fill(); c.strokeStyle = '#222'; c.lineWidth = 3; for (var k = 0; k <= 10; k++) { var a = Math.PI * (0.8 + 1.4 * k / 10); c.beginPath(); c.moveTo(64 + 44 * Math.cos(a), 64 + 44 * Math.sin(a)); c.lineTo(64 + 54 * Math.cos(a), 64 + 54 * Math.sin(a)); c.stroke(); } c.fillStyle = '#b01020'; c.fillRect(92, 30, 16, 6); c.fillStyle = '#222'; c.font = 'bold 16px Arial'; c.textAlign = 'center'; c.fillText(['PULS', 'SVETTE', 'PUST'][i], 64, 100); });
+    var d = new THREE.Mesh(new THREE.CircleGeometry(0.34, 32), new THREE.MeshStandardMaterial({ map: dT, roughness: 0.3 })); d.position.set(x, 2.5, -0.54); g.add(d); var r = new THREE.Mesh(new THREE.TorusGeometry(0.35, 0.03, 8, 32), chr); r.position.copy(d.position); g.add(r);
+    var nd = new THREE.Mesh(new THREE.BoxGeometry(0.025, 0.28, 0.01), new THREE.MeshBasicMaterial({ color: 0x111111 })); nd.geometry.translate(0, 0.13, 0); nd.position.set(x, 2.5, -0.52); g.add(nd); dials.push(nd); });
+  var sirM = new THREE.MeshStandardMaterial({ color: 0x401010, emissive: 0xff2030, emissiveIntensity: 0.2, roughness: 0.2, transparent: true, opacity: 0.92 }), sir = new THREE.Mesh(new THREE.SphereGeometry(0.26, 20, 14, 0, Math.PI * 2, 0, Math.PI / 2), sirM); sir.position.set(3.4, 2.99, -1.15); g.add(sir); var sirL = new THREE.PointLight(0xff2030, 0, 6, 2); sirL.position.set(3.4, 3.4, -0.9); g.add(sirL);
+  // papiret
+  var PW = 7.6, PD = 2.4, PX = -0.6, PZ = 0.95, PY = 2.03;
+  var paper = new THREE.Mesh(new THREE.PlaneGeometry(PW, PD), new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.85 })); paper.rotation.x = -Math.PI / 2; paper.position.set(PX, PY, PZ); paper.receiveShadow = true; g.add(paper);
+  var lineM = new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false, clippingPlanes: [new THREE.Plane(new THREE.Vector3(-1, 0, 0), 0)] }), line = new THREE.Mesh(new THREE.PlaneGeometry(PW, PD), lineM); line.rotation.x = -Math.PI / 2; line.position.set(PX, PY + 0.004, PZ); g.add(line);
+  [PX - PW / 2 - 0.15, PX + PW / 2 + 0.15].forEach(function (x) { var dr = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.2, PD + 0.3, 24), chr); dr.rotation.x = Math.PI / 2; dr.position.set(x, PY - 0.05, PZ); g.add(dr); });
+  var arm = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.018, 1, 8), chr); g.add(arm); var tip = new THREE.Mesh(new THREE.SphereGeometry(0.045, 10, 8), new THREE.MeshBasicMaterial({ color: 0x101018 })); g.add(tip);
+  var piv = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.09, 0.2, 14), chr); piv.rotation.x = Math.PI / 2; g.add(piv);
+  // lampa
+  var lamp = new THREE.Group(); lamp.position.set(0.3, 8.6, 0.8); g.add(lamp); var cord = new THREE.Mesh(new THREE.CylinderGeometry(0.015, 0.015, 2.2, 6), new THREE.MeshBasicMaterial({ color: 0x050505 })); cord.position.y = 1.1; lamp.add(cord);
+  var shade = new THREE.Mesh(new THREE.ConeGeometry(0.8, 0.6, 32, 1, true), new THREE.MeshStandardMaterial({ color: 0x1e3a2a, metalness: 0.6, roughness: 0.35, side: THREE.DoubleSide })); shade.position.y = -0.3; lamp.add(shade);
+  var bulb = new THREE.Mesh(new THREE.SphereGeometry(0.16, 14, 10), new THREE.MeshBasicMaterial({ color: 0xfff4d0, toneMapped: false })); bulb.position.y = -0.55; lamp.add(bulb);
+  var key = new THREE.SpotLight(0xffeccc, 15, 16, 0.75, 0.55, 1.3); key.position.set(0, -0.5, 0); key.castShadow = true; key.shadow.mapSize.set(512, 512); lamp.add(key); key.target.position.set(0, -7, 0); lamp.add(key.target);
+  g.visible = false; K.sc.add(g); K.lie = { g: g, paper: paper, lineM: lineM, arm: arm, tip: tip, piv: piv, lamp: lamp, key: key, sirM: sirM, sirL: sirL, dials: dials, PW: PW, PD: PD, PX: PX, PZ: PZ, PY: PY, o: null, hit: -1 };
+}
+function kw3LieSet(o) {
+  var K = KW3; if (!K) { return; } if (!K.lie) { kw3Lie(K); } var A = K.lie, TW = Math.min(4096, o.tw), H = 400, sc = TW / o.tw;
+  var pc = document.createElement('canvas'); pc.width = TW; pc.height = H; var x = pc.getContext('2d'); x.fillStyle = '#f3eedd'; x.fillRect(0, 0, TW, H); x.strokeStyle = 'rgba(200,60,60,.16)'; x.lineWidth = 1; for (var gx = 0; gx < TW; gx += 40 * sc) { x.beginPath(); x.moveTo(gx, 120); x.lineTo(gx, H); x.stroke(); } for (var gy = 120; gy < H; gy += 28) { x.beginPath(); x.moveTo(0, gy); x.lineTo(TW, gy); x.stroke(); } x.fillStyle = 'rgba(0,0,0,.08)'; x.fillRect(0, 116, TW, 3);
+  x.textAlign = 'center'; x.textBaseline = 'middle'; o.seq.forEach(function (q, i) { var cx = (o.x0 + i * o.seg + o.seg / 2) * sc, mw = (o.seg - 24) * sc, f = 46; do { x.font = '800 ' + f + 'px ' + o.font; f -= 2; } while (x.measureText(q.x).width > mw && f > 33); x.fillStyle = '#1A1430'; if (x.measureText(q.x).width <= mw) { x.fillText(q.x, cx, 44); } else { var ws = q.x.split(' '), best = 1, bd = 1e9; for (var k2 = 1; k2 < ws.length; k2++) { var dd = Math.abs(x.measureText(ws.slice(0, k2).join(' ')).width - x.measureText(ws.slice(k2).join(' ')).width); if (dd < bd) { bd = dd; best = k2; } } var l1 = ws.slice(0, best).join(' '), l2 = ws.slice(best).join(' '), f2 = 34; do { x.font = '800 ' + f2 + 'px ' + o.font; f2 -= 2; } while (Math.max(x.measureText(l1).width, x.measureText(l2).width) > mw && f2 > 14); x.fillText(l1, cx, 26); x.fillText(l2, cx, 60); } x.font = '900 26px ' + o.font; x.fillStyle = q.truth ? '#1f9e85' : '#c8202f'; x.strokeStyle = x.fillStyle; x.lineWidth = 3; var tw2 = x.measureText(q.truth ? 'SANT' : 'LØGN').width + 24; x.strokeRect(cx - tw2 / 2, 76, tw2, 34); x.fillText(q.truth ? 'SANT' : 'LØGN', cx, 94); });
+  var lc = document.createElement('canvas'); lc.width = TW; lc.height = H; var y = lc.getContext('2d'); y.strokeStyle = '#1A1430'; y.lineWidth = 5; y.lineJoin = 'round'; y.beginPath(); o.pts.forEach(function (p, i) { var px = p[0] * sc, py = 120 + p[1] * (H - 130) / 300; if (i) { y.lineTo(px, py); } else { y.moveTo(px, py); } }); y.stroke();
+  function tx(c) { var t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding; t.anisotropy = 8; t.repeat.set(o.win / o.tw, 1); return t; }
+  if (A.paper.material.map) { A.paper.material.map.dispose(); } A.paper.material.map = tx(pc); A.paper.material.needsUpdate = true; if (A.lineM.map) { A.lineM.map.dispose(); } A.lineM.map = tx(lc); A.lineM.needsUpdate = true; A.o = o; A.hit = -1;
+}
+function kw3LieEv(ev) { var K = KW3; if (!K || !K.lie) { return; } if (ev === 'hit') { K.lie.hit = (performance.now() - K.t0) / 1000; } }
+function kw3LieFrame(t, dt) {
+  var K = KW3, A = K.lie; if (!A || !A.o) { return; } var o = A.o, pr = Math.max(0, Math.min(1, (t - o.t0) / o.dur)), scr = pr * o.L, off = scr / o.tw; A.paper.material.map.offset.x = off; A.lineM.map.offset.x = off;
+  var penF = o.pen / o.win, penX = A.PX - A.PW / 2 + A.PW * penF; A.lineM.clippingPlanes[0].constant = penX;
+  var sx = scr + o.pen, yy = 150, P = o.pts; for (var i = 1; i < P.length; i++) { if (P[i][0] >= sx) { var a = P[i - 1], b = P[i], f = (sx - a[0]) / Math.max(1, b[0] - a[0]); yy = a[1] + (b[1] - a[1]) * f; break; } }
+  var running = t > o.t0 && pr < 1 && A.hit < 0, jit = running ? (Math.random() - 0.5) * 0.02 : 0, tz = A.PZ - A.PD / 2 + (120 + yy * (400 - 130) / 300) / 400 * A.PD + jit, tipP = new THREE.Vector3(penX, A.PY + 0.03, tz), pivP = new THREE.Vector3(penX + 0.5, A.PY + 0.42, A.PZ - A.PD / 2 - 0.3);
+  A.tip.position.copy(tipP); A.piv.position.copy(pivP); var d = tipP.clone().sub(pivP), len = d.length(); A.arm.position.copy(pivP).addScaledVector(d, 0.5); A.arm.scale.set(1, len, 1); A.arm.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize());
+  var seg = Math.floor((t - o.t0) / o.per), cur = o.seq[seg], inSeg = (t - o.t0) / o.per - seg, lieNow = running && cur && !cur.truth && inSeg > 0.5, truNow = (cur && cur.truth && inSeg > 0.5) || pr >= 1;
+  var hh = A.hit >= 0 ? t - A.hit : -1;
+  A.sirM.emissive.setHex(truNow ? 0x30ff90 : 0xff2030); A.sirM.emissiveIntensity = lieNow ? 2.5 * (0.5 + 0.5 * Math.sin(t * 30)) : truNow ? 1.6 : 0.15; A.sirL.color.setHex(truNow ? 0x30ff90 : 0xff2030); A.sirL.intensity = lieNow ? 6 * (0.5 + 0.5 * Math.sin(t * 30)) : truNow ? 4 : 0;
+  A.dials.forEach(function (n, i) { var base = lieNow ? 0.9 : truNow ? -0.4 : 0, w2 = base + 0.12 * Math.sin(t * (5 + i * 3)) + (running ? (Math.random() - 0.5) * (lieNow ? 0.5 : 0.08) : 0); n.rotation.z += (-w2 - n.rotation.z) * Math.min(1, dt * 10); });
+  A.lamp.rotation.z = 0.05 * Math.sin(t * 1.1) + (hh >= 0 ? 0.08 * Math.sin(hh * 5) * Math.exp(-1.5 * hh) : 0); A.lamp.rotation.x = 0.03 * Math.sin(t * 0.8); A.key.intensity = lieNow && Math.random() < 0.2 ? 6 : 15;
+  var push = hh >= 0 ? kb3Sm(0, 0.6, hh) : 0, am = lieNow ? 0.02 : 0;
+  K.cam.position.set(-0.1 + 0.3 * Math.sin(t * 0.3) + 0.8 * push + (Math.random() - 0.5) * am, 7.7 - 0.3 * Math.min(1, t / 3) - 0.8 * push, 7.6 - 0.5 * Math.min(1, t / 3) - 1.4 * push); K.cam.lookAt(-0.1 + 0.7 * push, 2.0, 0.55); K.cam.fov = 44 - 4 * push; K.cam.updateProjectionMatrix();
+}
 function kw3Mode(m) {
   var K = KW3; if (!K) { return; } K.mode = m; var spy = m === 'spy', ko = m === 'ko';
   if (ko && !K.ring) { kw3Ring(K); } if (K.ring) { K.ring.visible = ko; }
-  var gvm = m === 'gavel', sab = m === 'sab', av = m === 'avis', scl = m === 'scale', tm = m === 'time'; var fn = m === 'fin', slm = m === 'slot', cat = m === 'cat', apr = m === 'apr'; if (apr && !K.apr) { kw3Apr(K); } if (K.apr) { K.apr.g.visible = apr; } if (cat && !K.cat) { kw3Cat(K); } if (K.cat) { K.cat.g.visible = cat; K.cat.pose = -1; } if (slm && !K.slot) { kw3Slot(K); } if (K.slot) { K.slot.g.visible = slm; if (slm) { kw3SlotReset(K); } } if (fn && !K.fin) { kw3Fin(K); } if (K.fin) { K.fin.g.visible = fn; if (fn) { K.fin.pd.forEach(function (d) { d.t0 = -9; }); } } if (tm && !K.tun) { kw3Tun(K); } if (K.tun) { K.tun.g.visible = tm; K.tun.off = 0; } K.sc.fog.density = tm ? 0.012 : 0.028; if (scl && !K.bal) { kw3Bal(K); } if (K.bal) { K.bal.visible = scl; if (scl) { kw3BalReset(K); } } if (av && !K.desk) { kw3Desk(K); } if (K.desk) { K.desk.visible = av; }
-  K.figs.forEach(function (f) { f.s.visible = f.sh.visible = !av && !scl && !slm; }); K.spots.forEach(function (sp) { sp.L.visible = sp.cone.visible = sp.pool.visible = !av && !tm && !fn && !cat && !apr; }); if (gvm && !K.auc) { kw3Auc(K); } if (K.auc) { K.auc.visible = gvm; }
+  var gvm = m === 'gavel', sab = m === 'sab', av = m === 'avis', scl = m === 'scale', tm = m === 'time'; var fn = m === 'fin', slm = m === 'slot', cat = m === 'cat', apr = m === 'apr', lie = m === 'lie'; if (lie && !K.lie) { kw3Lie(K); } if (K.lie) { K.lie.g.visible = lie; } if (apr && !K.apr) { kw3Apr(K); } if (K.apr) { K.apr.g.visible = apr; } if (cat && !K.cat) { kw3Cat(K); } if (K.cat) { K.cat.g.visible = cat; K.cat.pose = -1; } if (slm && !K.slot) { kw3Slot(K); } if (K.slot) { K.slot.g.visible = slm; if (slm) { kw3SlotReset(K); } } if (fn && !K.fin) { kw3Fin(K); } if (K.fin) { K.fin.g.visible = fn; if (fn) { K.fin.pd.forEach(function (d) { d.t0 = -9; }); } } if (tm && !K.tun) { kw3Tun(K); } if (K.tun) { K.tun.g.visible = tm; K.tun.off = 0; } K.sc.fog.density = tm ? 0.012 : 0.028; if (scl && !K.bal) { kw3Bal(K); } if (K.bal) { K.bal.visible = scl; if (scl) { kw3BalReset(K); } } if (av && !K.desk) { kw3Desk(K); } if (K.desk) { K.desk.visible = av; }
+  K.figs.forEach(function (f) { f.s.visible = f.sh.visible = !av && !scl && !slm; }); K.spots.forEach(function (sp) { sp.L.visible = sp.cone.visible = sp.pool.visible = !av && !tm && !fn && !cat && !apr && !lie; }); if (gvm && !K.auc) { kw3Auc(K); } if (K.auc) { K.auc.visible = gvm; }
   if (K.orb) { K.orb.g.visible = false; K.orb.tr.forEach(function (q) { q.visible = false; }); }
-  K.cu.visible = !spy && !gvm && !av && !tm && !fn && !cat && !apr; K.bulbs.visible = K.top.visible = !spy && !gvm && !sab && !av && !scl && !tm && !fn && !slm && !cat && !apr; if (K.floor) { K.floor.visible = K.edge.visible = !av && !tm; } K.wall.visible = spy; K.eg.visible = !spy && !ko && !sab && !av && !scl && !tm && !fn && !slm && !cat && !apr; K.eKey.intensity = spy || ko || sab || av || scl || slm || cat || apr ? 0 : 3; K.wash.visible = !av && !tm;
-  K.wash.color.setHex(spy ? 0x6a8a5a : ko ? 0x7a3aff : gvm ? 0xffb070 : sab ? 0x5a3aa0 : scl ? 0xffa060 : slm ? 0xc040ff : cat ? 0x6a4aff : apr ? 0xffa060 : 0xff3a5a); K.wash.intensity = spy ? 5 : ko ? 10 : gvm ? 6 : sab ? 5 : scl ? 7 : slm ? 9 : cat ? 4 : apr ? 3 : 14;
+  K.cu.visible = !spy && !gvm && !av && !tm && !fn && !cat && !apr && !lie; K.bulbs.visible = K.top.visible = !spy && !gvm && !sab && !av && !scl && !tm && !fn && !slm && !cat && !apr && !lie; if (K.floor) { K.floor.visible = K.edge.visible = !av && !tm; } K.wall.visible = spy; K.eg.visible = !spy && !ko && !sab && !av && !scl && !tm && !fn && !slm && !cat && !apr && !lie; K.eKey.intensity = spy || ko || sab || av || scl || slm || cat || apr || lie ? 0 : 3; K.wash.visible = !av && !tm;
+  K.wash.color.setHex(spy ? 0x6a8a5a : ko ? 0x7a3aff : gvm ? 0xffb070 : sab ? 0x5a3aa0 : scl ? 0xffa060 : slm ? 0xc040ff : cat ? 0x6a4aff : apr ? 0xffa060 : lie ? 0x40a0a0 : 0xff3a5a); K.wash.intensity = spy ? 5 : ko ? 10 : gvm ? 6 : sab ? 5 : scl ? 7 : slm ? 9 : cat ? 4 : apr ? 3 : lie ? 2 : 14;
   K.spots.forEach(function (sp, j) { var c = spy ? 0xb8f08a : sab ? (j ? 0x8ab8ff : 0xff6a6a) : 0xfff2dc; sp.L.color.setHex(c); sp.cone.material.color.setHex(spy || sab ? c : 0xffffff); sp.pool.material.color.setHex(spy || sab ? c : 0xffffff); });
 }
 function kw3CrownOn(i) { var K = KW3; if (!K) { return; } K.crown.visible = true; K.crownFrom = i; K.crownTo = i; K.crownT = -1; }
@@ -14386,7 +14455,7 @@ function kw3Frame(t, dt) {
   // konfetti
   if (K.conf.visible) { var m = new THREE.Matrix4(), q = new THREE.Quaternion(), e3 = new THREE.Euler(), pp = new THREE.Vector3(), s1 = new THREE.Vector3(1, 1, 1);
     K.cD.forEach(function (d, i) { d.y -= d.vy * dt; if (d.y < 0) { d.y = 9 + Math.random() * 3; } d.r += d.vr * dt; e3.set(d.r, d.r * 0.7, 0); q.setFromEuler(e3); pp.set(d.x + Math.sin(t * 2 + d.sw) * 0.4, d.y, d.z); m.compose(pp, q, s1); K.conf.setMatrixAt(i, m); }); K.conf.instanceMatrix.needsUpdate = true; }
-  if (K.mode === 'slot') { kw3SlotFrame(t, dt); } if (K.mode === 'cat') { kw3CatFrame(t, dt); } if (K.mode === 'apr') { kw3AprFrame(t, dt); }
+  if (K.mode === 'slot') { kw3SlotFrame(t, dt); } if (K.mode === 'cat') { kw3CatFrame(t, dt); } if (K.mode === 'apr') { kw3AprFrame(t, dt); } if (K.mode === 'lie') { kw3LieFrame(t, dt); }
   kw3AtmFrame(t, dt);
   kw3FxFrame(t, dt);
   kw3HeroFrame(t, dt);
@@ -14398,7 +14467,7 @@ function kw3Start(w) {
   (function loop() { if (!K.live) { return; } var now = performance.now(), raw = now - last, dt = Math.min(0.05, raw / 1000); last = now; if (now - K.t0 > 600) { K.ft = K.ft ? K.ft * 0.92 + raw * 0.08 : raw; if (K.ft > 34 && !K.lowQ) { K.lowQ = 1; } } kw3Frame((now - K.t0) / 1000, dt); requestAnimationFrame(loop); })();
 }
 function kw3Stop() { if (KW3) { KW3.live = false; if (KW3.cv.parentNode) { KW3.cv.remove(); } } }
-window.kw3Warm = kw3Warm; window.kw3Ko = kw3Ko; window.kw3SlotEv = kw3SlotEv; window.kw3CatShirt = kw3CatShirt; window.kw3CatEv = kw3CatEv; window.kw3AprArt = kw3AprArt; window.kw3AprTag = kw3AprTag; window.kw3AprEv = kw3AprEv; window.kw3Hero = kw3Hero; window.kw3WarmModes = kw3WarmModes; window.kw3AwShow = kw3AwShow; window.kw3Scale = kw3Scale; window.kw3ScaleAdd = kw3ScaleAdd; window.kw3ScaleEnd = kw3ScaleEnd; window.kw3PanPos = kw3PanPos; window.kw3Avis = kw3Avis; window.kw3AvisStamp = kw3AvisStamp; window.kw3Orb = kw3Orb; window.kw3Get = function () { return KW3; }; window.kw3Frame = kw3Frame;
+window.kw3Warm = kw3Warm; window.kw3Ko = kw3Ko; window.kw3SlotEv = kw3SlotEv; window.kw3CatShirt = kw3CatShirt; window.kw3CatEv = kw3CatEv; window.kw3AprArt = kw3AprArt; window.kw3AprTag = kw3AprTag; window.kw3AprEv = kw3AprEv; window.kw3LieSet = kw3LieSet; window.kw3LieEv = kw3LieEv; window.kw3Hero = kw3Hero; window.kw3WarmModes = kw3WarmModes; window.kw3AwShow = kw3AwShow; window.kw3Scale = kw3Scale; window.kw3ScaleAdd = kw3ScaleAdd; window.kw3ScaleEnd = kw3ScaleEnd; window.kw3PanPos = kw3PanPos; window.kw3Avis = kw3Avis; window.kw3AvisStamp = kw3AvisStamp; window.kw3Orb = kw3Orb; window.kw3Get = function () { return KW3; }; window.kw3Frame = kw3Frame;
 
 function wipe(label, sub, icon) { return cineWrap(wipe0(label, sub, icon)); }
 function wipe0(label, sub, icon) { var nwp = newWipe(label, sub, icon); if (nwp) { return nwp; } if (vcRandomOk(label)) { return vibeCheck({ random: true }).then(function () { return wipe(label, sub, icon); }); } if (label && icon !== false && !H.konWiped && H.phase !== 'lobby' && Math.random() < 0.16 && !/^(Duell!|Pallen|Poengtavla)$/.test(label)) { H.konWiped = 1; later(60000, function () { H.konWiped = 0; }); return konWipe(label, sub); }  if (label && H.game === 'dilem' && /^(Dilemma \d|Siste dilemma)/.test(label)) { return dmWipe(label, sub); } if (label && H.game === 'tid' && /^Kort \d/.test(label)) { return calWipe(label, sub); } if (label && H.game === 'bloff' && /^Kule \d/.test(label)) { return ballWipe(label, sub); } if (label && H.game === 'auk' && /^Skatt nr/.test(label)) { return aukWipe(label, sub); } if (label && H.game === 'hvem' && /^Spørsmål \d/.test(label)) { return spotWipe(label, sub); } if (label === 'Duell!') { return vsWipe(label, sub); } if (label && H.game === 'staf' && /^Stafett \d/.test(label)) { return batonWipe(label, sub); } if (label && H.game === 'skrev' && /^Runde \d/.test(label)) { return envWipe(label, sub); } if (label && H.game === 'quiz' && /^Spørsmål \d/.test(label)) { return flipWipe(label, sub); } if (label && H.game === 'spion' && /^Runde \d/.test(label)) { return spyWipe(label, sub); } if (label && H.game === 'est' && /^(Tall \d|Siste tall)/.test(label)) { return gaugeWipe(label.replace('!', ''), sub); } if (label && kinoOk() && (/^Siste kule/.test(label) || sub === 'Siste spørsmål')) { return kinoFinale(label, sub); } if (label && (/^Siste kule/.test(label) || sub === 'Siste spørsmål')) { return curtain(label.replace('!', ''), sub).then(function () { later(300, curtainOpen); return wait(500); }); } if (label && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) { return slashWipe(label, sub); } var w = $('wipe'); w.querySelector('b').textContent = label || ''; w.querySelector('small').textContent = sub || ''; w.querySelector('.wic').innerHTML = label && icon !== false ? (GICON[H.game] || '') : ''; w.classList.remove('go', 'lab'); void w.offsetWidth; w.classList.add('go'); if (label) { w.classList.add('lab'); } SFX.play('whoosh'); if (label) { setTimeout(function () { SFX.play('sting'); }, T(300)); } return wait(label ? 1150 : 470); }
@@ -17504,6 +17573,11 @@ html.lett .kq.k3 .kqvig::after{display:none}
 .kqap.k3 .kqapwall,.kqap.k3 .kqapfloor,.kqap.k3 .kqapcone,.kqap.k3 .kqapdust,.kqap.k3 .kqapframe,.kqap.k3 .kqaplamp,.kqap.k3 .kqapplate,.kqap.k3 .kqaprope,.kqap.k3 .kqappost,.kqap.k3 .kqaplens,.kqap.k3 .kqaptag{display:none}
 .kqap.k3 .kqaptx{top:auto;bottom:34px}
 .kqap.k3 .kqaptx::before{content:'';position:absolute;left:22%;right:22%;top:-40px;bottom:-30px;z-index:-1;background:radial-gradient(ellipse 50% 60% at 50% 55%,rgba(10,4,6,.75),transparent 75%)}
+
+/* Løgndetektoren i ekte 3D */
+.kqli.k3 .kqliwall,.kqli.k3 .kqlilamp,.kqli.k3 .kqlibez,.kqli.k3 .kqlibox,.kqli.k3 .kqlipen,.kqli.k3 .kqlisiren{display:none}
+.kqli.k3 .kqlihd{text-shadow:0 3px 14px rgba(0,0,0,.8)}
+.kqli.k3 .kqlibig::before{content:'';position:absolute;left:-40px;right:-40px;top:-30px;bottom:-30px;z-index:-1;background:radial-gradient(ellipse 50% 60% at 50% 55%,rgba(6,8,10,.8),transparent 75%)}
 </style>
 <script id="kinoMob">
 // Mobilreaksjoner (kino_patch.py): egen global funksjon så telefonene kan bruke den uansett hvordan hovedskriptet kjører
