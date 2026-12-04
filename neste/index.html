@@ -6999,7 +6999,7 @@ figSVG = function (i, mood, c) {
 i = ((i || 0) % 8 + 8) % 8; c = c || '#3DD9C1'; mood = mood || 'idle'; var L = lookOf(c);
 var bu = FIG3.body(i, c, L), al = FIG3.arm(i, c, -1, L), ar = FIG3.arm(i, c, 1, L), hs = headSVG(i, mood, L, c); if (!bu || !hs) { return oldFig(i, mood, c); }
 var AB = FIG3.AB;
-return '<svg viewBox="0 0 100 140" aria-hidden="true"><ellipse class="shad" cx="50" cy="136" rx="25" ry="4" fill="#000" opacity=".3"/><g class="fb">' + img(bu, [4, 96, 60, 140]) +
+return '<svg viewBox="0 0 100 140" aria-hidden="true"><ellipse class="shad" cx="50" cy="136" rx="25" ry="4" fill="#000" opacity=".3"/><g class="fb">' + img(bu, [4, 96, 60, 140]) + '<g class="fao"><ellipse cx="50" cy="82.8" rx="18" ry="6" fill="#1a0f22" opacity="0.1"/><ellipse cx="50" cy="82.4" rx="14" ry="4.6" fill="#1a0f22" opacity="0.13"/><ellipse cx="50" cy="82.0" rx="10" ry="3.2" fill="#1a0f22" opacity="0.17"/></g>' /* FIGUR-AO */ +
 '<g class="arm l">' + img(al, AB.l) + '</g><g class="arm r">' + img(ar, AB.r) + '</g>' +
 '<g class="hd">' + hs + '</g></g></svg>';
 };
