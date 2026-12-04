@@ -12948,12 +12948,13 @@ async function kinoSlots() {
   var lev = kqE(w, 'kqsllev'); kqE(lev, 'kqslknob');
   var tx = kqE(w, 'kqsltx'); var b = kqE(tx, 'kqslb'); kqLetters(b, 'Elgen blander!', 0, 0.04); kqE(tx, 'kqsls', 'Tegning + slagord = t-skjorte');
   kqE(w, 'kqvig'); kqE(w, 'kqbar t'); kqE(w, 'kqbar b');
+  var W3 = null; try { W3 = typeof kw3Ready === 'function' ? kw3Ready([], [], 'slot') : null; } catch (e) { W3 = null; } if (W3) { w.classList.add('k3'); w.insertBefore(W3.cv, w.firstChild); kw3Start(); }
   void w.offsetWidth; w.classList.add('go'); try { SFX.play('rattle'); } catch (e) {}
-  later(150, function () { lev.classList.add('pull'); try { SFX.play('clunk'); } catch (e) {} });
-  later(350, function () { strips.forEach(function (s) { s.classList.add('spin'); }); }); later(800, function () { lev.classList.remove('pull'); });
-  strips.forEach(function (s, n) { later(1100 + n * 380, function () { if (!w.isConnected) { return; } s.classList.remove('spin'); s.classList.add('stop'); s.parentNode.classList.add('won'); try { SFX.play('thud'); SFX.play('tick'); } catch (e) {} }); });
-  later(2050, function () { if (!w.isConnected) { return; } w.classList.add('tit'); kqCue('jackpot'); try { SFX.play('coin'); SFX.play('ding'); SFX.play('sting'); } catch (e) {} if (typeof twHit === 'function') { twHit(w, 640, 330, ['#FFD166', '#FF8FA3', '#F6F1E7']); } shake(w, 9); });
-  try { await wait(3700); w.classList.add('out'); await wait(380); } finally { setTimeout(function () { if (w.parentNode) { w.remove(); } }, 600); }
+  later(150, function () { lev.classList.add('pull'); if (W3) { kw3SlotEv('pull'); } try { SFX.play('clunk'); } catch (e) {} });
+  later(350, function () { strips.forEach(function (s) { s.classList.add('spin'); }); if (W3) { kw3SlotEv('spin'); } }); later(800, function () { lev.classList.remove('pull'); });
+  strips.forEach(function (s, n) { later(1100 + n * 380, function () { if (!w.isConnected) { return; } s.classList.remove('spin'); s.classList.add('stop'); s.parentNode.classList.add('won'); if (W3) { kw3SlotEv('stop', n); } try { SFX.play('thud'); SFX.play('tick'); } catch (e) {} }); });
+  later(2050, function () { if (!w.isConnected) { return; } w.classList.add('tit'); kqCue('jackpot'); if (W3) { kw3Ko('hit'); } try { SFX.play('coin'); SFX.play('ding'); SFX.play('sting'); } catch (e) {} if (typeof twHit === 'function') { twHit(w, 640, 330, ['#FFD166', '#FF8FA3', '#F6F1E7']); } shake(w, 9); });
+  try { await wait(W3 ? 4300 : 3700); w.classList.add('out'); await wait(380); } finally { if (W3) { kw3Stop(); } setTimeout(function () { if (w.parentNode) { w.remove(); } }, 600); }
 }
 window.kinoSlots = kinoSlots;
 
@@ -13780,7 +13781,7 @@ function kw3Ready(shown, wins, mode) {
     var sh = new THREE.Mesh(new THREE.CircleGeometry(0.75, 24), new THREE.MeshBasicMaterial({ color: 0, transparent: true, opacity: 0.3, depthWrite: false })); sh.rotation.x = -Math.PI / 2; sh.scale.set(1, 0.4, 1); sh.position.set(s.position.x, 0.03, 0.8); K.sc.add(sh);
     K.figs.push({ s: s, sh: sh, p: p, x: s.position.x, lift: 0, win: false });
   });
-  kw3Mode(mode || 'win'); K.runT = -1; K.koDash = K.koHit = K.koFire = -1; K.awI = -1; K.awT = -1; K.heroI = -1; if (K.hg) { K.hg.g.visible = false; }
+  kw3Mode(mode || 'win'); K.runT = -1; K.koDash = K.koHit = K.koFire = -1; K.awI = -1; K.awT = -1; K.heroI = -1; if (K.hg) { K.hg.g.visible = false; } if (K.fx) { K.fx.t0 = -9; K.fx.pend = 0; K.fx.g.visible = false; }
   if (mode === 'ko' && K.figs.length > 1) { K.figs[0].x = -2.6; K.figs[1].x = 2.4; K.figs[1].flip = -1; K.figs[1].s.material.side = THREE.DoubleSide; }
   if (mode === 'gavel' && K.figs.length) { K.figs[0].x = -0.4; }
   if (mode === 'sab' && K.figs.length > 1) { K.figs[0].x = -3.6; K.figs[1].x = 3.6; K.figs[1].flip = -1; K.figs[1].s.material.side = THREE.DoubleSide; }
@@ -13957,18 +13958,18 @@ function kw3Fin(K) {
 // Forvarming: bygger og tegner hver 3D-modus én gang i bakgrunnen (i lobbyen), så shadere og teksturer er klare og første avspilling ikke hakker
 function kw3WarmModes(done) {
   var K = KW3; if (!K || K.busy || K.live || K.modesWarm) { return false; }
-  K.modesWarm = 1; var ms = ['win', 'lead', 'spy', 'ko', 'gavel', 'sab', 'avis', 'scale', 'time', 'fin', 'aw', 'win'], i = 0, ric = window.requestIdleCallback || function (f) { return setTimeout(f, 120); };
+  K.modesWarm = 1; var ms = ['win', 'lead', 'spy', 'ko', 'gavel', 'sab', 'avis', 'scale', 'time', 'fin', 'slot', 'aw', 'win'], i = 0, ric = window.requestIdleCallback || function (f) { return setTimeout(f, 120); };
   var tk = Object.keys(K.tex)[0], tmp = tk ? new THREE.Sprite(new THREE.SpriteMaterial({ map: K.tex[tk], transparent: true, alphaTest: 0.04 })) : null; if (tmp) { tmp.position.set(0, 0, 0.8); tmp.scale.set(2, 3.3, 1); K.sc.add(tmp); }
   function step() {
     if (K.live) { setTimeout(function () { ric(step, { timeout: 2000 }); }, 1500); return; }
     var m = ms[i++]; if (!m) { if (tmp) { K.sc.remove(tmp); tmp.material.dispose(); } K.modesWarm = 2; if (done) { done(); } return; }
     try {
-      kw3Mode(m); if (m === 'sab') { kw3Orb(K, '💥'); K.orb.g.visible = true; K.orb.g.children[0].visible = K.orb.em.visible = true; K.orb.tr.forEach(function (q) { q.visible = true; }); }
+      kw3Mode(m); if (m === 'ko') { if (!K.fx) { kw3Fx(K); } K.fx.g.visible = true; } if (m === 'sab') { kw3Orb(K, '💥'); K.orb.g.visible = true; K.orb.g.children[0].visible = K.orb.em.visible = true; K.orb.tr.forEach(function (q) { q.visible = true; }); }
       if (m === 'avis') { kw3Paper(K, { date: '', kick: '', head: 'Elgfest', fs: 44, cap: '', ims: [] }); }
       if (K.mode !== 'win' || i === 1) { K.conf.visible = true; K.crown.visible = true; }
       K.cam.position.set(0, 4, 16); K.cam.lookAt(0, 3, 0); K.cam.fov = 38; K.cam.updateProjectionMatrix();
       K.R.compile(K.sc, K.cam); K.R.render(K.sc, K.cam);
-      if (K.orb) { K.orb.g.visible = false; K.orb.tr.forEach(function (q) { q.visible = false; }); } K.conf.visible = false; K.crown.visible = false;
+      if (K.orb) { K.orb.g.visible = false; K.orb.tr.forEach(function (q) { q.visible = false; }); } K.conf.visible = false; K.crown.visible = false; if (K.fx) { K.fx.g.visible = false; }
     } catch (e) {}
     setTimeout(function () { ric(step, { timeout: 2000 }); }, 250);
   }
@@ -14006,10 +14007,10 @@ function kw3HeroFrame(t, dt) {
 // Atmosfære i alle scenene: røykslør i flere lag, bakkedis og svevende lysstøv (ikke på pulten og i tunnelen)
 function kw3Atm(K) {
   var g = new THREE.Group(), seed = 7; function rnd() { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }
-  var sT = kb3Tex(512, 256, function (x, w, hh) { x.clearRect(0, 0, w, hh); for (var i = 0; i < 90; i++) { var cx = rnd() * w, cy = hh * (0.25 + rnd() * 0.5), r = 30 + rnd() * 90, gr = x.createRadialGradient(cx, cy, 0, cx, cy, r); gr.addColorStop(0, 'rgba(255,255,255,' + (0.05 + rnd() * 0.08).toFixed(3) + ')'); gr.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = gr; x.fillRect(cx - r, cy - r, r * 2, r * 2); [-w, w].forEach(function (o) { var g2 = x.createRadialGradient(cx + o, cy, 0, cx + o, cy, r); g2.addColorStop(0, 'rgba(255,255,255,.06)'); g2.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = g2; x.fillRect(cx + o - r, cy - r, r * 2, r * 2); }); } });
+  var sT = kb3Tex(512, 256, function (x, w, hh) { x.clearRect(0, 0, w, hh); for (var i = 0; i < 46; i++) { var cx = rnd() * w, cy = hh * (0.3 + rnd() * 0.4), r = 26 + rnd() * 70, gr = x.createRadialGradient(cx, cy, 0, cx, cy, r); gr.addColorStop(0, 'rgba(255,255,255,' + (0.05 + rnd() * 0.08).toFixed(3) + ')'); gr.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = gr; x.fillRect(cx - r, cy - r, r * 2, r * 2); [-w, w].forEach(function (o) { var g2 = x.createRadialGradient(cx + o, cy, 0, cx + o, cy, r); g2.addColorStop(0, 'rgba(255,255,255,.06)'); g2.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = g2; x.fillRect(cx + o - r, cy - r, r * 2, r * 2); }); } });
   sT.wrapS = THREE.RepeatWrapping;
-  var lay = [[-3.2, 5.5, 34, 12, 0.55], [0.2, 3.2, 30, 8, 0.4], [3.6, 1.6, 28, 5, 0.3]].map(function (q, i) { var t2 = sT.clone(); t2.needsUpdate = true; t2.wrapS = THREE.RepeatWrapping; t2.repeat.set(1.4 + i * 0.3, 1); var m = new THREE.Mesh(new THREE.PlaneGeometry(q[2], q[3]), new THREE.MeshBasicMaterial({ map: t2, transparent: true, opacity: q[4], depthWrite: false, blending: THREE.AdditiveBlending, color: 0xffd8c0, fog: false })); m.position.set(0, q[1], q[0]); m.userData.sp = 0.006 + i * 0.004; m.userData.o = q[4]; g.add(m); return m; });
-  var gf = new THREE.Mesh(new THREE.PlaneGeometry(40, 14), new THREE.MeshBasicMaterial({ map: sT, transparent: true, opacity: 0.35, depthWrite: false, blending: THREE.AdditiveBlending, color: 0xe8d0ff, fog: false })); gf.rotation.x = -Math.PI / 2; gf.position.set(0, 0.25, 1); g.add(gf);
+  var lay = [[-3.2, 5.5, 34, 12, 0.24], [0.2, 3.2, 30, 8, 0.17], [3.6, 1.6, 28, 5, 0.12]].map(function (q, i) { var t2 = sT.clone(); t2.needsUpdate = true; t2.wrapS = THREE.RepeatWrapping; t2.repeat.set(1.4 + i * 0.3, 1); var m = new THREE.Mesh(new THREE.PlaneGeometry(q[2], q[3]), new THREE.MeshBasicMaterial({ map: t2, transparent: true, opacity: q[4], depthWrite: false, blending: THREE.AdditiveBlending, color: 0xffd8c0, fog: false })); m.position.set(0, q[1], q[0]); m.userData.sp = 0.006 + i * 0.004; m.userData.o = q[4]; g.add(m); return m; });
+  var gf = new THREE.Mesh(new THREE.PlaneGeometry(40, 14), new THREE.MeshBasicMaterial({ map: sT, transparent: true, opacity: 0.16, depthWrite: false, blending: THREE.AdditiveBlending, color: 0xe8d0ff, fog: false })); gf.rotation.x = -Math.PI / 2; gf.position.set(0, 0.25, 1); g.add(gf);
   var dT = kb3Tex(32, 32, function (x) { var gr = x.createRadialGradient(16, 16, 0, 16, 16, 16); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = gr; x.fillRect(0, 0, 32, 32); });
   var DN = 420, dg = new THREE.BufferGeometry(), da = new Float32Array(DN * 3); for (var k = 0; k < DN; k++) { da[k * 3] = (rnd() - 0.5) * 26; da[k * 3 + 1] = rnd() * 10; da[k * 3 + 2] = -4 + rnd() * 10; } dg.setAttribute('position', new THREE.BufferAttribute(da, 3));
   var dust = new THREE.Points(dg, new THREE.PointsMaterial({ map: dT, size: 0.07, transparent: true, opacity: 0.55, depthWrite: false, blending: THREE.AdditiveBlending, color: 0xfff0d8, toneMapped: false })); dust.frustumCulled = false; g.add(dust);
@@ -14020,19 +14021,105 @@ function kw3AtmFrame(t, dt) {
   var tint = K.wash && K.wash.visible ? K.wash.color : null; A.lay.forEach(function (m, i) { m.material.map.offset.x = t * m.userData.sp * (i % 2 ? -1 : 1); m.material.opacity = m.userData.o * (0.85 + 0.15 * Math.sin(t * 0.4 + i)); if (tint) { m.material.color.setRGB(1, 0.86, 0.76).lerp(tint, 0.35); } });
   A.gf.material.map.offset.x = t * 0.01; var da = A.dust.geometry.attributes.position.array; for (var k = 0; k < da.length; k += 3) { da[k] += Math.sin(t * 0.3 + k) * dt * 0.08; da[k + 1] += dt * (0.05 + (k % 5) * 0.02); if (da[k + 1] > 10) { da[k + 1] = 0; } } A.dust.geometry.attributes.position.needsUpdate = true;
 }
+// Treff-effekt (Djevelelg-nivå): anamorf lysstripe, stjerneglød, sjokkring og gnister der slaget treffer
+function kw3Fx(K) {
+  var g = new THREE.Group(), seed = 11; function rnd() { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }
+  var sT = kb3Tex(256, 32, function (x, w, hh) { var gr = x.createLinearGradient(0, 0, w, 0); gr.addColorStop(0, 'rgba(255,255,255,0)'); gr.addColorStop(0.5, 'rgba(255,255,255,1)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = gr; x.fillRect(0, 0, w, hh); x.globalCompositeOperation = 'destination-in'; var g2 = x.createLinearGradient(0, 0, 0, hh); g2.addColorStop(0, 'rgba(0,0,0,0)'); g2.addColorStop(0.5, 'rgba(0,0,0,1)'); g2.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = g2; x.fillRect(0, 0, w, hh); });
+  var gT = kb3Tex(128, 128, function (x) { var gr = x.createRadialGradient(64, 64, 0, 64, 64, 64); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(0.2, 'rgba(255,255,255,.55)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = gr; x.fillRect(0, 0, 128, 128); });
+  var rT = kb3Tex(128, 128, function (x) { var gr = x.createRadialGradient(64, 64, 40, 64, 64, 63); gr.addColorStop(0, 'rgba(255,255,255,0)'); gr.addColorStop(0.75, 'rgba(255,255,255,.9)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = gr; x.fillRect(0, 0, 128, 128); });
+  function pl(tx, c) { var m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: tx, transparent: true, depthWrite: false, depthTest: false, blending: THREE.AdditiveBlending, color: c, fog: false, toneMapped: false })); m.renderOrder = 20; g.add(m); return m; }
+  var st = pl(sT, 0xbfe0ff), st2 = pl(sT, 0xffffff), gl = pl(gT, 0xffffff), ring = pl(rT, 0xffe0b0);
+  var N = 70, pg = new THREE.BufferGeometry(), pa = new Float32Array(N * 3), vel = []; for (var k = 0; k < N; k++) { var a = rnd() * Math.PI * 2, e = (rnd() - 0.3) * 1.4, sp = 3 + rnd() * 6; vel.push([Math.cos(a) * sp, Math.sin(e) * sp + 2, Math.sin(a) * sp * 0.6]); } pg.setAttribute('position', new THREE.BufferAttribute(pa, 3));
+  var sp2 = new THREE.Points(pg, new THREE.PointsMaterial({ map: gT, size: 0.24, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, color: 0xffd890, toneMapped: false, fog: false })); sp2.frustumCulled = false; sp2.renderOrder = 21; g.add(sp2);
+  g.visible = false; K.sc.add(g); K.fx = { g: g, st: st, st2: st2, gl: gl, ring: ring, sp: sp2, vel: vel, t0: -9, pos: new THREE.Vector3(), pend: 0 };
+}
+function kw3FxFrame(t, dt) {
+  var K = KW3; if (!K || !K.fx) { return; } var F = K.fx;
+  if (F.pend) { F.pend = 0; var m = K.mode, P = null; if (m === 'ko' && K.figs[1]) { P = K.figs[1].s.position.clone(); P.x -= 0.5; P.y += 1.7; } else if (m === 'sab' && K.figs[1]) { P = K.figs[1].s.position.clone(); P.x -= 0.3; P.y += 1.5; } else if (m === 'slot' && K.slot) { P = new THREE.Vector3(0, 3.35, K.slot.Z + 1.4); } else if (m === 'gavel' && K.gvL) { P = new THREE.Vector3(); K.gvL.getWorldPosition(P); P.y -= 0.65; }
+    if (P) { F.pos.copy(P); F.t0 = t; var pa = F.sp.geometry.attributes.position.array; for (var k = 0; k < pa.length; k += 3) { pa[k] = P.x; pa[k + 1] = P.y; pa[k + 2] = P.z; } } }
+  var u = t - F.t0; F.g.visible = u >= 0 && u < 1.1; if (!F.g.visible) { return; }
+  var q = K.cam.quaternion, fl = Math.exp(-5 * u), hot = K.mode === 'slot' ? 0xffd890 : K.mode === 'sab' ? 0xff9a7a : K.mode === 'gavel' ? 0xffe0a0 : 0xbfe0ff;
+  [F.st, F.st2, F.gl, F.ring].forEach(function (m) { m.position.copy(F.pos); m.quaternion.copy(q); });
+  F.st.material.color.setHex(hot); var ks = K.mode === 'gavel' ? 0.6 : 1; F.st.scale.set(14 * ks * (0.6 + 0.4 * kb3Sm(0, 0.12, u)), 0.34, 1); F.st.material.opacity = fl;
+  F.st2.scale.set(6, 0.09, 1); F.st2.material.opacity = fl; F.gl.scale.setScalar(3.2 * ks * (0.7 + 0.5 * fl)); F.gl.material.opacity = Math.min(1, fl * 1.3);
+  var rr = kb3Sm(0, 0.55, u); F.ring.scale.setScalar(0.4 + 5.2 * rr); F.ring.material.opacity = 0.7 * (1 - rr) * (1 - rr);
+  var pa = F.sp.geometry.attributes.position.array; for (var k = 0, j = 0; k < pa.length; k += 3, j++) { var v = F.vel[j]; pa[k] += v[0] * dt; pa[k + 1] += v[1] * dt; pa[k + 2] += v[2] * dt; v[1] -= 9 * dt * (u < 0.02 ? 0 : 1); } F.sp.geometry.attributes.position.needsUpdate = true; F.sp.material.opacity = Math.max(0, 1 - u / 1.0);
+  if (u < 0.02) { F.vel.forEach(function (v, j) { var a = j * 2.39996, sp = 3 + (j * 37 % 60) / 10; v[0] = Math.cos(a) * sp; v[1] = Math.sin(j * 1.7) * sp * 0.7 + 2.5; v[2] = Math.sin(a) * sp * 0.5; }); }
+}
+// Elg-O-Mat i ekte 3D: lakkert automat med krom, lysende skilt med løpelys, tre hjul som spinner og stopper ett og ett, spak, og gullmynter som fosser ut ved JACKPOT
+function kw3Slot(K) {
+  var g = new THREE.Group(), Z = 0.6;
+  var red = new THREE.MeshStandardMaterial({ color: 0xb3142c, metalness: 0.45, roughness: 0.28, envMapIntensity: 1.6 }), chr = new THREE.MeshStandardMaterial({ color: 0xf2f2f6, metalness: 1, roughness: 0.12, envMapIntensity: 2.6 }), gold = new THREE.MeshStandardMaterial({ color: 0xffc94a, metalness: 0.95, roughness: 0.2, envMapIntensity: 2.4, emissive: 0x2a1600 }), blk = new THREE.MeshStandardMaterial({ color: 0x120a14, roughness: 0.6, metalness: 0.2 });
+  function bx(w, h, d, m, x, y, z) { var o = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); o.position.set(x, y, z); g.add(o); return o; }
+  bx(5.0, 0.9, 2.4, blk, 0, 0.45, Z); bx(5.2, 0.12, 2.6, chr, 0, 0.92, Z);
+  bx(4.6, 4.0, 2.0, red, 0, 2.98, Z); bx(4.8, 0.14, 2.2, chr, 0, 5.02, Z);
+  [-2.36, 2.36].forEach(function (x) { bx(0.12, 4.0, 2.1, chr, x, 2.98, Z); });
+  bx(3.9, 1.85, 0.3, blk, 0, 3.35, Z + 0.92);
+  [[0, 4.33, 4.1, 0.12], [0, 2.37, 4.1, 0.12]].forEach(function (q) { bx(q[2], q[3], 0.22, chr, q[0], q[1], Z + 1.08); }); [-2.0, 2.0].forEach(function (x) { bx(0.12, 2.08, 0.22, chr, x, 3.35, Z + 1.08); });
+  // hjulene
+  var icons = ['🎨', '🦌', '🍺', '⭐', '✍️', '🎄', '👕', '💥'], fin = ['🎨', '✍️', '👕'], reels = [];
+  for (var r = 0; r < 3; r++) {
+    var tx = kb3Tex(2048, 256, function (x, w, hh) { var gr = x.createLinearGradient(0, 0, 0, hh); gr.addColorStop(0, '#b8ae9c'); gr.addColorStop(0.5, '#f4eee2'); gr.addColorStop(1, '#b8ae9c'); x.fillStyle = gr; x.fillRect(0, 0, w, hh); x.textAlign = 'center'; x.textBaseline = 'middle'; x.font = '178px serif';
+      for (var c = 0; c < 8; c++) { var ic = c === 0 ? fin[r] : icons[(c * 3 + r * 5) % 8]; x.save(); x.translate(c * 256 + 128, 128); x.rotate(Math.PI / 2); x.fillText(ic, 0, 8); x.restore(); x.fillStyle = 'rgba(0,0,0,.18)'; x.fillRect(c * 256, 0, 4, hh); x.fillStyle = gr; } });
+    var rg = new THREE.Group(); rg.position.set(-1.27 + r * 1.27, 3.35, Z + 0.05); g.add(rg);
+    var cyl = new THREE.Mesh(new THREE.CylinderGeometry(1.15, 1.15, 1.12, 48, 1, true), new THREE.MeshStandardMaterial({ map: tx, roughness: 0.45, metalness: 0, emissive: 0xffffff, emissiveMap: tx, emissiveIntensity: 0.05 })); cyl.rotation.z = Math.PI / 2; rg.add(cyl);
+    [-0.58, 0.58].forEach(function (dx) { var cap = new THREE.Mesh(new THREE.CylinderGeometry(1.17, 1.17, 0.04, 48), chr); cap.rotation.z = Math.PI / 2; cap.position.x = dx; rg.add(cap); });
+    rg.rotation.x = 0.4 + r; reels.push({ g: rg, a: 0.4 + r, v: 0, st: -1, from: 0, to: 0 });
+  }
+  var shade = kb3Tex(8, 256, function (x, w, hh) { var gr = x.createLinearGradient(0, 0, 0, hh); gr.addColorStop(0, 'rgba(0,0,0,.85)'); gr.addColorStop(0.3, 'rgba(0,0,0,0)'); gr.addColorStop(0.7, 'rgba(0,0,0,0)'); gr.addColorStop(1, 'rgba(0,0,0,.85)'); x.fillStyle = gr; x.fillRect(0, 0, w, hh); });
+  var sh = new THREE.Mesh(new THREE.PlaneGeometry(3.9, 1.86), new THREE.MeshBasicMaterial({ map: shade, transparent: true, depthWrite: false })); sh.position.set(0, 3.35, Z + 1.21); g.add(sh);
+  var glT = kb3Tex(256, 128, function (x, w, hh) { var gr = x.createLinearGradient(0, 0, w, hh); gr.addColorStop(0.2, 'rgba(255,255,255,0)'); gr.addColorStop(0.35, 'rgba(255,255,255,.22)'); gr.addColorStop(0.42, 'rgba(255,255,255,0)'); gr.addColorStop(0.55, 'rgba(255,255,255,.08)'); gr.addColorStop(0.6, 'rgba(255,255,255,0)'); x.fillStyle = gr; x.fillRect(0, 0, w, hh); });
+  var gl = new THREE.Mesh(new THREE.PlaneGeometry(3.9, 1.86), new THREE.MeshBasicMaterial({ map: glT, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending })); gl.position.set(0, 3.35, Z + 1.24); g.add(gl);
+  var line = bx(3.7, 0.025, 0.02, new THREE.MeshBasicMaterial({ color: 0xff3a3a, toneMapped: false }), 0, 3.35, Z + 1.23); line.material.transparent = true; line.material.opacity = 0.7;
+  // skiltet
+  var mq = kb3Tex(1024, 256, function (x, w, hh) { var gr = x.createLinearGradient(0, 0, 0, hh); gr.addColorStop(0, '#3a0a3a'); gr.addColorStop(1, '#16041c'); x.fillStyle = gr; x.fillRect(0, 0, w, hh); x.font = '900 150px Arial Black, Arial, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.shadowColor = '#ffb020'; x.shadowBlur = 40; var g2 = x.createLinearGradient(0, 50, 0, 210); g2.addColorStop(0, '#fff6c8'); g2.addColorStop(0.5, '#FFD166'); g2.addColorStop(1, '#e0801e'); x.fillStyle = g2; x.fillText('ELG-O-MAT', w / 2, hh / 2 + 6); });
+  var sign = new THREE.Mesh(new THREE.BoxGeometry(4.4, 1.25, 0.5), [blk, blk, blk, blk, new THREE.MeshBasicMaterial({ map: mq, toneMapped: false }), blk]); sign.position.set(0, 5.75, Z + 0.4); g.add(sign);
+  var arch = new THREE.Mesh(new THREE.TorusGeometry(2.3, 0.07, 10, 40, Math.PI), chr); arch.position.set(0, 5.25, Z + 0.4); arch.scale.set(1, 0.62, 1); g.add(arch);
+  var bulbs = [], bG = new THREE.SphereGeometry(0.075, 12, 8); for (var i = 0; i < 26; i++) { var a = Math.PI * i / 25, m = new THREE.Mesh(bG, new THREE.MeshBasicMaterial({ color: 0xffe0a0, toneMapped: false })); m.position.set(2.3 * Math.cos(a), 5.25 + 1.43 * Math.sin(a), Z + 0.48); g.add(m); bulbs.push(m); }
+  for (var j = 0; j < 14; j++) { var m2 = new THREE.Mesh(bG, new THREE.MeshBasicMaterial({ color: 0xffe0a0, toneMapped: false })); m2.position.set(-2.1 + j * (4.2 / 13), 2.06, Z + 1.06); g.add(m2); bulbs.push(m2); }
+  // betalingsluke og spak
+  bx(2.4, 0.55, 0.5, chr, 0, 1.38, Z + 1.05); bx(2.1, 0.32, 0.3, blk, 0, 1.4, Z + 1.22);
+  var lev = new THREE.Group(); lev.position.set(2.62, 3.0, Z + 0.3); g.add(lev); var hubM = new THREE.Mesh(new THREE.CylinderGeometry(0.26, 0.26, 0.3, 24), chr); hubM.rotation.z = Math.PI / 2; lev.add(hubM);
+  var arm = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.07, 1.9, 14), chr); arm.position.y = 0.95; arm.position.x = 0.12; lev.add(arm); var knob = new THREE.Mesh(new THREE.SphereGeometry(0.26, 24, 16), new THREE.MeshStandardMaterial({ color: 0xff2030, roughness: 0.15, metalness: 0.2, emissive: 0x400008 })); knob.position.set(0.12, 1.95, 0); lev.add(knob);
+  // mynter
+  var CN = 90, coins = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.2, 0.2, 0.045, 22), gold, CN); coins.frustumCulled = false; g.add(coins); var cd = []; for (var c = 0; c < CN; c++) { cd.push({ p: new THREE.Vector3(0, -9, 0), v: new THREE.Vector3(), r: new THREE.Euler(), w: new THREE.Vector3() }); }
+  var L = new THREE.PointLight(0xffd080, 0, 12, 2); L.position.set(0, 3.4, Z + 3); g.add(L);
+  var mL = new THREE.PointLight(0xffb040, 6, 7, 2); mL.position.set(0, 6.2, Z + 1.6); g.add(mL);
+  g.visible = false; K.sc.add(g); K.slot = { g: g, reels: reels, bulbs: bulbs, lev: lev, coins: coins, cd: cd, L: L, gl: gl, Z: Z, pull: -1, spin: -1 };
+}
+function kw3SlotEv(ev, r) { var K = KW3; if (!K || !K.slot) { return; } var t = (performance.now() - K.t0) / 1000, S = K.slot; if (ev === 'pull') { S.pull = t; } else if (ev === 'spin') { S.spin = t; S.reels.forEach(function (q) { q.st = -1; q.v = 0; }); } else if (ev === 'stop' && S.reels[r]) { var q = S.reels[r], tgt = Math.ceil((q.a + 2.2) / (Math.PI * 2)) * Math.PI * 2 + Math.PI / 8; q.st = t; q.from = q.a; q.to = tgt; } }
+function kw3SlotReset(K) { var S = K.slot; S.pull = S.spin = -1; S.reels.forEach(function (q, r) { q.a = 0.4 + r * 1.3; q.v = 0; q.st = -1; }); var M = new THREE.Matrix4(); S.cd.forEach(function (d, i) { d.p.set(0, -9, 0); M.makeTranslation(0, -9, 0); S.coins.setMatrixAt(i, M); }); S.coins.instanceMatrix.needsUpdate = true; S.jk = 0; }
+function kw3SlotFrame(t, dt) {
+  var K = KW3, S = K.slot; if (!S) { return; }
+  var lp = S.pull >= 0 ? t - S.pull : -1, la = lp < 0 ? 0 : lp < 0.25 ? kb3Sm(0, 0.25, lp) : 1 - kb3Sm(0.35, 0.9, lp) + 0.08 * Math.sin((lp - 0.35) * 18) * Math.exp(-5 * Math.max(0, lp - 0.35)) * (lp > 0.35 ? 1 : 0); S.lev.rotation.x = 1.35 * la;
+  S.reels.forEach(function (q, r) {
+    if (q.st >= 0) { var u = Math.min(1, (t - q.st) / 0.55), e = 1 + 2.4 * Math.pow(u - 1, 3) + 1.4 * Math.pow(u - 1, 2); q.a = q.from + (q.to - q.from) * Math.min(1.04, e) - (u >= 1 ? 0 : 0); if (u >= 1) { q.a = q.to; } }
+    else if (S.spin >= 0) { q.v = Math.min(22, q.v + dt * 60); q.a += q.v * dt; }
+    q.g.rotation.x = q.a;
+  });
+  var hit = K.koHit >= 0 ? t - K.koHit : -1, chase = hit >= 0 ? 14 : S.spin >= 0 ? 8 : 3;
+  S.bulbs.forEach(function (b, i) { var on = ((Math.floor(t * chase) + i) % 3) === 0; b.material.color.setHex(hit >= 0 ? (on ? 0xfff2c0 : (i % 2 ? 0xff5a7a : 0x5ad0ff)) : on ? 0xfff2c0 : 0x5a3a20); });
+  S.gl.material.opacity = 0.3 + 0.12 * Math.sin(t * 1.3); S.L.intensity = hit >= 0 ? 14 * Math.exp(-3 * hit) + 2 : 0;
+  if (hit >= 0 && !S.jk) { S.jk = 1; S.cd.forEach(function (d, i) { d.p.set((Math.random() - 0.5) * 1.6, 1.45, S.Z + 1.3); d.v.set((Math.random() - 0.5) * 5, 4 + Math.random() * 6, 0.6 + Math.random() * 1.8); d.w.set(Math.random() * 14, Math.random() * 14, Math.random() * 6); d.d = (i % 30) * 0.02; }); }
+  if (S.jk) { var M = new THREE.Matrix4(), Q = new THREE.Quaternion(), one = new THREE.Vector3(1, 1, 1); S.cd.forEach(function (d, i) { if (hit < d.d) { return; } d.v.y -= 14 * dt; d.p.addScaledVector(d.v, dt); if (d.p.y < 0.03 && d.v.y < 0) { d.p.y = 0.03; d.v.y *= -0.35; d.v.x *= 0.6; d.v.z *= 0.6; d.w.multiplyScalar(0.6); } d.r.x += d.w.x * dt; d.r.y += d.w.y * dt; d.r.z += d.w.z * dt; Q.setFromEuler(d.r); M.compose(d.p, Q, one); S.coins.setMatrixAt(i, M); }); S.coins.instanceMatrix.needsUpdate = true; }
+  // kamera: vidt → inn mot hjulene mens de spinner → rykker tilbake med risting ved JACKPOT
+  var pin = S.spin >= 0 ? kb3Sm(0, 1.2, t - S.spin) : 0, back = hit >= 0 ? kb3Sm(0, 0.5, hit) : 0, am = hit >= 0 ? 0.25 * Math.exp(-5 * hit) : 0;
+  var cz = 13.6 - 1.0 * Math.min(1, t / 2) - 3.6 * pin * (1 - back) - 0.4 * back, cy = 3.7 - 0.2 * pin * (1 - back) + 0.5 * back;
+  K.cam.position.set(0.35 * Math.sin(t * 0.5) + am * Math.sin(t * 83), cy + am * Math.cos(t * 71), cz); K.cam.lookAt(0, 3.5 + 0.95 * back - 0.25 * (1 - pin), S.Z); K.cam.fov = 38 - 3 * pin * (1 - back) + 2 * back; K.cam.updateProjectionMatrix();
+}
 function kw3Mode(m) {
   var K = KW3; if (!K) { return; } K.mode = m; var spy = m === 'spy', ko = m === 'ko';
   if (ko && !K.ring) { kw3Ring(K); } if (K.ring) { K.ring.visible = ko; }
-  var gvm = m === 'gavel', sab = m === 'sab', av = m === 'avis', scl = m === 'scale', tm = m === 'time'; var fn = m === 'fin'; if (fn && !K.fin) { kw3Fin(K); } if (K.fin) { K.fin.g.visible = fn; if (fn) { K.fin.pd.forEach(function (d) { d.t0 = -9; }); } } if (tm && !K.tun) { kw3Tun(K); } if (K.tun) { K.tun.g.visible = tm; K.tun.off = 0; } K.sc.fog.density = tm ? 0.012 : 0.028; if (scl && !K.bal) { kw3Bal(K); } if (K.bal) { K.bal.visible = scl; if (scl) { kw3BalReset(K); } } if (av && !K.desk) { kw3Desk(K); } if (K.desk) { K.desk.visible = av; }
-  K.figs.forEach(function (f) { f.s.visible = f.sh.visible = !av && !scl; }); K.spots.forEach(function (sp) { sp.L.visible = sp.cone.visible = sp.pool.visible = !av && !tm && !fn; }); if (gvm && !K.auc) { kw3Auc(K); } if (K.auc) { K.auc.visible = gvm; }
+  var gvm = m === 'gavel', sab = m === 'sab', av = m === 'avis', scl = m === 'scale', tm = m === 'time'; var fn = m === 'fin', slm = m === 'slot'; if (slm && !K.slot) { kw3Slot(K); } if (K.slot) { K.slot.g.visible = slm; if (slm) { kw3SlotReset(K); } } if (fn && !K.fin) { kw3Fin(K); } if (K.fin) { K.fin.g.visible = fn; if (fn) { K.fin.pd.forEach(function (d) { d.t0 = -9; }); } } if (tm && !K.tun) { kw3Tun(K); } if (K.tun) { K.tun.g.visible = tm; K.tun.off = 0; } K.sc.fog.density = tm ? 0.012 : 0.028; if (scl && !K.bal) { kw3Bal(K); } if (K.bal) { K.bal.visible = scl; if (scl) { kw3BalReset(K); } } if (av && !K.desk) { kw3Desk(K); } if (K.desk) { K.desk.visible = av; }
+  K.figs.forEach(function (f) { f.s.visible = f.sh.visible = !av && !scl && !slm; }); K.spots.forEach(function (sp) { sp.L.visible = sp.cone.visible = sp.pool.visible = !av && !tm && !fn; }); if (gvm && !K.auc) { kw3Auc(K); } if (K.auc) { K.auc.visible = gvm; }
   if (K.orb) { K.orb.g.visible = false; K.orb.tr.forEach(function (q) { q.visible = false; }); }
-  K.cu.visible = !spy && !gvm && !av && !tm && !fn; K.bulbs.visible = K.top.visible = !spy && !gvm && !sab && !av && !scl && !tm && !fn; if (K.floor) { K.floor.visible = K.edge.visible = !av && !tm; } K.wall.visible = spy; K.eg.visible = !spy && !ko && !sab && !av && !scl && !tm && !fn; K.eKey.intensity = spy || ko || sab || av || scl ? 0 : 3; K.wash.visible = !av && !tm;
-  K.wash.color.setHex(spy ? 0x6a8a5a : ko ? 0x7a3aff : gvm ? 0xffb070 : sab ? 0x5a3aa0 : scl ? 0xffa060 : 0xff3a5a); K.wash.intensity = spy ? 5 : ko ? 10 : gvm ? 6 : sab ? 5 : scl ? 7 : 14;
+  K.cu.visible = !spy && !gvm && !av && !tm && !fn; K.bulbs.visible = K.top.visible = !spy && !gvm && !sab && !av && !scl && !tm && !fn && !slm; if (K.floor) { K.floor.visible = K.edge.visible = !av && !tm; } K.wall.visible = spy; K.eg.visible = !spy && !ko && !sab && !av && !scl && !tm && !fn && !slm; K.eKey.intensity = spy || ko || sab || av || scl || slm ? 0 : 3; K.wash.visible = !av && !tm;
+  K.wash.color.setHex(spy ? 0x6a8a5a : ko ? 0x7a3aff : gvm ? 0xffb070 : sab ? 0x5a3aa0 : scl ? 0xffa060 : slm ? 0xc040ff : 0xff3a5a); K.wash.intensity = spy ? 5 : ko ? 10 : gvm ? 6 : sab ? 5 : scl ? 7 : slm ? 9 : 14;
   K.spots.forEach(function (sp, j) { var c = spy ? 0xb8f08a : sab ? (j ? 0x8ab8ff : 0xff6a6a) : 0xfff2dc; sp.L.color.setHex(c); sp.cone.material.color.setHex(spy || sab ? c : 0xffffff); sp.pool.material.color.setHex(spy || sab ? c : 0xffffff); });
 }
 function kw3CrownOn(i) { var K = KW3; if (!K) { return; } K.crown.visible = true; K.crownFrom = i; K.crownTo = i; K.crownT = -1; }
 function kw3CrownFly(a, b) { var K = KW3; if (!K) { return; } K.crownFrom = a; K.crownTo = b; K.crownT = (performance.now() - K.t0) / 1000; try { SFX.play('whoosh'); } catch (e) {} }
-function kw3Ko(ev) { var K = KW3; if (!K) { return; } var t = (performance.now() - K.t0) / 1000; if (ev === 'dash') { K.koDash = t; } else if (ev === 'fire') { K.koFire = t; } else { K.koHit = t; } }
+function kw3Ko(ev) { var K = KW3; if (!K) { return; } var t = (performance.now() - K.t0) / 1000; if (ev === 'dash') { K.koDash = t; } else if (ev === 'fire') { K.koFire = t; } else { K.koHit = t; if (K.mode === 'ko' || K.mode === 'sab' || K.mode === 'gavel' || K.mode === 'slot') { if (!K.fx) { kw3Fx(K); } K.fx.pend = 1; } } }
 function kw3AwShow(i) { var K = KW3; if (!K) { return; } K.awI = i; K.awT = (performance.now() - K.t0) / 1000; K.conf.visible = true; K.cD.forEach(function (d) { d.y = 4 + Math.random() * 7; }); try { K.e.set('mood', 'ler'); } catch (e) {} }
 function kw3Run() { var K = KW3; if (!K) { return; } K.runT = (performance.now() - K.t0) / 1000; }
 function kw3Aim(i) { var K = KW3; if (!K || !K.figs[i]) { return; } K.aimI = i; K.spots.forEach(function (sp, j) { sp.tx = K.figs[i].x + (j ? 0.15 : -0.15); }); }
@@ -14167,7 +14254,9 @@ function kw3Frame(t, dt) {
   // konfetti
   if (K.conf.visible) { var m = new THREE.Matrix4(), q = new THREE.Quaternion(), e3 = new THREE.Euler(), pp = new THREE.Vector3(), s1 = new THREE.Vector3(1, 1, 1);
     K.cD.forEach(function (d, i) { d.y -= d.vy * dt; if (d.y < 0) { d.y = 9 + Math.random() * 3; } d.r += d.vr * dt; e3.set(d.r, d.r * 0.7, 0); q.setFromEuler(e3); pp.set(d.x + Math.sin(t * 2 + d.sw) * 0.4, d.y, d.z); m.compose(pp, q, s1); K.conf.setMatrixAt(i, m); }); K.conf.instanceMatrix.needsUpdate = true; }
+  if (K.mode === 'slot') { kw3SlotFrame(t, dt); }
   kw3AtmFrame(t, dt);
+  kw3FxFrame(t, dt);
   kw3HeroFrame(t, dt);
   K.e.tick(performance.now());
   K.R.render(K.sc, K.cam);
@@ -14177,7 +14266,7 @@ function kw3Start(w) {
   (function loop() { if (!K.live) { return; } var now = performance.now(), dt = Math.min(0.05, (now - last) / 1000); last = now; kw3Frame((now - K.t0) / 1000, dt); requestAnimationFrame(loop); })();
 }
 function kw3Stop() { if (KW3) { KW3.live = false; if (KW3.cv.parentNode) { KW3.cv.remove(); } } }
-window.kw3Warm = kw3Warm; window.kw3Ko = kw3Ko; window.kw3Hero = kw3Hero; window.kw3WarmModes = kw3WarmModes; window.kw3AwShow = kw3AwShow; window.kw3Scale = kw3Scale; window.kw3ScaleAdd = kw3ScaleAdd; window.kw3ScaleEnd = kw3ScaleEnd; window.kw3PanPos = kw3PanPos; window.kw3Avis = kw3Avis; window.kw3AvisStamp = kw3AvisStamp; window.kw3Orb = kw3Orb; window.kw3Get = function () { return KW3; }; window.kw3Frame = kw3Frame;
+window.kw3Warm = kw3Warm; window.kw3Ko = kw3Ko; window.kw3SlotEv = kw3SlotEv; window.kw3Hero = kw3Hero; window.kw3WarmModes = kw3WarmModes; window.kw3AwShow = kw3AwShow; window.kw3Scale = kw3Scale; window.kw3ScaleAdd = kw3ScaleAdd; window.kw3ScaleEnd = kw3ScaleEnd; window.kw3PanPos = kw3PanPos; window.kw3Avis = kw3Avis; window.kw3AvisStamp = kw3AvisStamp; window.kw3Orb = kw3Orb; window.kw3Get = function () { return KW3; }; window.kw3Frame = kw3Frame;
 
 function wipe(label, sub, icon) { return cineWrap(wipe0(label, sub, icon)); }
 function wipe0(label, sub, icon) { var nwp = newWipe(label, sub, icon); if (nwp) { return nwp; } if (vcRandomOk(label)) { return vibeCheck({ random: true }).then(function () { return wipe(label, sub, icon); }); } if (label && icon !== false && !H.konWiped && H.phase !== 'lobby' && Math.random() < 0.16 && !/^(Duell!|Pallen|Poengtavla)$/.test(label)) { H.konWiped = 1; later(60000, function () { H.konWiped = 0; }); return konWipe(label, sub); }  if (label && H.game === 'dilem' && /^(Dilemma \d|Siste dilemma)/.test(label)) { return dmWipe(label, sub); } if (label && H.game === 'tid' && /^Kort \d/.test(label)) { return calWipe(label, sub); } if (label && H.game === 'bloff' && /^Kule \d/.test(label)) { return ballWipe(label, sub); } if (label && H.game === 'auk' && /^Skatt nr/.test(label)) { return aukWipe(label, sub); } if (label && H.game === 'hvem' && /^Spørsmål \d/.test(label)) { return spotWipe(label, sub); } if (label === 'Duell!') { return vsWipe(label, sub); } if (label && H.game === 'staf' && /^Stafett \d/.test(label)) { return batonWipe(label, sub); } if (label && H.game === 'skrev' && /^Runde \d/.test(label)) { return envWipe(label, sub); } if (label && H.game === 'quiz' && /^Spørsmål \d/.test(label)) { return flipWipe(label, sub); } if (label && H.game === 'spion' && /^Runde \d/.test(label)) { return spyWipe(label, sub); } if (label && H.game === 'est' && /^(Tall \d|Siste tall)/.test(label)) { return gaugeWipe(label.replace('!', ''), sub); } if (label && kinoOk() && (/^Siste kule/.test(label) || sub === 'Siste spørsmål')) { return kinoFinale(label, sub); } if (label && (/^Siste kule/.test(label) || sub === 'Siste spørsmål')) { return curtain(label.replace('!', ''), sub).then(function () { later(300, curtainOpen); return wait(500); }); } if (label && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) { return slashWipe(label, sub); } var w = $('wipe'); w.querySelector('b').textContent = label || ''; w.querySelector('small').textContent = sub || ''; w.querySelector('.wic').innerHTML = label && icon !== false ? (GICON[H.game] || '') : ''; w.classList.remove('go', 'lab'); void w.offsetWidth; w.classList.add('go'); if (label) { w.classList.add('lab'); } SFX.play('whoosh'); if (label) { setTimeout(function () { SFX.play('sting'); }, T(300)); } return wait(label ? 1150 : 470); }
@@ -17267,6 +17356,12 @@ html.lett .kqtm .kqtmarc{filter:none}
 .kq.k3 .kqvig::after{content:'';position:absolute;inset:-50%;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 .5  0 0 0 .55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");opacity:.09;mix-blend-mode:overlay;animation:kqGrain .5s steps(4) infinite;pointer-events:none}
 @keyframes kqGrain{0%{transform:translate(0,0)}25%{transform:translate(-7%,4%)}50%{transform:translate(5%,-6%)}75%{transform:translate(-3%,7%)}100%{transform:translate(0,0)}}
 html.lett .kq.k3 .kqvig::after{display:none}
+
+/* Elg-O-Mat i ekte 3D */
+.kqsl.k3 .kqslmac,.kqsl.k3 .kqslbulb,.kqsl.k3 .kqslrays,.kqsl.k3 .kqslfloor,.kqsl.k3 .kqslcoin,.kqsl.k3 .kqsllev{display:none}
+.kqsl.k3 .kqsltx{top:auto;bottom:60px}
+.kqsl.k3 .kqsltx::before{content:'';position:absolute;left:18%;right:18%;top:-40px;bottom:-30px;z-index:-1;background:radial-gradient(ellipse 50% 60% at 50% 55%,rgba(10,4,14,.75),transparent 75%)}
+.kqsl.k3 .kqsljack{top:40px;filter:drop-shadow(0 8px 30px rgba(255,180,40,.55))}
 </style>
 <script id="kinoMob">
 // Mobilreaksjoner (kino_patch.py): egen global funksjon så telefonene kan bruke den uansett hvordan hovedskriptet kjører
