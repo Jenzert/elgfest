@@ -12694,13 +12694,17 @@ async function kinoChain() {
   var w = kqWrap('kqchn', 'kqc'); var ps = kqPlayers(); if (ps.length < 2) { w.remove(); return; }
   var row = kqE(w, 'kqcrow'), figs = [];
   ps.forEach(function (p) { var c = kqE(row, 'kqcfig'); c.appendChild(kqFig(p.a, 'idle', ps.length > 6 ? 190 : 240, p.c)); c.appendChild(h('b', null, p.n)); figs.push(c); });
+  kqE(w, 'kqcfloor'); figs.forEach(function (c) { kqE(c, 'kqcpool'); });
   var sh = kqE(w, 'kqcsheet'); sh.appendChild(h('i', null, '✏️'));
+  var NS = 'http://www.w3.org/2000/svg', ssv = document.createElementNS(NS, 'svg'); ssv.setAttribute('viewBox', '0 0 100 72'); ssv.setAttribute('class', 'kqcsvg'); sh.appendChild(ssv);
+  var inks = ['#E2453C', '#1B1433', '#3DD9C1', '#FFB547', '#7C5CFF', '#FF8FA3'];
+  function scrib(n) { try { var pl = document.createElementNS(NS, 'polyline'), pts = [], x0 = kqRnd(12, 70), y0 = kqRnd(12, 56); for (var q = 0; q < 6; q++) { pts.push((x0 + kqRnd(-14, 18)).toFixed(0) + ',' + (y0 + kqRnd(-12, 12)).toFixed(0)); } pl.setAttribute('points', pts.join(' ')); pl.setAttribute('stroke', inks[n % inks.length]); pl.setAttribute('class', 'kqcink'); ssv.appendChild(pl); } catch (e) {} }
   var tx = kqE(w, 'kqctx'); kqE(tx, 'kqck', 'Stafetten'); var b = kqE(tx, 'kqcb'); kqLetters(b, 'Hva ble det til?', 0, 0.035);
-  kqE(w, 'kqvig'); kqE(w, 'kqbar t'); kqE(w, 'kqbar b');
+  kqE(w, 'kqvig'); kqE(w, 'kqbar t'); kqE(w, 'kqbar b'); kqE(w, 'kqcflash');
   void w.offsetWidth; w.classList.add('go'); try { SFX.play('whistle'); } catch (e) {}
   function pos(c) { return { x: row.offsetLeft + c.offsetLeft + c.offsetWidth / 2 - 50, y: row.offsetTop + c.offsetTop - 70 }; }
   var step = Math.max(260, Math.min(420, 2400 / figs.length));
-  figs.forEach(function (c, i) { later(400 + i * step, function () { if (!w.isConnected) { return; } var q = pos(c); sh.style.transform = 'translate(' + q.x + 'px,' + q.y + 'px) rotate(' + (i % 2 ? 12 : -12) + 'deg)'; figs.forEach(function (x) { x.classList.toggle('has', x === c); }); try { SFX.play(i % 2 ? 'paper' : 'flick'); } catch (e) {} }); });
+  figs.forEach(function (c, i) { later(400 + i * step, function () { if (!w.isConnected) { return; } var q = pos(c); if (i > 0) { var gh = kqE(w, 'kqcghost', null, 'transform:' + sh.style.transform); setTimeout(function () { gh.remove(); }, 700); } sh.style.transform = 'translate(' + q.x + 'px,' + q.y + 'px) rotate(' + (i % 2 ? 12 : -12) + 'deg)'; scrib(i); figs.forEach(function (x) { x.classList.toggle('has', x === c); }); try { SFX.play(i % 2 ? 'paper' : 'flick'); } catch (e) {} }); });
   var end = 400 + figs.length * step;
   later(end, function () { if (!w.isConnected) { return; } w.classList.add('tit'); sh.style.transform = 'translate(590px,360px) scale(1.9) rotate(-4deg)'; try { SFX.play('sting'); } catch (e) {} });
   try { await wait(end + 1500); w.classList.add('out'); await wait(380); } finally { setTimeout(function () { if (w.parentNode) { w.remove(); } }, 600); }
@@ -15541,6 +15545,18 @@ html.lett .kmr{animation:none}
 .kqc .kqcb{position:relative;margin-top:8px;font:800 84px/1 var(--display);color:#F6F1E7;text-shadow:0 5px 0 rgba(0,0,0,.5)}
 .kqc .kqcb span{display:inline-block;opacity:0;transform:translateY(30px)}
 .kqc.tit .kqcb span{animation:kqLet .4s cubic-bezier(.2,1.5,.4,1) forwards}
+.kqc .kqcfloor{left:-40px;right:-40px;top:540px;height:240px;background:radial-gradient(ellipse 60% 50% at 50% 0%,rgba(255,169,224,.22),transparent 70%),linear-gradient(180deg,#2a1530,#0e0814)}
+.kqc .kqcpool{left:50%;bottom:22px;width:200px;height:44px;margin-left:-100px;border-radius:50%;background:radial-gradient(ellipse,rgba(255,236,200,.55),transparent 70%);opacity:0;transition:opacity .2s;z-index:-1}
+.kqc .kqcfig.has .kqcpool{opacity:1}
+.kqc .kqcfig.has{filter:drop-shadow(0 0 18px rgba(255,169,224,.55))}
+.kqc .kqcsvg{position:absolute;left:0;top:0;width:100%;height:100%}
+.kqc .kqcink{fill:none;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:160;stroke-dashoffset:160;animation:kqcInk .35s ease-out .12s forwards}
+@keyframes kqcInk{to{stroke-dashoffset:0}}
+.kqc .kqcghost{left:0;top:0;width:100px;height:72px;border-radius:6px;background:rgba(255,253,246,.5);z-index:2;animation:kqcGhost .6s ease-out forwards;pointer-events:none}
+@keyframes kqcGhost{to{opacity:0}}
+.kqc .kqcsheet{background-image:repeating-linear-gradient(180deg,transparent 0 13px,rgba(124,200,255,.35) 13px 14px)}
+.kqc .kqcflash{inset:0;background:#fff;opacity:0;z-index:5;pointer-events:none}
+.kqc.tit .kqcflash{animation:kqFlashS .35s ease-out}
 /* Dilemma: tydelig veiskille */
 .kq .kqgrass{left:-60%;right:-60%;top:45%;bottom:-60%;background:linear-gradient(180deg,#1f3a1e,#2c4a2a)}
 .kq .kqroad2{inset:0}
