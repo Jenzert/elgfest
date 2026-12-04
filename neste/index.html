@@ -12668,14 +12668,23 @@ window.kinoGallery = kinoGallery;
 
 // ---- Reflekser: startlys som i Formel 1. Fem røde lys tennes, alle slukker, KJØR! ----
 async function kinoLights() {
-  var w = kqWrap('kqlit', 'kql5'); var g = kqE(w, 'kqlgantry');
+  var w = kqWrap('kqlit', 'kql5'), cam = kqE(w, 'kqlcam');
+  kqE(cam, 'kqltrack'); kqE(cam, 'kqlline');
+  for (var r = 0; r < 5; r++) { var rd = kqE(cam, 'kqlred'); rd.style.setProperty('--d', (0.5 + r * 0.42).toFixed(2) + 's'); }
+  kqE(cam, 'kqlcab a'); kqE(cam, 'kqlcab b');
+  var g = kqE(cam, 'kqlgantry'); kqE(g, 'kqlsign', 'ELGREFLEKSER');
   for (var i = 0; i < 5; i++) { var c = kqE(g, 'kqlcol'); c.style.setProperty('--d', (0.5 + i * 0.42).toFixed(2) + 's'); kqE(c, 'kqllamp'); kqE(c, 'kqllamp'); }
+  var ps = kqPlayers(), row = kqE(cam, 'kqlgrid'), figs = [];
+  ps.forEach(function (p, j) { var f = kqE(row, 'kqlfig'); f.style.setProperty('--j', j); f.appendChild(kqFig(p.a, 'idle', ps.length > 5 ? 150 : 180, p.c)); figs.push(f); });
+  kqE(cam, 'kqlhaze'); kqE(w, 'kqlgreen'); var sp = kqE(w, 'kqlspeed');
+  for (var s = 0; s < 18; s++) { var l = kqE(sp, 'kqlsl'); l.style.setProperty('--a', (s * 20 + kqRnd(-6, 6)) + 'deg'); l.style.setProperty('--t', (kqRnd(0, 30) / 100).toFixed(2) + 's'); }
   kqE(w, 'kqlgo', 'KJØR!'); kqE(w, 'kqlsub', 'Se på TV-en. Trykk riktig, og først.');
   kqE(w, 'kqvig'); kqE(w, 'kqbar t'); kqE(w, 'kqbar b'); kqE(w, 'kqflash');
   void w.offsetWidth; w.classList.add('go');
   for (var k = 0; k < 5; k++) { later(500 + k * 420, function () { try { SFX.play('tick'); } catch (e) {} }); }
+  later(500 + 4 * 420 + 200, function () { if (w.isConnected) { w.classList.add('hold'); } });
   var out = 500 + 4 * 420 + 900;
-  later(out, function () { if (!w.isConnected) { return; } w.classList.add('lo'); try { SFX.play('bang'); SFX.play('whistle'); } catch (e) {} });
+  later(out, function () { if (!w.isConnected) { return; } w.classList.add('lo'); figs.forEach(function (f) { try { figMood(f.firstChild, 'happy'); } catch (e) {} }); try { SFX.play('bang'); SFX.play('whistle'); } catch (e) {} shake(w, 12); });
   try { await wait(out + 1300); w.classList.add('out'); await wait(380); } finally { setTimeout(function () { if (w.parentNode) { w.remove(); } }, 600); }
 }
 window.kinoLights = kinoLights;
@@ -12773,7 +12782,7 @@ function kqMenu() {
     ['Ny leder!', 'Kronen bytter hode', 4, kqDemo(function (ps) { ps.forEach(function (p) { p.gain = 0; }); ps[0].s = 500; ps[1].s = 450; ps[1].gain = 200; return kinoLeadChange(); })],
     ['Siste runde', 'Finale', 4, function () { return kinoFinale('Siste runde', 'Dobbel poeng!'); }],
     ['Trommevirvel', 'Avsløring', 2, function () { kinoDrum(1600, '#FFD166'); return wait(1900); }],
-    ['Startlys', 'Elgreflekser', 3, function () { return kinoLights(); }],
+    ['Startlys', 'Elgreflekser', 3, kqDemo(function () { return kinoLights(); })],
     ['Arket går rundt', 'Tegnestafett', 4, kqDemo(function () { return kinoChain(); })],
     ['Catwalk', 'Vinner-t-skjorta', 5, kqDemo(function (ps) { return kinoRunway({ d: { k: ps[0].k, s: [{ p: [12, 62, 28, 22, 45, 58, 62, 20, 78, 60], c: '#E2453C', w: 6 }, { p: [18, 78, 72, 78], c: '#1B1433', w: 5 }] }, w: ps[1].k, t: 'ELG 4 EVER', c: '#7FD1FF' }); })],
     ['Elgen blander', 'Spilleautomat', 4, function () { return kinoSlots(); }],
@@ -12820,20 +12829,22 @@ window.kinoRunway = kinoRunway;
 
 // ---- Slagordfabrikken: elgen blander – spilleautomat med tre hjul ----
 async function kinoSlots() {
-  var w = kqWrap('kqslot', 'kqsl');
+  var w = kqWrap('kqslot', 'kqsl'); kqE(w, 'kqslrays'); kqE(w, 'kqslfloor');
   for (var i = 0; i < 14; i++) { kqE(w, 'kqslbulb', null, 'left:' + (330 + (i % 7) * 103) + 'px;top:' + (i < 7 ? 150 : 590) + 'px;--d:' + (i * 0.08).toFixed(2) + 's'); }
   var mac = kqE(w, 'kqslmac'); kqE(mac, 'kqsltop', 'ELG-O-MAT');
   var icons = ['🎨', '✍️', '👕', '🦌', '⭐', '💥', '🍺', '🎄'], fin = ['🎨', '✍️', '👕'], strips = [];
-  for (var r = 0; r < 3; r++) { var win = kqE(mac, 'kqslwin', null, 'left:' + (40 + r * 190) + 'px'); var st = kqE(win, 'kqslstrip'); for (var k = 0; k < 16; k++) { kqE(st, 'kqslic', k === 13 ? fin[r] : icons[(k * 3 + r * 5) % icons.length]); } st.style.animationDelay = (-r * 0.07).toFixed(2) + 's'; strips.push(st); }
+  for (var r = 0; r < 3; r++) { var win = kqE(mac, 'kqslwin', null, 'left:' + (40 + r * 190) + 'px'); var st = kqE(win, 'kqslstrip'); for (var k = 0; k < 16; k++) { kqE(st, 'kqslic', k === 13 ? fin[r] : icons[(k * 3 + r * 5) % icons.length]); } st.style.animationDelay = (-r * 0.07).toFixed(2) + 's'; kqE(win, 'kqslgl'); strips.push(st); }
+  kqE(mac, 'kqslpay'); kqE(w, 'kqsljack', 'JACKPOT!');
+  for (var c = 0; c < 36; c++) { kqE(w, 'kqslcoin', null, 'left:' + Math.round(kqRnd(120, 1160)) + 'px;--d:' + kqRnd(0, 0.9).toFixed(2) + 's;--s:' + kqRnd(0.7, 1.3).toFixed(2) + ';--v:' + kqRnd(1.1, 1.8).toFixed(2) + 's'); }
   var lev = kqE(w, 'kqsllev'); kqE(lev, 'kqslknob');
   var tx = kqE(w, 'kqsltx'); var b = kqE(tx, 'kqslb'); kqLetters(b, 'Elgen blander!', 0, 0.04); kqE(tx, 'kqsls', 'Tegning + slagord = t-skjorte');
   kqE(w, 'kqvig'); kqE(w, 'kqbar t'); kqE(w, 'kqbar b');
   void w.offsetWidth; w.classList.add('go'); try { SFX.play('rattle'); } catch (e) {}
   later(150, function () { lev.classList.add('pull'); try { SFX.play('clunk'); } catch (e) {} });
   later(350, function () { strips.forEach(function (s) { s.classList.add('spin'); }); }); later(800, function () { lev.classList.remove('pull'); });
-  strips.forEach(function (s, n) { later(1100 + n * 380, function () { if (!w.isConnected) { return; } s.classList.remove('spin'); s.classList.add('stop'); try { SFX.play('thud'); SFX.play('tick'); } catch (e) {} }); });
-  later(2050, function () { if (!w.isConnected) { return; } w.classList.add('tit'); try { SFX.play('coin'); SFX.play('ding'); SFX.play('sting'); } catch (e) {} if (typeof twHit === 'function') { twHit(w, 640, 330, ['#FFD166', '#FF8FA3', '#F6F1E7']); } });
-  try { await wait(3500); w.classList.add('out'); await wait(380); } finally { setTimeout(function () { if (w.parentNode) { w.remove(); } }, 600); }
+  strips.forEach(function (s, n) { later(1100 + n * 380, function () { if (!w.isConnected) { return; } s.classList.remove('spin'); s.classList.add('stop'); s.parentNode.classList.add('won'); try { SFX.play('thud'); SFX.play('tick'); } catch (e) {} }); });
+  later(2050, function () { if (!w.isConnected) { return; } w.classList.add('tit'); try { SFX.play('coin'); SFX.play('ding'); SFX.play('sting'); } catch (e) {} if (typeof twHit === 'function') { twHit(w, 640, 330, ['#FFD166', '#FF8FA3', '#F6F1E7']); } shake(w, 9); });
+  try { await wait(3700); w.classList.add('out'); await wait(380); } finally { setTimeout(function () { if (w.parentNode) { w.remove(); } }, 600); }
 }
 window.kinoSlots = kinoSlots;
 
@@ -15453,17 +15464,53 @@ html.lett .kmr{animation:none}
 .kqg .kqgb span{display:inline-block;opacity:0;transform:translateY(30px)}
 .kqg.go .kqgb span{animation:kqLet .4s cubic-bezier(.2,1.5,.4,1) forwards}
 /* ===== Reflekser: startlys ===== */
-.kq.kql5{background:radial-gradient(ellipse 70% 60% at 50% 40%,#1a1f24 0%,#07090b 80%)}
-.kql5 .kqlgantry{left:240px;right:240px;top:150px;height:250px;background:#15181c;border-radius:20px;border:8px solid #2a2f35;display:flex;justify-content:space-around;align-items:center;padding:0 20px}
-.kql5 .kqlcol{position:relative!important;width:110px;height:210px;background:#0a0c0e;border-radius:16px;display:flex;flex-direction:column;justify-content:space-around;align-items:center}
-.kql5 .kqllamp{position:relative!important;width:76px;height:76px;border-radius:50%;background:#3a0d0d;box-shadow:inset 0 0 0 5px #1a0505}
-.kql5 .kqllamp:after{content:'';position:absolute;inset:-18px;border-radius:50%;background:radial-gradient(circle,#ff5a4a 0 40%,rgba(255,60,40,.45) 42%,transparent 70%);opacity:0}
+.kq.kql5{background:radial-gradient(ellipse 80% 60% at 50% 30%,#1c2229 0%,#07090b 75%);perspective:900px;overflow:hidden}
+.kql5 .kqlcam{inset:0;transform-origin:50% 38%}
+.kql5.go .kqlcam{animation:kqlPush 3.2s cubic-bezier(.3,0,.6,1) forwards}
+.kql5.lo .kqlcam{animation:kqlSnap .5s cubic-bezier(.2,1.4,.4,1) forwards}
+@keyframes kqlPush{from{transform:scale(1.0)}to{transform:scale(1.09) translateY(10px)}}
+@keyframes kqlSnap{from{transform:scale(1.09) translateY(10px)}to{transform:scale(1.18) translateY(30px)}}
+.kql5 .kqltrack{left:-400px;right:-400px;top:430px;height:700px;transform-origin:50% 0;transform:rotateX(68deg);background:repeating-linear-gradient(90deg,transparent 0 196px,rgba(255,255,255,.18) 196px 204px),linear-gradient(180deg,#1b1e22,#0d0f11 60%);box-shadow:inset 0 40px 80px #000}
+.kql5 .kqlline{left:0;right:0;top:568px;height:22px;background:repeating-linear-gradient(90deg,#f4f1ea 0 22px,#111 22px 44px);transform:perspective(500px) rotateX(55deg);opacity:.85}
+.kql5 .kqlred{left:0;right:0;top:360px;bottom:-60px;background:radial-gradient(ellipse 60% 55% at 50% 0%,rgba(255,50,30,.32),transparent 70%);opacity:0;mix-blend-mode:screen}
+.kql5.go .kqlred{animation:kqBulb .1s steps(1) var(--d) forwards}
+.kql5.lo .kqlred{animation:none;opacity:0;transition:opacity .15s}
+.kql5 .kqlcab{top:0;width:10px;height:120px;background:linear-gradient(90deg,#0c0e10,#3a4048,#0c0e10)}
+.kql5 .kqlcab.a{left:330px}.kql5 .kqlcab.b{right:330px}
+.kql5 .kqlgantry{left:240px;right:240px;top:120px;height:250px;background:linear-gradient(180deg,#2a3038 0%,#15181c 45%,#0e1013 100%);border-radius:20px;border:8px solid #3a414a;box-shadow:0 30px 60px rgba(0,0,0,.7),inset 0 2px 0 rgba(255,255,255,.12);display:flex;justify-content:space-around;align-items:center;padding:0 20px}
+.kql5 .kqlgantry:before,.kql5 .kqlgantry:after{content:'';position:absolute;top:12px;width:12px;height:12px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#9aa3ad,#2a2f35);box-shadow:0 202px 0 #3a414a}
+.kql5 .kqlgantry:before{left:12px}.kql5 .kqlgantry:after{right:12px}
+.kql5 .kqlsign{position:absolute!important;left:50%;top:-34px;transform:translateX(-50%);padding:4px 18px;background:#0b0d0f;border:2px solid #3a414a;border-radius:8px;font:800 18px var(--display);letter-spacing:.35em;color:#c9ced6}
+.kql5 .kqlcol{position:relative!important;width:110px;height:210px;background:linear-gradient(180deg,#050607,#101316);border-radius:16px;box-shadow:inset 0 0 0 2px #22272d;display:flex;flex-direction:column;justify-content:space-around;align-items:center}
+.kql5 .kqllamp{position:relative!important;width:76px;height:76px;border-radius:50%;background:radial-gradient(circle at 38% 32%,#5a1a1a,#2a0808 70%);box-shadow:inset 0 0 0 5px #1a0505,inset 0 -6px 10px rgba(0,0,0,.6)}
+.kql5 .kqllamp:before{content:'';position:absolute;left:16px;top:12px;width:22px;height:12px;border-radius:50%;background:rgba(255,255,255,.18);z-index:2}
+.kql5 .kqllamp:after{content:'';position:absolute;inset:-22px;border-radius:50%;background:radial-gradient(circle,#fff2e0 0 14%,#ff5a4a 22% 40%,rgba(255,60,40,.5) 44%,transparent 72%);opacity:0;filter:drop-shadow(0 0 18px rgba(255,60,40,.9))}
 .kql5.go .kqllamp:after{animation:kqBulb .1s steps(1) var(--d) forwards}
+.kql5.hold .kqllamp:after{animation:kqlHum .18s steps(2) infinite alternate}
+@keyframes kqlHum{from{opacity:1}to{opacity:.86}}
 .kql5.lo .kqllamp:after{animation:none;opacity:0}
-.kql5 .kqlgo{left:0;right:0;top:420px;text-align:center;font:800 170px/1 var(--display);color:#4FE0A0;opacity:0;transform:scale(.3)}
-.kql5.lo .kqlgo{animation:kqFinLet .35s cubic-bezier(.2,1.7,.4,1) forwards}
-.kql5 .kqlsub{left:0;right:0;top:600px;text-align:center;font:800 28px var(--display);color:#F6F1E7;opacity:0}
-.kql5.lo .kqlsub{animation:kqTag .35s ease-out .3s forwards}
+.kql5 .kqlgrid{left:0;right:0;top:340px;height:230px;display:flex;justify-content:center;align-items:flex-end;gap:14px}
+.kql5 .kqlfig{position:relative!important;transform-origin:50% 100%;filter:drop-shadow(0 12px 10px rgba(0,0,0,.7))}
+.kql5.go .kqlfig{animation:kqlCrouch .9s ease-in-out calc(var(--j) * .07s) forwards}
+.kql5.hold .kqlfig{animation:kqlTense .12s ease-in-out infinite alternate}
+.kql5.lo .kqlfig{animation:kqlDash .55s cubic-bezier(.5,0,.9,.6) calc(var(--j) * .04s) forwards}
+@keyframes kqlCrouch{to{transform:scaleY(.9) scaleX(1.04)}}
+@keyframes kqlTense{from{transform:scaleY(.9) scaleX(1.04) translateX(-1px)}to{transform:scaleY(.89) scaleX(1.05) translateX(1px)}}
+@keyframes kqlDash{0%{transform:scaleY(.9)}25%{transform:scaleY(1.12) translateY(-30px)}100%{transform:scale(2.6) translateY(80px);opacity:0;filter:blur(8px)}}
+.kql5 .kqlhaze{left:-100px;right:-100px;top:380px;height:260px;background:radial-gradient(ellipse 50% 40% at 30% 60%,rgba(200,210,230,.10),transparent 70%),radial-gradient(ellipse 45% 35% at 75% 55%,rgba(200,210,230,.08),transparent 70%);animation:kqlDrift 6s ease-in-out infinite alternate}
+@keyframes kqlDrift{to{transform:translateX(60px)}}
+.kql5 .kqlgreen{inset:0;background:radial-gradient(ellipse 70% 60% at 50% 55%,rgba(79,224,160,.35),transparent 70%);opacity:0;mix-blend-mode:screen}
+.kql5.lo .kqlgreen{animation:kqlGreen 1.2s ease-out forwards}
+@keyframes kqlGreen{0%{opacity:1}100%{opacity:.35}}
+.kql5 .kqlspeed{inset:0;opacity:0}
+.kql5.lo .kqlspeed{opacity:1}
+.kql5 .kqlsl{left:50%;top:55%;width:4px;height:340px;margin-left:-2px;transform-origin:50% 0;transform:rotate(var(--a)) translateY(160px) scaleY(.2);background:linear-gradient(180deg,transparent,rgba(255,255,255,.75));opacity:0}
+.kql5.lo .kqlsl{animation:kqlSl .5s ease-out var(--t) 2}
+@keyframes kqlSl{0%{opacity:0;transform:rotate(var(--a)) translateY(120px) scaleY(.2)}30%{opacity:.9}100%{opacity:0;transform:rotate(var(--a)) translateY(520px) scaleY(1)}}
+.kql5 .kqlgo{left:0;right:0;top:425px;text-align:center;font:800 190px/1 var(--display);color:#4FE0A0;opacity:0;transform:scale(.3);text-shadow:0 0 40px rgba(79,224,160,.7),0 10px 0 #1d6b4a;z-index:5}
+.kql5.lo .kqlgo{animation:kqFinLet .35s cubic-bezier(.2,1.7,.4,1) .12s forwards}
+.kql5 .kqlsub{left:0;right:0;top:610px;text-align:center;font:800 28px var(--display);color:#F6F1E7;opacity:0;z-index:5}
+.kql5.lo .kqlsub{animation:kqTag .35s ease-out .4s forwards}
 .kql5.lo .kqflash{animation:kqFlashS .3s ease-out 1}
 /* ===== Tegnestafett: arket går rundt ===== */
 .kq.kqc{background:radial-gradient(ellipse 70% 60% at 50% 60%,#3a1f3a 0%,#0e0814 80%)}
@@ -15627,6 +15674,26 @@ html.lett .kmr{animation:none}
 .kqsl .kqsls{position:relative!important;margin-top:4px;font:700 20px var(--display);color:#FFD166}
 .kqsl.tit .kqslmac{transform:translateY(-60px) scale(.9)}
 @media (prefers-reduced-motion:reduce){.kq.kqsl{display:none}}
+.kqsl .kqslmac{background:linear-gradient(180deg,#ff6a5c 0%,#E2453C 18%,#a3173a 70%,#6d0f2a 100%);border-color:#d9b25a;box-shadow:0 0 0 4px #1B1433,0 14px 0 #1B1433,0 30px 60px rgba(0,0,0,.6),inset 0 6px 0 rgba(255,255,255,.3),inset 0 -10px 20px rgba(0,0,0,.35)}
+.kqsl .kqsltop{background:linear-gradient(180deg,#2a0f3a,#12061c);border-radius:22px 22px 0 0;border-bottom:4px solid #d9b25a;text-shadow:0 0 18px rgba(255,209,102,.8),0 4px 0 #1B1433}
+.kqsl .kqslgl{inset:0;z-index:2;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,.38) 0 14%,transparent 15% 62%,rgba(255,255,255,.14) 63% 70%,transparent 71%)}
+.kqsl .kqslstrip.spin{filter:blur(2.5px)}
+.kqsl .kqslwin{transition:box-shadow .25s}
+.kqsl .kqslwin.won{box-shadow:inset 0 18px 18px -10px rgba(0,0,0,.35),inset 0 -18px 18px -10px rgba(0,0,0,.35),0 0 0 5px #FFD166,0 0 34px 6px rgba(255,209,102,.75)}
+.kqsl .kqslpay{left:26px;right:26px;top:187px;height:6px;border-radius:3px;background:#ff2d55;box-shadow:0 0 14px #ff2d55;z-index:3;opacity:0}
+.kqsl.tit .kqslpay{animation:kqslPay .18s steps(2) 6 forwards}
+@keyframes kqslPay{from{opacity:1}to{opacity:.15}}
+.kqsl .kqslrays{left:50%;top:44%;width:1800px;height:1800px;margin:-900px 0 0 -900px;border-radius:50%;background:repeating-conic-gradient(rgba(255,209,102,.16) 0 8deg,transparent 8deg 20deg);opacity:0;transition:opacity .4s;-webkit-mask:radial-gradient(circle,#000 10%,transparent 60%);mask:radial-gradient(circle,#000 10%,transparent 60%)}
+.kqsl.tit .kqslrays{opacity:1;animation:kqslSpin 9s linear infinite}
+@keyframes kqslSpin{to{transform:rotate(360deg)}}
+.kqsl .kqslfloor{left:0;right:0;bottom:0;height:200px;background:linear-gradient(180deg,transparent,rgba(226,69,60,.18) 40%,rgba(0,0,0,.4))}
+.kqsl .kqsljack{left:0;right:0;top:62px;text-align:center;z-index:7;font:900 96px/1 var(--display);letter-spacing:.04em;color:transparent;background:linear-gradient(180deg,#fff6c8 0%,#FFD166 45%,#e08a1e 55%,#ffe7a0 100%);-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 6px 0 #5a2a00) drop-shadow(0 0 24px rgba(255,209,102,.7));opacity:0;transform:scale(2.4) rotate(-6deg)}
+.kqsl.tit .kqsljack{animation:kqslJack .45s cubic-bezier(.2,1.6,.4,1) forwards}
+@keyframes kqslJack{to{opacity:1;transform:scale(1) rotate(-3deg)}}
+.kqsl .kqslcoin{top:-70px;width:44px;height:44px;margin-left:-22px;border-radius:50%;z-index:8;background:radial-gradient(circle at 38% 34%,#fff3c4 0 12%,#FFD166 30%,#d49a2a 62%,#8a5a12 100%);box-shadow:inset 0 0 0 4px rgba(138,90,18,.55);opacity:0;transform:scale(var(--s))}
+.kqsl .kqslcoin:after{content:'🦌';position:absolute;inset:0;font-size:20px;line-height:44px;text-align:center;opacity:.55;filter:sepia(1) saturate(2)}
+.kqsl.tit .kqslcoin{animation:kqslCoin var(--v) cubic-bezier(.45,0,.9,.6) var(--d) forwards}
+@keyframes kqslCoin{0%{opacity:1;transform:translateY(0) scale(var(--s)) scaleX(1)}25%{transform:translateY(220px) scale(var(--s)) scaleX(.15)}50%{transform:translateY(440px) scale(var(--s)) scaleX(1)}75%{transform:translateY(660px) scale(var(--s)) scaleX(.15)}100%{opacity:1;transform:translateY(880px) scale(var(--s)) scaleX(1)}}
 .kqsl.tit .kqslbulb{animation:none;opacity:0;transition:opacity .3s}
 /* ---- Takseringen (Auksjon) ---- */
 .kq.kqap{background:radial-gradient(ellipse 55% 65% at 45% 50%,#2c3b2a 0%,#111a12 60%,#07060d 100%)}
@@ -15703,8 +15770,8 @@ html.lett .kmr{animation:none}
 .kqo.tit .kqob span{animation:kqAn .35s cubic-bezier(.2,1.5,.4,1) forwards}
 @media (prefers-reduced-motion:reduce){.kq.kqo{display:none}}
 /* lett modus (standard på TV): færre pynteanimasjoner som går i loop */
-html.lett .kq .kqdust,html.lett .kqld .kqldsp{display:none}
-html.lett .kqa .kqabeam,html.lett .kqrw .kqrwb,html.lett .kqsl .kqslbulb{animation:none!important;opacity:.7}
+html.lett .kql5 .kqlhaze,html.lett .kql5 .kqlspeed,html.lett .kq .kqdust,html.lett .kqld .kqldsp{display:none}
+html.lett .kqsl .kqslstrip.spin{filter:none}html.lett .kqsl .kqslrays{display:none}html.lett .kqa .kqabeam,html.lett .kqrw .kqrwb,html.lett .kqsl .kqslbulb{animation:none!important;opacity:.7}
 /* ---- Rulletekst ---- */
 .kq.kqcr{background:#07060d}
 .kqcr .kqcrstar{width:3px;height:3px;border-radius:50%;background:#F6F1E7;opacity:.2}
