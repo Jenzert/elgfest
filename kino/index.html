@@ -12883,7 +12883,9 @@ async function kinoOpening(list) {
   var w = kqWrap('kqopen', 'kqo'); var arr = (list || []).slice(0, 3);
   var wall = kqE(w, 'kqowall');
   for (var i = 0; i < 3; i++) { var fr = kqE(wall, 'kqofr', null, 'left:' + (150 + i * 340) + 'px;--r:' + ((i - 1) * 3) + 'deg'); var cv = document.createElement('canvas'); cv.width = cv.height = 300; fr.appendChild(cv); try { var c = cv.getContext('2d'); c.fillStyle = '#FFFDF6'; c.fillRect(0, 0, 300, 300); if (arr[i] && arr[i].s) { paintStrokes(c, arr[i].s, 300, 1); } else { c.font = '150px serif'; c.textAlign = 'center'; c.fillText(['🫎', '🌲', '🎨'][i], 150, 200); } } catch (e) {} kqE(fr, 'kqospot'); }
-  kqE(w, 'kqocurt');
+  kqE(w, 'kqocurt'); kqE(w, 'kqodrape l'); kqE(w, 'kqodrape r'); kqE(w, 'kqoval');
+  var crowd = kqE(w, 'kqocrowd'); for (var c2 = 0; c2 < 16; c2++) { var hd2 = kqE(crowd, 'kqohead', null, 'left:' + (c2 * 82 + kqRnd(-12, 12)).toFixed(0) + 'px;--s:' + kqRnd(0.85, 1.15).toFixed(2) + ';--d:' + kqRnd(0, 0.5).toFixed(2) + 's'); if (c2 % 3 === 1) { kqE(hd2, 'kqoglass', '🥂'); } }
+  for (var f2 = 0; f2 < 7; f2++) { kqE(w, 'kqofx', null, 'left:' + kqRnd(60, 1220).toFixed(0) + 'px;top:' + kqRnd(470, 600).toFixed(0) + 'px;--d:' + (0.1 + f2 * 0.17 + kqRnd(0, 0.1)).toFixed(2) + 's'); }
   var rib = kqE(w, 'kqorib'); kqE(rib, 'kqohalf l'); kqE(rib, 'kqohalf r'); kqE(rib, 'kqobow', '🎀');
   var sc = kqE(w, 'kqosc', '✂️');
   var tx = kqE(w, 'kqotx'); kqE(tx, 'kqok', 'Vernissasje'); var b = kqE(tx, 'kqob'); kqLetters(b, 'Utstillingen er åpnet', 0, 0.03);
@@ -15840,6 +15842,27 @@ html.lett .kqap .kqapdust{display:none}
 .kqo .kqob span{display:inline-block;opacity:0;transform:translateY(-30px) scale(1.4)}
 .kqo.tit .kqob span{animation:kqAn .35s cubic-bezier(.2,1.5,.4,1) forwards}
 @media (prefers-reduced-motion:reduce){.kq.kqo{display:none}}
+.kqo .kqodrape{top:0;bottom:0;width:660px;z-index:2;background:linear-gradient(180deg,rgba(0,0,0,.0) 60%,rgba(0,0,0,.45)),repeating-linear-gradient(90deg,#5e0a15 0,#a51a2a 22px,#c42a38 30px,#8a1422 44px,#5e0a15 60px);box-shadow:0 0 40px rgba(0,0,0,.7);transition:transform 1.3s cubic-bezier(.6,0,.25,1)}
+.kqo .kqodrape.l{left:-20px}.kqo .kqodrape.r{right:-20px}
+.kqo.cut .kqodrape.l{transform:translateX(-82%) scaleX(.9)}.kqo.cut .kqodrape.r{transform:translateX(82%) scaleX(.9)}
+.kqo .kqoval{left:0;right:0;top:0;height:120px;z-index:3;background:radial-gradient(ellipse 40px 26px at 40px 0,transparent 98%,#7a0f1c 100%) 0 94px/80px 26px repeat-x,linear-gradient(180deg,#5e0a15,#9a1828 80%,#7a0f1c);box-shadow:0 10px 20px rgba(0,0,0,.6);-webkit-mask:linear-gradient(#000 94px,transparent 94px),radial-gradient(ellipse 40px 26px at 40px 0,#000 98%,transparent 100%) 0 94px/80px 26px repeat-x;mask:linear-gradient(#000 94px,transparent 94px),radial-gradient(ellipse 40px 26px at 40px 0,#000 98%,transparent 100%) 0 94px/80px 26px repeat-x}
+.kqo .kqoval:after{content:'';position:absolute;left:0;right:0;top:84px;height:6px;background:linear-gradient(90deg,#b8862b,#f4cf68,#b8862b)}
+.kqo .kqorib{z-index:4}.kqo .kqosc{z-index:5}
+.kqo .kqohalf{background:linear-gradient(180deg,#ff8a7f 0,#ff5a4f 25%,#c0202a 70%,#8e121c)}
+.kqo .kqotx{z-index:6}
+.kqo .kqocrowd{left:-20px;right:-20px;bottom:0;height:200px;z-index:5}
+.kqo .kqohead{bottom:-30px;width:84px;height:120px;border-radius:50% 50% 14px 14px;background:#07060d;transform:scale(var(--s));transform-origin:50% 100%;box-shadow:0 -2px 0 rgba(255,240,190,.12)}
+.kqo .kqohead:before{content:'';position:absolute;left:-12px;right:-12px;top:96px;height:80px;border-radius:40px 40px 0 0;background:#07060d}
+.kqo .kqoglass{left:56px;top:-10px;font-size:46px;line-height:1;transform:translateY(60px) rotate(10deg);opacity:0;transition:transform .45s cubic-bezier(.2,1.5,.4,1),opacity .2s}
+.kqo.tit .kqoglass{transform:translateY(-30px) rotate(-12deg);opacity:1;transition-delay:var(--d)}
+.kqo.tit .kqohead{animation:kqoBob .5s ease-in-out var(--d) 3 alternate}
+@keyframes kqoBob{to{transform:scale(var(--s)) translateY(-10px)}}
+.kqo .kqofx{width:120px;height:120px;margin:-60px 0 0 -60px;border-radius:50%;z-index:6;background:radial-gradient(circle,#fff 0%,rgba(255,255,255,.7) 20%,transparent 65%);opacity:0;transform:scale(.3)}
+.kqo.tit .kqofx{animation:kqRwFx .35s ease-out var(--d) 2}
+.kqo .kqofr:nth-child(1) .kqospot{transition-delay:.15s}.kqo .kqofr:nth-child(2) .kqospot{transition-delay:.45s}.kqo .kqofr:nth-child(3) .kqospot{transition-delay:.75s}
+.kqo .kqospot:after{content:'';position:absolute;left:-60px;top:14px;width:240px;height:330px;background:linear-gradient(180deg,rgba(255,240,190,.32),transparent);clip-path:polygon(35% 0,65% 0,100% 100%,0 100%);opacity:0;transition:opacity .4s;transition-delay:inherit;mix-blend-mode:screen}
+.kqo.tit .kqospot:after{opacity:1}
+html.lett .kqo .kqohead{animation:none}
 /* lett modus (standard på TV): færre pynteanimasjoner som går i loop */
 html.lett .kql5 .kqlhaze,html.lett .kql5 .kqlspeed,html.lett .kq .kqdust,html.lett .kqld .kqldsp{display:none}
 html.lett .kqsl .kqslstrip.spin{filter:none}html.lett .kqsl .kqslrays{display:none}html.lett .kqa .kqabeam,html.lett .kqrw .kqrwb,html.lett .kqsl .kqslbulb{animation:none!important;opacity:.7}
