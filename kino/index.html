@@ -13232,6 +13232,10 @@ async function kinoTime(year, txt) {
     var c = kqE(row, 'kqtmcol'); var st = kqE(c, 'kqtmstrip');
     if (/\d/.test(ch)) { for (var k = 0; k < 40; k++) { kqE(st, 'kqtmdg', String(k % 10)); } cols.push([c, st, 30 + (+ch)]); } else { kqE(st, 'kqtmdg', ch); }
   });
+  var con = kqE(w, 'kqtmcon'); for (var g = 0; g < 3; g++) { var ga = kqE(con, 'kqtmga g' + g); kqE(ga, 'kqtmnd'); kqE(ga, 'kqtmgl', ['ÅR', 'FLUX', 'KAFFE'][g]); }
+  for (var lb = 0; lb < 10; lb++) { kqE(con, 'kqtmlp', null, 'left:' + (430 + lb * 42) + 'px;--d:' + kqRnd(0, .8).toFixed(2) + 's;background:' + ['#ff5a4a', '#ffd166', '#5dff9a'][lb % 3]); }
+  kqE(con, 'kqtmlev');
+  for (var ar = 0; ar < 2; ar++) { var sv = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); sv.setAttribute('class', 'kqtmarc a' + ar); sv.setAttribute('viewBox', '0 0 200 400'); var pl = document.createElementNS('http://www.w3.org/2000/svg', 'polyline'); var pts = []; for (var q = 0; q <= 10; q++) { pts.push((100 + kqRnd(-40, 40)).toFixed(0) + ',' + (q * 40)); } pl.setAttribute('points', pts.join(' ')); sv.appendChild(pl); w.appendChild(sv); }
   kqE(w, 'kqtmflash'); kqE(w, 'kqvig'); kqE(w, 'kqbar t'); kqE(w, 'kqbar b');
   void w.offsetWidth; w.classList.add('go'); try { SFX.play('whoosh'); SFX.play('rattle', 1); } catch (e) {}
   var t0 = 450, base = 1100, stag = 300, H0 = 150;
@@ -16621,6 +16625,27 @@ html.lett .kq *{mix-blend-mode:normal!important}
 @keyframes kqFMh{from{transform:rotate(var(--a))}to{transform:rotate(var(--b))}}
 .kqf .kqfb{-webkit-box-reflect:below -10px linear-gradient(transparent 55%,rgba(0,0,0,.28))}
 .kqf .kqftx{z-index:3}
+/* Tidsmaskinen v2: messingkonsoll med målere, blinkelamper og spak; elektriske buer under rullingen */
+.kqtm .kqtmcon{left:60px;right:60px;bottom:0;height:230px;border-radius:30px 30px 0 0;background:linear-gradient(180deg,#6a4a1c,#3a260c 30%,#1e1306);box-shadow:0 -10px 40px rgba(0,0,0,.6),inset 0 3px 0 rgba(255,220,150,.4);z-index:3}
+.kqtm .kqtmga{top:20px;width:96px;height:96px;border-radius:50%;background:radial-gradient(circle,#f7ecd0 0 58%,#c9a45a 60% 66%,#5a3e14 68%);box-shadow:0 6px 14px rgba(0,0,0,.6),inset 0 0 10px rgba(0,0,0,.3)}
+.kqtm .kqtmga.g0{left:40px}.kqtm .kqtmga.g1{left:160px}.kqtm .kqtmga.g2{right:40px}
+.kqtm .kqtmnd{left:46px;top:12px;width:4px;height:36px;border-radius:2px;background:#b0201c;transform-origin:50% 100%;transform:rotate(-60deg);transition:transform 1.2s cubic-bezier(.3,1.6,.5,1)}
+.kqtm.go .kqtmnd{animation:kqTmNd .18s ease-in-out infinite alternate}
+.kqtm.lock .kqtmnd{animation:none;transform:rotate(70deg)}
+@keyframes kqTmNd{from{transform:rotate(30deg)}to{transform:rotate(75deg)}}
+.kqtm .kqtmgl{left:0;right:0;top:60px;text-align:center;font:800 11px ui-monospace,Menlo,monospace;letter-spacing:.15em;color:#5a3e14}
+.kqtm .kqtmlp{top:40px;width:18px;height:18px;border-radius:50%;box-shadow:0 0 12px currentColor,inset 0 -3px 4px rgba(0,0,0,.4);animation:kqTmLp .4s steps(2) var(--d) infinite}
+@keyframes kqTmLp{50%{opacity:.25}}
+.kqtm.lock .kqtmlp{animation:none;background:#5dff9a!important;box-shadow:0 0 16px #5dff9a}
+.kqtm .kqtmlev{right:250px;top:-30px;width:16px;height:110px;border-radius:8px;background:linear-gradient(90deg,#8a8a90,#e0e0e6,#6a6a70);transform-origin:50% 100%;transform:rotate(-30deg);transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
+.kqtm .kqtmlev::before{content:'';position:absolute;left:-12px;top:-20px;width:40px;height:40px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ff8070,#b0201c 60%,#5a0e0c)}
+.kqtm.lock .kqtmlev{transform:rotate(30deg)}
+.kqtm .kqtmarc{position:absolute;top:150px;width:120px;height:400px;opacity:0;z-index:2;fill:none;stroke:#cfe6ff;stroke-width:3;filter:drop-shadow(0 0 6px #7fb8ff) drop-shadow(0 0 14px #7fb8ff)}
+.kqtm .kqtmarc.a0{left:260px}.kqtm .kqtmarc.a1{right:260px;transform:scaleX(-1)}
+.kqtm.go:not(.lock) .kqtmarc{animation:kqTmArc .3s steps(3) infinite}
+.kqtm .kqtmarc.a1{animation-delay:.13s!important}
+@keyframes kqTmArc{0%{opacity:0}34%{opacity:1;transform:translateY(-10px)}67%{opacity:.2}100%{opacity:.9;transform:scaleY(-1)}}
+html.lett .kqtm .kqtmarc{filter:none}
 </style>
 <script id="kinoMob">
 // Mobilreaksjoner (kino_patch.py): egen global funksjon så telefonene kan bruke den uansett hvordan hovedskriptet kjører
