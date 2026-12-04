@@ -7771,7 +7771,7 @@ if (ps.ph === 'lobby' && S.lastPh) { S.sent = {}; S.voted = {}; S.badN = {}; S.p
 else if (ps.ph !== 'draw' && S.pres.dr) { S.pres.dr = 0; send({}); }
 S.lastPh = ps.ph;
 }
-render();
+render(); try { if (window.kqPhoneCue) { window.kqPhoneCue(root, ps, S.key); } } catch (e) {}
 },
 fail: function (msg) { S.err = msg; render(true); },
 img: function (m) { if (!m || typeof m.id !== 'string' || typeof m.p !== 'string' || !(m.n >= 1 && m.n <= 4) || !(m.i >= 0 && m.i < m.n)) { return; } var im = S.img[m.id] || (S.img[m.id] = { parts: [], got: 0, n: m.n }); if (im.parts[m.i] == null) { im.parts[m.i] = m.p; im.got++; sfPaint(); } },
@@ -8096,7 +8096,7 @@ if (D && H.phase === 'draw') { ps.dw = {}; D.items.forEach(function (it) { ps.dw
 if (D && D.cur && H.phase === 'lie') { ps.dl = { id: D.cur.id, a: D.cur.k, bad: D.badN, q: D.cur.q }; }
 if (D && D.sq && H.phase === 'slog') { ps.sq = D.sq; }
 if (H.sm && H.phase === 'svote') { ps.sv = { id: H.sm.id, a: H.sm.a.t, b: H.sm.b.t }; }
-if (H.awd && H.phase === 'end') { ps.aw = H.awd; }
+if (H.awd && H.phase === 'end') { ps.aw = H.awd; } if (H.kqc) { ps.kc = { id: H.kqc.id, t: H.kqc.t, k: H.kqc.k, k2: H.kqc.k2, n: H.kqc.n, ag: Date.now() - H.kqc.at }; }
 if (H.game === 'dilem' && H.dm && (H.phase === 'dpick' || H.phase === 'dguess')) { ps.dm = { id: H.dm.id, st: H.dm.st, a: H.dm.q[0], b: H.dm.q[1] }; }
 if (H.game === 'refleks' && H.rf && H.phase === 'rplay') { ps.rf = { id: H.rf.id, go: H.rf.go ? 1 : 0 }; }
 if (H.game === 'skrev' && H.hs) { if (H.phase === 'hwrite') { ps.hw = { id: H.hs.id, q: H.hs.q }; } if (H.phase === 'hguess' && H.hs.cur) { ps.hg = { id: H.hs.cur.id, rid: H.hs.id, x: H.hs.cur.x, q: H.hs.q }; } }
@@ -12851,7 +12851,7 @@ async function kinoSlots() {
   later(150, function () { lev.classList.add('pull'); try { SFX.play('clunk'); } catch (e) {} });
   later(350, function () { strips.forEach(function (s) { s.classList.add('spin'); }); }); later(800, function () { lev.classList.remove('pull'); });
   strips.forEach(function (s, n) { later(1100 + n * 380, function () { if (!w.isConnected) { return; } s.classList.remove('spin'); s.classList.add('stop'); s.parentNode.classList.add('won'); try { SFX.play('thud'); SFX.play('tick'); } catch (e) {} }); });
-  later(2050, function () { if (!w.isConnected) { return; } w.classList.add('tit'); try { SFX.play('coin'); SFX.play('ding'); SFX.play('sting'); } catch (e) {} if (typeof twHit === 'function') { twHit(w, 640, 330, ['#FFD166', '#FF8FA3', '#F6F1E7']); } shake(w, 9); });
+  later(2050, function () { if (!w.isConnected) { return; } w.classList.add('tit'); kqCue('jackpot'); try { SFX.play('coin'); SFX.play('ding'); SFX.play('sting'); } catch (e) {} if (typeof twHit === 'function') { twHit(w, 640, 330, ['#FFD166', '#FF8FA3', '#F6F1E7']); } shake(w, 9); });
   try { await wait(3700); w.classList.add('out'); await wait(380); } finally { setTimeout(function () { if (w.parentNode) { w.remove(); } }, 600); }
 }
 window.kinoSlots = kinoSlots;
@@ -12991,7 +12991,7 @@ async function kinoSpy(sp, caught) {
   var order = figs.slice(), k = 0;
   [500, 760, 1000, 1220, 1420].forEach(function (t, n) { later(t, function () { if (!w.isConnected) { return; } var c = n === 4 ? tgt : order[(figs.indexOf(tgt) + 2 + n * 3) % figs.length]; spot.style.transform = 'translateX(' + (row.offsetLeft + c.offsetLeft + c.offsetWidth / 2 - 640) + 'px)'; if (W3) { kw3Aim(figs.indexOf(c)); } spot.classList.add('on'); try { SFX.play('tick', n % 2); } catch (e) {} }); });
   later(1750, function () { if (!w.isConnected) { return; } w.classList.add('hit'); tgt.classList.add('me'); if (W3) { kw3Won(); } figs.forEach(function (c) { if (c !== tgt) { c.classList.add('dim'); } }); try { SFX.play('bang'); SFX.play('sting'); } catch (e) {} var q = W3 ? kw3Pos(figs.indexOf(tgt)) : stagePos(tgt); if (W3 && q) { q.w = 0; q.h = 0; } if (q && typeof twHit === 'function') { twHit(w, q.x + q.w / 2, q.y + q.h / 2, ['#9BE15D', '#F6F1E7', sp.c || '#FFD166']); } });
-  later(2350, function () { if (!w.isConnected) { return; } w.classList.add('kqstp'); try { SFX.play('stamp'); SFX.play(caught ? 'gavel' : 'whistle'); } catch (e) {} if (!caught) { tgt.classList.add('run'); if (W3) { kw3Run(); } } });
+  later(2350, function () { if (!w.isConnected) { return; } w.classList.add('kqstp'); kqCue(caught ? 'avslort' : 'unna', sp.k); try { SFX.play('stamp'); SFX.play(caught ? 'gavel' : 'whistle'); } catch (e) {} if (!caught) { tgt.classList.add('run'); if (W3) { kw3Run(); } } });
   try { await wait(3800); w.classList.add('out'); await wait(380); } finally { setTimeout(function () { if (w.parentNode) { w.remove(); } if (W3) { kw3Stop(); } }, 600); }
 }
 window.kinoSpy = kinoSpy;
@@ -13128,7 +13128,7 @@ window.kinoLie = kinoLie;
 
 // ---- Skogsrådet: «FELT» – bildet mister fargene, kameraet kryper inn, stor tekst (Elgfest sin egen variant av et dødsbilde) ----
 function kqFeltWrap(x, p) {
-  var w = kqWrap('kqfelt', 'kqfe');
+  var w = kqWrap('kqfelt', 'kqfe'); kqCue('felt', p && p.k);
   kqE(w, 'kqfesat'); kqE(w, 'kqfedark'); kqE(w, 'kqfeflash'); kqE(w, 'kqfegrain');
   var band = kqE(w, 'kqfeband'); kqE(band, 'kqfebig', 'FELT'); kqE(band, 'kqfesub', (p && p.n ? p.n : 'Noen') + ' er ute av Skogsrådet');
   void w.offsetWidth; w.classList.add('go');
@@ -13340,11 +13340,23 @@ async function kinoKO(wp, lp) {
   kqE(w, 'kqvig'); kqE(w, 'kqbar t'); kqE(w, 'kqbar b');
   void w.offsetWidth; w.classList.add('go'); try { SFX.play('whoosh'); SFX.play('drum', 0.6); } catch (e) {}
   later(700, function () { if (w.isConnected) { w.classList.add('dash'); try { SFX.play('whoosh'); } catch (e) {} } });
-  later(1050, function () { if (!w.isConnected) { return; } w.classList.add('hit'); try { figMood(lf, 'sad'); } catch (e) {} try { SFX.play('bang'); SFX.play('thud'); SFX.play('boing'); } catch (e) {} shake(w, 22); });
+  later(1050, function () { if (!w.isConnected) { return; } w.classList.add('hit'); kqCue('ko', wp.k, lp.k); try { figMood(lf, 'sad'); } catch (e) {} try { SFX.play('bang'); SFX.play('thud'); SFX.play('boing'); } catch (e) {} shake(w, 22); });
   later(1350, function () { if (w.isConnected) { w.classList.add('txt'); try { figMood(wf, 'happy'); } catch (e) {} try { SFX.play('stamp'); SFX.play('fanfare'); } catch (e) {} } });
   try { await wait(3300); w.classList.add('out'); await wait(420); } finally { setTimeout(function () { if (w.parentNode) { w.remove(); } }, 600); }
 }
 window.kinoKO = kinoKO;
+
+// ---- Mobilreaksjoner: de største kino-øyeblikkene vises også på telefonene (JACKPOT, AVSLØRT, KNOCKOUT, FELT) ----
+function kqCue(t, k, k2) {
+  try {
+    if (!kinoOk() || !H) { return; }
+    var id = Date.now().toString(36) + Math.floor(Math.random() * 1e4).toString(36), p = k ? P(k) : null;
+    H.kqc = { id: id, t: t, k: k || '', k2: k2 || '', n: p ? p.n : '', at: Date.now() };
+    pushState();
+    setTimeout(function () { if (H.kqc && H.kqc.id === id) { H.kqc = null; pushState(); } }, 6000);
+  } catch (e) {}
+}
+window.kqCue = kqCue;
 
 // ---- Skogsrådet i 3D: bullet time med den ekte elgen, revolver, kula i sakte film rundt kamera ----
 var KB3 = null;
@@ -16496,4 +16508,63 @@ html.lett .kqcr .kqcrbeam{animation:none!important}
 @media (prefers-reduced-motion:reduce){.kq,.kq.out{transform:none}}
 /* Lett modus (standard på TV): behold billige transform/opacity-animasjoner, men ingen blend-modus */
 html.lett .kq *{mix-blend-mode:normal!important}
+.kqpc{position:absolute;inset:0;z-index:2147483000;pointer-events:none;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-family:var(--display,system-ui);background:radial-gradient(ellipse 80% 60% at 50% 45%,rgba(40,20,60,.9),rgba(7,6,13,.96));animation:kqpcLife 2.9s ease forwards}
+@keyframes kqpcLife{0%{opacity:1}85%{opacity:1}100%{opacity:0}}
+.kqpc .kqpcfx{position:absolute;inset:-50%;opacity:.55}
+.kqpc .kqpcic{position:relative;font-size:84px;line-height:1;animation:kqpcPop .45s cubic-bezier(.2,1.7,.4,1) both}
+.kqpc .kqpcb{position:relative;margin-top:10px;padding:0 14px;font-weight:900;font-size:44px;line-height:1.05;color:#F6F1E7;text-transform:uppercase;text-shadow:0 4px 0 rgba(0,0,0,.45);animation:kqpcPop .45s cubic-bezier(.2,1.7,.4,1) .12s both}
+.kqpc .kqpcs{position:relative;margin-top:8px;padding:0 20px;font-weight:700;font-size:18px;color:rgba(246,241,231,.85);animation:kqpcPop .4s ease-out .3s both}
+@keyframes kqpcPop{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:none}}
+.kqpc-j .kqpcfx{background:repeating-conic-gradient(rgba(255,209,102,.35) 0 9deg,transparent 9deg 22deg);animation:kqslSpin 6s linear infinite}
+.kqpc-j .kqpcb{color:#FFD166}
+.kqpc .kqpccoin{position:absolute;top:-50px;width:34px;height:34px;margin-left:-17px;border-radius:50%;background:radial-gradient(circle at 38% 34%,#fff3c4 0 12%,#FFD166 30%,#d49a2a 62%,#8a5a12 100%);animation:kqpcCoin 1.5s cubic-bezier(.45,0,.9,.6) var(--d) forwards}
+@keyframes kqpcCoin{to{transform:translateY(110vh) rotate(540deg)}}
+.kqpc-a .kqpcfx{background:linear-gradient(90deg,rgba(255,40,50,.7),transparent 45%,transparent 55%,rgba(40,110,255,.7));animation:kqpcPol .5s steps(2) infinite}
+@keyframes kqpcPol{50%{transform:scaleX(-1)}}
+.kqpc-a .kqpcb{color:#FF5A5F}
+.kqpc-a.me .kqpcb{animation:kqpcPop .45s cubic-bezier(.2,1.7,.4,1) .12s both,kqpcShake .12s linear .6s 8}
+@keyframes kqpcShake{0%,100%{transform:none}25%{transform:translateX(-6px) rotate(-2deg)}75%{transform:translateX(6px) rotate(2deg)}}
+.kqpc-u .kqpcfx{background:radial-gradient(ellipse 50% 30% at 30% 90%,rgba(200,220,210,.5),transparent 70%),radial-gradient(ellipse 50% 30% at 70% 95%,rgba(200,220,210,.45),transparent 70%)}
+.kqpc-u .kqpcb{color:#9BE15D}
+.kqpc-k .kqpcfx{background:repeating-conic-gradient(rgba(255,120,60,.35) 0 6deg,transparent 6deg 18deg);animation:kqslSpin 8s linear infinite}
+.kqpc-k .kqpcb{color:transparent;background:linear-gradient(180deg,#FFE27A,#FF8A3D 55%,#E2453C);-webkit-background-clip:text;background-clip:text;font-size:52px}
+.kqpc-x{background:radial-gradient(ellipse at 50% 45%,#2a2a2a,#050505)}
+.kqpc-x .kqpcb{color:#bbb;font-size:72px}
+.kqpc-f{background:radial-gradient(ellipse at 50% 45%,#3a3a3a,#0a0a0a)}
+.kqpc-f .kqpcb{font-size:84px;color:#fff;letter-spacing:.06em}
+.kqpc-f.me .kqpcb{color:#E2453C}
+.kqpc-f .kqpcic{filter:grayscale(1)}
+#phone > .kqpc{position:fixed}
+.kqpc-k .kqpcb{font-size:40px}
+.kqpc .kqpcb{max-width:100%;overflow-wrap:anywhere}
 </style>
+<script id="kinoMob">
+// Mobilreaksjoner (kino_patch.py): egen global funksjon så telefonene kan bruke den uansett hvordan hovedskriptet kjører
+(function () {
+function kqPhoneCue(root, ps, me) {
+  if (!root) { return; }
+  var c = ps && ps.kc;
+  if (!c) { if (root._kqc === undefined) { root._kqc = null; } return; }
+  if (root._kqc === undefined && !(c.ag < 2000)) { root._kqc = c.id; return; }
+  if (root._kqc === c.id) { return; } root._kqc = c.id;
+  var mine = !!me && c.k === me, hit = !!me && c.k2 === me, nm = c.n || '';
+  var S = {
+    jackpot: ['j', '🎰', 'JACKPOT!', 'Se på TV-en!', [60, 40, 60, 40, 220]],
+    avslort: mine ? ['a', '🚨', 'Du er avslørt!', 'Skogen så rett gjennom deg', [300, 100, 300, 100, 300]] : ['a', '🚨', 'AVSLØRT!', nm + ' var spionen', [120, 80, 120]],
+    unna: mine ? ['u', '🕶️', 'Du slapp unna!', 'Ingen fant spionen', [80, 60, 80]] : ['u', '💨', 'Slapp unna!', nm + ' var spionen', [100]],
+    ko: mine ? ['k', '🥊', 'KNOCKOUT!', 'Alle stemte på deg', [60, 40, 60, 40, 300]] : hit ? ['x', '💫', 'K.O.', 'Du ble slått ut', [450]] : ['k', '🥊', 'KNOCKOUT!', nm + ' tok alle stemmene', [80]],
+    felt: mine ? ['f', '🫎', 'FELT', 'Du er ute av Skogsrådet', [500, 250, 500]] : ['f', '🫎', 'FELT', nm + ' er ute', [140]]
+  }[c.t];
+  if (!S) { return; }
+  var host = root.id === 'phone' ? document.body : root;
+  try { if (host !== document.body && getComputedStyle(host).position === 'static') { host.style.position = 'relative'; } } catch (e) {}
+  var o = document.createElement('div'); o.className = 'kqpc kqpc-' + S[0] + (mine || hit ? ' me' : '');
+  ['kqpcfx', 'kqpcic', 'kqpcb', 'kqpcs'].forEach(function (cl, i) { var e = document.createElement('div'); e.className = cl; if (i === 1) { e.textContent = S[1]; } if (i === 2) { e.textContent = S[2]; } if (i === 3) { e.textContent = S[3]; } o.appendChild(e); });
+  if (S[0] === 'j') { for (var q = 0; q < 14; q++) { var cn = document.createElement('div'); cn.className = 'kqpccoin'; cn.style.left = (Math.random() * 100).toFixed(1) + '%'; cn.style.setProperty('--d', (Math.random() * 0.8).toFixed(2) + 's'); o.appendChild(cn); } }
+  if (host === document.body) { o.style.position = 'fixed'; } host.appendChild(o);
+  try { if (navigator.vibrate) { navigator.vibrate(S[4]); } } catch (e) {}
+  setTimeout(function () { o.remove(); }, 3000);
+}
+window.kqPhoneCue = kqPhoneCue;
+})();
+</script>
