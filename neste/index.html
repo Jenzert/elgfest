@@ -12599,7 +12599,8 @@ async function kinoWinner() {
     w.classList.add('won'); kqCue('vinner', wins[0]); figs.forEach(function (c) { var win = wins.indexOf(c._p.k) >= 0; c.classList.add(win ? 'win' : 'lose');  });
     try { SFX.play('thud'); SFX.play('sting'); } catch (e) {}
     if (W3) { kw3Won(); } var q = W3 ? kw3Pos(ti) : stagePos ? stagePos(tgt) : null; if (q && W3) { q.w = 0; q.h = 0; } if (typeof twHit === 'function') { twHit(w, q ? q.x + q.w / 2 : 640, q ? q.y + q.h / 2 : 420, [top.c || '#FFD166', '#FFD166', '#F6F1E7', '#FF8FA3']); }
-    await wait(2300);
+    await wait(1500);
+    if (w.isConnected && wins.length === 1) { w.classList.add('hero'); if (W3) { kw3Hero(ti, top.c); } kqHero(w, { acc: top.c, kick: 'Kveldens elg · ' + top.s + ' poeng', name: top.n, tag: 'Vinner', quote: 'Takk til meg selv. Og elgen.', stats: kqHeroStats(top, [['Ære', 100, 100]]) }); try { SFX.play('thud'); SFX.play('kqcrowd', 0.8); } catch (e) {} await wait(1600); }
     setTimeout(function () { if (w.isConnected) { kinoWinnerOut(); } }, 6000);
   } catch (e) { w.remove(); if (W3) { kw3Stop(); } throw e; }
 }
@@ -12635,7 +12636,8 @@ async function kinoRound() {
   try { SFX.play('whoosh'); } catch (e) {}
   later(450, function () { try { SFX.play('thud'); } catch (e) {} });
   later(800, function () { if (W3 && w.isConnected) { kw3Won(); } try { SFX.play('ding'); SFX.play('coin'); } catch (e) {} if (typeof twHit === 'function' && w.isConnected) { var q3 = W3 ? kw3Pos(0) : null; twHit(w, q3 ? q3.x : 420, q3 ? q3.y : 260, [best.c || '#FFD166', '#FFD166', '#F6F1E7']); } });
-  try { await wait(W3 ? 2700 : 2300); w.classList.add('out'); await wait(350); } finally { if (W3) { kw3Stop(); } setTimeout(function () { if (w.parentNode) { w.remove(); } }, 600); }
+  later(1500, function () { if (!w.isConnected) { return; } w.classList.add('hero'); if (W3) { kw3Hero(0, best.c); } kqHero(w, { acc: best.c, kick: 'Rundens elg · +' + best.gain + ' poeng', name: best.n, tag: 'Formtopp', quote: 'Den runden var min.', stats: kqHeroStats(best, [['Runden', best.gain, Math.max.apply(null, H.players.map(function (q) { return q.gain || 0; }))]]) }); try { SFX.play('thud'); } catch (e) {} });
+  try { await wait(W3 ? 3900 : 3500); w.classList.add('out'); await wait(350); } finally { if (W3) { kw3Stop(); } setTimeout(function () { if (w.parentNode) { w.remove(); } }, 600); }
   await kinoLeadChange();
 }
 window.kinoRound = kinoRound;
@@ -13380,7 +13382,8 @@ async function kinoGavel(p, v) {
   later(380, function () { try { SFX.play('tick'); } catch (e) {} });
   later(820, function () { if (!w.isConnected) { return; } w.classList.add('hit'); if (W3) { kw3Ko('hit'); } try { SFX.play('bang'); SFX.play('stamp'); SFX.play('thud'); } catch (e) {} shake(w, 18); });
   later(1100, function () { if (w.isConnected) { w.classList.add('txt'); if (W3) { kw3Won(); } try { SFX.play('ding'); SFX.play('coin'); SFX.play('kqcrowd', 0.6); } catch (e) {} } });
-  try { await wait(2700); w.classList.add('out'); await wait(420); } finally { if (W3) { kw3Stop(); } setTimeout(function () { if (w.parentNode) { w.remove(); } }, 600); }
+  later(2300, function () { if (!w.isConnected) { return; } w.classList.add('hero'); if (W3) { kw3Hero(0, p.c); } kqHero(w, { acc: p.c, kick: 'Solgt for 🌰 ' + v, name: p.n, tag: 'Kunstsamler', quote: 'Det var et kupp. For meg.', stats: kqHeroStats(p, [['Budlyst', 100, 100]]) }); try { SFX.play('thud'); } catch (e) {} });
+  try { await wait(W3 ? 4600 : 4000); w.classList.add('out'); await wait(420); } finally { if (W3) { kw3Stop(); } setTimeout(function () { if (w.parentNode) { w.remove(); } }, 600); }
 }
 window.kinoGavel = kinoGavel;
 
@@ -13409,9 +13412,22 @@ async function kinoKO(wp, lp) {
   later(700, function () { if (w.isConnected) { w.classList.add('dash'); if (W3) { kw3Ko('dash'); } try { SFX.play('whoosh'); } catch (e) {} } });
   later(1050, function () { if (!w.isConnected) { return; } w.classList.add('hit'); if (W3) { kw3Ko('hit'); } kqCue('ko', wp.k, lp.k); if (!W3) { try { figMood(lf, 'sad'); } catch (e) {} } try { SFX.play('bang'); SFX.play('thud'); SFX.play('boing'); SFX.play('kqcrowd', 1); } catch (e) {} shake(w, 22); });
   later(1350, function () { if (w.isConnected) { w.classList.add('txt'); if (W3) { kw3Won(); } else { try { figMood(wf, 'happy'); } catch (e) {} } try { SFX.play('stamp'); SFX.play('fanfare'); } catch (e) {} } });
-  try { await wait(3300); w.classList.add('out'); await wait(420); } finally { if (W3) { kw3Stop(); } setTimeout(function () { if (w.parentNode) { w.remove(); } }, 600); }
+  later(2350, function () { if (!w.isConnected) { return; } w.classList.add('hero'); if (W3) { kw3Hero(0, wp.c); } kqHero(w, { acc: wp.c, kick: 'Knockout · ' + lp.n + ' ligger i tauene', name: wp.n, tag: 'Mesterbokser', quote: 'Alle stemte på meg. Selvfølgelig.', stats: kqHeroStats(wp, [['Slagkraft', 100, 100]]) }); try { SFX.play('thud'); SFX.play('kqcrowd', 0.6); } catch (e) {} });
+  try { await wait(W3 ? 4900 : 4400); w.classList.add('out'); await wait(420); } finally { if (W3) { kw3Stop(); } setTimeout(function () { if (w.parentNode) { w.remove(); } }, 600); }
 }
 window.kinoKO = kinoKO;
+
+// ---- Hovedrolle-plakaten (Djevelelg-stil): skrått navnebånd, rolle, sitat og statistikkpanel ----
+function kqRank(p) { var ps = (H.players || []).slice().sort(function (a, b) { return b.s - a.s; }); return ps.indexOf(p) + 1; }
+function kqHeroStats(p, extra) { var ps = H.players || [], top = Math.max.apply(null, ps.map(function (q) { return q.s || 0; }).concat([1])), rk = kqRank(p); return [['Poeng', p.s || 0, top], ['Plass', rk > 0 ? '#' + rk : '–', 100 - (rk - 1) / Math.max(1, ps.length - 1) * 85]].concat(extra || []); }
+function kqHero(w, o) {
+  var el = kqE(w, 'kqhero'); el.style.setProperty('--acc', o.acc || '#FFD166');
+  kqE(el, 'kqhband'); var nm = kqE(el, 'kqhnm'); kqE(nm, 'kqhk', o.kick || '');
+  var nb = kqE(nm, 'kqhn'), n = String(o.name || '').toUpperCase(); nb.textContent = n; nb.style.fontSize = (n.length > 12 ? 70 : n.length > 8 ? 96 : 128) + 'px';
+  if (o.tag) { kqE(nm, 'kqht', o.tag); } if (o.quote) { kqE(nm, 'kqhq', '«' + o.quote + '»'); }
+  if (o.stats && o.stats.length) { var st = kqE(el, 'kqhst'); o.stats.slice(0, 4).forEach(function (r, i) { var d = kqE(st, 'kqhr'); kqE(d, 'kqhl', r[0]); kqE(d, 'kqhv', String(r[1])); var bar = kqE(d, 'kqhb'); var u = kqE(bar, 'kqhu'); var pc = typeof r[1] === 'number' && r[2] ? Math.max(4, Math.min(100, r[1] / r[2] * 100)) : (r[2] || 60); later(650 + i * 140, function () { u.style.width = pc.toFixed(0) + '%'; try { SFX.play('tick', 1); } catch (e) {} }); }); }
+  void el.offsetWidth; el.classList.add('on'); return el;
+}
 
 // ---- Mobilreaksjoner: de største kino-øyeblikkene vises også på telefonene (JACKPOT, AVSLØRT, KNOCKOUT, FELT) ----
 function kqCue(t, k, k2, nm) {
@@ -13708,7 +13724,7 @@ function kw3Ready(shown, wins, mode) {
     var sh = new THREE.Mesh(new THREE.CircleGeometry(0.75, 24), new THREE.MeshBasicMaterial({ color: 0, transparent: true, opacity: 0.3, depthWrite: false })); sh.rotation.x = -Math.PI / 2; sh.scale.set(1, 0.4, 1); sh.position.set(s.position.x, 0.03, 0.8); K.sc.add(sh);
     K.figs.push({ s: s, sh: sh, p: p, x: s.position.x, lift: 0, win: false });
   });
-  kw3Mode(mode || 'win'); K.runT = -1; K.koDash = K.koHit = K.koFire = -1; K.awI = -1; K.awT = -1;
+  kw3Mode(mode || 'win'); K.runT = -1; K.koDash = K.koHit = K.koFire = -1; K.awI = -1; K.awT = -1; K.heroI = -1; if (K.hg) { K.hg.g.visible = false; }
   if (mode === 'ko' && K.figs.length > 1) { K.figs[0].x = -2.6; K.figs[1].x = 2.4; K.figs[1].flip = -1; K.figs[1].s.material.side = THREE.DoubleSide; }
   if (mode === 'gavel' && K.figs.length) { K.figs[0].x = -0.4; }
   if (mode === 'sab' && K.figs.length > 1) { K.figs[0].x = -3.6; K.figs[1].x = 3.6; K.figs[1].flip = -1; K.figs[1].s.material.side = THREE.DoubleSide; }
@@ -13902,6 +13918,52 @@ function kw3WarmModes(done) {
   }
   ric(step, { timeout: 2000 }); return true;
 }
+// Hovedrolle-plakat: kamera svinger inn til nærbilde av én figur, med farget motlys og glød bak (Djevelelg-nivå)
+function kw3Hero(i, acc) {
+  var K = KW3; if (!K || !K.figs[i]) { return; }
+  if (!K.hg) {
+    var g = new THREE.Group(), gT = kb3Tex(256, 256, function (x) { var gr = x.createRadialGradient(128, 128, 0, 128, 128, 128); gr.addColorStop(0, 'rgba(255,255,255,.95)'); gr.addColorStop(0.35, 'rgba(255,255,255,.35)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = gr; x.fillRect(0, 0, 256, 256); });
+    var glow = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: gT, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, fog: false, toneMapped: false })); g.add(glow);
+    var bT = kb3Tex(8, 256, function (x, w, hh) { var gr = x.createLinearGradient(0, 0, 0, hh); gr.addColorStop(0, 'rgba(255,255,255,.85)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = gr; x.fillRect(0, 0, w, hh); });
+    var beams = [-1, 1].map(function (sd) { var b = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 1.9, 12, 24, 1, true), new THREE.MeshBasicMaterial({ map: bT, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, fog: false, toneMapped: false })); b.geometry.translate(0, -6, 0); g.add(b); return b; });
+    var pool = new THREE.Mesh(new THREE.CircleGeometry(1, 40), new THREE.MeshBasicMaterial({ map: gT, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending })); pool.rotation.x = -Math.PI / 2; g.add(pool);
+    var DN = 220, dg = new THREE.BufferGeometry(), da = new Float32Array(DN * 3); for (var k = 0; k < DN; k++) { da[k * 3] = (Math.random() - 0.5) * 6; da[k * 3 + 1] = Math.random() * 6; da[k * 3 + 2] = (Math.random() - 0.5) * 4; } dg.setAttribute('position', new THREE.BufferAttribute(da, 3));
+    var dust = new THREE.Points(dg, new THREE.PointsMaterial({ map: gT, size: 0.09, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: 0.8, toneMapped: false })); dust.frustumCulled = false; g.add(dust);
+    g.visible = false; K.sc.add(g); K.hg = { g: g, glow: glow, beams: beams, pool: pool, dust: dust };
+  }
+  K.heroI = i; K.heroT = (performance.now() - K.t0) / 1000; var c = new THREE.Color(acc || '#FFD166');
+  K.hg.glow.material.color.copy(c); K.hg.pool.material.color.copy(c); K.hg.beams[0].material.color.copy(c).lerp(new THREE.Color(0xffffff), 0.3); K.hg.beams[1].material.color.copy(c); K.hg.g.visible = true;
+  try { SFX.play('whoosh'); } catch (e) {}
+}
+function kw3HeroFrame(t, dt) {
+  var K = KW3; if (!K || K.heroI == null || K.heroI < 0 || !K.hg) { return; } var f = K.figs[K.heroI]; if (!f) { return; }
+  var u = t - K.heroT, e = kb3Sm(0, 0.6, u), p = f.s.position, H2 = f.s.scale.y, d = H2 * 2.0 + 0.5, side = f.flip || 1;
+  var cp = new THREE.Vector3(p.x - 1.0 * side + 0.25 * Math.sin(u * 0.5), p.y + H2 * 0.58, p.z + d - 0.35 * u), lp = new THREE.Vector3(p.x - H2 * 0.42 * side, p.y + H2 * 0.57, p.z);
+  var cur = K.cam.position.clone(), dir0 = new THREE.Vector3(); K.cam.getWorldDirection(dir0); var curL = cur.clone().add(dir0.multiplyScalar(cp.distanceTo(lp)));
+  K.cam.position.copy(cur.lerp(cp, e)); K.cam.lookAt(curL.lerp(lp, e)); K.cam.fov = K.cam.fov + (30 - K.cam.fov) * e; K.cam.updateProjectionMatrix();
+  var hg = K.hg; hg.glow.position.set(p.x, p.y + H2 * 0.55, p.z - 1.2); hg.glow.scale.setScalar(H2 * 2.6 * (0.9 + 0.1 * Math.sin(u * 2))); hg.glow.material.opacity = 0.75 * e;
+  hg.pool.position.set(p.x, 0.03, p.z); hg.pool.scale.setScalar(H2 * 0.55); hg.pool.material.opacity = 0.9 * e;
+  hg.beams.forEach(function (b, j) { var sd = j ? 1 : -1; b.position.set(p.x + sd * 3.2, 9.5, p.z - 2.5); var tg = new THREE.Vector3(p.x + sd * 0.3, p.y + H2 * 0.5, p.z), dv = tg.clone().sub(b.position), L = dv.length(); b.scale.set(1, L / 12, 1); b.quaternion.setFromUnitVectors(new THREE.Vector3(0, -1, 0), dv.normalize()); b.material.opacity = 0.32 * e; });
+  hg.dust.position.set(p.x, 0, p.z); var da = hg.dust.geometry.attributes.position.array; for (var k = 0; k < da.length; k += 3) { da[k + 1] += dt * (0.15 + (k % 7) * 0.03); da[k] += Math.sin(t + k) * dt * 0.05; if (da[k + 1] > 6) { da[k + 1] = 0; } } hg.dust.geometry.attributes.position.needsUpdate = true; hg.dust.material.opacity = 0.8 * e;
+  f.s.material.color.setScalar(1); f.s.material.rotation = 0;
+}
+// Atmosfære i alle scenene: røykslør i flere lag, bakkedis og svevende lysstøv (ikke på pulten og i tunnelen)
+function kw3Atm(K) {
+  var g = new THREE.Group(), seed = 7; function rnd() { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }
+  var sT = kb3Tex(512, 256, function (x, w, hh) { x.clearRect(0, 0, w, hh); for (var i = 0; i < 90; i++) { var cx = rnd() * w, cy = hh * (0.25 + rnd() * 0.5), r = 30 + rnd() * 90, gr = x.createRadialGradient(cx, cy, 0, cx, cy, r); gr.addColorStop(0, 'rgba(255,255,255,' + (0.05 + rnd() * 0.08).toFixed(3) + ')'); gr.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = gr; x.fillRect(cx - r, cy - r, r * 2, r * 2); [-w, w].forEach(function (o) { var g2 = x.createRadialGradient(cx + o, cy, 0, cx + o, cy, r); g2.addColorStop(0, 'rgba(255,255,255,.06)'); g2.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = g2; x.fillRect(cx + o - r, cy - r, r * 2, r * 2); }); } });
+  sT.wrapS = THREE.RepeatWrapping;
+  var lay = [[-3.2, 5.5, 34, 12, 0.55], [0.2, 3.2, 30, 8, 0.4], [3.6, 1.6, 28, 5, 0.3]].map(function (q, i) { var t2 = sT.clone(); t2.needsUpdate = true; t2.wrapS = THREE.RepeatWrapping; t2.repeat.set(1.4 + i * 0.3, 1); var m = new THREE.Mesh(new THREE.PlaneGeometry(q[2], q[3]), new THREE.MeshBasicMaterial({ map: t2, transparent: true, opacity: q[4], depthWrite: false, blending: THREE.AdditiveBlending, color: 0xffd8c0, fog: false })); m.position.set(0, q[1], q[0]); m.userData.sp = 0.006 + i * 0.004; m.userData.o = q[4]; g.add(m); return m; });
+  var gf = new THREE.Mesh(new THREE.PlaneGeometry(40, 14), new THREE.MeshBasicMaterial({ map: sT, transparent: true, opacity: 0.35, depthWrite: false, blending: THREE.AdditiveBlending, color: 0xe8d0ff, fog: false })); gf.rotation.x = -Math.PI / 2; gf.position.set(0, 0.25, 1); g.add(gf);
+  var dT = kb3Tex(32, 32, function (x) { var gr = x.createRadialGradient(16, 16, 0, 16, 16, 16); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = gr; x.fillRect(0, 0, 32, 32); });
+  var DN = 420, dg = new THREE.BufferGeometry(), da = new Float32Array(DN * 3); for (var k = 0; k < DN; k++) { da[k * 3] = (rnd() - 0.5) * 26; da[k * 3 + 1] = rnd() * 10; da[k * 3 + 2] = -4 + rnd() * 10; } dg.setAttribute('position', new THREE.BufferAttribute(da, 3));
+  var dust = new THREE.Points(dg, new THREE.PointsMaterial({ map: dT, size: 0.07, transparent: true, opacity: 0.55, depthWrite: false, blending: THREE.AdditiveBlending, color: 0xfff0d8, toneMapped: false })); dust.frustumCulled = false; g.add(dust);
+  K.sc.add(g); K.atm = { g: g, lay: lay, gf: gf, dust: dust };
+}
+function kw3AtmFrame(t, dt) {
+  var K = KW3; if (!K) { return; } if (!K.atm) { kw3Atm(K); } var A = K.atm, on = K.mode !== 'avis' && K.mode !== 'time'; A.g.visible = on; if (!on) { return; }
+  var tint = K.wash && K.wash.visible ? K.wash.color : null; A.lay.forEach(function (m, i) { m.material.map.offset.x = t * m.userData.sp * (i % 2 ? -1 : 1); m.material.opacity = m.userData.o * (0.85 + 0.15 * Math.sin(t * 0.4 + i)); if (tint) { m.material.color.setRGB(1, 0.86, 0.76).lerp(tint, 0.35); } });
+  A.gf.material.map.offset.x = t * 0.01; var da = A.dust.geometry.attributes.position.array; for (var k = 0; k < da.length; k += 3) { da[k] += Math.sin(t * 0.3 + k) * dt * 0.08; da[k + 1] += dt * (0.05 + (k % 5) * 0.02); if (da[k + 1] > 10) { da[k + 1] = 0; } } A.dust.geometry.attributes.position.needsUpdate = true;
+}
 function kw3Mode(m) {
   var K = KW3; if (!K) { return; } K.mode = m; var spy = m === 'spy', ko = m === 'ko';
   if (ko && !K.ring) { kw3Ring(K); } if (K.ring) { K.ring.visible = ko; }
@@ -14049,6 +14111,8 @@ function kw3Frame(t, dt) {
   // konfetti
   if (K.conf.visible) { var m = new THREE.Matrix4(), q = new THREE.Quaternion(), e3 = new THREE.Euler(), pp = new THREE.Vector3(), s1 = new THREE.Vector3(1, 1, 1);
     K.cD.forEach(function (d, i) { d.y -= d.vy * dt; if (d.y < 0) { d.y = 9 + Math.random() * 3; } d.r += d.vr * dt; e3.set(d.r, d.r * 0.7, 0); q.setFromEuler(e3); pp.set(d.x + Math.sin(t * 2 + d.sw) * 0.4, d.y, d.z); m.compose(pp, q, s1); K.conf.setMatrixAt(i, m); }); K.conf.instanceMatrix.needsUpdate = true; }
+  kw3AtmFrame(t, dt);
+  kw3HeroFrame(t, dt);
   K.e.tick(performance.now());
   K.R.render(K.sc, K.cam);
 }
@@ -14057,7 +14121,7 @@ function kw3Start(w) {
   (function loop() { if (!K.live) { return; } var now = performance.now(), dt = Math.min(0.05, (now - last) / 1000); last = now; kw3Frame((now - K.t0) / 1000, dt); requestAnimationFrame(loop); })();
 }
 function kw3Stop() { if (KW3) { KW3.live = false; if (KW3.cv.parentNode) { KW3.cv.remove(); } } }
-window.kw3Warm = kw3Warm; window.kw3Ko = kw3Ko; window.kw3WarmModes = kw3WarmModes; window.kw3AwShow = kw3AwShow; window.kw3Scale = kw3Scale; window.kw3ScaleAdd = kw3ScaleAdd; window.kw3ScaleEnd = kw3ScaleEnd; window.kw3PanPos = kw3PanPos; window.kw3Avis = kw3Avis; window.kw3AvisStamp = kw3AvisStamp; window.kw3Orb = kw3Orb; window.kw3Get = function () { return KW3; }; window.kw3Frame = kw3Frame;
+window.kw3Warm = kw3Warm; window.kw3Ko = kw3Ko; window.kw3Hero = kw3Hero; window.kw3WarmModes = kw3WarmModes; window.kw3AwShow = kw3AwShow; window.kw3Scale = kw3Scale; window.kw3ScaleAdd = kw3ScaleAdd; window.kw3ScaleEnd = kw3ScaleEnd; window.kw3PanPos = kw3PanPos; window.kw3Avis = kw3Avis; window.kw3AvisStamp = kw3AvisStamp; window.kw3Orb = kw3Orb; window.kw3Get = function () { return KW3; }; window.kw3Frame = kw3Frame;
 
 function wipe(label, sub, icon) { return cineWrap(wipe0(label, sub, icon)); }
 function wipe0(label, sub, icon) { var nwp = newWipe(label, sub, icon); if (nwp) { return nwp; } if (vcRandomOk(label)) { return vibeCheck({ random: true }).then(function () { return wipe(label, sub, icon); }); } if (label && icon !== false && !H.konWiped && H.phase !== 'lobby' && Math.random() < 0.16 && !/^(Duell!|Pallen|Poengtavla)$/.test(label)) { H.konWiped = 1; later(60000, function () { H.konWiped = 0; }); return konWipe(label, sub); }  if (label && H.game === 'dilem' && /^(Dilemma \d|Siste dilemma)/.test(label)) { return dmWipe(label, sub); } if (label && H.game === 'tid' && /^Kort \d/.test(label)) { return calWipe(label, sub); } if (label && H.game === 'bloff' && /^Kule \d/.test(label)) { return ballWipe(label, sub); } if (label && H.game === 'auk' && /^Skatt nr/.test(label)) { return aukWipe(label, sub); } if (label && H.game === 'hvem' && /^Spørsmål \d/.test(label)) { return spotWipe(label, sub); } if (label === 'Duell!') { return vsWipe(label, sub); } if (label && H.game === 'staf' && /^Stafett \d/.test(label)) { return batonWipe(label, sub); } if (label && H.game === 'skrev' && /^Runde \d/.test(label)) { return envWipe(label, sub); } if (label && H.game === 'quiz' && /^Spørsmål \d/.test(label)) { return flipWipe(label, sub); } if (label && H.game === 'spion' && /^Runde \d/.test(label)) { return spyWipe(label, sub); } if (label && H.game === 'est' && /^(Tall \d|Siste tall)/.test(label)) { return gaugeWipe(label.replace('!', ''), sub); } if (label && kinoOk() && (/^Siste kule/.test(label) || sub === 'Siste spørsmål')) { return kinoFinale(label, sub); } if (label && (/^Siste kule/.test(label) || sub === 'Siste spørsmål')) { return curtain(label.replace('!', ''), sub).then(function () { later(300, curtainOpen); return wait(500); }); } if (label && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) { return slashWipe(label, sub); } var w = $('wipe'); w.querySelector('b').textContent = label || ''; w.querySelector('small').textContent = sub || ''; w.querySelector('.wic').innerHTML = label && icon !== false ? (GICON[H.game] || '') : ''; w.classList.remove('go', 'lab'); void w.offsetWidth; w.classList.add('go'); if (label) { w.classList.add('lab'); } SFX.play('whoosh'); if (label) { setTimeout(function () { SFX.play('sting'); }, T(300)); } return wait(label ? 1150 : 470); }
@@ -17122,6 +17186,31 @@ html.lett .kqtm .kqtmarc{filter:none}
 /* Prisutdeling i ekte 3D: scenen med elgen som konferansier og vinneren som løper inn er WebGL; konvolutt og navn ligger oppå */
 .kqa .kqw3cv{position:absolute;left:0;top:0;width:100%;height:100%;display:block;z-index:0}
 .kqa.k3 .kqabok,.kqa.k3 .kqastage,.kqa.k3 .kqalect,.kqa.k3 .kqabeam,.kqa.k3 .kqacurt,.kqa.k3 .kqafig{display:none}
+/* Hovedrolle-plakaten: samme filmspråk som Djevelelgens entré (skrått bånd, stor navnetekst, statistikk) */
+.kq .kqhero{inset:0;z-index:7;pointer-events:none}
+.kq .kqhero .kqhband{left:-10%;right:-10%;top:478px;height:136px;background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--acc) 60%,rgba(26,0,6,.85)) 14%,color-mix(in srgb,var(--acc) 50%,rgba(48,0,8,.55)) 62%,transparent 92%);transform:rotate(-6deg) scaleX(0);transform-origin:0 50%;box-shadow:0 0 60px color-mix(in srgb,var(--acc) 40%,transparent);transition:transform .4s cubic-bezier(.7,0,.2,1);opacity:.92}
+.kq .kqhero .kqhband::after{content:'';position:absolute;left:0;right:0;top:10px;bottom:10px;border-top:2px solid rgba(255,226,170,.65);border-bottom:2px solid rgba(255,226,170,.65)}
+.kq .kqhero.on .kqhband{transform:rotate(-6deg) scaleX(1)}
+.kq .kqhero .kqhnm{left:70px;top:438px;width:900px;transform:rotate(-6deg) translateX(-40px);transform-origin:0 50%;opacity:0;transition:all .4s .22s cubic-bezier(.2,1.5,.4,1)}
+.kq .kqhero.on .kqhnm{opacity:1;transform:rotate(-6deg)}
+.kq .kqhero .kqhk{position:relative!important;display:block;font:800 19px/1 var(--display);letter-spacing:.3em;text-transform:uppercase;color:#ffe2b8;text-shadow:0 2px 6px #000;margin:0 0 6px 6px;white-space:nowrap}
+.kq .kqhero .kqhn{position:relative!important;display:block;font:italic 900 128px/.92 var(--display);letter-spacing:-3px;color:#fff6ea;-webkit-text-stroke:3px rgba(20,0,4,.85);paint-order:stroke fill;text-shadow:0 0 18px var(--acc),0 0 60px color-mix(in srgb,var(--acc) 70%,transparent),6px 8px 0 rgba(20,0,4,.9);white-space:nowrap}
+.kq .kqhero .kqht{position:relative!important;display:inline-block;margin:6px 0 0 8px;padding:5px 12px 4px;border-radius:4px;background:var(--acc);color:#140008;font:900 18px/1 var(--display);letter-spacing:.2em;text-transform:uppercase}
+.kq .kqhero .kqhq{position:relative!important;display:block;margin:10px 0 0 10px;font:italic 700 22px/1.2 var(--display);color:#fff;opacity:.9;text-shadow:0 2px 6px #000}
+.kq .kqhero .kqhst{left:60px;top:120px;width:300px;padding:16px 20px 10px;background:rgba(8,2,6,.74);border:1px solid color-mix(in srgb,var(--acc) 55%,transparent);border-radius:6px;box-shadow:0 0 40px color-mix(in srgb,var(--acc) 25%,transparent);opacity:0;transform:translateX(-40px);transition:all .4s .5s cubic-bezier(.2,1.3,.4,1)}
+.kq .kqhero.on .kqhst{opacity:1;transform:none}
+.kq .kqhero .kqhr{position:relative!important;display:grid;grid-template-columns:1fr 70px;gap:5px 10px;align-items:center;margin:0 0 10px;font:800 15px/1 var(--display);letter-spacing:.14em;color:#ffe2cc;text-transform:uppercase}
+.kq .kqhero .kqhr div{position:relative!important}
+.kq .kqhero .kqhv{text-align:right;color:#fff}
+.kq .kqhero .kqhb{grid-column:1/3;height:9px;border-radius:5px;background:rgba(255,255,255,.09);overflow:hidden}
+.kq .kqhero .kqhu{position:relative!important;display:block;height:100%;width:0;background:linear-gradient(90deg,color-mix(in srgb,var(--acc) 40%,#200),var(--acc),#fff2cc);box-shadow:0 0 12px var(--acc);transition:width .8s cubic-bezier(.2,.8,.2,1)}
+/* når plakaten kommer, rydder scenene unna sin egen tekst */
+.kqko.hero .kqkotx,.kqgv.hero .kqgvtx,.kqr.hero .kqrtx,.kqwn.hero .kqwname,.kqwn.hero .kqwhd,.kqko.hero .kqkohud,.kqr.hero .kqrshade{opacity:0;transition:opacity .3s}
+.kqko.hero .kqkocrowd,.kqgv.hero .kqgvbid{transform:translateY(60px);transition:transform .5s}
+/* filmkorn over alle 3D-scener */
+.kq.k3 .kqvig::after{content:'';position:absolute;inset:-50%;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 .5  0 0 0 .55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");opacity:.09;mix-blend-mode:overlay;animation:kqGrain .5s steps(4) infinite;pointer-events:none}
+@keyframes kqGrain{0%{transform:translate(0,0)}25%{transform:translate(-7%,4%)}50%{transform:translate(5%,-6%)}75%{transform:translate(-3%,7%)}100%{transform:translate(0,0)}}
+html.lett .kq.k3 .kqvig::after{display:none}
 </style>
 <script id="kinoMob">
 // Mobilreaksjoner (kino_patch.py): egen global funksjon så telefonene kan bruke den uansett hvordan hovedskriptet kjører
