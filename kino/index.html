@@ -12627,6 +12627,7 @@ window.kinoLeadChange = kinoLeadChange;
 // ---- Finale: lyspærer tennes én etter én, flammer langs scenekanten, og SISTE RUNDE smeller inn ----
 async function kinoFinale(label, sub) {
   var w = kqWrap('kqfin', 'kqf'); var big = (label || 'Siste runde').replace(/!$/, '');
+  kqE(w, 'kqfled'); kqE(w, 'kqfstage'); kqE(w, 'kqfspk l'); kqE(w, 'kqfspk r'); for (var mh = 0; mh < 4; mh++) { kqE(w, 'kqfmh m' + mh); }
   var bulbs = kqE(w, 'kqbulbs'); for (var i = 0; i < 12; i++) { kqE(bulbs, 'kqbulb', null, '--d:' + (0.1 + i * 0.09).toFixed(2) + 's'); }
   var fl = kqE(w, 'kqflames'); for (var j = 0; j < 22; j++) { kqE(fl, 'kqflame', null, 'left:' + (j * 4.8 - 2).toFixed(1) + '%;--d:' + (Math.random() * 0.4).toFixed(2) + 's;--h:' + (90 + Math.random() * 90).toFixed(0) + 'px;--c:' + (j % 3 ? '#FF7A3D' : '#FFD166')); }
   for (var em = 0; em < 34; em++) { kqE(w, 'kqember', null, 'left:' + kqRnd(2, 98).toFixed(1) + '%;--d:' + kqRnd(0.9, 3.2).toFixed(2) + 's;--x:' + kqRnd(-80, 80).toFixed(0) + 'px;--s:' + kqRnd(3, 8).toFixed(1) + 'px'); }
@@ -16601,6 +16602,25 @@ html.lett .kq *{mix-blend-mode:normal!important}
 .kqsc .kqscshad{left:50%;top:590px;width:420px;height:40px;margin-left:-210px;border-radius:50%;background:radial-gradient(ellipse,rgba(0,0,0,.7),transparent 70%)}
 .kqsc .kqscdust{width:4px;height:4px;border-radius:50%;background:rgba(255,236,200,.7);box-shadow:0 0 6px rgba(255,236,200,.6);animation:kqScDust 8s linear infinite}
 @keyframes kqScDust{0%{opacity:0;transform:translate(0,0)}20%{opacity:.9}80%{opacity:.7}100%{opacity:0;transform:translate(var(--x),-80px)}}
+/* Siste runde v2: LED-vegg, blank scenegulv med refleks, høyttalertårn, moving heads som sveiper */
+.kqf .kqfled{inset:0 0 200px 0;background:radial-gradient(circle,rgba(255,120,60,.22) 1.4px,transparent 2px) 0 0/14px 14px;-webkit-mask:radial-gradient(ellipse 60% 70% at 50% 50%,#000 30%,transparent 80%);mask:radial-gradient(ellipse 60% 70% at 50% 50%,#000 30%,transparent 80%);opacity:0;transition:opacity .4s}
+.kqf.hit .kqfled{opacity:1;animation:kqFLed 1.2s steps(2) infinite}
+@keyframes kqFLed{50%{filter:brightness(1.6)}}
+.kqf .kqfstage{left:-10%;right:-10%;top:520px;bottom:0;background:linear-gradient(180deg,rgba(255,150,80,.18),rgba(20,8,10,.9) 40%),linear-gradient(90deg,#120608,#2a1014 50%,#120608);border-top:2px solid rgba(255,190,120,.5)}
+.kqf .kqfspk{top:200px;width:110px;height:330px;border-radius:6px;background:radial-gradient(circle at 50% 22%,#000 0 26px,#2a2a30 27px 30px,transparent 31px),radial-gradient(circle at 50% 62%,#000 0 40px,#2a2a30 41px 45px,transparent 46px),linear-gradient(90deg,#141418,#24242c 50%,#141418);box-shadow:0 20px 40px rgba(0,0,0,.7),inset 0 0 0 3px #0a0a0c}
+.kqf .kqfspk.l{left:40px}
+.kqf .kqfspk.r{right:40px}
+.kqf.hit .kqfspk{animation:kqFThump .23s ease-out 8 alternate}
+@keyframes kqFThump{to{transform:scale(1.03)}}
+.kqf .kqfmh{bottom:150px;width:160px;height:900px;margin-left:-80px;transform-origin:50% 100%;background:linear-gradient(0deg,rgba(255,220,170,.35),rgba(255,220,170,.06) 60%,transparent);clip-path:polygon(46% 100%,54% 100%,100% 0,0 0);opacity:0;transition:opacity .3s}
+.kqf .kqfmh.m0{left:200px;--a:-25deg;--b:15deg}
+.kqf .kqfmh.m1{left:480px;--a:20deg;--b:-20deg}
+.kqf .kqfmh.m2{left:800px;--a:-20deg;--b:20deg}
+.kqf .kqfmh.m3{left:1080px;--a:25deg;--b:-15deg}
+.kqf.hit .kqfmh{opacity:1;animation:kqFMh 1.6s ease-in-out infinite alternate}
+@keyframes kqFMh{from{transform:rotate(var(--a))}to{transform:rotate(var(--b))}}
+.kqf .kqfb{-webkit-box-reflect:below -10px linear-gradient(transparent 55%,rgba(0,0,0,.28))}
+.kqf .kqftx{z-index:3}
 </style>
 <script id="kinoMob">
 // Mobilreaksjoner (kino_patch.py): egen global funksjon så telefonene kan bruke den uansett hvordan hovedskriptet kjører
