@@ -3329,6 +3329,30 @@ html.lett .kino .kb{animation:none;transform:rotate(var(--r))}
 @keyframes mkGlint{from{background-position:150% 0}to{background-position:-60% 0}}
 @keyframes mkGlow{0%,100%{box-shadow:inset 0 3px 6px rgba(0,0,0,.4),0 0 0 3px color-mix(in srgb,var(--acc,#3DD9C1) 45%,transparent)}50%{box-shadow:inset 0 3px 6px rgba(0,0,0,.4),0 0 0 3px color-mix(in srgb,var(--acc,#3DD9C1) 60%,transparent),0 0 22px color-mix(in srgb,var(--acc,#3DD9C1) 40%,transparent)}}
 @media (prefers-reduced-motion:reduce){:is(#phone,#sideFrame) .ph .pq:after,:is(#phone,#sideFrame) .ph textarea:focus{animation:none}}
+</style><style id="mobilSlutt">
+@property --msA{syntax:"<angle>";inherits:false;initial-value:0deg}
+:is(#phone,#sideFrame) .pend{--pc:150,130,255;--pt:#5a4a98;--pm:#4a3c84;--ps1:#1c1636;--ps2:#3a2e6c;--ps3:#2f2556;--ps4:#17122d}
+:is(#phone,#sideFrame) .pend.pr1{--pc:255,210,110;--pt:#ffe7a0;--pm:#e9b949;--ps1:#4a3510;--ps2:#8a6a24;--ps3:#6b5520;--ps4:#2e2008}
+:is(#phone,#sideFrame) .pend.pr2{--pc:215,228,255;--pt:#f4f7ff;--pm:#b9c3d6;--ps1:#3a404c;--ps2:#7d8698;--ps3:#5f6878;--ps4:#262a33}
+:is(#phone,#sideFrame) .pend.pr3{--pc:255,180,130;--pt:#f6c49a;--pm:#c8814a;--ps1:#4a2810;--ps2:#8a5428;--ps3:#6b4020;--ps4:#2e1808}
+:is(#phone,#sideFrame) .pend > .pava{overflow:visible}
+:is(#phone,#sideFrame) .pend > .pava:before{content:"";position:absolute;left:50%;bottom:-24px;width:300px;height:400px;margin-left:-150px;z-index:-1;pointer-events:none;
+ background:conic-gradient(from 162deg at 50% 0,transparent 0deg,rgba(var(--pc),.30) 10deg,rgba(var(--pc),.36) 18deg,rgba(var(--pc),.30) 26deg,transparent 36deg,transparent 360deg);
+ -webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 52%,#000 58%,transparent 100%);mask-image:radial-gradient(ellipse 50% 50% at 50% 52%,#000 58%,transparent 100%);
+ animation:msCone .9s cubic-bezier(.2,.8,.3,1) both}
+:is(#phone,#sideFrame) .pend.pr1 > .pava:before{
+ background:conic-gradient(from 162deg at 50% 0,transparent 0deg,rgba(var(--pc),.34) 10deg,rgba(var(--pc),.42) 18deg,rgba(var(--pc),.34) 26deg,transparent 36deg,transparent 360deg),
+ repeating-conic-gradient(from var(--msA) at 50% 60%,rgba(255,215,120,.17) 0 7deg,transparent 7deg 22deg);
+ animation:msCone .9s cubic-bezier(.2,.8,.3,1) both,msRays 20s linear infinite}
+:is(#phone,#sideFrame) .pend > .pava:after{content:"";position:absolute;left:50%;bottom:-30px;width:170px;height:48px;margin-left:-85px;z-index:-1;pointer-events:none;
+ border-radius:50% 50% 12px 12px/16px 16px 8px 8px;
+ background:radial-gradient(ellipse 50% 16px at 50% 16px,var(--pt) 0,var(--pm) 70%,transparent 72%) no-repeat,linear-gradient(90deg,var(--ps1) 0,var(--ps2) 30%,var(--ps3) 70%,var(--ps4) 100%);
+ box-shadow:inset 0 -6px 10px rgba(0,0,0,.3),0 12px 22px rgba(0,0,0,.45),0 0 46px rgba(var(--pc),.25);animation:msPed .6s cubic-bezier(.3,1.5,.5,1) .15s both}
+:is(#phone,#sideFrame) .pend > .pava + .pmed{margin-top:10px}
+@keyframes msCone{from{opacity:0}to{opacity:1}}
+@keyframes msRays{to{--msA:360deg}}
+@keyframes msPed{from{opacity:0;transform:translateY(16px) scaleX(.7)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){:is(#phone,#sideFrame) .pend > .pava:before,:is(#phone,#sideFrame) .pend > .pava:after{animation:none}}
 </style><section class="scr" id="s-title" aria-label="Rundeskilt"><div class="rays"></div><div class="rays r2"></div><div class="tic" id="titleIc"></div><div class="big" id="titleBig">Runde 1</div><div class="sub" id="titleSub"></div><div class="rules" id="titleRules"></div></section>
 
 <section class="scr" id="s-write" aria-label="Skrivetid">
