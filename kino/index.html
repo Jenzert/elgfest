@@ -12982,6 +12982,8 @@ async function kinoSpy(sp, caught) {
   var hd = kqE(w, 'kqsphd'); kqLetters(hd, 'Spionen var …', 0.2, 0.05);
   var board = kqE(w, 'kqspboard'); kqE(board, 'kqspbk', 'Elgpolitiet · sak 03-12'); kqE(board, 'kqspbn', sp.n);
   var stamp = kqE(w, 'kqspstamp ' + (caught ? 'got' : 'free'), caught ? 'Avslørt!' : 'Slapp unna!');
+  if (caught) { var pol = kqE(w, 'kqsppol'); kqE(pol, 'kqsppr'); kqE(pol, 'kqsppb'); } else { kqE(w, 'kqspfog'); }
+  kqE(w, 'kqspsnap');
   var W3 = null; try { W3 = typeof kw3Ready === 'function' ? kw3Ready(ps, [sp.k], 'spy') : null; } catch (e) { W3 = null; } if (W3) { w.classList.add('k3'); w.insertBefore(W3.cv, w.firstChild); kw3Start(); }
   kqE(w, 'kqvig'); kqE(w, 'kqbar t'); kqE(w, 'kqbar b');
   void w.offsetWidth; w.classList.add('go');
@@ -16134,6 +16136,17 @@ html.lett .kqli .kqlilamp{animation:none}html.lett .kqli .kqlicone{mix-blend-mod
 .kqsp.k3 .kqspchart,.kqsp.k3 .kqsprow,.kqsp.k3 .kqsplamp,.kqsp.k3 .kqspspot{display:none}
 .kqsp .kqw3cv{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
 .kqsp.k3 .kqspstamp{top:540px}
+.kqsp .kqsppol{inset:0;z-index:6;pointer-events:none;opacity:0;mix-blend-mode:screen}
+.kqsp.kqstp .kqsppol{opacity:1;transition:opacity .2s}
+.kqsp .kqsppr,.kqsp .kqsppb{top:-200px;width:900px;height:900px;border-radius:50%}
+.kqsp .kqsppr{left:-420px;background:radial-gradient(circle,rgba(255,40,50,.55),transparent 60%);animation:kqspPol .5s steps(2) infinite}
+.kqsp .kqsppb{right:-420px;background:radial-gradient(circle,rgba(40,110,255,.55),transparent 60%);animation:kqspPol .5s steps(2) -.25s infinite}
+@keyframes kqspPol{0%{opacity:1}100%{opacity:.1}}
+.kqsp .kqspfog{left:-100px;right:-100px;bottom:0;height:300px;z-index:5;pointer-events:none;background:radial-gradient(ellipse 40% 50% at 30% 100%,rgba(200,220,210,.35),transparent 70%),radial-gradient(ellipse 40% 50% at 70% 100%,rgba(200,220,210,.3),transparent 70%);opacity:0;transform:translateY(60px)}
+.kqsp.kqstp .kqspfog{opacity:1;transform:none;transition:opacity .5s,transform 1.2s ease-out}
+.kqsp .kqspsnap{inset:0;background:#fff;opacity:0;z-index:7;pointer-events:none}
+.kqsp.hit .kqspsnap{animation:kqFlashS .3s ease-out}
+html.lett .kqsp .kqsppr,html.lett .kqsp .kqsppb{animation:none;opacity:.5}
 .kqlc.k3 .kqlcf,.kqlc.k3 .kqlccrown,.kqlc.k3 .kqlcarrow,.kqlc.k3 .kqrray{display:none}
 .kqlc .kqw3cv{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
 
