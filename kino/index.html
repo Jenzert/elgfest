@@ -12722,7 +12722,7 @@ async function kinoChain() {
   var step = Math.max(260, Math.min(420, 2400 / figs.length));
   figs.forEach(function (c, i) { later(400 + i * step, function () { if (!w.isConnected) { return; } var q = pos(c); if (i > 0) { var gh = kqE(w, 'kqcghost', null, 'transform:' + sh.style.transform); setTimeout(function () { gh.remove(); }, 700); } sh.style.transform = 'translate(' + q.x + 'px,' + q.y + 'px) rotate(' + (i % 2 ? 12 : -12) + 'deg)'; scrib(i); figs.forEach(function (x) { x.classList.toggle('has', x === c); }); try { SFX.play(i % 2 ? 'paper' : 'flick'); } catch (e) {} }); });
   var end = 400 + figs.length * step;
-  later(end, function () { if (!w.isConnected) { return; } w.classList.add('tit'); sh.style.transform = 'translate(590px,360px) scale(1.9) rotate(-4deg)'; try { SFX.play('sting'); } catch (e) {} });
+  later(end, function () { if (!w.isConnected) { return; } w.classList.add('tit'); sh.style.transform = 'translate(590px,385px) scale(3.1) rotate(-3deg)'; try { SFX.play('sting'); } catch (e) {} });
   try { await wait(end + 1500); w.classList.add('out'); await wait(380); } finally { setTimeout(function () { if (w.parentNode) { w.remove(); } }, 600); }
 }
 window.kinoChain = kinoChain;
@@ -16757,6 +16757,8 @@ html.lett .kqtm .kqtmarc{filter:none}
 @keyframes kqSweepIn{0%{opacity:1;background-position:120% 0}100%{opacity:0;background-position:-20% 0}}
 @keyframes kqSweepOut{0%{opacity:0;background-position:120% 0}30%{opacity:1}100%{opacity:1;background-position:-20% 0}}
 @media (prefers-reduced-motion:reduce){.kq::after{display:none}}
+.kqc.tit .kqcsheet{box-shadow:0 4px 6px rgba(0,0,0,.35),0 18px 40px rgba(0,0,0,.6),0 0 0 1px rgba(0,0,0,.08)}
+.kqc.tit .kqcsheet i{font-size:22px;right:-12px;top:-16px}
 </style>
 <script id="kinoMob">
 // Mobilreaksjoner (kino_patch.py): egen global funksjon så telefonene kan bruke den uansett hvordan hovedskriptet kjører
