@@ -3482,6 +3482,22 @@ html.lett .kino .kb{animation:none;transform:rotate(var(--r))}
 .ph .pven .pvi small{font:700 11px/1.1 var(--body);color:#e8e0ff;max-width:52px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 @keyframes pvWait{0%,100%{opacity:.6}50%{opacity:1}}
 @media (prefers-reduced-motion:reduce){.ph .pven .pvi:not(.ok) .figw{animation:none}}
+</style><style id="tvFerdiglys">
+#tiles .tile{isolation:isolate}
+#tiles .tile .figw{transition:filter .6s ease-out}
+#tiles .tile:not(.done) .figw{filter:brightness(.72) saturate(.8)}
+#tiles .tile.done .figw{filter:brightness(1.06) saturate(1.05)}
+#tiles .tile:before{content:"";position:absolute;left:50%;bottom:22px;width:240px;height:420px;margin-left:-120px;z-index:-1;pointer-events:none;
+ background:conic-gradient(from 166deg at 50% 0,transparent 0deg,rgba(255,236,200,.26) 9deg,rgba(255,240,215,.34) 14deg,rgba(255,236,200,.26) 19deg,transparent 28deg,transparent 360deg);
+ -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 35%,#000 88%,transparent);mask-image:linear-gradient(180deg,transparent 0,#000 35%,#000 88%,transparent);
+ opacity:0;transform:scaleY(.6);transform-origin:50% 0;transition:opacity .5s ease-out,transform .6s cubic-bezier(.2,.9,.3,1)}
+#tiles .tile:after{content:"";position:absolute;left:50%;bottom:14px;width:170px;height:38px;margin-left:-85px;z-index:-1;pointer-events:none;border-radius:50%;
+ background:radial-gradient(ellipse 50% 50% at 50% 50%,rgba(255,232,190,.55),rgba(255,214,140,.18) 50%,transparent 72%);opacity:0;transform:scale(.5);transition:opacity .5s ease-out .1s,transform .6s cubic-bezier(.3,1.5,.5,1) .1s}
+#tiles .tile.done:before{opacity:1;transform:none}
+#tiles .tile.done:after{opacity:1;transform:none}
+#tiles .tile.last:not(.done):after{opacity:.9;transform:none;background:radial-gradient(ellipse 50% 50% at 50% 50%,rgba(255,120,90,.45),rgba(255,90,70,.12) 50%,transparent 72%);animation:tfWarn 1s ease-in-out infinite alternate}
+@keyframes tfWarn{from{opacity:.5}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){#tiles .tile.last:not(.done):after{animation:none}}
 </style><section class="scr" id="s-title" aria-label="Rundeskilt"><div class="rays"></div><div class="rays r2"></div><div class="tic" id="titleIc"></div><div class="big" id="titleBig">Runde 1</div><div class="sub" id="titleSub"></div><div class="rules" id="titleRules"></div></section>
 
 <section class="scr" id="s-write" aria-label="Skrivetid">
