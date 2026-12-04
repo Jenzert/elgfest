@@ -12519,10 +12519,9 @@ async function kinoTrailer(id) {
   var tit = kqE(w, 'kqtit'); var ic = kqE(tit, 'kqtic'); ic.innerHTML = GICON[id] || ''; kqE(w, 'kqband'); var tb = kqE(tit, 'kqtb'); var nm = g.name || ''; if (nm.length > 15) { tb.style.fontSize = '86px'; } else if (nm.length > 11) { tb.style.fontSize = '100px'; } kqLetters(tb, nm, 0, 0.045); if (g.tag) { kqE(tit, 'kqtag', g.tag); }
   var ps = kqPlayers().map(function (p) { return p.n; }).filter(Boolean);
   if (ps.length >= 2) { var cr = kqE(w, 'kqcred'); kqE(cr, 'kqcredk', 'I hovedrollene'); kqE(cr, 'kqcredn', ps.length > 6 ? ps.slice(0, 6).join(' · ') + ' m.fl.' : ps.join(' · ')); }
-  var ps = kqPlayers().map(function (p) { return p.n; }).filter(Boolean);
-  if (ps.length >= 2) { var cr = kqE(w, 'kqcred'); kqE(cr, 'kqcredk', 'I hovedrollene'); kqE(cr, 'kqcredn', ps.length > 6 ? ps.slice(0, 6).join(' · ') + ' m.fl.' : ps.join(' · ')); }
   var fmOn = false; try { fmOn = !!(FM && FM.on); } catch (e) {}
   var rt = kqE(w, 'kqrate' + (fmOn ? ' fm' : '')); kqE(rt, 'kqratek', fmOn ? '18' : 'A'); kqE(rt, 'kqratet', fmOn ? 'Inneholder slurker' : 'Tillatt for alle elger');
+  kqE(w, 'kqtleak'); kqE(w, 'kqtgrain'); var fla = kqE(w, 'kqtflare'); kqE(fla, 'kqtfl1'); kqE(fla, 'kqtfl2');
   var fl = kqE(w, 'kqflash');
   void w.offsetWidth; w.classList.add('go');
   try { SFX.play('dvriser'); } catch (e) {}
@@ -14470,7 +14469,7 @@ background-size:240px 240px;animation:pkphfl 14s linear infinite}
 html.pask #phone{overflow:hidden}
 @keyframes pkphfl{from{background-position:0 240px}to{background-position:40px 0}}
 html.pask .ph .lg{position:relative}
-html.pask .ph .lg:after{content:" 🐣";font-size:.8em}
+html.pask .ph .lg:after{content:"";display:inline-block;width:.9em;height:.95em;margin-left:.2em;vertical-align:-.1em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 64'%3E%3Ccircle cx='30' cy='24' r='17' fill='%23ffd84a'/%3E%3Ccircle cx='24' cy='21' r='2.6' fill='%23221'/%3E%3Ccircle cx='36' cy='21' r='2.6' fill='%23221'/%3E%3Cpath d='M26 27 L34 27 L30 33Z' fill='%23ff8a2a'/%3E%3Cpath d='M8 34 L15 28 L22 35 L30 27 L38 35 L45 28 L52 34 Q54 62 30 62 Q6 62 8 34Z' fill='%23fffdf6'/%3E%3Cpath d='M10 46 Q30 52 50 46' stroke='%23e8467c' stroke-width='4' fill='none'/%3E%3C/svg%3E") center/contain no-repeat;-webkit-text-fill-color:initial}
 .fmvip.paskvip.on{background:linear-gradient(180deg,#FFC93C,#F08A1C);border-color:#FFF4C2;color:#3a1d05;box-shadow:0 5px 0 #9a4a08}
 .fmvip.paskvip.on small{color:#5a2c06}
 .pasklob{color:#3a1d05!important;border-color:#FFF4C2!important;background:linear-gradient(180deg,#FFC93C,#F08A1C)!important}
@@ -14503,6 +14502,8 @@ html.pask .brow .bar b:before{content:'';display:block;z-index:1;position:absolu
 html.pask .brow .rk{color:#ffe27a;text-shadow:0 2px 0 rgba(0,0,0,.25)}
 html.pask #scoresHead:after{content:'';display:inline-block;vertical-align:-6px;width:56px;height:60px;margin-left:16px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 64'%3E%3Ccircle cx='30' cy='24' r='17' fill='%23ffd84a'/%3E%3Ccircle cx='24' cy='21' r='2.6' fill='%23221'/%3E%3Ccircle cx='36' cy='21' r='2.6' fill='%23221'/%3E%3Cpath d='M26 27 L34 27 L30 33Z' fill='%23ff8a2a'/%3E%3Cpath d='M8 34 L15 28 L22 35 L30 27 L38 35 L45 28 L52 34 Q54 62 30 62 Q6 62 8 34Z' fill='%23fffdf6'/%3E%3Cpath d='M10 46 Q30 52 50 46' stroke='%23e8467c' stroke-width='4' fill='none'/%3E%3C/svg%3E") center/contain no-repeat;transform-origin:50% 90%;animation:paskWob 1.6s ease-in-out infinite;filter:drop-shadow(0 5px 0 rgba(0,0,0,.25))}
 @keyframes paskWob{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg) translateY(-3px)}}
+/* mobil: påskefjell og soloppgang i bunnen av skjermen */
+html.pask #phone,html.pask #sideFrame{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 120' preserveAspectRatio='none'%3E%3Cpath d='M0 120 L0 70 L50 34 L90 62 L140 20 L190 66 L230 44 L270 72 L320 26 L370 60 L400 46 L400 120Z' fill='%23574a8f' fill-opacity='.55'/%3E%3Cpath d='M140 20 L128 31 L140 28 L152 31Z M320 26 L308 37 L320 34 L332 37Z' fill='%23fffdf6' fill-opacity='.75'/%3E%3Cpath d='M0 120 L0 92 L70 66 L130 90 L200 60 L260 88 L330 70 L400 90 L400 120Z' fill='%23302663' fill-opacity='.85'/%3E%3C/svg%3E"),radial-gradient(60% 120px at 50% 100%,rgba(255,200,90,.32),rgba(255,140,90,.12) 60%,transparent);background-repeat:no-repeat;background-position:50% 100%,50% 100%;background-size:100% 120px,100% 260px}
 /* påske-entré */
 #paskEnt{position:absolute;inset:0;z-index:80;overflow:hidden;background:#05060f;cursor:pointer;animation:pkEIn .5s ease both}
 #paskEnt.out{opacity:0;transition:opacity .6s ease}
@@ -16036,4 +16037,20 @@ html.lett .srx.freeze .srxbg,html.lett .srx.freeze .srxhero{filter:none!importan
 .kqtn.out{opacity:0;transition:opacity .15s}
 .srx.kqtnzoom{transform:scale(1.12);transition:transform 1.9s cubic-bezier(.35,0,.25,1)}
 @media (prefers-reduced-motion:reduce){.kq.kqtn{display:none}}
+/* Trailere: filmlook – lyslekkasje, filmkorn og anamorf linseflare når tittelen smeller inn */
+.kqt .kqtleak{inset:0;z-index:5;pointer-events:none;background:radial-gradient(ellipse 40% 60% at 0% 30%,rgba(255,150,70,.35),rgba(255,150,70,0) 70%),radial-gradient(ellipse 35% 55% at 100% 75%,rgba(255,80,120,.25),rgba(255,80,120,0) 70%);mix-blend-mode:screen;opacity:0}
+.kqt.go .kqtleak{animation:kqTLeak 4.4s ease-in-out forwards}
+@keyframes kqTLeak{0%{opacity:0}20%{opacity:.9}45%{opacity:.3}70%{opacity:.8}100%{opacity:.4}}
+.kqt .kqtgrain{inset:-20%;z-index:5;pointer-events:none;opacity:.55;background:repeating-radial-gradient(circle at 30% 40%,rgba(255,255,255,.045) 0 1px,rgba(0,0,0,0) 1px 3px)}
+.kqt.go .kqtgrain{animation:kqFeGr .25s steps(3) infinite}
+.kqt .kqtflare{left:0;right:0;top:50%;height:0;z-index:6;pointer-events:none;mix-blend-mode:screen}
+.kqt .kqtfl1{left:-10%;right:-10%;top:-3px;height:6px;border-radius:3px;background:linear-gradient(90deg,rgba(120,190,255,0),rgba(170,215,255,.95) 45%,#fff 50%,rgba(170,215,255,.95) 55%,rgba(120,190,255,0));filter:blur(1.5px);opacity:0;transform:scaleX(.1)}
+.kqt .kqtfl2{left:50%;top:-90px;width:180px;height:180px;margin-left:-90px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.9) 0%,rgba(170,215,255,.45) 25%,rgba(170,215,255,0) 60%);opacity:0}
+.kqt.tit .kqtfl1{animation:kqTFl1 1.1s cubic-bezier(.2,.8,.3,1) forwards}
+.kqt.tit .kqtfl2{animation:kqTFl2 .9s ease-out forwards}
+@keyframes kqTFl1{0%{opacity:0;transform:scaleX(.1)}15%{opacity:1;transform:scaleX(1)}100%{opacity:0;transform:scaleX(1.25)}}
+@keyframes kqTFl2{0%{opacity:0;transform:scale(.4)}20%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.6)}}
+html.lett .kqt .kqtgrain{display:none}
+.kqt .kqtb{text-shadow:none!important;filter:drop-shadow(0 6px 0 rgba(0,0,0,.55)) drop-shadow(0 0 26px var(--acc))}
+.kqt .kqtb span{background:linear-gradient(180deg,#ffffff 0%,#f4f0ff 40%,#bdb6d6 52%,#ffffff 64%,#e9e4ff 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 </style>
