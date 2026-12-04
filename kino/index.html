@@ -12714,7 +12714,8 @@ window.kinoChain = kinoChain;
 // ---- Filmnedtelling: gammel kinoleder 3-2-1 før kveldens første trailer ----
 async function kinoLeader() {
   var w = kqWrap('kqlead', 'kqld');
-  var ring = kqE(w, 'kqldring'); kqE(ring, 'kqldr2'); kqE(ring, 'kqldx h'); kqE(ring, 'kqldx v'); kqE(ring, 'kqldhand');
+  kqE(w, 'kqldspk l'); kqE(w, 'kqldspk r'); kqE(w, 'kqldflk');
+  var ring = kqE(w, 'kqldring'); kqE(ring, 'kqldwipe'); kqE(ring, 'kqldr2'); kqE(ring, 'kqldx h'); kqE(ring, 'kqldx v'); kqE(ring, 'kqldhand');
   var num = kqE(ring, 'kqldn', '3');
   for (var i = 0; i < 5; i++) { kqE(w, 'kqldscr', null, 'left:' + kqRnd(5, 95).toFixed(1) + '%;--d:' + kqRnd(0, .6).toFixed(2) + 's;--x:' + kqRnd(-60, 60).toFixed(0) + 'px'); }
   for (var j = 0; j < 14; j++) { kqE(w, 'kqldsp', null, 'left:' + kqRnd(0, 100).toFixed(1) + '%;top:' + kqRnd(0, 100).toFixed(1) + '%;--d:' + kqRnd(0, 1.2).toFixed(2) + 's'); }
@@ -15626,6 +15627,18 @@ html.lett .kmr{animation:none}
 @keyframes kqAn{to{opacity:1;transform:none}}
 @keyframes kqAfig{to{transform:none}}
 @media (prefers-reduced-motion:reduce){.kq.kqld,.kq.kqa{display:none}}
+@property --kqlda{syntax:'<angle>';inherits:false;initial-value:0deg}
+.kqld .kqldwipe{inset:-6px;border-radius:50%;background:conic-gradient(rgba(255,248,230,.24) var(--kqlda),rgba(0,0,0,.28) var(--kqlda))}
+.kqld .kqldring.tk .kqldwipe{animation:kqldWipe .43s linear}
+@keyframes kqldWipe{from{--kqlda:0deg}to{--kqlda:360deg}}
+.kqld .kqldspk{top:-40px;bottom:-40px;width:70px;background:repeating-linear-gradient(180deg,transparent 0 22px,#0c0a07 22px 26px),repeating-linear-gradient(180deg,#0c0a07 0 8px,rgba(255,248,230,.75) 8px 40px,#0c0a07 40px 48px) 50% 0/30px 48px no-repeat repeat-y;background:linear-gradient(90deg,#0c0a07 0 20px,transparent 20px 50px,#0c0a07 50px),repeating-linear-gradient(180deg,#0c0a07 0 10px,rgba(255,248,230,.7) 10px 36px,#0c0a07 36px 48px);animation:kqldRun .2s linear infinite;z-index:3}
+.kqld .kqldspk.l{left:0}.kqld .kqldspk.r{right:0}
+@keyframes kqldRun{to{background-position:0 0,0 48px}}
+.kqld .kqldflk{inset:0;background:#fff8e6;opacity:0;z-index:4;pointer-events:none;mix-blend-mode:overlay}
+.kqld.go .kqldflk{animation:kqldFlk .13s steps(2) infinite}
+@keyframes kqldFlk{0%{opacity:.06}50%{opacity:.16}100%{opacity:.02}}
+.kqld .kqldn{z-index:2}
+html.lett .kqld .kqldflk,html.lett .kqld .kqldspk{animation:none}
 /* ---- Runde 4: rulletekst i traileren, kraftigere bombe ---- */
 .kq .kqpre{text-shadow:0 2px 10px #000,0 0 4px #000}
 .kq .kqcred{left:0;right:0;bottom:92px;z-index:6;text-align:center;opacity:0;transform:translateY(14px);transition:opacity .5s ease .35s,transform .5s ease .35s}
