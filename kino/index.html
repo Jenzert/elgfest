@@ -12343,6 +12343,8 @@ powerdown: function () { tone('sawtooth', 820, 38, 0.55, 0.2); tone('sine', 1600
 neon: function () { for (var i = 0; i < 4; i++) { tone('sawtooth', 120, 0, 0.05, 0.08 + 0.04 * (i % 2), i * 0.07 + Math.random() * 0.02); } tone('sine', 240, 0, 0.6, 0.05, 0.3); noise(0.12, 4000, 6000, 0.12, 0.28, 1); },
 unroll: function () { noise(2.1, 140, 90, 0.5, 0, 0.8); for (var i = 0; i < 10; i++) { tone('sine', 90 - i * 3, 50, 0.08, 0.18, i * 0.2); } },
 shutter: function () { noise(0.03, 5200, 3000, 0.4, 0, 2); noise(0.04, 2600, 1800, 0.3, 0.06, 2); tone('sine', 3800, 900, 0.18, 0.04, 0.02); },
+kqcrowd: function (v) { v = v || 1; noise(2.6, 700, 1100, 0.30 * v, 0, 0.5); noise(2.3, 1800, 2500, 0.13 * v, 0.06, 0.7); noise(1.8, 300, 420, 0.18 * v, 0.1, 0.8); for (var i = 0; i < 34; i++) { noise(0.03, 1800 + Math.random() * 1800, 1500, (0.10 + Math.random() * 0.08) * v, 0.15 + Math.random() * 2.1, 2); } tone('sine', 1900, 2700, 0.32, 0.05 * v, 0.35); tone('sine', 2200, 1500, 0.4, 0.04 * v, 0.9); },
+kqooh: function () { noise(1.3, 420, 300, 0.32, 0, 3); noise(1.2, 700, 480, 0.18, 0.04, 3); tone('sine', 210, 170, 1.1, 0.05); },
 strut: function (bars) { var nb = (bars || 4) * 8, e = 60 / 96 / 2, BL = [110, 0, 110, 131, 0, 147, 131, 98]; for (var i = 0; i < nb; i++) { var t = i * e, k = i % 8; if (k === 0 || k === 3 || k === 4) { tone('sine', 120, 42, 0.18, 0.55, t); } if (k === 2 || k === 6) { noise(0.12, 2200, 1500, 0.32, t, 0.9); } noise(0.03, 9000, 7000, 0.07 + (k % 2 ? 0 : 0.05), t, 1.5); if (BL[k]) { tone('triangle', BL[k], 0, e * 0.9, 0.2, t); tone('square', BL[k] * 2, 0, 0.05, 0.03, t); } if (i % 16 === 14) { tone('triangle', 659, 0, 0.12, 0.08, t); tone('triangle', 784, 0, 0.2, 0.08, t + e); } } }
 };
 function play(name, arg) { if (!on) { return; } var now = performance.now(); if (now - (last[name] || 0) < (name === 'pop' ? 90 : 40)) { return; } last[name] = now; if (!ctx() || ac.state !== 'running') { return; } try { K[name](arg); } catch (e) {} }
@@ -12638,7 +12640,7 @@ async function kinoFinale(label, sub) {
   void w.offsetWidth; w.classList.add('go');
   try { SFX.play('drum', 1.4); } catch (e) {}
   for (var k = 0; k < 12; k += 2) { (function (k) { later(100 + k * 90, function () { try { SFX.play('tick', k % 4 ? 1 : 0); } catch (e) {} }); })(k); }
-  later(1250, function () { if (!w.isConnected) { return; } w.classList.add('hit'); try { SFX.play('bang'); SFX.play('sting'); } catch (e) {} if (typeof twHit === 'function') { twHit(w, 640, 330, ['#FF7A3D', '#FFD166', '#F6F1E7', '#E2453C']); } });
+  later(1250, function () { if (!w.isConnected) { return; } w.classList.add('hit'); try { SFX.play('bang'); SFX.play('sting'); SFX.play('kqcrowd', 0.9); } catch (e) {} if (typeof twHit === 'function') { twHit(w, 640, 330, ['#FF7A3D', '#FFD166', '#F6F1E7', '#E2453C']); } });
   later(1650, function () { try { SFX.play('stamp'); } catch (e) {} });
   try { await wait(2900); w.classList.add('out'); await wait(380); } finally { setTimeout(function () { if (w.parentNode) { w.remove(); } }, 600); }
 }
@@ -12762,7 +12764,7 @@ async function kinoAwards(list) {
       if (k) { groups[k - 1].classList.add('off'); }
       var g = groups[k]; g.classList.add('on'); try { SFX.play('paper'); } catch (e) {}
       later(420, function () { try { SFX.play('whoosh'); } catch (e) {} });
-      (function (g) { later(780, function () { var f = g.querySelector('.kqafig'); if (f) { f.classList.add('in'); } }); later(820, function () { if (!g.isConnected) { return; } try { SFX.play('ding'); SFX.play('sting'); } catch (e) {} if (typeof twHit === 'function') { twHit(w, 640, 250, [getComputedStyle(g).getPropertyValue('--pc') || '#FFD166', '#FFD166', '#F6F1E7']); } }); })(g);
+      (function (g) { later(780, function () { var f = g.querySelector('.kqafig'); if (f) { f.classList.add('in'); } }); later(820, function () { if (!g.isConnected) { return; } try { SFX.play('ding'); SFX.play('sting'); SFX.play('kqcrowd', 0.7); } catch (e) {} if (typeof twHit === 'function') { twHit(w, 640, 250, [getComputedStyle(g).getPropertyValue('--pc') || '#FFD166', '#FFD166', '#F6F1E7']); } }); })(g);
       await wait(1750);
     }
     w.classList.add('out'); await wait(400);
@@ -13333,7 +13335,7 @@ async function kinoGavel(p, v) {
   void w.offsetWidth; w.classList.add('go'); try { SFX.play('whoosh'); } catch (e) {}
   later(380, function () { try { SFX.play('tick'); } catch (e) {} });
   later(820, function () { if (!w.isConnected) { return; } w.classList.add('hit'); try { SFX.play('bang'); SFX.play('stamp'); SFX.play('thud'); } catch (e) {} shake(w, 18); });
-  later(1100, function () { if (w.isConnected) { w.classList.add('txt'); try { SFX.play('ding'); SFX.play('coin'); } catch (e) {} } });
+  later(1100, function () { if (w.isConnected) { w.classList.add('txt'); try { SFX.play('ding'); SFX.play('coin'); SFX.play('kqcrowd', 0.6); } catch (e) {} } });
   try { await wait(2700); w.classList.add('out'); await wait(420); } finally { setTimeout(function () { if (w.parentNode) { w.remove(); } }, 600); }
 }
 window.kinoGavel = kinoGavel;
@@ -13359,7 +13361,7 @@ async function kinoKO(wp, lp) {
   kqE(w, 'kqvig'); kqE(w, 'kqbar t'); kqE(w, 'kqbar b');
   void w.offsetWidth; w.classList.add('go'); try { SFX.play('whoosh'); SFX.play('drum', 0.6); } catch (e) {}
   later(700, function () { if (w.isConnected) { w.classList.add('dash'); try { SFX.play('whoosh'); } catch (e) {} } });
-  later(1050, function () { if (!w.isConnected) { return; } w.classList.add('hit'); kqCue('ko', wp.k, lp.k); try { figMood(lf, 'sad'); } catch (e) {} try { SFX.play('bang'); SFX.play('thud'); SFX.play('boing'); } catch (e) {} shake(w, 22); });
+  later(1050, function () { if (!w.isConnected) { return; } w.classList.add('hit'); kqCue('ko', wp.k, lp.k); try { figMood(lf, 'sad'); } catch (e) {} try { SFX.play('bang'); SFX.play('thud'); SFX.play('boing'); SFX.play('kqcrowd', 1); } catch (e) {} shake(w, 22); });
   later(1350, function () { if (w.isConnected) { w.classList.add('txt'); try { figMood(wf, 'happy'); } catch (e) {} try { SFX.play('stamp'); SFX.play('fanfare'); } catch (e) {} } });
   try { await wait(3300); w.classList.add('out'); await wait(420); } finally { setTimeout(function () { if (w.parentNode) { w.remove(); } }, 600); }
 }
