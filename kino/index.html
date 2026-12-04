@@ -12738,7 +12738,10 @@ window.kinoLeader = kinoLeader;
 async function kinoAwards(list) {
   list = (list || []).slice(0, 4); if (!list.length) { return; }
   var w = kqWrap('kqaw', 'kqa');
+  for (var bk = 0; bk < 18; bk++) { kqE(w, 'kqabok', null, 'left:' + kqRnd(90, 1190).toFixed(0) + 'px;top:' + kqRnd(90, 420).toFixed(0) + 'px;--z:' + kqRnd(14, 46).toFixed(0) + 'px;--o:' + kqRnd(.12, .35).toFixed(2) + ';animation-delay:-' + kqRnd(0, 5).toFixed(1) + 's'); }
+  kqE(w, 'kqastage'); var lec = kqE(w, 'kqalect'); kqE(lec, 'kqamic'); kqE(lec, 'kqalogo', '🦌');
   for (var i = 0; i < 2; i++) { kqE(w, 'kqabeam b' + i); }
+  var au = kqE(w, 'kqaaud'); for (var ai = 0; ai < 16; ai++) { var ah = kqE(au, 'kqaah', null, 'left:' + (ai * 82 - 20 + kqRnd(-12, 12)).toFixed(0) + 'px;--s:' + kqRnd(.85, 1.15).toFixed(2)); if (ai % 4 === 2) { kqE(ah, 'kqaph'); } }
   kqE(w, 'kqacurt l'); kqE(w, 'kqacurt r');
   var hd = kqE(w, 'kqahd'); kqLetters(hd, 'Kveldens priser', 0.1, 0.035);
   var groups = list.map(function (x) {
@@ -16689,6 +16692,20 @@ html.lett .kqtm .kqtmarc{filter:none}
 .kqma .kqmatape.a{left:120px;top:186px;transform:rotate(-28deg)}
 .kqma .kqmatape.b{left:510px;top:192px;transform:rotate(22deg)}
 .kqma .kqmaL,.kqma .kqmaR{z-index:3}
+/* Prisutdeling v2: bokeh-lys bak, blank scene, talerstol med mikrofon, publikum med mobillys i forgrunnen */
+.kqa .kqabok{width:var(--z);height:var(--z);margin:calc(var(--z) / -2);border-radius:50%;background:radial-gradient(circle,rgba(255,215,140,var(--o)),transparent 70%);animation:kqABok 5s ease-in-out infinite alternate}
+@keyframes kqABok{to{transform:translateY(-14px) scale(1.15)}}
+.kqa .kqastage{left:-10%;right:-10%;top:540px;bottom:0;background:linear-gradient(180deg,rgba(255,210,150,.16),rgba(10,6,14,.9) 45%),linear-gradient(90deg,#120a18,#2a1830 50%,#120a18);border-top:3px solid rgba(255,209,102,.45)}
+.kqa .kqalect{left:205px;top:420px;width:130px;height:150px;clip-path:polygon(0 0,100% 0,88% 100%,12% 100%);background:linear-gradient(90deg,#3a2414,#7a5028 45%,#3a2414);box-shadow:0 20px 30px rgba(0,0,0,.6)}
+.kqa .kqalect::before{content:'';position:absolute;left:0;right:0;top:0;height:14px;background:linear-gradient(180deg,#a8743a,#5a3818)}
+.kqa .kqalogo{left:0;right:0;top:50px;text-align:center;font-size:40px;filter:sepia(1) saturate(3) hue-rotate(5deg) brightness(.9);opacity:.85}
+.kqa .kqamic{left:84px;top:-60px;width:4px;height:64px;background:#222;transform:rotate(-18deg);transform-origin:50% 100%}
+.kqa .kqamic::before{content:'';position:absolute;left:-6px;top:-14px;width:16px;height:20px;border-radius:8px;background:radial-gradient(circle at 40% 35%,#888,#222)}
+.kqa .kqaaud{left:0;right:0;bottom:12px;height:130px;z-index:2;pointer-events:none}
+.kqa .kqaah{bottom:-50px;width:80px;height:120px;border-radius:40px 40px 10px 10px;background:#050308;transform:scale(var(--s));transform-origin:50% 100%}
+.kqa .kqaah::before{content:'';position:absolute;left:15px;top:-44px;width:50px;height:54px;border-radius:50%;background:#050308}
+.kqa .kqaph{left:56px;top:-70px;width:22px;height:38px;border-radius:5px;background:linear-gradient(160deg,#dff0ff,#9ac8ff);box-shadow:0 0 22px 6px rgba(170,210,255,.45);transform:rotate(10deg)}
+.kqa .kqag{z-index:3}
 </style>
 <script id="kinoMob">
 // Mobilreaksjoner (kino_patch.py): egen global funksjon så telefonene kan bruke den uansett hvordan hovedskriptet kjører
