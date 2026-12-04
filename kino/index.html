@@ -16759,6 +16759,13 @@ html.lett .kqtm .kqtmarc{filter:none}
 @media (prefers-reduced-motion:reduce){.kq::after{display:none}}
 .kqc.tit .kqcsheet{box-shadow:0 4px 6px rgba(0,0,0,.35),0 18px 40px rgba(0,0,0,.6),0 0 0 1px rgba(0,0,0,.08)}
 .kqc.tit .kqcsheet i{font-size:22px;right:-12px;top:-16px}
+/* Trailer-tittel v2: skrått navnebånd i spillets farge med gullkanter (samme grep som Djevelelgens navneplakat) */
+.kqt .kqband{left:-15%;right:-15%;top:232px;height:250px;background:linear-gradient(90deg,rgba(7,6,13,.92),rgba(7,6,13,.55) 50%,rgba(7,6,13,.92));border-top:2px solid rgba(255,214,150,.65);border-bottom:2px solid rgba(255,214,150,.65);box-shadow:0 20px 60px rgba(0,0,0,.6);transform:rotate(-4deg) translateX(-115%);opacity:1!important;transition:transform .5s cubic-bezier(.2,.9,.25,1)}
+.kqt .kqband::before{content:'';position:absolute;inset:0;background:var(--acc);opacity:.32;mix-blend-mode:normal}
+.kqt .kqband::after{content:'';position:absolute;left:0;right:0;top:12px;bottom:12px;border-top:1px solid rgba(255,214,150,.3);border-bottom:1px solid rgba(255,214,150,.3)}
+.kqt.tit .kqband{transform:rotate(-4deg) translateX(0)}
+.kqt.out .kqband{transform:rotate(-4deg) translateX(115%);transition:transform .45s ease-in}
+.kqt .kqtit{transform:translateY(-50%) rotate(-4deg)}
 </style>
 <script id="kinoMob">
 // Mobilreaksjoner (kino_patch.py): egen global funksjon så telefonene kan bruke den uansett hvordan hovedskriptet kjører
