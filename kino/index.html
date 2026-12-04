@@ -3257,7 +3257,23 @@ html.lett .kino .kb{animation:none;transform:rotate(var(--r))}
 </div>
 </section>
 
-<section class="scr" id="s-title" aria-label="Rundeskilt"><div class="rays"></div><div class="rays r2"></div><div class="tic" id="titleIc"></div><div class="big" id="titleBig">Runde 1</div><div class="sub" id="titleSub"></div><div class="rules" id="titleRules"></div></section>
+<style id="tittelPlakat">
+#s-title .big{text-shadow:none}
+#s-title .big span{background:linear-gradient(180deg,#fff 22%,color-mix(in srgb,var(--acc) 40%,#fff) 38%,color-mix(in srgb,var(--acc) 80%,#fff) 54%,var(--acc) 66%,color-mix(in srgb,var(--acc) 78%,#000) 86%);
+ -webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;padding:0 .04em;
+ filter:drop-shadow(0 3px 0 color-mix(in srgb,var(--acc) 40%,#000)) drop-shadow(0 6px 0 color-mix(in srgb,var(--acc) 25%,#000)) drop-shadow(0 16px 22px rgba(0,0,0,.5))}
+#s-title .big:before{content:"";position:absolute;left:-60px;right:-60px;top:8%;height:84%;z-index:-1;pointer-events:none;
+ background:linear-gradient(180deg,color-mix(in srgb,var(--acc) 22%,#0d0718) 0%,color-mix(in srgb,var(--acc) 10%,#07040f) 100%);
+ border-top:3px solid color-mix(in srgb,var(--acc) 55%,#fff);border-bottom:3px solid color-mix(in srgb,var(--acc) 55%,#fff);
+ box-shadow:0 0 30px color-mix(in srgb,var(--acc) 35%,transparent),0 20px 40px rgba(0,0,0,.45);
+ transform:skewY(-3deg) scaleX(0);transform-origin:0 50%;opacity:.92;transition:transform .7s cubic-bezier(.7,0,.2,1) .15s}
+#s-title.go .big:before{transform:skewY(-3deg) scaleX(1)}
+#s-title .big:after{content:"";position:absolute;left:-60px;right:-60px;top:8%;height:84%;z-index:-1;pointer-events:none;transform:skewY(-3deg);
+ background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.28) 50%,transparent 60%) no-repeat;background-size:40% 100%;background-position:-60% 0;opacity:0}
+#s-title.go .big:after{animation:tpGlint 1.3s cubic-bezier(.4,0,.2,1) .8s both}
+@keyframes tpGlint{0%{opacity:1;background-position:-60% 0}100%{opacity:1;background-position:160% 0}}
+@media (prefers-reduced-motion:reduce){#s-title .big:before{transition:none}#s-title.go .big:after{animation:none}}
+</style><section class="scr" id="s-title" aria-label="Rundeskilt"><div class="rays"></div><div class="rays r2"></div><div class="tic" id="titleIc"></div><div class="big" id="titleBig">Runde 1</div><div class="sub" id="titleSub"></div><div class="rules" id="titleRules"></div></section>
 
 <section class="scr" id="s-write" aria-label="Skrivetid">
 <div class="head" id="writeHead">Skriv svar på <em>mobilen</em>!</div>
@@ -3367,7 +3383,13 @@ html.lett .kino .kb{animation:none;transform:rotate(var(--r))}
 <div id="crt" aria-hidden="true"><i></i></div>
 <div id="curtain" aria-hidden="true"><i class="cl"></i><i class="cr"></i><i class="cv"></i><i class="sb sb1"></i><i class="sb sb2"></i><div class="ct"><small></small><b></b></div></div>
 <div id="gauge" aria-hidden="true"><div class="gdial"><i class="gn"></i><i class="ghub"></i></div><div class="gl"><b></b><small></small></div></div>
-<div id="calw" aria-hidden="true"><div class="cal"><i class="rings"></i><div class="ctop"></div><b class="cy">1905</b><small class="cs"></small></div></div>
+<style id="spillkuttKino">#calw:after,#ballw:after,#aukw:after,#spyw:after,#spotw:after,#dmw:after,#envw:after,#flipw:after,#vsw:after,#batw:after{content:"";position:absolute;inset:0;pointer-events:none;z-index:40;
+ background:radial-gradient(ellipse 80% 74% at 50% 46%,transparent 52%,rgba(8,4,18,.5) 100%),linear-gradient(105deg,transparent 36%,rgba(255,255,255,.2) 48%,rgba(255,250,235,.06) 54%,transparent 62%) no-repeat;
+ background-size:100% 100%,55% 100%;background-position:0 0,-130% 0}
+#calw.go:after,#ballw.go:after,#aukw.go:after,#spyw.go:after,#spotw.go:after,#dmw.go:after,#envw.go:after,#flipw.go:after,#vsw.go:after,#batw.go:after{animation:gwSweep 1.05s cubic-bezier(.4,0,.2,1) .28s both}
+@keyframes gwSweep{0%{background-position:0 0,-130% 0}100%{background-position:0 0,230% 0}}
+@media (prefers-reduced-motion:reduce){#calw.go:after,#ballw.go:after,#aukw.go:after,#spyw.go:after,#spotw.go:after,#dmw.go:after,#envw.go:after,#flipw.go:after,#vsw.go:after,#batw.go:after{animation:none}}
+</style><div id="calw" aria-hidden="true"><div class="cal"><i class="rings"></i><div class="ctop"></div><b class="cy">1905</b><small class="cs"></small></div></div>
 <div id="ballw" aria-hidden="true"><div class="bbw"><div class="bbi"><b></b></div></div><small class="bsub"></small></div>
 <div id="aukw" aria-hidden="true"><div class="ptag"><i class="ahole"></i><b></b></div><div class="gav"><i class="gh"></i><i class="gs"></i></div><i class="ablk"></i><small class="asub"></small></div><div id="spyw" aria-hidden="true"><div class="fold"><span class="ftab"></span><i class="fl l1"></i><i class="fl l2"></i><i class="fl l3"></i><i class="fphoto">?</i><b class="fstamp">HEMMELIG</b></div><small class="fsub"></small></div><div id="spotw" class="tw" aria-hidden="true"><i class="cone"></i><div class="srow"></div><div class="slab"><b></b><small></small></div></div><div id="dmw" class="tw" aria-hidden="true"><div class="dmh dmhA"><span>A</span></div><div class="dmh dmhB"><span>B</span></div><div class="dmeller">eller</div><div class="dmplq"><b></b></div><div class="dmsub"></div></div>
 <div id="envw" class="tw" aria-hidden="true"><div class="env"><i class="eback"></i><div class="ecard"><b></b><span>✍️</span></div><i class="efront"></i><i class="eflap"></i></div><small class="esub"></small></div><div id="flipw" class="tw" aria-hidden="true"><div class="xfcard"><div class="xfface xffront">?</div><div class="xfface xfback"><b></b></div></div><small class="fsub2"></small></div><div id="vsw" class="tw" aria-hidden="true"><i class="vl"></i><i class="vr"></i><b class="vsx">VS</b><span class="vt">Duell!</span><small class="vsub"></small></div><div id="batw" class="tw" aria-hidden="true"><i class="lane l1"></i><i class="lane l2"></i><i class="lane l3"></i><div class="btn3"><b></b></div><small class="bsub3"></small></div><div id="wipe" aria-hidden="true"><i></i><i></i><i></i><i></i><div class="wl"><span class="wic"></span><b></b><small></small></div></div>
@@ -12650,12 +12672,13 @@ async function kinoFinale(label, sub) {
   kqE(w, 'kqvig');
   var tx = kqE(w, 'kqftx'); var b = kqE(tx, 'kqfb'); if (big.length > 10) { b.style.fontSize = '118px'; } kqLetters(b, big, 0, 0.04); if (sub) { kqE(tx, 'kqfs', sub); }
   kqE(w, 'kqbar t'); kqE(w, 'kqbar b'); kqE(w, 'kqflash');
+  var W3 = null; try { W3 = typeof kw3Ready === 'function' ? kw3Ready([], [], 'fin') : null; } catch (e) { W3 = null; } if (W3) { w.classList.add('k3'); w.insertBefore(W3.cv, w.firstChild); kw3Start(); }
   void w.offsetWidth; w.classList.add('go');
   try { SFX.play('drum', 1.4); } catch (e) {}
   for (var k = 0; k < 12; k += 2) { (function (k) { later(100 + k * 90, function () { try { SFX.play('tick', k % 4 ? 1 : 0); } catch (e) {} }); })(k); }
-  later(1250, function () { if (!w.isConnected) { return; } w.classList.add('hit'); kqCue('siste'); try { SFX.play('bang'); SFX.play('sting'); SFX.play('kqcrowd', 0.9); } catch (e) {} if (typeof twHit === 'function') { twHit(w, 640, 330, ['#FF7A3D', '#FFD166', '#F6F1E7', '#E2453C']); } });
+  later(1250, function () { if (!w.isConnected) { return; } w.classList.add('hit'); if (W3) { kw3Ko('hit'); } kqCue('siste'); try { SFX.play('bang'); SFX.play('sting'); SFX.play('kqcrowd', 0.9); } catch (e) {} if (typeof twHit === 'function') { twHit(w, 640, 330, ['#FF7A3D', '#FFD166', '#F6F1E7', '#E2453C']); } });
   later(1650, function () { try { SFX.play('stamp'); } catch (e) {} });
-  try { await wait(2900); w.classList.add('out'); await wait(380); } finally { setTimeout(function () { if (w.parentNode) { w.remove(); } }, 600); }
+  try { await wait(2900); w.classList.add('out'); await wait(380); } finally { if (W3) { kw3Stop(); } setTimeout(function () { if (w.parentNode) { w.remove(); } }, 600); }
 }
 window.kinoFinale = kinoFinale;
 
@@ -13257,6 +13280,7 @@ async function kinoTime(year, txt) {
   kqE(con, 'kqtmlev');
   for (var ar = 0; ar < 2; ar++) { var sv = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); sv.setAttribute('class', 'kqtmarc a' + ar); sv.setAttribute('viewBox', '0 0 200 400'); var pl = document.createElementNS('http://www.w3.org/2000/svg', 'polyline'); var pts = []; for (var q = 0; q <= 10; q++) { pts.push((100 + kqRnd(-40, 40)).toFixed(0) + ',' + (q * 40)); } pl.setAttribute('points', pts.join(' ')); sv.appendChild(pl); w.appendChild(sv); }
   kqE(w, 'kqtmflash'); kqE(w, 'kqvig'); kqE(w, 'kqbar t'); kqE(w, 'kqbar b');
+  var W3 = null; try { W3 = typeof kw3Ready === 'function' ? kw3Ready([], [], 'time') : null; } catch (e) { W3 = null; } if (W3) { w.classList.add('k3'); w.insertBefore(W3.cv, w.firstChild); kw3Start(); }
   void w.offsetWidth; w.classList.add('go'); try { SFX.play('whoosh'); SFX.play('rattle', 1); } catch (e) {}
   var t0 = 450, base = 1100, stag = 300, H0 = 150;
   cols.forEach(function (cc, i) {
@@ -13265,8 +13289,8 @@ async function kinoTime(year, txt) {
     later(t0 + dur, function () { if (!w.isConnected) { return; } cc[0].classList.add('set'); try { SFX.play('clunk'); } catch (e) {} });
   });
   var tEnd = t0 + base + Math.max(0, cols.length - 1) * stag;
-  later(tEnd + 80, function () { if (!w.isConnected) { return; } w.classList.add('lock'); try { SFX.play('stamp'); SFX.play('ding'); } catch (e) {} });
-  try { await wait(tEnd + 1300); w.classList.add('out'); await wait(420); } finally { setTimeout(function () { if (w.parentNode) { w.remove(); } }, 600); }
+  later(tEnd + 80, function () { if (!w.isConnected) { return; } w.classList.add('lock'); if (W3) { kw3Ko('hit'); } try { SFX.play('stamp'); SFX.play('ding'); } catch (e) {} });
+  try { await wait(tEnd + 1300); w.classList.add('out'); await wait(420); } finally { if (W3) { kw3Stop(); } setTimeout(function () { if (w.parentNode) { w.remove(); } }, 600); }
 }
 window.kinoTime = kinoTime;
 
@@ -13828,13 +13852,40 @@ function kw3ScaleAdd(j, p) {
 }
 function kw3ScaleEnd(m) { var K = KW3; if (!K) { return; } K.balEnd = (performance.now() - K.t0) / 1000; K.balWin = m; if (m >= 0 && K.pans[m]) { K.pans[m].dish.material.emissive.setHex(0x5a3a08); } }
 function kw3PanPos(j) { var K = KW3; if (!K || !K.pans || !K.pans[j]) { return null; } var v = K.pans[j].g.position.clone(); v.project(K.cam); return { x: (v.x + 1) / 2 * 1280, y: (1 - v.y) / 2 * 720 }; }
+// Tidsmaskinen (Tidslinja): ekte tidstunnel, ringer og lysstriper suser forbi kamera til året låses
+function kw3Tun(K) {
+  var g = new THREE.Group(), rings = [], N = 34, cols = [0x6ae0ff, 0xffb040, 0xb070ff];
+  for (var i = 0; i < N; i++) { var m = new THREE.Mesh(new THREE.TorusGeometry(3.2, 0.08, 8, 64), new THREE.MeshBasicMaterial({ color: cols[i % 3], transparent: true, opacity: 0.9, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false })); m.userData.z = -i * 2.2; rings.push(m); g.add(m); }
+  var SN = 160, sg = new THREE.BoxGeometry(0.03, 0.03, 2.6), sm = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.45, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false }), st = new THREE.InstancedMesh(sg, sm, SN), sd = [];
+  for (var k = 0; k < SN; k++) { var a = Math.random() * Math.PI * 2, r = 2.0 + Math.random() * 1.6; sd.push({ x: Math.cos(a) * r, y: Math.sin(a) * r, z: -Math.random() * 75 }); st.setColorAt(k, new THREE.Color(cols[k % 3]).lerp(new THREE.Color(0xffffff), 0.5)); }
+  g.add(st);
+  var core = new THREE.Sprite(new THREE.SpriteMaterial({ map: kb3Tex(128, 128, function (x) { var gr = x.createRadialGradient(64, 64, 0, 64, 64, 64); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(0.25, 'rgba(160,230,255,.8)'); gr.addColorStop(1, 'rgba(80,40,160,0)'); x.fillStyle = gr; x.fillRect(0, 0, 128, 128); }), transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, fog: false })); core.position.set(0, 0, -70); core.scale.set(30, 30, 1); g.add(core);
+  g.visible = false; K.sc.add(g); K.tun = { g: g, rings: rings, st: st, sd: sd, core: core, off: 0 };
+}
+// Siste runde: konsertscene med LED-vegg, moving heads som sveiper og pyrosøyler som smeller av på slaget
+function kw3Fin(K) {
+  var g = new THREE.Group();
+  var ledC = document.createElement('canvas'); ledC.width = 256; ledC.height = 96; var ledT = new THREE.CanvasTexture(ledC); ledT.magFilter = THREE.NearestFilter; ledT.encoding = THREE.sRGBEncoding;
+  var led = new THREE.Mesh(new THREE.PlaneGeometry(24, 9), new THREE.MeshBasicMaterial({ map: ledT, toneMapped: false })); led.position.set(0, 5.2, -4.6); g.add(led);
+  var truss = new THREE.Mesh(new THREE.BoxGeometry(26, 0.35, 0.35), new THREE.MeshStandardMaterial({ color: 0x9aa0a8, metalness: 0.9, roughness: 0.35 })); truss.position.set(0, 10.2, -1); g.add(truss);
+  var bT = kb3Tex(8, 256, function (x, w, hh) { var gr = x.createLinearGradient(0, 0, 0, hh); gr.addColorStop(0, 'rgba(255,255,255,.9)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = gr; x.fillRect(0, 0, w, hh); });
+  var beams = [], BC = [0xff3a2a, 0xffb040, 0xff3a2a, 0xffb040, 0xff3a2a, 0xffb040];
+  for (var i = 0; i < 6; i++) { var b = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 1.6, 14, 24, 1, true), new THREE.MeshBasicMaterial({ map: bT, color: BC[i], transparent: true, opacity: 0.35, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, fog: false, toneMapped: false })); b.geometry.translate(0, -7, 0); b.position.set(-10 + i * 4, 10, -1); g.add(b); var hd = new THREE.Mesh(new THREE.BoxGeometry(0.6, 0.5, 0.6), new THREE.MeshStandardMaterial({ color: 0x15151a, metalness: 0.6, roughness: 0.4 })); hd.position.set(-10 + i * 4, 9.75, -1); g.add(hd); beams.push(b); }
+  var pT = kb3Tex(64, 64, function (x) { var gr = x.createRadialGradient(32, 32, 0, 32, 32, 32); gr.addColorStop(0, 'rgba(255,250,220,1)'); gr.addColorStop(0.3, 'rgba(255,180,60,.9)'); gr.addColorStop(1, 'rgba(255,60,20,0)'); x.fillStyle = gr; x.fillRect(0, 0, 64, 64); });
+  var PN = 520, pg = new THREE.BufferGeometry(), pa = new Float32Array(PN * 3), pd = []; pg.setAttribute('position', new THREE.BufferAttribute(pa, 3));
+  for (var k = 0; k < PN; k++) { pd.push({ s: k % 2 ? 1 : -1, t0: -9, vx: 0, vy: 0, vz: 0 }); pa[k * 3 + 1] = -50; }
+  var pts = new THREE.Points(pg, new THREE.PointsMaterial({ map: pT, size: 1.1, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, sizeAttenuation: true, toneMapped: false, fog: false })); pts.frustumCulled = false; g.add(pts);
+  [-10.2, 10.2].forEach(function (x) { var c = new THREE.Mesh(new THREE.CylinderGeometry(0.35, 0.45, 0.5, 16), new THREE.MeshStandardMaterial({ color: 0x111111, metalness: 0.7, roughness: 0.4 })); c.position.set(x, 0.25, 1.5); g.add(c); });
+  var PL = [-10.2, 10.2].map(function (x) { var L = new THREE.PointLight(0xff8a30, 0, 18, 2); L.position.set(x, 3, 1.5); g.add(L); return L; });
+  g.visible = false; K.sc.add(g); K.fin = { g: g, ledC: ledC, ledT: ledT, beams: beams, pts: pts, pd: pd, PL: PL, lastLed: -1 };
+}
 function kw3Mode(m) {
   var K = KW3; if (!K) { return; } K.mode = m; var spy = m === 'spy', ko = m === 'ko';
   if (ko && !K.ring) { kw3Ring(K); } if (K.ring) { K.ring.visible = ko; }
-  var gvm = m === 'gavel', sab = m === 'sab', av = m === 'avis', scl = m === 'scale'; if (scl && !K.bal) { kw3Bal(K); } if (K.bal) { K.bal.visible = scl; if (scl) { kw3BalReset(K); } } if (av && !K.desk) { kw3Desk(K); } if (K.desk) { K.desk.visible = av; }
-  K.figs.forEach(function (f) { f.s.visible = f.sh.visible = !av && !scl; }); K.spots.forEach(function (sp) { sp.L.visible = sp.cone.visible = sp.pool.visible = !av; }); if (gvm && !K.auc) { kw3Auc(K); } if (K.auc) { K.auc.visible = gvm; }
+  var gvm = m === 'gavel', sab = m === 'sab', av = m === 'avis', scl = m === 'scale', tm = m === 'time'; var fn = m === 'fin'; if (fn && !K.fin) { kw3Fin(K); } if (K.fin) { K.fin.g.visible = fn; if (fn) { K.fin.pd.forEach(function (d) { d.t0 = -9; }); } } if (tm && !K.tun) { kw3Tun(K); } if (K.tun) { K.tun.g.visible = tm; K.tun.off = 0; } K.sc.fog.density = tm ? 0.012 : 0.028; if (scl && !K.bal) { kw3Bal(K); } if (K.bal) { K.bal.visible = scl; if (scl) { kw3BalReset(K); } } if (av && !K.desk) { kw3Desk(K); } if (K.desk) { K.desk.visible = av; }
+  K.figs.forEach(function (f) { f.s.visible = f.sh.visible = !av && !scl; }); K.spots.forEach(function (sp) { sp.L.visible = sp.cone.visible = sp.pool.visible = !av && !tm && !fn; }); if (gvm && !K.auc) { kw3Auc(K); } if (K.auc) { K.auc.visible = gvm; }
   if (K.orb) { K.orb.g.visible = false; K.orb.tr.forEach(function (q) { q.visible = false; }); }
-  K.cu.visible = !spy && !gvm && !av; K.bulbs.visible = K.top.visible = !spy && !gvm && !sab && !av && !scl; if (K.floor) { K.floor.visible = K.edge.visible = !av; } K.wall.visible = spy; K.eg.visible = !spy && !ko && !sab && !av && !scl; K.eKey.intensity = spy || ko || sab || av || scl ? 0 : 3; K.wash.visible = !av;
+  K.cu.visible = !spy && !gvm && !av && !tm && !fn; K.bulbs.visible = K.top.visible = !spy && !gvm && !sab && !av && !scl && !tm && !fn; if (K.floor) { K.floor.visible = K.edge.visible = !av && !tm; } K.wall.visible = spy; K.eg.visible = !spy && !ko && !sab && !av && !scl && !tm && !fn; K.eKey.intensity = spy || ko || sab || av || scl ? 0 : 3; K.wash.visible = !av && !tm;
   K.wash.color.setHex(spy ? 0x6a8a5a : ko ? 0x7a3aff : gvm ? 0xffb070 : sab ? 0x5a3aa0 : scl ? 0xffa060 : 0xff3a5a); K.wash.intensity = spy ? 5 : ko ? 10 : gvm ? 6 : sab ? 5 : scl ? 7 : 14;
   K.spots.forEach(function (sp, j) { var c = spy ? 0xb8f08a : sab ? (j ? 0x8ab8ff : 0xff6a6a) : 0xfff2dc; sp.L.color.setHex(c); sp.cone.material.color.setHex(spy || sab ? c : 0xffffff); sp.pool.material.color.setHex(spy || sab ? c : 0xffffff); });
 }
@@ -13936,6 +13987,26 @@ function kw3Frame(t, dt) {
       K.spots[j].tx = pn.g.position.x; });
     var be = K.balEnd >= 0 ? kb3Sm(0, 1.2, t - K.balEnd) : 0, wx3 = K.balWin >= 0 ? K.pans[K.balWin].g.position.x : 0;
     K.cam.position.set(0.0 + 0.25 * wx3 * be, 4.6 - 0.3 * be, 16.4 - 1.4 * Math.min(1, t / 4) - 1.2 * be); K.cam.lookAt(0.3 * wx3 * be, 3.9 - 0.2 * be, 0.8); K.cam.fov = 36; K.cam.updateProjectionMatrix();
+  }
+  // Tidsmaskinen: kamera i tunnelen, farta øker og bremser brått når året låses
+  if (K.mode === 'time' && K.tun) {
+    var TU = K.tun, lk2 = K.koHit >= 0 ? t - K.koHit : -1, sp2 = lk2 >= 0 ? 34 * Math.exp(-4 * lk2) : 8 + 26 * kb3Sm(0, 0.8, t); TU.off += sp2 * dt;
+    TU.rings.forEach(function (r, i) { var z = ((r.userData.z + TU.off) % 74.8 + 74.8) % 74.8 - 74.8 + 6; r.position.set(0.35 * Math.sin(z * 0.08 + t), 0.35 * Math.cos(z * 0.07 + t * 0.8), z); r.rotation.z = z * 0.05; r.material.opacity = Math.min(1, (z + 74) / 30) * (z > 2 ? Math.max(0, (6 - z) / 4) : 1) * 0.9; });
+    var m4 = new THREE.Matrix4(), sl = 1 + Math.min(3, sp2 / 10); TU.sd.forEach(function (d, i) { var z = ((d.z + TU.off * 1.3) % 75 + 75) % 75 - 75 + 6; m4.makeScale(1, 1, sl); m4.setPosition(d.x, d.y, z); TU.st.setMatrixAt(i, m4); }); TU.st.instanceMatrix.needsUpdate = true;
+    var am4 = lk2 >= 0 ? 0.12 * Math.exp(-6 * lk2) : 0.03 * Math.min(1, sp2 / 20);
+    K.cam.position.set(am4 * Math.sin(t * 61), am4 * Math.cos(t * 53), 6); K.cam.lookAt(0, 0, -20); K.cam.rotation.z = 0.15 * Math.sin(t * 0.7); K.cam.fov = 70 + 18 * Math.min(1, sp2 / 34); K.cam.updateProjectionMatrix();
+    TU.core.material.opacity = lk2 >= 0 ? 0.6 + 0.4 * Math.exp(-3 * lk2) : 0.8;
+  }
+  // Siste runde: LED-veggen blinker, lyskjeglene sveiper, pyro og gnistregn på slaget
+  if (K.mode === 'fin' && K.fin) {
+    var F = K.fin, fh = K.koHit >= 0 ? t - K.koHit : -1;
+    var fr = Math.floor(t * 12); if (fr !== F.lastLed) { F.lastLed = fr; var lx = F.ledC.getContext('2d'); lx.fillStyle = '#060204'; lx.fillRect(0, 0, 256, 96); for (var yy = 0; yy < 24; yy++) { for (var xx = 0; xx < 64; xx++) { var v = 0.5 + 0.5 * Math.sin(xx * 0.35 + t * 5 + Math.sin(yy * 0.4 + t * 2) * 2), fl = fh >= 0 ? 0.6 * Math.max(0, 1 - fh * 1.5) : 0, br3 = Math.max(0.08, v * (fh >= 0 ? 0.42 : 0.26) + fl); lx.fillStyle = 'rgba(255,' + Math.round(60 + 150 * v) + ',' + Math.round(30 * v) + ',' + br3.toFixed(2) + ')'; lx.fillRect(xx * 4 + 1, yy * 4 + 1, 2.6, 2.6); } } F.ledT.needsUpdate = true; }
+    F.beams.forEach(function (b, i) { var sw = Math.sin(t * (fh >= 0 ? 2.4 : 1.1) + i * 1.3); b.rotation.set(0.25 + 0.15 * Math.cos(t * 0.9 + i), 0, sw * 0.55); b.material.opacity = (fh >= 0 ? 0.42 : 0.22) * (0.7 + 0.3 * Math.sin(t * 9 + i)); });
+    var pa2 = F.pts.geometry.attributes.position.array;
+    F.pd.forEach(function (d, k) { if (fh >= 0 && d.t0 < K.koHit - 0.01 && fh < 1.4 && Math.random() < dt * 4) { d.t0 = t; d.vx = (Math.random() - 0.5) * 1.4 + d.s * -0.4; d.vy = 9 + Math.random() * 6; d.vz = (Math.random() - 0.5) * 1.4; } var a2 = t - d.t0; if (a2 < 2.2) { pa2[k * 3] = d.s * 10.2 + d.vx * a2; pa2[k * 3 + 1] = 0.5 + d.vy * a2 - 6 * a2 * a2; pa2[k * 3 + 2] = 1.5 + d.vz * a2; } else { pa2[k * 3 + 1] = -50; } });
+    F.pts.geometry.attributes.position.needsUpdate = true; F.PL.forEach(function (L) { L.intensity = fh >= 0 ? 60 * Math.max(0.15, Math.exp(-1.5 * fh)) * (0.8 + 0.2 * Math.random()) : 0; });
+    var am5 = fh >= 0 ? 0.25 * Math.exp(-4 * fh) : 0, pb = fh >= 0 ? kb3Sm(0, 0.6, fh) : 0;
+    K.cam.position.set(am5 * Math.sin(t * 77), 2.4 + am5 * Math.cos(t * 69) + 0.4 * pb, 22.5 - 2.5 * Math.min(1, t / 1.3) + 1.5 * pb); K.cam.lookAt(0, 4.0, 0); K.cam.fov = 42; K.cam.updateProjectionMatrix();
   }
   // kronen sitter på et hode, eller flyr i en bue til det neste
   if (K.crown.visible && K.figs[K.crownFrom]) {
@@ -17010,6 +17081,13 @@ html.lett .kqtm .kqtmarc{filter:none}
 .kqsc.k3 .kqscwall,.kqsc.k3 .kqscfloor,.kqsc.k3 .kqsccone,.kqsc.k3 .kqscglow,.kqsc.k3 .kqscshad,.kqsc.k3 .kqscpost,.kqsc.k3 .kqscbase,.kqsc.k3 .kqscbeam,.kqsc.k3 .kqscch,.kqsc.k3 .kqscbowl{display:none}
 .kqsc.k3 .kqscnum{top:190px;color:#FFE7A8;text-shadow:0 3px 0 rgba(0,0,0,.6),0 0 16px rgba(0,0,0,.8)}
 .kqsc.k3 .kqsclab{top:250px}
+/* Tidsmaskinen i ekte 3D: tunnelen er WebGL, tallrullene og konsollen ligger oppå */
+.kqtm .kqw3cv{position:absolute;left:0;top:0;width:100%;height:100%;display:block;z-index:0}
+.kqtm.k3 .kqtmtun{display:none}
+/* Siste runde i ekte 3D: scene, LED-vegg, lyskjegler og pyro i WebGL; teksten og glørne ligger oppå */
+.kqf .kqw3cv{position:absolute;left:0;top:0;width:100%;height:100%;display:block;z-index:0}
+.kqf.k3 .kqfled,.kqf.k3 .kqfstage,.kqf.k3 .kqfspk,.kqf.k3 .kqfmh,.kqf.k3 .kqbulbs,.kqf.k3 .kqpyro{display:none}
+.kqf.k3 .kqflames{opacity:.55}
 </style>
 <script id="kinoMob">
 // Mobilreaksjoner (kino_patch.py): egen global funksjon så telefonene kan bruke den uansett hvordan hovedskriptet kjører
