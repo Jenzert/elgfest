@@ -4473,6 +4473,19 @@ trim.rotation.x = Math.PI / 2; trim.scale.set(tr * 1.01, tr * 0.7 * 1.01 + 0.06,
 // liten brosje midt foran
 var br = new THREE.Mesh(new THREE.IcosahedronGeometry(0.17, 1), new THREE.MeshPhysicalMaterial({ color: LADY === 1 ? 0xffd166 : 0xbff5ff, roughness: 0.05, metalness: 0.3, clearcoat: 1, emissive: LADY === 1 ? 0x3a2000 : 0x0a3040 }));
 br.position.copy(torso.position); br.position.y += top - 0.05; br.position.z += tr * 0.7 + 0.22; body.add(br);
+// PERLER-PATCH: perlekjede i to rader
+(function () {
+var NP = 42, pg = new THREE.SphereGeometry(0.15, 12, 9), pm = new THREE.MeshPhysicalMaterial({ color: LADY === 1 ? 0xfff3df : 0xdfe6ee, roughness: 0.18, metalness: 0.05, clearcoat: 1, clearcoatRoughness: 0.08, sheen: 1, sheenColor: new THREE.Color(LADY === 1 ? 0xffd9e6 : 0xc8f0ff), envMapIntensity: 1.2 });
+var im = new THREE.InstancedMesh(pg, pm, NP), M4 = new THREE.Matrix4(), Q = new THREE.Quaternion(), S3 = new THREE.Vector3(), P3 = new THREE.Vector3();
+for (var k = 0; k < NP; k++) {
+var row = k < 20 ? 0 : 1, n = row ? 22 : 20, i = row ? k - 20 : k, u = (i + 0.5) / n, a = (u - 0.5) * 2.3;
+var R = tr * (1.0 + 0.05 * row) * (1 - 0.22 * (a / 1.15) * (a / 1.15)), sag = (1.15 + 0.3 * row) * Math.cos(a / 1.15 * 1.35);
+P3.set(Math.sin(a) * R, top + 1.95 - sag + 0.06 * Math.abs(a), Math.cos(a) * R * 0.7 + 0.12 + 0.05 * row).add(torso.position);
+var sc = (row ? 0.9 : 1) * (0.92 + 0.08 * Math.cos(a * 3)); S3.set(sc, sc, sc); M4.compose(P3, Q, S3); im.setMatrixAt(k, M4);
+}
+im.instanceMatrix.needsUpdate = true; im.castShadow = false; body.add(im);
+})();
+
 })();
  if (typeof swHem !== 'undefined') { swHem.visible = false; }
 // fluffy cream tufts where the bib meets the neck
