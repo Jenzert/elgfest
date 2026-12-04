@@ -12478,7 +12478,7 @@ raad: function (m, b, f) {
 tid: function (m, b, f) {
   var c = kqE(m, 'kqclock'); for (var i = 0; i < 12; i++) { kqE(c, 'kqtk', null, 'transform:rotate(' + (i * 30) + 'deg)'); }
   kqE(c, 'kqhh'); kqE(c, 'kqmh'); kqE(c, 'kqpin');
-  ['1349', '1814', '1905', '1969', '1994', '2001', '2026', '1066'].forEach(function (y, i) { kqE(i % 2 ? f : b, 'kqyear', y, 'left:' + kqRnd(5, 80).toFixed(0) + '%;top:' + kqRnd(8, 75).toFixed(0) + '%;--d:' + (i * 0.2).toFixed(2) + 's'); });
+  ['1349', '1814', '1905', '1969', '1994', '2001', '2026', '1066'].forEach(function (y, i) { var YP = [[6, 20], [72, 14], [4, 58], [78, 52], [18, 80], [62, 82], [40, 8], [86, 30]][i]; kqE(i % 2 ? f : b, 'kqyear', y, 'left:' + (YP[0] + kqRnd(-2, 2)).toFixed(0) + '%;top:' + (YP[1] + kqRnd(-2, 2)).toFixed(0) + '%;--d:' + (i * 0.2).toFixed(2) + 's'); });
   return [[100, 'tick'], [350, 'tick', 1], [600, 'tick'], [850, 'tick', 1], [1100, 'tick'], [1400, 'tick', 1], [1800, 'ding']];
 },
 est: function (m, b) {
@@ -12530,7 +12530,7 @@ async function kinoTrailer(id) {
   try { SFX.play('dvriser'); } catch (e) {}
   cues.forEach(function (c) { later(c[0], function () { try { SFX.play(c[1], c[2]); } catch (e) {} }); });
   try {
-    await wait(2350); w.classList.add('tit'); try { SFX.play('thud'); SFX.play('sting'); } catch (e) {}
+    await wait(2350); w.classList.add('tit'); kqCue('trailer', '', String(g.tag || '').slice(0, 80), String(g.name || '').slice(0, 40)); try { SFX.play('thud'); SFX.play('sting'); } catch (e) {}
     if (typeof twHit === 'function') { twHit(w, 640, 360, [g.acc || '#FFD166', '#F6F1E7', '#FFD166']); }
     await wait(2000); w.classList.add('out'); await wait(480);
   } finally { setTimeout(function () { if (w.parentNode) { w.remove(); } }, 700); }
@@ -12561,7 +12561,7 @@ async function kinoWinner() {
   gaps.forEach(function (tt, k) { later(tt, function () { var i = k === gaps.length - 1 ? ti : (ti + gaps.length - 1 - k) % n; aim(figs[i]); try { SFX.play('tick', k % 2); } catch (e) {} }); });
   try {
     await wait(t + 350);
-    w.classList.add('won'); figs.forEach(function (c) { var win = wins.indexOf(c._p.k) >= 0; c.classList.add(win ? 'win' : 'lose');  });
+    w.classList.add('won'); kqCue('vinner', wins[0]); figs.forEach(function (c) { var win = wins.indexOf(c._p.k) >= 0; c.classList.add(win ? 'win' : 'lose');  });
     try { SFX.play('thud'); SFX.play('sting'); } catch (e) {}
     if (W3) { kw3Won(); } var q = W3 ? kw3Pos(ti) : stagePos ? stagePos(tgt) : null; if (q && W3) { q.w = 0; q.h = 0; } if (typeof twHit === 'function') { twHit(w, q ? q.x + q.w / 2 : 640, q ? q.y + q.h / 2 : 420, [top.c || '#FFD166', '#FFD166', '#F6F1E7', '#FF8FA3']); }
     await wait(2300);
@@ -12621,7 +12621,7 @@ async function kinoLeadChange() {
   kqE(w, 'kqvig'); kqE(w, 'kqbar t'); kqE(w, 'kqbar b');
   void w.offsetWidth; w.classList.add('go'); try { SFX.play('whoosh'); } catch (e) {}
   later(700, function () { if (!w.isConnected) { return; } w.classList.add('fly'); if (W3) { kw3Aim(1); kw3CrownFly(0, 1); } try { SFX.play('dvriser'); } catch (e) {} });
-  later(1450, function () { if (!w.isConnected) { return; } w.classList.add('tit'); if (W3) { kw3Won(); } try { SFX.play('thud'); SFX.play('sting'); SFX.play('fanfare'); } catch (e) {} var q3 = W3 ? kw3Pos(1) : null; if (typeof twHit === 'function') { twHit(w, q3 ? q3.x : 880, q3 ? q3.y : 260, [n.c || '#FFD166', '#FFD166', '#F6F1E7']); } });
+  later(1450, function () { if (!w.isConnected) { return; } w.classList.add('tit'); kqCue('leder', n.k, o.k); if (W3) { kw3Won(); } try { SFX.play('thud'); SFX.play('sting'); SFX.play('fanfare'); } catch (e) {} var q3 = W3 ? kw3Pos(1) : null; if (typeof twHit === 'function') { twHit(w, q3 ? q3.x : 880, q3 ? q3.y : 260, [n.c || '#FFD166', '#FFD166', '#F6F1E7']); } });
   try { await wait(3000); w.classList.add('out'); await wait(350); } finally { setTimeout(function () { if (w.parentNode) { w.remove(); } if (W3) { kw3Stop(); } }, 600); }
 }
 window.kinoLeadChange = kinoLeadChange;
@@ -12640,7 +12640,7 @@ async function kinoFinale(label, sub) {
   void w.offsetWidth; w.classList.add('go');
   try { SFX.play('drum', 1.4); } catch (e) {}
   for (var k = 0; k < 12; k += 2) { (function (k) { later(100 + k * 90, function () { try { SFX.play('tick', k % 4 ? 1 : 0); } catch (e) {} }); })(k); }
-  later(1250, function () { if (!w.isConnected) { return; } w.classList.add('hit'); try { SFX.play('bang'); SFX.play('sting'); SFX.play('kqcrowd', 0.9); } catch (e) {} if (typeof twHit === 'function') { twHit(w, 640, 330, ['#FF7A3D', '#FFD166', '#F6F1E7', '#E2453C']); } });
+  later(1250, function () { if (!w.isConnected) { return; } w.classList.add('hit'); kqCue('siste'); try { SFX.play('bang'); SFX.play('sting'); SFX.play('kqcrowd', 0.9); } catch (e) {} if (typeof twHit === 'function') { twHit(w, 640, 330, ['#FF7A3D', '#FFD166', '#F6F1E7', '#E2453C']); } });
   later(1650, function () { try { SFX.play('stamp'); } catch (e) {} });
   try { await wait(2900); w.classList.add('out'); await wait(380); } finally { setTimeout(function () { if (w.parentNode) { w.remove(); } }, 600); }
 }
@@ -13368,11 +13368,11 @@ async function kinoKO(wp, lp) {
 window.kinoKO = kinoKO;
 
 // ---- Mobilreaksjoner: de største kino-øyeblikkene vises også på telefonene (JACKPOT, AVSLØRT, KNOCKOUT, FELT) ----
-function kqCue(t, k, k2) {
+function kqCue(t, k, k2, nm) {
   try {
     if (!kinoOk() || !H) { return; }
     var id = Date.now().toString(36) + Math.floor(Math.random() * 1e4).toString(36), p = k ? P(k) : null;
-    H.kqc = { id: id, t: t, k: k || '', k2: k2 || '', n: p ? p.n : '', at: Date.now() };
+    H.kqc = { id: id, t: t, k: k || '', k2: k2 || '', n: nm || (p ? p.n : ''), at: Date.now() };
     pushState();
     setTimeout(function () { if (H.kqc && H.kqc.id === id) { H.kqc = null; pushState(); } }, 6000);
   } catch (e) {}
@@ -16708,6 +16708,32 @@ html.lett .kqtm .kqtmarc{filter:none}
 .kqa .kqaah::before{content:'';position:absolute;left:15px;top:-44px;width:50px;height:54px;border-radius:50%;background:#050308}
 .kqa .kqaph{left:56px;top:-70px;width:22px;height:38px;border-radius:5px;background:linear-gradient(160deg,#dff0ff,#9ac8ff);box-shadow:0 0 22px 6px rgba(170,210,255,.45);transform:rotate(10deg)}
 .kqa .kqag{z-index:3}
+/* Trailer: «Elgfest presenterer» får mørk bakgrunnsflekk så den ikke krasjer med rekvisittene; bakgrunnslaget er bredere så kamerapanoreringen ikke viser kant */
+.kq .kqpre::before{content:'';position:absolute;left:50%;top:50%;width:820px;height:84px;margin:-42px 0 0 -410px;background:radial-gradient(ellipse closest-side,rgba(5,4,10,.82),rgba(5,4,10,.5) 60%,transparent);z-index:-1}
+.kqt .kqback{inset:-12%}
+.kq .kqfile{top:170px}
+.kq-spion .kqlens{margin-top:60px}
+.kq .kqgauge{top:170px}
+.kqt .kqpre{top:92px}
+.kq .kqms{top:572px}
+/* Mobilreaksjoner v2: ny leder, siste runde, vinneren */
+.kqpc-l .kqpcfx{background:repeating-conic-gradient(rgba(255,209,102,.3) 0 8deg,transparent 8deg 20deg);animation:kqslSpin 7s linear infinite}
+.kqpc-l .kqpcb{color:#FFD166}
+.kqpc-l.me{background:radial-gradient(ellipse 80% 60% at 50% 45%,#5a3a08,#120a02)}
+.kqpc-s{background:radial-gradient(ellipse 80% 60% at 50% 55%,#5a1608,#0a0402)}
+.kqpc-s .kqpcfx{inset:auto -10% -10% -10%;height:45%;background:radial-gradient(ellipse 12% 60% at 10% 100%,#FFD166,transparent 70%),radial-gradient(ellipse 12% 70% at 30% 100%,#FF7A3D,transparent 70%),radial-gradient(ellipse 12% 55% at 50% 100%,#FFD166,transparent 70%),radial-gradient(ellipse 12% 75% at 70% 100%,#FF7A3D,transparent 70%),radial-gradient(ellipse 12% 60% at 90% 100%,#FFD166,transparent 70%);opacity:.9;animation:kqpcFire .25s steps(2) infinite alternate}
+@keyframes kqpcFire{to{transform:scaleY(1.12) translateY(-4px)}}
+.kqpc-s .kqpcb{color:transparent;background:linear-gradient(180deg,#fff6c8,#FFD166 45%,#E2453C);-webkit-background-clip:text;background-clip:text;font-size:50px}
+.kqpc-v{background:radial-gradient(ellipse 80% 60% at 50% 45%,#3a2a60,#07060d)}
+.kqpc-v .kqpcfx{background:repeating-conic-gradient(rgba(255,226,150,.28) 0 7deg,transparent 7deg 18deg);animation:kqslSpin 9s linear infinite}
+.kqpc-v .kqpcb{color:#FFD166}
+.kqpc-v.me .kqpcb{font-size:58px}
+/* Mobil: trailer-tittel på telefonene når et nytt spill starter (filmplakat-look) */
+.kqpc-t{background:linear-gradient(180deg,#000 0 12%,transparent 12% 88%,#000 88%),radial-gradient(ellipse 80% 55% at 50% 45%,#2a2048,#07060d)}
+.kqpc-t .kqpcfx{background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.18) 50%,transparent 60%);animation:kqpcSweep 1.4s ease-in-out .3s both}
+@keyframes kqpcSweep{from{transform:translateX(-60%)}to{transform:translateX(60%)}}
+.kqpc-t .kqpcb{font-size:46px;color:#F6F1E7;text-shadow:0 0 24px rgba(255,209,102,.55),0 4px 0 rgba(0,0,0,.5)}
+.kqpc-t .kqpcs{font-size:17px;padding:6px 14px;margin-top:14px;border-radius:999px;background:rgba(255,209,102,.18);color:#FFD166}
 </style>
 <script id="kinoMob">
 // Mobilreaksjoner (kino_patch.py): egen global funksjon så telefonene kan bruke den uansett hvordan hovedskriptet kjører
@@ -16724,14 +16750,18 @@ function kqPhoneCue(root, ps, me) {
     avslort: mine ? ['a', '🚨', 'Du er avslørt!', 'Skogen så rett gjennom deg', [300, 100, 300, 100, 300]] : ['a', '🚨', 'AVSLØRT!', nm + ' var spionen', [120, 80, 120]],
     unna: mine ? ['u', '🕶️', 'Du slapp unna!', 'Ingen fant spionen', [80, 60, 80]] : ['u', '💨', 'Slapp unna!', nm + ' var spionen', [100]],
     ko: mine ? ['k', '🥊', 'KNOCKOUT!', 'Alle stemte på deg', [60, 40, 60, 40, 300]] : hit ? ['x', '💫', 'K.O.', 'Du ble slått ut', [450]] : ['k', '🥊', 'KNOCKOUT!', nm + ' tok alle stemmene', [80]],
+    leder: mine ? ['l', '👑', 'Du leder!', 'Kronen er din', [60, 40, 60, 40, 260]] : hit ? ['x', '📉', 'Forbikjørt!', nm + ' tok ledelsen', [300]] : ['l', '👑', 'Ny leder!', nm, [90]],
+    trailer: ['t', '🎬', nm || 'Neste spill', c.k2 || 'Se på TV-en!', [40]],
+    siste: ['s', '🔥', 'Siste runde', 'Dobbel poeng!', [100, 60, 100, 60, 100]],
+    vinner: mine ? ['v', '🏆', 'Du vant!', 'Kveldens elg', [80, 50, 80, 50, 80, 50, 400]] : ['v', '🏆', nm + ' vant!', 'Kveldens elg', [120]],
     felt: mine ? ['f', '🫎', 'FELT', 'Du er ute av Skogsrådet', [500, 250, 500]] : ['f', '🫎', 'FELT', nm + ' er ute', [140]]
   }[c.t];
   if (!S) { return; }
   var host = root.id === 'phone' ? document.body : root;
   try { if (host !== document.body && getComputedStyle(host).position === 'static') { host.style.position = 'relative'; } } catch (e) {}
   var o = document.createElement('div'); o.className = 'kqpc kqpc-' + S[0] + (mine || hit ? ' me' : '');
-  ['kqpcfx', 'kqpcic', 'kqpcb', 'kqpcs'].forEach(function (cl, i) { var e = document.createElement('div'); e.className = cl; if (i === 1) { e.textContent = S[1]; } if (i === 2) { e.textContent = S[2]; } if (i === 3) { e.textContent = S[3]; } o.appendChild(e); });
-  if (S[0] === 'j') { for (var q = 0; q < 14; q++) { var cn = document.createElement('div'); cn.className = 'kqpccoin'; cn.style.left = (Math.random() * 100).toFixed(1) + '%'; cn.style.setProperty('--d', (Math.random() * 0.8).toFixed(2) + 's'); o.appendChild(cn); } }
+  ['kqpcfx', 'kqpcic', 'kqpcb', 'kqpcs'].forEach(function (cl, i) { var e = document.createElement('div'); e.className = cl; if (i === 1) { e.textContent = S[1]; } if (i === 2) { e.textContent = S[2]; if (S[0] === 't' && S[2].length > 11) { e.style.fontSize = (S[2].length > 15 ? 30 : 36) + 'px'; } } if (i === 3) { e.textContent = S[3]; } o.appendChild(e); });
+  if (S[0] === 'j' || S[0] === 'v' || (S[0] === 'l' && mine)) { for (var q = 0; q < 14; q++) { var cn = document.createElement('div'); cn.className = 'kqpccoin'; cn.style.left = (Math.random() * 100).toFixed(1) + '%'; cn.style.setProperty('--d', (Math.random() * 0.8).toFixed(2) + 's'); o.appendChild(cn); } }
   if (host === document.body) { o.style.position = 'fixed'; } host.appendChild(o);
   try { if (navigator.vibrate) { navigator.vibrate(S[4]); } } catch (e) {}
   setTimeout(function () { o.remove(); }, 3000);
