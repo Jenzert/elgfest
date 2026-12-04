@@ -12694,13 +12694,17 @@ async function kinoChain() {
   var w = kqWrap('kqchn', 'kqc'); var ps = kqPlayers(); if (ps.length < 2) { w.remove(); return; }
   var row = kqE(w, 'kqcrow'), figs = [];
   ps.forEach(function (p) { var c = kqE(row, 'kqcfig'); c.appendChild(kqFig(p.a, 'idle', ps.length > 6 ? 190 : 240, p.c)); c.appendChild(h('b', null, p.n)); figs.push(c); });
+  kqE(w, 'kqcfloor'); figs.forEach(function (c) { kqE(c, 'kqcpool'); });
   var sh = kqE(w, 'kqcsheet'); sh.appendChild(h('i', null, '✏️'));
+  var NS = 'http://www.w3.org/2000/svg', ssv = document.createElementNS(NS, 'svg'); ssv.setAttribute('viewBox', '0 0 100 72'); ssv.setAttribute('class', 'kqcsvg'); sh.appendChild(ssv);
+  var inks = ['#E2453C', '#1B1433', '#3DD9C1', '#FFB547', '#7C5CFF', '#FF8FA3'];
+  function scrib(n) { try { var pl = document.createElementNS(NS, 'polyline'), pts = [], x0 = kqRnd(12, 70), y0 = kqRnd(12, 56); for (var q = 0; q < 6; q++) { pts.push((x0 + kqRnd(-14, 18)).toFixed(0) + ',' + (y0 + kqRnd(-12, 12)).toFixed(0)); } pl.setAttribute('points', pts.join(' ')); pl.setAttribute('stroke', inks[n % inks.length]); pl.setAttribute('class', 'kqcink'); ssv.appendChild(pl); } catch (e) {} }
   var tx = kqE(w, 'kqctx'); kqE(tx, 'kqck', 'Stafetten'); var b = kqE(tx, 'kqcb'); kqLetters(b, 'Hva ble det til?', 0, 0.035);
-  kqE(w, 'kqvig'); kqE(w, 'kqbar t'); kqE(w, 'kqbar b');
+  kqE(w, 'kqvig'); kqE(w, 'kqbar t'); kqE(w, 'kqbar b'); kqE(w, 'kqcflash');
   void w.offsetWidth; w.classList.add('go'); try { SFX.play('whistle'); } catch (e) {}
   function pos(c) { return { x: row.offsetLeft + c.offsetLeft + c.offsetWidth / 2 - 50, y: row.offsetTop + c.offsetTop - 70 }; }
   var step = Math.max(260, Math.min(420, 2400 / figs.length));
-  figs.forEach(function (c, i) { later(400 + i * step, function () { if (!w.isConnected) { return; } var q = pos(c); sh.style.transform = 'translate(' + q.x + 'px,' + q.y + 'px) rotate(' + (i % 2 ? 12 : -12) + 'deg)'; figs.forEach(function (x) { x.classList.toggle('has', x === c); }); try { SFX.play(i % 2 ? 'paper' : 'flick'); } catch (e) {} }); });
+  figs.forEach(function (c, i) { later(400 + i * step, function () { if (!w.isConnected) { return; } var q = pos(c); if (i > 0) { var gh = kqE(w, 'kqcghost', null, 'transform:' + sh.style.transform); setTimeout(function () { gh.remove(); }, 700); } sh.style.transform = 'translate(' + q.x + 'px,' + q.y + 'px) rotate(' + (i % 2 ? 12 : -12) + 'deg)'; scrib(i); figs.forEach(function (x) { x.classList.toggle('has', x === c); }); try { SFX.play(i % 2 ? 'paper' : 'flick'); } catch (e) {} }); });
   var end = 400 + figs.length * step;
   later(end, function () { if (!w.isConnected) { return; } w.classList.add('tit'); sh.style.transform = 'translate(590px,360px) scale(1.9) rotate(-4deg)'; try { SFX.play('sting'); } catch (e) {} });
   try { await wait(end + 1500); w.classList.add('out'); await wait(380); } finally { setTimeout(function () { if (w.parentNode) { w.remove(); } }, 600); }
@@ -12710,7 +12714,8 @@ window.kinoChain = kinoChain;
 // ---- Filmnedtelling: gammel kinoleder 3-2-1 før kveldens første trailer ----
 async function kinoLeader() {
   var w = kqWrap('kqlead', 'kqld');
-  var ring = kqE(w, 'kqldring'); kqE(ring, 'kqldr2'); kqE(ring, 'kqldx h'); kqE(ring, 'kqldx v'); kqE(ring, 'kqldhand');
+  kqE(w, 'kqldspk l'); kqE(w, 'kqldspk r'); kqE(w, 'kqldflk');
+  var ring = kqE(w, 'kqldring'); kqE(ring, 'kqldwipe'); kqE(ring, 'kqldr2'); kqE(ring, 'kqldx h'); kqE(ring, 'kqldx v'); kqE(ring, 'kqldhand');
   var num = kqE(ring, 'kqldn', '3');
   for (var i = 0; i < 5; i++) { kqE(w, 'kqldscr', null, 'left:' + kqRnd(5, 95).toFixed(1) + '%;--d:' + kqRnd(0, .6).toFixed(2) + 's;--x:' + kqRnd(-60, 60).toFixed(0) + 'px'); }
   for (var j = 0; j < 14; j++) { kqE(w, 'kqldsp', null, 'left:' + kqRnd(0, 100).toFixed(1) + '%;top:' + kqRnd(0, 100).toFixed(1) + '%;--d:' + kqRnd(0, 1.2).toFixed(2) + 's'); }
@@ -12879,7 +12884,9 @@ async function kinoOpening(list) {
   var w = kqWrap('kqopen', 'kqo'); var arr = (list || []).slice(0, 3);
   var wall = kqE(w, 'kqowall');
   for (var i = 0; i < 3; i++) { var fr = kqE(wall, 'kqofr', null, 'left:' + (150 + i * 340) + 'px;--r:' + ((i - 1) * 3) + 'deg'); var cv = document.createElement('canvas'); cv.width = cv.height = 300; fr.appendChild(cv); try { var c = cv.getContext('2d'); c.fillStyle = '#FFFDF6'; c.fillRect(0, 0, 300, 300); if (arr[i] && arr[i].s) { paintStrokes(c, arr[i].s, 300, 1); } else { c.font = '150px serif'; c.textAlign = 'center'; c.fillText(['🫎', '🌲', '🎨'][i], 150, 200); } } catch (e) {} kqE(fr, 'kqospot'); }
-  kqE(w, 'kqocurt');
+  kqE(w, 'kqocurt'); kqE(w, 'kqodrape l'); kqE(w, 'kqodrape r'); kqE(w, 'kqoval');
+  var crowd = kqE(w, 'kqocrowd'); for (var c2 = 0; c2 < 16; c2++) { var hd2 = kqE(crowd, 'kqohead', null, 'left:' + (c2 * 82 + kqRnd(-12, 12)).toFixed(0) + 'px;--s:' + kqRnd(0.85, 1.15).toFixed(2) + ';--d:' + kqRnd(0, 0.5).toFixed(2) + 's'); if (c2 % 3 === 1) { kqE(hd2, 'kqoglass', '🥂'); } }
+  for (var f2 = 0; f2 < 7; f2++) { kqE(w, 'kqofx', null, 'left:' + kqRnd(60, 1220).toFixed(0) + 'px;top:' + kqRnd(470, 600).toFixed(0) + 'px;--d:' + (0.1 + f2 * 0.17 + kqRnd(0, 0.1)).toFixed(2) + 's'); }
   var rib = kqE(w, 'kqorib'); kqE(rib, 'kqohalf l'); kqE(rib, 'kqohalf r'); kqE(rib, 'kqobow', '🎀');
   var sc = kqE(w, 'kqosc', '✂️');
   var tx = kqE(w, 'kqotx'); kqE(tx, 'kqok', 'Vernissasje'); var b = kqE(tx, 'kqob'); kqLetters(b, 'Utstillingen er åpnet', 0, 0.03);
@@ -15541,6 +15548,18 @@ html.lett .kmr{animation:none}
 .kqc .kqcb{position:relative;margin-top:8px;font:800 84px/1 var(--display);color:#F6F1E7;text-shadow:0 5px 0 rgba(0,0,0,.5)}
 .kqc .kqcb span{display:inline-block;opacity:0;transform:translateY(30px)}
 .kqc.tit .kqcb span{animation:kqLet .4s cubic-bezier(.2,1.5,.4,1) forwards}
+.kqc .kqcfloor{left:-40px;right:-40px;top:540px;height:240px;background:radial-gradient(ellipse 60% 50% at 50% 0%,rgba(255,169,224,.22),transparent 70%),linear-gradient(180deg,#2a1530,#0e0814)}
+.kqc .kqcpool{left:50%;bottom:22px;width:200px;height:44px;margin-left:-100px;border-radius:50%;background:radial-gradient(ellipse,rgba(255,236,200,.55),transparent 70%);opacity:0;transition:opacity .2s;z-index:-1}
+.kqc .kqcfig.has .kqcpool{opacity:1}
+.kqc .kqcfig.has{filter:drop-shadow(0 0 18px rgba(255,169,224,.55))}
+.kqc .kqcsvg{position:absolute;left:0;top:0;width:100%;height:100%}
+.kqc .kqcink{fill:none;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:160;stroke-dashoffset:160;animation:kqcInk .35s ease-out .12s forwards}
+@keyframes kqcInk{to{stroke-dashoffset:0}}
+.kqc .kqcghost{left:0;top:0;width:100px;height:72px;border-radius:6px;background:rgba(255,253,246,.5);z-index:2;animation:kqcGhost .6s ease-out forwards;pointer-events:none}
+@keyframes kqcGhost{to{opacity:0}}
+.kqc .kqcsheet{background-image:repeating-linear-gradient(180deg,transparent 0 13px,rgba(124,200,255,.35) 13px 14px)}
+.kqc .kqcflash{inset:0;background:#fff;opacity:0;z-index:5;pointer-events:none}
+.kqc.tit .kqcflash{animation:kqFlashS .35s ease-out}
 /* Dilemma: tydelig veiskille */
 .kq .kqgrass{left:-60%;right:-60%;top:45%;bottom:-60%;background:linear-gradient(180deg,#1f3a1e,#2c4a2a)}
 .kq .kqroad2{inset:0}
@@ -15608,6 +15627,18 @@ html.lett .kmr{animation:none}
 @keyframes kqAn{to{opacity:1;transform:none}}
 @keyframes kqAfig{to{transform:none}}
 @media (prefers-reduced-motion:reduce){.kq.kqld,.kq.kqa{display:none}}
+@property --kqlda{syntax:'<angle>';inherits:false;initial-value:0deg}
+.kqld .kqldwipe{inset:-6px;border-radius:50%;background:conic-gradient(rgba(255,248,230,.24) var(--kqlda),rgba(0,0,0,.28) var(--kqlda))}
+.kqld .kqldring.tk .kqldwipe{animation:kqldWipe .43s linear}
+@keyframes kqldWipe{from{--kqlda:0deg}to{--kqlda:360deg}}
+.kqld .kqldspk{top:-40px;bottom:-40px;width:70px;background:repeating-linear-gradient(180deg,transparent 0 22px,#0c0a07 22px 26px),repeating-linear-gradient(180deg,#0c0a07 0 8px,rgba(255,248,230,.75) 8px 40px,#0c0a07 40px 48px) 50% 0/30px 48px no-repeat repeat-y;background:linear-gradient(90deg,#0c0a07 0 20px,transparent 20px 50px,#0c0a07 50px),repeating-linear-gradient(180deg,#0c0a07 0 10px,rgba(255,248,230,.7) 10px 36px,#0c0a07 36px 48px);animation:kqldRun .2s linear infinite;z-index:3}
+.kqld .kqldspk.l{left:0}.kqld .kqldspk.r{right:0}
+@keyframes kqldRun{to{background-position:0 0,0 48px}}
+.kqld .kqldflk{inset:0;background:#fff8e6;opacity:0;z-index:4;pointer-events:none;mix-blend-mode:overlay}
+.kqld.go .kqldflk{animation:kqldFlk .13s steps(2) infinite}
+@keyframes kqldFlk{0%{opacity:.06}50%{opacity:.16}100%{opacity:.02}}
+.kqld .kqldn{z-index:2}
+html.lett .kqld .kqldflk,html.lett .kqld .kqldspk{animation:none}
 /* ---- Runde 4: rulletekst i traileren, kraftigere bombe ---- */
 .kq .kqpre{text-shadow:0 2px 10px #000,0 0 4px #000}
 .kq .kqcred{left:0;right:0;bottom:92px;z-index:6;text-align:center;opacity:0;transform:translateY(14px);transition:opacity .5s ease .35s,transform .5s ease .35s}
@@ -15824,6 +15855,27 @@ html.lett .kqap .kqapdust{display:none}
 .kqo .kqob span{display:inline-block;opacity:0;transform:translateY(-30px) scale(1.4)}
 .kqo.tit .kqob span{animation:kqAn .35s cubic-bezier(.2,1.5,.4,1) forwards}
 @media (prefers-reduced-motion:reduce){.kq.kqo{display:none}}
+.kqo .kqodrape{top:0;bottom:0;width:660px;z-index:2;background:linear-gradient(180deg,rgba(0,0,0,.0) 60%,rgba(0,0,0,.45)),repeating-linear-gradient(90deg,#5e0a15 0,#a51a2a 22px,#c42a38 30px,#8a1422 44px,#5e0a15 60px);box-shadow:0 0 40px rgba(0,0,0,.7);transition:transform 1.3s cubic-bezier(.6,0,.25,1)}
+.kqo .kqodrape.l{left:-20px}.kqo .kqodrape.r{right:-20px}
+.kqo.cut .kqodrape.l{transform:translateX(-82%) scaleX(.9)}.kqo.cut .kqodrape.r{transform:translateX(82%) scaleX(.9)}
+.kqo .kqoval{left:0;right:0;top:0;height:120px;z-index:3;background:radial-gradient(ellipse 40px 26px at 40px 0,transparent 98%,#7a0f1c 100%) 0 94px/80px 26px repeat-x,linear-gradient(180deg,#5e0a15,#9a1828 80%,#7a0f1c);box-shadow:0 10px 20px rgba(0,0,0,.6);-webkit-mask:linear-gradient(#000 94px,transparent 94px),radial-gradient(ellipse 40px 26px at 40px 0,#000 98%,transparent 100%) 0 94px/80px 26px repeat-x;mask:linear-gradient(#000 94px,transparent 94px),radial-gradient(ellipse 40px 26px at 40px 0,#000 98%,transparent 100%) 0 94px/80px 26px repeat-x}
+.kqo .kqoval:after{content:'';position:absolute;left:0;right:0;top:84px;height:6px;background:linear-gradient(90deg,#b8862b,#f4cf68,#b8862b)}
+.kqo .kqorib{z-index:4}.kqo .kqosc{z-index:5}
+.kqo .kqohalf{background:linear-gradient(180deg,#ff8a7f 0,#ff5a4f 25%,#c0202a 70%,#8e121c)}
+.kqo .kqotx{z-index:6}
+.kqo .kqocrowd{left:-20px;right:-20px;bottom:0;height:200px;z-index:5}
+.kqo .kqohead{bottom:-30px;width:84px;height:120px;border-radius:50% 50% 14px 14px;background:#07060d;transform:scale(var(--s));transform-origin:50% 100%;box-shadow:0 -2px 0 rgba(255,240,190,.12)}
+.kqo .kqohead:before{content:'';position:absolute;left:-12px;right:-12px;top:96px;height:80px;border-radius:40px 40px 0 0;background:#07060d}
+.kqo .kqoglass{left:56px;top:-10px;font-size:46px;line-height:1;transform:translateY(60px) rotate(10deg);opacity:0;transition:transform .45s cubic-bezier(.2,1.5,.4,1),opacity .2s}
+.kqo.tit .kqoglass{transform:translateY(-30px) rotate(-12deg);opacity:1;transition-delay:var(--d)}
+.kqo.tit .kqohead{animation:kqoBob .5s ease-in-out var(--d) 3 alternate}
+@keyframes kqoBob{to{transform:scale(var(--s)) translateY(-10px)}}
+.kqo .kqofx{width:120px;height:120px;margin:-60px 0 0 -60px;border-radius:50%;z-index:6;background:radial-gradient(circle,#fff 0%,rgba(255,255,255,.7) 20%,transparent 65%);opacity:0;transform:scale(.3)}
+.kqo.tit .kqofx{animation:kqRwFx .35s ease-out var(--d) 2}
+.kqo .kqofr:nth-child(1) .kqospot{transition-delay:.15s}.kqo .kqofr:nth-child(2) .kqospot{transition-delay:.45s}.kqo .kqofr:nth-child(3) .kqospot{transition-delay:.75s}
+.kqo .kqospot:after{content:'';position:absolute;left:-60px;top:14px;width:240px;height:330px;background:linear-gradient(180deg,rgba(255,240,190,.32),transparent);clip-path:polygon(35% 0,65% 0,100% 100%,0 100%);opacity:0;transition:opacity .4s;transition-delay:inherit;mix-blend-mode:screen}
+.kqo.tit .kqospot:after{opacity:1}
+html.lett .kqo .kqohead{animation:none}
 /* lett modus (standard på TV): færre pynteanimasjoner som går i loop */
 html.lett .kql5 .kqlhaze,html.lett .kql5 .kqlspeed,html.lett .kq .kqdust,html.lett .kqld .kqldsp{display:none}
 html.lett .kqsl .kqslstrip.spin{filter:none}html.lett .kqsl .kqslrays{display:none}html.lett .kqa .kqabeam,html.lett .kqrw .kqrwb,html.lett .kqsl .kqslbulb{animation:none!important;opacity:.7}
