@@ -12731,7 +12731,7 @@ async function kinoAwards(list) {
     var card = kqE(g, 'kqacard'); kqE(card, 'kqae', x.e); kqE(card, 'kqat', x.t);
     kqE(g, 'kqafront'); kqE(g, 'kqaflap'); kqE(g, 'kqaseal', '🦌');
     var nm = kqE(g, 'kqan'); kqLetters(nm, p.n || '', 0.85, 0.035); kqE(g, 'kqad', x.d || '');
-    var fg = kqE(g, 'kqafig'); if (p.a) { fg.appendChild(kqFig(p.a, 'happy', 240, p.c)); }
+    var fg = kqE(g, 'kqafig'); kqE(fg, 'kqapool'); if (p.a) { fg.appendChild(kqFig(p.a, 'happy', 280, p.c)); }
     return g;
   });
   kqE(w, 'kqvig'); kqE(w, 'kqbar t'); kqE(w, 'kqbar b');
@@ -16053,4 +16053,11 @@ html.lett .srx.freeze .srxbg,html.lett .srx.freeze .srxhero{filter:none!importan
 html.lett .kqt .kqtgrain{display:none}
 .kqt .kqtb{text-shadow:none!important;filter:drop-shadow(0 6px 0 rgba(0,0,0,.55)) drop-shadow(0 0 26px var(--acc))}
 .kqt .kqtb span{background:linear-gradient(180deg,#ffffff 0%,#f4f0ff 40%,#bdb6d6 52%,#ffffff 64%,#e9e4ff 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+/* Prisutdeling: gullnavn og lyspøl under vinneren */
+.kqa .kqan{text-shadow:none;filter:drop-shadow(0 5px 0 rgba(0,0,0,.5)) drop-shadow(0 0 22px var(--pc))}
+.kqa .kqan span{background:linear-gradient(180deg,#fffbea 0%,#ffe08a 42%,#d8901e 52%,#ffd77a 70%,#fff0c0 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.kqa .kqafig{left:900px;top:200px;width:300px;height:340px}
+.kqa .kqapool{left:-40px;right:-40px;bottom:-26px;height:70px;border-radius:50%;background:radial-gradient(ellipse 50% 50% at 50% 50%,rgba(255,240,200,.55),rgba(255,240,200,0) 70%);opacity:0;transition:opacity .4s .2s}
+.kqa .kqafig.in .kqapool{opacity:1}
+.kqa .kqafig.in::before{content:'';position:absolute;left:50%;top:-260px;width:340px;height:620px;margin-left:-170px;background:linear-gradient(180deg,rgba(255,240,200,0),rgba(255,240,200,.16) 60%,rgba(255,240,200,.28));clip-path:polygon(42% 0,58% 0,100% 100%,0 100%);pointer-events:none}
 </style>
