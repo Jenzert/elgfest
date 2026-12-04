@@ -12478,7 +12478,7 @@ raad: function (m, b, f) {
 tid: function (m, b, f) {
   var c = kqE(m, 'kqclock'); for (var i = 0; i < 12; i++) { kqE(c, 'kqtk', null, 'transform:rotate(' + (i * 30) + 'deg)'); }
   kqE(c, 'kqhh'); kqE(c, 'kqmh'); kqE(c, 'kqpin');
-  ['1349', '1814', '1905', '1969', '1994', '2001', '2026', '1066'].forEach(function (y, i) { kqE(i % 2 ? f : b, 'kqyear', y, 'left:' + kqRnd(5, 80).toFixed(0) + '%;top:' + kqRnd(8, 75).toFixed(0) + '%;--d:' + (i * 0.2).toFixed(2) + 's'); });
+  ['1349', '1814', '1905', '1969', '1994', '2001', '2026', '1066'].forEach(function (y, i) { var YP = [[6, 20], [72, 14], [4, 58], [78, 52], [18, 80], [62, 82], [40, 8], [86, 30]][i]; kqE(i % 2 ? f : b, 'kqyear', y, 'left:' + (YP[0] + kqRnd(-2, 2)).toFixed(0) + '%;top:' + (YP[1] + kqRnd(-2, 2)).toFixed(0) + '%;--d:' + (i * 0.2).toFixed(2) + 's'); });
   return [[100, 'tick'], [350, 'tick', 1], [600, 'tick'], [850, 'tick', 1], [1100, 'tick'], [1400, 'tick', 1], [1800, 'ding']];
 },
 est: function (m, b) {
@@ -16714,6 +16714,8 @@ html.lett .kqtm .kqtmarc{filter:none}
 .kq .kqfile{top:170px}
 .kq-spion .kqlens{margin-top:60px}
 .kq .kqgauge{top:170px}
+.kqt .kqpre{top:92px}
+.kq .kqms{top:572px}
 </style>
 <script id="kinoMob">
 // Mobilreaksjoner (kino_patch.py): egen global funksjon så telefonene kan bruke den uansett hvordan hovedskriptet kjører
