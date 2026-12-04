@@ -16492,4 +16492,11 @@ html.lett .kqt .kqtleak{mix-blend-mode:normal;opacity:.5}
 html.lett .kqcr .kqcrbeam{animation:none!important}
 .kqlc.k3 .kqlctx{top:auto;bottom:84px}
 .kqlc.k3 .kqlctx:before{content:'';position:absolute;left:-40px;right:-40px;top:-40px;bottom:-30px;z-index:-1;background:linear-gradient(180deg,transparent,rgba(10,4,8,.78) 45%,rgba(10,4,8,.85))}
+/* Overganger: alle kino-scener glir inn med et lite kamerasug og ut med et dytt fremover, i tillegg til fade */
+.kq{transform:scale(1.025);transition:opacity .35s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+.kq.go{transform:none}
+.kq.out{transform:scale(1.04);transition:opacity .45s ease-in,transform .5s ease-in}
+.kq.kqd,.kq.kqd.go,.kq.kqd.out{transform:none}
+html.lett .kq,html.lett .kq.out{transform:none}
+@media (prefers-reduced-motion:reduce){.kq,.kq.out{transform:none}}
 </style>
