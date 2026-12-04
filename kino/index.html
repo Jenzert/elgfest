@@ -13255,6 +13255,7 @@ async function kinoSab(by, tp, sx) {
   if (!by || !tp || !sx) { return; }
   var w = kqWrap('kqsab', 'kqsa');
   var L = kqE(w, 'kqsaL'), R = kqE(w, 'kqsaR'); kqE(w, 'kqsaslash');
+  [L, R].forEach(function (pn, i) { kqE(pn, 'kqsafloor'); kqE(pn, 'kqsacone'); kqE(pn, 'kqsashad'); for (var q = 0; q < 12; q++) { kqE(pn, 'kqsapt', null, 'left:' + (i ? kqRnd(30, 95) : kqRnd(5, 70)).toFixed(0) + '%;top:' + kqRnd(10, 85).toFixed(0) + '%;animation-delay:-' + kqRnd(0, 6).toFixed(1) + 's'); } });
   kqE(L, 'kqsaspot'); var lf = kqE(L, 'kqsafig'); var fb = kqFig(by.a, 'happy', 330, by.c); lf.appendChild(fb);
   kqE(L, 'kqsatag', 'Sabotør'); kqE(L, 'kqsanm', by.n);
   kqE(R, 'kqsaspot b'); var rf = kqE(R, 'kqsafig'); var ft = kqFig(tp.a, 'idle', 330, tp.c); rf.appendChild(ft);
@@ -16665,6 +16666,16 @@ html.lett .kqtm .kqtmarc{filter:none}
 .kqgv.hit .kqgvpd{animation:kqGvWave .4s ease-in-out var(--j) 4 alternate}
 @keyframes kqGvWave{from{transform:translateY(-30px) rotate(-6deg)}to{transform:translateY(-44px) rotate(8deg)}}
 .kqgv .kqgvtx,.kqgv .kqgvfig{z-index:3}
+/* Hevnen v2: gulv med perspektivrutenett, lyskjegle, kontaktskygge og svevende partikler i hver halvdel */
+.kqsa .kqsafloor{left:-20%;right:-20%;bottom:0;height:200px;background:linear-gradient(0deg,rgba(255,255,255,.08) 2px,transparent 2px) 0 0/100% 30px,linear-gradient(90deg,rgba(255,255,255,.08) 2px,transparent 2px) 0 0/60px 100%,linear-gradient(180deg,rgba(0,0,0,.2),rgba(0,0,0,.6));transform:perspective(500px) rotateX(60deg);transform-origin:50% 100%}
+.kqsa .kqsacone{top:0;width:520px;height:640px;left:20px;background:linear-gradient(180deg,rgba(255,180,170,.20),rgba(255,180,170,.03) 80%,transparent);clip-path:polygon(42% 0,58% 0,100% 100%,0 100%)}
+.kqsa .kqsaR .kqsacone{left:auto;right:20px;background:linear-gradient(180deg,rgba(170,200,255,.20),rgba(170,200,255,.03) 80%,transparent)}
+.kqsa .kqsashad{bottom:96px;left:170px;width:260px;height:36px;border-radius:50%;background:radial-gradient(ellipse,rgba(0,0,0,.7),transparent 70%)}
+.kqsa .kqsaR .kqsashad{left:auto;right:170px}
+.kqsa .kqsapt{width:5px;height:5px;border-radius:50%;background:#ff8a6a;box-shadow:0 0 8px #ff5a3a;animation:kqSaPt 6s linear infinite;opacity:0}
+.kqsa .kqsaR .kqsapt{background:#a8d0ff;box-shadow:0 0 8px #5aa0ff}
+@keyframes kqSaPt{0%{opacity:0;transform:translateY(30px)}20%{opacity:.8}100%{opacity:0;transform:translateY(-120px)}}
+.kqsa .kqsafig{z-index:1}
 </style>
 <script id="kinoMob">
 // Mobilreaksjoner (kino_patch.py): egen global funksjon så telefonene kan bruke den uansett hvordan hovedskriptet kjører
