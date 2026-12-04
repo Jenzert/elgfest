@@ -12561,7 +12561,7 @@ async function kinoWinner() {
   gaps.forEach(function (tt, k) { later(tt, function () { var i = k === gaps.length - 1 ? ti : (ti + gaps.length - 1 - k) % n; aim(figs[i]); try { SFX.play('tick', k % 2); } catch (e) {} }); });
   try {
     await wait(t + 350);
-    w.classList.add('won'); figs.forEach(function (c) { var win = wins.indexOf(c._p.k) >= 0; c.classList.add(win ? 'win' : 'lose');  });
+    w.classList.add('won'); kqCue('vinner', wins[0]); figs.forEach(function (c) { var win = wins.indexOf(c._p.k) >= 0; c.classList.add(win ? 'win' : 'lose');  });
     try { SFX.play('thud'); SFX.play('sting'); } catch (e) {}
     if (W3) { kw3Won(); } var q = W3 ? kw3Pos(ti) : stagePos ? stagePos(tgt) : null; if (q && W3) { q.w = 0; q.h = 0; } if (typeof twHit === 'function') { twHit(w, q ? q.x + q.w / 2 : 640, q ? q.y + q.h / 2 : 420, [top.c || '#FFD166', '#FFD166', '#F6F1E7', '#FF8FA3']); }
     await wait(2300);
@@ -12621,7 +12621,7 @@ async function kinoLeadChange() {
   kqE(w, 'kqvig'); kqE(w, 'kqbar t'); kqE(w, 'kqbar b');
   void w.offsetWidth; w.classList.add('go'); try { SFX.play('whoosh'); } catch (e) {}
   later(700, function () { if (!w.isConnected) { return; } w.classList.add('fly'); if (W3) { kw3Aim(1); kw3CrownFly(0, 1); } try { SFX.play('dvriser'); } catch (e) {} });
-  later(1450, function () { if (!w.isConnected) { return; } w.classList.add('tit'); if (W3) { kw3Won(); } try { SFX.play('thud'); SFX.play('sting'); SFX.play('fanfare'); } catch (e) {} var q3 = W3 ? kw3Pos(1) : null; if (typeof twHit === 'function') { twHit(w, q3 ? q3.x : 880, q3 ? q3.y : 260, [n.c || '#FFD166', '#FFD166', '#F6F1E7']); } });
+  later(1450, function () { if (!w.isConnected) { return; } w.classList.add('tit'); kqCue('leder', n.k, o.k); if (W3) { kw3Won(); } try { SFX.play('thud'); SFX.play('sting'); SFX.play('fanfare'); } catch (e) {} var q3 = W3 ? kw3Pos(1) : null; if (typeof twHit === 'function') { twHit(w, q3 ? q3.x : 880, q3 ? q3.y : 260, [n.c || '#FFD166', '#FFD166', '#F6F1E7']); } });
   try { await wait(3000); w.classList.add('out'); await wait(350); } finally { setTimeout(function () { if (w.parentNode) { w.remove(); } if (W3) { kw3Stop(); } }, 600); }
 }
 window.kinoLeadChange = kinoLeadChange;
@@ -12640,7 +12640,7 @@ async function kinoFinale(label, sub) {
   void w.offsetWidth; w.classList.add('go');
   try { SFX.play('drum', 1.4); } catch (e) {}
   for (var k = 0; k < 12; k += 2) { (function (k) { later(100 + k * 90, function () { try { SFX.play('tick', k % 4 ? 1 : 0); } catch (e) {} }); })(k); }
-  later(1250, function () { if (!w.isConnected) { return; } w.classList.add('hit'); try { SFX.play('bang'); SFX.play('sting'); SFX.play('kqcrowd', 0.9); } catch (e) {} if (typeof twHit === 'function') { twHit(w, 640, 330, ['#FF7A3D', '#FFD166', '#F6F1E7', '#E2453C']); } });
+  later(1250, function () { if (!w.isConnected) { return; } w.classList.add('hit'); kqCue('siste'); try { SFX.play('bang'); SFX.play('sting'); SFX.play('kqcrowd', 0.9); } catch (e) {} if (typeof twHit === 'function') { twHit(w, 640, 330, ['#FF7A3D', '#FFD166', '#F6F1E7', '#E2453C']); } });
   later(1650, function () { try { SFX.play('stamp'); } catch (e) {} });
   try { await wait(2900); w.classList.add('out'); await wait(380); } finally { setTimeout(function () { if (w.parentNode) { w.remove(); } }, 600); }
 }
@@ -16716,6 +16716,18 @@ html.lett .kqtm .kqtmarc{filter:none}
 .kq .kqgauge{top:170px}
 .kqt .kqpre{top:92px}
 .kq .kqms{top:572px}
+/* Mobilreaksjoner v2: ny leder, siste runde, vinneren */
+.kqpc-l .kqpcfx{background:repeating-conic-gradient(rgba(255,209,102,.3) 0 8deg,transparent 8deg 20deg);animation:kqslSpin 7s linear infinite}
+.kqpc-l .kqpcb{color:#FFD166}
+.kqpc-l.me{background:radial-gradient(ellipse 80% 60% at 50% 45%,#5a3a08,#120a02)}
+.kqpc-s{background:radial-gradient(ellipse 80% 60% at 50% 55%,#5a1608,#0a0402)}
+.kqpc-s .kqpcfx{inset:auto -10% -10% -10%;height:45%;background:radial-gradient(ellipse 12% 60% at 10% 100%,#FFD166,transparent 70%),radial-gradient(ellipse 12% 70% at 30% 100%,#FF7A3D,transparent 70%),radial-gradient(ellipse 12% 55% at 50% 100%,#FFD166,transparent 70%),radial-gradient(ellipse 12% 75% at 70% 100%,#FF7A3D,transparent 70%),radial-gradient(ellipse 12% 60% at 90% 100%,#FFD166,transparent 70%);opacity:.9;animation:kqpcFire .25s steps(2) infinite alternate}
+@keyframes kqpcFire{to{transform:scaleY(1.12) translateY(-4px)}}
+.kqpc-s .kqpcb{color:transparent;background:linear-gradient(180deg,#fff6c8,#FFD166 45%,#E2453C);-webkit-background-clip:text;background-clip:text;font-size:50px}
+.kqpc-v{background:radial-gradient(ellipse 80% 60% at 50% 45%,#3a2a60,#07060d)}
+.kqpc-v .kqpcfx{background:repeating-conic-gradient(rgba(255,226,150,.28) 0 7deg,transparent 7deg 18deg);animation:kqslSpin 9s linear infinite}
+.kqpc-v .kqpcb{color:#FFD166}
+.kqpc-v.me .kqpcb{font-size:58px}
 </style>
 <script id="kinoMob">
 // Mobilreaksjoner (kino_patch.py): egen global funksjon så telefonene kan bruke den uansett hvordan hovedskriptet kjører
@@ -16732,6 +16744,9 @@ function kqPhoneCue(root, ps, me) {
     avslort: mine ? ['a', '🚨', 'Du er avslørt!', 'Skogen så rett gjennom deg', [300, 100, 300, 100, 300]] : ['a', '🚨', 'AVSLØRT!', nm + ' var spionen', [120, 80, 120]],
     unna: mine ? ['u', '🕶️', 'Du slapp unna!', 'Ingen fant spionen', [80, 60, 80]] : ['u', '💨', 'Slapp unna!', nm + ' var spionen', [100]],
     ko: mine ? ['k', '🥊', 'KNOCKOUT!', 'Alle stemte på deg', [60, 40, 60, 40, 300]] : hit ? ['x', '💫', 'K.O.', 'Du ble slått ut', [450]] : ['k', '🥊', 'KNOCKOUT!', nm + ' tok alle stemmene', [80]],
+    leder: mine ? ['l', '👑', 'Du leder!', 'Kronen er din', [60, 40, 60, 40, 260]] : hit ? ['x', '📉', 'Forbikjørt!', nm + ' tok ledelsen', [300]] : ['l', '👑', 'Ny leder!', nm, [90]],
+    siste: ['s', '🔥', 'Siste runde', 'Dobbel poeng!', [100, 60, 100, 60, 100]],
+    vinner: mine ? ['v', '🏆', 'Du vant!', 'Kveldens elg', [80, 50, 80, 50, 80, 50, 400]] : ['v', '🏆', nm + ' vant!', 'Kveldens elg', [120]],
     felt: mine ? ['f', '🫎', 'FELT', 'Du er ute av Skogsrådet', [500, 250, 500]] : ['f', '🫎', 'FELT', nm + ' er ute', [140]]
   }[c.t];
   if (!S) { return; }
@@ -16739,7 +16754,7 @@ function kqPhoneCue(root, ps, me) {
   try { if (host !== document.body && getComputedStyle(host).position === 'static') { host.style.position = 'relative'; } } catch (e) {}
   var o = document.createElement('div'); o.className = 'kqpc kqpc-' + S[0] + (mine || hit ? ' me' : '');
   ['kqpcfx', 'kqpcic', 'kqpcb', 'kqpcs'].forEach(function (cl, i) { var e = document.createElement('div'); e.className = cl; if (i === 1) { e.textContent = S[1]; } if (i === 2) { e.textContent = S[2]; } if (i === 3) { e.textContent = S[3]; } o.appendChild(e); });
-  if (S[0] === 'j') { for (var q = 0; q < 14; q++) { var cn = document.createElement('div'); cn.className = 'kqpccoin'; cn.style.left = (Math.random() * 100).toFixed(1) + '%'; cn.style.setProperty('--d', (Math.random() * 0.8).toFixed(2) + 's'); o.appendChild(cn); } }
+  if (S[0] === 'j' || S[0] === 'v' || (S[0] === 'l' && mine)) { for (var q = 0; q < 14; q++) { var cn = document.createElement('div'); cn.className = 'kqpccoin'; cn.style.left = (Math.random() * 100).toFixed(1) + '%'; cn.style.setProperty('--d', (Math.random() * 0.8).toFixed(2) + 's'); o.appendChild(cn); } }
   if (host === document.body) { o.style.position = 'fixed'; } host.appendChild(o);
   try { if (navigator.vibrate) { navigator.vibrate(S[4]); } } catch (e) {}
   setTimeout(function () { o.remove(); }, 3000);
