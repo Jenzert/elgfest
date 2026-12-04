@@ -12945,12 +12945,12 @@ window.kinoOpening = kinoOpening;
 
 // ---- Varm opp figurene i lobbyen, så cutscenene ikke hakker første gang de viser hele kroppen ----
 (function () {
-  var done = {}, busy = false;
+  var done = {}, busy = false, w3at = 0;
   function warm() {
     try {
       if (busy || !kinoOk() || H.phase !== 'lobby') { return; }
       var p = H.players.filter(function (q) { return !done[q.k + '|' + q.a + '|' + q.c + '|' + JSON.stringify(typeof lookOf === 'function' ? lookOf(q.c) : '')]; })[0];
-      if (!p) { return; }
+      if (!p) { if (typeof kw3Warm === 'function' && typeof kw3Get === 'function' && Date.now() - w3at > 9000) { var K3 = kw3Get(); if (!K3 || (!K3.busy && H.players.some(function (q) { return !K3.tex[q.k + '|happy|' + q.a + '|' + q.c + '|' + q.n]; }))) { w3at = Date.now(); kw3Warm(); } else if (!K3.busy && !K3.modesWarm) { w3at = Date.now(); kw3WarmModes(); } } return; }
       var key = p.k + '|' + p.a + '|' + p.c + '|' + JSON.stringify(typeof lookOf === 'function' ? lookOf(p.c) : '');
       busy = true; (window.requestIdleCallback || function (f) { return setTimeout(f, 200); })(function () { busy = false; try { window.__noWarm = true; figSVG(p.a, 'idle', p.c); figSVG(p.a, 'happy', p.c); } catch (e) {} finally { window.__noWarm = false; } done[key] = 1; setTimeout(warm, 300); }, { timeout: 2500 });
     } catch (e) {}
@@ -13880,6 +13880,26 @@ function kw3Fin(K) {
   var PL = [-10.2, 10.2].map(function (x) { var L = new THREE.PointLight(0xff8a30, 0, 18, 2); L.position.set(x, 3, 1.5); g.add(L); return L; });
   g.visible = false; K.sc.add(g); K.fin = { g: g, ledC: ledC, ledT: ledT, beams: beams, pts: pts, pd: pd, PL: PL, lastLed: -1 };
 }
+// Forvarming: bygger og tegner hver 3D-modus én gang i bakgrunnen (i lobbyen), så shadere og teksturer er klare og første avspilling ikke hakker
+function kw3WarmModes(done) {
+  var K = KW3; if (!K || K.busy || K.live || K.modesWarm) { return false; }
+  K.modesWarm = 1; var ms = ['win', 'lead', 'spy', 'ko', 'gavel', 'sab', 'avis', 'scale', 'time', 'fin', 'aw', 'win'], i = 0, ric = window.requestIdleCallback || function (f) { return setTimeout(f, 120); };
+  var tk = Object.keys(K.tex)[0], tmp = tk ? new THREE.Sprite(new THREE.SpriteMaterial({ map: K.tex[tk], transparent: true, alphaTest: 0.04 })) : null; if (tmp) { tmp.position.set(0, 0, 0.8); tmp.scale.set(2, 3.3, 1); K.sc.add(tmp); }
+  function step() {
+    if (K.live) { setTimeout(function () { ric(step, { timeout: 2000 }); }, 1500); return; }
+    var m = ms[i++]; if (!m) { if (tmp) { K.sc.remove(tmp); tmp.material.dispose(); } K.modesWarm = 2; if (done) { done(); } return; }
+    try {
+      kw3Mode(m); if (m === 'sab') { kw3Orb(K, '💥'); K.orb.g.visible = true; K.orb.g.children[0].visible = K.orb.em.visible = true; K.orb.tr.forEach(function (q) { q.visible = true; }); }
+      if (m === 'avis') { kw3Paper(K, { date: '', kick: '', head: 'Elgfest', fs: 44, cap: '', ims: [] }); }
+      if (K.mode !== 'win' || i === 1) { K.conf.visible = true; K.crown.visible = true; }
+      K.cam.position.set(0, 4, 16); K.cam.lookAt(0, 3, 0); K.cam.fov = 38; K.cam.updateProjectionMatrix();
+      K.R.compile(K.sc, K.cam); K.R.render(K.sc, K.cam);
+      if (K.orb) { K.orb.g.visible = false; K.orb.tr.forEach(function (q) { q.visible = false; }); } K.conf.visible = false; K.crown.visible = false;
+    } catch (e) {}
+    setTimeout(function () { ric(step, { timeout: 2000 }); }, 250);
+  }
+  ric(step, { timeout: 2000 }); return true;
+}
 function kw3Mode(m) {
   var K = KW3; if (!K) { return; } K.mode = m; var spy = m === 'spy', ko = m === 'ko';
   if (ko && !K.ring) { kw3Ring(K); } if (K.ring) { K.ring.visible = ko; }
@@ -14035,7 +14055,7 @@ function kw3Start(w) {
   (function loop() { if (!K.live) { return; } var now = performance.now(), dt = Math.min(0.05, (now - last) / 1000); last = now; kw3Frame((now - K.t0) / 1000, dt); requestAnimationFrame(loop); })();
 }
 function kw3Stop() { if (KW3) { KW3.live = false; if (KW3.cv.parentNode) { KW3.cv.remove(); } } }
-window.kw3Warm = kw3Warm; window.kw3Ko = kw3Ko; window.kw3AwShow = kw3AwShow; window.kw3Scale = kw3Scale; window.kw3ScaleAdd = kw3ScaleAdd; window.kw3ScaleEnd = kw3ScaleEnd; window.kw3PanPos = kw3PanPos; window.kw3Avis = kw3Avis; window.kw3AvisStamp = kw3AvisStamp; window.kw3Orb = kw3Orb; window.kw3Get = function () { return KW3; }; window.kw3Frame = kw3Frame;
+window.kw3Warm = kw3Warm; window.kw3Ko = kw3Ko; window.kw3WarmModes = kw3WarmModes; window.kw3AwShow = kw3AwShow; window.kw3Scale = kw3Scale; window.kw3ScaleAdd = kw3ScaleAdd; window.kw3ScaleEnd = kw3ScaleEnd; window.kw3PanPos = kw3PanPos; window.kw3Avis = kw3Avis; window.kw3AvisStamp = kw3AvisStamp; window.kw3Orb = kw3Orb; window.kw3Get = function () { return KW3; }; window.kw3Frame = kw3Frame;
 
 function wipe(label, sub, icon) { return cineWrap(wipe0(label, sub, icon)); }
 function wipe0(label, sub, icon) { var nwp = newWipe(label, sub, icon); if (nwp) { return nwp; } if (vcRandomOk(label)) { return vibeCheck({ random: true }).then(function () { return wipe(label, sub, icon); }); } if (label && icon !== false && !H.konWiped && H.phase !== 'lobby' && Math.random() < 0.16 && !/^(Duell!|Pallen|Poengtavla)$/.test(label)) { H.konWiped = 1; later(60000, function () { H.konWiped = 0; }); return konWipe(label, sub); }  if (label && H.game === 'dilem' && /^(Dilemma \d|Siste dilemma)/.test(label)) { return dmWipe(label, sub); } if (label && H.game === 'tid' && /^Kort \d/.test(label)) { return calWipe(label, sub); } if (label && H.game === 'bloff' && /^Kule \d/.test(label)) { return ballWipe(label, sub); } if (label && H.game === 'auk' && /^Skatt nr/.test(label)) { return aukWipe(label, sub); } if (label && H.game === 'hvem' && /^Spørsmål \d/.test(label)) { return spotWipe(label, sub); } if (label === 'Duell!') { return vsWipe(label, sub); } if (label && H.game === 'staf' && /^Stafett \d/.test(label)) { return batonWipe(label, sub); } if (label && H.game === 'skrev' && /^Runde \d/.test(label)) { return envWipe(label, sub); } if (label && H.game === 'quiz' && /^Spørsmål \d/.test(label)) { return flipWipe(label, sub); } if (label && H.game === 'spion' && /^Runde \d/.test(label)) { return spyWipe(label, sub); } if (label && H.game === 'est' && /^(Tall \d|Siste tall)/.test(label)) { return gaugeWipe(label.replace('!', ''), sub); } if (label && kinoOk() && (/^Siste kule/.test(label) || sub === 'Siste spørsmål')) { return kinoFinale(label, sub); } if (label && (/^Siste kule/.test(label) || sub === 'Siste spørsmål')) { return curtain(label.replace('!', ''), sub).then(function () { later(300, curtainOpen); return wait(500); }); } if (label && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) { return slashWipe(label, sub); } var w = $('wipe'); w.querySelector('b').textContent = label || ''; w.querySelector('small').textContent = sub || ''; w.querySelector('.wic').innerHTML = label && icon !== false ? (GICON[H.game] || '') : ''; w.classList.remove('go', 'lab'); void w.offsetWidth; w.classList.add('go'); if (label) { w.classList.add('lab'); } SFX.play('whoosh'); if (label) { setTimeout(function () { SFX.play('sting'); }, T(300)); } return wait(label ? 1150 : 470); }
