@@ -12650,12 +12650,13 @@ async function kinoFinale(label, sub) {
   kqE(w, 'kqvig');
   var tx = kqE(w, 'kqftx'); var b = kqE(tx, 'kqfb'); if (big.length > 10) { b.style.fontSize = '118px'; } kqLetters(b, big, 0, 0.04); if (sub) { kqE(tx, 'kqfs', sub); }
   kqE(w, 'kqbar t'); kqE(w, 'kqbar b'); kqE(w, 'kqflash');
+  var W3 = null; try { W3 = typeof kw3Ready === 'function' ? kw3Ready([], [], 'fin') : null; } catch (e) { W3 = null; } if (W3) { w.classList.add('k3'); w.insertBefore(W3.cv, w.firstChild); kw3Start(); }
   void w.offsetWidth; w.classList.add('go');
   try { SFX.play('drum', 1.4); } catch (e) {}
   for (var k = 0; k < 12; k += 2) { (function (k) { later(100 + k * 90, function () { try { SFX.play('tick', k % 4 ? 1 : 0); } catch (e) {} }); })(k); }
-  later(1250, function () { if (!w.isConnected) { return; } w.classList.add('hit'); kqCue('siste'); try { SFX.play('bang'); SFX.play('sting'); SFX.play('kqcrowd', 0.9); } catch (e) {} if (typeof twHit === 'function') { twHit(w, 640, 330, ['#FF7A3D', '#FFD166', '#F6F1E7', '#E2453C']); } });
+  later(1250, function () { if (!w.isConnected) { return; } w.classList.add('hit'); if (W3) { kw3Ko('hit'); } kqCue('siste'); try { SFX.play('bang'); SFX.play('sting'); SFX.play('kqcrowd', 0.9); } catch (e) {} if (typeof twHit === 'function') { twHit(w, 640, 330, ['#FF7A3D', '#FFD166', '#F6F1E7', '#E2453C']); } });
   later(1650, function () { try { SFX.play('stamp'); } catch (e) {} });
-  try { await wait(2900); w.classList.add('out'); await wait(380); } finally { setTimeout(function () { if (w.parentNode) { w.remove(); } }, 600); }
+  try { await wait(2900); w.classList.add('out'); await wait(380); } finally { if (W3) { kw3Stop(); } setTimeout(function () { if (w.parentNode) { w.remove(); } }, 600); }
 }
 window.kinoFinale = kinoFinale;
 
@@ -13199,13 +13200,15 @@ async function kinoAvis(top, q, votes) {
   var st = kqE(pp, 'kqavstamp', 'Ekstra!');
   kqE(w, 'kqvig'); kqE(w, 'kqbar t'); kqE(w, 'kqbar b');
   for (var b = 0; b < 5; b++) { kqE(w, 'kqavbulb', null, 'left:' + Math.round(kqRnd(6, 90)) + '%;top:' + Math.round(kqRnd(10, 80)) + '%;--d:' + (1.15 + b * 0.17).toFixed(2) + 's'); }
+  var SP = 1150, an = null;
+  var W3 = null; try { W3 = typeof kw3Ready === 'function' ? kw3Ready(ps, [], 'avis') : null; if (W3) { kw3Avis({ date: dg[d.getDay()] + ' ' + d.getDate() + '. ' + mn[d.getMonth()] + ' · Nr. ' + (100 + d.getDate()) + ' · Kr 0,–', kick: names.length > 1 ? 'Rommet er delt' : 'Avslørt', head: head, fs: parseInt(hl.style.fontSize, 10) || 44, cap: 'Bildet: ' + nm + ' etter avstemningen.' + (votes ? ' ' + votes + (votes === 1 ? ' stemme' : ' stemmer') + ' fra rommet.' : ''), ims: ps.map(function (p) { var t = W3.tex[kw3Key(p, 'happy')]; return t && t.image; }), sp: T(SP) / 1000 }); } } catch (e) { W3 = null; }
+  if (W3) { w.classList.add('k3'); w.insertBefore(W3.cv, w.firstChild); kw3Start(); }
   void w.offsetWidth; w.classList.add('go');
   try { SFX.play('whoosh'); } catch (e) {}
-  var SP = 1150, an = null;
-  try { an = pp.animate([{ transform: 'translate(-50%,-50%) scale(.04) rotate(-1440deg)', opacity: 0, filter: 'blur(6px)' }, { opacity: 1, offset: 0.25 }, { transform: 'translate(-50%,-50%) scale(1.04) rotate(-2deg)', opacity: 1, filter: 'blur(0px)', offset: 0.86 }, { transform: 'translate(-50%,-50%) scale(1) rotate(-3deg)', opacity: 1, filter: 'blur(0px)' }], { duration: T(SP), easing: 'cubic-bezier(.15,.75,.25,1)', fill: 'forwards' }); } catch (e) { pp.style.transform = 'translate(-50%,-50%) rotate(-3deg)'; pp.style.opacity = 1; }
+  if (!W3) try { an = pp.animate([{ transform: 'translate(-50%,-50%) scale(.04) rotate(-1440deg)', opacity: 0, filter: 'blur(6px)' }, { opacity: 1, offset: 0.25 }, { transform: 'translate(-50%,-50%) scale(1.04) rotate(-2deg)', opacity: 1, filter: 'blur(0px)', offset: 0.86 }, { transform: 'translate(-50%,-50%) scale(1) rotate(-3deg)', opacity: 1, filter: 'blur(0px)' }], { duration: T(SP), easing: 'cubic-bezier(.15,.75,.25,1)', fill: 'forwards' }); } catch (e) { pp.style.transform = 'translate(-50%,-50%) rotate(-3deg)'; pp.style.opacity = 1; }
   later(SP - 60, function () { if (!w.isConnected) { return; } w.classList.add('kqland'); try { SFX.play('thud'); } catch (e) {} });
-  later(SP + 420, function () { if (!w.isConnected) { return; } st.classList.add('on'); try { SFX.play('stamp'); } catch (e) {} });
-  try { await wait(SP + 2500); w.classList.add('out'); await wait(420); } finally { setTimeout(function () { if (w.parentNode) { w.remove(); } }, 600); }
+  later(SP + 420, function () { if (!w.isConnected) { return; } st.classList.add('on'); if (W3) { kw3AvisStamp(); } try { SFX.play('stamp'); } catch (e) {} });
+  try { await wait(SP + 2500); w.classList.add('out'); await wait(420); } finally { if (W3) { kw3Stop(); } setTimeout(function () { if (w.parentNode) { w.remove(); } }, 600); }
 }
 window.kinoAvis = kinoAvis;
 
@@ -13255,6 +13258,7 @@ async function kinoTime(year, txt) {
   kqE(con, 'kqtmlev');
   for (var ar = 0; ar < 2; ar++) { var sv = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); sv.setAttribute('class', 'kqtmarc a' + ar); sv.setAttribute('viewBox', '0 0 200 400'); var pl = document.createElementNS('http://www.w3.org/2000/svg', 'polyline'); var pts = []; for (var q = 0; q <= 10; q++) { pts.push((100 + kqRnd(-40, 40)).toFixed(0) + ',' + (q * 40)); } pl.setAttribute('points', pts.join(' ')); sv.appendChild(pl); w.appendChild(sv); }
   kqE(w, 'kqtmflash'); kqE(w, 'kqvig'); kqE(w, 'kqbar t'); kqE(w, 'kqbar b');
+  var W3 = null; try { W3 = typeof kw3Ready === 'function' ? kw3Ready([], [], 'time') : null; } catch (e) { W3 = null; } if (W3) { w.classList.add('k3'); w.insertBefore(W3.cv, w.firstChild); kw3Start(); }
   void w.offsetWidth; w.classList.add('go'); try { SFX.play('whoosh'); SFX.play('rattle', 1); } catch (e) {}
   var t0 = 450, base = 1100, stag = 300, H0 = 150;
   cols.forEach(function (cc, i) {
@@ -13263,8 +13267,8 @@ async function kinoTime(year, txt) {
     later(t0 + dur, function () { if (!w.isConnected) { return; } cc[0].classList.add('set'); try { SFX.play('clunk'); } catch (e) {} });
   });
   var tEnd = t0 + base + Math.max(0, cols.length - 1) * stag;
-  later(tEnd + 80, function () { if (!w.isConnected) { return; } w.classList.add('lock'); try { SFX.play('stamp'); SFX.play('ding'); } catch (e) {} });
-  try { await wait(tEnd + 1300); w.classList.add('out'); await wait(420); } finally { setTimeout(function () { if (w.parentNode) { w.remove(); } }, 600); }
+  later(tEnd + 80, function () { if (!w.isConnected) { return; } w.classList.add('lock'); if (W3) { kw3Ko('hit'); } try { SFX.play('stamp'); SFX.play('ding'); } catch (e) {} });
+  try { await wait(tEnd + 1300); w.classList.add('out'); await wait(420); } finally { if (W3) { kw3Stop(); } setTimeout(function () { if (w.parentNode) { w.remove(); } }, 600); }
 }
 window.kinoTime = kinoTime;
 
@@ -13317,17 +13321,18 @@ async function kinoScale(q, cnt, pick) {
   var res = kqE(w, 'kqscres');
   kqE(w, 'kqvig'); kqE(w, 'kqbar t'); kqE(w, 'kqbar b');
   var tot = ks.length, cx = 640, cy = 250, L = 300, ang = 0, vel = 0, tgt = 0, live = true;
-  function place() { var a = ang * Math.PI / 180; beam.style.transform = 'translate(-50%,-50%) rotate(' + ang.toFixed(2) + 'deg)'; pans.forEach(function (pn, j) { var s = j ? 1 : -1, x = cx + s * L * Math.cos(a), y = cy + s * L * Math.sin(a); pn.el.style.transform = 'translate(' + (x - 130).toFixed(1) + 'px,' + y.toFixed(1) + 'px)'; }); }
+  var W3 = null; try { W3 = typeof kw3Ready === 'function' ? kw3Ready(ks.map(function (k) { return P(k); }), [], 'scale') : null; } catch (e) { W3 = null; } if (W3) { w.classList.add('k3'); w.insertBefore(W3.cv, w.firstChild); kw3Start(); }
+  function place() { if (W3) { kw3Scale(ang); pans.forEach(function (pn, j) { var q = kw3PanPos(j); if (q) { pn.el.style.transform = 'translate(' + (q.x - 130).toFixed(1) + 'px,' + (q.y - 150).toFixed(1) + 'px)'; } }); return; } var a = ang * Math.PI / 180; beam.style.transform = 'translate(-50%,-50%) rotate(' + ang.toFixed(2) + 'deg)'; pans.forEach(function (pn, j) { var s = j ? 1 : -1, x = cx + s * L * Math.cos(a), y = cy + s * L * Math.sin(a); pn.el.style.transform = 'translate(' + (x - 130).toFixed(1) + 'px,' + y.toFixed(1) + 'px)'; }); }
   var last = performance.now();
   (function loop() { if (!live || !w.isConnected) { return; } var now = performance.now(), dt = Math.min(0.05, (now - last) / 1000); last = now; vel += ((tgt - ang) * 60 - vel * 7) * dt; ang += vel * dt; place(); requestAnimationFrame(loop); })();
   place(); void w.offsetWidth; w.classList.add('go'); try { SFX.play('whoosh'); } catch (e) {}
   var order = ks.slice().sort(function () { return Math.random() - 0.5; }), t = 650, step = Math.max(110, Math.min(260, 1500 / order.length));
   order.forEach(function (k) {
-    later(t, function () { if (!w.isConnected) { return; } var j = pick[k], p = P(k), pn = pans[j]; if (!p || !pn) { return; } var tk = (typeof avaEl === 'function' ? avaEl(p.a, 'happy', 44, p.c) : h('div', null, '●')); tk.classList.add('kqsctok'); pn.pile.appendChild(tk); pn.n++; pn.num.textContent = pn.n; tgt = Math.max(-16, Math.min(16, (pans[1].n - pans[0].n) / tot * 26)); vel += (j ? 1 : -1) * 18; try { SFX.play('pop'); } catch (e) {} });
+    later(t, function () { if (!w.isConnected) { return; } var j = pick[k], p = P(k), pn = pans[j]; if (!p || !pn) { return; } var tk = (typeof avaEl === 'function' ? avaEl(p.a, 'happy', 44, p.c) : h('div', null, '●')); tk.classList.add('kqsctok'); pn.pile.appendChild(tk); if (W3) { kw3ScaleAdd(j, p); } pn.n++; pn.num.textContent = pn.n; tgt = Math.max(-16, Math.min(16, (pans[1].n - pans[0].n) / tot * 26)); vel += (j ? 1 : -1) * 18; try { SFX.play('pop'); } catch (e) {} });
     t += step;
   });
-  later(t + 350, function () { if (!w.isConnected) { return; } var a = pans[0].n, b = pans[1].n; w.classList.add('end'); if (a === b) { res.textContent = 'Helt likt!'; w.classList.add('tie'); vel += 40; try { SFX.play('boing'); } catch (e) {} } else { var m = a > b ? 0 : 1; pans[m].el.classList.add('win'); pans[1 - m].el.classList.add('lose'); res.textContent = 'Skogen har valgt'; try { SFX.play('thud'); SFX.play('sting'); } catch (e) {} } });
-  try { await wait(t + 2100); w.classList.add('out'); await wait(420); } finally { live = false; setTimeout(function () { if (w.parentNode) { w.remove(); } }, 600); }
+  later(t + 350, function () { if (!w.isConnected) { return; } var a = pans[0].n, b = pans[1].n; w.classList.add('end'); if (W3) { kw3ScaleEnd(a === b ? -1 : a > b ? 0 : 1); } if (a === b) { res.textContent = 'Helt likt!'; w.classList.add('tie'); vel += 40; try { SFX.play('boing'); } catch (e) {} } else { var m = a > b ? 0 : 1; pans[m].el.classList.add('win'); pans[1 - m].el.classList.add('lose'); res.textContent = 'Skogen har valgt'; try { SFX.play('thud'); SFX.play('sting'); } catch (e) {} } });
+  try { await wait(t + 2100); w.classList.add('out'); await wait(420); } finally { live = false; if (W3) { kw3Stop(); } setTimeout(function () { if (w.parentNode) { w.remove(); } }, 600); }
 }
 window.kinoScale = kinoScale;
 
@@ -13654,7 +13659,7 @@ function kw3Build() {
   var band = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.38, 0.3, 32, 1, true), gold); band.material.side = THREE.DoubleSide; crown.add(band);
   for (var ci = 0; ci < 5; ci++) { var a = ci / 5 * Math.PI * 2, sp1 = new THREE.Mesh(new THREE.ConeGeometry(0.1, 0.36, 12), gold); sp1.position.set(Math.cos(a) * 0.4, 0.3, Math.sin(a) * 0.4); crown.add(sp1); var gem = new THREE.Mesh(new THREE.SphereGeometry(0.055, 12, 8), new THREE.MeshStandardMaterial({ color: [0xff3355, 0x33aaff, 0x55ff88][ci % 3], metalness: 0.3, roughness: 0.1 })); gem.position.set(Math.cos(a) * 0.43, 0.02, Math.sin(a) * 0.43); crown.add(gem); var ball = new THREE.Mesh(new THREE.SphereGeometry(0.05, 10, 8), gold); ball.position.set(Math.cos(a) * 0.4, 0.5, Math.sin(a) * 0.4); crown.add(ball); }
   crown.visible = false; crown.traverse(function (o) { if (o.isMesh) { o.castShadow = true; } }); sc.add(crown);
-  KW3 = { crown: crown, cu: cu, wall: wall, bulbs: bulbs, top: top, wash: wash, eKey: eKey, mode: 'win', cv: cv, R: R, sc: sc, cam: cam, spots: spots, conf: conf, cD: cD, e: e, eg: eg, figs: [], tex: {}, live: false, t0: 0, won: -1, wins: [], aimI: -1 };
+  KW3 = { floor: floor, edge: edge, crown: crown, cu: cu, wall: wall, bulbs: bulbs, top: top, wash: wash, eKey: eKey, mode: 'win', cv: cv, R: R, sc: sc, cam: cam, spots: spots, conf: conf, cD: cD, e: e, eg: eg, figs: [], tex: {}, live: false, t0: 0, won: -1, wins: [], aimI: -1 };
   return KW3;
 }
 function kw3Warm() {
@@ -13750,13 +13755,116 @@ function kw3Orb(K, emo) {
   var cv = document.createElement('canvas'); cv.width = cv.height = 128; var x = cv.getContext('2d'); x.font = '96px serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(emo || '💥', 64, 70);
   var tx = new THREE.CanvasTexture(cv); tx.encoding = THREE.sRGBEncoding; if (K.orb.em.material.map) { K.orb.em.material.map.dispose(); } K.orb.em.material.map = tx; K.orb.em.material.needsUpdate = true;
 }
+// Forsiden (Hvem i rommet): redaksjonspult i 3D, avisa tegnes på et lerret med de ekte figurene på bildet
+function kw3Desk(K) {
+  var g = new THREE.Group(), seed = 5; function rnd() { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }
+  var wd = kb3Tex(512, 512, function (x, w, hh) { x.fillStyle = '#3a2214'; x.fillRect(0, 0, w, hh); for (var i = 0; i < 140; i++) { x.strokeStyle = 'rgba(' + (10 + rnd() * 50 | 0) + ',6,0,' + (0.15 + rnd() * 0.35).toFixed(2) + ')'; x.lineWidth = 1 + rnd() * 3; x.beginPath(); var y = rnd() * hh; x.moveTo(0, y); x.bezierCurveTo(w * 0.3, y + rnd() * 14 - 7, w * 0.7, y + rnd() * 14 - 7, w, y + rnd() * 8 - 4); x.stroke(); } for (var b = 0; b < 4; b++) { x.fillStyle = 'rgba(0,0,0,.25)'; x.fillRect(0, b * 128, w, 2); } });
+  wd.wrapS = wd.wrapT = THREE.RepeatWrapping; wd.repeat.set(3, 2);
+  var desk = new THREE.Mesh(new THREE.PlaneGeometry(26, 16), new THREE.MeshStandardMaterial({ map: wd, roughness: 0.32, metalness: 0.05 })); desk.rotation.x = -Math.PI / 2; desk.receiveShadow = true; g.add(desk);
+  var oldT = kb3Tex(512, 340, function (x, w, hh) { x.fillStyle = '#cfc6b0'; x.fillRect(0, 0, w, hh); x.fillStyle = '#3a342c'; x.font = '900 italic 46px Georgia, serif'; x.fillText('Skogsposten', 24, 56); x.fillRect(24, 70, w - 48, 3); for (var l = 0; l < 22; l++) { x.fillStyle = 'rgba(40,34,28,' + (l < 3 ? 0.8 : 0.35) + ')'; x.fillRect(24 + (l % 2) * (w / 2 - 12), 92 + Math.floor(l / 2) * 22, w / 2 - 40 - rnd() * 40, l < 3 ? 14 : 8); } });
+  [[-5.2, -1.6, 0.5], [5.4, -2.2, -0.4]].forEach(function (o) { var m = new THREE.Mesh(new THREE.PlaneGeometry(4.2, 2.8), new THREE.MeshStandardMaterial({ map: oldT, roughness: 0.9 })); m.rotation.set(-Math.PI / 2, 0, o[2]); m.position.set(o[0], 0.012, o[1]); m.receiveShadow = true; g.add(m); });
+  var cer = new THREE.MeshStandardMaterial({ color: 0xe9e2d4, roughness: 0.25 });
+  var mug = new THREE.Mesh(new THREE.CylinderGeometry(0.55, 0.48, 1.1, 32, 1, true), cer); mug.material.side = THREE.DoubleSide; mug.position.set(3.7, 0.55, 1.4); mug.castShadow = true; g.add(mug);
+  var cof = new THREE.Mesh(new THREE.CircleGeometry(0.52, 32), new THREE.MeshStandardMaterial({ color: 0x1c0d05, roughness: 0.1 })); cof.rotation.x = -Math.PI / 2; cof.position.set(3.7, 0.95, 1.4); g.add(cof);
+  var hd = new THREE.Mesh(new THREE.TorusGeometry(0.28, 0.07, 10, 20), cer); hd.position.set(4.28, 0.55, 1.4); hd.castShadow = true; g.add(hd);
+  var pen = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 2.0, 12), new THREE.MeshStandardMaterial({ color: 0x111111, metalness: 0.6, roughness: 0.3 })); pen.rotation.set(0, 0.5, Math.PI / 2); pen.position.set(-3.6, 0.06, 2.2); pen.castShadow = true; g.add(pen);
+  var key = new THREE.SpotLight(0xffd9a8, 9, 30, 0.6, 0.55, 1.3); key.position.set(-4, 8, 1.5); key.target.position.set(0, 0, 0.3); key.castShadow = true; key.shadow.mapSize.set(1024, 1024); key.shadow.bias = -0.0005; g.add(key); g.add(key.target);
+  var fill = new THREE.PointLight(0x8090ff, 1.2, 20, 2); fill.position.set(6, 4, 6); g.add(fill);
+  var cv = document.createElement('canvas'); cv.width = 1536; cv.height = 1024; var tx = new THREE.CanvasTexture(cv); tx.encoding = THREE.sRGBEncoding; tx.anisotropy = 8;
+  var pg = new THREE.PlaneGeometry(4.5, 3.0, 24, 1), pp = pg.attributes.position; for (var v = 0; v < pp.count; v++) { var xx = pp.getX(v); pp.setZ(v, 0.06 * Math.cos(xx / 2.25 * Math.PI * 0.5) - 0.03 * (xx / 2.25) * (xx / 2.25)); } pg.computeVertexNormals();
+  var paper = new THREE.Mesh(pg, new THREE.MeshStandardMaterial({ map: tx, roughness: 0.85, side: THREE.DoubleSide })); paper.castShadow = true; paper.receiveShadow = true; g.add(paper);
+  g.visible = false; K.sc.add(g); K.desk = g; K.paper = paper; K.pcv = cv; K.ptx = tx;
+}
+function kw3Paper(K, d) {
+  var x = K.pcv.getContext('2d'), W = 1536, Hh = 1024, s = W / 780;
+  var gr = x.createLinearGradient(0, 0, W * 0.3, Hh); gr.addColorStop(0, '#f6f0df'); gr.addColorStop(0.6, '#ece3cc'); gr.addColorStop(1, '#e2d6b8'); x.fillStyle = gr; x.fillRect(0, 0, W, Hh);
+  x.fillStyle = '#1d1a16'; x.textBaseline = 'alphabetic'; x.textAlign = 'center'; x.font = '900 italic ' + (64 * s | 0) + 'px Georgia, serif'; x.fillText('Skogsposten', W / 2, 74 * s);
+  x.font = (13 * s | 0) + 'px Georgia, serif'; x.fillText(d.date, W / 2, 98 * s); x.fillRect(30 * s, 106 * s, W - 60 * s, 3 * s); x.fillRect(30 * s, 111 * s, W - 60 * s, 1 * s);
+  x.textAlign = 'left'; x.fillStyle = '#C8352E'; x.font = '800 ' + (14 * s | 0) + 'px Inter, system-ui, sans-serif'; x.fillText(d.kick.toUpperCase(), 30 * s, 136 * s);
+  x.fillStyle = '#1d1a16'; var fs = d.fs * s; x.font = '900 ' + (fs | 0) + 'px Georgia, serif'; var words = d.head.split(' '), lines = [], cur = ''; words.forEach(function (wd) { var t = cur ? cur + ' ' + wd : wd; if (x.measureText(t).width > W - 60 * s && cur) { lines.push(cur); cur = wd; } else { cur = t; } }); if (cur) { lines.push(cur); } lines = lines.slice(0, 2);
+  lines.forEach(function (l, i) { x.fillText(l, 30 * s, 136 * s + fs * (i + 1) * 1.02); }); var y0 = 136 * s + fs * lines.length * 1.02 + 16 * s;
+  var pw = 430 * s, ph = Hh - y0 - 52 * s; x.fillStyle = '#2d2a33'; x.fillRect(30 * s, y0, pw, ph); var pg2 = x.createRadialGradient(30 * s + pw / 2, y0 + ph * 0.4, 10, 30 * s + pw / 2, y0 + ph * 0.4, pw * 0.7); pg2.addColorStop(0, 'rgba(255,240,210,.35)'); pg2.addColorStop(1, 'rgba(0,0,0,.2)'); x.fillStyle = pg2; x.fillRect(30 * s, y0, pw, ph);
+  var n = d.ims.length; d.ims.forEach(function (im, i) { if (!im) { return; } var h = ph * (n > 1 ? 0.8 : 0.95), w = h * 400 / 560, cx = 30 * s + pw * (i + 0.5) / n; try { x.drawImage(im, 0, 0, 400, 560, cx - w / 2, y0 + ph - h, w, h); } catch (e) {} });
+  x.save(); x.globalCompositeOperation = 'saturation'; x.fillStyle = 'rgba(128,128,128,.55)'; x.fillRect(30 * s, y0, pw, ph); x.restore();
+  x.fillStyle = 'rgba(29,26,22,.85)'; x.font = 'italic ' + (12 * s | 0) + 'px Georgia, serif'; x.fillText(d.cap.slice(0, 70), 30 * s, y0 + ph + 22 * s);
+  var cx0 = 30 * s + pw + 26 * s, cw = W - cx0 - 30 * s; x.fillStyle = '#1d1a16'; x.font = '700 ' + (17 * s | 0) + 'px Georgia, serif'; x.fillText('Rommet har talt, og ingen', cx0, y0 + 20 * s); x.fillText('ble overrasket.', cx0, y0 + 42 * s);
+  for (var i = 0; i < 9; i++) { x.fillStyle = 'rgba(29,26,22,.32)'; x.fillRect(cx0, y0 + 62 * s + i * 22 * s, cw * (i % 4 === 3 ? 0.58 : 0.94), 8 * s); }
+  x.fillStyle = '#1d1a16'; x.font = 'italic ' + (13 * s | 0) + 'px Georgia, serif'; x.fillText('– Elgen, ansvarlig redaktør', cx0, y0 + 62 * s + 9 * 22 * s + 8 * s);
+  if (d.stamp) { x.save(); x.translate(W - 150 * s, y0 + 40 * s); x.rotate(0.24); x.strokeStyle = 'rgba(200,53,46,.88)'; x.lineWidth = 5 * s; x.font = '900 ' + (40 * s | 0) + 'px Inter, system-ui, sans-serif'; x.textAlign = 'center'; var tw = x.measureText('EKSTRA!').width; x.strokeRect(-tw / 2 - 14 * s, -38 * s, tw + 28 * s, 52 * s); x.fillStyle = 'rgba(200,53,46,.88)'; x.fillText('EKSTRA!', 0, 4 * s); x.restore(); }
+  x.fillStyle = 'rgba(80,60,30,.06)'; for (var k = 0; k < 300; k++) { x.fillRect(Math.random() * W, Math.random() * Hh, 2, 2); }
+  K.ptx.needsUpdate = true;
+}
+function kw3Avis(d) { var K = KW3; if (!K || !K.desk) { return; } K.avD = d; d.stamp = false; kw3Paper(K, d); K.avSP = d.sp; }
+function kw3AvisStamp() { var K = KW3; if (!K || !K.avD) { return; } K.avD.stamp = true; kw3Paper(K, K.avD); K.koHit = (performance.now() - K.t0) / 1000; }
+// Vekta (Elgdilemma): messingvekt med bjelke, kjeder og skåler; spillernes figurer faller ned i skålene
+function kw3Bal(K) {
+  var g = new THREE.Group(), br = new THREE.MeshStandardMaterial({ color: 0xf0c060, metalness: 0.85, roughness: 0.22, envMapIntensity: 2.2, emissive: 0x2a1804 }), dk = new THREE.MeshStandardMaterial({ color: 0x2a1c10, roughness: 0.5, metalness: 0.3 });
+  var PY = 5.2, PZ = 0.8;
+  var base = new THREE.Mesh(new THREE.CylinderGeometry(1.2, 1.6, 0.45, 40), dk); base.position.set(0, 0.22, PZ); g.add(base);
+  var ring = new THREE.Mesh(new THREE.TorusGeometry(1.25, 0.06, 10, 40), br); ring.rotation.x = Math.PI / 2; ring.position.set(0, 0.46, PZ); g.add(ring);
+  var post = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.2, PY - 0.4, 20), br); post.position.set(0, (PY + 0.4) / 2, PZ); g.add(post);
+  var fin = new THREE.Mesh(new THREE.SphereGeometry(0.2, 20, 14), br); fin.position.set(0, PY + 0.55, PZ); g.add(fin);
+  var arc = new THREE.Mesh(new THREE.TorusGeometry(1.05, 0.03, 8, 40, Math.PI * 0.5), br); arc.rotation.z = -Math.PI * 0.75; arc.position.set(0, PY, PZ - 0.12); g.add(arc);
+  var beam = new THREE.Group(); beam.position.set(0, PY, PZ); g.add(beam);
+  var bm = new THREE.Mesh(new THREE.BoxGeometry(6.8, 0.16, 0.22), br); beam.add(bm);
+  [-3.4, 3.4].forEach(function (x) { var b = new THREE.Mesh(new THREE.SphereGeometry(0.16, 16, 10), br); b.position.x = x; beam.add(b); });
+  var hub = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.32, 0.3, 28), br); hub.rotation.x = Math.PI / 2; beam.add(hub);
+  var ndl = new THREE.Mesh(new THREE.BoxGeometry(0.06, 1.25, 0.04), dk); ndl.position.set(0, -0.7, -0.14); beam.add(ndl);
+  var pans = [-1, 1].map(function (sd) {
+    var pg = new THREE.Group(); g.add(pg);
+    var dish = new THREE.Mesh(new THREE.CylinderGeometry(1.1, 0.75, 0.32, 40, 1, true), br); dish.material = br.clone(); dish.material.side = THREE.DoubleSide; dish.castShadow = true; pg.add(dish);
+    var bot = new THREE.Mesh(new THREE.CircleGeometry(0.75, 32), br); bot.rotation.x = -Math.PI / 2; bot.position.y = -0.16; pg.add(bot);
+    var lip = new THREE.Mesh(new THREE.TorusGeometry(1.1, 0.045, 8, 40), br); lip.rotation.x = Math.PI / 2; lip.position.y = 0.16; pg.add(lip);
+    var ch = [0, 1, 2].map(function () { var c = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 1, 6), br); g.add(c); return c; });
+    return { g: pg, ch: ch, dish: dish, toks: [], sd: sd };
+  });
+  g.visible = false; K.sc.add(g); K.bal = g; K.beam = beam; K.pans = pans; K.balA = 0; K.balPY = PY; K.balPZ = PZ;
+}
+function kw3BalReset(K) { K.pans.forEach(function (pn) { pn.toks.forEach(function (tk) { pn.g.remove(tk.s); tk.s.material.dispose(); }); pn.toks = []; pn.dish.material.emissive.setHex(0); }); K.balA = 0; K.balEnd = -1; K.balWin = -1; }
+function kw3Scale(a) { if (KW3) { KW3.balA = a; } }
+function kw3ScaleAdd(j, p) {
+  var K = KW3; if (!K || !K.pans) { return; } var pn = K.pans[j], tx = K.tex[kw3Key(p, 'happy')] || K.tex[kw3Key(p, 'idle')]; if (!pn || !tx) { return; }
+  var sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tx, transparent: true, alphaTest: 0.04 })); sp.center.set(0.5, 0.02); sp.scale.set(0.86, 1.42, 1); pn.g.add(sp);
+  var i = pn.toks.length, ly = Math.floor(i / 5), a = (i % 5) / 5 * Math.PI * 2 + ly * 0.6 + 1.2, r = i % 5 === 0 && ly === 0 ? 0 : 0.6;
+  pn.toks.push({ s: sp, x: Math.cos(a) * r, z: Math.sin(a) * r * 0.6 + 0.1, y: -0.12 + ly * 0.45, t0: (performance.now() - K.t0) / 1000 });
+}
+function kw3ScaleEnd(m) { var K = KW3; if (!K) { return; } K.balEnd = (performance.now() - K.t0) / 1000; K.balWin = m; if (m >= 0 && K.pans[m]) { K.pans[m].dish.material.emissive.setHex(0x5a3a08); } }
+function kw3PanPos(j) { var K = KW3; if (!K || !K.pans || !K.pans[j]) { return null; } var v = K.pans[j].g.position.clone(); v.project(K.cam); return { x: (v.x + 1) / 2 * 1280, y: (1 - v.y) / 2 * 720 }; }
+// Tidsmaskinen (Tidslinja): ekte tidstunnel, ringer og lysstriper suser forbi kamera til året låses
+function kw3Tun(K) {
+  var g = new THREE.Group(), rings = [], N = 34, cols = [0x6ae0ff, 0xffb040, 0xb070ff];
+  for (var i = 0; i < N; i++) { var m = new THREE.Mesh(new THREE.TorusGeometry(3.2, 0.08, 8, 64), new THREE.MeshBasicMaterial({ color: cols[i % 3], transparent: true, opacity: 0.9, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false })); m.userData.z = -i * 2.2; rings.push(m); g.add(m); }
+  var SN = 160, sg = new THREE.BoxGeometry(0.03, 0.03, 2.6), sm = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.45, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false }), st = new THREE.InstancedMesh(sg, sm, SN), sd = [];
+  for (var k = 0; k < SN; k++) { var a = Math.random() * Math.PI * 2, r = 2.0 + Math.random() * 1.6; sd.push({ x: Math.cos(a) * r, y: Math.sin(a) * r, z: -Math.random() * 75 }); st.setColorAt(k, new THREE.Color(cols[k % 3]).lerp(new THREE.Color(0xffffff), 0.5)); }
+  g.add(st);
+  var core = new THREE.Sprite(new THREE.SpriteMaterial({ map: kb3Tex(128, 128, function (x) { var gr = x.createRadialGradient(64, 64, 0, 64, 64, 64); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(0.25, 'rgba(160,230,255,.8)'); gr.addColorStop(1, 'rgba(80,40,160,0)'); x.fillStyle = gr; x.fillRect(0, 0, 128, 128); }), transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, fog: false })); core.position.set(0, 0, -70); core.scale.set(30, 30, 1); g.add(core);
+  g.visible = false; K.sc.add(g); K.tun = { g: g, rings: rings, st: st, sd: sd, core: core, off: 0 };
+}
+// Siste runde: konsertscene med LED-vegg, moving heads som sveiper og pyrosøyler som smeller av på slaget
+function kw3Fin(K) {
+  var g = new THREE.Group();
+  var ledC = document.createElement('canvas'); ledC.width = 256; ledC.height = 96; var ledT = new THREE.CanvasTexture(ledC); ledT.magFilter = THREE.NearestFilter; ledT.encoding = THREE.sRGBEncoding;
+  var led = new THREE.Mesh(new THREE.PlaneGeometry(24, 9), new THREE.MeshBasicMaterial({ map: ledT, toneMapped: false })); led.position.set(0, 5.2, -4.6); g.add(led);
+  var truss = new THREE.Mesh(new THREE.BoxGeometry(26, 0.35, 0.35), new THREE.MeshStandardMaterial({ color: 0x9aa0a8, metalness: 0.9, roughness: 0.35 })); truss.position.set(0, 10.2, -1); g.add(truss);
+  var bT = kb3Tex(8, 256, function (x, w, hh) { var gr = x.createLinearGradient(0, 0, 0, hh); gr.addColorStop(0, 'rgba(255,255,255,.9)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = gr; x.fillRect(0, 0, w, hh); });
+  var beams = [], BC = [0xff3a2a, 0xffb040, 0xff3a2a, 0xffb040, 0xff3a2a, 0xffb040];
+  for (var i = 0; i < 6; i++) { var b = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 1.6, 14, 24, 1, true), new THREE.MeshBasicMaterial({ map: bT, color: BC[i], transparent: true, opacity: 0.35, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, fog: false, toneMapped: false })); b.geometry.translate(0, -7, 0); b.position.set(-10 + i * 4, 10, -1); g.add(b); var hd = new THREE.Mesh(new THREE.BoxGeometry(0.6, 0.5, 0.6), new THREE.MeshStandardMaterial({ color: 0x15151a, metalness: 0.6, roughness: 0.4 })); hd.position.set(-10 + i * 4, 9.75, -1); g.add(hd); beams.push(b); }
+  var pT = kb3Tex(64, 64, function (x) { var gr = x.createRadialGradient(32, 32, 0, 32, 32, 32); gr.addColorStop(0, 'rgba(255,250,220,1)'); gr.addColorStop(0.3, 'rgba(255,180,60,.9)'); gr.addColorStop(1, 'rgba(255,60,20,0)'); x.fillStyle = gr; x.fillRect(0, 0, 64, 64); });
+  var PN = 520, pg = new THREE.BufferGeometry(), pa = new Float32Array(PN * 3), pd = []; pg.setAttribute('position', new THREE.BufferAttribute(pa, 3));
+  for (var k = 0; k < PN; k++) { pd.push({ s: k % 2 ? 1 : -1, t0: -9, vx: 0, vy: 0, vz: 0 }); pa[k * 3 + 1] = -50; }
+  var pts = new THREE.Points(pg, new THREE.PointsMaterial({ map: pT, size: 0.7, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, sizeAttenuation: true, toneMapped: false, fog: false })); g.add(pts);
+  [-6.5, 6.5].forEach(function (x) { var c = new THREE.Mesh(new THREE.CylinderGeometry(0.35, 0.45, 0.5, 16), new THREE.MeshStandardMaterial({ color: 0x111111, metalness: 0.7, roughness: 0.4 })); c.position.set(x, 0.25, 1.5); g.add(c); });
+  var PL = [-6.5, 6.5].map(function (x) { var L = new THREE.PointLight(0xff8a30, 0, 18, 2); L.position.set(x, 3, 1.5); g.add(L); return L; });
+  g.visible = false; K.sc.add(g); K.fin = { g: g, ledC: ledC, ledT: ledT, beams: beams, pts: pts, pd: pd, PL: PL, lastLed: -1 };
+}
 function kw3Mode(m) {
   var K = KW3; if (!K) { return; } K.mode = m; var spy = m === 'spy', ko = m === 'ko';
   if (ko && !K.ring) { kw3Ring(K); } if (K.ring) { K.ring.visible = ko; }
-  var gvm = m === 'gavel', sab = m === 'sab'; if (gvm && !K.auc) { kw3Auc(K); } if (K.auc) { K.auc.visible = gvm; }
+  var gvm = m === 'gavel', sab = m === 'sab', av = m === 'avis', scl = m === 'scale', tm = m === 'time'; var fn = m === 'fin'; if (fn && !K.fin) { kw3Fin(K); } if (K.fin) { K.fin.g.visible = fn; if (fn) { K.fin.pd.forEach(function (d) { d.t0 = -9; }); } } if (tm && !K.tun) { kw3Tun(K); } if (K.tun) { K.tun.g.visible = tm; K.tun.off = 0; } K.sc.fog.density = tm ? 0.012 : 0.028; if (scl && !K.bal) { kw3Bal(K); } if (K.bal) { K.bal.visible = scl; if (scl) { kw3BalReset(K); } } if (av && !K.desk) { kw3Desk(K); } if (K.desk) { K.desk.visible = av; }
+  K.figs.forEach(function (f) { f.s.visible = f.sh.visible = !av && !scl; }); K.spots.forEach(function (sp) { sp.L.visible = sp.cone.visible = sp.pool.visible = !av && !tm && !fn; }); if (gvm && !K.auc) { kw3Auc(K); } if (K.auc) { K.auc.visible = gvm; }
   if (K.orb) { K.orb.g.visible = false; K.orb.tr.forEach(function (q) { q.visible = false; }); }
-  K.cu.visible = !spy && !gvm; K.bulbs.visible = K.top.visible = !spy && !gvm && !sab; K.wall.visible = spy; K.eg.visible = !spy && !ko && !sab; K.eKey.intensity = spy || ko || sab ? 0 : 3;
-  K.wash.color.setHex(spy ? 0x6a8a5a : ko ? 0x7a3aff : gvm ? 0xffb070 : sab ? 0x5a3aa0 : 0xff3a5a); K.wash.intensity = spy ? 5 : ko ? 10 : gvm ? 6 : sab ? 5 : 14;
+  K.cu.visible = !spy && !gvm && !av && !tm && !fn; K.bulbs.visible = K.top.visible = !spy && !gvm && !sab && !av && !scl && !tm && !fn; if (K.floor) { K.floor.visible = K.edge.visible = !av && !tm; } K.wall.visible = spy; K.eg.visible = !spy && !ko && !sab && !av && !scl && !tm && !fn; K.eKey.intensity = spy || ko || sab || av || scl ? 0 : 3; K.wash.visible = !av && !tm;
+  K.wash.color.setHex(spy ? 0x6a8a5a : ko ? 0x7a3aff : gvm ? 0xffb070 : sab ? 0x5a3aa0 : scl ? 0xffa060 : 0xff3a5a); K.wash.intensity = spy ? 5 : ko ? 10 : gvm ? 6 : sab ? 5 : scl ? 7 : 14;
   K.spots.forEach(function (sp, j) { var c = spy ? 0xb8f08a : sab ? (j ? 0x8ab8ff : 0xff6a6a) : 0xfff2dc; sp.L.color.setHex(c); sp.cone.material.color.setHex(spy || sab ? c : 0xffffff); sp.pool.material.color.setHex(spy || sab ? c : 0xffffff); });
 }
 function kw3CrownOn(i) { var K = KW3; if (!K) { return; } K.crown.visible = true; K.crownFrom = i; K.crownTo = i; K.crownT = -1; }
@@ -13836,6 +13944,48 @@ function kw3Frame(t, dt) {
     var cx = 0.0 + 0.9 * lk - 0.3 * pf, cz = 16.2 - 1.0 * Math.min(1, t / 3) - 1.6 * lk - 1.0 * pf;
     K.cam.position.set(cx + amp2 * Math.sin(t * 83), 3.2 - 0.3 * lk + amp2 * Math.cos(t * 71), cz); K.cam.lookAt(0.2 + 1.0 * lk, 2.1, 0.6); K.cam.fov = 36 - 3 * lk; K.cam.updateProjectionMatrix();
   }
+  // Forsiden: avisa snurrer ut av mørket mot kamera, vippes ned og lander flatt på pulten
+  if (K.mode === 'avis' && K.paper) {
+    var SPd = K.avSP || 1.15, ua = Math.min(1, t / (SPd * 0.78)), ea = 1 - Math.pow(1 - ua, 3), ub = kb3Sm(SPd * 0.7, SPd * 1.02, t), st2 = K.koHit >= 0 ? t - K.koHit : -1;
+    var camP = new THREE.Vector3(0.2, 5.6 - 0.35 * kb3Sm(SPd, SPd + 2.5, t), 3.9 - 0.5 * kb3Sm(SPd, SPd + 2.5, t)), am3 = st2 >= 0 ? 0.06 * Math.exp(-8 * st2) : 0;
+    K.cam.position.set(camP.x + am3 * Math.sin(t * 90), camP.y + am3 * Math.cos(t * 77), camP.z); K.cam.lookAt(0, 0, 0.15); K.cam.fov = 40; K.cam.updateProjectionMatrix();
+    var hov = K.cam.position.clone().add(new THREE.Vector3(0, 0, 0.15).sub(K.cam.position).normalize().multiplyScalar(4.3)), far = new THREE.Vector3(-1, 7, -10);
+    var pA = far.clone().lerp(hov, ea), pB = new THREE.Vector3(0, 0.025, 0.15), pos = pA.lerp(pB, ub);
+    var qFace = new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().lookAt(K.cam.position, hov, new THREE.Vector3(0, 1, 0))), qFlat = new THREE.Quaternion().setFromEuler(new THREE.Euler(-Math.PI / 2, 0, -0.05));
+    var q = qFace.clone().slerp(qFlat, ub), spin = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 0, 1), -8 * Math.PI * (1 - ea) - 0.05 * (1 - ub));
+    K.paper.position.copy(pos); K.paper.quaternion.copy(q.multiply(spin)); K.paper.position.y += 0.35 * Math.sin(Math.PI * ub) * (1 - ub);
+  }
+  // Vekta: bjelken følger vinkelen fra 2D-fysikken, skålene henger loddrett, figurene faller ned i skålene
+  if (K.mode === 'scale' && K.bal) {
+    var ba = -K.balA * Math.PI / 180; K.beam.rotation.z = ba; var PYb = K.balPY, PZb = K.balPZ, ce = Math.cos(ba), se = Math.sin(ba);
+    K.pans.forEach(function (pn, j) {
+      var ex = pn.sd * 3.4 * ce, ey = PYb + pn.sd * 3.4 * se, sw = 0.04 * Math.sin(t * 2.1 + j); pn.g.position.set(ex + sw, ey - 2.7, PZb); pn.g.rotation.z = sw * 0.3;
+      [0, 1, 2].forEach(function (k) { var a = k / 3 * Math.PI * 2 + Math.PI / 2, rim = new THREE.Vector3(ex + sw + Math.cos(a) * 1.05, ey - 2.7 + 0.16, PZb + Math.sin(a) * 1.05), top2 = new THREE.Vector3(ex, ey, PZb), d = rim.clone().sub(top2), L = d.length(), c = pn.ch[k]; c.position.copy(top2).add(rim).multiplyScalar(0.5); c.scale.set(1, L, 1); c.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize()); });
+      pn.toks.forEach(function (tk) { var u = Math.min(1, (t - tk.t0) / 0.35), b = u < 1 ? (1 - u * u) * 3.2 : 0.06 * Math.abs(Math.sin((t - tk.t0 - 0.35) * 14)) * Math.max(0, 1 - (t - tk.t0 - 0.35) * 3); tk.s.position.set(tk.x, tk.y + b, tk.z); var wn = K.balWin, dim = K.balEnd >= 0 && wn >= 0 && wn !== j ? 1 - 0.5 * kb3Sm(0, 0.5, t - K.balEnd) : 1; tk.s.material.color.setScalar(dim); });
+      K.spots[j].tx = pn.g.position.x; });
+    var be = K.balEnd >= 0 ? kb3Sm(0, 1.2, t - K.balEnd) : 0, wx3 = K.balWin >= 0 ? K.pans[K.balWin].g.position.x : 0;
+    K.cam.position.set(0.0 + 0.25 * wx3 * be, 4.6 - 0.3 * be, 16.4 - 1.4 * Math.min(1, t / 4) - 1.2 * be); K.cam.lookAt(0.3 * wx3 * be, 3.9 - 0.2 * be, 0.8); K.cam.fov = 36; K.cam.updateProjectionMatrix();
+  }
+  // Tidsmaskinen: kamera i tunnelen, farta øker og bremser brått når året låses
+  if (K.mode === 'time' && K.tun) {
+    var TU = K.tun, lk2 = K.koHit >= 0 ? t - K.koHit : -1, sp2 = lk2 >= 0 ? 34 * Math.exp(-4 * lk2) : 8 + 26 * kb3Sm(0, 0.8, t); TU.off += sp2 * dt;
+    TU.rings.forEach(function (r, i) { var z = ((r.userData.z + TU.off) % 74.8 + 74.8) % 74.8 - 74.8 + 6; r.position.set(0.35 * Math.sin(z * 0.08 + t), 0.35 * Math.cos(z * 0.07 + t * 0.8), z); r.rotation.z = z * 0.05; r.material.opacity = Math.min(1, (z + 74) / 30) * (z > 2 ? Math.max(0, (6 - z) / 4) : 1) * 0.9; });
+    var m4 = new THREE.Matrix4(), sl = 1 + Math.min(3, sp2 / 10); TU.sd.forEach(function (d, i) { var z = ((d.z + TU.off * 1.3) % 75 + 75) % 75 - 75 + 6; m4.makeScale(1, 1, sl); m4.setPosition(d.x, d.y, z); TU.st.setMatrixAt(i, m4); }); TU.st.instanceMatrix.needsUpdate = true;
+    var am4 = lk2 >= 0 ? 0.12 * Math.exp(-6 * lk2) : 0.03 * Math.min(1, sp2 / 20);
+    K.cam.position.set(am4 * Math.sin(t * 61), am4 * Math.cos(t * 53), 6); K.cam.lookAt(0, 0, -20); K.cam.rotation.z = 0.15 * Math.sin(t * 0.7); K.cam.fov = 70 + 18 * Math.min(1, sp2 / 34); K.cam.updateProjectionMatrix();
+    TU.core.material.opacity = lk2 >= 0 ? 0.6 + 0.4 * Math.exp(-3 * lk2) : 0.8;
+  }
+  // Siste runde: LED-veggen blinker, lyskjeglene sveiper, pyro og gnistregn på slaget
+  if (K.mode === 'fin' && K.fin) {
+    var F = K.fin, fh = K.koHit >= 0 ? t - K.koHit : -1;
+    var fr = Math.floor(t * 12); if (fr !== F.lastLed) { F.lastLed = fr; var lx = F.ledC.getContext('2d'); lx.fillStyle = '#060204'; lx.fillRect(0, 0, 256, 96); for (var yy = 0; yy < 24; yy++) { for (var xx = 0; xx < 64; xx++) { var v = 0.5 + 0.5 * Math.sin(xx * 0.35 + t * 5 + Math.sin(yy * 0.4 + t * 2) * 2), fl = fh >= 0 ? Math.max(0, 1 - fh * 1.5) : 0, br3 = Math.max(0.12, v * (fh >= 0 ? 0.9 : 0.45) + fl); lx.fillStyle = 'rgba(255,' + Math.round(60 + 150 * v) + ',' + Math.round(30 * v) + ',' + br3.toFixed(2) + ')'; lx.fillRect(xx * 4 + 1, yy * 4 + 1, 2.6, 2.6); } } F.ledT.needsUpdate = true; }
+    F.beams.forEach(function (b, i) { var sw = Math.sin(t * (fh >= 0 ? 2.4 : 1.1) + i * 1.3); b.rotation.set(0.25 + 0.15 * Math.cos(t * 0.9 + i), 0, sw * 0.55); b.material.opacity = (fh >= 0 ? 0.42 : 0.22) * (0.7 + 0.3 * Math.sin(t * 9 + i)); });
+    var pa2 = F.pts.geometry.attributes.position.array;
+    F.pd.forEach(function (d, k) { if (fh >= 0 && d.t0 < K.koHit - 0.01 && fh < 1.4 && Math.random() < dt * 4) { d.t0 = t; d.vx = (Math.random() - 0.5) * 1.4 + d.s * -0.4; d.vy = 9 + Math.random() * 6; d.vz = (Math.random() - 0.5) * 1.4; } var a2 = t - d.t0; if (a2 < 2.2) { pa2[k * 3] = d.s * 6.5 + d.vx * a2; pa2[k * 3 + 1] = 0.5 + d.vy * a2 - 6 * a2 * a2; pa2[k * 3 + 2] = 1.5 + d.vz * a2; } else { pa2[k * 3 + 1] = -50; } });
+    F.pts.geometry.attributes.position.needsUpdate = true; F.PL.forEach(function (L) { L.intensity = fh >= 0 ? 60 * Math.max(0.15, Math.exp(-1.5 * fh)) * (0.8 + 0.2 * Math.random()) : 0; });
+    var am5 = fh >= 0 ? 0.25 * Math.exp(-4 * fh) : 0, pb = fh >= 0 ? kb3Sm(0, 0.6, fh) : 0;
+    K.cam.position.set(am5 * Math.sin(t * 77), 2.2 + am5 * Math.cos(t * 69) + 0.5 * pb, 17 - 2.5 * Math.min(1, t / 1.3) + 2.0 * pb); K.cam.lookAt(0, 4.2, 0); K.cam.fov = 40; K.cam.updateProjectionMatrix();
+  }
   // kronen sitter på et hode, eller flyr i en bue til det neste
   if (K.crown.visible && K.figs[K.crownFrom]) {
     var hy = function (f) { return f.s.position.y + f.s.scale.y * 0.86; };
@@ -13854,7 +14004,7 @@ function kw3Start(w) {
   (function loop() { if (!K.live) { return; } var now = performance.now(), dt = Math.min(0.05, (now - last) / 1000); last = now; kw3Frame((now - K.t0) / 1000, dt); requestAnimationFrame(loop); })();
 }
 function kw3Stop() { if (KW3) { KW3.live = false; if (KW3.cv.parentNode) { KW3.cv.remove(); } } }
-window.kw3Warm = kw3Warm; window.kw3Ko = kw3Ko; window.kw3Orb = kw3Orb; window.kw3Get = function () { return KW3; }; window.kw3Frame = kw3Frame;
+window.kw3Warm = kw3Warm; window.kw3Ko = kw3Ko; window.kw3Scale = kw3Scale; window.kw3ScaleAdd = kw3ScaleAdd; window.kw3ScaleEnd = kw3ScaleEnd; window.kw3PanPos = kw3PanPos; window.kw3Avis = kw3Avis; window.kw3AvisStamp = kw3AvisStamp; window.kw3Orb = kw3Orb; window.kw3Get = function () { return KW3; }; window.kw3Frame = kw3Frame;
 
 function wipe(label, sub, icon) { return cineWrap(wipe0(label, sub, icon)); }
 function wipe0(label, sub, icon) { var nwp = newWipe(label, sub, icon); if (nwp) { return nwp; } if (vcRandomOk(label)) { return vibeCheck({ random: true }).then(function () { return wipe(label, sub, icon); }); } if (label && icon !== false && !H.konWiped && H.phase !== 'lobby' && Math.random() < 0.16 && !/^(Duell!|Pallen|Poengtavla)$/.test(label)) { H.konWiped = 1; later(60000, function () { H.konWiped = 0; }); return konWipe(label, sub); }  if (label && H.game === 'dilem' && /^(Dilemma \d|Siste dilemma)/.test(label)) { return dmWipe(label, sub); } if (label && H.game === 'tid' && /^Kort \d/.test(label)) { return calWipe(label, sub); } if (label && H.game === 'bloff' && /^Kule \d/.test(label)) { return ballWipe(label, sub); } if (label && H.game === 'auk' && /^Skatt nr/.test(label)) { return aukWipe(label, sub); } if (label && H.game === 'hvem' && /^Spørsmål \d/.test(label)) { return spotWipe(label, sub); } if (label === 'Duell!') { return vsWipe(label, sub); } if (label && H.game === 'staf' && /^Stafett \d/.test(label)) { return batonWipe(label, sub); } if (label && H.game === 'skrev' && /^Runde \d/.test(label)) { return envWipe(label, sub); } if (label && H.game === 'quiz' && /^Spørsmål \d/.test(label)) { return flipWipe(label, sub); } if (label && H.game === 'spion' && /^Runde \d/.test(label)) { return spyWipe(label, sub); } if (label && H.game === 'est' && /^(Tall \d|Siste tall)/.test(label)) { return gaugeWipe(label.replace('!', ''), sub); } if (label && kinoOk() && (/^Siste kule/.test(label) || sub === 'Siste spørsmål')) { return kinoFinale(label, sub); } if (label && (/^Siste kule/.test(label) || sub === 'Siste spørsmål')) { return curtain(label.replace('!', ''), sub).then(function () { later(300, curtainOpen); return wait(500); }); } if (label && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) { return slashWipe(label, sub); } var w = $('wipe'); w.querySelector('b').textContent = label || ''; w.querySelector('small').textContent = sub || ''; w.querySelector('.wic').innerHTML = label && icon !== false ? (GICON[H.game] || '') : ''; w.classList.remove('go', 'lab'); void w.offsetWidth; w.classList.add('go'); if (label) { w.classList.add('lab'); } SFX.play('whoosh'); if (label) { setTimeout(function () { SFX.play('sting'); }, T(300)); } return wait(label ? 1150 : 470); }
@@ -16901,6 +17051,21 @@ html.lett .kqtm .kqtmarc{filter:none}
 .kqsa.k3 .kqsaL,.kqsa.k3 .kqsaR{background:none;clip-path:none}
 .kqsa.k3 .kqsafloor,.kqsa.k3 .kqsacone,.kqsa.k3 .kqsashad,.kqsa.k3 .kqsapt,.kqsa.k3 .kqsaspot,.kqsa.k3 .kqsafig,.kqsa.k3 .kqsaorb,.kqsa.k3 .kqsatrail,.kqsa.k3 .kqsaslash{display:none}
 .kqsa.k3 .kqsabig{top:150px}
+/* Forsiden i ekte 3D: pulten og avisa er WebGL, 2D-avisa og rekvisittene skjules */
+.kqav .kqw3cv{position:absolute;left:0;top:0;width:100%;height:100%;display:block;z-index:0}
+.kqav.k3 .kqavdesk,.kqav.k3 .kqavlamp,.kqav.k3 .kqavrays,.kqav.k3 .kqavglow,.kqav.k3 .kqavmug,.kqav.k3 .kqavpen,.kqav.k3 .kqavold,.kqav.k3 .kqavcam{display:none}
+/* Vekta i ekte 3D: messingvekta er WebGL, 2D beholder overskrift, tall og svaralternativ som følger skålene */
+.kqsc .kqw3cv{position:absolute;left:0;top:0;width:100%;height:100%;display:block;z-index:0}
+.kqsc.k3 .kqscwall,.kqsc.k3 .kqscfloor,.kqsc.k3 .kqsccone,.kqsc.k3 .kqscglow,.kqsc.k3 .kqscshad,.kqsc.k3 .kqscpost,.kqsc.k3 .kqscbase,.kqsc.k3 .kqscbeam,.kqsc.k3 .kqscch,.kqsc.k3 .kqscbowl{display:none}
+.kqsc.k3 .kqscnum{top:190px;color:#FFE7A8;text-shadow:0 3px 0 rgba(0,0,0,.6),0 0 16px rgba(0,0,0,.8)}
+.kqsc.k3 .kqsclab{top:250px}
+/* Tidsmaskinen i ekte 3D: tunnelen er WebGL, tallrullene og konsollen ligger oppå */
+.kqtm .kqw3cv{position:absolute;left:0;top:0;width:100%;height:100%;display:block;z-index:0}
+.kqtm.k3 .kqtmtun{display:none}
+/* Siste runde i ekte 3D: scene, LED-vegg, lyskjegler og pyro i WebGL; teksten og glørne ligger oppå */
+.kqf .kqw3cv{position:absolute;left:0;top:0;width:100%;height:100%;display:block;z-index:0}
+.kqf.k3 .kqfled,.kqf.k3 .kqfstage,.kqf.k3 .kqfspk,.kqf.k3 .kqfmh,.kqf.k3 .kqbulbs,.kqf.k3 .kqpyro{display:none}
+.kqf.k3 .kqflames{opacity:.55}
 </style>
 <script id="kinoMob">
 // Mobilreaksjoner (kino_patch.py): egen global funksjon så telefonene kan bruke den uansett hvordan hovedskriptet kjører
