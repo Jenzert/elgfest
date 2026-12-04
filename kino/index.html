@@ -14261,7 +14261,7 @@ function kw3Fx(K) {
 }
 function kw3FxFrame(t, dt) {
   var K = KW3; if (!K || !K.fx) { return; } var F = K.fx;
-  if (F.pend) { F.pend = 0; var m = K.mode, P = null; if (m === 'ko' && K.figs[1]) { P = K.figs[1].s.position.clone(); P.x -= 0.5; P.y += 1.7; } else if (m === 'sab' && K.figs[1]) { P = K.figs[1].s.position.clone(); P.x -= 0.3; P.y += 1.5; } else if (m === 'slot' && K.slot) { P = new THREE.Vector3(0, 3.35, K.slot.Z + 1.4); } else if (m === 'trl') { P = K.trlId === 'bloff' ? new THREE.Vector3(0, 4.1, 2.9) : K.trlId === 'auk' ? new THREE.Vector3(3.4, 2.7, 0.9) : K.trlId === 'quiz' ? new THREE.Vector3(0, 2.9, 1.2) : K.trlId === 'tid' ? new THREE.Vector3(0, 3.7, 0.6) : K.trlId === 'est' ? new THREE.Vector3(1.6, 4.8, 0.6) : K.trlId === 'refleks' ? new THREE.Vector3(0, 2.6, 0.8) : K.trlId === 'spion' ? new THREE.Vector3(0.2, 2.3, 0.6) : new THREE.Vector3(0, 3.7, 0.9); } else if (m === 'gavel' && K.gvL) { P = new THREE.Vector3(); K.gvL.getWorldPosition(P); P.y -= 0.65; }
+  if (F.pend) { F.pend = 0; var m = K.mode, P = null; if (m === 'ko' && K.figs[1]) { P = K.figs[1].s.position.clone(); P.x -= 0.5; P.y += 1.7; } else if (m === 'sab' && K.figs[1]) { P = K.figs[1].s.position.clone(); P.x -= 0.3; P.y += 1.5; } else if (m === 'slot' && K.slot) { P = new THREE.Vector3(0, 3.35, K.slot.Z + 1.4); } else if (m === 'trl') { P = K.trlId === 'bloff' ? new THREE.Vector3(0, 4.1, 2.9) : K.trlId === 'auk' ? new THREE.Vector3(3.4, 2.7, 0.9) : K.trlId === 'quiz' ? new THREE.Vector3(0, 2.9, 1.2) : K.trlId === 'tid' ? new THREE.Vector3(0, 3.7, 0.6) : K.trlId === 'est' ? new THREE.Vector3(1.6, 4.8, 0.6) : K.trlId === 'refleks' ? new THREE.Vector3(0, 2.6, 0.8) : K.trlId === 'spion' ? new THREE.Vector3(0.2, 2.3, 0.6) : K.trlId === 'slag' ? new THREE.Vector3(0, 2.1, 1.1) : new THREE.Vector3(0, 3.7, 0.9); } else if (m === 'gavel' && K.gvL) { P = new THREE.Vector3(); K.gvL.getWorldPosition(P); P.y -= 0.65; }
     if (P) { F.pos.copy(P); F.t0 = t; var pa = F.sp.geometry.attributes.position.array; for (var k = 0; k < pa.length; k += 3) { pa[k] = P.x; pa[k + 1] = P.y; pa[k + 2] = P.z; } } }
   var u = t - F.t0; F.g.visible = u >= 0 && u < 1.1; if (!F.g.visible) { return; }
   var q = K.cam.quaternion, fl = Math.exp(-5 * u), hot = K.mode === 'slot' ? 0xffd890 : K.mode === 'sab' ? 0xff9a7a : K.mode === 'gavel' ? 0xffe0a0 : 0xbfe0ff;
@@ -14862,6 +14862,33 @@ var KW3_TRL = {
       if (!A.hit && u >= 0) { A.hit = 1; if (!K.fx) { kw3Fx(K); } K.fx.pend = 1; }
       A.ll.intensity = 10 + 1.5 * Math.sin(t * 13) * Math.sin(t * 7);
       var e2 = kb3Sm(0, 2.2, t), am = u >= 0 ? 0.12 * Math.exp(-u * 6) : 0; K.cam.position.set(-3.2 + 3.0 * e2 + am * Math.sin(t * 90), 8.2 - 1.2 * e2 + am, 6.5 - 0.5 * e2); K.cam.lookAt(-0.2, 2.1, 0.3); K.cam.fov = 44; K.cam.updateProjectionMatrix();
+    }
+  },
+  slag: {
+    b: function (K, g, font) {
+      var A = { g: new THREE.Group() };
+      var steel = new THREE.MeshStandardMaterial({ color: 0x8a8f9a, metalness: 0.9, roughness: 0.35, envMapIntensity: 1.4 }), dark = new THREE.MeshStandardMaterial({ color: 0x2a2c33, metalness: 0.6, roughness: 0.45 }), yel = new THREE.MeshStandardMaterial({ color: 0xf2b01e, roughness: 0.5 });
+      var bT = kb3Tex(256, 64, function (x, w, hh) { x.fillStyle = '#1b1c20'; x.fillRect(0, 0, w, hh); x.fillStyle = '#2c2e34'; for (var i = 0; i < w; i += 32) { x.fillRect(i, 0, 14, hh); } }); bT.wrapS = THREE.RepeatWrapping; bT.repeat.set(8, 1); A.bT = bT;
+      var belt = new THREE.Mesh(new THREE.BoxGeometry(22, 0.3, 2.6), [dark, dark, new THREE.MeshStandardMaterial({ map: bT, roughness: 0.8 }), dark, dark, dark]); belt.position.set(0, 1.6, 0); A.g.add(belt); for (var r = -10; r <= 10; r += 2.5) { var rl = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.3, 2.7, 16), steel); rl.rotation.x = Math.PI / 2; rl.position.set(r, 1.3, 0); A.g.add(rl); var lg = new THREE.Mesh(new THREE.BoxGeometry(0.2, 1.3, 0.2), dark); lg.position.set(r, 0.65, 1.2); A.g.add(lg); }
+      var ss = new THREE.Shape(); ss.moveTo(-0.55, -0.8); ss.lineTo(0.55, -0.8); ss.lineTo(0.55, 0.3); ss.lineTo(0.9, 0.1); ss.lineTo(1.15, 0.5); ss.lineTo(0.6, 0.85); ss.quadraticCurveTo(0, 0.6, -0.6, 0.85); ss.lineTo(-1.15, 0.5); ss.lineTo(-0.9, 0.1); ss.lineTo(-0.55, 0.3); ss.lineTo(-0.55, -0.8); var sg = new THREE.ExtrudeGeometry(ss, { depth: 0.06, bevelEnabled: true, bevelThickness: 0.03, bevelSize: 0.03, bevelSegments: 2 });
+      var cols = [0x3dd9c1, 0xff8fa3, 0xffd166, 0x9b6bff, 0x7cc8ff, 0xff7a3d, 0x9be07a]; A.sh = []; for (var i = 0; i < 7; i++) { var m = new THREE.Mesh(sg, new THREE.MeshStandardMaterial({ color: cols[i], roughness: 0.85 })); m.rotation.x = -Math.PI / 2; m.scale.setScalar(1.05); A.g.add(m); A.sh.push(m); }
+      A.print = kw3TxtPlane('ELG 4 EVER', 1.5, 0.54, '#1b1433', font, 78); A.print.rotation.x = -Math.PI / 2; A.g.add(A.print);
+      A.press = new THREE.Group(); var head = new THREE.Mesh(new THREE.BoxGeometry(2.2, 0.6, 2.0), yel); A.press.add(head); var plate = new THREE.Mesh(new THREE.BoxGeometry(1.9, 0.12, 1.7), steel); plate.position.y = -0.36; A.press.add(plate); var rod = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.28, 4, 16), steel); rod.position.y = 2.3; A.press.add(rod); A.g.add(A.press);
+      var frameL = new THREE.Mesh(new THREE.BoxGeometry(0.5, 7, 0.5), yel); frameL.position.set(-1.7, 4.4, -1.2); A.g.add(frameL); var frameR = frameL.clone(); frameR.position.x = 1.7; A.g.add(frameR); var top = new THREE.Mesh(new THREE.BoxGeometry(4, 0.8, 0.9), yel); top.position.set(0, 7.6, -1.2); A.g.add(top); var stripe = kb3Tex(128, 32, function (x, w, hh) { for (var i = -2; i < 10; i++) { x.fillStyle = i % 2 ? '#111' : '#f2b01e'; x.beginPath(); x.moveTo(i * 16, hh); x.lineTo(i * 16 + 16, hh); x.lineTo(i * 16 + 32, 0); x.lineTo(i * 16 + 16, 0); x.fill(); } }); var hz = new THREE.Mesh(new THREE.PlaneGeometry(4, 0.8), new THREE.MeshStandardMaterial({ map: stripe })); hz.position.set(0, 7.6, -0.74); A.g.add(hz);
+      function gear(r, n) { var gs = new THREE.Shape(); for (var k = 0; k < n * 2; k++) { var a0 = k / (n * 2) * 6.283, a1 = (k + 1) / (n * 2) * 6.283, rr = k % 2 ? r : r * 1.18; gs.lineTo(Math.cos(a0) * rr, Math.sin(a0) * rr); gs.lineTo(Math.cos(a1) * rr, Math.sin(a1) * rr); } var ho = new THREE.Path(); ho.absarc(0, 0, r * 0.3, 0, 6.283, true); gs.holes.push(ho); return new THREE.Mesh(new THREE.ExtrudeGeometry(gs, { depth: 0.3, bevelEnabled: false }), steel); }
+      A.gears = [[-5.5, 6, 1.8, 14, 1], [-2.6, 7.4, 1.1, 9, -1.6], [5.8, 5.2, 2.2, 16, -0.8], [3.6, 7.6, 0.9, 8, 2]].map(function (q) { var m = gear(q[2], q[3]); m.position.set(q[0], q[1], -3.2); A.g.add(m); return { m: m, v: q[4] }; });
+      var wall = new THREE.Mesh(new THREE.PlaneGeometry(40, 16), new THREE.MeshStandardMaterial({ color: 0x1d1f26, roughness: 0.9 })); wall.position.set(0, 6, -3.6); A.g.add(wall);
+      A.kl = new THREE.SpotLight(0xfff2dc, 4, 30, 0.55, 0.5, 1.2); A.kl.position.set(2, 10, 6); A.kl.target.position.set(0, 1.8, 0); A.g.add(A.kl); A.g.add(A.kl.target); var gl = new THREE.PointLight(0xff9040, 9, 14, 1.6); gl.position.set(0, 6, -1.5); A.g.add(gl);
+      return A; },
+    f: function (K, A, t, dt) {
+      K.figs.forEach(function (f) { f.s.visible = f.sh.visible = false; });
+      function step(tt) { var p = 0; [0.3, 0.9].forEach(function (c) { p += kb3Sm(c - 0.25, c, tt); }); return p; } var pos = step(t) * 3.0 - 6.0 + 0.0; A.bT.offset.x = -pos / 2.75;
+      A.sh.forEach(function (m, i) { m.position.set(pos - 9 + i * 3.0 + 3.0 * 3 - 3.0 * 3, 1.82, 0); }); var cen = null; A.sh.forEach(function (m) { if (Math.abs(m.position.x) < 0.5) { cen = m; } });
+      var hitT = 1.35, u = t - hitT, dn = u < -0.2 ? 0 : u < 0 ? Math.pow((u + 0.2) / 0.2, 2) : u < 0.12 ? 1 : Math.max(0, 1 - (u - 0.12) / 0.35); A.press.position.set(0, 5.3 - 3.0 * dn, 0); A.press.scale.y = 1 + (u >= 0 && u < 0.08 ? -0.08 : 0);
+      A.print.visible = u >= 0 && !!cen; if (cen) { A.print.position.set(cen.position.x, 2.02, 0.18); }
+      if (!A.hit && u >= 0) { A.hit = 1; if (!K.fx) { kw3Fx(K); } K.fx.pend = 1; }
+      A.gears.forEach(function (gq) { gq.m.rotation.z = t * gq.v * (1 + (u > 0 && u < 0.3 ? 2 : 0)); });
+      var e2 = kb3Sm(0, 2.2, t), am = u >= 0 ? 0.16 * Math.exp(-u * 6) : 0; K.cam.position.set(4.5 - 4.0 * e2 + am * Math.sin(t * 90), 5.4 + 0.9 * e2 + am, 9.5 - 2.6 * e2); K.cam.lookAt(0, 2.5, 0); K.cam.fov = 46; K.cam.updateProjectionMatrix();
     }
   }
 };
