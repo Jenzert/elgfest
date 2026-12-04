@@ -7771,7 +7771,7 @@ if (ps.ph === 'lobby' && S.lastPh) { S.sent = {}; S.voted = {}; S.badN = {}; S.p
 else if (ps.ph !== 'draw' && S.pres.dr) { S.pres.dr = 0; send({}); }
 S.lastPh = ps.ph;
 }
-render();
+render(); try { if (window.kqPhoneCue) { window.kqPhoneCue(root, ps, S.key); } } catch (e) {}
 },
 fail: function (msg) { S.err = msg; render(true); },
 img: function (m) { if (!m || typeof m.id !== 'string' || typeof m.p !== 'string' || !(m.n >= 1 && m.n <= 4) || !(m.i >= 0 && m.i < m.n)) { return; } var im = S.img[m.id] || (S.img[m.id] = { parts: [], got: 0, n: m.n }); if (im.parts[m.i] == null) { im.parts[m.i] = m.p; im.got++; sfPaint(); } },
@@ -8096,7 +8096,7 @@ if (D && H.phase === 'draw') { ps.dw = {}; D.items.forEach(function (it) { ps.dw
 if (D && D.cur && H.phase === 'lie') { ps.dl = { id: D.cur.id, a: D.cur.k, bad: D.badN, q: D.cur.q }; }
 if (D && D.sq && H.phase === 'slog') { ps.sq = D.sq; }
 if (H.sm && H.phase === 'svote') { ps.sv = { id: H.sm.id, a: H.sm.a.t, b: H.sm.b.t }; }
-if (H.awd && H.phase === 'end') { ps.aw = H.awd; }
+if (H.awd && H.phase === 'end') { ps.aw = H.awd; } if (H.kqc) { ps.kc = { id: H.kqc.id, t: H.kqc.t, k: H.kqc.k, k2: H.kqc.k2, n: H.kqc.n, ag: Date.now() - H.kqc.at }; }
 if (H.game === 'dilem' && H.dm && (H.phase === 'dpick' || H.phase === 'dguess')) { ps.dm = { id: H.dm.id, st: H.dm.st, a: H.dm.q[0], b: H.dm.q[1] }; }
 if (H.game === 'refleks' && H.rf && H.phase === 'rplay') { ps.rf = { id: H.rf.id, go: H.rf.go ? 1 : 0 }; }
 if (H.game === 'skrev' && H.hs) { if (H.phase === 'hwrite') { ps.hw = { id: H.hs.id, q: H.hs.q }; } if (H.phase === 'hguess' && H.hs.cur) { ps.hg = { id: H.hs.cur.id, rid: H.hs.id, x: H.hs.cur.x, q: H.hs.q }; } }
@@ -12851,7 +12851,7 @@ async function kinoSlots() {
   later(150, function () { lev.classList.add('pull'); try { SFX.play('clunk'); } catch (e) {} });
   later(350, function () { strips.forEach(function (s) { s.classList.add('spin'); }); }); later(800, function () { lev.classList.remove('pull'); });
   strips.forEach(function (s, n) { later(1100 + n * 380, function () { if (!w.isConnected) { return; } s.classList.remove('spin'); s.classList.add('stop'); s.parentNode.classList.add('won'); try { SFX.play('thud'); SFX.play('tick'); } catch (e) {} }); });
-  later(2050, function () { if (!w.isConnected) { return; } w.classList.add('tit'); try { SFX.play('coin'); SFX.play('ding'); SFX.play('sting'); } catch (e) {} if (typeof twHit === 'function') { twHit(w, 640, 330, ['#FFD166', '#FF8FA3', '#F6F1E7']); } shake(w, 9); });
+  later(2050, function () { if (!w.isConnected) { return; } w.classList.add('tit'); kqCue('jackpot'); try { SFX.play('coin'); SFX.play('ding'); SFX.play('sting'); } catch (e) {} if (typeof twHit === 'function') { twHit(w, 640, 330, ['#FFD166', '#FF8FA3', '#F6F1E7']); } shake(w, 9); });
   try { await wait(3700); w.classList.add('out'); await wait(380); } finally { setTimeout(function () { if (w.parentNode) { w.remove(); } }, 600); }
 }
 window.kinoSlots = kinoSlots;
@@ -12991,7 +12991,7 @@ async function kinoSpy(sp, caught) {
   var order = figs.slice(), k = 0;
   [500, 760, 1000, 1220, 1420].forEach(function (t, n) { later(t, function () { if (!w.isConnected) { return; } var c = n === 4 ? tgt : order[(figs.indexOf(tgt) + 2 + n * 3) % figs.length]; spot.style.transform = 'translateX(' + (row.offsetLeft + c.offsetLeft + c.offsetWidth / 2 - 640) + 'px)'; if (W3) { kw3Aim(figs.indexOf(c)); } spot.classList.add('on'); try { SFX.play('tick', n % 2); } catch (e) {} }); });
   later(1750, function () { if (!w.isConnected) { return; } w.classList.add('hit'); tgt.classList.add('me'); if (W3) { kw3Won(); } figs.forEach(function (c) { if (c !== tgt) { c.classList.add('dim'); } }); try { SFX.play('bang'); SFX.play('sting'); } catch (e) {} var q = W3 ? kw3Pos(figs.indexOf(tgt)) : stagePos(tgt); if (W3 && q) { q.w = 0; q.h = 0; } if (q && typeof twHit === 'function') { twHit(w, q.x + q.w / 2, q.y + q.h / 2, ['#9BE15D', '#F6F1E7', sp.c || '#FFD166']); } });
-  later(2350, function () { if (!w.isConnected) { return; } w.classList.add('kqstp'); try { SFX.play('stamp'); SFX.play(caught ? 'gavel' : 'whistle'); } catch (e) {} if (!caught) { tgt.classList.add('run'); if (W3) { kw3Run(); } } });
+  later(2350, function () { if (!w.isConnected) { return; } w.classList.add('kqstp'); kqCue(caught ? 'avslort' : 'unna', sp.k); try { SFX.play('stamp'); SFX.play(caught ? 'gavel' : 'whistle'); } catch (e) {} if (!caught) { tgt.classList.add('run'); if (W3) { kw3Run(); } } });
   try { await wait(3800); w.classList.add('out'); await wait(380); } finally { setTimeout(function () { if (w.parentNode) { w.remove(); } if (W3) { kw3Stop(); } }, 600); }
 }
 window.kinoSpy = kinoSpy;
@@ -13128,7 +13128,7 @@ window.kinoLie = kinoLie;
 
 // ---- Skogsrådet: «FELT» – bildet mister fargene, kameraet kryper inn, stor tekst (Elgfest sin egen variant av et dødsbilde) ----
 function kqFeltWrap(x, p) {
-  var w = kqWrap('kqfelt', 'kqfe');
+  var w = kqWrap('kqfelt', 'kqfe'); kqCue('felt', p && p.k);
   kqE(w, 'kqfesat'); kqE(w, 'kqfedark'); kqE(w, 'kqfeflash'); kqE(w, 'kqfegrain');
   var band = kqE(w, 'kqfeband'); kqE(band, 'kqfebig', 'FELT'); kqE(band, 'kqfesub', (p && p.n ? p.n : 'Noen') + ' er ute av Skogsrådet');
   void w.offsetWidth; w.classList.add('go');
@@ -13340,11 +13340,23 @@ async function kinoKO(wp, lp) {
   kqE(w, 'kqvig'); kqE(w, 'kqbar t'); kqE(w, 'kqbar b');
   void w.offsetWidth; w.classList.add('go'); try { SFX.play('whoosh'); SFX.play('drum', 0.6); } catch (e) {}
   later(700, function () { if (w.isConnected) { w.classList.add('dash'); try { SFX.play('whoosh'); } catch (e) {} } });
-  later(1050, function () { if (!w.isConnected) { return; } w.classList.add('hit'); try { figMood(lf, 'sad'); } catch (e) {} try { SFX.play('bang'); SFX.play('thud'); SFX.play('boing'); } catch (e) {} shake(w, 22); });
+  later(1050, function () { if (!w.isConnected) { return; } w.classList.add('hit'); kqCue('ko', wp.k, lp.k); try { figMood(lf, 'sad'); } catch (e) {} try { SFX.play('bang'); SFX.play('thud'); SFX.play('boing'); } catch (e) {} shake(w, 22); });
   later(1350, function () { if (w.isConnected) { w.classList.add('txt'); try { figMood(wf, 'happy'); } catch (e) {} try { SFX.play('stamp'); SFX.play('fanfare'); } catch (e) {} } });
   try { await wait(3300); w.classList.add('out'); await wait(420); } finally { setTimeout(function () { if (w.parentNode) { w.remove(); } }, 600); }
 }
 window.kinoKO = kinoKO;
+
+// ---- Mobilreaksjoner: de største kino-øyeblikkene vises også på telefonene (JACKPOT, AVSLØRT, KNOCKOUT, FELT) ----
+function kqCue(t, k, k2) {
+  try {
+    if (!kinoOk() || !H) { return; }
+    var id = Date.now().toString(36) + Math.floor(Math.random() * 1e4).toString(36), p = k ? P(k) : null;
+    H.kqc = { id: id, t: t, k: k || '', k2: k2 || '', n: p ? p.n : '', at: Date.now() };
+    pushState();
+    setTimeout(function () { if (H.kqc && H.kqc.id === id) { H.kqc = null; pushState(); } }, 6000);
+  } catch (e) {}
+}
+window.kqCue = kqCue;
 
 // ---- Skogsrådet i 3D: bullet time med den ekte elgen, revolver, kula i sakte film rundt kamera ----
 var KB3 = null;
@@ -15495,7 +15507,7 @@ html.lett .kmr{animation:none}
 @keyframes kqlSnap{from{transform:scale(1.09) translateY(10px)}to{transform:scale(1.18) translateY(30px)}}
 .kql5 .kqltrack{left:-400px;right:-400px;top:430px;height:700px;transform-origin:50% 0;transform:rotateX(68deg);background:repeating-linear-gradient(90deg,transparent 0 196px,rgba(255,255,255,.18) 196px 204px),linear-gradient(180deg,#1b1e22,#0d0f11 60%);box-shadow:inset 0 40px 80px #000}
 .kql5 .kqlline{left:0;right:0;top:568px;height:22px;background:repeating-linear-gradient(90deg,#f4f1ea 0 22px,#111 22px 44px);transform:perspective(500px) rotateX(55deg);opacity:.85}
-.kql5 .kqlred{left:0;right:0;top:360px;bottom:-60px;background:radial-gradient(ellipse 60% 55% at 50% 0%,rgba(255,50,30,.32),transparent 70%);opacity:0;mix-blend-mode:screen}
+.kql5 .kqlred{left:0;right:0;top:330px;bottom:-60px;background:radial-gradient(ellipse 70% 70% at 50% 8%,rgba(255,50,30,.17),rgba(255,50,30,.06) 50%,transparent 85%);-webkit-mask:linear-gradient(180deg,transparent,#000 70px);mask:linear-gradient(180deg,transparent,#000 70px);opacity:0;mix-blend-mode:screen}
 .kql5.go .kqlred{animation:kqBulb .1s steps(1) var(--d) forwards}
 .kql5.lo .kqlred{animation:none;opacity:0;transition:opacity .15s}
 .kql5 .kqlcab{top:0;width:10px;height:120px;background:linear-gradient(90deg,#0c0e10,#3a4048,#0c0e10)}
@@ -15640,7 +15652,7 @@ html.lett .kmr{animation:none}
 .kqld.go .kqldflk{animation:kqldFlk .13s steps(2) infinite}
 @keyframes kqldFlk{0%{opacity:.06}50%{opacity:.16}100%{opacity:.02}}
 .kqld .kqldn{z-index:2}
-html.lett .kqld .kqldflk,html.lett .kqld .kqldspk{animation:none}
+html.lett .kqld .kqldflk{animation:none}
 /* ---- Runde 4: rulletekst i traileren, kraftigere bombe ---- */
 .kq .kqpre{text-shadow:0 2px 10px #000,0 0 4px #000}
 .kq .kqcred{left:0;right:0;bottom:92px;z-index:6;text-align:center;opacity:0;transform:translateY(14px);transition:opacity .5s ease .35s,transform .5s ease .35s}
@@ -15803,7 +15815,6 @@ html.lett .kqrw .kqrwspot{filter:none}
 .kqap .kqapcert{left:430px;top:420px;padding:8px 18px;border:6px solid #c8202f;border-radius:10px;font:900 44px/1 var(--display);letter-spacing:.06em;color:#c8202f;transform:rotate(-14deg) scale(2.4);opacity:0;z-index:4;mix-blend-mode:multiply}
 .kqap.tit .kqapcert{animation:kqapStamp .3s cubic-bezier(.5,0,.75,0) .35s forwards}
 @keyframes kqapStamp{to{opacity:.9;transform:rotate(-14deg) scale(1)}}
-html.lett .kqap .kqapdust{display:none}
 /* ---- Ny leder ---- */
 .kq.kqlc{background:radial-gradient(ellipse 60% 70% at 50% 55%,#2a1f45 0%,#0d0918 65%,#07060d 100%)}
 .kqlc .kqrray{left:940px;top:430px;width:1600px;height:110px;margin:-55px 0 0 -800px;background:linear-gradient(90deg,transparent,rgba(255,209,102,.12),transparent);opacity:0;transition:opacity .4s}
@@ -15877,10 +15888,9 @@ html.lett .kqap .kqapdust{display:none}
 .kqo .kqofr:nth-child(1) .kqospot{transition-delay:.15s}.kqo .kqofr:nth-child(2) .kqospot{transition-delay:.45s}.kqo .kqofr:nth-child(3) .kqospot{transition-delay:.75s}
 .kqo .kqospot:after{content:'';position:absolute;left:-60px;top:14px;width:240px;height:330px;background:linear-gradient(180deg,rgba(255,240,190,.32),transparent);clip-path:polygon(35% 0,65% 0,100% 100%,0 100%);opacity:0;transition:opacity .4s;transition-delay:inherit;mix-blend-mode:screen}
 .kqo.tit .kqospot:after{opacity:1}
-html.lett .kqo .kqohead{animation:none}
 /* lett modus (standard på TV): færre pynteanimasjoner som går i loop */
-html.lett .kql5 .kqlhaze,html.lett .kql5 .kqlspeed,html.lett .kq .kqdust,html.lett .kqld .kqldsp{display:none}
-html.lett .kqsl .kqslstrip.spin{filter:none}html.lett .kqsl .kqslrays{display:none}html.lett .kqa .kqabeam,html.lett .kqrw .kqrwb,html.lett .kqsl .kqslbulb{animation:none!important;opacity:.7}
+html.lett .kq .kqdust,html.lett .kqld .kqldsp{display:none}
+html.lett .kqsl .kqslstrip.spin{filter:none}html.lett .kqa .kqabeam,html.lett .kqrw .kqrwb,html.lett .kqsl .kqslbulb{animation:none!important;opacity:.7}
 /* ---- Rulletekst ---- */
 .kq.kqcr{background:#07060d}
 .kqcr .kqcrstar{width:3px;height:3px;border-radius:50%;background:#F6F1E7;opacity:.2}
@@ -16020,7 +16030,6 @@ html.lett .srx.freeze .srxbg,html.lett .srx.freeze .srxhero{filter:none!importan
 @keyframes kqmeLas{0%{opacity:1;transform:scaleX(0)}70%{opacity:1;transform:scaleX(1)}100%{opacity:.25;transform:scaleX(1)}}
 .kqme .kqmetape{background:repeating-linear-gradient(90deg,#FFD166 0 18px,#f2c24e 18px 20px);box-shadow:0 4px 10px rgba(0,0,0,.45),inset 0 2px 0 rgba(255,255,255,.4)}
 .kqme .kqmelane.best .kqmetape{background:repeating-linear-gradient(90deg,#7CFFB0 0 18px,#5fe59a 18px 20px);box-shadow:0 0 18px rgba(124,255,176,.6)}
-html.lett .kqme .kqmecam{transition:none}html.lett .kqme .kqmecam.push{transform:none}
 
 /* Elgreflekser: Fotofinish */
 .kq.kqph{background:linear-gradient(180deg,#0b1f18 0%,#07140f 100%)}
@@ -16117,7 +16126,7 @@ html.lett .kqph .kqphtrail{filter:none}
 .kqli.kqlilie .kqliwash{animation:kqliWash .45s ease-out}
 @keyframes kqliWash{0%{opacity:1}100%{opacity:0}}
 .kqli.kqlitru .kqlisiren{background:radial-gradient(circle at 40% 35%,#b8ffe9,#1f9e85 70%);opacity:1;box-shadow:0 0 0 4px #2a1d12,0 0 40px 14px rgba(61,217,193,.6);transition:all .3s}
-html.lett .kqli .kqlilamp{animation:none}html.lett .kqli .kqlicone{mix-blend-mode:normal;opacity:.5}
+html.lett .kqli .kqlicone{mix-blend-mode:normal;opacity:.5}
 
 /* Skogsrådet i 3D: bullet time */
 .kq.kqb3{background:#04060b;opacity:0;transition:opacity .12s}
@@ -16146,7 +16155,6 @@ html.lett .kqli .kqlilamp{animation:none}html.lett .kqli .kqlicone{mix-blend-mod
 .kqsp.kqstp .kqspfog{opacity:1;transform:none;transition:opacity .5s,transform 1.2s ease-out}
 .kqsp .kqspsnap{inset:0;background:#fff;opacity:0;z-index:7;pointer-events:none}
 .kqsp.hit .kqspsnap{animation:kqFlashS .3s ease-out}
-html.lett .kqsp .kqsppr,html.lett .kqsp .kqsppb{animation:none;opacity:.5}
 .kqlc.k3 .kqlcf,.kqlc.k3 .kqlccrown,.kqlc.k3 .kqlcarrow,.kqlc.k3 .kqrray{display:none}
 .kqlc .kqw3cv{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
 
@@ -16477,7 +16485,7 @@ html.lett .kqt .kqtgrain{display:none}
 .kqko.txt .kqkosub{animation:kqPre .4s ease-out .4s forwards}
 @media (prefers-reduced-motion:reduce){.kq.kqko{display:none}}
 /* Lett modus (trege maskiner): skru av de tyngste filtrene i nattens scener */
-html.lett .kqfe .kqfegrain,html.lett .kqf .kqember,html.lett .kqf .kqpyro,html.lett .kqav .kqavrays,html.lett .kqtm .kqtmstreak{display:none}
+html.lett .kqfe .kqfegrain,html.lett .kqf .kqpyro,html.lett .kqtm .kqtmstreak{display:none}
 html.lett .kqf .kqflame{filter:none;mix-blend-mode:normal}
 html.lett .kqsa .kqsatrail,html.lett .kqtm .kqtmstrip{filter:none!important}
 html.lett .kqt .kqtleak{mix-blend-mode:normal;opacity:.5}
@@ -16497,6 +16505,66 @@ html.lett .kqcr .kqcrbeam{animation:none!important}
 .kq.go{transform:none}
 .kq.out{transform:scale(1.04);transition:opacity .45s ease-in,transform .5s ease-in}
 .kq.kqd,.kq.kqd.go,.kq.kqd.out{transform:none}
-html.lett .kq,html.lett .kq.out{transform:none}
 @media (prefers-reduced-motion:reduce){.kq,.kq.out{transform:none}}
+/* Lett modus (standard på TV): behold billige transform/opacity-animasjoner, men ingen blend-modus */
+html.lett .kq *{mix-blend-mode:normal!important}
+.kqpc{position:absolute;inset:0;z-index:2147483000;pointer-events:none;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-family:var(--display,system-ui);background:radial-gradient(ellipse 80% 60% at 50% 45%,rgba(40,20,60,.9),rgba(7,6,13,.96));animation:kqpcLife 2.9s ease forwards}
+@keyframes kqpcLife{0%{opacity:1}85%{opacity:1}100%{opacity:0}}
+.kqpc .kqpcfx{position:absolute;inset:-50%;opacity:.55}
+.kqpc .kqpcic{position:relative;font-size:84px;line-height:1;animation:kqpcPop .45s cubic-bezier(.2,1.7,.4,1) both}
+.kqpc .kqpcb{position:relative;margin-top:10px;padding:0 14px;font-weight:900;font-size:44px;line-height:1.05;color:#F6F1E7;text-transform:uppercase;text-shadow:0 4px 0 rgba(0,0,0,.45);animation:kqpcPop .45s cubic-bezier(.2,1.7,.4,1) .12s both}
+.kqpc .kqpcs{position:relative;margin-top:8px;padding:0 20px;font-weight:700;font-size:18px;color:rgba(246,241,231,.85);animation:kqpcPop .4s ease-out .3s both}
+@keyframes kqpcPop{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:none}}
+.kqpc-j .kqpcfx{background:repeating-conic-gradient(rgba(255,209,102,.35) 0 9deg,transparent 9deg 22deg);animation:kqslSpin 6s linear infinite}
+.kqpc-j .kqpcb{color:#FFD166}
+.kqpc .kqpccoin{position:absolute;top:-50px;width:34px;height:34px;margin-left:-17px;border-radius:50%;background:radial-gradient(circle at 38% 34%,#fff3c4 0 12%,#FFD166 30%,#d49a2a 62%,#8a5a12 100%);animation:kqpcCoin 1.5s cubic-bezier(.45,0,.9,.6) var(--d) forwards}
+@keyframes kqpcCoin{to{transform:translateY(110vh) rotate(540deg)}}
+.kqpc-a .kqpcfx{background:linear-gradient(90deg,rgba(255,40,50,.7),transparent 45%,transparent 55%,rgba(40,110,255,.7));animation:kqpcPol .5s steps(2) infinite}
+@keyframes kqpcPol{50%{transform:scaleX(-1)}}
+.kqpc-a .kqpcb{color:#FF5A5F}
+.kqpc-a.me .kqpcb{animation:kqpcPop .45s cubic-bezier(.2,1.7,.4,1) .12s both,kqpcShake .12s linear .6s 8}
+@keyframes kqpcShake{0%,100%{transform:none}25%{transform:translateX(-6px) rotate(-2deg)}75%{transform:translateX(6px) rotate(2deg)}}
+.kqpc-u .kqpcfx{background:radial-gradient(ellipse 50% 30% at 30% 90%,rgba(200,220,210,.5),transparent 70%),radial-gradient(ellipse 50% 30% at 70% 95%,rgba(200,220,210,.45),transparent 70%)}
+.kqpc-u .kqpcb{color:#9BE15D}
+.kqpc-k .kqpcfx{background:repeating-conic-gradient(rgba(255,120,60,.35) 0 6deg,transparent 6deg 18deg);animation:kqslSpin 8s linear infinite}
+.kqpc-k .kqpcb{color:transparent;background:linear-gradient(180deg,#FFE27A,#FF8A3D 55%,#E2453C);-webkit-background-clip:text;background-clip:text;font-size:52px}
+.kqpc-x{background:radial-gradient(ellipse at 50% 45%,#2a2a2a,#050505)}
+.kqpc-x .kqpcb{color:#bbb;font-size:72px}
+.kqpc-f{background:radial-gradient(ellipse at 50% 45%,#3a3a3a,#0a0a0a)}
+.kqpc-f .kqpcb{font-size:84px;color:#fff;letter-spacing:.06em}
+.kqpc-f.me .kqpcb{color:#E2453C}
+.kqpc-f .kqpcic{filter:grayscale(1)}
+#phone > .kqpc{position:fixed}
+.kqpc-k .kqpcb{font-size:40px}
+.kqpc .kqpcb{max-width:100%;overflow-wrap:anywhere}
 </style>
+<script id="kinoMob">
+// Mobilreaksjoner (kino_patch.py): egen global funksjon så telefonene kan bruke den uansett hvordan hovedskriptet kjører
+(function () {
+function kqPhoneCue(root, ps, me) {
+  if (!root) { return; }
+  var c = ps && ps.kc;
+  if (!c) { if (root._kqc === undefined) { root._kqc = null; } return; }
+  if (root._kqc === undefined && !(c.ag < 2000)) { root._kqc = c.id; return; }
+  if (root._kqc === c.id) { return; } root._kqc = c.id;
+  var mine = !!me && c.k === me, hit = !!me && c.k2 === me, nm = c.n || '';
+  var S = {
+    jackpot: ['j', '🎰', 'JACKPOT!', 'Se på TV-en!', [60, 40, 60, 40, 220]],
+    avslort: mine ? ['a', '🚨', 'Du er avslørt!', 'Skogen så rett gjennom deg', [300, 100, 300, 100, 300]] : ['a', '🚨', 'AVSLØRT!', nm + ' var spionen', [120, 80, 120]],
+    unna: mine ? ['u', '🕶️', 'Du slapp unna!', 'Ingen fant spionen', [80, 60, 80]] : ['u', '💨', 'Slapp unna!', nm + ' var spionen', [100]],
+    ko: mine ? ['k', '🥊', 'KNOCKOUT!', 'Alle stemte på deg', [60, 40, 60, 40, 300]] : hit ? ['x', '💫', 'K.O.', 'Du ble slått ut', [450]] : ['k', '🥊', 'KNOCKOUT!', nm + ' tok alle stemmene', [80]],
+    felt: mine ? ['f', '🫎', 'FELT', 'Du er ute av Skogsrådet', [500, 250, 500]] : ['f', '🫎', 'FELT', nm + ' er ute', [140]]
+  }[c.t];
+  if (!S) { return; }
+  var host = root.id === 'phone' ? document.body : root;
+  try { if (host !== document.body && getComputedStyle(host).position === 'static') { host.style.position = 'relative'; } } catch (e) {}
+  var o = document.createElement('div'); o.className = 'kqpc kqpc-' + S[0] + (mine || hit ? ' me' : '');
+  ['kqpcfx', 'kqpcic', 'kqpcb', 'kqpcs'].forEach(function (cl, i) { var e = document.createElement('div'); e.className = cl; if (i === 1) { e.textContent = S[1]; } if (i === 2) { e.textContent = S[2]; } if (i === 3) { e.textContent = S[3]; } o.appendChild(e); });
+  if (S[0] === 'j') { for (var q = 0; q < 14; q++) { var cn = document.createElement('div'); cn.className = 'kqpccoin'; cn.style.left = (Math.random() * 100).toFixed(1) + '%'; cn.style.setProperty('--d', (Math.random() * 0.8).toFixed(2) + 's'); o.appendChild(cn); } }
+  if (host === document.body) { o.style.position = 'fixed'; } host.appendChild(o);
+  try { if (navigator.vibrate) { navigator.vibrate(S[4]); } } catch (e) {}
+  setTimeout(function () { o.remove(); }, 3000);
+}
+window.kqPhoneCue = kqPhoneCue;
+})();
+</script>
