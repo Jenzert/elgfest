@@ -12899,9 +12899,10 @@ async function kinoCredits() {
   var t = kqE(roll, 'kqcrtitle'); kqE(t, 'kqcrlogo', '🦌'); kqE(t, 'kqcrb', 'Elgfest'); kqE(t, 'kqcrsub', 'Julebordet ' + new Date().getFullYear());
   sec('Regi', ['Elgen']); sec('I hovedrollene', ps.length ? ps.map(function (p) { return p.n + (p.s ? '  ·  ' + p.s + ' poeng' : ''); }) : ['Alle dere']);
   try { if (H.awd && H.awd.length) { sec('Kveldens priser', H.awd.map(function (x) { var p = P(x.k); return x.e + ' ' + x.t + ': ' + (p ? p.n : '?'); })); } } catch (e) {}
-  sec('Elgstemme', ['Elgen selv']); sec('Kongla', ['Kongla']); sec('Spesialeffekter', ['Konfetti, lyskastere og altfor mange trommevirvler']);
+  sec('Elgstemme', ['Elgen selv']); sec('Gjesteopptreden', ['Djevelelgen']); sec('Spesialeffekter', ['Konfetti, lyskastere, sakte film', 'og altfor mange trommevirvler']); sec('Kulisser', ['Skogen']);
   try { if (FM && FM.on) { sec('Catering', ['Slurkene dine']); } } catch (e) {}
   sec('Takk for i kveld', ['Ingen elger ble skadet under innspillingen']);
+  kqE(w, 'kqcrbeam a'); kqE(w, 'kqcrbeam b'); kqE(w, 'kqcrglow');
   var parade = kqE(w, 'kqcrpar'); ps.slice(0, 8).forEach(function (p, i) { var f = kqE(parade, 'kqcrfig', null, '--i:' + i); f.appendChild(kqFig(p.a, 'happy', 150, p.c)); });
   kqE(w, 'kqvig'); kqE(w, 'kqbar t'); kqE(w, 'kqbar b');
   void w.offsetWidth; w.classList.add('go'); try { SFX.play('fanfare'); } catch (e) {}
@@ -16234,4 +16235,13 @@ html.lett .kqfe .kqfegrain,html.lett .kqf .kqember,html.lett .kqf .kqpyro,html.l
 html.lett .kqf .kqflame{filter:none;mix-blend-mode:normal}
 html.lett .kqsa .kqsatrail,html.lett .kqtm .kqtmstrip{filter:none!important}
 html.lett .kqt .kqtleak{mix-blend-mode:normal;opacity:.5}
+/* Rulletekst: gulltittel, lyskastere og scenelys under paraden */
+.kqcr .kqcrb{text-shadow:none;filter:drop-shadow(0 6px 0 rgba(0,0,0,.55)) drop-shadow(0 0 26px rgba(255,209,102,.35));background:linear-gradient(180deg,#fffbea 0%,#ffe08a 42%,#d8901e 52%,#ffd77a 70%,#fff0c0 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.kqcr .kqcrbeam{bottom:-60px;width:260px;height:820px;background:linear-gradient(0deg,rgba(255,236,190,.16),rgba(255,236,190,0));clip-path:polygon(40% 100%,60% 100%,100% 0,0 0);transform-origin:50% 100%;z-index:1;pointer-events:none}
+.kqcr .kqcrbeam.a{left:18%}.kqcr .kqcrbeam.b{right:18%}
+.kqcr.go .kqcrbeam.a{animation:kqCrBm 5s ease-in-out infinite alternate}
+.kqcr.go .kqcrbeam.b{animation:kqCrBm 6s ease-in-out -2s infinite alternate-reverse}
+@keyframes kqCrBm{0%{transform:rotate(-22deg)}100%{transform:rotate(22deg)}}
+.kqcr .kqcrglow{left:50%;bottom:60px;width:1100px;height:160px;margin-left:-550px;border-radius:50%;background:radial-gradient(ellipse 50% 50% at 50% 60%,rgba(255,209,102,.28),rgba(255,209,102,0) 70%);z-index:2}
+html.lett .kqcr .kqcrbeam{animation:none!important}
 </style>
