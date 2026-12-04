@@ -13196,13 +13196,13 @@ async function kinoMatch(txt, ak) {
   var ap = P(ak); if (!ap) { return; }
   var ps = kqPlayers(); if (ps.length < 2) { return; }
   var w = kqWrap('kqmatch', 'kqma');
-  kqE(w, 'kqmagrid');
+  kqE(w, 'kqmagrid'); kqE(w, 'kqmadesk'); kqE(w, 'kqmapool'); var bl = kqE(w, 'kqmabank'); kqE(bl, 'kqmashade'); kqE(bl, 'kqmastem'); kqE(w, 'kqmabezel'); kqE(w, 'kqmatape a'); kqE(w, 'kqmatape b');
   var hd = kqE(w, 'kqmahd'); kqE(hd, 'kqmalogo', 'Skogspolitiet'); kqE(hd, 'kqmasub', 'Håndskriftanalyse · sak nr. ' + (1000 + Math.floor(Math.random() * 9000)));
   var L = kqE(w, 'kqmaL'); var note = kqE(L, 'kqmanote'); kqE(note, 'kqmatx', '«' + String(txt || '').slice(0, 90) + '»');
   var fp = kqE(L, 'kqmafp'); kqE(L, 'kqmascan'); kqE(L, 'kqmalab', 'Bevis A · fingeravtrykk funnet');
   var R = kqE(w, 'kqmaR'); var box = kqE(R, 'kqmabox'); var nm = kqE(R, 'kqmanm', '…'); var pc = kqE(R, 'kqmapc', 'Søker … 0 %');
   var figs = {}; ps.forEach(function (p) { var f = kqE(box, 'kqmaf'); f.appendChild(kqFig(p.a, 'idle', 250, p.c)); figs[p.k] = f; });
-  kqE(box, 'kqmacorn tl'); kqE(box, 'kqmacorn tr'); kqE(box, 'kqmacorn bl'); kqE(box, 'kqmacorn br');
+  kqE(box, 'kqmaglare'); kqE(box, 'kqmacorn tl'); kqE(box, 'kqmacorn tr'); kqE(box, 'kqmacorn bl'); kqE(box, 'kqmacorn br');
   var hit = kqE(R, 'kqmahit', 'Treff');
   kqE(w, 'kqvig'); kqE(w, 'kqbar t'); kqE(w, 'kqbar b');
   void w.offsetWidth; w.classList.add('go'); try { SFX.play('whoosh'); } catch (e) {}
@@ -16676,6 +16676,19 @@ html.lett .kqtm .kqtmarc{filter:none}
 .kqsa .kqsaR .kqsapt{background:#a8d0ff;box-shadow:0 0 8px #5aa0ff}
 @keyframes kqSaPt{0%{opacity:0;transform:translateY(30px)}20%{opacity:.8}100%{opacity:0;transform:translateY(-120px)}}
 .kqsa .kqsafig{z-index:1}
+/* Håndskriftanalysen v2: lab-pult i grønt skinn, bankerlampe som lyser på lappen, skjerm med ramme og glassrefleks, teip */
+.kqma .kqmadesk{left:0;right:0;top:470px;bottom:0;background:linear-gradient(180deg,#123a2a,#0a2219 50%,#05120d);border-top:3px solid #3a2a14;box-shadow:inset 0 10px 20px rgba(0,0,0,.5)}
+.kqma .kqmapool{left:60px;top:150px;width:640px;height:460px;border-radius:50%;background:radial-gradient(ellipse,rgba(255,226,160,.22),transparent 65%)}
+.kqma .kqmabank{left:640px;top:96px;width:10px;height:10px}
+.kqma .kqmashade{left:-90px;top:0;width:180px;height:56px;border-radius:90px 90px 14px 14px/60px 60px 14px 14px;background:linear-gradient(180deg,#3fa86a,#145a32 60%,#0a3a1e);box-shadow:inset 0 3px 0 rgba(255,255,255,.3),0 30px 50px rgba(255,226,160,.25)}
+.kqma .kqmashade::after{content:'';position:absolute;left:14px;right:14px;bottom:-6px;height:12px;border-radius:50%;background:radial-gradient(ellipse,#fff6d0,rgba(255,226,160,.4) 60%,transparent)}
+.kqma .kqmastem{left:-2px;top:-120px;width:4px;height:122px;background:#0a0a0a}
+.kqma .kqmabezel{right:126px;top:162px;width:376px;height:356px;border-radius:18px;background:linear-gradient(160deg,#2a3236,#0e1416);box-shadow:0 20px 40px rgba(0,0,0,.6),inset 0 2px 0 rgba(255,255,255,.12)}
+.kqma .kqmaglare{inset:0;background:linear-gradient(125deg,rgba(255,255,255,.12) 0 18%,transparent 30%);pointer-events:none;z-index:2}
+.kqma .kqmatape{width:90px;height:26px;background:rgba(255,240,200,.55);box-shadow:0 2px 4px rgba(0,0,0,.2);z-index:5}
+.kqma .kqmatape.a{left:120px;top:186px;transform:rotate(-28deg)}
+.kqma .kqmatape.b{left:510px;top:192px;transform:rotate(22deg)}
+.kqma .kqmaL,.kqma .kqmaR{z-index:3}
 </style>
 <script id="kinoMob">
 // Mobilreaksjoner (kino_patch.py): egen global funksjon så telefonene kan bruke den uansett hvordan hovedskriptet kjører
