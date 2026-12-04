@@ -3368,6 +3368,26 @@ html.lett .kino .kb{animation:none;transform:rotate(var(--r))}
 @keyframes mlPed{from{opacity:0;transform:translateY(16px) scaleX(.7)}to{opacity:1;transform:none}}
 @keyframes mlTap{0%,100%{box-shadow:inset 0 -6px 10px rgba(0,0,0,.3),0 12px 22px rgba(0,0,0,.45),0 0 0 0 rgba(61,217,193,0)}50%{box-shadow:inset 0 -6px 10px rgba(0,0,0,.3),0 12px 22px rgba(0,0,0,.45),0 0 26px 2px rgba(61,217,193,.35)}}
 @media (prefers-reduced-motion:reduce){:is(#phone,#sideFrame) .ph .center > .pava.tapme:before,:is(#phone,#sideFrame) .ph .center > .pava.tapme:after{animation:none}}
+</style><style id="mobilKnapp">
+:is(#phone,#sideFrame) .ph .qgrid{gap:12px}
+:is(#phone,#sideFrame) .ph .qbtn{min-height:150px;position:relative;overflow:hidden;
+ background:linear-gradient(180deg,rgba(255,255,255,.38) 0,rgba(255,255,255,.08) 42%,rgba(0,0,0,.06) 100%),var(--q);
+ box-shadow:inset 0 2px 0 rgba(255,255,255,.55),inset 0 -3px 0 rgba(0,0,0,.12),0 7px 0 color-mix(in srgb,var(--q) 58%,#1a1030),0 14px 20px rgba(0,0,0,.38);
+ transition:transform .08s ease-out,box-shadow .08s ease-out,opacity .25s,filter .25s;margin-bottom:7px}
+:is(#phone,#sideFrame) .ph .qbtn:after{content:"";position:absolute;left:-30%;top:-60%;width:60%;height:220%;pointer-events:none;
+ background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent);transform:rotate(20deg) translateX(-120%);animation:mbSweep 3.6s ease-in-out 1s infinite}
+:is(#phone,#sideFrame) .ph .qbtn.q1:after{animation-delay:1.3s}
+:is(#phone,#sideFrame) .ph .qbtn.q2:after{animation-delay:1.6s}
+:is(#phone,#sideFrame) .ph .qbtn.q3:after{animation-delay:1.9s}
+:is(#phone,#sideFrame) .ph .qbtn i{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.88);
+ box-shadow:0 3px 0 rgba(0,0,0,.18),inset 0 -2px 0 rgba(0,0,0,.08)}
+:is(#phone,#sideFrame) .ph .qbtn span{text-shadow:0 1px 0 rgba(255,255,255,.35)}
+:is(#phone,#sideFrame) .ph .qbtn:active{transform:translateY(6px);box-shadow:inset 0 2px 0 rgba(255,255,255,.4),inset 0 -2px 0 rgba(0,0,0,.12),0 1px 0 color-mix(in srgb,var(--q) 58%,#1a1030),0 3px 6px rgba(0,0,0,.3)}
+:is(#phone,#sideFrame) .ph .qbtn.pick{transform:translateY(-4px) scale(1.03);box-shadow:0 0 0 4px var(--cream),0 0 26px 4px color-mix(in srgb,var(--q) 70%,transparent),0 7px 0 color-mix(in srgb,var(--q) 58%,#1a1030),0 16px 24px rgba(0,0,0,.4);z-index:2}
+:is(#phone,#sideFrame) .ph .qgrid:has(.pick) .qbtn:not(.pick){opacity:.4;filter:saturate(.4)}
+:is(#phone,#sideFrame) .ph.sab-mini .qbtn i{width:18px;height:18px}
+@keyframes mbSweep{0%,70%{transform:rotate(20deg) translateX(-120%)}100%{transform:rotate(20deg) translateX(330%)}}
+@media (prefers-reduced-motion:reduce){:is(#phone,#sideFrame) .ph .qbtn:after{animation:none;opacity:0}}
 </style><section class="scr" id="s-title" aria-label="Rundeskilt"><div class="rays"></div><div class="rays r2"></div><div class="tic" id="titleIc"></div><div class="big" id="titleBig">Runde 1</div><div class="sub" id="titleSub"></div><div class="rules" id="titleRules"></div></section>
 
 <section class="scr" id="s-write" aria-label="Skrivetid">
