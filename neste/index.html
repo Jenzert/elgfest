@@ -12784,7 +12784,7 @@ function kqMenu() {
     ['Filmnedtelling', 'Før første trailer', 2, function () { return kinoLeader(); }],
     ['Og vinneren er …', 'Lyskasteren leter', 7, kqDemo(function () { return kinoWinner().then(function () { return wait(900); }).then(kinoWinnerOut); })],
     ['Rundens elg', 'Før poengtavla', 3, kqDemo(function () { return kinoRound(); })],
-    ['Ny leder!', 'Kronen bytter hode', 4, kqDemo(function (ps) { ps.forEach(function (p) { p.gain = 0; }); ps[0].s = 500; ps[1].s = 450; ps[1].gain = 200; return kinoLeadChange(); })],
+    ['Ny leder!', 'Kronen bytter hode', 4, kqDemo(function (ps) { ps.forEach(function (p) { p.gain = 0; }); ps.forEach(function (p) { p.s = 0; }); ps[0].s = 500; ps[1].s = 650; ps[1].gain = 200; return kinoLeadChange(); })],
     ['Siste runde', 'Finale', 4, function () { return kinoFinale('Siste runde', 'Dobbel poeng!'); }],
     ['Trommevirvel', 'Avsløring', 2, function () { kinoDrum(1600, '#FFD166'); return wait(1900); }],
     ['Startlys', 'Elgreflekser', 3, kqDemo(function () { return kinoLights(); })],
@@ -12982,6 +12982,8 @@ async function kinoSpy(sp, caught) {
   var hd = kqE(w, 'kqsphd'); kqLetters(hd, 'Spionen var …', 0.2, 0.05);
   var board = kqE(w, 'kqspboard'); kqE(board, 'kqspbk', 'Elgpolitiet · sak 03-12'); kqE(board, 'kqspbn', sp.n);
   var stamp = kqE(w, 'kqspstamp ' + (caught ? 'got' : 'free'), caught ? 'Avslørt!' : 'Slapp unna!');
+  if (caught) { var pol = kqE(w, 'kqsppol'); kqE(pol, 'kqsppr'); kqE(pol, 'kqsppb'); } else { kqE(w, 'kqspfog'); }
+  kqE(w, 'kqspsnap');
   var W3 = null; try { W3 = typeof kw3Ready === 'function' ? kw3Ready(ps, [sp.k], 'spy') : null; } catch (e) { W3 = null; } if (W3) { w.classList.add('k3'); w.insertBefore(W3.cv, w.firstChild); kw3Start(); }
   kqE(w, 'kqvig'); kqE(w, 'kqbar t'); kqE(w, 'kqbar b');
   void w.offsetWidth; w.classList.add('go');
@@ -16134,6 +16136,17 @@ html.lett .kqli .kqlilamp{animation:none}html.lett .kqli .kqlicone{mix-blend-mod
 .kqsp.k3 .kqspchart,.kqsp.k3 .kqsprow,.kqsp.k3 .kqsplamp,.kqsp.k3 .kqspspot{display:none}
 .kqsp .kqw3cv{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
 .kqsp.k3 .kqspstamp{top:540px}
+.kqsp .kqsppol{inset:0;z-index:6;pointer-events:none;opacity:0;mix-blend-mode:screen}
+.kqsp.kqstp .kqsppol{opacity:1;transition:opacity .2s}
+.kqsp .kqsppr,.kqsp .kqsppb{top:-200px;width:900px;height:900px;border-radius:50%}
+.kqsp .kqsppr{left:-420px;background:radial-gradient(circle,rgba(255,40,50,.55),transparent 60%);animation:kqspPol .5s steps(2) infinite}
+.kqsp .kqsppb{right:-420px;background:radial-gradient(circle,rgba(40,110,255,.55),transparent 60%);animation:kqspPol .5s steps(2) -.25s infinite}
+@keyframes kqspPol{0%{opacity:1}100%{opacity:.1}}
+.kqsp .kqspfog{left:-100px;right:-100px;bottom:0;height:300px;z-index:5;pointer-events:none;background:radial-gradient(ellipse 40% 50% at 30% 100%,rgba(200,220,210,.35),transparent 70%),radial-gradient(ellipse 40% 50% at 70% 100%,rgba(200,220,210,.3),transparent 70%);opacity:0;transform:translateY(60px)}
+.kqsp.kqstp .kqspfog{opacity:1;transform:none;transition:opacity .5s,transform 1.2s ease-out}
+.kqsp .kqspsnap{inset:0;background:#fff;opacity:0;z-index:7;pointer-events:none}
+.kqsp.hit .kqspsnap{animation:kqFlashS .3s ease-out}
+html.lett .kqsp .kqsppr,html.lett .kqsp .kqsppb{animation:none;opacity:.5}
 .kqlc.k3 .kqlcf,.kqlc.k3 .kqlccrown,.kqlc.k3 .kqlcarrow,.kqlc.k3 .kqrray{display:none}
 .kqlc .kqw3cv{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
 
@@ -16477,4 +16490,13 @@ html.lett .kqt .kqtleak{mix-blend-mode:normal;opacity:.5}
 @keyframes kqCrBm{0%{transform:rotate(-22deg)}100%{transform:rotate(22deg)}}
 .kqcr .kqcrglow{left:50%;bottom:60px;width:1100px;height:160px;margin-left:-550px;border-radius:50%;background:radial-gradient(ellipse 50% 50% at 50% 60%,rgba(255,209,102,.28),rgba(255,209,102,0) 70%);z-index:2}
 html.lett .kqcr .kqcrbeam{animation:none!important}
+.kqlc.k3 .kqlctx{top:auto;bottom:84px}
+.kqlc.k3 .kqlctx:before{content:'';position:absolute;left:-40px;right:-40px;top:-40px;bottom:-30px;z-index:-1;background:linear-gradient(180deg,transparent,rgba(10,4,8,.78) 45%,rgba(10,4,8,.85))}
+/* Overganger: alle kino-scener glir inn med et lite kamerasug og ut med et dytt fremover, i tillegg til fade */
+.kq{transform:scale(1.025);transition:opacity .35s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+.kq.go{transform:none}
+.kq.out{transform:scale(1.04);transition:opacity .45s ease-in,transform .5s ease-in}
+.kq.kqd,.kq.kqd.go,.kq.kqd.out{transform:none}
+html.lett .kq,html.lett .kq.out{transform:none}
+@media (prefers-reduced-motion:reduce){.kq,.kq.out{transform:none}}
 </style>
