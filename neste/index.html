@@ -3273,6 +3273,43 @@ html.lett .kino .kb{animation:none;transform:rotate(var(--r))}
 #s-title.go .big:after{animation:tpGlint 1.3s cubic-bezier(.4,0,.2,1) .8s both}
 @keyframes tpGlint{0%{opacity:1;background-position:-60% 0}100%{opacity:1;background-position:160% 0}}
 @media (prefers-reduced-motion:reduce){#s-title .big:before{transition:none}#s-title.go .big:after{animation:none}}
+</style><style id="mobilScene">
+.ph .center:has(> .dvtvh){position:relative}
+.ph .center:has(> .dvtvh):before{content:"";position:absolute;left:50%;top:-70px;bottom:calc(50% - 30px);width:240px;margin-left:-120px;pointer-events:none;z-index:0;
+ background:linear-gradient(180deg,rgba(255,240,210,.0) 0%,rgba(255,236,200,.16) 45%,rgba(255,226,170,.26) 100%);
+ clip-path:polygon(42% 0,58% 0,100% 100%,0 100%);-webkit-mask-image:linear-gradient(90deg,transparent,#000 30%,#000 70%,transparent),linear-gradient(180deg,#000 82%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 30%,#000 70%,transparent),linear-gradient(180deg,#000 82%,transparent);mask-composite:intersect;
+ transform-origin:50% 0;animation:msSway 7s ease-in-out infinite alternate}
+.ph .center:has(> .dvtvh):after{content:"";position:absolute;left:50%;width:210px;height:46px;margin-left:-105px;border-radius:50%;pointer-events:none;z-index:0;
+ top:calc(50% + 6px);background:radial-gradient(ellipse 50% 50% at 50% 50%,rgba(255,226,170,.38),rgba(255,209,102,.1) 55%,transparent 72%)}
+.ph .center:has(> .dvtvh) > *{position:relative;z-index:1}
+@keyframes msSway{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+@media (prefers-reduced-motion:reduce){.ph .center:has(> .dvtvh):before{animation:none}}
+</style><style id="mobilRes">
+.ph .center:is(.pgood,.pbad){position:relative;overflow:visible}
+.ph .center:is(.pgood,.pbad) .pstage:after{content:"";position:absolute;left:50%;bottom:18px;width:250px;height:340px;margin-left:-125px;pointer-events:none;z-index:0;
+ clip-path:polygon(43% 0,57% 0,100% 100%,0 100%);
+ -webkit-mask-image:linear-gradient(90deg,transparent,#000 30%,#000 70%,transparent),linear-gradient(180deg,transparent,#000 30%,#000 85%,transparent);-webkit-mask-composite:source-in;
+ mask-image:linear-gradient(90deg,transparent,#000 30%,#000 70%,transparent),linear-gradient(180deg,transparent,#000 30%,#000 85%,transparent);mask-composite:intersect;
+ transform-origin:50% 0;animation:mrCone .9s cubic-bezier(.2,.8,.3,1) both}
+.ph .pgood .pstage:after{background:linear-gradient(180deg,rgba(255,231,160,0),rgba(255,214,110,.22) 50%,rgba(255,200,80,.42))}
+.ph .pbad .pstage:after{background:linear-gradient(180deg,rgba(150,180,255,0),rgba(130,160,255,.12) 50%,rgba(120,150,255,.22));animation-duration:1.4s}
+.ph .pstage .pava{z-index:2}
+.ph .pstage .pbadge{z-index:3}
+.ph .center.pgood:before{content:"";position:absolute;left:50%;top:var(--mrY,36%);width:420px;height:420px;margin:-210px 0 0 -210px;pointer-events:none;z-index:0;border-radius:50%;
+ background:repeating-conic-gradient(from 0deg,rgba(255,215,120,.16) 0 7deg,transparent 7deg 22deg);
+ -webkit-mask-image:radial-gradient(circle,#000 0,rgba(0,0,0,.6) 30%,transparent 62%);mask-image:radial-gradient(circle,#000 0,rgba(0,0,0,.6) 30%,transparent 62%);
+ animation:mrRays 18s linear infinite,mrIn .8s ease-out both}
+.ph .center:is(.pgood,.pbad) > *{position:relative;z-index:1}
+.ph .pgood h3{background:linear-gradient(100deg,#fff3c4 0,#ffd166 35%,#fff 50%,#ffd166 65%,#e9a93a 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+ filter:drop-shadow(0 3px 0 rgba(0,0,0,.35));animation:fadeup .4s ease-out,mrShine 2.6s ease-in-out .5s infinite}
+.ph .pbad h3{animation:fadeup .4s ease-out,mrShake .5s ease-in-out .45s 1}
+.ph .pbad .pstage .pava{filter:drop-shadow(0 14px 10px rgba(0,0,0,.45)) saturate(.7) brightness(.92)}
+@keyframes mrCone{from{opacity:0;transform:scaleY(.2)}to{opacity:1;transform:none}}
+@keyframes mrRays{to{transform:rotate(360deg)}}
+@keyframes mrIn{from{opacity:0}to{opacity:1}}
+@keyframes mrShine{0%,100%{background-position:100% 0}50%{background-position:0 0}}
+@keyframes mrShake{0%,100%{transform:none}20%{transform:translateX(-7px) rotate(-1.5deg)}40%{transform:translateX(6px) rotate(1deg)}60%{transform:translateX(-4px)}80%{transform:translateX(2px)}}
+@media (prefers-reduced-motion:reduce){.ph .center.pgood:before,.ph .pgood h3,.ph .pbad h3{animation:none}}
 </style><section class="scr" id="s-title" aria-label="Rundeskilt"><div class="rays"></div><div class="rays r2"></div><div class="tic" id="titleIc"></div><div class="big" id="titleBig">Runde 1</div><div class="sub" id="titleSub"></div><div class="rules" id="titleRules"></div></section>
 
 <section class="scr" id="s-write" aria-label="Skrivetid">
