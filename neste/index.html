@@ -12792,6 +12792,7 @@ async function kinoAwards(list) {
     return g;
   });
   kqE(w, 'kqvig'); kqE(w, 'kqbar t'); kqE(w, 'kqbar b');
+  var awP = list.map(function (x) { return P(x.k); }), W3 = null; try { W3 = typeof kw3Ready === 'function' && awP.every(Boolean) ? kw3Ready(awP, [], 'aw') : null; } catch (e) { W3 = null; } if (W3) { w.classList.add('k3'); w.insertBefore(W3.cv, w.firstChild); kw3Start(); }
   void w.offsetWidth; w.classList.add('go');
   try { SFX.play('drum', 0.8); } catch (e) {}
   try {
@@ -12800,11 +12801,11 @@ async function kinoAwards(list) {
       if (k) { groups[k - 1].classList.add('off'); }
       var g = groups[k]; g.classList.add('on'); try { SFX.play('paper'); } catch (e) {}
       later(420, function () { try { SFX.play('whoosh'); } catch (e) {} });
-      (function (g) { later(780, function () { var f = g.querySelector('.kqafig'); if (f) { f.classList.add('in'); } }); later(820, function () { if (!g.isConnected) { return; } try { SFX.play('ding'); SFX.play('sting'); SFX.play('kqcrowd', 0.7); } catch (e) {} if (typeof twHit === 'function') { twHit(w, 640, 250, [getComputedStyle(g).getPropertyValue('--pc') || '#FFD166', '#FFD166', '#F6F1E7']); } }); })(g);
+      (function (g, k) { later(780, function () { if (W3) { kw3AwShow(k); } var f = g.querySelector('.kqafig'); if (f) { f.classList.add('in'); } }); later(820, function () { if (!g.isConnected) { return; } try { SFX.play('ding'); SFX.play('sting'); SFX.play('kqcrowd', 0.7); } catch (e) {} if (typeof twHit === 'function') { twHit(w, 640, 250, [getComputedStyle(g).getPropertyValue('--pc') || '#FFD166', '#FFD166', '#F6F1E7']); } }); })(g, k);
       await wait(1750);
     }
     w.classList.add('out'); await wait(400);
-  } finally { setTimeout(function () { if (w.parentNode) { w.remove(); } }, 600); }
+  } finally { if (W3) { kw3Stop(); } setTimeout(function () { if (w.parentNode) { w.remove(); } }, 600); }
 }
 window.kinoAwards = kinoAwards;
 
@@ -13705,7 +13706,7 @@ function kw3Ready(shown, wins, mode) {
     var sh = new THREE.Mesh(new THREE.CircleGeometry(0.75, 24), new THREE.MeshBasicMaterial({ color: 0, transparent: true, opacity: 0.3, depthWrite: false })); sh.rotation.x = -Math.PI / 2; sh.scale.set(1, 0.4, 1); sh.position.set(s.position.x, 0.03, 0.8); K.sc.add(sh);
     K.figs.push({ s: s, sh: sh, p: p, x: s.position.x, lift: 0, win: false });
   });
-  kw3Mode(mode || 'win'); K.runT = -1; K.koDash = K.koHit = K.koFire = -1;
+  kw3Mode(mode || 'win'); K.runT = -1; K.koDash = K.koHit = K.koFire = -1; K.awI = -1; K.awT = -1;
   if (mode === 'ko' && K.figs.length > 1) { K.figs[0].x = -2.6; K.figs[1].x = 2.4; K.figs[1].flip = -1; K.figs[1].s.material.side = THREE.DoubleSide; }
   if (mode === 'gavel' && K.figs.length) { K.figs[0].x = -0.4; }
   if (mode === 'sab' && K.figs.length > 1) { K.figs[0].x = -3.6; K.figs[1].x = 3.6; K.figs[1].flip = -1; K.figs[1].s.material.side = THREE.DoubleSide; }
@@ -13874,9 +13875,9 @@ function kw3Fin(K) {
   var pT = kb3Tex(64, 64, function (x) { var gr = x.createRadialGradient(32, 32, 0, 32, 32, 32); gr.addColorStop(0, 'rgba(255,250,220,1)'); gr.addColorStop(0.3, 'rgba(255,180,60,.9)'); gr.addColorStop(1, 'rgba(255,60,20,0)'); x.fillStyle = gr; x.fillRect(0, 0, 64, 64); });
   var PN = 520, pg = new THREE.BufferGeometry(), pa = new Float32Array(PN * 3), pd = []; pg.setAttribute('position', new THREE.BufferAttribute(pa, 3));
   for (var k = 0; k < PN; k++) { pd.push({ s: k % 2 ? 1 : -1, t0: -9, vx: 0, vy: 0, vz: 0 }); pa[k * 3 + 1] = -50; }
-  var pts = new THREE.Points(pg, new THREE.PointsMaterial({ map: pT, size: 0.7, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, sizeAttenuation: true, toneMapped: false, fog: false })); g.add(pts);
-  [-6.5, 6.5].forEach(function (x) { var c = new THREE.Mesh(new THREE.CylinderGeometry(0.35, 0.45, 0.5, 16), new THREE.MeshStandardMaterial({ color: 0x111111, metalness: 0.7, roughness: 0.4 })); c.position.set(x, 0.25, 1.5); g.add(c); });
-  var PL = [-6.5, 6.5].map(function (x) { var L = new THREE.PointLight(0xff8a30, 0, 18, 2); L.position.set(x, 3, 1.5); g.add(L); return L; });
+  var pts = new THREE.Points(pg, new THREE.PointsMaterial({ map: pT, size: 1.1, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, sizeAttenuation: true, toneMapped: false, fog: false })); pts.frustumCulled = false; g.add(pts);
+  [-10.2, 10.2].forEach(function (x) { var c = new THREE.Mesh(new THREE.CylinderGeometry(0.35, 0.45, 0.5, 16), new THREE.MeshStandardMaterial({ color: 0x111111, metalness: 0.7, roughness: 0.4 })); c.position.set(x, 0.25, 1.5); g.add(c); });
+  var PL = [-10.2, 10.2].map(function (x) { var L = new THREE.PointLight(0xff8a30, 0, 18, 2); L.position.set(x, 3, 1.5); g.add(L); return L; });
   g.visible = false; K.sc.add(g); K.fin = { g: g, ledC: ledC, ledT: ledT, beams: beams, pts: pts, pd: pd, PL: PL, lastLed: -1 };
 }
 function kw3Mode(m) {
@@ -13892,6 +13893,7 @@ function kw3Mode(m) {
 function kw3CrownOn(i) { var K = KW3; if (!K) { return; } K.crown.visible = true; K.crownFrom = i; K.crownTo = i; K.crownT = -1; }
 function kw3CrownFly(a, b) { var K = KW3; if (!K) { return; } K.crownFrom = a; K.crownTo = b; K.crownT = (performance.now() - K.t0) / 1000; try { SFX.play('whoosh'); } catch (e) {} }
 function kw3Ko(ev) { var K = KW3; if (!K) { return; } var t = (performance.now() - K.t0) / 1000; if (ev === 'dash') { K.koDash = t; } else if (ev === 'fire') { K.koFire = t; } else { K.koHit = t; } }
+function kw3AwShow(i) { var K = KW3; if (!K) { return; } K.awI = i; K.awT = (performance.now() - K.t0) / 1000; K.conf.visible = true; K.cD.forEach(function (d) { d.y = 4 + Math.random() * 7; }); try { K.e.set('mood', 'ler'); } catch (e) {} }
 function kw3Run() { var K = KW3; if (!K) { return; } K.runT = (performance.now() - K.t0) / 1000; }
 function kw3Aim(i) { var K = KW3; if (!K || !K.figs[i]) { return; } K.aimI = i; K.spots.forEach(function (sp, j) { sp.tx = K.figs[i].x + (j ? 0.15 : -0.15); }); }
 function kw3Won() {
@@ -14000,13 +14002,20 @@ function kw3Frame(t, dt) {
   // Siste runde: LED-veggen blinker, lyskjeglene sveiper, pyro og gnistregn på slaget
   if (K.mode === 'fin' && K.fin) {
     var F = K.fin, fh = K.koHit >= 0 ? t - K.koHit : -1;
-    var fr = Math.floor(t * 12); if (fr !== F.lastLed) { F.lastLed = fr; var lx = F.ledC.getContext('2d'); lx.fillStyle = '#060204'; lx.fillRect(0, 0, 256, 96); for (var yy = 0; yy < 24; yy++) { for (var xx = 0; xx < 64; xx++) { var v = 0.5 + 0.5 * Math.sin(xx * 0.35 + t * 5 + Math.sin(yy * 0.4 + t * 2) * 2), fl = fh >= 0 ? Math.max(0, 1 - fh * 1.5) : 0, br3 = Math.max(0.12, v * (fh >= 0 ? 0.9 : 0.45) + fl); lx.fillStyle = 'rgba(255,' + Math.round(60 + 150 * v) + ',' + Math.round(30 * v) + ',' + br3.toFixed(2) + ')'; lx.fillRect(xx * 4 + 1, yy * 4 + 1, 2.6, 2.6); } } F.ledT.needsUpdate = true; }
+    var fr = Math.floor(t * 12); if (fr !== F.lastLed) { F.lastLed = fr; var lx = F.ledC.getContext('2d'); lx.fillStyle = '#060204'; lx.fillRect(0, 0, 256, 96); for (var yy = 0; yy < 24; yy++) { for (var xx = 0; xx < 64; xx++) { var v = 0.5 + 0.5 * Math.sin(xx * 0.35 + t * 5 + Math.sin(yy * 0.4 + t * 2) * 2), fl = fh >= 0 ? 0.6 * Math.max(0, 1 - fh * 1.5) : 0, br3 = Math.max(0.08, v * (fh >= 0 ? 0.42 : 0.26) + fl); lx.fillStyle = 'rgba(255,' + Math.round(60 + 150 * v) + ',' + Math.round(30 * v) + ',' + br3.toFixed(2) + ')'; lx.fillRect(xx * 4 + 1, yy * 4 + 1, 2.6, 2.6); } } F.ledT.needsUpdate = true; }
     F.beams.forEach(function (b, i) { var sw = Math.sin(t * (fh >= 0 ? 2.4 : 1.1) + i * 1.3); b.rotation.set(0.25 + 0.15 * Math.cos(t * 0.9 + i), 0, sw * 0.55); b.material.opacity = (fh >= 0 ? 0.42 : 0.22) * (0.7 + 0.3 * Math.sin(t * 9 + i)); });
     var pa2 = F.pts.geometry.attributes.position.array;
-    F.pd.forEach(function (d, k) { if (fh >= 0 && d.t0 < K.koHit - 0.01 && fh < 1.4 && Math.random() < dt * 4) { d.t0 = t; d.vx = (Math.random() - 0.5) * 1.4 + d.s * -0.4; d.vy = 9 + Math.random() * 6; d.vz = (Math.random() - 0.5) * 1.4; } var a2 = t - d.t0; if (a2 < 2.2) { pa2[k * 3] = d.s * 6.5 + d.vx * a2; pa2[k * 3 + 1] = 0.5 + d.vy * a2 - 6 * a2 * a2; pa2[k * 3 + 2] = 1.5 + d.vz * a2; } else { pa2[k * 3 + 1] = -50; } });
+    F.pd.forEach(function (d, k) { if (fh >= 0 && d.t0 < K.koHit - 0.01 && fh < 1.4 && Math.random() < dt * 4) { d.t0 = t; d.vx = (Math.random() - 0.5) * 1.4 + d.s * -0.4; d.vy = 9 + Math.random() * 6; d.vz = (Math.random() - 0.5) * 1.4; } var a2 = t - d.t0; if (a2 < 2.2) { pa2[k * 3] = d.s * 10.2 + d.vx * a2; pa2[k * 3 + 1] = 0.5 + d.vy * a2 - 6 * a2 * a2; pa2[k * 3 + 2] = 1.5 + d.vz * a2; } else { pa2[k * 3 + 1] = -50; } });
     F.pts.geometry.attributes.position.needsUpdate = true; F.PL.forEach(function (L) { L.intensity = fh >= 0 ? 60 * Math.max(0.15, Math.exp(-1.5 * fh)) * (0.8 + 0.2 * Math.random()) : 0; });
     var am5 = fh >= 0 ? 0.25 * Math.exp(-4 * fh) : 0, pb = fh >= 0 ? kb3Sm(0, 0.6, fh) : 0;
-    K.cam.position.set(am5 * Math.sin(t * 77), 2.2 + am5 * Math.cos(t * 69) + 0.5 * pb, 17 - 2.5 * Math.min(1, t / 1.3) + 2.0 * pb); K.cam.lookAt(0, 4.2, 0); K.cam.fov = 40; K.cam.updateProjectionMatrix();
+    K.cam.position.set(am5 * Math.sin(t * 77), 2.4 + am5 * Math.cos(t * 69) + 0.4 * pb, 22.5 - 2.5 * Math.min(1, t / 1.3) + 1.5 * pb); K.cam.lookAt(0, 4.0, 0); K.cam.fov = 42; K.cam.updateProjectionMatrix();
+  }
+  // Prisutdeling: elgen deler ut fra venstre, hver vinner løper inn fra høyre og tar imot under lyskasterne
+  if (K.mode === 'aw') {
+    K.figs.forEach(function (f, i) { var on = i === K.awI, u = on ? t - K.awT : 0, e = kb3Sm(0, 0.5, u), x = 5.0 + 7.5 * (1 - e); f.s.visible = f.sh.visible = on; if (!on) { return; } var hop = Math.abs(Math.sin(u * 7)) * 0.3 * Math.max(0, 1 - u / 1.6) * kb3Sm(0.4, 0.5, u); f.s.position.set(x, hop, 2.6); f.sh.position.set(x, 0.03, 2.6); f.s.material.rotation = e < 1 ? 0.12 * (1 - e) : 0; f.s.material.color.setScalar(1);
+      var base = f.s.userData.h || (f.s.userData.h = f.s.scale.y); f.s.scale.set(base * 400 / 660 * 1.4, base * 1.4, 1); });
+    K.spots.forEach(function (sp, j) { sp.tx = K.awI >= 0 ? 5.0 + (j ? 0.2 : -0.2) : (j ? 2 : -2); });
+    K.cam.position.set(-0.3, 3.3, 17.5 - 1.2 * Math.min(1, t / 4)); K.cam.lookAt(-0.3, 3.0, 0); K.cam.fov = 38; K.cam.updateProjectionMatrix();
   }
   // kronen sitter på et hode, eller flyr i en bue til det neste
   if (K.crown.visible && K.figs[K.crownFrom]) {
@@ -14026,7 +14035,7 @@ function kw3Start(w) {
   (function loop() { if (!K.live) { return; } var now = performance.now(), dt = Math.min(0.05, (now - last) / 1000); last = now; kw3Frame((now - K.t0) / 1000, dt); requestAnimationFrame(loop); })();
 }
 function kw3Stop() { if (KW3) { KW3.live = false; if (KW3.cv.parentNode) { KW3.cv.remove(); } } }
-window.kw3Warm = kw3Warm; window.kw3Ko = kw3Ko; window.kw3Scale = kw3Scale; window.kw3ScaleAdd = kw3ScaleAdd; window.kw3ScaleEnd = kw3ScaleEnd; window.kw3PanPos = kw3PanPos; window.kw3Avis = kw3Avis; window.kw3AvisStamp = kw3AvisStamp; window.kw3Orb = kw3Orb; window.kw3Get = function () { return KW3; }; window.kw3Frame = kw3Frame;
+window.kw3Warm = kw3Warm; window.kw3Ko = kw3Ko; window.kw3AwShow = kw3AwShow; window.kw3Scale = kw3Scale; window.kw3ScaleAdd = kw3ScaleAdd; window.kw3ScaleEnd = kw3ScaleEnd; window.kw3PanPos = kw3PanPos; window.kw3Avis = kw3Avis; window.kw3AvisStamp = kw3AvisStamp; window.kw3Orb = kw3Orb; window.kw3Get = function () { return KW3; }; window.kw3Frame = kw3Frame;
 
 function wipe(label, sub, icon) { return cineWrap(wipe0(label, sub, icon)); }
 function wipe0(label, sub, icon) { var nwp = newWipe(label, sub, icon); if (nwp) { return nwp; } if (vcRandomOk(label)) { return vibeCheck({ random: true }).then(function () { return wipe(label, sub, icon); }); } if (label && icon !== false && !H.konWiped && H.phase !== 'lobby' && Math.random() < 0.16 && !/^(Duell!|Pallen|Poengtavla)$/.test(label)) { H.konWiped = 1; later(60000, function () { H.konWiped = 0; }); return konWipe(label, sub); }  if (label && H.game === 'dilem' && /^(Dilemma \d|Siste dilemma)/.test(label)) { return dmWipe(label, sub); } if (label && H.game === 'tid' && /^Kort \d/.test(label)) { return calWipe(label, sub); } if (label && H.game === 'bloff' && /^Kule \d/.test(label)) { return ballWipe(label, sub); } if (label && H.game === 'auk' && /^Skatt nr/.test(label)) { return aukWipe(label, sub); } if (label && H.game === 'hvem' && /^Spørsmål \d/.test(label)) { return spotWipe(label, sub); } if (label === 'Duell!') { return vsWipe(label, sub); } if (label && H.game === 'staf' && /^Stafett \d/.test(label)) { return batonWipe(label, sub); } if (label && H.game === 'skrev' && /^Runde \d/.test(label)) { return envWipe(label, sub); } if (label && H.game === 'quiz' && /^Spørsmål \d/.test(label)) { return flipWipe(label, sub); } if (label && H.game === 'spion' && /^Runde \d/.test(label)) { return spyWipe(label, sub); } if (label && H.game === 'est' && /^(Tall \d|Siste tall)/.test(label)) { return gaugeWipe(label.replace('!', ''), sub); } if (label && kinoOk() && (/^Siste kule/.test(label) || sub === 'Siste spørsmål')) { return kinoFinale(label, sub); } if (label && (/^Siste kule/.test(label) || sub === 'Siste spørsmål')) { return curtain(label.replace('!', ''), sub).then(function () { later(300, curtainOpen); return wait(500); }); } if (label && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) { return slashWipe(label, sub); } var w = $('wipe'); w.querySelector('b').textContent = label || ''; w.querySelector('small').textContent = sub || ''; w.querySelector('.wic').innerHTML = label && icon !== false ? (GICON[H.game] || '') : ''; w.classList.remove('go', 'lab'); void w.offsetWidth; w.classList.add('go'); if (label) { w.classList.add('lab'); } SFX.play('whoosh'); if (label) { setTimeout(function () { SFX.play('sting'); }, T(300)); } return wait(label ? 1150 : 470); }
@@ -17088,6 +17097,9 @@ html.lett .kqtm .kqtmarc{filter:none}
 .kqf .kqw3cv{position:absolute;left:0;top:0;width:100%;height:100%;display:block;z-index:0}
 .kqf.k3 .kqfled,.kqf.k3 .kqfstage,.kqf.k3 .kqfspk,.kqf.k3 .kqfmh,.kqf.k3 .kqbulbs,.kqf.k3 .kqpyro{display:none}
 .kqf.k3 .kqflames{opacity:.55}
+/* Prisutdeling i ekte 3D: scenen med elgen som konferansier og vinneren som løper inn er WebGL; konvolutt og navn ligger oppå */
+.kqa .kqw3cv{position:absolute;left:0;top:0;width:100%;height:100%;display:block;z-index:0}
+.kqa.k3 .kqabok,.kqa.k3 .kqastage,.kqa.k3 .kqalect,.kqa.k3 .kqabeam,.kqa.k3 .kqacurt,.kqa.k3 .kqafig{display:none}
 </style>
 <script id="kinoMob">
 // Mobilreaksjoner (kino_patch.py): egen global funksjon så telefonene kan bruke den uansett hvordan hovedskriptet kjører
