@@ -12995,17 +12995,18 @@ async function kinoMeasure(ans, q) {
   ks.sort(function (a, b) { return dist(a) - dist(b); });
   var top = ks.slice(0, 2), d0 = dist(top[0]), d1 = dist(top[1]), dmax = Math.max(d1, 1e-9);
   var nailTol = Math.max(0.5, (q[3] - q[2]) * 0.01), tie = d0 === d1, nail = d0 <= nailTol;
-  var w = kqWrap('kqmeas', 'kqme');
-  kqE(w, 'kqmegrid');
+  var w = kqWrap('kqmeas', 'kqme'), cam = kqE(w, 'kqmecam');
+  kqE(cam, 'kqmegrid'); kqE(cam, 'kqmeglow'); kqE(cam, 'kqmeimp'); kqE(cam, 'kqmeimp b');
   var hd = kqE(w, 'kqmehd'); kqLetters(hd, 'Målfoto', 0.15, 0.05);
-  var nd = kqE(w, 'kqmend'); kqE(nd, 'kqmenv', estFmt(v)); var nu = kqE(nd, 'kqmenu', q[4] || ''); nu.style.setProperty('--um', (Math.max(60, estFmt(v).length * 15) + 14) + 'px');
+  var nd = kqE(cam, 'kqmend'); kqE(nd, 'kqmenv', estFmt(v)); var nu = kqE(nd, 'kqmenu', q[4] || ''); nu.style.setProperty('--um', (Math.max(60, estFmt(v).length * 15) + 14) + 'px');
   var lanes = [top[1], top[0]].map(function (k, i) {
     var p = P(k), d = dist(k), side = ans[k] < v ? -1 : 1, len = d0 === d1 && d === 0 ? 0 : Math.round(60 + (d / dmax) * 440);
     if (d === 0) { len = 0; }
-    var ln = kqE(w, 'kqmelane', null, 'top:' + (i === 0 ? 215 : 375) + 'px;--i:' + i);
+    var ln = kqE(cam, 'kqmelane', null, 'top:' + (i === 0 ? 215 : 375) + 'px;--i:' + i);
     var fig = kqE(ln, 'kqmefig', null, 'left:' + (640 + side * (len + 52) - 70) + 'px'); fig.appendChild(kqFig(p.a, 'idle', 140, p.c));
     kqE(fig, 'kqmefn', p.n);
     var tp = kqE(ln, 'kqmetape ' + (side < 0 ? 'l' : 'r'), null, 'width:' + len + 'px;' + (side < 0 ? 'right:640px' : 'left:640px'));
+    kqE(ln, 'kqmelaser ' + (side < 0 ? 'l' : 'r'), null, 'width:' + len + 'px;' + (side < 0 ? 'right:646px' : 'left:646px'));
     for (var t = 20; t < len; t += 20) { kqE(tp, t % 100 ? 'kqmetk' : 'kqmetk big', null, (side < 0 ? 'right:' : 'left:') + t + 'px'); }
     var tag = kqE(ln, 'kqmetag', '0', 'left:' + (640 + side * (len / 2) - 90) + 'px');
     kqE(ln, 'kqmeguess', estFmt(ans[k]), 'left:' + (640 + side * (len + 52) - 70) + 'px');
@@ -13028,7 +13029,9 @@ async function kinoMeasure(ans, q) {
     try { figMood(win.fig.firstChild, 'happy'); if (tie) { figMood(lose.fig.firstChild, 'happy'); } } catch (e) {}
     try { SFX.play(nail ? 'bang' : 'ding'); SFX.play('stamp'); } catch (e) {}
     var qq = stagePos(win.fig); if (typeof twHit === 'function') { twHit(w, qq.x + qq.w / 2, qq.y + qq.h / 2, ['#7CC8FF', '#F6F1E7', '#FFD166']); }
+    if (!tie) { cam.style.transformOrigin = Math.round(qq.x + qq.w / 2) + 'px ' + '200px'; cam.classList.add('push'); }
   });
+  later(460, function () { if (w.isConnected) { w.classList.add('kqland'); try { SFX.play('thud'); } catch (e) {} } });
   try { await wait(3700); w.classList.add('out'); await wait(380); } finally { setTimeout(function () { if (w.parentNode) { w.remove(); } }, 600); }
 }
 window.kinoMeasure = kinoMeasure;
@@ -13168,7 +13171,7 @@ async function kinoAvis(top, q, votes) {
   try { SFX.play('whoosh'); } catch (e) {}
   var SP = 1150, an = null;
   try { an = pp.animate([{ transform: 'translate(-50%,-50%) scale(.04) rotate(-1440deg)', opacity: 0, filter: 'blur(6px)' }, { opacity: 1, offset: 0.25 }, { transform: 'translate(-50%,-50%) scale(1.04) rotate(-2deg)', opacity: 1, filter: 'blur(0px)', offset: 0.86 }, { transform: 'translate(-50%,-50%) scale(1) rotate(-3deg)', opacity: 1, filter: 'blur(0px)' }], { duration: T(SP), easing: 'cubic-bezier(.15,.75,.25,1)', fill: 'forwards' }); } catch (e) { pp.style.transform = 'translate(-50%,-50%) rotate(-3deg)'; pp.style.opacity = 1; }
-  later(SP - 60, function () { if (!w.isConnected) { return; } w.classList.add('land'); try { SFX.play('thud'); } catch (e) {} });
+  later(SP - 60, function () { if (!w.isConnected) { return; } w.classList.add('kqland'); try { SFX.play('thud'); } catch (e) {} });
   later(SP + 420, function () { if (!w.isConnected) { return; } st.classList.add('on'); try { SFX.play('stamp'); } catch (e) {} });
   try { await wait(SP + 2500); w.classList.add('out'); await wait(420); } finally { setTimeout(function () { if (w.parentNode) { w.remove(); } }, 600); }
 }
@@ -15946,6 +15949,22 @@ html.lett .srx.freeze .srxbg,html.lett .srx.freeze .srxhero{filter:none!importan
 .kqme.hit .kqmestamp{animation:kqMeStamp .3s cubic-bezier(.5,0,.7,1.4) forwards}
 @keyframes kqMeStamp{to{opacity:.95;transform:rotate(-6deg) scale(1)}}
 @media (prefers-reduced-motion:reduce){.kq.kqme{display:none}}
+.kqme .kqmecam{inset:0;transition:transform 1.1s cubic-bezier(.2,.8,.2,1)}
+.kqme .kqmecam.push{transform:scale(1.06)}
+.kqme .kqmeglow{left:440px;top:120px;width:400px;height:500px;background:radial-gradient(ellipse 30% 50% at 50% 50%,rgba(255,209,102,.18),transparent 70%);opacity:0;transition:opacity .4s}
+.kqme.kqland .kqmeglow{opacity:1}
+.kqme .kqmeimp{left:640px;top:586px;width:40px;height:14px;margin:-7px 0 0 -20px;border-radius:50%;border:3px solid rgba(255,209,102,.9);opacity:0}
+.kqme.kqland .kqmeimp{animation:kqmeImp .6s ease-out forwards}.kqme.kqland .kqmeimp.b{animation-delay:.12s}
+@keyframes kqmeImp{0%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(9)}}
+.kqme .kqmend{box-shadow:0 0 0 4px rgba(255,209,102,.18),0 0 26px rgba(255,209,102,.55)}
+.kqme .kqmenv{text-shadow:0 0 20px rgba(124,200,255,.6),0 4px 0 rgba(0,0,0,.5);font-variant-numeric:tabular-nums}
+.kqme .kqmelaser{top:108px;height:3px;background:linear-gradient(90deg,#ff3b3b,#ff8a8a);box-shadow:0 0 10px 2px rgba(255,59,59,.7);opacity:0;transform:scaleX(0)}
+.kqme .kqmelaser.l{transform-origin:100% 50%}.kqme .kqmelaser.r{transform-origin:0 50%}
+.kqme .kqmelane.on .kqmelaser{animation:kqmeLas .5s cubic-bezier(.3,0,.2,1) forwards}
+@keyframes kqmeLas{0%{opacity:1;transform:scaleX(0)}70%{opacity:1;transform:scaleX(1)}100%{opacity:.25;transform:scaleX(1)}}
+.kqme .kqmetape{background:repeating-linear-gradient(90deg,#FFD166 0 18px,#f2c24e 18px 20px);box-shadow:0 4px 10px rgba(0,0,0,.45),inset 0 2px 0 rgba(255,255,255,.4)}
+.kqme .kqmelane.best .kqmetape{background:repeating-linear-gradient(90deg,#7CFFB0 0 18px,#5fe59a 18px 20px);box-shadow:0 0 18px rgba(124,255,176,.6)}
+html.lett .kqme .kqmecam{transition:none}html.lett .kqme .kqmecam.push{transform:none}
 
 /* Elgreflekser: Fotofinish */
 .kq.kqph{background:linear-gradient(180deg,#0b1f18 0%,#07140f 100%)}
