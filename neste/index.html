@@ -3403,6 +3403,34 @@ html.lett .kino .kb{animation:none;transform:rotate(var(--r))}
  transform:rotate(-10deg);animation:mdVs .7s cubic-bezier(.3,1.7,.5,1) .35s both}
 @keyframes mdVs{from{opacity:0;transform:rotate(-200deg) scale(.2)}to{opacity:1;transform:rotate(-10deg) scale(1)}}
 @media (prefers-reduced-motion:reduce){:is(#phone,#sideFrame) .ph > button.opt:first-of-type:nth-last-of-type(2):before{animation:none}}
+</style><style id="mobilAuksjon">
+:is(#phone,#sideFrame) .ph .ahib{position:relative;border:0;border-radius:18px;padding:16px 16px 12px;
+ background:radial-gradient(120% 80% at 50% 0,#2a2048 0,#140e26 70%);
+ box-shadow:inset 0 0 0 2px #0b0718,inset 0 6px 18px rgba(0,0,0,.6),0 0 0 4px #c9973a,0 0 0 6px #6e4f17,0 10px 22px rgba(0,0,0,.45)}
+:is(#phone,#sideFrame) .ph .ahib b{color:#ffe08a;text-shadow:0 0 10px rgba(255,200,90,.55),0 0 24px rgba(255,170,60,.35),0 2px 0 rgba(0,0,0,.5);letter-spacing:.02em}
+:is(#phone,#sideFrame) .ph .ahib small{color:#cbbfe8}
+:is(#phone,#sideFrame) .ph .ahib:before{content:"🔨";position:absolute;right:10px;top:6px;font-size:28px;transform-origin:80% 80%;transform:rotate(-20deg);filter:drop-shadow(0 3px 2px rgba(0,0,0,.5))}
+:is(#phone,#sideFrame) .ph .ahib.lead{box-shadow:inset 0 0 0 2px #0b0718,inset 0 6px 18px rgba(0,0,0,.6),0 0 0 4px #ffd166,0 0 0 6px #8a6a24,0 0 30px rgba(255,209,102,.5),0 10px 22px rgba(0,0,0,.45);animation:drop .4s cubic-bezier(.3,1.5,.5,1),maLead 1.8s ease-in-out .4s infinite}
+:is(#phone,#sideFrame) .ph .ahib.lead:before{animation:maBang .9s cubic-bezier(.5,0,.6,1.6) .3s 2}
+:is(#phone,#sideFrame) .ph .bidg{gap:12px}
+:is(#phone,#sideFrame) .ph .bidb{--bb:var(--acc);position:relative;overflow:hidden;margin-bottom:7px;
+ background:linear-gradient(180deg,rgba(255,255,255,.4) 0,rgba(255,255,255,.08) 45%,rgba(0,0,0,.06) 100%),var(--bb);
+ box-shadow:inset 0 2px 0 rgba(255,255,255,.55),0 7px 0 color-mix(in srgb,var(--bb) 55%,#1a1030),0 14px 20px rgba(0,0,0,.38);
+ transition:transform .08s ease-out,box-shadow .08s ease-out,opacity .25s,filter .25s}
+:is(#phone,#sideFrame) .ph .bidb:nth-child(2){--bb:#FFD166}
+:is(#phone,#sideFrame) .ph .bidb:nth-child(3){--bb:#FF8A4C}
+:is(#phone,#sideFrame) .ph .bidb:after{content:"";position:absolute;left:-40%;top:-60%;width:70%;height:220%;pointer-events:none;
+ background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent);transform:rotate(20deg) translateX(-120%);animation:mbSweep2 3.4s ease-in-out 1s infinite}
+:is(#phone,#sideFrame) .ph .bidb:nth-child(2):after{animation-delay:1.3s}
+:is(#phone,#sideFrame) .ph .bidb:nth-child(3):after{animation-delay:1.6s}
+:is(#phone,#sideFrame) .ph .bidb:active:not([disabled]){transform:translateY(6px);box-shadow:inset 0 2px 0 rgba(255,255,255,.4),0 1px 0 color-mix(in srgb,var(--bb) 55%,#1a1030),0 3px 6px rgba(0,0,0,.3)}
+:is(#phone,#sideFrame) .ph .bidb[disabled]:not(.pick){filter:saturate(.35)}
+:is(#phone,#sideFrame) .ph .bidb[disabled]:after{animation:none;opacity:0}
+:is(#phone,#sideFrame) .ph .bidb.pick{transform:translateY(-4px) scale(1.04);box-shadow:0 0 0 4px var(--cream),0 0 26px 4px color-mix(in srgb,var(--bb) 70%,transparent),0 7px 0 color-mix(in srgb,var(--bb) 55%,#1a1030),0 16px 24px rgba(0,0,0,.4);z-index:2}
+@keyframes maLead{0%,100%{filter:brightness(1)}50%{filter:brightness(1.12)}}
+@keyframes maBang{0%{transform:rotate(-20deg)}35%{transform:rotate(-70deg)}60%{transform:rotate(12deg)}100%{transform:rotate(-20deg)}}
+@keyframes mbSweep2{0%,70%{transform:rotate(20deg) translateX(-120%)}100%{transform:rotate(20deg) translateX(330%)}}
+@media (prefers-reduced-motion:reduce){:is(#phone,#sideFrame) .ph .bidb:after,:is(#phone,#sideFrame) .ph .ahib.lead,:is(#phone,#sideFrame) .ph .ahib.lead:before{animation:none}}
 </style><section class="scr" id="s-title" aria-label="Rundeskilt"><div class="rays"></div><div class="rays r2"></div><div class="tic" id="titleIc"></div><div class="big" id="titleBig">Runde 1</div><div class="sub" id="titleSub"></div><div class="rules" id="titleRules"></div></section>
 
 <section class="scr" id="s-write" aria-label="Skrivetid">
