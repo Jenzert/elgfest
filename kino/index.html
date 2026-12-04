@@ -12784,7 +12784,7 @@ function kqMenu() {
     ['Filmnedtelling', 'Før første trailer', 2, function () { return kinoLeader(); }],
     ['Og vinneren er …', 'Lyskasteren leter', 7, kqDemo(function () { return kinoWinner().then(function () { return wait(900); }).then(kinoWinnerOut); })],
     ['Rundens elg', 'Før poengtavla', 3, kqDemo(function () { return kinoRound(); })],
-    ['Ny leder!', 'Kronen bytter hode', 4, kqDemo(function (ps) { ps.forEach(function (p) { p.gain = 0; }); ps[0].s = 500; ps[1].s = 450; ps[1].gain = 200; return kinoLeadChange(); })],
+    ['Ny leder!', 'Kronen bytter hode', 4, kqDemo(function (ps) { ps.forEach(function (p) { p.gain = 0; }); ps.forEach(function (p) { p.s = 0; }); ps[0].s = 500; ps[1].s = 650; ps[1].gain = 200; return kinoLeadChange(); })],
     ['Siste runde', 'Finale', 4, function () { return kinoFinale('Siste runde', 'Dobbel poeng!'); }],
     ['Trommevirvel', 'Avsløring', 2, function () { kinoDrum(1600, '#FFD166'); return wait(1900); }],
     ['Startlys', 'Elgreflekser', 3, kqDemo(function () { return kinoLights(); })],
@@ -16490,4 +16490,6 @@ html.lett .kqt .kqtleak{mix-blend-mode:normal;opacity:.5}
 @keyframes kqCrBm{0%{transform:rotate(-22deg)}100%{transform:rotate(22deg)}}
 .kqcr .kqcrglow{left:50%;bottom:60px;width:1100px;height:160px;margin-left:-550px;border-radius:50%;background:radial-gradient(ellipse 50% 50% at 50% 60%,rgba(255,209,102,.28),rgba(255,209,102,0) 70%);z-index:2}
 html.lett .kqcr .kqcrbeam{animation:none!important}
+.kqlc.k3 .kqlctx{top:auto;bottom:84px}
+.kqlc.k3 .kqlctx:before{content:'';position:absolute;left:-40px;right:-40px;top:-40px;bottom:-30px;z-index:-1;background:linear-gradient(180deg,transparent,rgba(10,4,8,.78) 45%,rgba(10,4,8,.85))}
 </style>
