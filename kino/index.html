@@ -3482,6 +3482,22 @@ html.lett .kino .kb{animation:none;transform:rotate(var(--r))}
 .ph .pven .pvi small{font:700 11px/1.1 var(--body);color:#e8e0ff;max-width:52px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 @keyframes pvWait{0%,100%{opacity:.6}50%{opacity:1}}
 @media (prefers-reduced-motion:reduce){.ph .pven .pvi:not(.ok) .figw{animation:none}}
+</style><style id="tvFerdiglys">
+#tiles .tile{isolation:isolate}
+#tiles .tile .figw{transition:filter .6s ease-out}
+#tiles .tile:not(.done) .figw{filter:brightness(.72) saturate(.8)}
+#tiles .tile.done .figw{filter:brightness(1.06) saturate(1.05)}
+#tiles .tile:before{content:"";position:absolute;left:50%;bottom:22px;width:240px;height:420px;margin-left:-120px;z-index:-1;pointer-events:none;
+ background:conic-gradient(from 166deg at 50% 0,transparent 0deg,rgba(255,236,200,.26) 9deg,rgba(255,240,215,.34) 14deg,rgba(255,236,200,.26) 19deg,transparent 28deg,transparent 360deg);
+ -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 35%,#000 88%,transparent);mask-image:linear-gradient(180deg,transparent 0,#000 35%,#000 88%,transparent);
+ opacity:0;transform:scaleY(.6);transform-origin:50% 0;transition:opacity .5s ease-out,transform .6s cubic-bezier(.2,.9,.3,1)}
+#tiles .tile:after{content:"";position:absolute;left:50%;bottom:14px;width:170px;height:38px;margin-left:-85px;z-index:-1;pointer-events:none;border-radius:50%;
+ background:radial-gradient(ellipse 50% 50% at 50% 50%,rgba(255,232,190,.55),rgba(255,214,140,.18) 50%,transparent 72%);opacity:0;transform:scale(.5);transition:opacity .5s ease-out .1s,transform .6s cubic-bezier(.3,1.5,.5,1) .1s}
+#tiles .tile.done:before{opacity:1;transform:none}
+#tiles .tile.done:after{opacity:1;transform:none}
+#tiles .tile.last:not(.done):after{opacity:.9;transform:none;background:radial-gradient(ellipse 50% 50% at 50% 50%,rgba(255,120,90,.45),rgba(255,90,70,.12) 50%,transparent 72%);animation:tfWarn 1s ease-in-out infinite alternate}
+@keyframes tfWarn{from{opacity:.5}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){#tiles .tile.last:not(.done):after{animation:none}}
 </style><section class="scr" id="s-title" aria-label="Rundeskilt"><div class="rays"></div><div class="rays r2"></div><div class="tic" id="titleIc"></div><div class="big" id="titleBig">Runde 1</div><div class="sub" id="titleSub"></div><div class="rules" id="titleRules"></div></section>
 
 <section class="scr" id="s-write" aria-label="Skrivetid">
@@ -14233,7 +14249,7 @@ function kw3Fx(K) {
 }
 function kw3FxFrame(t, dt) {
   var K = KW3; if (!K || !K.fx) { return; } var F = K.fx;
-  if (F.pend) { F.pend = 0; var m = K.mode, P = null; if (m === 'ko' && K.figs[1]) { P = K.figs[1].s.position.clone(); P.x -= 0.5; P.y += 1.7; } else if (m === 'sab' && K.figs[1]) { P = K.figs[1].s.position.clone(); P.x -= 0.3; P.y += 1.5; } else if (m === 'slot' && K.slot) { P = new THREE.Vector3(0, 3.35, K.slot.Z + 1.4); } else if (m === 'trl') { P = new THREE.Vector3(0, 3.7, 0.9); } else if (m === 'gavel' && K.gvL) { P = new THREE.Vector3(); K.gvL.getWorldPosition(P); P.y -= 0.65; }
+  if (F.pend) { F.pend = 0; var m = K.mode, P = null; if (m === 'ko' && K.figs[1]) { P = K.figs[1].s.position.clone(); P.x -= 0.5; P.y += 1.7; } else if (m === 'sab' && K.figs[1]) { P = K.figs[1].s.position.clone(); P.x -= 0.3; P.y += 1.5; } else if (m === 'slot' && K.slot) { P = new THREE.Vector3(0, 3.35, K.slot.Z + 1.4); } else if (m === 'trl') { P = K.trlId === 'bloff' ? new THREE.Vector3(0, 4.1, 2.9) : new THREE.Vector3(0, 3.7, 0.9); } else if (m === 'gavel' && K.gvL) { P = new THREE.Vector3(); K.gvL.getWorldPosition(P); P.y -= 0.65; }
     if (P) { F.pos.copy(P); F.t0 = t; var pa = F.sp.geometry.attributes.position.array; for (var k = 0; k < pa.length; k += 3) { pa[k] = P.x; pa[k + 1] = P.y; pa[k + 2] = P.z; } } }
   var u = t - F.t0; F.g.visible = u >= 0 && u < 1.1; if (!F.g.visible) { return; }
   var q = K.cam.quaternion, fl = Math.exp(-5 * u), hot = K.mode === 'slot' ? 0xffd890 : K.mode === 'sab' ? 0xff9a7a : K.mode === 'gavel' ? 0xffe0a0 : 0xbfe0ff;
@@ -14608,6 +14624,31 @@ var KW3_TRL = {
       A.sm.forEach(function (b) { var y = ((t * b.v + b.ph) % 7) - 0.5; b.m.position.set(b.x + 0.3 * Math.sin(t + b.ph), y, b.z); b.m.scale.set(1.4 * b.s, b.s, 0.5 * b.s); });
       K.figs.forEach(function (f, i) { var sd = i ? 1 : -1; f.s.position.set(sd * 4.6, 0, 1.2); f.sh.position.set(sd * 4.6, 0.03, 1.2); f.s.material.color.setScalar(1); });
       var am = t > hitT ? 0.18 * rec : 0, e = kb3Sm(0, 2.6, t); K.cam.position.set(0.6 * Math.sin(t * 0.5) + am * Math.sin(t * 90), 3.1 + 0.4 * e + am * Math.cos(t * 77), 12.5 - 2.2 * e); K.cam.lookAt(0, 3.0, 0); K.cam.fov = 46; K.cam.updateProjectionMatrix();
+    }
+  },
+  bloff: {
+    b: function (K, g, font) {
+      var A = { g: new THREE.Group(), cols: ['#E8455E', '#F2B01E', '#2E8BE8', '#3FB44A', '#8A5CF0', '#F0621E'] };
+      function ballTex(col, txt, tcol) { return kb3Tex(256, 128, function (x, w, hh) { x.fillStyle = col; x.fillRect(0, 0, w, hh); var gr = x.createLinearGradient(0, 0, 0, hh); gr.addColorStop(0, 'rgba(255,255,255,.25)'); gr.addColorStop(0.5, 'rgba(255,255,255,0)'); gr.addColorStop(1, 'rgba(0,0,0,.25)'); x.fillStyle = gr; x.fillRect(0, 0, w, hh); [0.25, 0.75].forEach(function (u) { x.fillStyle = '#fffdf6'; x.beginPath(); x.ellipse(u * w, hh / 2, 26, 40, 0, 0, 6.283); x.fill(); x.fillStyle = tcol || '#1b1433'; x.font = '900 34px ' + font; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(txt, u * w, hh / 2 + 2); }); }); }
+      var gm = new THREE.SphereGeometry(0.42, 28, 20); A.inner = []; for (var i = 0; i < 14; i++) { var m = new THREE.Mesh(gm, new THREE.MeshStandardMaterial({ map: ballTex(A.cols[i % 6], String(1 + Math.floor(Math.random() * 75))), roughness: 0.25 })); A.g.add(m); A.inner.push({ m: m, a: Math.random() * 6.28, b: Math.random() * 6.28, r: 0.6 + Math.random() * 1.0, s: 1.2 + Math.random() * 1.8 }); }
+      A.out = []; for (var j = 0; j < 3; j++) { var m2 = new THREE.Mesh(gm, new THREE.MeshStandardMaterial({ map: ballTex(A.cols[(j * 2 + 1) % 6], String([7, 42, 69][j])), roughness: 0.22 })); m2.scale.setScalar(1.25); A.g.add(m2); A.out.push(m2); }
+      A.gold = new THREE.Mesh(new THREE.SphereGeometry(0.42, 40, 28), new THREE.MeshStandardMaterial({ map: ballTex('#e8b84a', '?', '#3a2400'), metalness: 0.55, roughness: 0.28, emissive: 0x4a2c00, emissiveIntensity: 0.6, envMapIntensity: 2 })); A.gold.scale.setScalar(2.2); A.g.add(A.gold);
+      var gl = kb3Tex(128, 128, function (x) { var gr = x.createRadialGradient(64, 64, 0, 64, 64, 64); gr.addColorStop(0, 'rgba(255,220,120,.9)'); gr.addColorStop(1, 'rgba(255,200,80,0)'); x.fillStyle = gr; x.fillRect(0, 0, 128, 128); }); A.glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: gl, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false })); A.glow.scale.set(5, 5, 1); A.g.add(A.glow);
+      A.drum = new THREE.Group(); A.drum.position.set(0, 4.3, -2); var glass = new THREE.Mesh(new THREE.SphereGeometry(2.3, 40, 28), new THREE.MeshStandardMaterial({ color: 0xcfe8ff, transparent: true, opacity: 0.12, roughness: 0.05, metalness: 0.2, depthWrite: false, side: THREE.DoubleSide, envMapIntensity: 2 })); A.drum.add(glass);
+      var brass = new THREE.MeshStandardMaterial({ color: 0xd8ae52, metalness: 1, roughness: 0.25, envMapIntensity: 1.6 }); for (var r = 0; r < 3; r++) { var ring = new THREE.Mesh(new THREE.TorusGeometry(2.32, 0.06, 10, 64), brass); ring.rotation.y = r * Math.PI / 3; A.drum.add(ring); } var eq = new THREE.Mesh(new THREE.TorusGeometry(2.32, 0.07, 10, 64), brass); eq.rotation.x = Math.PI / 2; A.drum.add(eq); A.g.add(A.drum);
+      var stand = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.5, 2.1, 16), brass); stand.position.set(0, 1.05, -2); A.g.add(stand); var axle = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 5.4, 12), brass); axle.rotation.z = Math.PI / 2; axle.position.set(0, 4.3, -2); A.g.add(axle);
+      var chute = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.5, 0.6, 20, 1, true), brass); chute.rotation.x = Math.PI / 2; chute.position.set(0, 2.1, -0.1); A.g.add(chute);
+      var rack = new THREE.Mesh(new THREE.BoxGeometry(7.5, 0.22, 0.8), new THREE.MeshStandardMaterial({ color: 0x3a1f12, roughness: 0.5 })); rack.position.set(0, 0.85, 1.4); A.g.add(rack); var lip = new THREE.Mesh(new THREE.BoxGeometry(7.5, 0.25, 0.06), brass); lip.position.set(0, 1.05, 1.82); A.g.add(lip);
+      A.kl = new THREE.SpotLight(0xfff2dc, 6, 30, 0.6, 0.5, 1.2); A.kl.position.set(2, 9, 7); A.kl.target.position.set(0, 2.5, 0); A.g.add(A.kl); A.g.add(A.kl.target); A.gL = new THREE.PointLight(0xffc860, 0, 10, 2); A.g.add(A.gL);
+      return A; },
+    f: function (K, A, t, dt) {
+      K.figs.forEach(function (f) { f.s.visible = f.sh.visible = false; });
+      var spin = t * 2.4; A.drum.rotation.x = spin; var c = A.drum.position;
+      A.inner.forEach(function (b, i) { var a = b.a + t * b.s, bb = b.b + t * b.s * 0.7; b.m.position.set(c.x + Math.cos(a) * b.r * 1.2, c.y + Math.sin(a) * Math.cos(bb) * b.r, c.z + Math.sin(bb) * b.r * 0.9); b.m.rotation.set(t * 3 + i, t * 2, 0); });
+      var T0 = [0.4, 0.7, 1.0], SX = [-2.2, -0.2, 1.8];
+      A.out.forEach(function (m, j) { var u = t - T0[j] + 0.3; if (u < 0) { m.visible = false; return; } m.visible = true; var fly = Math.min(1, u / 0.3), p0 = new THREE.Vector3(0, 2.1, 0.1), p1 = new THREE.Vector3(SX[j], 1.5, 1.4); var x = p0.x + (p1.x - p0.x) * fly, y = p0.y + (p1.y - p0.y) * fly + Math.sin(fly * Math.PI) * 1.1, z = p0.z + (p1.z - p0.z) * fly; if (fly >= 1) { var v = u - 0.3; y = p1.y + Math.abs(Math.sin(v * 14)) * 0.35 * Math.exp(-v * 7); } m.position.set(x, y, z); m.rotation.set(0, 0.25 * Math.sin(t * 2 + j) - (fly < 1 ? (1 - fly) * 6 : 0), 0); });
+      var gu = t - 1.45; A.gold.visible = gu > 0; A.glow.visible = gu > 0.2; if (gu > 0) { var e = kb3Sm(0, 0.35, gu), pop = 1 + 0.25 * Math.exp(-Math.max(0, gu - 0.3) * 6) * (gu > 0.25 ? 1 : 0); A.gold.position.set(0, 2.1 + 2.0 * e, 0.1 + 2.4 * e); A.gold.scale.setScalar(2.2 * (0.3 + 0.7 * e) * pop); A.gold.rotation.set(0.1 * Math.sin(t * 2), (1 - e) * 8 + 0.2 * Math.sin(t * 1.4), 0); A.glow.position.copy(A.gold.position); A.glow.position.z -= 0.6; A.glow.material.opacity = 0.7 + 0.3 * Math.sin(t * 8); A.gL.position.copy(A.gold.position); A.gL.position.z += 1.2; A.gL.intensity = 14 * e; if (!A.hit && gu >= 0.25) { A.hit = 1; if (!K.fx) { kw3Fx(K); } K.fx.pend = 1; } } else { A.gL.intensity = 0; }
+      var e2 = kb3Sm(0, 2.8, t); K.cam.position.set(1.6 - 1.6 * e2 + 0.2 * Math.sin(t * 0.7), 3.4 + 0.2 * e2, 11.5 - 2.5 * e2); K.cam.lookAt(0, 2.9, 0); K.cam.fov = 44; K.cam.updateProjectionMatrix();
     }
   }
 };
