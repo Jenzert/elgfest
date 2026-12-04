@@ -10908,6 +10908,7 @@ await wait(Math.max(180, 460 - i * 30));
 }
 await wait(500);
 var maj = cnt[0] === cnt[1] ? -1 : cnt[0] > cnt[1] ? 0 : 1, mult = n === total ? 2 : 1;
+if (kinoOk()) { await kinoScale(q, cnt, D.pick); }
 box.classList.add('done');
 if (maj < 0) { cards.forEach(function (cd) { cd.classList.add('tie'); }); say(pick(DM_LINES.split), 'ler'); SFX.play('boing'); }
 else { cards[maj].classList.add('win'); cards[1 - maj].classList.add('lose'); kinoSpot(cards[maj]); var q2 = stagePos(cards[maj]); burst(q2.x + q2.w / 2, q2.y + 40, 34, ['#FFD166', '#F6F1E7', '#FF9F6B'], 220); SFX.play('sting'); shake(s, 8); say(fill(pick(DM_LINES.win), { x: q[maj].charAt(0).toLowerCase() + q[maj].slice(1) }), 'ler'); }
@@ -12731,7 +12732,7 @@ async function kinoAwards(list) {
     var card = kqE(g, 'kqacard'); kqE(card, 'kqae', x.e); kqE(card, 'kqat', x.t);
     kqE(g, 'kqafront'); kqE(g, 'kqaflap'); kqE(g, 'kqaseal', '🦌');
     var nm = kqE(g, 'kqan'); kqLetters(nm, p.n || '', 0.85, 0.035); kqE(g, 'kqad', x.d || '');
-    var fg = kqE(g, 'kqafig'); if (p.a) { fg.appendChild(kqFig(p.a, 'happy', 240, p.c)); }
+    var fg = kqE(g, 'kqafig'); kqE(fg, 'kqapool'); if (p.a) { fg.appendChild(kqFig(p.a, 'happy', 280, p.c)); }
     return g;
   });
   kqE(w, 'kqvig'); kqE(w, 'kqbar t'); kqE(w, 'kqbar b');
@@ -12785,6 +12786,7 @@ function kqMenu() {
     ['Håndskriftanalysen', 'Hvem skrev?', 5, kqDemo(function (ps) { return kinoMatch('Jeg har en gang spist en hel pizza alene i dusjen', ps[1].k); })],
     ['Tidsmaskinen', 'Tidslinja', 4, function () { return kinoTime(1937, 'Kvikk Lunsj kommer i butikkene'); }],
     ['Hevnen', 'Sabotasjequiz', 4, kqDemo(function (ps) { return kinoSab(ps[0], ps[1], { e: '🌫️', n: 'Tåke', d: 'Svarene er tåkete i starten' }); })],
+    ['Vekta', 'Elgdilemma', 4, kqDemo(function (ps) { var pk = {}; ps.forEach(function (p, i) { pk[p.k] = i === 0 ? 0 : 1; }); return kinoScale(['Alltid være 10 minutter for sent', 'Alltid være 30 minutter for tidlig'], null, pk); })],
     ['Løgndetektoren', 'Bløffbingo', 4, kqDemo(function () { return kinoLie([{ x: 'Ost', truth: false }, { x: 'En gammel sykkel', truth: false }, { x: 'Tre elger', truth: false }, { x: 'En pinnsvinfamilie', truth: true }]); })],
     ['Spionen avsløres', 'Elgspionen', 5, kqDemo(function (ps) { return kinoSpy(ps[2] || ps[0], Math.random() < 0.6); })],
     ['Prisutdeling', 'Kveldens priser', 6, kqDemo(function (ps) { var a = [['🚀', 'Rakettrunden', '+380 poeng på én runde'], ['🎯', 'Stødig som en elg', 'Poeng i 4 runder'], ['📈', 'Comebacket', 'Klatret 3 plasser']]; return kinoAwards(a.slice(0, ps.length).map(function (x, i) { return { k: ps[i].k, e: x[0], t: x[1], d: x[2] }; })); })]
@@ -13238,6 +13240,31 @@ function kinoTension(x) {
   later(1850, function () { x.classList.remove('kqtnzoom'); w.classList.add('out'); setTimeout(function () { if (w.parentNode) { w.remove(); } }, 400); });
 }
 window.kinoTension = kinoTension;
+
+// ---- Elgdilemma: Vekta – stemmene faller i vektskålene, og vekta tipper mot skogens valg ----
+async function kinoScale(q, cnt, pick) {
+  var ks = Object.keys(pick || {}).filter(function (k) { return P(k); }); if (!ks.length) { return; }
+  var w = kqWrap('kqscale', 'kqsc');
+  kqE(w, 'kqscglow');
+  var hd = kqE(w, 'kqschd', 'Skogen veier'); 
+  var post = kqE(w, 'kqscpost'); kqE(w, 'kqscbase'); var beam = kqE(w, 'kqscbeam'); kqE(beam, 'kqscpin');
+  var pans = [0, 1].map(function (j) { var pn = kqE(w, 'kqscpan p' + j); kqE(pn, 'kqscch'); var bowl = kqE(pn, 'kqscbowl'); var pile = kqE(bowl, 'kqscpile'); var lab = kqE(pn, 'kqsclab', String(q[j] || '').slice(0, 60)); var num = kqE(pn, 'kqscnum', '0'); return { el: pn, pile: pile, num: num, n: 0 }; });
+  var res = kqE(w, 'kqscres');
+  kqE(w, 'kqvig'); kqE(w, 'kqbar t'); kqE(w, 'kqbar b');
+  var tot = ks.length, cx = 640, cy = 250, L = 300, ang = 0, vel = 0, tgt = 0, live = true;
+  function place() { var a = ang * Math.PI / 180; beam.style.transform = 'translate(-50%,-50%) rotate(' + ang.toFixed(2) + 'deg)'; pans.forEach(function (pn, j) { var s = j ? 1 : -1, x = cx + s * L * Math.cos(a), y = cy + s * L * Math.sin(a); pn.el.style.transform = 'translate(' + (x - 130).toFixed(1) + 'px,' + y.toFixed(1) + 'px)'; }); }
+  var last = performance.now();
+  (function loop() { if (!live || !w.isConnected) { return; } var now = performance.now(), dt = Math.min(0.05, (now - last) / 1000); last = now; vel += ((tgt - ang) * 60 - vel * 7) * dt; ang += vel * dt; place(); requestAnimationFrame(loop); })();
+  place(); void w.offsetWidth; w.classList.add('go'); try { SFX.play('whoosh'); } catch (e) {}
+  var order = ks.slice().sort(function () { return Math.random() - 0.5; }), t = 650, step = Math.max(110, Math.min(260, 1500 / order.length));
+  order.forEach(function (k) {
+    later(t, function () { if (!w.isConnected) { return; } var j = pick[k], p = P(k), pn = pans[j]; if (!p || !pn) { return; } var tk = (typeof avaEl === 'function' ? avaEl(p.a, 'happy', 44, p.c) : h('div', null, '●')); tk.classList.add('kqsctok'); pn.pile.appendChild(tk); pn.n++; pn.num.textContent = pn.n; tgt = Math.max(-16, Math.min(16, (pans[1].n - pans[0].n) / tot * 26)); vel += (j ? 1 : -1) * 18; try { SFX.play('pop'); } catch (e) {} });
+    t += step;
+  });
+  later(t + 350, function () { if (!w.isConnected) { return; } var a = pans[0].n, b = pans[1].n; w.classList.add('end'); if (a === b) { res.textContent = 'Helt likt!'; w.classList.add('tie'); vel += 40; try { SFX.play('boing'); } catch (e) {} } else { var m = a > b ? 0 : 1; pans[m].el.classList.add('win'); pans[1 - m].el.classList.add('lose'); res.textContent = 'Skogen har valgt'; try { SFX.play('thud'); SFX.play('sting'); } catch (e) {} } });
+  try { await wait(t + 2100); w.classList.add('out'); await wait(420); } finally { live = false; setTimeout(function () { if (w.parentNode) { w.remove(); } }, 600); }
+}
+window.kinoScale = kinoScale;
 
 // ---- Skogsrådet i 3D: bullet time med den ekte elgen, revolver, kula i sakte film rundt kamera ----
 var KB3 = null;
@@ -16053,4 +16080,34 @@ html.lett .srx.freeze .srxbg,html.lett .srx.freeze .srxhero{filter:none!importan
 html.lett .kqt .kqtgrain{display:none}
 .kqt .kqtb{text-shadow:none!important;filter:drop-shadow(0 6px 0 rgba(0,0,0,.55)) drop-shadow(0 0 26px var(--acc))}
 .kqt .kqtb span{background:linear-gradient(180deg,#ffffff 0%,#f4f0ff 40%,#bdb6d6 52%,#ffffff 64%,#e9e4ff 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+/* Prisutdeling: gullnavn og lyspøl under vinneren */
+.kqa .kqan{text-shadow:none;filter:drop-shadow(0 5px 0 rgba(0,0,0,.5)) drop-shadow(0 0 22px var(--pc))}
+.kqa .kqan span{background:linear-gradient(180deg,#fffbea 0%,#ffe08a 42%,#d8901e 52%,#ffd77a 70%,#fff0c0 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.kqa .kqafig{left:900px;top:200px;width:300px;height:340px}
+.kqa .kqapool{left:-40px;right:-40px;bottom:-26px;height:70px;border-radius:50%;background:radial-gradient(ellipse 50% 50% at 50% 50%,rgba(255,240,200,.55),rgba(255,240,200,0) 70%);opacity:0;transition:opacity .4s .2s}
+.kqa .kqafig.in .kqapool{opacity:1}
+.kqa .kqafig.in::before{content:'';position:absolute;left:50%;top:-260px;width:340px;height:620px;margin-left:-170px;background:linear-gradient(180deg,rgba(255,240,200,0),rgba(255,240,200,.16) 60%,rgba(255,240,200,.28));clip-path:polygon(42% 0,58% 0,100% 100%,0 100%);pointer-events:none}
+/* ---- Elgdilemma: Vekta ---- */
+.kq.kqsc{background:radial-gradient(ellipse 70% 70% at 50% 40%,#3a2418 0%,#140b07 75%)}
+.kqsc .kqscglow{left:50%;top:160px;width:900px;height:500px;margin-left:-450px;background:radial-gradient(ellipse 50% 50% at 50% 30%,rgba(255,190,120,.25),rgba(255,190,120,0) 70%)}
+.kqsc .kqschd{left:0;right:0;top:100px;text-align:center;font:800 22px/1 var(--display);letter-spacing:.4em;text-transform:uppercase;color:rgba(255,215,170,.75)}
+.kqsc .kqscpost{left:50%;top:250px;width:22px;height:330px;margin-left:-11px;border-radius:8px;background:linear-gradient(90deg,#7a5a2a,#f2cd7a 45%,#a77a30 60%,#5e4218);box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.kqsc .kqscbase{left:50%;top:570px;width:240px;height:30px;margin-left:-120px;border-radius:50%/40%;background:linear-gradient(180deg,#f2cd7a,#8a6224);box-shadow:0 12px 30px rgba(0,0,0,.6)}
+.kqsc .kqscbeam{left:640px;top:250px;width:640px;height:18px;border-radius:9px;background:linear-gradient(180deg,#fff0c0,#e2b35a 45%,#9a6c24);box-shadow:0 6px 18px rgba(0,0,0,.45);transform:translate(-50%,-50%)}
+.kqsc .kqscpin{left:50%;top:50%;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff6d6,#d9a548 55%,#7a5320);box-shadow:0 0 0 4px rgba(0,0,0,.25)}
+.kqsc .kqscpan{left:0;top:0;width:260px;height:300px}
+.kqsc .kqscch{left:50%;top:0;width:180px;height:120px;margin-left:-90px;background:linear-gradient(60deg,transparent 49%,rgba(240,205,130,.8) 49.5% 50.5%,transparent 51%),linear-gradient(-60deg,transparent 49%,rgba(240,205,130,.8) 49.5% 50.5%,transparent 51%)}
+.kqsc .kqscbowl{left:10px;top:118px;width:240px;height:70px;border-radius:0 0 120px 120px/0 0 70px 70px;background:linear-gradient(180deg,#f6d98a,#b8862e 60%,#6e4b17);box-shadow:inset 0 8px 0 rgba(255,255,255,.25),0 14px 24px rgba(0,0,0,.45)}
+.kqsc .kqscpile{left:12px;right:12px;bottom:46px;display:flex;flex-wrap:wrap-reverse;justify-content:center;gap:0 2px;position:absolute}
+.kqsc .kqsctok{position:relative!important;margin:-10px -4px;animation:kqScDrop .38s cubic-bezier(.5,0,.8,.4)}
+@keyframes kqScDrop{0%{transform:translateY(-260px);opacity:0}70%{opacity:1}85%{transform:translateY(5px)}100%{transform:none}}
+.kqsc .kqsclab{left:-30px;right:-30px;top:200px;text-align:center;font:800 24px/1.15 var(--display);color:#F6F1E7;text-shadow:0 2px 8px rgba(0,0,0,.8)}
+.kqsc .kqscnum{left:0;right:0;top:-74px;text-align:center;font:900 60px/1 var(--display);color:#FFD166;text-shadow:0 4px 0 rgba(0,0,0,.5)}
+.kqsc .kqscpan.win .kqscbowl{box-shadow:inset 0 8px 0 rgba(255,255,255,.3),0 0 50px rgba(255,209,102,.8)}
+.kqsc .kqscpan.win .kqsclab{color:#FFD166}
+.kqsc .kqscpan.lose{opacity:.55;transition:opacity .5s}
+.kqsc .kqscres{left:0;right:0;top:92px;text-align:center;font:900 50px/1 var(--display);color:#FFD166;text-transform:uppercase;letter-spacing:.04em;opacity:0;transform:scale(1.8);text-shadow:0 5px 0 rgba(0,0,0,.5),0 0 30px rgba(255,209,102,.5)}
+.kqsc.end .kqscres{animation:kqSaBig .35s cubic-bezier(.2,1.5,.4,1) forwards}
+@media (prefers-reduced-motion:reduce){.kq.kqsc{display:none}}
+.kqsc.end .kqschd{opacity:0;transition:opacity .2s}
 </style>
