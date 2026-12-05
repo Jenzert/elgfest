@@ -18482,6 +18482,10 @@ window.kqPhoneCue = kqPhoneCue;
 #s-staf.cmp .sfm{width:var(--sfmw,112px);height:var(--sfmw,112px);font-size:13px;rotate:none;transform:rotate(var(--r,0deg));transition:width .6s,height .6s}
 #s-staf.cmp .sfm canvas{width:calc(var(--sfmw,112px) - 10px);height:calc(var(--sfmw,112px) - 10px)}
 #s-staf.cmp .sfar{font-size:22px;color:var(--acc,#FFA9E0)}
+/* Pallen: figurene står PÅ pallen (navn og poeng over hodet), ikke svevende over navnet */
+.pcol .ptop b{order:-2;margin-top:0;text-shadow:0 2px 10px rgba(0,0,0,.6)}
+.pcol .ptop small{order:-1;margin-bottom:4px}
+.pcol .ptop .figw{position:relative;z-index:2;margin-bottom:-16px}
 </style>
 <script id="qrLib">//---------------------------------------------------------------------
 //
