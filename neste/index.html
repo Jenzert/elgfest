@@ -6297,7 +6297,7 @@ found: ['{n} fant kongla! Skarpe øyne.', 'Kongla ble tatt av {n}!', '{n} så ko
 
 // ---------- Gjettometeret ----------
 GAMES.push({ id: 'est', sh: 'Gjettometer', name: 'Gjettometeret', tag: 'Gjett tallet. Nærmest vinner.', who: '3–8 spillere', acc: '#7CC8FF', open: true });
-function estFmt(v) { return String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g, ' '); }
+function estFmt(v) { if (Math.abs(Math.round(v)) < 10000) { return String(Math.round(v)); } return String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g, ' '); }
 // [svar, spørsmål, min, maks, enhet]
 var EST_Q = [
 [4444, 'Hvor mange trinn har Flørli-trappa, verdens lengste tretrapp?', 500, 10000, 'trinn'],
@@ -12046,7 +12046,7 @@ await until(function () { return H.players.every(function (p) { return E.ans[p.k
 stopTimer(); s.classList.remove('on-v'); phase('ereveal'); $('wSub').textContent = 'Alle på linja!';
 // figures fly to their guesses; stack the ones that crowd each other
 var placed = [], keys = H.players.map(function (p) { return p.k; }).filter(function (k) { return E.ans[k] != null; }).sort(function (a, b) { return E.ans[a] - E.ans[b]; });
-var sx = estSpread(keys.map(function (k) { return px(E.ans[k]); }), AV + 14, X0, X0 + W); keys.forEach(function (k, i) { var tx = px(E.ans[k]), x = sx[i], lvl = 0; placed.push({ x: x, l: lvl }); later(i * 180, function () { var dot = h('i', 'edot'); dot.style.left = tx + 'px'; rl.appendChild(dot); if (Math.abs(x - tx) > 4) { var lk = h('i', 'elink'); lk.style.left = Math.min(x, tx) + 'px'; lk.style.width = Math.abs(x - tx) + 'px'; rl.appendChild(lk); } }); var f = figs[k]; later(i * 180, function () { f.classList.add('onl'); f.style.left = x + 'px'; f.style.setProperty('--lv', lvl); f.querySelector('.eval').textContent = estFmt(E.ans[k]); SFX.play('pop'); }); });
+var sx = estSpread(keys.map(function (k) { return px(E.ans[k]); }), AV + 14, X0, X0 + W); keys.forEach(function (k, i) { var tx = px(E.ans[k]), x = sx[i], lvl = (i > 0 && sx[i] - sx[i - 1] < 104 && placed[i - 1] && placed[i - 1].l === 0) ? 1 : 0; placed.push({ x: x, l: lvl }); later(i * 180, function () { var dot = h('i', 'edot'); dot.style.left = tx + 'px'; rl.appendChild(dot); if (Math.abs(x - tx) > 4) { var lk = h('i', 'elink'); lk.style.left = Math.min(x, tx) + 'px'; lk.style.width = Math.abs(x - tx) + 'px'; rl.appendChild(lk); } }); var f = figs[k]; later(i * 180, function () { f.classList.add('onl'); f.style.left = x + 'px'; f.style.setProperty('--lv', lvl); f.querySelector('.eval').textContent = estFmt(E.ans[k]); SFX.play('pop'); }); });
 H.players.forEach(function (p) { if (E.ans[p.k] == null) { figs[p.k].classList.add('lose', 'miss'); } });
 await wait(600 + keys.length * 180 + 900);
 s.classList.add('on-r'); SFX.play('drum', 1.2); say(pick(EST_LINES.drum), 'chill'); $('wSub').textContent = 'Og svaret er …'; kinoDrum(1500, '#7CC8FF'); await wait(1500);
