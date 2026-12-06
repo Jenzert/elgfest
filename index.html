@@ -20908,4 +20908,43 @@ window.elgNavn = function (names, total) {
   function boot() { setInterval(fsHide, 500); try { new MutationObserver(kick).observe(document.body, { childList: true, subtree: true }); var sfs = document.getElementById('s-staf'); if (sfs) { new MutationObserver(sfFit).observe(sfs, { attributes: true, attributeFilter: ['class'] }); } } catch (e) {} setInterval(fit, 1000); window.addEventListener('resize', kick); }
   if (document.readyState !== 'loading') { boot(); } else { document.addEventListener('DOMContentLoaded', boot); }
 })();
+
+// LANSERING: Mobil uten kode – forklar at Elgfest spilles på en stor skjerm, og la folk sende lenken til PC-en.
+(function () {
+  var web = /^https?:$/.test(location.protocol) && !/claude\.ai|claudeusercontent/.test(location.host);
+  var BASE = web ? location.origin + location.pathname.replace(/index\.html$/, '') : 'https://jenzert.github.io/elgfest/';
+  var shown = BASE.replace(/^https?:\/\//, '').replace(/\/$/, '');
+  var css = document.createElement('style'); css.id = 'mhCss';
+  css.textContent = [
+    '#mhHint{margin-top:6px;padding:16px 16px 14px;border-radius:20px;background:linear-gradient(160deg,rgba(63,214,192,.14),rgba(124,200,255,.06));border:1.5px solid rgba(63,214,192,.45);display:flex;flex-direction:column;gap:8px;animation:mhInn .5s cubic-bezier(.3,1.4,.5,1) both}',
+    '#mhHint b{font:800 18px/1.2 var(--display,inherit);color:var(--cream,#F6F1E7)}',
+    '#mhHint span{font-size:15px;line-height:1.4;color:var(--muted,#bdb3d9)}',
+    '#mhHint i{font-style:normal;white-space:nowrap}',
+    '#mhHint u{text-decoration:none;color:#3FD6C0;font-weight:800;white-space:nowrap}',
+    '#mhHint button{align-self:flex-start;font:800 16px var(--body,inherit);color:#1A1430;background:#3FD6C0;border:0;border-radius:999px;padding:10px 16px;min-height:44px;box-shadow:0 4px 0 #1f8f7f;cursor:pointer}',
+    '#mhHint button:active{transform:translateY(2px);box-shadow:0 2px 0 #1f8f7f}',
+    '@keyframes mhInn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}'
+  ].join('\n');
+  function tick() {
+    var root = document.getElementById('phone'); if (!root) { return; }
+    var ci = root.querySelector('#codeIn, input.codeIn'), hint = document.getElementById('mhHint');
+    var harKode = /kode=/.test(location.hash) || (ci && (ci.value || '').replace(/[^a-z]/gi, '').length >= 4);
+    if (!ci || harKode) { if (hint) { hint.remove(); } return; }
+    if (hint) { return; }
+    if (!document.getElementById('mhCss')) { (document.head || document.documentElement).appendChild(css); }
+    var btn = [].slice.call(root.querySelectorAll('button')).filter(function (b) { return /bli med/i.test(b.textContent); }).pop();
+    if (!btn) { return; }
+    hint = document.createElement('div'); hint.id = 'mhHint';
+    hint.innerHTML = '<b>📺 Ingen kode ennå?</b><span>Elgfest spilles på en stor skjerm. Åpne <u>' + shown + '</u> på PC-en eller <i>TV-en</i>. Der får dere koden, og alle blir med fra mobilen.</span><button type="button">Send lenken til PC-en</button>';
+    btn.parentNode.insertBefore(hint, btn.nextSibling);
+    var sb = hint.querySelector('button');
+    sb.addEventListener('click', function () {
+      var data = { title: 'Elgfest', text: 'Åpne Elgfest på PC-en eller TV-en:', url: BASE };
+      if (navigator.share) { navigator.share(data).catch(function () {}); return; }
+      try { navigator.clipboard.writeText(BASE).then(function () { sb.textContent = 'Lenke kopiert!'; }, function () { sb.textContent = shown; }); } catch (e) { sb.textContent = shown; }
+    });
+  }
+  setInterval(tick, 800);
+  document.addEventListener('input', function () { setTimeout(tick, 50); }, true);
+})();
 </script>
