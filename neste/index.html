@@ -38,12 +38,12 @@
         if (!T || !T.WebGLRenderer || T.__lett) { return; }
         T.__lett = true;
         var R = T.WebGLRenderer;
-        var W = function (p) { p = p || {}; p.antialias = false; p.powerPreference = 'high-performance'; var r = new R(p); try { var isp = r.setPixelRatio; r.setPixelRatio = function (v) { return isp.call(r, Math.min(v || 1, 1)); }; r.setPixelRatio(1); } catch (e) {} try { var ore = r.render; var ask = -9, hf = -9; r.render = function (sc, cam) { var cv = r.domElement, hopp = (FR & 1) && (ask === FR - 1 || hf === FR) && !r.__lettAlle && !!(cv && cv.isConnected); ask = FR; if (hopp) { hf = FR; return; } return ore.call(r, sc, cam); }; } catch (e) {} return r; };
+        var W = function (p) { p = p || {}; p.antialias = false; p.powerPreference = 'high-performance'; var r = new R(p); try { var isp = r.setPixelRatio; r.setPixelRatio = function (v) { return isp.call(r, Math.min(v || 1, 1)); }; r.setPixelRatio(1); } catch (e) {} try { var ore = r.render; var ask = -9, hf = -9; r.render = function (sc, cam) { var cv = r.domElement, hopp = window.__lett30 && (FR & 1) && (ask === FR - 1 || hf === FR) && !r.__lettAlle && !!(cv && cv.isConnected); ask = FR; if (hopp) { hf = FR; return; } return ore.call(r, sc, cam); }; } catch (e) {} return r; };
         W.prototype = R.prototype;
         T.WebGLRenderer = W;
       } catch (e) {}
     }
-    var FR = 0; (function tick() { FR++; requestAnimationFrame(tick); })();
+    var FR = 0, lastT = 0, ema = 16.7, slowT = 0, drops = 0, since = 0; window.__lett30 = false; window.__lettInfo = function () { return { fps30: window.__lett30, ms: Math.round(ema * 10) / 10, drops: drops }; }; (function tick(t) { FR++; if (t && lastT && t - lastT < 250) { var d = t - lastT; ema = ema * 0.94 + d * 0.06; if (!window.__lett30) { if (ema > 21) { slowT += d; if (slowT > 1500) { window.__lett30 = true; drops++; since = t; slowT = 0; } } else { slowT = Math.max(0, slowT - d); } } else if (drops < 3 && t - since > 45000) { window.__lett30 = false; ema = 16.7; } } lastT = t || lastT; requestAnimationFrame(tick); })(0);
     var _T;
     Object.defineProperty(window, 'THREE', { configurable: true, get: function () { return _T; }, set: function (v) { _T = v; Promise.resolve().then(function () { patch(_T); }); } });
   } catch (e) {}
