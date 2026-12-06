@@ -142,6 +142,7 @@
         presence: function () { return Promise.resolve(); },
         leave: function () { try { peer.destroy(); } catch (e) {} return Promise.resolve(); }
       };
+      setInterval(function () { conns.forEach(function (c) { send(c, { t: 'hb' }); }); }, 4000);
       start();
     });
   }
@@ -161,11 +162,11 @@
         var c = peer.connect(PFX + name, { reliable: true });
         conn = c;
         var ok = false;
-        c.on('open', function () { ok = true; hello(); });
-        c.on('data', function (m) { if (m && m.t === 'e') { ev.fire('e:' + m.type, { data: m.data }); } });
-        c.on('close', function () { if (conn === c && !left) { retryT = setTimeout(connect, 1500); } });
+        c.on('open', function () { ok = true; window.__elgTvOk = Date.now(); window.__elgTvLost = 0; hello(); });
+        c.on('data', function (m) { window.__elgTvSeen = Date.now(); if (m && m.t === 'e') { ev.fire('e:' + m.type, { data: m.data }); } });
+        c.on('close', function () { if (conn === c && !left) { window.__elgTvLost = window.__elgTvLost || Date.now(); retryT = setTimeout(connect, 1500); } });
         c.on('error', function () { if (conn === c && !left) { retryT = setTimeout(connect, 2000); } });
-        setTimeout(function () { if (!ok && conn === c && !left) { connect(); } }, 7000);
+        setTimeout(function () { if (!ok && conn === c && !left) { window.__elgTvLost = window.__elgTvLost || Date.now(); connect(); } }, 7000);
       }
       function newPeer() {
         try { if (peer) { peer.destroy(); } } catch (e) {}
@@ -8286,7 +8287,7 @@ if (kind === 'wow') { if (quiet) { mood('sjokk'); setTimeout(function () { mood(
 }
 
 // ---- host state ----
-var H = { code: pick(CODES), players: [], phase: 'lobby', round: 0, matchups: [], cur: null, fin: null, run: 0, skip: false, room: null, local: null, used: {}, endsAt: 0, dur: 0, lastJoin: 0, game: 'svar', dg: null };
+var H = { code: (function () { try { var k = sessionStorage.getItem('elgfest-tvkode'); if (k && /^[A-Z]{4}$/.test(k)) { window.__elgKodeHusket = k; return k; } } catch (e) {} return pick(CODES); })(), players: [], phase: 'lobby', round: 0, matchups: [], cur: null, fin: null, run: 0, skip: false, room: null, local: null, used: {}, endsAt: 0, dur: 0, lastJoin: 0, game: 'svar', dg: null };
 $('code').textContent = ''; H.code.split('').forEach(function (ch, i) { var sp = h('span', 'cl', ch); sp.style.animationDelay = (i * 0.18) + 's'; $('code').appendChild(sp); });
 function P(k) { for (var i = 0; i < H.players.length; i++) { if (H.players[i].k === k) { return H.players[i]; } } return null; }
 function freeColor() { var used = H.players.map(function (p) { return p.c; }); for (var i = 0; i < COLORS.length; i++) { if (used.indexOf(COLORS[i]) < 0) { return COLORS[i]; } } return pick(COLORS); }
@@ -8433,7 +8434,7 @@ var room = r[0], user = r[1];
 if (!room) { return noRoom(); }
 (user ? user.canEdit() : Promise.resolve(false)).then(function (ok) {
 if (!ok) { return noRoom(); }
-room.join('elgfest-' + H.code.toLowerCase()).then(function (nr) {
+(function elgProv(n) { return room.join('elgfest-' + H.code.toLowerCase()).then(function (nr) { try { sessionStorage.setItem('elgfest-tvkode', H.code); } catch (e) {} return nr; }, function (e) { if (n >= 10) { throw e; } var same = window.__elgKodeHusket === H.code && n < 4; if (!same) { var C = 'BDFGHJKLMNPRSTV', V = 'AEIOUY', r = function (x) { return x.charAt(Math.floor(Math.random() * x.length)); }; var fri = CODES.filter(function (c) { return c !== H.code && !(window.__elgProvd || {})[c]; }); window.__elgProvd = window.__elgProvd || {}; window.__elgProvd[H.code] = 1; var ny = ''; do { ny = r(C) + r(V) + r(C) + r(V); } while (/^(HOR|PUL|KUK|FIT|HOM|NEG|DIL|PIK|PUP|RUM|DOP|SEX|SUG|TIS|BAJ|MUS|FAN|JAV)/.test(ny)); H.code = n < 2 && fri.length ? pick(fri) : ny; $('code').textContent = ''; H.code.split('').forEach(function (ch, i) { var sp = h('span', 'cl', ch); sp.style.animationDelay = (i * 0.18) + 's'; $('code').appendChild(sp); }); console.warn('Elgfest: romkoden var opptatt, prøver', H.code); } return new Promise(function (ok) { setTimeout(ok, same ? 4000 : 400); }).then(function () { return elgProv(n + 1); }); }); })(0).then(function (nr) {
 H.room = nr;
 $('joinTxt').textContent = 'Åpne denne siden på mobilen og skriv inn koden';
 nr.onPeers(function (ch) { ch.peers.forEach(function (pe) { if (!pe.sameTab && pe.kind === 'viewer') { handleInput(pe.peer, pe.presence); } }); });
@@ -20986,5 +20987,22 @@ window.elgNavn = function (names, total) {
     setTimeout(function () { if (btn.isConnected) { btn.click(); } }, 350);
   }
   setInterval(tick, 500);
+})();
+// Mobil: beskjed hvis TV-en har vært borte i 15 s (lukket, ny fane eller ny kode).
+(function () {
+  var css = document.createElement('style');
+  css.textContent = '#tvBorte{position:fixed;left:12px;right:12px;top:calc(10px + env(safe-area-inset-top,0px));z-index:9999;background:#2a1f4a;border:1.5px solid #FFB547;border-radius:18px;padding:12px 14px;box-shadow:0 10px 30px rgba(0,0,0,.5);display:flex;flex-direction:column;gap:8px;font-family:var(--body,inherit);color:#F6F1E7;animation:tbInn .4s cubic-bezier(.3,1.4,.5,1)}#tvBorte b{font:800 17px/1.2 var(--display,inherit)}#tvBorte span{font-size:14px;line-height:1.35;color:#cfc6ea}#tvBorte button{align-self:flex-start;font:800 15px var(--body,inherit);background:#FFB547;color:#1A1430;border:0;border-radius:999px;padding:9px 14px;min-height:40px}@keyframes tbInn{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:none}}';
+  var visT = Date.now(); document.addEventListener('visibilitychange', function () { visT = Date.now(); });
+  setInterval(function () {
+    var root = document.getElementById('phone'), box = document.getElementById('tvBorte');
+    var seen = window.__elgTvSeen, borte = root && seen && Date.now() - seen > 15000 && Date.now() - visT > 8000 && document.visibilityState === 'visible' && !root.querySelector('#nameIn');
+    if (!borte) { if (box) { box.remove(); } return; }
+    if (box) { return; }
+    if (!css.isConnected) { document.head.appendChild(css); }
+    box = document.createElement('div'); box.id = 'tvBorte'; box.setAttribute('role', 'status');
+    box.innerHTML = '<b>📡 Finner ikke TV-en</b><span>Prøver igjen … Har TV-en fått en ny kode? Da kan du bli med på nytt.</span><button type="button">Skriv ny kode</button>';
+    box.querySelector('button').addEventListener('click', function () { try { sessionStorage.removeItem('elgfest-igjen'); } catch (e) {} location.href = location.pathname + location.search + '#mobil'; location.reload(); });
+    document.body.appendChild(box);
+  }, 1000);
 })();
 </script>
