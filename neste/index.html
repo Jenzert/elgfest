@@ -8305,7 +8305,7 @@ function addBot() { var have = H.players.map(function (p) { return p.k; }); for 
 function renderLobby() {
 var box = $('lobbyPlayers'); box.textContent = '';
 H.players.forEach(function (p, i) { var c = h('div', 'pf'); c.dataset.k = p.k; c.appendChild(figEl(p.a, 'happy', 92, p.c)); var tg = h('div', 'ptag', p.n); tg.style.background = p.c; if (p.bot) { tg.appendChild(h('i', null, 'bot')); } c.appendChild(tg); if (p.k === vipKey()) { c.classList.add('vip'); c.appendChild(h('span', 'crown', '👑')); } c.style.animation = p.shown ? 'none' : ''; box.appendChild(c); if (!p.shown) { p.shown = true; setTimeout(function () { var q = stagePos(c); burst(q.x + q.w / 2, q.y + q.h / 2, 18, [p.c, '#F6F1E7'], 90); }, 250); } });
-var free = 8 - H.players.length; for (var gi = 0; gi < free; gi++) { var gh = h('div', 'pf ghost'); gh.style.animation = 'none'; var gs = h('div', 'gsil'); gh.appendChild(gs); gh.appendChild(h('div', 'ptag', gi === 0 ? 'Ledig' : '')); box.appendChild(gh); }
+var free = 8 - H.players.length; for (var gi = 0; gi < free; gi++) { var gh = h('div', 'pf ghost'); gh.style.animation = 'none'; var gs = h('div', 'gsil'); gh.appendChild(gs); gh.appendChild(h('div', 'ptag', gi === 0 ? 'Din plass?' : '')); if (gi === 0) { gh.classList.add('gfirst'); } box.appendChild(gh); }
 $('startBtn').disabled = H.players.length < 3;
 $('startHint').textContent = H.players.length < 3 ? 'Dere må være minst 3. Bot-elger teller.' : H.players.length + ' spillere klare. Trykk start, eller la sjefen 👑 starte fra mobilen.';
 $('botBtn').disabled = H.players.length >= 8;
@@ -18497,6 +18497,10 @@ window.kqPhoneCue = kqPhoneCue;
 #stage.vc2on #bubble,#stage.vc2on .bubble{opacity:0!important;visibility:hidden!important;transition:none!important}
 .vc2win{left:24%!important;top:150px!important}
 .ph .pq{flex-shrink:0}
+#lobbyPlayers .pf.ghost.gfirst .gsil{animation:gInv 2.2s ease-in-out infinite;border-color:rgba(63,214,192,.7)!important}
+#lobbyPlayers .pf.ghost.gfirst .ptag{color:#3FD6C0;font-weight:800;max-width:none!important;overflow:visible!important;text-overflow:clip!important;white-space:nowrap}
+@keyframes gInv{0%,100%{box-shadow:0 0 0 0 rgba(63,214,192,0);transform:none}50%{box-shadow:0 0 22px 2px rgba(63,214,192,.35);transform:translateY(-3px)}}
+html.lett #lobbyPlayers .pf.ghost.gfirst .gsil{animation:none}
 </style>
 <script id="qrLib">//---------------------------------------------------------------------
 //
