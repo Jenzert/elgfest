@@ -142,6 +142,7 @@
         presence: function () { return Promise.resolve(); },
         leave: function () { try { peer.destroy(); } catch (e) {} return Promise.resolve(); }
       };
+      setInterval(function () { conns.forEach(function (c) { send(c, { t: 'hb' }); }); }, 4000);
       start();
     });
   }
@@ -162,7 +163,7 @@
         conn = c;
         var ok = false;
         c.on('open', function () { ok = true; window.__elgTvOk = Date.now(); window.__elgTvLost = 0; hello(); });
-        c.on('data', function (m) { if (m && m.t === 'e') { ev.fire('e:' + m.type, { data: m.data }); } });
+        c.on('data', function (m) { window.__elgTvSeen = Date.now(); if (m && m.t === 'e') { ev.fire('e:' + m.type, { data: m.data }); } });
         c.on('close', function () { if (conn === c && !left) { window.__elgTvLost = window.__elgTvLost || Date.now(); retryT = setTimeout(connect, 1500); } });
         c.on('error', function () { if (conn === c && !left) { retryT = setTimeout(connect, 2000); } });
         setTimeout(function () { if (!ok && conn === c && !left) { window.__elgTvLost = window.__elgTvLost || Date.now(); connect(); } }, 7000);
@@ -20991,9 +20992,10 @@ window.elgNavn = function (names, total) {
 (function () {
   var css = document.createElement('style');
   css.textContent = '#tvBorte{position:fixed;left:12px;right:12px;top:calc(10px + env(safe-area-inset-top,0px));z-index:9999;background:#2a1f4a;border:1.5px solid #FFB547;border-radius:18px;padding:12px 14px;box-shadow:0 10px 30px rgba(0,0,0,.5);display:flex;flex-direction:column;gap:8px;font-family:var(--body,inherit);color:#F6F1E7;animation:tbInn .4s cubic-bezier(.3,1.4,.5,1)}#tvBorte b{font:800 17px/1.2 var(--display,inherit)}#tvBorte span{font-size:14px;line-height:1.35;color:#cfc6ea}#tvBorte button{align-self:flex-start;font:800 15px var(--body,inherit);background:#FFB547;color:#1A1430;border:0;border-radius:999px;padding:9px 14px;min-height:40px}@keyframes tbInn{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:none}}';
+  var visT = Date.now(); document.addEventListener('visibilitychange', function () { visT = Date.now(); });
   setInterval(function () {
     var root = document.getElementById('phone'), box = document.getElementById('tvBorte');
-    var lost = window.__elgTvLost, borte = root && lost && Date.now() - lost > 15000 && !root.querySelector('#nameIn');
+    var seen = window.__elgTvSeen, borte = root && seen && Date.now() - seen > 15000 && Date.now() - visT > 8000 && document.visibilityState === 'visible' && !root.querySelector('#nameIn');
     if (!borte) { if (box) { box.remove(); } return; }
     if (box) { return; }
     if (!css.isConnected) { document.head.appendChild(css); }
