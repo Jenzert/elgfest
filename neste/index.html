@@ -20952,4 +20952,35 @@ window.elgNavn = function (names, total) {
   setInterval(tick, 800);
   document.addEventListener('input', function () { setTimeout(tick, 50); }, true);
 })();
+
+// LANSERING: Mobilen kommer rett inn igjen etter låsing/omlasting (samme fane, samme rom, innen 3 t).
+// Spill-ID-en er allerede stabil i sessionStorage (peer-shim); her husker vi navn + kode og trykker «Bli med» selv.
+(function () {
+  if (!/mobil|phone/.test(location.hash) && !document.getElementById('phone')) { /* sjekkes igjen i tick */ }
+  var KS = 'elgfest-igjen', KL = 'elgfest-navn', tried = false;
+  function hashKode() { var m = /kode=([A-Za-z]{4})/.exec(location.hash); return m ? m[1].toUpperCase() : ''; }
+  function lagre(c, n) { try { sessionStorage.setItem(KS, JSON.stringify({ c: c, n: n, t: Date.now() })); localStorage.setItem(KL, n); } catch (e) {} }
+  function hent() { try { var o = JSON.parse(sessionStorage.getItem(KS) || 'null'); if (o && o.c && o.n && Date.now() - o.t < 3 * 3600 * 1000) { return o; } } catch (e) {} return null; }
+  function tick() {
+    var root = document.getElementById('phone'); if (!root) { return; }
+    var nm = root.querySelector('#nameIn'), btn = root.querySelector('button.send');
+    if (!nm || !btn || !/bli med/i.test(btn.textContent)) { return; }
+    var ci = root.querySelector('#codeIn');
+    if (!btn.__igjen) {
+      btn.__igjen = true;
+      var husk = function () { var c = (ci ? ci.value : hashKode()).replace(/[^a-z]/gi, '').toUpperCase(), n = (nm.value || '').trim(); if (c.length === 4 && n) { lagre(c, n); } };
+      btn.addEventListener('click', husk, true);
+      nm.addEventListener('keydown', function (e) { if (e.key === 'Enter') { husk(); } }, true);
+      if (!nm.value) { try { var sist = localStorage.getItem(KL); if (sist) { nm.value = sist; } } catch (e) {} }
+    }
+    var o = hent(); if (!o || tried) { return; }
+    var kode = ci ? (ci.value || hashKode()) : hashKode();
+    if (kode && kode.toUpperCase() !== o.c) { return; }
+    if (ci && !ci.value) { ci.value = o.c; }
+    tried = true; nm.value = o.n;
+    var p = root.querySelector('.ph > p'); if (p) { p.textContent = 'Kobler deg inn igjen som ' + o.n + ' …'; }
+    setTimeout(function () { if (btn.isConnected) { btn.click(); } }, 350);
+  }
+  setInterval(tick, 500);
+})();
 </script>
