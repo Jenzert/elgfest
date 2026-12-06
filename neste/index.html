@@ -8286,7 +8286,7 @@ if (kind === 'wow') { if (quiet) { mood('sjokk'); setTimeout(function () { mood(
 }
 
 // ---- host state ----
-var H = { code: pick(CODES), players: [], phase: 'lobby', round: 0, matchups: [], cur: null, fin: null, run: 0, skip: false, room: null, local: null, used: {}, endsAt: 0, dur: 0, lastJoin: 0, game: 'svar', dg: null };
+var H = { code: (function () { try { var k = sessionStorage.getItem('elgfest-tvkode'); if (k && /^[A-Z]{4}$/.test(k)) { window.__elgKodeHusket = k; return k; } } catch (e) {} return pick(CODES); })(), players: [], phase: 'lobby', round: 0, matchups: [], cur: null, fin: null, run: 0, skip: false, room: null, local: null, used: {}, endsAt: 0, dur: 0, lastJoin: 0, game: 'svar', dg: null };
 $('code').textContent = ''; H.code.split('').forEach(function (ch, i) { var sp = h('span', 'cl', ch); sp.style.animationDelay = (i * 0.18) + 's'; $('code').appendChild(sp); });
 function P(k) { for (var i = 0; i < H.players.length; i++) { if (H.players[i].k === k) { return H.players[i]; } } return null; }
 function freeColor() { var used = H.players.map(function (p) { return p.c; }); for (var i = 0; i < COLORS.length; i++) { if (used.indexOf(COLORS[i]) < 0) { return COLORS[i]; } } return pick(COLORS); }
@@ -8433,7 +8433,7 @@ var room = r[0], user = r[1];
 if (!room) { return noRoom(); }
 (user ? user.canEdit() : Promise.resolve(false)).then(function (ok) {
 if (!ok) { return noRoom(); }
-room.join('elgfest-' + H.code.toLowerCase()).then(function (nr) {
+(function elgProv(n) { return room.join('elgfest-' + H.code.toLowerCase()).then(function (nr) { try { sessionStorage.setItem('elgfest-tvkode', H.code); } catch (e) {} return nr; }, function (e) { if (n >= 10) { throw e; } var same = window.__elgKodeHusket === H.code && n < 4; if (!same) { var C = 'BDFGHJKLMNPRSTV', V = 'AEIOUY', r = function (x) { return x.charAt(Math.floor(Math.random() * x.length)); }; var fri = CODES.filter(function (c) { return c !== H.code && !(window.__elgProvd || {})[c]; }); window.__elgProvd = window.__elgProvd || {}; window.__elgProvd[H.code] = 1; H.code = n < 2 && fri.length ? pick(fri) : r(C) + r(V) + r(C) + r(V); $('code').textContent = ''; H.code.split('').forEach(function (ch, i) { var sp = h('span', 'cl', ch); sp.style.animationDelay = (i * 0.18) + 's'; $('code').appendChild(sp); }); console.warn('Elgfest: romkoden var opptatt, prøver', H.code); } return new Promise(function (ok) { setTimeout(ok, same ? 4000 : 400); }).then(function () { return elgProv(n + 1); }); }); })(0).then(function (nr) {
 H.room = nr;
 $('joinTxt').textContent = 'Åpne denne siden på mobilen og skriv inn koden';
 nr.onPeers(function (ch) { ch.peers.forEach(function (pe) { if (!pe.sameTab && pe.kind === 'viewer') { handleInput(pe.peer, pe.presence); } }); });
