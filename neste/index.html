@@ -21005,4 +21005,74 @@ window.elgNavn = function (names, total) {
     document.body.appendChild(box);
   }, 1000);
 })();
+
+// LANSERING: Automatisk kvalitet. «lett»-modus (fra julebordet) slår av ~40 filmeffekter (pyro, flammer, kornfilm, lysstråler, røyk ...).
+// Har maskinen god margin etter 6 s, slås full kvalitet på. Begynner den å slite (__lett30 fra lett.js), går den tilbake til lett.
+// #lett i adressen = alltid lett, #full = alltid full (lett.js).
+(function () {
+  var H = document.documentElement;
+  if (/full|lett|mobil/.test(location.hash) || window.matchMedia('(pointer:coarse)').matches || !H.classList.contains('lett') || typeof window.__lettInfo !== 'function') { return; }
+  var opp = false, nedganger = 0, start = Date.now();
+  function opp1() { opp = true; H.classList.remove('lett'); H.classList.add('fullAuto'); try { console.info('Elgfest: full kvalitet', window.__lettInfo()); } catch (e) {} }
+  function ned() { opp = false; nedganger++; H.classList.add('lett'); H.classList.remove('fullAuto'); try { console.info('Elgfest: tilbake til lett modus', window.__lettInfo()); } catch (e) {} }
+  setInterval(function () {
+    if (document.visibilityState !== 'visible') { return; }
+    var i = window.__lettInfo();
+    if (!opp) {
+      if (nedganger < 2 && Date.now() - start > 6000 && !i.fps30 && i.ms < 17.5) { opp1(); }
+    } else if (i.fps30) { ned(); start = Date.now() + 30000; }
+  }, 1000);
+  window.__elgKval = function () { return { full: opp, nedganger: nedganger, info: window.__lettInfo() }; };
+})();
+
+// LANSERING: Filmatiske skjermbytter på TV. Når en ny skjerm (.scr) kommer inn, glir innholdet inn i trinn
+// (tittel først, så kort, så resten), og en lysstripe sveiper over bildet. Bruker Web Animations med composite:'add',
+// så spillets egne animasjoner og skjult/synlig-tilstand får være i fred (opacity legges til, ikke overstyres).
+(function () {
+  if (/mobil/.test(location.hash)) { return; }
+  var stage = document.getElementById('stage'), sw = null, sist = 0;
+  var kanAdd = (function () { try { var a = document.createElement('i').animate([{ opacity: 0 }, { opacity: 0 }], { duration: 1, composite: 'add' }); a.cancel(); return true; } catch (e) { return false; } })();
+  if (!kanAdd || !stage) { return; }
+  function synlig(el) { if (!el.getClientRects().length) { return false; } var cs = getComputedStyle(el); return cs.visibility !== 'hidden' && cs.display !== 'none'; }
+  function trinn(scr) {
+    var kids = Array.prototype.filter.call(scr.children, function (k) { return !/^(SCRIPT|STYLE|CANVAS)$/.test(k.tagName) && synlig(k); });
+    if (kids.length === 1 && kids[0].children.length > 1 && kids[0].children.length < 10) { kids = Array.prototype.filter.call(kids[0].children, synlig); }
+    kids = kids.slice(0, 9);
+    var n = 0;
+    kids.forEach(function (k) {
+      var r = k.getBoundingClientRect(); if (r.width < 8 || r.height < 8) { return; }
+      var d = 120 + n * 75; n++;
+      var stor = r.width > 900 && r.height > 400;
+      try {
+        k.animate([{ opacity: -1 }, { opacity: 0 }], { duration: 520, delay: d, easing: 'cubic-bezier(.2,.7,.3,1)', fill: 'backwards', composite: 'add' });
+        k.animate([{ translate: stor ? '0 14px' : '0 34px', scale: stor ? '.99' : '.94' }, { translate: '0 0', scale: '1' }], { duration: 760, delay: d, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'backwards', composite: 'add' });
+      } catch (e) {}
+    });
+  }
+  function sveip() {
+    if (!sw) { sw = document.createElement('div'); sw.id = 'ovgSweep'; sw.setAttribute('aria-hidden', 'true'); stage.appendChild(sw); }
+    try { sw.getAnimations().forEach(function (a) { a.cancel(); }); } catch (e) {}
+    sw.animate([{ transform: 'translateX(-70%) skewX(-18deg)', opacity: 0 }, { opacity: 1, offset: .25 }, { opacity: .9, offset: .7 }, { transform: 'translateX(170%) skewX(-18deg)', opacity: 0 }], { duration: 900, easing: 'cubic-bezier(.4,0,.2,1)' });
+  }
+  var css = document.createElement('style'); css.id = 'ovgCss';
+  css.textContent = '#ovgSweep{position:absolute;top:-10%;bottom:-10%;left:0;width:38%;pointer-events:none;z-index:60;opacity:0;mix-blend-mode:screen;background:linear-gradient(90deg,rgba(255,200,120,0) 0%,rgba(255,210,140,.10) 38%,rgba(255,240,210,.32) 50%,rgba(255,210,140,.10) 62%,rgba(255,200,120,0) 100%);will-change:transform,opacity}' +
+    'html.lett #ovgSweep{display:none}';
+  document.head.appendChild(css);
+  function ny(nx) {
+    if (window.__utenOvergang) { return; }
+    var t = Date.now();
+    requestAnimationFrame(function () { trinn(nx); });
+    if (nx.id !== 's-lobby' && t - sist > 1200) { sveip(); }
+    sist = t;
+  }
+  new MutationObserver(function (ms) {
+    ms.forEach(function (m) {
+      var el = m.target;
+      if (!el.classList || !el.classList.contains('scr') || !stage.contains(el)) { return; }
+      var var1 = (m.oldValue || '').split(/\s+/).indexOf('on') >= 0, nå = el.classList.contains('on');
+      if (nå && !var1) { ny(el); }
+    });
+  }).observe(stage, { subtree: true, attributes: true, attributeFilter: ['class'], attributeOldValue: true });
+  window.__elgOvg = function (id) { var el = document.getElementById(id); if (el) { ny(el); } };
+})();
 </script>
