@@ -18522,6 +18522,15 @@ html.lett #lobbyPlayers .pf.ghost.gfirst .gsil{animation:none}
 #s-fvote .fcard .who,#s-fvote .fcard .tag.vf{color:var(--night)}
 #s-fvote .fcard .who small{color:#0f8f7c}
 #s-fvote .fcard.best{box-shadow:0 0 0 5px var(--teal),0 0 50px rgba(61,217,193,.45),0 16px 30px rgba(0,0,0,.38)}
+/* Elgdilemma: kortene får fargekant, stor vannmerke-bokstav og større tekst; «eller» tydeligere */
+#s-who .dmc{box-shadow:inset 0 9px 0 var(--dc),0 10px 0 rgba(0,0,0,.28),0 26px 50px rgba(0,0,0,.35)}
+#s-who .dmc::after{position:absolute;right:-6px;bottom:-58px;font:800 260px/1 var(--display);color:var(--dc);opacity:.2;z-index:-1;pointer-events:none}
+#s-who .dmc.dma::after{content:"A"}
+#s-who .dmc.dmb::after{content:"B"}
+#s-who .dmt{font-size:33px;line-height:1.14;margin-top:16px}
+#s-who .dmor{font-size:24px;padding:10px 20px;box-shadow:0 0 0 6px rgba(255,209,102,.15),0 0 40px rgba(255,209,102,.45)}
+#s-who .dmc.win{box-shadow:inset 0 9px 0 var(--dc),0 0 0 6px #FFD166,0 10px 0 rgba(0,0,0,.28),0 0 70px rgba(255,209,102,.5)}
+#s-who .dmc.tie{box-shadow:inset 0 9px 0 var(--dc),0 0 0 5px #C9A7FF,0 10px 0 rgba(0,0,0,.28)}
 </style>
 <script id="qrLib">//---------------------------------------------------------------------
 //
