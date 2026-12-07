@@ -18538,6 +18538,10 @@ html.lett #lobbyPlayers .pf.ghost.gfirst .gsil{animation:none}
 #s-who.hskrev .wbar{top:250px}
 #s-who.hskrev .wqc.lang:has(.bsm){font-size:36px}
 #s-who.hskrev .wqc.lang2:has(.bsm){font-size:27px}
+/* Bløffbingo: større tekst på kulene, lettere å lese fra sofaen */
+#s-bingo .ball .tx{font-size:20px;line-height:1.1;width:114px;letter-spacing:-.01em}
+#s-bingo .ball .tx.lng{font-size:14px;line-height:1.12}
+#s-bingo .ball .tx.lng.mid{font-size:16.5px}
 </style>
 <script id="qrLib">//---------------------------------------------------------------------
 //
@@ -20956,6 +20960,8 @@ window.elgNavn = function (names, total) {
 })();
 /* Hvem skrev?: lange sitater får mindre skrift så lappen ikke vokser over tidslinja */
 setInterval(function () { var q = document.querySelector('#s-who.hskrev .wqc'); if (!q) return; var b = q.querySelector('.bq'); var L = 0; if (b) { Array.prototype.forEach.call(b.childNodes, function (n) { if (!(n.classList && n.classList.contains('bsm'))) { L += (n.textContent || '').length; } }); } q.classList.toggle('lang', L > 30 && L <= 60); q.classList.toggle('lang2', L > 60); }, 250);
+/* Bløffbingo: ett mellomlangt ord (f.eks. «Sjakkpartier») får mellomstørrelse i stedet for minste skrift */
+setInterval(function () { var xs = document.querySelectorAll('#s-bingo .ball .tx.lng:not(.mchk)'); for (var i = 0; i < xs.length; i++) { var t = xs[i].textContent || '', w = t.split(/\s+/).reduce(function (m, x) { return Math.max(m, x.length); }, 0); xs[i].classList.add('mchk'); if (w <= 13 && t.length <= 24) { xs[i].classList.add('mid'); } } }, 300);
 
 // LANSERING: Mobil uten kode – forklar at Elgfest spilles på en stor skjerm, og la folk sende lenken til PC-en.
 (function () {
