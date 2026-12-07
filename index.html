@@ -18748,6 +18748,16 @@ html.lett #vsw .vbolt path.g{filter:none;opacity:.5}
 @keyframes vxStreak{0%{opacity:0;transform:scaleX(.1)}15%{opacity:1}100%{opacity:0;transform:scaleX(1.3)}}
 #vsw .vstreak{top:50%;margin-top:-33px}
 html.lett #stage .tw .vbeam{filter:none}
+/* Pallen: konsertscene – LED-vegg bak, søkelys som sveiper og blankt gulv med speiling */
+#s-pod::before{content:"";position:absolute;left:0;right:0;top:0;height:560px;pointer-events:none;z-index:0;background:repeating-linear-gradient(90deg,rgba(255,209,102,.0) 0 22px,rgba(255,209,102,.10) 22px 26px),radial-gradient(ellipse 60% 70% at 50% 100%,rgba(255,181,71,.28),transparent 70%);-webkit-mask:linear-gradient(180deg,transparent,#000 40%,#000 80%,transparent);mask:linear-gradient(180deg,transparent,#000 40%,#000 80%,transparent);animation:podLed 3.2s ease-in-out infinite alternate}
+@keyframes podLed{from{opacity:.55}to{opacity:1}}
+#s-pod .podstage::before,#s-pod .podstage::after{content:"";position:absolute;bottom:0;width:300px;height:1000px;margin-left:-150px;pointer-events:none;z-index:1;background:linear-gradient(0deg,rgba(255,244,214,.38),rgba(255,244,214,.06) 70%,transparent);clip-path:polygon(46% 100%,54% 100%,100% 0,0 0);mix-blend-mode:screen;transform-origin:50% 100%}
+#s-pod .podstage::before{left:12%;animation:podBeamA 4.5s ease-in-out infinite alternate}
+#s-pod .podstage::after{left:88%;animation:podBeamB 5.2s ease-in-out infinite alternate}
+@keyframes podBeamA{from{transform:rotate(-30deg)}to{transform:rotate(22deg)}}
+@keyframes podBeamB{from{transform:rotate(30deg)}to{transform:rotate(-22deg)}}
+#s-pod{background-image:linear-gradient(180deg,transparent 78%,rgba(255,209,102,.07) 78.2%,rgba(255,255,255,.04) 84%,transparent)}
+html.lett #s-pod::before{animation:none}
 </style>
 <script id="qrLib">//---------------------------------------------------------------------
 //
