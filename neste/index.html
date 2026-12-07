@@ -9440,6 +9440,162 @@ SPY_CATS['Ferie'] = { g: ['reise', 'fri', 'sommer', 'koffert', 'bilder'], w: {
 dedupe(PROMPTS, 0); dedupe(FINALS, 0); dedupe(WHO_Q); dedupe(SKREV_Q, 0); dedupe(DILEM, 0); dedupe(BINGO, 0); dedupe(QUIZ, 0); dedupe(EST_Q, 1); dedupe(TID_EV, 1);
 [DRAW_PROMPTS, SHIRT_DRAW, SHIRT_SLOG, BOT_SLOGANS, AUK_DRAW, STAF_GUESS, RAAD_GOOD, RAAD_BAD].forEach(function (a) { dedupe(a); });
 })();
+// ================= Bedre spørsmål til lanseringen (2026-12-07) =================
+// Nye fest-/drikkelekspørsmål kommer først (til de er sett). Julebord-spørsmål (sjefen, kollegaer, gløgg …) havner bakerst
+// når Julebord-modus er av. Svake spørsmål og dubletter er fjernet.
+(function () {
+var NY = {};
+function low(x) { return String(itemKey(x)).toLowerCase().trim(); }
+function add(a, xs) { if (!Array.isArray(a)) { return; } var have = {}; a.forEach(function (x) { have[low(x)] = 1; }); xs.forEach(function (x) { var k = low(x); if (have[k]) { return; } have[k] = 1; a.push(x); NY[itemKey(x)] = 1; }); }
+function drop(a, keys) { if (!Array.isArray(a)) { return; } var ks = keys.map(function (k) { return String(itemKey(k)).toLowerCase().trim(); }); for (var j = a.length - 1; j >= 0; j--) { if (ks.indexOf(low(a[j])) >= 0) { a.splice(j, 1); } } }
+
+// ---------- Svarduell ----------
+drop(PROMPTS, ['Hvem er kongen av skogen?', 'Hvorfor lagde de fortau?', 'Det første en klokke sier hvis den kunne snakke', 'Den dummeste grunnen til å slå opp', 'Den dårligste unnskyldningen for å komme for sent', 'Hva katter egentlig gjør mens du er på jobb', 'Ting du ikke vil høre fra tannlegen', 'Hva GPS-en egentlig har lyst til å si', 'Hva det egentlig står i lappen fra borettslaget']);
+add(PROMPTS, [
+["Det du egentlig mener når du sier «Vi tar en rolig kveld»", ["Vi ses på legevakta.", "Rolig til klokka ti. Så kaos.", "Jeg har allerede meldt meg syk i morgen."]],
+["Det verste å oppdage i Snapchat-historien din dagen etter", ["En 40 sekunder lang video av en lyktestolpe.", "Meg som synger for en taxisjåfør.", "Jeg la ut kebaben. Tolv ganger."]],
+["Den mest skuffende grunnen til at politiet stoppet festen", ["Naboen klaget på at musikken var for dårlig.", "Elgen ringte dem selv.", "De ville bare være med."]],
+["Det taxisjåføren forteller kona si om deg i morgen", ["Hen sang hele «Bohemian Rhapsody». Alle stemmene.", "Hen ville betale med halve kebaben.", "Hen ga meg aksjetips og et kyss på kinnet."]],
+["Den verste drinken du kan lage av det som står igjen i skapet", ["Akevitt med Solo og et dryss kanel.", "Eggelikør og Farris.", "Det som var i flaska uten etikett."]],
+["Det første du sier når du våkner i feil seng", ["«Hvem eier denne katten?»", "«Er dette IKEA?»", "«Takk for maten.»"]],
+["Det du skriver i gruppechatten for å late som du ikke var fullest", ["«Godt dere kom dere hjem alle sammen ❤️»", "«Hvem var det som sang? Haha.»", "«Jeg gikk tidlig, husker dere?»"]],
+["Det verste å høre fra badet på en fest", ["«Har noen en hammer?»", "«Ikke kom inn. Og ikke ring noen.»", "Applaus."]],
+["Et ærlig navn på et utested i Norge", ["Dyr øl og dårlig DJ", "Kø til klokka ett", "Siste sjanse"]],
+["Det vorsverten egentlig tenker når du kommer med én pils", ["Hen kommer til å drikke vodkaen min.", "Én pils. Til en fest. Modig.", "Jeg merker meg dette. For alltid."]],
+["Det verste å rope akkurat når musikken stopper", ["«… OG DERFOR ER JEG SINGEL!»", "«HVEM HAR SPIST KEBABEN MIN?»", "«JEG ELSKER DEG, ROGER!»"]],
+["En ny drikkelek ingen burde spille", ["Skål hver gang noen nevner eksen sin.", "Drikk hver gang elgen blunker.", "Den som går på do, må synge på vei tilbake."]],
+["Det verste du kan finne på mobilen din dagen etter", ["En ny kontakt som heter «IKKE RING».", "17 tapte anrop fra mamma.", "En kvittering på en kajakk."]],
+["Det festens DJ egentlig har på spillelista", ["Seks timer med panfløyte.", "Bare «Ice Ice Baby». På repeat.", "Lyden av en oppvaskmaskin."]],
+["Det du sier for å snike i køen på utestedet", ["«Jeg er DJ-ens mor.»", "«Jeg har en elg i bilen.»", "«Jeg er fra kommunen.»"]],
+["Den verste talen i en 30-årsdag", ["«Jeg trodde aldri du skulle bli så gammel.»", "«La oss minnes alle eksene dine. Vi har tid.»", "«Takk for invitasjonen. Jeg har ikke fått mat.»"]],
+["Det nachspielet egentlig handler om", ["Å finne ut hvem som eier leiligheten.", "En lang diskusjon om svevebaner.", "En boks Twist fra et kjøkkenskap."]],
+["Det verste å si i en taxi klokka fire", ["«Kan du kjøre meg til Spania?»", "«Følg den bilen!»", "«Jeg har bare Vipps. Og kjærlighet.»"]],
+["Hva kebabsjappa egentlig tenker klokka tre om natta", ["Dere er grunnen til at jeg har hus på Gran Canaria.", "Neste som sier «ekstra saus» må vente.", "Samme gjeng som i går."]],
+["Det mest overdrevne du har lovt i fylla", ["At vi skal sykle til Roma neste sommer.", "At jeg skal være forlover. For en jeg nettopp møtte.", "At vi skal kjøpe båt. Sammen."]],
+["Det verste å si når noen viser deg den nye tatoveringen sin", ["«Skal det være en hest?»", "«Den går nok bort.»", "«Onkelen min har samme. Fra fengselet.»"]],
+["Det du egentlig sier til deg selv i speilet på do på fest", ["«Du er vakker. Og litt full.»", "«Én til. Så går vi.»", "«Ikke ring hen.»"]],
+["Hva naboen egentlig skriver i klagen etter festen", ["«Hvorfor ble ikke jeg invitert?»", "«Den tredje låten var bra. Resten ikke.»", "«Hvem eier elgen i oppgangen?»"]],
+["Det verste å høre fra kompisen som har tatt over musikken", ["«Denne er tolv minutter, men den tar seg opp!»", "«Nå kommer bare låter jeg har laget selv.»", "«Hvem vil høre hvalsang?»"]],
+["Den dårligste unnskyldningen for å gå tidlig hjem fra fest", ["«Planten min har det tøft.»", "«Jeg må stå opp tidlig og gjøre ingenting.»", "«Elgen ringte. Han trenger meg.»"]],
+["Det du sier når du blir tatt i å drikke fra feil glass", ["«Jeg sjekket det for gift.»", "«Det var mitt tidligere i kveld.»", "«Skål, da!»"]],
+["Det første du googler når du våkner med bakrus", ["«Kan man dø av skam?»", "«Pizza levering åpent nå»", "«Hvordan slette en story før folk våkner»"]],
+["Det mest norske å si når festen blir for vill", ["«Skal vi ta en kopp kaffe?»", "«Er det noen som vil gå en tur?»", "«Husk at vi har naboer.»"]],
+["Det verste å finne i kjøleskapet dagen etter fest", ["En sko.", "Mobilen min. Kald.", "En lapp: «Unnskyld for alt. Hilsen elgen.»"]],
+["Det bartenderen egentlig skriver på kvitteringen din", ["Kunden er en fare for seg selv.", "Betalte med telefonnummeret sitt.", "Gi hen vann. Mye vann."]],
+["Det du sier når du har sovnet på fest og alle har tegnet på deg", ["«Det er kunst. Og jeg er lerretet.»", "«Hvem tegnet barten? Den er fin.»", "«Jeg var våken hele tiden.»"]],
+["En ny vorsregel som burde vært lov", ["Den som tar med Smirnoff Ice, må drikke den selv.", "Ingen får snakke om jobb før tredje øl.", "Verten velger musikken. Ikke Kjetil."]],
+["Tittelen på kvelden når den blir film", ["Den som ikke kom hjem", "Elg på nachspiel", "Fast & Furious: Gløgg"]],
+["Det du hvisker til pizzabudet klokka to", ["«Bli med inn.»", "«Du er dagens helt.»", "«Ikke si det til noen.»"]],
+["Den mest pinlige sangen å velge på karaoke", ["Nasjonalsangen, på tysk.", "En sang du har skrevet selv om eksen.", "«Let It Go» med full koreografi."]],
+["Hva elgen egentlig gjør på vors", ["Drikker opp all Munkholmen.", "Forteller den samme historien fra Tyskland.", "Starter en ølstafett ingen ba om."]],
+["Det verste å skrive i gruppechatten klokka 03:47", ["«Hvem er våken? Jeg har en idé.»", "«Jeg står utenfor. Hvem bor her?»", "«Ærlig talt: hvem av dere liker meg?»"]],
+["Den verste grunnen til å bli kastet ut av et utested", ["Prøvde å ta med en elg inn.", "Ba DJ-en spille Kaizers. Tjue ganger.", "Danset på bardisken. Med sko."]],
+["Det dørvakta egentlig tenker når du sier «Jeg er helt edru»", ["Du har på deg to forskjellige sko.", "Du snakker med søppelbøtta.", "Det sa du i går også."]],
+["Det du sier for å få siste stykke pizza", ["«Jeg har ikke spist siden mai.»", "«Jeg tok oppvasken i 2019.»", "«Elgen sa det var mitt.»"]]
+]);
+
+// ---------- Finaler (Siste stikk) ----------
+add(FINALS, [
+['Det denne gjengen blir kjent for etter i kveld', ['Elgdansen.', 'At politiet kjenner oss på navn.', 'Verdens lengste skål.', 'At ingen husker noe.', 'Det legendariske nachspielet.']],
+['Første setning i memoarene til den fulleste her i kveld', ['Det startet med «bare én til».', 'Jeg hadde aldri tenkt å synge.', 'Elgen tvang meg.', 'Det var ikke min idé.', 'Jeg våknet i en kano.']],
+['Det dere skriver i gruppechatten i morgen', ['Hvem har jakka mi?', 'Vi snakker ikke om det.', 'Når er neste gang?', 'Unnskyld til naboen.', 'Hvem tok bildet av elgen?']],
+['Kveldens ærligste skål', ['For de som har betalt.', 'For at ingen ringer eksen.', 'For elgen. Han fortjener det.', 'For at vi fortsatt står.', 'For at mandag ikke finnes.']],
+['Det naboene forteller politiet om denne festen', ['Det var mye sang. Dårlig sang.', 'De ropte «ELGFEST» hele natta.', 'En elg ble sett på balkongen.', 'Det luktet taco i hele oppgangen.', 'Vi ble ikke invitert.']],
+['Navnet på drikkeleken dere finner opp i kveld', ['Elgstafett', 'Gevirgate', 'Shot-roulette', 'Den som blunker, taper', 'Skål for elgen']],
+['Det som står på gravsteinen til denne festen', ['Her hviler verdigheten.', 'Den var for god til å vare.', 'Skål.', 'Ingen fikk sove.', 'Elgen vant.']],
+['Det elgen sier til politiet når de banker på', ['«Det er ikke min fest.»', '«Vil dere være med?»', '«Jeg er bare en elg.»', '«Skru opp, sa du?»', '«Hvem ringte dere?»']]
+]);
+
+// ---------- Hvem i rommet ----------
+drop(WHO_Q, ['Hvem har en hemmelig konto ingen vet om?', 'Hvem sier «vi må ta en kaffe snart» og mener det aldri?', 'Hvem blir kjent med elgen først?']);
+add(WHO_Q, [
+'Hvem blir først full i kveld?', 'Hvem drikker fortsatt når sola står opp?', 'Hvem sier «én til, så går vi» minst fem ganger i kveld?', 'Hvem havner på nachspiel hos en fremmed?',
+'Hvem havner på et bilde i kveld som blir slettet i morgen?', 'Hvem mister mobilen før kvelden er over?', 'Hvem har den beste fyllehistorien som ingen tror på?', 'Hvem blir nektet inngang på utestedet i kveld?',
+'Hvem ringer mamma i fylla?', 'Hvem bestiller pizza til alle uten å spørre noen?', 'Hvem begynner å snakke engelsk etter fire øl?', 'Hvem tar over musikken uten å spørre?',
+'Hvem blir bestevenn med en fremmed på do?', 'Hvem forsvinner fra festen uten å si ha det?', 'Hvem tror de kan breakdance etter midnatt?', 'Hvem sovner med skoa på i natt?',
+'Hvem kommer hjem fra Syden med en tatovering?', 'Hvem flørter med alle, også elgen?', 'Hvem har en drikkelek de alltid maser om å spille?', 'Hvem tåler mest, men later som de er edru?',
+'Hvem hadde blitt kastet ut av Paradise Hotel første uke?', 'Hvem forteller den samme historien for tredje gang i kveld?', 'Hvem drikker av andres glass når de tror ingen ser?', 'Hvem gifter seg mest sannsynlig i Las Vegas?',
+'Hvem ville havnet på Ex on the Beach?', 'Hvem gråter når «Hallelujah» kommer på?', 'Hvem skriver «vi må gjøre dette oftere» i gruppechatten i morgen?', 'Hvem har flest hemmeligheter fra russetida?',
+'Hvem lager den beste drinken av det som er igjen i skapet?', 'Hvem tror de synger bedre jo mer de drikker?', 'Hvem tar shots uten å grimasere?', 'Hvem er farligst å spille drikkelek mot?',
+'Hvem vil ha nachspiel hjemme hos seg, men har ikke ryddet?', 'Hvem har sjekket opp noen med en grusom ordspill-replikk?', 'Hvem havner i diskusjon med dørvakta i kveld?', 'Hvem ender med kebab i håret i natt?'
+]);
+
+// ---------- Hvem skrev? ----------
+drop(SKREV_Q, ['Hva ville du gjort om du var usynlig en dag?', 'Hva er det merkeligste du har spist?', 'Hva er ditt mest unyttige talent?', 'Hva var det siste du googlet?', 'Hva er det rareste du har kjøpt på nett?', 'Hva er det beste med deg?', 'Hvilket dyr ville du vært?', 'Hva er ditt beste råd til en elg?', 'Hva er det første du gjør om morgenen?']);
+add(SKREV_Q, [
+['Hva er det dummeste du har gjort for å imponere noen?', ['Jeg lot som jeg kunne surfe.', 'Jeg spiste en hel chili.', 'Jeg sa jeg var lege. På et fly.', 'Jeg prøvde å bære et kjøleskap alene.']],
+['Beskriv den verste fylla di med fem ord', ['Kano, sko borte, mamma ringte.', 'Startet med vin, endte i Sverige.', 'Kebab, taxi, feil adresse, unnskyld.', 'Karaoke, tårer, enda mer karaoke.']],
+['Hva er det rareste du har gjort på et nachspiel?', ['Lært en fremmed å strikke.', 'Malt kjøkkenet til noen.', 'Sovnet i badekaret med klærne på.', 'Holdt foredrag om pingviner.']],
+['Hvilken melding angrer du mest på at du sendte?', ['«Savner deg» til eksen. Klokka fire.', '«Jeg sier opp» i feil chat.', '«Hvem er dette?» til mamma.', 'En talemelding på seks minutter.']],
+['Hva har du løyet om for å slippe å gå på fest?', ['At jeg hadde matforgiftning.', 'At katten var syk. Jeg har ikke katt.', 'At jeg var på hyttetur.', 'At svigermor var på besøk.']],
+['Hva er det rareste du har våknet opp med i senga?', ['En trafikkjegle.', 'En hel pizza.', 'En fremmed katt.', 'Et skilt fra Rema.']],
+['Hva er den dårligste ideen du har fått etter midnatt?', ['Å klippe meg selv.', 'Å kjøpe båt på Finn.', 'Å bade i november.', 'Å ringe sjefen og si sannheten.']],
+['Hva er din beste fylleunnskyldning?', ['Det var ikke meg, det var gløggen.', 'Jeg var bare med for å passe på dere.', 'Jeg hadde ikke spist.', 'Elgen tvang meg.']],
+['Hvem i hele verden ville du helst tatt en øl med?', ['Kong Harald.', 'Elgen, faktisk.', 'Taylor Swift.', 'Mormor da hun var 25.']],
+['Hva er det pinligste du har sagt til noen du var forelsket i?', ['«Du også» da hen sa god tur.', '«Jeg elsker deg» etter to dager.', '«Du ligner på mamma.»', 'Jeg kalte hen ved eksens navn.']],
+['Hva er den beste løgnen du har sluppet unna med?', ['At jeg kunne fransk på et jobbintervju.', 'At jeg hadde lest boka i bokklubben.', 'At jeg var opptatt hele sommeren.', 'At jeg var 18. Jeg var 15.']],
+['Hva er det dummeste du har gjort på Syden-tur?', ['Leide scooter uten å kunne kjøre.', 'Tatoverte et navn. Feil navn.', 'Ble solbrent på bare én side.', 'Kjøpte en papegøye.']],
+['Hva gjorde du som tenåring som foreldrene dine fortsatt ikke vet?', ['Lånte bilen. Uten lappen.', 'Hadde fest da de var på hytta.', 'Tømte sparekontoen på konsertbilletter.', 'Var ikke på leirskole. Var i Danmark.']],
+['Hva er den rareste grunnen du har blitt dumpet for?', ['Jeg tygget for høyt.', 'Jeg likte ikke hunden.', 'Jeg hadde for mange planter.', 'Jeg heiet på feil lag.']],
+['Hva er ditt beste triks mot bakrus?', ['Cola og kebab.', 'Isbad og tre burgere.', 'Sove til det går over. I to dager.', 'Mer av det samme.']],
+['Hvilken app hadde vært mest pinlig om alle fikk se den?', ['Skjermtid. 9 timer TikTok.', 'Notater. Alle utkastene til eksen.', 'Spotify. Bare Disney-sanger.', 'Galleriet. 400 selfies.']],
+['Hva har du gjort på fest som folk fortsatt snakker om?', ['Danset på bordet. Bordet ga seg.', 'Sovnet i badekaret.', 'Holdt tale for hunden.', 'Dro hjem i feil jakke.']],
+['Hva er det merkeligste stedet du har sovnet?', ['På en karusell.', 'I et prøverom på H&M.', 'På en flyplass. I feil land.', 'Stående på trikken.']],
+['Hva er det rareste du har gjort for gratis mat?', ['Gikk i et bryllup jeg ikke var invitert til.', 'Meldte meg inn i en forening for spekeskinke.', 'Sa at det var bursdagen min. Tre ganger.', 'Var med på en hel timeshare-presentasjon.']],
+['Hvilken kjendis har du sendt melding til?', ['Petter Northug. Han svarte ikke.', 'Kongen, via nettsiden.', 'Kygo. Fortsatt ingen svar.', 'Noen fra Paradise. Hen svarte.']]
+]);
+
+// ---------- Elgdilemma ----------
+add(DILEM, [
+['Våkne med en tatovering du ikke husker', 'Våkne med en ny frisyre du ikke husker'],
+['Alltid være den edrueste på festen', 'Alltid være den fulleste på festen'],
+['Ha bakrus hver søndag resten av livet', 'Aldri drikke en dråpe igjen'],
+['Bli dumpet på storskjerm på en fotballkamp', 'Fri og få nei på storskjerm på en fotballkamp'],
+['Synge alt du sier resten av kvelden', 'Rime på alt du sier resten av kvelden'],
+['Bare drikke Smirnoff Ice resten av livet', 'Bare drikke lunken øl resten av livet'],
+['Dra på Syden med hele familien din', 'Dra på hyttetur med alle eksene dine'],
+['At alle hører tankene dine ett minutt hver dag', 'At alle ser nettleserhistorikken din én gang i året'],
+['Gå på date med en som bare snakker om krypto', 'Gå på date med en som bare snakker om eksen sin'],
+['Alltid måtte holde tale i bryllup', 'Aldri bli invitert i bryllup'],
+['Bli kjent på TikTok for fylledansen din', 'Bli kjent i lokalavisa for fylletalen din'],
+['Tape alle drikkeleker', 'Vinne alle, men alltid måtte rydde etterpå'],
+['Bare kunne danse til dansebandmusikk', 'Bare kunne danse til techno'],
+['Ta en slurk hver gang noen sier navnet ditt', 'Reise deg hver gang noen sier navnet ditt'],
+['Sende en klein melding til mamma ved et uhell', 'Sende en klein melding til eksen ved et uhell'],
+['Våkne i Sverige uten mobil', 'Våkne i Bergen uten jakke'],
+['Aldri kunne ta taxi hjem igjen', 'Aldri kunne spise nattmat igjen'],
+['Vinne en million, men elgen flytter inn hos deg', 'Ingen million og ingen elg'],
+['Bare kunne sjekke opp med ordspill', 'Bare kunne sjekke opp med dansemoves'],
+['Glemme jakka på hver fest', 'Alltid gå hjem i feil jakke'],
+['Bare høre én artist resten av livet', 'Aldri høre den samme sangen to ganger'],
+['Ha en fotograf som følger deg på hver fest', 'Ha en DJ som spiller kjenningsmelodien din hver gang du kommer inn'],
+['At alle husker alt du gjorde i kveld', 'At ingen husker noe, heller ikke du'],
+['Bytte mobil med den til venstre for deg i en time', 'Bytte sko med den til høyre for deg resten av kvelden'],
+['Holde en fem minutter lang tale om eksen din', 'Synge en sang du dikter om naboen din'],
+['Ha en drikkekompis som alltid gråter', 'Ha en drikkekompis som alltid vil ringe eksen sin'],
+['Aldri få nachspiel igjen', 'Aldri få vors igjen'],
+['Alltid være den som må kjøre', 'Alltid være den som må bære noen hjem']
+]);
+
+// ---------- Elgtegning ----------
+add(DRAW_PROMPTS, ['Elgen på nachspiel', 'Bakrus som et monster', 'Taxikø klokka tre', 'DJ som er en pølse', 'Vors i en iglo', 'En kebab som gråter', 'Elgen på karaoke', 'Dørvakt som er en kanin', 'En ølboks på Syden-tur', 'Nachspiel på månen', 'Pizza som danser limbo', 'Hjemmefest med en hai', 'Sjiraff som tar en shot', 'Danseduell mellom bestemor og elgen', 'Elgen som bartender', 'En fyrstikk på diskotek', 'Hval som synger karaoke', 'Kongen på vors', 'En sofa som har sett for mye', 'Elgen i kø på utestedet']);
+
+// ---------- rekkefølge ----------
+var JULRX = /julebord|gløgg|sjef|kolleg|jobbchat|\bHR\b|personalhånd|nissefest|nissepakke|julestjern|pinnekjøtt|julebrus|Nordpolen|julenisse|mandagsmøte|kontoret|kopimaskin|Teams-møte|på jobb i morgen|jobben/i;
+function txt(x) { return Array.isArray(x) ? x.filter(function (y) { return typeof y === 'string'; }).join(' ') : String(x); }
+var lanBaseOrder = freshOrder;
+freshOrder = function (list, key) {
+var o = lanBaseOrder(list, key);
+try {
+var jul = document.documentElement.classList.contains('jul'), sn = SEEN[key] || [], ny = [], rest = [], jx = [];
+o.forEach(function (x) { var k = itemKey(x); if (!jul && JULRX.test(txt(x))) { jx.push(x); } else if (NY[k] && sn.indexOf(k) < 0) { ny.push(x); } else { rest.push(x); } });
+if (!ny.length && !jx.length) { return o; }
+return ny.concat(rest, jx);
+} catch (e) { return o; }
+};
+window.__elgSpm = function () { return { ny: Object.keys(NY).length, PROMPTS: PROMPTS.length, FINALS: FINALS.length, WHO_Q: WHO_Q.length, SKREV_Q: SKREV_Q.length, DILEM: DILEM.length, DRAW_PROMPTS: DRAW_PROMPTS.length }; };
+})();
+
 // ================= Nye overganger =================
 // newWipe velger en ny overgang når den passer, ellers null (da brukes den vanlige).
 function newWipe(label, sub, icon) {
@@ -18542,6 +18698,40 @@ html.lett #lobbyPlayers .pf.ghost.gfirst .gsil{animation:none}
 #s-bingo .ball .tx{font-size:20px;line-height:1.1;width:114px;letter-spacing:-.01em}
 #s-bingo .ball .tx.lng{font-size:14px;line-height:1.12}
 #s-bingo .ball .tx.lng.mid{font-size:16.5px}
+/* Rundeoverganger (.tw): hvitt blink, sjokkring og gnister ved treffet. Duell!-overgangen i tillegg: lyn ned i skjøten, hvitt blink, sjokkring, gnister, fartsstriper og krom-tittel som smeller inn */
+#stage .tw .vxl{position:absolute;inset:0;pointer-events:none;z-index:5}
+#vsw .vbolt{position:absolute;left:50%;top:-20px;width:140px;height:760px;margin-left:-70px;overflow:visible;opacity:0}
+#vsw .vbolt path{fill:none;stroke:#fff;stroke-width:9;stroke-linejoin:miter;stroke-dasharray:1200;stroke-dashoffset:1200}
+#vsw .vbolt path.g{stroke:#FFE7A6;stroke-width:34;opacity:.85;filter:blur(8px)}
+#vsw.hit .vbolt{animation:vxBolt .9s linear both}
+#vsw.hit .vbolt path{animation:vxDraw .16s cubic-bezier(.2,.8,.3,1) both}
+@keyframes vxDraw{to{stroke-dashoffset:0}}
+@keyframes vxBolt{0%{opacity:1}12%{opacity:1}16%{opacity:.25}22%{opacity:1}30%{opacity:.4}38%{opacity:.95}70%{opacity:.6}100%{opacity:0}}
+#stage .tw .vflash{position:absolute;inset:0;background:#fff;opacity:0;mix-blend-mode:screen}
+#stage .tw.hit .vflash{animation:vxFlash .38s ease-out both}
+@keyframes vxFlash{0%{opacity:.9}100%{opacity:0}}
+#stage .tw .vring{position:absolute;left:50%;top:50%;width:240px;height:240px;margin:-150px 0 0 -120px;border-radius:50%;border:10px solid #FFD166;box-shadow:0 0 40px #FFD166,inset 0 0 30px rgba(255,209,102,.7);opacity:0}
+#stage .tw.hit .vring{animation:vxRing .65s cubic-bezier(.1,.7,.3,1) both}
+#stage .tw .vring.r2{border-color:#fff;border-width:4px;box-shadow:0 0 24px #fff}
+#stage .tw.hit .vring.r2{animation-delay:.08s;animation-duration:.8s}
+@keyframes vxRing{0%{opacity:1;transform:scale(.4)}100%{opacity:0;transform:scale(4.2)}}
+#stage .tw .vspk{position:absolute;left:50%;top:50%;margin-top:-30px;width:0;height:0}
+#stage .tw .vspk i{position:absolute;left:0;top:-3px;width:70px;height:6px;border-radius:6px;background:linear-gradient(90deg,#fff,#FFD166 40%,rgba(255,122,61,0));transform-origin:0 50%;transform:rotate(var(--a)) translateX(60px) scaleX(.2);opacity:0}
+#stage .tw.hit .vspk i{animation:vxSpark .6s cubic-bezier(.1,.8,.3,1) both;animation-delay:var(--d,0s)}
+@keyframes vxSpark{0%{opacity:1;transform:rotate(var(--a)) translateX(60px) scaleX(.2)}60%{opacity:1}100%{opacity:0;transform:rotate(var(--a)) translateX(var(--r,380px)) scaleX(1)}}
+#vsw .vspd{position:absolute;top:0;bottom:0;width:50%;opacity:0;background:repeating-linear-gradient(105deg,rgba(255,255,255,.0) 0 38px,rgba(255,255,255,.22) 38px 41px,rgba(255,255,255,0) 41px 90px);background-size:400px 100%}
+#vsw .vspd.l{left:0;-webkit-mask:linear-gradient(90deg,#000 30%,transparent);mask:linear-gradient(90deg,#000 30%,transparent)}
+#vsw .vspd.r{right:0;transform:scaleX(-1);-webkit-mask:linear-gradient(90deg,#000 30%,transparent);mask:linear-gradient(90deg,#000 30%,transparent)}
+#vsw.go .vspd{animation:vxSpeed .5s linear infinite,vxFadeIn .3s .1s both}
+@keyframes vxSpeed{to{background-position:400px 0}}
+@keyframes vxFadeIn{from{opacity:0}to{opacity:1}}
+#vsw .vt{font-size:100px;font-style:italic;letter-spacing:-.01em;top:66px;color:#FFF6E0;-webkit-text-stroke:0;text-shadow:0 4px 0 #FFB547,0 9px 0 #1A1430,0 0 36px rgba(255,209,102,.7);transform:scale(2.6) rotate(-6deg);opacity:0;transition:none;z-index:6}
+#vsw.hit .vt{animation:vxSlam .42s cubic-bezier(.2,1.5,.4,1) .05s both}
+@keyframes vxSlam{0%{opacity:0;transform:scale(2.6) rotate(-6deg);filter:blur(8px)}60%{opacity:1;filter:blur(0)}100%{opacity:1;transform:scale(1) rotate(-4deg);filter:none}}
+#vsw .vsx{z-index:7}
+html.lett #vsw .vbolt path.g{filter:none;opacity:.5}
+#stage .tw:not(#vsw) .vring,#stage .tw:not(#vsw) .vspk{top:47%}
+#stage .tw:not(#vsw) .vflash{background:radial-gradient(circle at 50% 47%,#fff,rgba(255,255,255,.4) 60%)}
 </style>
 <script id="qrLib">//---------------------------------------------------------------------
 //
@@ -20962,6 +21152,8 @@ window.elgNavn = function (names, total) {
 setInterval(function () { var q = document.querySelector('#s-who.hskrev .wqc'); if (!q) return; var b = q.querySelector('.bq'); var L = 0; if (b) { Array.prototype.forEach.call(b.childNodes, function (n) { if (!(n.classList && n.classList.contains('bsm'))) { L += (n.textContent || '').length; } }); } q.classList.toggle('lang', L > 30 && L <= 60); q.classList.toggle('lang2', L > 60); }, 250);
 /* Bløffbingo: ett mellomlangt ord (f.eks. «Sjakkpartier») får mellomstørrelse i stedet for minste skrift */
 setInterval(function () { var xs = document.querySelectorAll('#s-bingo .ball .tx.lng:not(.mchk)'); for (var i = 0; i < xs.length; i++) { var t = xs[i].textContent || '', w = t.split(/\s+/).reduce(function (m, x) { return Math.max(m, x.length); }, 0); xs[i].classList.add('mchk'); if (w <= 13 && t.length <= 24) { xs[i].classList.add('mid'); } } }, 300);
+/* Duell!-overgangen: legg inn lyn, ring, blink, gnister og fartsstriper én gang */
+(function () { var P = 'M78 0 L52 170 L86 188 L40 360 L80 378 L46 560 L74 572 L58 760'; Array.prototype.forEach.call(document.querySelectorAll('#stage .tw'), function (w) { if (w.querySelector('.vxl')) { return; } var vs = w.id === 'vsw'; var x = document.createElement('div'); x.className = 'vxl'; x.innerHTML = (vs ? '<i class="vspd l"></i><i class="vspd r"></i>' : '') + '<i class="vflash"></i>' + (vs ? '<svg class="vbolt" viewBox="0 0 140 760" preserveAspectRatio="none"><path class="g" d="' + P + '"/><path d="' + P + '"/></svg>' : '') + '<i class="vring"></i><i class="vring r2"></i><div class="vspk"></div>'; var s = x.querySelector('.vspk'); for (var i = 0; i < 16; i++) { var k = document.createElement('i'); k.style.setProperty('--a', (i * 22.5 + (Math.random() * 12 - 6)).toFixed(1) + 'deg'); k.style.setProperty('--r', (300 + Math.random() * 220).toFixed(0) + 'px'); k.style.setProperty('--d', (Math.random() * 0.08).toFixed(2) + 's'); s.appendChild(k); } if (vs) { w.insertBefore(x, w.querySelector('.vsx')); } else { w.appendChild(x); } }); })();
 
 // LANSERING: Mobil uten kode – forklar at Elgfest spilles på en stor skjerm, og la folk sende lenken til PC-en.
 (function () {
