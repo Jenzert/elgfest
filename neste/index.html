@@ -7600,7 +7600,7 @@ b.addEventListener('click', function () { S.julN = (S.julN || 0) + 1; send({ jul
 }
 function julAfter() {
 var ps = S.ps; if (!ps) { return; }
-if (mode === 'phone' && !!ps.jul !== JUL.on) { julSet(!!ps.jul, true); }
+if (mode === 'phone' && typeof JUL !== 'undefined' && !!ps.jul !== JUL.on) { julSet(!!ps.jul, true); }
 var ph = root.querySelector('.ph'); if (!ph) { return; }
 if (ps.ph === 'lobby' && ps.jul && ps.vip !== S.key && !ph.querySelector('.jullob')) { var b = h('div', 'fmlob jullob'); b.appendChild(h('b', null, '🎄 Julebord-pakken er på')); b.appendChild(h('small', null, 'Alle spillene handler om jul, kollegaer og ribbe i kveld.')); ph.appendChild(b); }
 }
@@ -7611,17 +7611,17 @@ b.addEventListener('click', function () { S.paskN = (S.paskN || 0) + 1; send({ p
 }
 function paskAfter() {
 var ps = S.ps; if (!ps) { return; }
-if (mode === 'phone' && !!ps.pask !== PASK.on) { paskSet(!!ps.pask, true); }
+if (mode === 'phone' && typeof PASK !== 'undefined' && !!ps.pask !== PASK.on) { paskSet(!!ps.pask, true); }
 var ph = root.querySelector('.ph'); if (!ph) { return; }
 if (ps.ph === 'lobby' && ps.pask && ps.vip !== S.key && !ph.querySelector('.pasklob')) { var b = h('div', 'fmlob pasklob'); b.appendChild(h('b', null, '🐣 Påskepakken er på')); b.appendChild(h('small', null, 'Alle spillene handler om påskefjellet, påskekrim og Kvikk Lunsj i kveld.')); ph.appendChild(b); }
-if (mode === 'phone') { if (S.paskE0 === undefined) { S.paskE0 = ps.paskE || 0; } if (ps.paskE && ps.paskE !== S.paskE0 && ps.paskE !== PASK.seenE) { PASK.seenE = ps.paskE; paskPhoneHatch(); } }
+if (mode === 'phone') { if (S.paskE0 === undefined) { S.paskE0 = ps.paskE || 0; } if (ps.paskE && ps.paskE !== S.paskE0 && ps.paskE !== S.paskSeenE) { S.paskSeenE = ps.paskE; paskPhoneHatch(); } }
 }
 function paskPhoneHatch() {
 var ph = document.getElementById('phone') || document.body; var w = h('div', 'paskhatch'); var egg = h('div', 'phegg'); egg.appendChild(h('i', 'top')); egg.appendChild(h('i', 'bot')); egg.appendChild(h('b', 'chick', '🐣')); w.appendChild(egg); w.appendChild(h('p', null, 'Se på TV-en!')); ph.appendChild(w);
 if (navigator.vibrate) { try { navigator.vibrate([20, 120, 20, 120, 60]); } catch (e) {} }
 setTimeout(function () { w.classList.add('crack'); }, 900); setTimeout(function () { w.classList.add('out'); }, 3600); setTimeout(function () { w.remove(); }, 4200);
 }
-function render(force) { render0(force); fmAfter(); julAfter(); paskAfter(); try { venAfter(); } catch (e) {} }
+function render(force) { render0(force); try { fmAfter(); } catch (e) {} try { julAfter(); } catch (e) {} try { paskAfter(); } catch (e) {} try { venAfter(); } catch (e) {} }
 function venAfter() {
 var ps = S.ps, root = document.querySelector('.ph .center'); var old = document.querySelector('.ph .pven');
 if (!ps || !ps.dn || ps.dn.length < 2 || !root) { if (old) { old.remove(); } return; }
@@ -7681,7 +7681,7 @@ S.sig = sig;
 var ph;
 if (sig === 'join') { return renderJoin(); }
 if (sig === 'wait') { ph = shell(); centerMsg(ph, '…', 'Kobler til rommet', 'Venter på TV-en med kode ' + (S.code || '') + '.'); if (S.err) { ph.appendChild(h('p', 'err', S.err)); } return; }
-if (!m) { ph = shell(); if (ps.ph === 'lobby' && ps.pl.length < 8 && S.joined) { centerMsg(ph, '…', 'Blir med …', 'Venter på at TV-en tar deg inn.'); } else { if (ps.ph !== 'lobby' && window.elgVenterom) { elgVenterom(ph, ps, (gameById(ps.g) || {}).name || '', tipLine); } else { centerMsg(ph, '📺', ps.ph === 'lobby' ? 'Rommet er fullt' : 'Spillet er i gang', 'Se på TV-en. Du kan bli med i neste spill.'); } } return; }
+if (!m) { ph = shell(); if (ps.ph === 'lobby' && ps.pl.length < 8 && S.joined) { centerMsg(ph, '…', 'Blir med …', 'Venter på at TV-en tar deg inn.'); } else { if (ps.ph !== 'lobby' && window.elgVenterom) { elgVenterom(ph, ps, ps.g, tipLine); } else { centerMsg(ph, '📺', ps.ph === 'lobby' ? 'Rommet er fullt' : 'Spillet er i gang', 'Se på TV-en. Du kan bli med i neste spill.'); } } return; }
 if (sig.indexOf('vc') !== 0) { root.classList.remove('vcdark'); }
 if (sig.indexOf('sr') !== 0) { root.classList.remove('fmdark'); }
 if (sig.indexOf('sr') === 0 && ps.sr) {
@@ -21122,7 +21122,9 @@ window.elgNavn = function (names, total) {
     '.vrom p.vsub{margin:0;color:var(--muted,#b9b0d6);font-size:15px;line-height:1.4;max-width:300px}' +
     '.vrom .ptip{max-width:300px}';
   document.head.appendChild(css);
-  window.elgVenterom = function (ph, ps, spill, tipLine) {
+  var NAVN = { svar: 'Svarduell', tegn: 'Elgtegning', bloff: 'Bløffbingo', hvem: 'Hvem i rommet', slag: 'Slagordfabrikken', quiz: 'Sabotasjequiz', auk: 'Auksjon i skogen', staf: 'Tegnestafett', spion: 'Elgspionen', raad: 'Skogsrådet', tid: 'Tidslinja', est: 'Gjettometeret', skrev: 'Hvem skrev?', refleks: 'Elgreflekser', dilem: 'Elgdilemma' };
+  window.elgVenterom = function (ph, ps, gid, tipLine) {
+    var spill = NAVN[gid] || '';
     var navn = ''; try { navn = localStorage.getItem('elgfest-navn') || ''; } catch (e) {}
     var c = document.createElement('div'); c.className = 'vrom';
     var live = document.createElement('div'); live.className = 'vlive'; live.innerHTML = '<i></i>Live på TV-en'; c.appendChild(live);
