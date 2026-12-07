@@ -7676,7 +7676,7 @@ else if (ps.ph === 'sfvote' && ps.sfv) { sig = 'sfv' + ps.sfv.id + (S.voted[ps.s
 else if (ps.ph === 'sguess' && ps.sg && ps.sg[S.key]) { sig = 'sg' + ps.sg[S.key].id + (S.sent[ps.sg[S.key].id] ? 'd' : ''); }
 else if (ps.ph === 'podium') { sig = 'pod' + (ps.pt ? 't' : '') + (ps.pod || []).join(','); }
 else { sig = 'o' + ps.ph + (ps.ph === 'scores' || ps.ph === 'end' ? JSON.stringify(rank()) + (ps.aw ? 'A' : '') : '') + ps.pl.length + (ps.ph === 'lobby' ? ps.g + (ps.vip || '') + (ps.fm ? 'f' + ps.fm.on + ps.fm.max : '') + (ps.jul ? 'j' : '') + (ps.pask ? 'p' : '') + (S.edit ? 'E' : '') : ''); }
-if (sig === S.sig && !force) { updTimer(); return; }
+if (!m && ps && ps.ph && ps.ph !== 'lobby' && sig !== 'join' && sig !== 'wait' && window.elgVenterom) { sig = 'spect' + (ps.g || ''); } if (sig === S.sig && !force) { updTimer(); return; }
 S.sig = sig;
 var ph;
 if (sig === 'join') { return renderJoin(); }
