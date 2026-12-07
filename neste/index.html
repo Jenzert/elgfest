@@ -18531,6 +18531,13 @@ html.lett #lobbyPlayers .pf.ghost.gfirst .gsil{animation:none}
 #s-who .dmor{font-size:24px;padding:10px 20px;box-shadow:0 0 0 6px rgba(255,209,102,.15),0 0 40px rgba(255,209,102,.45)}
 #s-who .dmc.win{box-shadow:inset 0 9px 0 var(--dc),0 0 0 6px #FFD166,0 10px 0 rgba(0,0,0,.28),0 0 70px rgba(255,209,102,.5)}
 #s-who .dmc.tie{box-shadow:inset 0 9px 0 var(--dc),0 0 0 5px #C9A7FF,0 10px 0 rgba(0,0,0,.28)}
+/* Hvem skrev?: sitatet blir en stor lapp med tape, så TV-en viser hva som ble skrevet */
+#s-who.hskrev .wqc:has(.bsm){font-size:48px;line-height:1.08;padding-top:22px;padding-bottom:18px}
+#s-who.hskrev .wqc:has(.bsm) .bsm{font-size:18px;margin-top:8px}
+#s-who.hskrev .wqc:has(.bsm)::after{content:"";position:absolute;left:50%;top:-14px;width:120px;height:30px;margin-left:-60px;background:rgba(255,209,102,.78);transform:rotate(-3deg);box-shadow:0 2px 4px rgba(0,0,0,.18)}
+#s-who.hskrev .wbar{top:250px}
+#s-who.hskrev .wqc.lang:has(.bsm){font-size:36px}
+#s-who.hskrev .wqc.lang2:has(.bsm){font-size:27px}
 </style>
 <script id="qrLib">//---------------------------------------------------------------------
 //
@@ -20947,6 +20954,8 @@ window.elgNavn = function (names, total) {
   function boot() { setInterval(fsHide, 500); try { new MutationObserver(kick).observe(document.body, { childList: true, subtree: true }); var sfs = document.getElementById('s-staf'); if (sfs) { new MutationObserver(sfFit).observe(sfs, { attributes: true, attributeFilter: ['class'] }); } } catch (e) {} setInterval(fit, 1000); window.addEventListener('resize', kick); }
   if (document.readyState !== 'loading') { boot(); } else { document.addEventListener('DOMContentLoaded', boot); }
 })();
+/* Hvem skrev?: lange sitater får mindre skrift så lappen ikke vokser over tidslinja */
+setInterval(function () { var q = document.querySelector('#s-who.hskrev .wqc'); if (!q) return; var b = q.querySelector('.bq'); var L = 0; if (b) { Array.prototype.forEach.call(b.childNodes, function (n) { if (!(n.classList && n.classList.contains('bsm'))) { L += (n.textContent || '').length; } }); } q.classList.toggle('lang', L > 30 && L <= 60); q.classList.toggle('lang2', L > 60); }, 250);
 
 // LANSERING: Mobil uten kode – forklar at Elgfest spilles på en stor skjerm, og la folk sende lenken til PC-en.
 (function () {
