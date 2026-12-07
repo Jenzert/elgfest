@@ -7681,7 +7681,7 @@ S.sig = sig;
 var ph;
 if (sig === 'join') { return renderJoin(); }
 if (sig === 'wait') { ph = shell(); centerMsg(ph, '…', 'Kobler til rommet', 'Venter på TV-en med kode ' + (S.code || '') + '.'); if (S.err) { ph.appendChild(h('p', 'err', S.err)); } return; }
-if (!m) { ph = shell(); if (ps.ph === 'lobby' && ps.pl.length < 8 && S.joined) { centerMsg(ph, '…', 'Blir med …', 'Venter på at TV-en tar deg inn.'); } else { centerMsg(ph, '📺', ps.ph === 'lobby' ? 'Rommet er fullt' : 'Spillet er i gang', 'Se på TV-en. Du kan bli med i neste spill.'); } return; }
+if (!m) { ph = shell(); if (ps.ph === 'lobby' && ps.pl.length < 8 && S.joined) { centerMsg(ph, '…', 'Blir med …', 'Venter på at TV-en tar deg inn.'); } else { if (ps.ph !== 'lobby' && window.elgVenterom) { elgVenterom(ph, ps, (gameById(ps.g) || {}).name || '', tipLine); } else { centerMsg(ph, '📺', ps.ph === 'lobby' ? 'Rommet er fullt' : 'Spillet er i gang', 'Se på TV-en. Du kan bli med i neste spill.'); } } return; }
 if (sig.indexOf('vc') !== 0) { root.classList.remove('vcdark'); }
 if (sig.indexOf('sr') !== 0) { root.classList.remove('fmdark'); }
 if (sig.indexOf('sr') === 0 && ps.sr) {
@@ -18502,6 +18502,15 @@ window.kqPhoneCue = kqPhoneCue;
 #lobbyPlayers .pf.ghost.gfirst .ptag{color:#3FD6C0;font-weight:800;max-width:none!important;overflow:visible!important;text-overflow:clip!important;white-space:nowrap}
 @keyframes gInv{0%,100%{box-shadow:0 0 0 0 rgba(63,214,192,0);transform:none}50%{box-shadow:0 0 22px 2px rgba(63,214,192,.35);transform:translateY(-3px)}}
 html.lett #lobbyPlayers .pf.ghost.gfirst .gsil{animation:none}
+/* Sluttskjerm: vinneren er hovedperson – større, i eget lyskjegle til venstre for skiltet, foran elgtrioen */
+#s-end .win .wava{scale:1.32;transform-origin:50% 100%;left:-330px;bottom:-20px;z-index:2}
+#s-end .win .wava.wava2{scale:1.3;left:-215px;bottom:-26px;z-index:1}
+#s-end .win:before{left:-410px;width:410px;height:620px;bottom:-50px}
+#s-end .win:after{left:-390px;width:340px;height:66px;bottom:-46px}
+/* «Gå videre» (vertens hopp-knapp): mindre og helt ut i hjørnet, så den ikke legger seg over figurrekka */
+#stage .ctrl{right:12px;bottom:8px}
+#stage .ctrl .btn2{font-size:12px;padding:5px 11px;min-height:30px;opacity:.5}
+#stage .ctrl .btn2:hover,#stage .ctrl .btn2:focus-visible{opacity:1}
 </style>
 <script id="qrLib">//---------------------------------------------------------------------
 //
@@ -21073,6 +21082,59 @@ window.elgNavn = function (names, total) {
       if (nå && !var1) { ny(el); }
     });
   }).observe(stage, { subtree: true, attributes: true, attributeFilter: ['class'], attributeOldValue: true });
+  // Overskrifter som bytter tekst midt i en skjerm (f.eks. Elgtegning: «Hva er dette?» → «Hvilken er ekte?») glir inn i stedet for å hoppe.
+  var TXT = '#dHead,#dSub,#scoresHead,.sabt b,#qSub,#fvLbl';
+  new MutationObserver(function (ms) {
+    var sett = [];
+    ms.forEach(function (m) {
+      var t = m.target.nodeType === 3 ? m.target.parentElement : m.target;
+      if (!t || !t.matches || !t.matches(TXT) || sett.indexOf(t) >= 0) { return; }
+      var tx = t.textContent; if (!tx || tx === t.__ovgTx) { return; } t.__ovgTx = tx;
+      if (!t.closest('.scr.on') || !t.getClientRects().length) { return; }
+      sett.push(t);
+    });
+    sett.forEach(function (t) {
+      try {
+        t.animate([{ opacity: -1 }, { opacity: 0 }], { duration: 380, easing: 'ease-out', composite: 'add' });
+        t.animate([{ translate: '0 12px' }, { translate: '0 0' }], { duration: 520, easing: 'cubic-bezier(.16,1,.3,1)', composite: 'add' });
+      } catch (e) {}
+    });
+  }).observe(stage, { subtree: true, childList: true, characterData: true });
   window.__elgOvg = function (id) { var el = document.getElementById(id); if (el) { ny(el); } };
+})();
+
+// LANSERING: Venterom for sene gjester («Spillet er i gang»). I stedet for en tom skjerm med en TV-emoji:
+// en gjestelistebillett med navnet ditt, LIVE-skilt med spillet som går på TV-en, og roterende tips.
+(function () {
+  var css = document.createElement('style'); css.id = 'vromCss';
+  css.textContent = '.vrom{display:flex;flex-direction:column;align-items:center;gap:18px;margin:auto 0;padding:24px 0;text-align:center}' +
+    '.vrom .vlive{display:inline-flex;align-items:center;gap:8px;padding:7px 14px 7px 12px;border-radius:999px;background:rgba(255,80,90,.14);border:1.5px solid rgba(255,90,100,.55);color:#ffb3b8;font-weight:800;font-size:13px;letter-spacing:.14em;text-transform:uppercase}' +
+    '.vrom .vlive i{width:9px;height:9px;border-radius:50%;background:#ff4d5e;box-shadow:0 0 0 0 rgba(255,77,94,.7);animation:vlive 1.4s ease-out infinite}' +
+    '@keyframes vlive{0%{box-shadow:0 0 0 0 rgba(255,77,94,.7)}70%{box-shadow:0 0 0 10px rgba(255,77,94,0)}100%{box-shadow:0 0 0 0 rgba(255,77,94,0)}}' +
+    '.vrom .vgame{font-family:var(--display);font-weight:800;font-size:34px;line-height:1.05;color:var(--cream,#F6F1E7);text-shadow:0 0 24px rgba(255,181,71,.35)}' +
+    '.vrom .vbill{position:relative;width:min(300px,82vw);padding:20px 22px 18px;border-radius:18px;background:linear-gradient(160deg,#F6F1E7,#e9dcc0);color:var(--night,#1A1430);box-shadow:0 14px 30px rgba(0,0,0,.45),0 0 0 2px rgba(255,181,71,.6);transform:rotate(-2.5deg);animation:vbill 3.6s ease-in-out infinite alternate}' +
+    '@keyframes vbill{from{transform:rotate(-2.5deg) translateY(0)}to{transform:rotate(-1deg) translateY(-6px)}}' +
+    '.vrom .vbill:before,.vrom .vbill:after{content:"";position:absolute;top:50%;width:22px;height:22px;margin-top:-11px;border-radius:50%;background:var(--night,#1A1430)}' +
+    '.vrom .vbill:before{left:-11px}.vrom .vbill:after{right:-11px}' +
+    '.vrom .vbill small{display:block;font-weight:800;font-size:11px;letter-spacing:.22em;opacity:.55}' +
+    '.vrom .vbill b{display:block;font-family:var(--display);font-weight:800;font-size:32px;margin:6px 0 4px;word-break:break-word}' +
+    '.vrom .vbill span{display:block;font-weight:700;font-size:15px;border-top:2px dashed rgba(26,20,48,.25);padding-top:10px;margin-top:8px}' +
+    '.vrom p.vsub{margin:0;color:var(--muted,#b9b0d6);font-size:15px;line-height:1.4;max-width:300px}' +
+    '.vrom .ptip{max-width:300px}';
+  document.head.appendChild(css);
+  window.elgVenterom = function (ph, ps, spill, tipLine) {
+    var navn = ''; try { navn = localStorage.getItem('elgfest-navn') || ''; } catch (e) {}
+    var c = document.createElement('div'); c.className = 'vrom';
+    var live = document.createElement('div'); live.className = 'vlive'; live.innerHTML = '<i></i>Live på TV-en'; c.appendChild(live);
+    if (spill) { var g = document.createElement('div'); g.className = 'vgame'; g.textContent = spill; c.appendChild(g); }
+    var b = document.createElement('div'); b.className = 'vbill';
+    var s1 = document.createElement('small'); s1.textContent = '🎟  GJESTELISTE'; b.appendChild(s1);
+    var nb = document.createElement('b'); nb.textContent = navn || 'Du'; b.appendChild(nb);
+    var s2 = document.createElement('span'); s2.textContent = 'Med fra neste spill'; b.appendChild(s2);
+    c.appendChild(b);
+    var p = document.createElement('p'); p.className = 'vsub'; p.textContent = 'Se på TV-en så lenge. Du blir tatt inn automatisk når dette spillet er ferdig.'; c.appendChild(p);
+    ph.appendChild(c);
+    if (typeof tipLine === 'function') { try { tipLine(c); } catch (e) {} }
+  };
 })();
 </script>
