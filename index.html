@@ -21150,4 +21150,83 @@ window.elgNavn = function (names, total) {
     if (typeof tipLine === 'function') { try { tipLine(c); } catch (e) {} }
   };
 })();
+
+// LANSERING: Tidslinja får en synlig tidsakse på TV-en. Årstallene som allerede ligger på spillernes tidslinjer
+// står som lapper langs en lysende linje. Mens alle plasserer, svever et «?»-kort over midten. Når året avsløres,
+// glir kortet ned på riktig plass og lappene rykker til side. Leser bare __elg.H.tl; endrer ikke spillet.
+(function () {
+  if (/mobil/.test(location.hash)) { return; }
+  var css = document.createElement('style'); css.id = 'tidAkseCss';
+  css.textContent = '#tidAkse{position:absolute;left:340px;width:860px;top:286px;height:170px;pointer-events:none;opacity:0;transition:opacity .5s}' +
+    '#s-who.tid.on-p #tidAkse{opacity:1}' +
+    '#tidAkse .tl{position:absolute;left:0;right:0;top:112px;height:4px;border-radius:4px;background:linear-gradient(90deg,transparent,rgba(255,181,71,.85) 8%,rgba(255,214,140,1) 50%,rgba(255,181,71,.85) 92%,transparent);box-shadow:0 0 18px rgba(255,181,71,.55)}' +
+    '#tidAkse .tl:before,#tidAkse .tl:after{content:"";position:absolute;top:-5px;width:0;height:0;border:7px solid transparent}' +
+    '#tidAkse .tl:before{left:-4px;border-right-color:rgba(255,181,71,.6)}#tidAkse .tl:after{right:-4px;border-left-color:rgba(255,181,71,.6)}' +
+    '#tidAkse .tc{position:absolute;top:0;width:0;height:0;transition:left .9s cubic-bezier(.2,.9,.25,1),opacity .5s}' +
+    '#tidAkse .tc i{position:absolute;left:-1px;top:112px;width:2px;height:12px;background:rgba(255,214,140,.9)}' +
+    '#tidAkse .tc b{position:absolute;left:0;transform:translateX(-50%);top:126px;font-family:var(--display);font-weight:800;font-size:17px;color:var(--cream,#F6F1E7);white-space:nowrap;text-shadow:0 2px 6px rgba(0,0,0,.6)}' +
+    '#tidAkse .tc.hi b{top:88px}#tidAkse .tc.hi i{top:100px}' +
+    '#tidAkse .tc span{position:absolute;left:-5px;top:108px;width:12px;height:12px;border-radius:50%;background:#FFD68C;box-shadow:0 0 10px rgba(255,200,120,.8)}' +
+    '#tidAkse .tq{position:absolute;left:50%;top:8px;width:0;transition:left 1.1s cubic-bezier(.3,1.25,.4,1),top .8s cubic-bezier(.5,0,.3,1.3)}' +
+    '#tidAkse .tq div{position:absolute;transform:translateX(-50%);min-width:64px;padding:8px 14px;border-radius:12px;background:linear-gradient(180deg,#FFE3A6,#FFB547);color:var(--night,#1A1430);font-family:var(--display);font-weight:800;font-size:30px;text-align:center;box-shadow:0 6px 0 rgba(0,0,0,.25),0 0 30px rgba(255,181,71,.5);animation:tqBob 1.6s ease-in-out infinite alternate}' +
+    '#tidAkse .tq:after{content:"";position:absolute;left:-1px;top:56px;width:2px;height:48px;background:linear-gradient(rgba(255,214,140,.9),transparent);transition:opacity .4s}' +
+    '#tidAkse .tq.land{top:58px}#tidAkse .tq.land div{animation:tqLand .6s cubic-bezier(.3,1.6,.5,1) both;font-size:26px}#tidAkse .tq.land:after{opacity:0}' +
+    '#tidAkse .tq.land:before{content:"";position:absolute;left:-40px;top:40px;width:80px;height:80px;border-radius:50%;border:3px solid rgba(255,214,140,.9);animation:tqRing .9s ease-out .25s both}' +
+    '@keyframes tqBob{from{translate:0 0}to{translate:0 -7px}}' +
+    '@keyframes tqLand{0%{scale:1.25}100%{scale:1}}' +
+    '@keyframes tqRing{0%{scale:.3;opacity:1}100%{scale:1.8;opacity:0}}' +
+    'html.lett #tidAkse .tq div{animation:none}';
+  document.head.appendChild(css);
+  var akse = null, bygdFor = null, avslort = null, ycEl = null;
+  function aar(y) { return y < 0 ? Math.abs(y) + ' f.Kr.' : String(y); }
+  function lag(s) {
+    if (akse && akse.parentNode === s) { return akse; }
+    akse = document.createElement('div'); akse.id = 'tidAkse'; akse.setAttribute('aria-hidden', 'true');
+    s.appendChild(akse); return akse;
+  }
+  function plasser(aarListe, ny) {
+    var u = []; aarListe.forEach(function (y) { if (u.indexOf(y) < 0) { u.push(y); } }); u.sort(function (a, b) { return a - b; });
+    if (u.length > 15) { var v = []; for (var i = 0; i < 15; i++) { v.push(u[Math.round(i * (u.length - 1) / 14)]); } if (ny != null && v.indexOf(ny) < 0) { v.push(ny); v.sort(function (a, b) { return a - b; }); } u = v; }
+    var W = 860, pad = 46, pos = {};
+    u.forEach(function (y, i) { pos[y] = u.length === 1 ? W / 2 : pad + i * (W - 2 * pad) / (u.length - 1); });
+    return { liste: u, pos: pos };
+  }
+  function tegn(tl, medNy) {
+    var kjente = []; Object.keys(tl.tls || {}).forEach(function (k) { (tl.tls[k] || []).forEach(function (c) { if (c && typeof c[0] === 'number' && !(medNy && c === tl.ev)) { kjente.push(c[0]); } }); });
+    var ny = medNy && tl.ev ? tl.ev[0] : null;
+    var L = plasser(ny != null ? kjente.concat([ny]) : kjente, ny);
+    var finnes = {}; Array.prototype.forEach.call(akse.querySelectorAll('.tc'), function (c) { finnes[c.dataset.y] = c; });
+    L.liste.forEach(function (y, i) {
+      if (ny != null && y === ny && kjente.indexOf(ny) < 0) { return; }
+      var c = finnes[y]; delete finnes[y];
+      if (!c) { c = document.createElement('div'); c.className = 'tc'; c.dataset.y = y; c.innerHTML = '<i></i><span></span><b></b>'; c.querySelector('b').textContent = aar(y); c.style.left = L.pos[y] + 'px'; c.style.opacity = '0'; akse.appendChild(c); void c.offsetWidth; }
+      c.classList.toggle('hi', i % 2 === 1); c.style.left = L.pos[y] + 'px'; c.style.opacity = '1';
+    });
+    Object.keys(finnes).forEach(function (y) { finnes[y].remove(); });
+    return L;
+  }
+  setInterval(function () {
+    try {
+      var H = window.__elg && __elg.H, s = document.getElementById('s-who');
+      if (!H || !s) { return; }
+      var tl = H.tl;
+      if (!tl || !s.classList.contains('tid') || !s.classList.contains('on')) { if (akse && akse.parentNode && !(tl && s.classList.contains('tid'))) { akse.remove(); akse = null; bygdFor = null; } return; }
+      var ycNa = document.querySelector('#wQ .tyear');
+      if (bygdFor !== tl.id) {
+        if (!ycNa || ycNa.classList.contains('on') || ycNa.textContent !== '?') { return; }
+        lag(s); ycEl = ycNa;
+        bygdFor = tl.id; avslort = null; akse.textContent = '';
+        var line = document.createElement('div'); line.className = 'tl'; akse.appendChild(line);
+        tegn(tl, false);
+        var q = document.createElement('div'); q.className = 'tq'; q.innerHTML = '<div>?</div>'; akse.appendChild(q);
+      }
+      var yc = ycEl;
+      if (avslort !== tl.id && yc && yc.isConnected && yc.classList.contains('on') && tl.ev) {
+        avslort = tl.id;
+        var L = tegn(tl, true), q2 = akse.querySelector('.tq');
+        if (q2) { q2.style.left = L.pos[tl.ev[0]] + 'px'; q2.classList.add('land'); q2.querySelector('div').textContent = aar(tl.ev[0]); }
+      }
+    } catch (e) {}
+  }, 300);
+})();
 </script>
