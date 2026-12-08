@@ -9615,6 +9615,31 @@ add(BINGO, [
 ['I 1386 ble en ___ dømt og henrettet for drap i Frankrike.', 'Gris', ['Hest', 'Hund', 'Geit']]
 ]);
 
+// ---------- 08.12: flere skjorte-, auksjons- og gjettometerspm ----------
+drop(EST_Q, [[42195, 'Hvor mange meter er et maraton nøyaktig?', 10000, 100000, 'meter']]);
+add(EST_Q, [
+[21, 'Hvor mange øyne er det til sammen på en vanlig terning?', 5, 60, 'øyne'],
+[86400, 'Hvor mange sekunder er det i et døgn?', 1000, 200000, 'sekunder'],
+[1440, 'Hvor mange minutter er det i et døgn?', 100, 5000, 'minutter'],
+[1876, 'Hvilket år ble Ringnes bryggeri grunnlagt?', 1700, 2000, ''],
+[1980, 'Hvilket år kom Grandiosa i butikkene?', 1950, 2010, ''],
+[1937, 'Hvilket år kom Kvikk Lunsj?', 1900, 2000, ''],
+[1985, 'Hvilket år vant Norge Eurovision for første gang?', 1960, 2010, ''],
+[1994, 'Hvilket år var det OL på Lillehammer?', 1950, 2020, ''],
+[1975, 'Hvilket år hadde «Flåklypa Grand Prix» premiere?', 1950, 2000, ''],
+[1989, 'Hvilket år falt Berlinmuren?', 1960, 2010, ''],
+[2007, 'Hvilket år kom den første iPhonen?', 1995, 2020, ''],
+[2, 'Hvor mange ganger har Norge arrangert vinter-OL?', 0, 10, 'ganger'],
+[40, 'Hvor mange prosent alkohol har vanlig akevitt, cirka?', 10, 80, '%'],
+[8, 'Hvor mange reinsdyr trekker julenissens slede, uten Rudolf?', 1, 20, 'reinsdyr'],
+[24, 'Hvor mange luker har en vanlig julekalender?', 10, 40, 'luker'],
+[6, 'Hvor mange strenger har en vanlig gitar?', 1, 15, 'strenger'],
+[5, 'Hvor mange ringer er det i OL-symbolet?', 1, 15, 'ringer']
+]);
+add(SHIRT_DRAW, ['Tegn festens konge', 'Tegn en elg på nachspiel', 'Tegn kebaben klokka tre', 'Tegn verdens verste DJ', 'Tegn en ølboks med følelser', 'Tegn en disco-elg', 'Tegn deg selv på dansegulvet', 'Tegn bakrusen som et monster', 'Tegn en taxi som stikker av', 'Tegn en karaokestjerne', 'Tegn en kongle med partyhatt', 'Tegn en flaske som er lei av deg', 'Tegn et pinnsvin som er DJ', 'Tegn sofaen etter nachspielet', 'Tegn verdens beste vors', 'Tegn en elg som danser limbo']);
+add(SHIRT_SLOG, ['Et slagord for nachspiel', 'Det du sier når du finner den siste pilsen', 'Et motto for dansegulvet', 'Det du sier til kebabsjappa klokka tre', 'Et slagord for verdens beste vors', 'Noe som står på døra til badet på en fest', 'Det du roper når yndlingslåta kommer', 'Det elgen sier etter tre øl', 'Et slagord for en ølpong-turnering', 'En advarsel på en flaske akevitt', 'Det du skriver i gjesteboka på hytta', 'Et motto for den som alltid styrer musikken']);
+add(AUK_DRAW, ['Kebaben fra i går', 'En sokk fra nachspielet', 'Den forsvunne lighteren', 'Elgens karaokepokal', 'Den siste dråpen akevitt', 'Taxikvitteringen fra helvete', 'En discokule som har sett ting', 'Bestemors hemmelige punsj', 'Et selvportrett tegnet i fylla', 'En gitar med bare én streng', 'En pizza som overlevde nachspielet', 'Et fotoalbum ingen får se', 'En partyhatt med eget liv', 'Naboens hagenisse', 'En mikrofon som bare synger falskt', 'En Farris fra 1987']);
+
 // ---------- rekkefølge ----------
 var JULRX = /julebord|gløgg|sjef|kolleg|jobbchat|\bHR\b|personalhånd|nissefest|nissepakke|julestjern|pinnekjøtt|julebrus|Nordpolen|julenisse|mandagsmøte|kontoret|kopimaskin|Teams-møte|på jobb i morgen|jobben/i;
 var PASKRX = /påske|kylling|appelsin på|kvikk lunsj på fjellet|eggjakt|påskeegg|påskefjell/i;
