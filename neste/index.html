@@ -12569,7 +12569,7 @@ H.players.forEach(function (p) { if (p.bot) { later(1200 + Math.random() * 5000,
 await until(function () { return H.players.every(function (p) { return M.votes[p.k] != null; }); }, SVOTE_MS);
 stopTimer(); s.classList.remove('on-v'); phase('shreveal'); kinoDrum(1100, '#7FD1FF');
 var ks = shuffle(Object.keys(M.votes)), va = 0, vb = 0;
-for (var i = 0; i < ks.length; i++) { var side = M.votes[ks[i]], tg = voterTag(ks[i], 46); (side === 'a' ? sa : sb).querySelector('.stags').appendChild(tg); void tg.offsetWidth; tg.classList.add('in'); if (side === 'a') { va++; } else { vb++; } await wait(260); }
+for (var i = 0; i < ks.length; i++) { var side = M.votes[ks[i]], tg = voterTag(ks[i], ks.length > 5 ? 74 : 88); (side === 'a' ? sa : sb).querySelector('.stags').appendChild(tg); void tg.offsetWidth; tg.classList.add('in'); if (side === 'a') { va++; } else { vb++; } await wait(260); }
 await wait(500);
 var win = va === vb ? (Math.random() < 0.5 ? 'a' : 'b') : va > vb ? 'a' : 'b', W = win === 'a' ? A : B, L = win === 'a' ? B : A, ws = win === 'a' ? sa : sb, ls = win === 'a' ? sb : sa;
 [[A, va], [B, vb]].forEach(function (x) { var g = 200 * x[1]; [x[0].d.k, x[0].w].forEach(function (k, j) { var p = P(k); if (p && g) { if (j === 1 && k === x[0].d.k) { return; } p.s += g; p.gain += g; } }); });
@@ -18814,6 +18814,9 @@ html.lett #s-pod::before{animation:none}
 /* Elgdilemma: +1000-merket sitter på hjørnet av figuren, ikke oppå kortet */
 .dmdots span em{top:0;left:auto;right:-20px;transform:rotate(8deg);font-size:12px;box-shadow:0 3px 0 rgba(0,0,0,.3)}
 .dmdots.res span.ok{transform:translateY(-3px)}
+/* Slagord: stemmefigurene under t-skjortene er større og navnene lesbare */
+.shirt .stags{gap:0 6px;top:400px}
+.shirt .stags .tag.vf{font-size:15px;text-shadow:0 2px 0 rgba(0,0,0,.45)}
 </style>
 <script id="qrLib">//---------------------------------------------------------------------
 //
