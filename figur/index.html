@@ -4354,9 +4354,9 @@ var lensReflM = new THREE.MeshBasicMaterial({ map: lensRefl, transparent: true, 
 var nostrils = [];
 [-1, 1].forEach(function (sd) {
 var nx_ = sd * 0.38, ny_ = -0.92;
-var n = new THREE.Mesh(new THREE.SphereGeometry(1, 24, 16), black); n.scale.set(0.09, 0.16, 0.05); nostrils.push(n);
+var n = new THREE.Mesh(new THREE.SphereGeometry(1, 24, 16), phys(0x1a0905, { roughness: 0.5, clearcoat: 0.6, clearcoatRoughness: 0.2 })); n.scale.set(0.09, 0.16, 0.05); nostrils.push(n);
 place(n, nx_, ny_, -0.01); n.rotateZ(sd * 0.55); head.add(n);
-var rimN = new THREE.Mesh(new THREE.TorusGeometry(1, 0.22, 8, 24), phys(0x4a2a17, { roughness: 0.6 })); rimN.scale.set(0.1, 0.17, 0.08);
+var rimN = new THREE.Mesh(new THREE.TorusGeometry(1, 0.3, 14, 40), phys(LADY ? 0x9a6a4c : 0x6e4a30, { roughness: 0.55, sheen: 1, sheenRoughness: 0.4, sheenColor: new THREE.Color(0xc89a72), clearcoat: 0.25, clearcoatRoughness: 0.4 })); rimN.scale.set(0.115, 0.185, 0.1); /*NESE2*/
 place(rimN, nx_, ny_, 0.0); rimN.rotateZ(sd * 0.55); head.add(rimN);
 });
 
