@@ -8179,7 +8179,7 @@ function dvToTV(demo) { window.__dvDemo = !!demo; mode = 'tv'; var pe = $('phone
       var root = document.getElementById(id); if (!root) { return; }
       var phs = root.querySelectorAll('.ph'), ph = phs[phs.length - 1]; var st = state(ph);
       if (root._dvSt === 'wait' && st === 'input' && ph) {
-                setTimeout(function () { if (root.querySelector('.dvturn')) { return; } var t = document.createElement('div'); t.className = 'dvturn' + (id === 'phone' ? ' dvfix' : ''); t.textContent = 'DIN TUR!'; root.appendChild(t); function rmT() { if (t.parentNode) { t.parentNode.removeChild(t); } } t.addEventListener('animationend', rmT); setTimeout(rmT, 4000); }, 650);
+                setTimeout(function () { if (root.querySelector('.dvturn')) { return; } var dvPh = root.querySelectorAll('.ph'); if (state(dvPh[dvPh.length - 1]) !== 'input') { return; } var t = document.createElement('div'); t.className = 'dvturn' + (id === 'phone' ? ' dvfix' : ''); t.textContent = 'DIN TUR!'; root.appendChild(t); function rmT() { if (t.parentNode) { t.parentNode.removeChild(t); } } t.addEventListener('animationend', rmT); setTimeout(rmT, 4000); }, 650);
         try { if (id === 'phone' && navigator.vibrate) { navigator.vibrate([40, 40, 70]); } } catch (e) {}
       }
       if (st) { root._dvSt = st; }
@@ -9617,13 +9617,14 @@ add(BINGO, [
 
 // ---------- rekkefølge ----------
 var JULRX = /julebord|gløgg|sjef|kolleg|jobbchat|\bHR\b|personalhånd|nissefest|nissepakke|julestjern|pinnekjøtt|julebrus|Nordpolen|julenisse|mandagsmøte|kontoret|kopimaskin|Teams-møte|på jobb i morgen|jobben/i;
+var PASKRX = /påske|kylling|appelsin på|kvikk lunsj på fjellet|eggjakt|påskeegg|påskefjell/i;
 function txt(x) { return Array.isArray(x) ? x.filter(function (y) { return typeof y === 'string'; }).join(' ') : String(x); }
 var lanBaseOrder = freshOrder;
 freshOrder = function (list, key) {
 var o = lanBaseOrder(list, key);
 try {
-var jul = document.documentElement.classList.contains('jul'), sn = SEEN[key] || [], ny = [], rest = [], jx = [];
-o.forEach(function (x) { var k = itemKey(x); if (!jul && JULRX.test(txt(x))) { jx.push(x); } else if (NY[k] && sn.indexOf(k) < 0) { ny.push(x); } else { rest.push(x); } });
+var jul = document.documentElement.classList.contains('jul'), pask = document.documentElement.classList.contains('pask'), sn = SEEN[key] || [], ny = [], rest = [], jx = [];
+o.forEach(function (x) { var k = itemKey(x); if ((!jul && JULRX.test(txt(x))) || (!pask && PASKRX.test(txt(x)))) { jx.push(x); } else if (NY[k] && sn.indexOf(k) < 0) { ny.push(x); } else { rest.push(x); } });
 if (!ny.length && !jx.length) { return o; }
 return ny.concat(rest, jx);
 } catch (e) { return o; }
