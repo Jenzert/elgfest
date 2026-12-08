@@ -4838,6 +4838,12 @@ var c = dc0.clone().lerp(dc1, 0.35 * gauss(an, 0, 0.9) * gauss(y, -2.6, 1.4) + 0
 dg.setAttribute('color', new THREE.Float32BufferAttribute(dcl, 3)); dg.computeVertexNormals();
 var dm = phys(0xffffff, { vertexColors: true, roughness: 0.55, sheen: 1, sheenRoughness: 0.35, sheenColor: new THREE.Color(LADY === 1 ? 0xe86a86 : 0x8ff0e6), envMapIntensity: 0.45 });
 var dress = new THREE.Mesh(dg, dm); dress.position.copy(torso.position); dress.castShadow = true; body.add(dress);
+/*PALJETT2*/ (function () { var N = 420, sg = new THREE.CircleGeometry(0.055, 6), sm2 = new THREE.MeshPhysicalMaterial({ color: LADY === 1 ? 0xff8aa6 : 0x9ff5ec, emissive: LADY === 1 ? 0x4a0a1c : 0x0a3a3a, metalness: 0.7, roughness: 0.28, clearcoat: 1, clearcoatRoughness: 0.1, envMapIntensity: 1.6, side: THREE.DoubleSide });
+var im = new THREE.InstancedMesh(sg, sm2, N), P = dg.attributes.position, Nn = dg.attributes.normal, M4 = new THREE.Matrix4(), q4 = new THREE.Quaternion(), v1 = new THREE.Vector3(), n1 = new THREE.Vector3(), sc = new THREE.Vector3(), cnt = 0, tries = 0;
+while (cnt < N && tries < 40000) { tries++; var j = Math.floor(rnd() * P.count), y = P.getY(j), z = P.getZ(j); if (z < 0.05) { continue; } var dens = y > -4.2 ? 1 : 0.35 * smooth(-9, -4.2, y); if (rnd() > dens) { continue; }
+v1.set(P.getX(j), y, z); n1.set(Nn.getX(j), Nn.getY(j), Nn.getZ(j)).normalize(); v1.addScaledVector(n1, 0.012); q4.setFromUnitVectors(new THREE.Vector3(0, 0, 1), n1); var tw = new THREE.Quaternion().setFromAxisAngle(n1, rnd() * 6.28); q4.premultiply(tw);
+var ss = 0.7 + 0.6 * rnd(); sc.set(ss, ss, ss); M4.compose(v1, q4, sc); im.setMatrixAt(cnt++, M4); }
+im.count = cnt; im.instanceMatrix.needsUpdate = true; im.castShadow = false; dress.add(im); })();
 // kant øverst: en rund list som følger kjolekanten
 var tr = dd[0].x + 0.09 + 0.22 * 0, trim = new THREE.Mesh(new THREE.TorusGeometry(1, 0.07, 10, 120), phys(LADY === 1 ? 0xffc65a : 0xdfe6f0, { roughness: 0.3, metalness: 0.85, envMapIntensity: 1 }));
 trim.rotation.x = Math.PI / 2; trim.scale.set(tr * 1.01, tr * 0.7 * 1.01 + 0.06, 1); trim.position.copy(torso.position); trim.position.y += top; body.add(trim);
