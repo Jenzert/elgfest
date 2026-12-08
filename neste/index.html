@@ -18846,6 +18846,11 @@ html.lett #s-pod::before{animation:none}
 /* Slagord: stemmefigurene under t-skjortene er større og navnene lesbare */
 .shirt .stags{gap:0 6px;top:400px}
 .shirt .stags .tag.vf{font-size:15px;text-shadow:0 2px 0 rgba(0,0,0,.45)}
+/* Elgtegning: utstillingen fyller scenen når det er få tegninger */
+.galgrid.big:has(> .gf:nth-child(3):last-child){grid-template-columns:repeat(3,250px);justify-content:center;gap:30px 44px}
+.galgrid.big:has(> .gf:nth-child(2):last-child){grid-template-columns:repeat(2,300px);justify-content:center;gap:30px 60px}
+.galgrid.big:has(> .gf:only-child){grid-template-columns:340px;justify-content:center}
+.galgrid.big:has(> .gf:nth-child(-n+3):last-child) figcaption b{font-size:20px}
 </style>
 <script id="qrLib">//---------------------------------------------------------------------
 //
