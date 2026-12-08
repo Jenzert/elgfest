@@ -4843,7 +4843,7 @@ var im = new THREE.InstancedMesh(sg, sm2, N), P = dg.attributes.position, Nn = d
 while (cnt < N && tries < 40000) { tries++; var j = Math.floor(rnd() * P.count), y = P.getY(j), z = P.getZ(j); if (z < 0.05) { continue; } var dens = y > -4.2 ? 1 : 0.35 * smooth(-9, -4.2, y); if (rnd() > dens) { continue; }
 v1.set(P.getX(j), y, z); n1.set(Nn.getX(j), Nn.getY(j), Nn.getZ(j)).normalize(); v1.addScaledVector(n1, 0.012); q4.setFromUnitVectors(new THREE.Vector3(0, 0, 1), n1); var tw = new THREE.Quaternion().setFromAxisAngle(n1, rnd() * 6.28); q4.premultiply(tw);
 var ss = 0.7 + 0.6 * rnd(); sc.set(ss, ss, ss); M4.compose(v1, q4, sc); im.setMatrixAt(cnt++, M4); }
-im.count = cnt; im.instanceMatrix.needsUpdate = true; im.castShadow = false; dress.add(im); })();
+im.count = cnt; im.instanceMatrix.needsUpdate = true; im.castShadow = false; dress.add(im); var ph = [], cc = new THREE.Color(); for (var k = 0; k < cnt; k++) { ph.push(rnd() * 100); im.setColorAt(k, cc.setRGB(1, 1, 1)); } im.onBeforeRender = function () { var t = performance.now() / 1000; for (var k = 0; k < cnt; k++) { var b = 1 + 4 * Math.pow(Math.max(0, Math.sin(t * 1.7 + ph[k])), 40); im.setColorAt(k, cc.setRGB(b, b, b)); } im.instanceColor.needsUpdate = true; }; })();
 // kant øverst: en rund list som følger kjolekanten
 var tr = dd[0].x + 0.09 + 0.22 * 0, trim = new THREE.Mesh(new THREE.TorusGeometry(1, 0.07, 10, 120), phys(LADY === 1 ? 0xffc65a : 0xdfe6f0, { roughness: 0.3, metalness: 0.85, envMapIntensity: 1 }));
 trim.rotation.x = Math.PI / 2; trim.scale.set(tr * 1.01, tr * 0.7 * 1.01 + 0.06, 1); trim.position.copy(torso.position); trim.position.y += top; body.add(trim);
