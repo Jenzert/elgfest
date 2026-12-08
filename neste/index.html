@@ -11483,6 +11483,7 @@ var sign = $('rfSign'); sign.className = 'rfsign wait'; sign.textContent = ''; s
 $('wSub').textContent = 'Fingrene på mobilen. Øynene på TV-en.';
 phase('rplay'); say(pick(RF_LINES.ready), 'lur');
 H.players.forEach(function (p) { if (p.bot && Math.random() < 0.06) { later(400 + Math.random() * 900, function () { if (H.rf === RF && !RF.go && RF.taps[p.k] == null) { RF.taps[p.k] = { early: 1 }; rfTapFx(p.k); pushState(); } }); } });
+await until(function () { return !Array.prototype.some.call(document.querySelectorAll('.kq'), function (e) { return e.offsetWidth > 500 && +getComputedStyle(e).opacity > 0.1 && getComputedStyle(e).display !== 'none'; }); }, 8000);
 await wait(1600 + Math.random() * 2600);
 // GO
 RF.go = true; RF.goAt = Date.now(); sign.className = 'rfsign'; sign.textContent = '';
