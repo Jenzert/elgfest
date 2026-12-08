@@ -4898,6 +4898,18 @@ var bowM = phys(LADY === 1 ? 0xffb547 : 0x3dd9c1, { roughness: 0.5, sheen: 1, sh
 var bow = new THREE.Group(); bow.position.set(LADY === 1 ? -0.42 : 0.42, 2.02, 0.38); bow.rotation.set(-0.35, 0, LADY === 1 ? 0.35 : -0.35); bow.scale.setScalar(1.15); head.add(bow);
 [-1, 1].forEach(function (bs2) { var lobe = new THREE.Mesh(new THREE.SphereGeometry(0.22, 20, 14), bowM); lobe.scale.set(1.2, 0.75, 0.45); lobe.position.x = bs2 * 0.22; lobe.rotation.z = bs2 * 0.3; bow.add(lobe); });
 var knot = new THREE.Mesh(new THREE.SphereGeometry(0.1, 14, 10), bowM); bow.add(knot);
+/*DAMEHAR2*/ (function () {
+var hc = LADY === 1 ? 0x6a2414 : 0x1c0f0b, hm2 = phys(hc, { roughness: 0.42, clearcoat: 0.35, clearcoatRoughness: 0.35, sheen: 0.55, sheenRoughness: 0.35, sheenColor: new THREE.Color(LADY === 1 ? 0xff9a60 : 0x7a4a3a), bumpMap: furTex, bumpScale: 0.04, envMapIntensity: 0.6 });
+var hg2 = new THREE.Group(); head.add(hg2);
+// a glossy twisted bun up on the crown, wrapped in strands
+var bc = new THREE.Vector3(LADY === 1 ? 0.1 : -0.1, 2.0, -0.3), br = 0.6;
+var core = new THREE.Mesh(new THREE.SphereGeometry(1, 28, 20), hm2); core.scale.set(br * 1.05, br * 0.82, br * 0.95); core.position.copy(bc); hg2.add(core);
+for (var w = 0; w < 26; w++) { var ph = w / 26 * Math.PI * 2, pts = [];
+for (var k = 0; k <= 14; k++) { var u = k / 14, an = ph + u * Math.PI * 1.7, rr = br * (0.98 - 0.25 * u) * (1.02 + 0.03 * Math.sin(w * 3.1)), yy = (u - 0.5) * br * 1.2 * Math.sin(ph * 2 + 0.7) * 0.9;
+pts.push(new THREE.Vector3(bc.x + Math.cos(an) * rr * 1.05, bc.y + yy + 0.12 * Math.sin(u * Math.PI), bc.z + Math.sin(an) * rr * 0.95)); }
+hg2.add(new THREE.Mesh(taperTube(new THREE.CatmullRomCurve3(pts), 40, 0.085 + 0.02 * Math.sin(w * 1.7), 0.7), hm2)); }
+hg2.traverse(function (o) { if (o.isMesh) { o.castShadow = true; } });
+})();
 }
 var state = { talking: false, mood: 'chill', intro: 0, x: 0, z: 0, vis: true };
 var t0 = performance.now(), raf = 0, yawNow = 0;
@@ -6914,7 +6926,7 @@ var PAL = [
 [{ h: '#D9752E', m: '#FFF4E6', d: '#2b1a14', ir: '#E8A33A', no: '#1c120e' }, { h: '#E9ECF1', m: '#FFFFFF', d: '#8f98a6', ir: '#5fa0d8', no: '#2a2a30' }, { h: '#4a4650', m: '#E2DEE6', d: '#16141a', ir: '#F2C14A', no: '#121014' }, { h: '#B57BFF', m: '#FFEAF8', d: '#4a2a7a', ir: '#34E0B8', no: '#3a1e5a' }],
 [{ h: '#8E939C', m: '#F4F1EA', d: '#24242a', ir: '#7a4b22', no: '#141418' }, { h: '#E8E4DC', m: '#FFFFFF', d: '#A89C8C', ir: '#6aa6d8', no: '#5a524a' }, { h: '#2e3038', m: '#7d8290', d: '#08080a', ir: '#F2C14A', no: '#0a0a0c' }, { h: '#43BFB0', m: '#E6FFF6', d: '#1d6b8a', ir: '#FF7FA0', no: '#173f5a' }],
 [{ h: '#A07E62', m: '#F6EBD8', d: '#5a4030', ir: '#FFB21E', no: '#E8B84A' }, { h: '#F4F2EC', m: '#FFFFFF', d: '#4a4a52', ir: '#FFD21E', no: '#3a3a40' }, { h: '#5a5664', m: '#d2cadc', d: '#24222c', ir: '#FF7A3D', no: '#a89eb0' }, { h: '#4D7CFF', m: '#D6E4FF', d: '#1b2a6b', ir: '#FFE14A', no: '#FFB547' }],
-[{ h: '#C4AE9A', m: '#FBF6F0', d: '#4a3a30', ir: '#7a4a24', no: '#E8909E' }, { h: '#F7F5F2', m: '#FFFFFF', d: '#2a2a30', ir: '#4a7fb0', no: '#F09AAA' }, { h: '#5a5450', m: '#cfc8c0', d: '#1e1a18', ir: '#D9973A', no: '#C77080' }, { h: '#FF9EC7', m: '#FFF0F6', d: '#8a2a5a', ir: '#7a4fe0', no: '#E0508A' }],
+[{ h: '#A88E74', m: '#FAF5EE', d: '#2e2219', ir: '#7a4a24', no: '#D98292' }, { h: '#F7F5F2', m: '#FFFFFF', d: '#2a2a30', ir: '#4a7fb0', no: '#F09AAA' }, { h: '#5a5450', m: '#cfc8c0', d: '#1e1a18', ir: '#D9973A', no: '#C77080' }, { h: '#FF9EC7', m: '#FFF0F6', d: '#8a2a5a', ir: '#7a4fe0', no: '#E0508A' }],
 [{ h: '#A66B3C', m: '#F2D3A8', d: '#3a2212', ir: '#6a3c1a', no: '#1a100a' }, { h: '#F2EEE4', m: '#FFFFFF', d: '#c8c0b0', ir: '#2a2a30', no: '#141418' }, { h: '#2a2630', m: '#B08A62', d: '#0e0c10', ir: '#8a5a2a', no: '#0e0c10' }, { h: '#E0A63A', m: '#FFE6B0', d: '#6b3a10', ir: '#5a2e0e', no: '#4a2410' }],
 [{ h: '#C2582A', m: '#FBEBD6', d: '#5a2412', ir: '#3a1a0a', no: '#6b3a2a' }, { h: '#9aa0a8', m: '#F6F6F6', d: '#4a4e56', ir: '#2a1408', no: '#4a3a3a' }, { h: '#2e2824', m: '#9a8a7a', d: '#0e0a08', ir: '#7a4a1a', no: '#120c0a' }, { h: '#FF7AB8', m: '#FFF0F7', d: '#8a1e5a', ir: '#2a1408', no: '#8a1e5a' }],
 [{ h: '#E8CDA6', m: '#F8EAD2', d: '#3a2414', ir: '#1e140c', no: '#1c120c', x: '#E8D4B0' }, { h: '#FFF4EA', m: '#FFFFFF', d: '#E8DCCE', ir: '#D9536B', no: '#E07A8A', x: '#FFFFFF' }, { h: '#B8A08A', m: '#D8C4AE', d: '#1a120c', ir: '#120a06', no: '#0e0806', x: '#8a7a6a' }, { h: '#FFE3C2', m: '#FFF4E4', d: '#6B4BD8', ir: '#2a1a4a', no: '#4a2a8a', x: '#FFD0F5' }],
@@ -6953,7 +6965,7 @@ s.eyeDir = dir(0.36, 0.08, 0.93); s.eyeR = 7; s.nose = dir(0, -0.12, 0.99); s.be
 }
 if (i === 3) { // Hare: puffy cheeks, long ears, buck teeth
 s.scl = [0.98, 1.02, 0.95]; s.rad = function (d) { return 1 + bump(d, m, 0.12, 0.05) + bump(d, dir(0.28, -0.38, 0.88), 0.1, 0.018) + bump(d, dir(-0.28, -0.38, 0.88), 0.1, 0.018); };
-s.paint = function (d) { var w = Math.max(bump(d, dir(0.26, -0.4, 0.88), 1, 0.03), bump(d, dir(-0.26, -0.4, 0.88), 1, 0.03), bump(d, dir(0, -0.55, 0.83), 1, 0.03)); return mix(H, M, sm(0.3, 0.7, w)); };
+s.paint = function (d) { var w = Math.max(bump(d, dir(0.26, -0.4, 0.88), 1, 0.05), bump(d, dir(-0.26, -0.4, 0.88), 1, 0.05), bump(d, dir(0, -0.55, 0.83), 1, 0.05), sm(-0.35, -0.6, d.y) * sm(0, 0.4, d.z)); var ag = 0.5 + 0.5 * Math.sin(d.x * 41 + d.y * 17) * Math.sin(d.y * 37 - d.z * 23); var cr = sm(0.3, 0.85, d.y) * 0.35; return mix(mix(mix(H, shade(H, -0.18), ag * 0.35 + cr), M, sm(0.25, 0.65, w)), M, sm(0.75, 0.95, bump(d, dir(0, 0.1, 0.99), 1, 0.015)) * 0.0); };
 s.nose = dir(0, -0.25, 0.97); s.noseR = 2.6; s.noseOut = 0.2; s.mouthDir = dir(0, -0.44, 0.9); s.eyeDir = dir(0.4, 0.12, 0.91); s.eyeR = 5.6; s.ears = 'hare'; s.mouthW = 5;
 }
 if (i === 4) { // Bjørn: round snout, round ears
@@ -7160,7 +7172,13 @@ var eyes = [-1, 1].map(function (sd) { return eye(g, s, sd, partMood(mood, sd, '
 if (s.beak) { var bk = gloss(pal.no, { roughness: 0.35 }), bp = surf(s, s.nose, 0); var b1 = cone(4, 11, bk, bp.x, bp.y - 4, bp.z + 1.5, 20); b1.rotation.x = Math.PI + 0.5; b1.scale.z = 0.8; g.add(b1); if (mood === 'happy' || mood === 'wow' || mood === 'laugh' || mood === 'tongue' || mood === 'love') { var b2 = cone(3, 5, std('#5a1424'), bp.x, bp.y - 8.5, bp.z + 2.5, 16); b2.rotation.x = Math.PI - 0.6; g.add(b2); } }
 else if (!s.frog) { var np = surf(s, s.nose, s.noseOut || 0.5), nm = gloss(pal.no, { roughness: 0.25 }); var nb = ball(s.noseR, nm, np.x, np.y, np.z, 1.3, 0.85, 0.9); g.add(nb); g.add(ball(s.noseR * 0.3, new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.6 }), np.x - s.noseR * 0.4, np.y + s.noseR * 0.4, np.z + s.noseR * 0.75, 1.4, 0.6, 0.4, 12)); }
 else { [-1, 1].forEach(function (sd) { var fp = surf(s, dir(sd * 0.09, 0.04, 1), 0); g.add(ball(1.1, std('#1a2a12'), fp.x, fp.y, fp.z)); }); }
-mouth(g, s, partMood(mood, 0, 'mouth'), pal, i);
+/*BART2*/ if (!s.frog && !s.beak && i !== 4) { var wkM = std(i === 1 ? '#2a2a30' : '#f6f1e8', { roughness: 0.4 }), wdM = std(shade(pal.h, -0.45)), ny0 = s.nose.y;
+    [-1, 1].forEach(function (sd) { for (var wk = 0; wk < 3; wk++) { var w0 = surf(s, dir(sd * (0.2 + 0.02 * wk), ny0 - 0.1 + wk * 0.05, 0.95), -0.2), ln = (i === 6 ? 9 : 13) - wk * 1.5;
+    var w1 = w0.clone().add(new V3(sd * ln * 0.5, (wk - 1) * 1.2 + 0.6, 1.2)), w2 = w0.clone().add(new V3(sd * ln, (wk - 1) * 3.2 - 0.8, -1.5));
+    var wt = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([w0, w1, w2]), 16, 0.16, 5), wkM);
+    g.add(wt);
+    for (var wd = 0; wd < 2; wd++) { var dp = surf(s, dir(sd * (0.16 + 0.05 * wd), ny0 - 0.08 + wk * 0.05, 0.97), 0.05); g.add(ball(0.42, wdM, dp.x, dp.y, dp.z, 1, 1, 0.5, 6)); } } }); }
+    mouth(g, s, partMood(mood, 0, 'mouth'), pal, i);
 // cheeks warm up
 if (i !== 7 && i !== 2) { [-1, 1].forEach(function (sd) { var cg = new THREE.CircleGeometry(5.5, 24); conform(s, cg, dir(sd * 0.55, -0.22, 0.8), 1.35); g.add(new THREE.Mesh(cg, new THREE.MeshBasicMaterial({ color: 0xff6f8c, map: blushTex(), transparent: true, opacity: PERS[i].blush || mood === 'happy' || mood === 'love' || mood === 'laugh' ? 0.75 : 0.4, depthWrite: false }))); }); }
 if (mood === 'sad') { var tp = surf(s, dir(0.45, -0.05, 0.89), 1.8); var tear = ball(1.6, gloss('#8fd3ff', { transparent: true, opacity: 0.85, roughness: 0.02 }), tp.x, tp.y, tp.z, 1, 1.4, 0.7); g.add(tear); }
