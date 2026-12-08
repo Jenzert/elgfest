@@ -9580,6 +9580,41 @@ add(DILEM, [
 // ---------- Elgtegning ----------
 add(DRAW_PROMPTS, ['Elgen på nachspiel', 'Bakrus som et monster', 'Taxikø klokka tre', 'DJ som er en pølse', 'Vors i en iglo', 'En kebab som gråter', 'Elgen på karaoke', 'Dørvakt som er en kanin', 'En ølboks på Syden-tur', 'Nachspiel på månen', 'Pizza som danser limbo', 'Hjemmefest med en hai', 'Sjiraff som tar en shot', 'Danseduell mellom bestemor og elgen', 'Elgen som bartender', 'En fyrstikk på diskotek', 'Hval som synger karaoke', 'Kongen på vors', 'En sofa som har sett for mye', 'Elgen i kø på utestedet']);
 
+// ---------- Faktaspill (bare godt kjente fakta) ----------
+add(QUIZ, [
+['Hvilket land drikker mest øl per innbygger?', 'Tsjekkia', ['Tyskland', 'Irland', 'Belgia']],
+['Hva lages norsk akevitt vanligvis av?', 'Potet', ['Hvete', 'Druer', 'Epler']],
+['Hvilken plante lages tequila av?', 'Agave', ['Kaktus', 'Sukkerrør', 'Mais']],
+['Hvilken drink er vodka, ingefærøl og lime?', 'Moscow Mule', ['Mojito', 'Cosmopolitan', 'Bloody Mary']],
+['Hva er hovedingrediensen i en Bloody Mary, ved siden av vodka?', 'Tomatjuice', ['Tranebærjuice', 'Appelsinjuice', 'Cola']],
+['Hvilket band ga ut «Take On Me»?', 'a-ha', ['Kaizers Orchestra', 'Röyksopp', 'Madcon']],
+['Hvem laget «The Fox (What Does the Fox Say?)»?', 'Ylvis', ['Nico & Vinz', 'Marcus & Martinus', 'Madcon']],
+['Hva heter Donald Ducks tre nevøer?', 'Ole, Dole og Doffen', ['Pole, Dole og Doffen', 'Ole, Dole og Duffen', 'Ole, Bole og Doffen']],
+['Hvilket dyr er på logoen til Ferrari?', 'En hest', ['En okse', 'En løve', 'En ørn']],
+['Hvilket land kommer K-pop fra?', 'Sør-Korea', ['Japan', 'Kina', 'Thailand']],
+['Hvor mange spillere har et fotballag på banen?', '11', ['10', '9', '12']],
+['Hvilket land kommer champagne fra?', 'Frankrike', ['Italia', 'Spania', 'Tyskland']]
+]);
+add(TID_EV, [
+[1953, 'Mount Everest blir besteget for første gang'], [1964, 'The Beatles spiller på The Ed Sullivan Show'], [1966, 'England vinner fotball-VM'], [1977, 'Elvis Presley dør'],
+[1979, 'Sony Walkman kommer i butikkene'], [1981, 'MTV starter sendingene'], [1985, 'Live Aid-konsertene'], [1990, 'Nelson Mandela slippes fri'],
+[1994, 'Friends sendes for første gang'], [1997, 'Snake kommer på Nokia-mobilen'], [2003, 'Concorde flyr for siste gang'], [2006, 'Twitter blir lansert'],
+[2012, '«Gangnam Style» passerer én milliard visninger på YouTube'], [2013, 'Ylvis slipper «The Fox»'], [2015, 'Skam har premiere på NRK'], [2019, 'Det første bildet av et svart hull'], [2022, 'ChatGPT blir lansert']
+]);
+add(EST_Q, [
+[118, 'Hvor mange grunnstoffer har det periodiske systemet?', 30, 300, 'grunnstoffer'],
+[12, 'Hvor mange stjerner er det i EU-flagget?', 3, 60, 'stjerner'],
+[50, 'Hvor mange stjerner har USAs flagg?', 10, 120, 'stjerner'],
+[42, 'Hva er svaret på livet, universet og alt, ifølge «Haikerens guide til galaksen»?', 1, 100, '']
+]);
+add(BINGO, [
+['Shakira fikk ikke synge i skolekoret fordi læreren syntes hun hørtes ut som en ___.', 'Geit', ['Ku', 'Sau', 'Måke']],
+['Den første vekkerklokka kunne bare ringe klokka ___.', '4', ['6', '7', '5']],
+['I Sveits er det ulovlig å ha bare ett ___.', 'Marsvin', ['Ekorn', 'Pinnsvin', 'Lam']],
+['Bananplanten er botanisk sett en kjempestor ___.', 'Urt', ['Busk', 'Palme', 'Kaktus']],
+['I 1386 ble en ___ dømt og henrettet for drap i Frankrike.', 'Gris', ['Hest', 'Hund', 'Geit']]
+]);
+
 // ---------- rekkefølge ----------
 var JULRX = /julebord|gløgg|sjef|kolleg|jobbchat|\bHR\b|personalhånd|nissefest|nissepakke|julestjern|pinnekjøtt|julebrus|Nordpolen|julenisse|mandagsmøte|kontoret|kopimaskin|Teams-møte|på jobb i morgen|jobben/i;
 function txt(x) { return Array.isArray(x) ? x.filter(function (y) { return typeof y === 'string'; }).join(' ') : String(x); }
@@ -18758,6 +18793,19 @@ html.lett #stage .tw .vbeam{filter:none}
 @keyframes podBeamB{from{transform:rotate(30deg)}to{transform:rotate(-22deg)}}
 #s-pod{background-image:linear-gradient(180deg,transparent 78%,rgba(255,209,102,.07) 78.2%,rgba(255,255,255,.04) 84%,transparent)}
 html.lett #s-pod::before{animation:none}
+/* «Neste spill»: lysstråler i spillets farge, filmstriper, lyskjegle og glans på det valgte kortet */
+.nxw::before{content:"";position:absolute;left:50%;top:50%;width:2400px;height:2400px;margin:-1200px 0 0 -1200px;pointer-events:none;opacity:0;background:repeating-conic-gradient(from 0deg,color-mix(in srgb,var(--acc) 22%,transparent) 0 6deg,transparent 6deg 16deg);-webkit-mask:radial-gradient(circle,#000 0,rgba(0,0,0,.5) 25%,transparent 50%);mask:radial-gradient(circle,#000 0,rgba(0,0,0,.5) 25%,transparent 50%);transition:opacity .5s}
+.nxw.pick::before{opacity:1;animation:twrays 24s linear infinite}
+.nxw.out::before{opacity:0}
+.nxw::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 0 0 #07040f;transition:box-shadow .35s cubic-bezier(.3,.9,.3,1)}
+.nxw.go::after{box-shadow:inset 0 54px 0 0 #07040f,inset 0 -54px 0 0 #07040f}
+.nxw.out::after{box-shadow:inset 0 0 0 0 #07040f}
+.nxsub{font-size:30px;color:#F6F1E7;letter-spacing:.3em;top:76px;text-shadow:0 0 24px color-mix(in srgb,var(--acc) 70%,transparent),0 3px 0 rgba(0,0,0,.5)}
+.nxw.pick .nxc.hero{box-shadow:0 16px 0 rgba(0,0,0,.35),0 0 0 8px color-mix(in srgb,var(--acc) 40%,transparent),0 0 90px color-mix(in srgb,var(--acc) 70%,transparent);background-image:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.7) 50%,transparent 65%);background-size:260% 100%;background-repeat:no-repeat;animation:nxSheen 1s .35s cubic-bezier(.3,.6,.4,1) both}
+@keyframes nxSheen{from{background-position:130% 0}to{background-position:-40% 0}}
+.nxdeck::before{content:"";position:absolute;left:-260px;top:-760px;width:520px;height:1000px;pointer-events:none;opacity:0;background:linear-gradient(180deg,rgba(255,244,214,.0),rgba(255,244,214,.22) 60%,rgba(255,244,214,.05));clip-path:polygon(42% 0,58% 0,100% 100%,0 100%);mix-blend-mode:screen;transition:opacity .4s .2s}
+.nxw.pick .nxdeck::before{opacity:1}
+.nxw.out .nxdeck::before{opacity:0;transition-delay:0s}
 </style>
 <script id="qrLib">//---------------------------------------------------------------------
 //
