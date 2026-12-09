@@ -12610,7 +12610,7 @@ return W;
 async function champion(C) {
 phase('shchamp'); if (kinoOk()) { await kinoRunway(C); } else { await wipe('Vinner-t-skjorta'); }
 var s = $('s-shirt'); s.className = 'scr on'; var st = $('shStage'); st.textContent = ''; $('shHead').textContent = 'Kveldens t-skjorte';
-var sh = makeShirt(C, C.c); sh.classList.add('champ'); st.appendChild(sh); st.appendChild(h('div', 'crown2', '👑'));
+var sh = makeShirt(C, C.c); sh.classList.add('champ'); st.appendChild(sh); st.appendChild(h('div', 'crown2', '👑')); try { var mk = [[C.d.k, 'Tegnet av', 'l'], [C.w, 'Slagord av', 'r']]; if (C.w === C.d.k) { mk = [[C.d.k, 'Tegnet og skrevet av', 'l']]; } mk.forEach(function (x, j) { var p = P(x[0]); if (!p) { return; } var b = h('div', 'shmk ' + x[2]); b.style.setProperty('--d', (0.9 + j * 0.3) + 's'); b.appendChild(h('div', 'shmkl')); var fa = h('div', 'shmkf'); fa.appendChild(figEl(p.a, 'happy', 170, p.c)); b.appendChild(fa); b.appendChild(h('small', null, x[1])); b.appendChild(h('b', null, p.n)); st.appendChild(b); }); } catch (e) {}
 [C.d.k, C.w].forEach(function (k, j) { var p = P(k); if (p && !(j === 1 && k === C.d.k)) { p.s += 1000; p.gain += 1000; } });
 void s.offsetWidth; s.classList.add('on-p'); await wait(500); confetti(); mood('ler'); say(SHIRT_LINES.champ, 'ler');
 await wait(4500); mood('chill');
@@ -18859,6 +18859,18 @@ html.lett #s-pod::before{animation:none}
 .ptoast.pwait{top:max(6px,env(safe-area-inset-top));width:calc(100% - 16px);max-width:460px;box-sizing:border-box;justify-content:center;padding:9px 12px;gap:8px;box-shadow:0 4px 0 rgba(0,0,0,.28),0 8px 24px rgba(0,0,0,.4)}
 .ptoast.pwait b{font-size:22px}
 .ptoast.pwait small{font-size:16px}
+/* Slagord: «Kveldens t-skjorte» – tegneren og slagordforfatteren står på hver sin sokkel ved siden av skjorta */
+.shmk{position:absolute;bottom:64px;width:230px;display:flex;flex-direction:column;align-items:center;opacity:0;transform:translateY(30px);animation:shmkIn .6s cubic-bezier(.2,1.4,.4,1) var(--d,1.2s) forwards;z-index:2;pointer-events:none}
+.shmk.l{left:6px}
+.shmk.r{right:6px}
+.shmk .shmkf{position:relative;height:200px;display:flex;align-items:flex-end;justify-content:center}
+.shmk .shmkf::after{content:"";position:absolute;left:50%;bottom:-16px;width:160px;height:32px;margin-left:-80px;border-radius:50%;background:radial-gradient(ellipse,#3d2f70,#1b1438 72%);box-shadow:0 0 0 3px rgba(255,209,102,.35),0 12px 22px rgba(0,0,0,.5);z-index:-1}
+.shmk .shmkl{position:absolute;left:50%;bottom:30px;width:280px;height:560px;margin-left:-140px;background:linear-gradient(180deg,rgba(255,240,200,0),rgba(255,240,200,.15));clip-path:polygon(42% 0,58% 0,100% 100%,0 100%);pointer-events:none;z-index:-2}
+.shmk small{margin-top:26px;font:700 13px var(--display);letter-spacing:.14em;text-transform:uppercase;color:#FFD166}
+.shmk b{font:800 30px/1.1 var(--display);color:#F6F1E7;text-shadow:0 3px 0 rgba(0,0,0,.4);max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@keyframes shmkIn{to{opacity:1;transform:none}}
+html.lett .shmk .shmkl{display:none}
+#shStage:has(.shmk) .shirt.champ .cred{display:none}
 </style>
 <script id="qrLib">//---------------------------------------------------------------------
 //
