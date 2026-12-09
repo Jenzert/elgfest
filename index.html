@@ -11328,7 +11328,7 @@ info('Hvem i rommet · ' + n + ' av ' + total + ' · rom ' + H.code);
 var s = $('s-who'); s.className = 'scr'; show('s-who');
 var qc = $('wQ'); qc.textContent = ''; qc.appendChild(h('div', 'bn', String(n))); qc.appendChild(h('div', 'bq', q));
 var st = $('wStage'); st.textContent = ''; $('wSub').textContent = '';
-var N = H.players.length, span = 860, AV = N <= 5 ? 124 : 90, step = Math.min(AV + 50, span / N), x0 = (span - step * (N - 1)) / 2;
+var N = H.players.length, span = 860, AV = N <= 3 ? 146 : N <= 5 ? 124 : 90, step = Math.min(AV + (N <= 3 ? 100 : 50), span / N), x0 = (span - step * (N - 1)) / 2;
 var figs = {};
 H.players.forEach(function (p, i) {
 var f = h('div', 'fig'); f.dataset.k = p.k; f.style.setProperty('--av', AV + 'px'); f.style.left = (x0 + i * step - (AV + 20) / 2) + 'px'; f.style.animationDelay = (i * 0.08) + 's';
@@ -11471,7 +11471,7 @@ if (n === 1) {
 phase('show'); if (kinoOk()) { await kinoLights(); } else { await wipe('Elgreflekser', 'Se på TV-en!'); }
 s.className = 'scr rfscr'; show('s-who');
 var st = $('wStage'); st.textContent = ''; H.rfFigs = {};
-var N = H.players.length, span = 860, AV = N <= 5 ? 124 : 90, step = Math.min(AV + 50, span / N), x0 = (span - step * (N - 1)) / 2;
+var N = H.players.length, span = 860, AV = N <= 3 ? 146 : N <= 5 ? 124 : 90, step = Math.min(AV + (N <= 3 ? 100 : 50), span / N), x0 = (span - step * (N - 1)) / 2;
 H.players.forEach(function (p, i) { var f = h('div', 'fig'); f.dataset.k = p.k; f.style.setProperty('--av', AV + 'px'); f.style.left = (x0 + i * step - (AV + 20) / 2) + 'px'; f.style.animationDelay = (i * 0.08) + 's'; f.appendChild(h('div', 'spot')); f.appendChild(h('div', 'col')); var fa = h('div', 'fa'); fa.appendChild(figEl(p.a, 'idle', Math.round(AV * 1.25), p.c)); f.appendChild(fa); f.appendChild(h('div', 'fn', p.n)); f.appendChild(h('div', 'fc', '')); f.appendChild(h('div', 'fg')); st.appendChild(f); H.rfFigs[p.k] = f; });
 void s.offsetWidth; s.classList.add('on-p');
 var old = $('rfSign'); if (old) { old.remove(); } var sg = h('div', 'rfsign'); sg.id = 'rfSign'; s.appendChild(sg);
@@ -11544,7 +11544,7 @@ info('Hvem skrev? · ' + n + ' av ' + total + ' · rom ' + H.code);
 var s = $('s-who'); s.className = 'scr hskrev'; show('s-who');
 skrevQ('✍️', q[0]);
 var st = $('wStage'); st.textContent = ''; $('wSub').textContent = '';
-var N = H.players.length, span = 860, AV = N <= 5 ? 124 : 90, step = Math.min(AV + 50, span / N), x0 = (span - step * (N - 1)) / 2, figs = {};
+var N = H.players.length, span = 860, AV = N <= 3 ? 146 : N <= 5 ? 124 : 90, step = Math.min(AV + (N <= 3 ? 100 : 50), span / N), x0 = (span - step * (N - 1)) / 2, figs = {};
 H.players.forEach(function (p, i) { var f = h('div', 'fig'); f.dataset.k = p.k; f.style.setProperty('--av', AV + 'px'); f.style.left = (x0 + i * step - (AV + 20) / 2) + 'px'; f.style.animationDelay = (i * 0.08) + 's'; f.appendChild(h('div', 'spot')); f.appendChild(h('div', 'col')); var fa = h('div', 'fa'); fa.appendChild(figEl(p.a, 'idle', Math.round(AV * 1.25), p.c)); f.appendChild(fa); f.appendChild(h('div', 'fn', p.n)); f.appendChild(h('div', 'fc', '')); f.appendChild(h('div', 'fg')); st.appendChild(f); figs[p.k] = f; });
 void s.offsetWidth; s.classList.add('on-p'); say(q[0], 'chill'); await wait(2200);
 // write
@@ -11613,7 +11613,7 @@ info('Elgspionen · runde ' + n + ' av ' + total + ' · rom ' + H.code);
 var s = $('s-who'); s.className = 'scr spy'; s.style.setProperty('--acc', '#9BE15D'); show('s-who');
 var qc = $('wQ'); qc.textContent = ''; qc.appendChild(h('div', 'bn', '🕵️')); qc.appendChild(h('div', 'bq', 'Kategori: ' + cat));
 var st = $('wStage'); st.textContent = ''; $('wSub').textContent = '';
-var N = H.players.length, span = 860, AV = N <= 5 ? 124 : 90, step = Math.min(AV + 50, span / N), x0 = (span - step * (N - 1)) / 2, figs = {};
+var N = H.players.length, span = 860, AV = N <= 3 ? 146 : N <= 5 ? 124 : 90, step = Math.min(AV + (N <= 3 ? 100 : 50), span / N), x0 = (span - step * (N - 1)) / 2, figs = {};
 H.players.forEach(function (p, i) {
 var f = h('div', 'fig'); f.dataset.k = p.k; f.style.setProperty('--av', AV + 'px'); f.style.left = (x0 + i * step - (AV + 20) / 2) + 'px'; f.style.animationDelay = (i * 0.08) + 's';
 f.appendChild(h('div', 'spot')); f.appendChild(h('div', 'col')); var fa = h('div', 'fa'); fa.appendChild(figEl(p.a, 'idle', Math.round(AV * 1.25), p.c)); f.appendChild(fa); f.appendChild(h('div', 'fn', p.n)); f.appendChild(h('div', 'fc', '')); f.appendChild(h('div', 'fg'));
@@ -18853,6 +18853,8 @@ html.lett #s-pod::before{animation:none}
 .galgrid.big:has(> .gf:nth-child(-n+3):last-child) figcaption b{font-size:20px}
 /* Svarduell: «FULL PAKKE!»-stempelet lander på vinnerkortet, ikke oppå spørsmålet */
 #s-duel #stamp{top:204px;font-size:40px;padding:6px 22px;border-width:5px;box-shadow:0 0 0 5px var(--amber),0 14px 30px rgba(0,0,0,.4)}
+/* Kveldens priser: replikken under navnet leses over publikumshodene */
+.kqa .kqad{text-shadow:0 2px 0 rgba(0,0,0,.7),0 0 16px rgba(0,0,0,.95),0 0 4px #000}
 </style>
 <script id="qrLib">//---------------------------------------------------------------------
 //
