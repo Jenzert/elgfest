@@ -7754,7 +7754,7 @@ return;
 }
 if (ps.ph === 'vote' && ps.du) {
 var du = ps.du; ph = shell();
-if (du.au.indexOf(S.key) >= 0) { var cd = centerMsg(ph, null, 'Dette er din duell', 'Du kan ikke stemme. Krysser fingrene.'); var da = figEl(m.a, 'wow', 175, m.c); da.classList.add('pava'); cd.insertBefore(da, cd.firstChild); timeline(ph); return; }
+if (du.au.indexOf(S.key) >= 0) { var cd = centerMsg(ph, null, 'Dette er din duell', 'Du kan ikke stemme. Krysser fingrene.'); var da = figEl(m.a, 'wow', 175, m.c); da.classList.add('pava', 'pduel'); cd.insertBefore(da, cd.firstChild); cd.classList.add('pduelc'); var dfx = h('span', 'pdfing', '🤞'); da.appendChild(dfx); timeline(ph); return; }
 if (S.voted[du.id]) { centerMsg(ph, '🗳️', 'Stemme sendt', 'Se på TV-en.'); timeline(ph); return; }
 ph.appendChild(h('div', 'step', 'Hvilket svar er morsomst?')); ph.appendChild(h('div', 'pq', du.t));
 [['a', du.a], ['b', du.b]].forEach(function (o) { var b = h('button', 'opt', o[1] || '(ingen svar)'); b.type = 'button'; b.addEventListener('click', function () { S.voted[du.id] = o[0]; b.classList.add('pick'); send({ v: { d: du.id, c: o[0] } }); setTimeout(function () { render(true); }, 300); }); ph.appendChild(b); });
@@ -18898,6 +18898,15 @@ html.lett .shmk .shmkl{display:none}
 #s-who .fig:has(> .col > :nth-child(6)) .spb{margin-bottom:280px}
 #s-who .fig:has(> .col > :nth-child(7)) .spb{margin-bottom:322px}
 #s-who .fig:nth-child(2n):has(> .col > :nth-child(2)) .spb{bottom:calc(var(--av) * 1.25 + 66px)}
+/* 10.12 Mobil «Dette er din duell»: varm lyskjegle, sokkel, kryssede fingre */
+:is(#phone,#sideFrame) .ph .center > .pava.pduel{overflow:visible;margin-bottom:24px}
+:is(#phone,#sideFrame) .ph .center > .pava.pduel:before{content:"";position:absolute;left:50%;bottom:-24px;width:300px;height:420px;margin-left:-150px;z-index:-1;pointer-events:none;background:conic-gradient(from 162deg at 50% 0,transparent 0deg,rgba(255,190,110,.26) 10deg,rgba(255,215,150,.36) 18deg,rgba(255,190,110,.26) 26deg,transparent 36deg,transparent 360deg);-webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 52%,#000 58%,transparent 100%);mask-image:radial-gradient(ellipse 50% 50% at 50% 52%,#000 58%,transparent 100%);animation:mlCone 1s ease-out both,pdFlick 2.2s ease-in-out 1s infinite}
+:is(#phone,#sideFrame) .ph .center > .pava.pduel:after{content:"";position:absolute;left:50%;bottom:-30px;width:170px;height:48px;margin-left:-85px;z-index:-1;pointer-events:none;border-radius:50% 50% 12px 12px/16px 16px 8px 8px;background:radial-gradient(ellipse 50% 16px at 50% 16px,#9a6a3a 0,#7a5230 70%,transparent 72%) no-repeat,linear-gradient(90deg,#2a1a10 0,#5a3a22 30%,#4a2f1c 70%,#20140c 100%);box-shadow:inset 0 -6px 10px rgba(0,0,0,.3),0 12px 22px rgba(0,0,0,.45),0 0 26px 2px rgba(255,181,71,.3);animation:mlPed .6s cubic-bezier(.3,1.5,.5,1) .15s both}
+:is(#phone,#sideFrame) .ph .pduel .pdfing{position:absolute;right:-26px;top:18px;font-size:44px;filter:drop-shadow(0 4px 4px rgba(0,0,0,.5));animation:pdCross 1.4s ease-in-out .6s infinite;transform-origin:50% 90%}
+:is(#phone,#sideFrame) .ph .pduelc > h3{text-shadow:none;filter:drop-shadow(0 3px 0 rgba(0,0,0,.35));background:linear-gradient(180deg,#FFF1CF,#FFB547);-webkit-background-clip:text;background-clip:text;color:transparent}
+@keyframes pdFlick{0%,100%{opacity:1}50%{opacity:.8}}
+@keyframes pdCross{0%,100%{transform:rotate(-10deg)}50%{transform:rotate(12deg) translateY(-4px)}}
+@media (prefers-reduced-motion:reduce){:is(#phone,#sideFrame) .ph .pduel .pdfing,:is(#phone,#sideFrame) .ph .center > .pava.pduel:before{animation:none}}
 </style>
 <script id="qrLib">//---------------------------------------------------------------------
 //
