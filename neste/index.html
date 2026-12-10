@@ -8627,7 +8627,7 @@ stopTimer(); s.classList.remove('on-v');
 }
 phase('reveal');
 var ks = shuffle(Object.keys(m.votes)), va = 0, vb = 0;
-for (var i = 0; i < ks.length; i++) { var side = m.votes[ks[i]]; var tg = voterTag(ks[i]); $(side === 'a' ? 'tagsA' : 'tagsB').appendChild(tg); tg.classList.add('in'); if (tg.animate) { var dx = (side === 'a' ? 1 : -1) * (120 + Math.random() * 200); tg.animate([{ transform: 'translate(' + dx + 'px,-260px) rotate(' + (side === 'a' ? 40 : -40) + 'deg) scale(.5)', opacity: 0 }, { transform: 'translate(' + dx * 0.3 + 'px,-70px) rotate(-8deg) scale(1.15)', opacity: 1, offset: 0.65 }, { transform: 'none', opacity: 1 }], { duration: 620, easing: 'cubic-bezier(.3,.8,.4,1)', fill: 'backwards' }); } if (side === 'a') { va++; } else { vb++; } await wait(300); }
+for (var i = 0; i < ks.length; i++) { var side = m.votes[ks[i]]; var tg = voterTag(ks[i], ks.length <= 3 ? 104 : ks.length <= 6 ? 88 : 76); $(side === 'a' ? 'tagsA' : 'tagsB').appendChild(tg); tg.classList.add('in'); if (tg.animate) { var dx = (side === 'a' ? 1 : -1) * (120 + Math.random() * 200); tg.animate([{ transform: 'translate(' + dx + 'px,-260px) rotate(' + (side === 'a' ? 40 : -40) + 'deg) scale(.5)', opacity: 0 }, { transform: 'translate(' + dx * 0.3 + 'px,-70px) rotate(-8deg) scale(1.15)', opacity: 1, offset: 0.65 }, { transform: 'none', opacity: 1 }], { duration: 620, easing: 'cubic-bezier(.3,.8,.4,1)', fill: 'backwards' }); } if (side === 'a') { va++; } else { vb++; } await wait(300); }
 ['tagsA', 'tagsB'].forEach(function (id, j) { if (!(j ? vb : va)) { $(id).appendChild(h('div', 'none', 'Ingen stemmer')); } });
 await wait(500);
 var tot = va + vb, sa = tot ? va / tot : 0, sb = tot ? vb / tot : 0;
@@ -12320,7 +12320,7 @@ go.catch(function (e) { if (e !== 'stop') { console.error(e); } });
 }
 function quizWho() {
 var box = $('qWho'); box.textContent = '';
-H.players.forEach(function (p, i) { var w = h('div', 'qw'); w.dataset.k = p.k; w.style.animationDelay = (i * 0.05) + 's'; var a = figEl(p.a, 'idle', 86, p.c); w.appendChild(a); w.appendChild(h('span', null, p.n)); w.appendChild(h('em')); box.appendChild(w); });
+H.players.forEach(function (p, i) { var w = h('div', 'qw'); w.dataset.k = p.k; w.style.animationDelay = (i * 0.05) + 's'; var a = figEl(p.a, 'idle', H.players.length <= 6 ? 112 : 86, p.c); w.appendChild(a); w.appendChild(h('span', null, p.n)); w.appendChild(h('em')); box.appendChild(w); });
 }
 function quizProgress() {
 var Q = H.qz; if (!Q || H.phase !== 'qask') { return; } var n = 0;
@@ -18883,6 +18883,9 @@ html.lett .shmk .shmkl{display:none}
 /* 10.12 Elgtegning: SANT!/LØGN!-stempelet dekker ikke svarteksten */
 #s-draw .dopt .lb{top:-17px}
 #s-draw .dopt .tx{padding-right:84px}
+/* 10.12 Sabotasjequiz: større spillere nederst når vi er få */
+#s-quiz .qwho .qw:has(.figw[style*="height: 112px"]){width:96px;font-size:16px}
+#s-quiz .qwho .qw:has(.figw[style*="height: 112px"]) span{max-width:96px}
 </style>
 <script id="qrLib">//---------------------------------------------------------------------
 //
