@@ -12424,7 +12424,7 @@ go.catch(function (e) { if (e !== 'stop') { console.error(e); } });
 }
 function aukWho() {
 var A = H.ak, box = $('aWho'); box.textContent = '';
-H.players.forEach(function (p, i) { var w = h('div', 'aw'); w.dataset.k = p.k; w.style.animationDelay = (i * 0.04) + 's'; w.appendChild(figEl(p.a, 'idle', 76, p.c)); w.appendChild(h('span', null, p.n)); w.appendChild(h('b', null, '🌰 ' + A.cash[p.k])); box.appendChild(w); });
+H.players.forEach(function (p, i) { var w = h('div', 'aw'); w.dataset.k = p.k; w.style.animationDelay = (i * 0.04) + 's'; w.appendChild(figEl(p.a, 'idle', H.players.length <= 5 ? 104 : H.players.length <= 7 ? 92 : 80, p.c)); w.appendChild(h('span', null, p.n)); w.appendChild(h('b', null, '🌰 ' + A.cash[p.k])); box.appendChild(w); });
 }
 function aukCash(k, delta) {
 var A = H.ak; A.cash[k] += delta; var p = P(k); if (p) { p.s = A.cash[k]; }
@@ -18871,6 +18871,12 @@ html.lett #s-pod::before{animation:none}
 @keyframes shmkIn{to{opacity:1;transform:none}}
 html.lett .shmk .shmkl{display:none}
 #shStage:has(.shmk) .shirt.champ .cred{display:none}
+/* Auksjon: budgiverne i salen er større, med sokkel og tydelig nøttebeholdning */
+#s-auk .awho{top:522px;gap:18px;align-items:flex-end}
+#s-auk .awho .aw{position:relative}
+#s-auk .awho .aw::before{content:"";position:absolute;left:50%;bottom:40px;width:86px;height:18px;margin-left:-43px;border-radius:50%;background:radial-gradient(ellipse,rgba(255,209,102,.28),rgba(255,209,102,0) 70%);z-index:-1}
+#s-auk .awho .aw span{font-size:15px}
+#s-auk .awho .aw b{font-size:15px}
 </style>
 <script id="qrLib">//---------------------------------------------------------------------
 //
