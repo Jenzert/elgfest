@@ -11364,7 +11364,7 @@ if (top.length === 1) { kinoSpot(figs[top[0]]); } top.forEach(function (k) { var
 Object.keys(figs).forEach(function (k) { if (top.indexOf(k) < 0) { figMood(figs[k].querySelector('.fa').firstChild, cnt[k] ? 'idle' : 'sad'); figs[k].classList.add('lose'); } });
 shake(s, 10); mood('ler');
 var tn = top.map(function (k) { return P(k).n; });
-say(top.length === 1 ? fill(WHO_LINES.win, { n: tn[0] }) : fill(WHO_LINES.tie, { q: q.replace(/^Hvem /, '').replace(/\?$/, '') + '.' }), 'ler');
+$('wSub').textContent = top.length === 1 ? tn[0] + ' fikk flest stemmer' : 'Delt: ' + (window.elgNavn ? elgNavn(tn, H.players.length) : tn.join(' og ')); say(top.length === 1 ? fill(WHO_LINES.win, { n: tn[0] }) : fill(WHO_LINES.tie, { q: q.replace(/^Hvem /, '').replace(/\?$/, '') + '.' }), 'ler');
 if (kinoOk()) { await kinoAvis(top, q, best); await wait(300); } else { await wait(2600); }
 // who guessed right
 var right = Object.keys(W.guesses).filter(function (k) { return P(k) && top.indexOf(W.guesses[k]) >= 0; });
@@ -11659,9 +11659,9 @@ var xm = {}; H.players.forEach(function (p) { if (p.k === spy) { xm[p.k] = caugh
 if (!sp) { await wait(2000); s.classList.remove('on-w'); return; }
 if (!caught) {
 sp.s += 1500; sp.gain += 1500; figs[spy].querySelector('.fg').appendChild(h('div', 'ok', '+1500'));
-say(fill(pick(SPY_LINES.free), { n: sp.n }), 'ler'); mood('ler'); await wait(3600); mood('chill'); s.classList.remove('on-w'); return;
+$('wSub').textContent = 'Spionen slapp unna: ' + sp.n; say(fill(pick(SPY_LINES.free), { n: sp.n }), 'ler'); mood('ler'); await wait(3600); mood('chill'); s.classList.remove('on-w'); return;
 }
-say(fill(pick(SPY_LINES.caught), { n: sp.n }) + ' Men spionen kan redde seg: gjett ordet!', 'ler'); mood('ler');
+$('wSub').textContent = 'Avslørt: ' + sp.n + '. Kan spionen gjette ordet?'; say(fill(pick(SPY_LINES.caught), { n: sp.n }) + ' Men spionen kan redde seg: gjett ordet!', 'ler'); mood('ler');
 phase('spguess'); X.st = 'g'; $('wSub').textContent = sp.n + ' gjetter ordet på mobilen …'; timer('wTimer', 'wSecs', SPGUESS_MS); s.classList.add('on-v');
 if (sp.bot) { later(2500 + Math.random() * 3000, function () { if (H.phase === 'spguess' && H.sp === X && X.g == null) { X.g = Math.random() < 0.4 ? word : pick(opts); pushState(); } }); }
 await until(function () { return X.g != null; }, SPGUESS_MS);
