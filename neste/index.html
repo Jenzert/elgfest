@@ -11751,7 +11751,7 @@ var ms = $('nMoss'); ms.textContent = ''; ms.appendChild(h('div', 'nmound'));
 var lab = h('div', 'nmlab', 'Under mosen'); ms.appendChild(lab);
 R.mcards = [0, 1, 2].map(function (i) { var c = srCardEl(R.moss[i], 'm'); c.style.setProperty('--i', i); ms.appendChild(c); return c; });
 var rr = $('rRow'); rr.textContent = '';
-var N = R.order.length, span = 860, AV = N <= 5 ? 110 : 84, step = Math.min(AV + 50, span / N), x0 = (span - step * (N - 1)) / 2;
+var N = R.order.length, span = 860, AV = N <= 3 ? 146 : N <= 5 ? 124 : 84, step = Math.min(AV + (N <= 3 ? 100 : 50), span / N), x0 = (span - step * (N - 1)) / 2;
 R.figs = {}; R.cards = {};
 R.order.forEach(function (k, i) { var p = P(k); if (!p) { return; }
 var f = h('div', 'fig'); f.dataset.k = k; f.style.setProperty('--av', AV + 'px'); f.style.left = (x0 + i * step - (AV + 20) / 2) + 'px'; f.style.animationDelay = (i * 0.08) + 's';
