@@ -18886,6 +18886,18 @@ html.lett .shmk .shmkl{display:none}
 /* 10.12 Sabotasjequiz: større spillere nederst når vi er få */
 #s-quiz .qwho .qw:has(.figw[style*="height: 112px"]){width:96px;font-size:16px}
 #s-quiz .qwho .qw:has(.figw[style*="height: 112px"]) span{max-width:96px}
+/* 10.12 Elgspion: ordlappen står over stemmesøylen (dekket stemmene når figurene var store) */
+#s-who .fig .spb{bottom:calc(var(--av) * 1.25 + 66px);margin-bottom:var(--colh,28px)}
+#s-who .fig:nth-child(2n) .spb{bottom:calc(var(--av) * 1.25 + 112px)}
+/* stemmesøylen vokser: lappen løftes per stemme */
+#s-who .fig:has(> .col > :nth-child(1)) .spb{margin-bottom:70px}
+#s-who .fig:has(> .col > :nth-child(2)) .spb{margin-bottom:112px}
+#s-who .fig:has(> .col > :nth-child(3)) .spb{margin-bottom:154px}
+#s-who .fig:has(> .col > :nth-child(4)) .spb{margin-bottom:196px}
+#s-who .fig:has(> .col > :nth-child(5)) .spb{margin-bottom:238px}
+#s-who .fig:has(> .col > :nth-child(6)) .spb{margin-bottom:280px}
+#s-who .fig:has(> .col > :nth-child(7)) .spb{margin-bottom:322px}
+#s-who .fig:nth-child(2n):has(> .col > :nth-child(2)) .spb{bottom:calc(var(--av) * 1.25 + 66px)}
 </style>
 <script id="qrLib">//---------------------------------------------------------------------
 //
