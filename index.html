@@ -12259,7 +12259,7 @@ var W = 820, X0 = 20, lo = q[2], hi = q[3], px = function (v) { return X0 + (Mat
 var rl = h('div', 'eruler'); for (var t = 0; t <= 10; t++) { var tk = h('i', t % 5 ? '' : 'big'); tk.style.left = (X0 + t * W / 10) + 'px'; rl.appendChild(tk); }
 [[lo, 0], [(lo + hi) / 2, 0.5], [hi, 1]].forEach(function (x) { var lb = h('span', 'elab', estFmt(x[0])); lb.style.left = (X0 + x[1] * W) + 'px'; rl.appendChild(lb); });
 rl.appendChild(h('span', 'eunit', q[4])); st.appendChild(rl);
-var N = H.players.length, AV = N <= 5 ? 96 : 76, step = Math.min(AV + 40, W / N), x0 = X0 + (W - step * (N - 1)) / 2, figs = {};
+var N = H.players.length, AV = N <= 3 ? 118 : N <= 5 ? 100 : 76, step = Math.min(AV + (N <= 3 ? 80 : 40), W / N), x0 = X0 + (W - step * (N - 1)) / 2, figs = {};
 H.players.forEach(function (p, i) {
 var f = h('div', 'efig'); f.dataset.k = p.k; f.style.setProperty('--av', AV + 'px'); f.style.left = (x0 + i * step) + 'px'; f.style.animationDelay = (i * 0.06) + 's';
 f.appendChild(h('div', 'eval')); var fa = h('div', 'fa'); fa.appendChild(figEl(p.a, 'idle', AV, p.c)); f.appendChild(fa); f.appendChild(h('div', 'fn', p.n)); f.appendChild(h('div', 'fg'));
