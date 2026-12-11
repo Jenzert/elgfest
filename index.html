@@ -14636,7 +14636,7 @@ function kw3Fin(K) {
 function kw3WarmModes(done) {
   var K = KW3; if (!K || K.busy || K.live || K.modesWarm) { return false; }
   K.modesWarm = 1; var ms = ['win', 'lead', 'spy', 'ko', 'gavel', 'sab', 'avis', 'scale', 'time', 'fin', 'slot', 'cat', 'apr', 'lie', 'f1', 'open', 'chain', 'pho', 'gal', 'meas', 'lin', 'proj', 'trl', 'aw', 'win'], i = 0, ric = window.requestIdleCallback || function (f) { return setTimeout(f, 120); };
-  var tk = Object.keys(K.tex)[0], tmp = tk ? new THREE.Sprite(new THREE.SpriteMaterial({ map: K.tex[tk], transparent: true, alphaTest: 0.04 })) : null; if (tmp) { tmp.position.set(0, 0, 0.8); tmp.scale.set(2, 3.3, 1); K.sc.add(tmp); }
+  var tk = Object.keys(K.tex)[0], tmp = tk ? new THREE.Sprite(new THREE.SpriteMaterial({ map: K.tex[tk], transparent: true, alphaTest: 0.04 })) : null; if (tmp) { tmp.position.set(0, 0, 0.8); tmp.scale.set(2, 3.3, 1); tmp.visible = false; K.sc.add(tmp); }
   function step() {
     if (K.live) { setTimeout(function () { ric(step, { timeout: 2000 }); }, 1500); return; }
     var m = ms[i++]; if (!m) { if (tmp) { K.sc.remove(tmp); tmp.material.dispose(); } K.modesWarm = 2; if (done) { done(); } return; }
@@ -14645,7 +14645,7 @@ function kw3WarmModes(done) {
       if (m === 'avis') { kw3Paper(K, { date: '', kick: '', head: 'Elgfest', fs: 44, cap: '', ims: [] }); }
       if (K.mode !== 'win' || i === 1) { K.conf.visible = true; K.crown.visible = true; }
       K.cam.position.set(0, 4, 16); K.cam.lookAt(0, 3, 0); K.cam.fov = 38; K.cam.updateProjectionMatrix();
-      K.R.compile(K.sc, K.cam); K.R.render(K.sc, K.cam);
+      if (tmp) { tmp.visible = true; } K.R.compile(K.sc, K.cam); K.R.render(K.sc, K.cam); if (tmp) { tmp.visible = false; }
       if (K.orb) { K.orb.g.visible = false; K.orb.tr.forEach(function (q) { q.visible = false; }); } K.conf.visible = false; K.crown.visible = false; if (K.fx) { K.fx.g.visible = false; } if (K.pho) { K.pho.labs.forEach(function (l) { l.s.visible = false; }); } if (K.ch) { K.ch.sh.visible = false; }
     } catch (e) {}
     setTimeout(function () { ric(step, { timeout: 2000 }); }, 250);
