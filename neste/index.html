@@ -19044,6 +19044,14 @@ html.lett .shmk .shmkl{display:none}
 /* 11.12 Tidsmaskinen: undertittelen på mørk pille så lysstripene ikke krysser teksten */
 .kqtm .kqtmlab{left:50%;right:auto;transform:translateX(-50%);white-space:nowrap;padding:6px 18px 6px 22px;border-radius:999px;background:rgba(8,6,14,.74);box-shadow:0 0 22px 6px rgba(8,6,14,.55);color:rgba(255,213,140,.92)}
 .kqtm .kqtmev{text-shadow:0 2px 0 #3a260c,0 0 18px rgba(0,0,0,.95),0 0 40px rgba(0,0,0,.8)}
+/* 11.12 Elgdilemma på mobil: A/B-kortene fyller skjermen (som på TV-en: fargekant og stort vannmerke) */
+#phone .dmph{gap:0;margin-top:12px}
+#phone .dmpb{position:relative;overflow:hidden;flex-direction:column;align-items:flex-start;justify-content:center;gap:14px;min-height:calc((100vh - 280px) / 2);min-height:calc((100dvh - 280px) / 2);max-height:280px;padding:22px 22px 26px;font-size:clamp(22px,6.6vw,28px);border-radius:26px;box-shadow:inset 0 0 0 4px var(--dc),0 6px 0 var(--dc)}
+#phone .dmpb::after{content:attr(data-l);position:absolute;right:-6px;bottom:-34px;font:900 170px/1 var(--display);color:var(--dc);opacity:.18;pointer-events:none}
+#phone .dmpb.dmva::after{content:'A'}#phone .dmpb.dmvb::after{content:'B'}
+#phone .dmpb i{width:48px;height:48px;font-size:24px;border-radius:14px;color:#1A1430}
+#phone .dmpb span{position:relative;z-index:1}
+#phone .dmpor{position:relative;z-index:2;margin:-14px 0;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:#1A1430;border:3px solid rgba(246,241,231,.25);color:#F6F1E7;font-size:12px;letter-spacing:.08em}
 </style>
 <script id="qrLib">//---------------------------------------------------------------------
 //
