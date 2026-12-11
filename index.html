@@ -19035,6 +19035,12 @@ html.lett .shmk .shmkl{display:none}
 .kqme.k3 .kqmestamp{left:auto!important;right:90px;margin-left:0;top:556px;width:auto;padding:2px 22px;font-size:46px}
 /* 11.12 Takseringen 3D: tittelen ned i den svarte kinostripa, ikke over messingskiltet */
 .kqap.k3 .kqaptx{bottom:12px}.kqap.k3 .kqapb{font-size:52px}.kqap.k3 .kqapk{font-size:14px}
+/* 11.12 Reflekser på mobil: knappene fyller skjermen (lettere å treffe fort), større symbol og tydeligere ventestatus */
+#phone .rfgrid{gap:14px;margin-top:12px}
+#phone .rfb{height:calc((100vh - 200px) / 2);height:calc((100dvh - 200px) / 2);min-height:130px;max-height:300px;border-radius:30px;font-size:clamp(64px,24vw,120px)}
+#phone .rfst{font-size:26px!important;letter-spacing:.02em}
+#phone .rfgrid:not(.go):not(.done) .rfb{filter:saturate(.25) brightness(.55)}
+#phone .rfst:has(+ .rfgrid:not(.go):not(.done)){color:#FFD166}
 </style>
 <script id="qrLib">//---------------------------------------------------------------------
 //
