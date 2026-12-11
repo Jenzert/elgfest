@@ -7741,7 +7741,7 @@ if (sig.indexOf('vco') === 0 && ps.vc) { var vid = ps.vc.id; ph = shell(); var v
 vb.appendChild(vr); ph.appendChild(vb); return; }
 if (ps.ph !== 'lobby' && Math.random() < 0.05 && KON.ok() && !document.querySelector('.konph')) { setTimeout(function () { var kp = KON.el(70, 'wave'); kp.classList.add('konph', Math.random() < 0.5 ? 'kl' : 'kr'); kp.addEventListener('click', function () { S.kfN = (S.kfN || 0) + 1; send({ kf: S.kfN }); kp.classList.add('got'); var tt = h('div', 'ptoast'); tt.appendChild(h('b', null, '🌲')); tt.appendChild(h('small', null, 'Du fant kongla!')); document.body.appendChild(tt); setTimeout(function () { tt.remove(); kp.remove(); }, 1600); }); document.body.appendChild(kp); setTimeout(function () { kp.remove(); }, 5000); }, 600); }
 if (ps.ph === 'lobby' && S.edit) { lookEditor(m); return; }
-if (ps.ph === 'lobby') { ph = shell(); var c = centerMsg(ph, null, 'Du er med, ' + m.n + '!', 'Se på TV-en. Spillet starter når alle er klare.'); var av = figEl(m.a, 'happy', 202, m.c); av.classList.add('pava', 'tapme'); av.addEventListener('click', function () { var now = Date.now(); if (now - (S.reT || 0) < 700) { return; } S.reT = now; S.reN = (S.reN || 0) + 1; send({ re: { n: S.reN, e: 5 } }); var a = pick(['act-wave', 'act-hop', 'act-spin']); av.classList.remove('act-wave', 'act-hop', 'act-spin'); void av.offsetWidth; av.classList.add(a); setTimeout(function () { av.classList.remove(a); }, 1300); if (navigator.vibrate) { try { navigator.vibrate(15); } catch (e) {} } }); c.insertBefore(av, c.firstChild); c.appendChild(h('p', 'tiph', 'Trykk på figuren din for å vinke på TV-en')); var eb0 = h('button', 'btn2 lkbtn', '🎨 Endre figur'); eb0.type = 'button'; eb0.addEventListener('click', function () { S.edit = true; render(true); }); c.appendChild(eb0); c.insertBefore(h('p', 'char', 'Du er ' + CHAR_THE[(m.a || 0) % 8]), c.children[2] || null); if (ps.vip === S.key) { c.appendChild(vipBox(ps)); } else if (ps.gn) { var ng = h('div', 'nextg'); ng.appendChild(h('small', null, 'Neste spill')); ng.appendChild(h('b', null, ps.gn)); c.appendChild(ng); } return; }
+if (ps.ph === 'lobby') { ph = shell(); var c = centerMsg(ph, null, 'Du er med, ' + m.n + '!', 'Se på TV-en. Spillet starter når alle er klare.'); var av = figEl(m.a, 'happy', 202, m.c); av.classList.add('pava', 'tapme'); av.addEventListener('click', function () { var now = Date.now(); if (now - (S.reT || 0) < 700) { return; } S.reT = now; S.reN = (S.reN || 0) + 1; send({ re: { n: S.reN, e: 5 } }); var a = pick(['act-wave', 'act-hop', 'act-spin']); av.classList.remove('act-wave', 'act-hop', 'act-spin'); void av.offsetWidth; av.classList.add(a); setTimeout(function () { av.classList.remove(a); }, 1300); if (navigator.vibrate) { try { navigator.vibrate(15); } catch (e) {} } }); c.insertBefore(av, c.firstChild); c.appendChild(h('p', 'tiph', 'Trykk på figuren din for å vinke på TV-en')); if (window.elgIntro) { elgIntro(c); } var eb0 = h('button', 'btn2 lkbtn', '🎨 Endre figur'); eb0.type = 'button'; eb0.addEventListener('click', function () { S.edit = true; render(true); }); c.appendChild(eb0); c.insertBefore(h('p', 'char', 'Du er ' + CHAR_THE[(m.a || 0) % 8]), c.children[2] || null); if (ps.vip === S.key) { c.appendChild(vipBox(ps)); } else if (ps.gn) { var ng = h('div', 'nextg'); ng.appendChild(h('small', null, 'Neste spill')); ng.appendChild(h('b', null, ps.gn)); c.appendChild(ng); } return; }
 if (ps.ph === 'write') {
 var mine2 = (ps.asg && ps.asg[S.key]) || [];
 var idx = 0, nx2 = null; for (var i = 0; i < mine2.length; i++) { if (!S.sent[mine2[i].id]) { nx2 = mine2[i]; idx = i; break; } }
@@ -18984,6 +18984,28 @@ html.lett .shmk .shmkl{display:none}
 :is(#phone,#sideFrame) .ph .center > .pava.pspot:after{content:"";position:absolute;left:50%;bottom:-30px;width:170px;height:48px;margin-left:-85px;z-index:-1;pointer-events:none;border-radius:50% 50% 12px 12px/16px 16px 8px 8px;background:radial-gradient(ellipse 50% 16px at 50% 16px,#5a4a98 0,#4a3c84 70%,transparent 72%) no-repeat,linear-gradient(90deg,#1c1636 0,#3a2e6c 30%,#2f2556 70%,#17122d 100%);box-shadow:inset 0 -6px 10px rgba(0,0,0,.3),0 12px 22px rgba(0,0,0,.45);animation:mlPed .6s cubic-bezier(.3,1.5,.5,1) .15s both}
 /* 10.12 Mobil: poeng-toasten ligger i topplinja så den ikke dekker oppgaveteksten */
 .ptoast:not(.pwait){top:max(4px,env(safe-area-inset-top))}
+/* 11.12 «Slik spiller du»-intro på mobilen */
+.ph:has(> .elgIntro){position:relative}
+.elgIntro{position:absolute;inset:0;z-index:40;display:grid;place-items:center;padding:16px;background:radial-gradient(ellipse at 50% 30%,rgba(60,40,120,.75),rgba(10,6,24,.92));-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.elgIntro.an{animation:eiFade .35s ease-out both}
+.elgIntro.ut{animation:eiFade .3s ease-in reverse both}
+.eiCard{width:min(100%,380px);background:#F6F1E7;color:#1A1430;border-radius:24px;padding:18px 18px 16px;box-shadow:0 8px 0 #c9bfa8,0 24px 50px rgba(0,0,0,.5);text-align:left}
+.elgIntro.an .eiCard{animation:eiCard .55s cubic-bezier(.3,1.5,.5,1) .05s both}
+.eiTop{font-size:12px;font-weight:900;letter-spacing:.14em;color:#FF7A3D}
+.eiCard h3{margin:2px 0 10px;font-family:var(--display,inherit);font-size:28px;line-height:1.1;color:#1A1430}
+.eiSteps{list-style:none;margin:0 0 14px;padding:0;display:flex;flex-direction:column;gap:9px}
+.eiSteps li{display:flex;gap:12px;align-items:center;background:#fff;border-radius:16px;padding:9px 12px;box-shadow:0 3px 0 #e2d9c4}
+.elgIntro.an .eiSteps li{animation:eiStep .45s cubic-bezier(.3,1.5,.5,1) calc(.3s + var(--i) * .12s) both}
+.eiIco{font-size:30px;width:40px;text-align:center;flex:none}
+.eiSteps b{display:block;font-size:17px;font-weight:900}
+.eiSteps small{display:block;font-size:14px;line-height:1.25;color:#4a4060;font-weight:600}
+.eiOk{width:100%;font-size:20px}
+.eiHelp{display:block;margin:12px auto 0;background:none;border:0;color:rgba(255,255,255,.7);font:700 14px/1 inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:6px}
+@keyframes eiFade{from{opacity:0}to{opacity:1}}
+@keyframes eiCard{from{opacity:0;transform:translateY(40px) scale(.9) rotate(-2deg)}to{opacity:1;transform:none}}
+@keyframes eiStep{from{opacity:0;transform:translateX(-24px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.elgIntro,.eiCard,.eiSteps li{animation:none!important}}
+#phone .elgIntro{position:fixed;overflow:auto}
 </style>
 <script id="qrLib">//---------------------------------------------------------------------
 //
@@ -21696,5 +21718,40 @@ setInterval(function () { var xs = document.querySelectorAll('#s-bingo .ball .tx
       }
     } catch (e) {}
   }, 300);
+})();
+
+/* 11.12 «Slik spiller du»: kort intro på mobilen første gang man er i lobbyen */
+(function () {
+  var KEY = 'elgfest-intro';
+  function seen() { try { return localStorage.getItem(KEY) === '1'; } catch (e) { return false; } }
+  function mark() { try { localStorage.setItem(KEY, '1'); } catch (e) {} }
+  function el(t, c, x) { var e = document.createElement(t); if (c) { e.className = c; } if (x != null) { e.textContent = x; } return e; }
+  var STEPS = [
+    ['📺', 'Se på TV-en', 'Der skjer showet. Elgen leder an.'],
+    ['📱', 'Svar på mobilen', 'Når det står DIN TUR, skriver, tegner eller stemmer du her.'],
+    ['🎉', 'Reager underveis', 'Trykk på figuren din eller emojiene, så vises det på TV-en.'],
+    ['🔌', 'Mistet kontakten?', 'Åpne lenken igjen. Du kommer rett inn i spillet.']
+  ];
+  function show(ph, anim) {
+    if (!ph || ph.querySelector('.elgIntro')) { return; }
+    var o = el('div', 'elgIntro' + (anim ? ' an' : '')), card = el('div', 'eiCard');
+    card.appendChild(el('div', 'eiTop', 'FØRSTE GANG?'));
+    card.appendChild(el('h3', null, 'Slik spiller du'));
+    var ol = el('ol', 'eiSteps');
+    STEPS.forEach(function (s, i) { var li = el('li'); li.style.setProperty('--i', i); li.appendChild(el('span', 'eiIco', s[0])); var tx = el('div'); tx.appendChild(el('b', null, s[1])); tx.appendChild(el('small', null, s[2])); li.appendChild(tx); ol.appendChild(li); });
+    card.appendChild(ol);
+    var b = el('button', 'btn eiOk', 'Skjønner!'); b.type = 'button';
+    b.addEventListener('click', function () { mark(); o.classList.add('ut'); setTimeout(function () { o.remove(); }, 320); if (navigator.vibrate) { try { navigator.vibrate(12); } catch (e) {} } });
+    card.appendChild(b); o.appendChild(card); ph.appendChild(o);
+  }
+  window.elgIntro = function (c) {
+    try {
+      var ph = c && c.closest ? c.closest('.ph') : null; if (!ph) { return; }
+      var hb = el('button', 'eiHelp', '❓ Slik spiller du'); hb.type = 'button';
+      hb.addEventListener('click', function () { show(ph, true); });
+      c.appendChild(hb);
+      if (!seen()) { var first = !window.__eiShown; window.__eiShown = 1; show(ph, first); }
+    } catch (e) {}
+  };
 })();
 </script>
