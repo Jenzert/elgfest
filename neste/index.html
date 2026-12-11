@@ -3661,7 +3661,7 @@ function fmMode(kind, big, sm) { var m = fmEl2('div', 'fmmode ' + kind); m.appen
 function fmHeadMode(kind) { var b = document.querySelector('#fmw .fmhead b'); if (!b) { return; } b.classList.remove('mgive', 'mdrink'); if (kind) { b.classList.add('m' + kind); } b.textContent = kind === 'give' ? 'Del ut!' : kind === 'drink' ? 'Drikk nå!' : 'Slurkerunde'; }
 function fmTagEl(t) { var k = fmKind(t); return fmEl2('div', 'fmtag ' + k, k === 'give' ? '🎁 Del ut' : k === 'drink' ? '🍺 Drikk' : '📜 Regel'); }
 </script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
+<script src="/elgfest/vendor/three.min.js"></script><script>window.THREE || document.write('<script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"><\/script>');</script>
 <script>
 function buildElg(THREE, canvas, W, H, OPT) {
 OPT = OPT || {};
