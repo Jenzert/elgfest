@@ -19194,6 +19194,37 @@ html.lett .shmk .shmkl{display:none}
 /* 11.12 Sabotasjequiz på mobil: svarknappene vokser og fyller skjermen */
 #phone .qgrid .qbtn{min-height:calc((100vh - 320px) / 2);min-height:calc((100dvh - 320px) / 2);max-height:280px}
 #phone .qgrid .qbtn span{font-size:clamp(17px,5.2vw,22px)}
+/* Skriv-skjermen: 5–8 spillere på én rad (før brøt nr. 5 ned under kanten) */
+.tiles:has(.tile:nth-child(5)){gap:10px 12px;right:40px}
+.tiles:has(.tile:nth-child(5)) .tile{zoom:.96}
+.tiles:has(.tile:nth-child(6)) .tile{zoom:.83}
+.tiles:has(.tile:nth-child(7)) .tile{zoom:.71}
+.tiles:has(.tile:nth-child(8)) .tile{zoom:.62}
+.tiles:has(.tile:nth-child(9)) .tile{zoom:.55}
+.tiles:has(.tile:nth-child(10)) .tile{zoom:.49}
+.tiles:has(.tile:nth-child(6)){top:330px}
+/* Elgtegning «Hvilken er ekte?»: fire velgere per rad i stedet for tre */
+.dwho:has(.wh:nth-child(4)){gap:8px 6px}
+.dwho:has(.wh:nth-child(4)) .wh{zoom:.88}
+/* Stafett-avsløringen: større tegner/forfatter i eget lys ved siden av arket */
+#s-staf .sfb .sfby{zoom:1.45;position:relative;isolation:isolate}
+#s-staf .sfb .sfby:before{content:"";position:absolute;left:50%;bottom:50px;width:200px;height:440px;margin-left:-100px;z-index:-1;pointer-events:none;background:conic-gradient(from 166deg at 50% 0,transparent 0deg,rgba(255,236,200,.2) 9deg,rgba(255,240,215,.3) 14deg,rgba(255,236,200,.2) 19deg,transparent 28deg)}
+#s-staf .sfb .sfby .figw{position:relative}
+#s-staf .sfb .sfby .figw:after{content:"";position:absolute;left:50%;bottom:-4px;width:130px;height:26px;margin-left:-65px;border-radius:50%;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 50% 50% at 50% 50%,rgba(255,232,190,.55),rgba(255,214,140,.16) 55%,transparent 72%)}
+/* Auksjon «Elgen takserer»: 6–8 skatter på én rad (nr. 6 la seg over figurraden) */
+.agrid:has(.ac:nth-child(7)){gap:12px 10px;left:320px;right:50px}
+.agrid:has(.ac:nth-child(7)) .ac{zoom:.86}
+.agrid:has(.ac:nth-child(8)) .ac{zoom:.75}
+.agrid:has(.ac:nth-child(9)) .ac{zoom:.66}
+.agrid:has(.ac:nth-child(10)) .ac{zoom:.6}
+/* Siste stikk med 7–8 svar: tre kolonner, så vinnerkortet ikke havner under skjermkanten */
+#s-fvote .fgrid:has(.fcard:nth-child(7)){grid-template-columns:repeat(3,1fr);gap:20px 20px;left:320px;right:50px}
+#s-fvote .fgrid:has(.fcard:nth-child(7)) .fcard{padding:16px 16px 10px;min-height:0}
+#s-fvote .fgrid:has(.fcard:nth-child(7)) .fcard .txt{font-size:20px}
+/* Auksjon/Stafett/Svarduell-tegnebrett: 7–8 spillere litt mindre så alle får plass på raden */
+.tiles:has(.tile:nth-child(7)){gap:10px 8px}
+.tiles:has(.tile:nth-child(7)) .tile{zoom:.68}
+.tiles:has(.tile:nth-child(8)) .tile{zoom:.6}
 </style>
 <script id="qrLib">//---------------------------------------------------------------------
 //
