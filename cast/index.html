@@ -234,6 +234,7 @@ html.castRecv .castbtn,html.castRecv #castExit,html.castRecv #fsBtn{display:none
         });
       }
       document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible' && !left && !(conn && conn.open)) { connect(); } });
+      var hbF = 0; setInterval(function () { var sn = window.__elgTvSeen, nw = Date.now(); if (!left && conn && conn.open && sn && nw - sn > 12000 && nw - hbF > 10000) { hbF = nw; window.__elgTvLost = window.__elgTvLost || nw; connect(); } }, 3000);
       var api = {
         name: name,
         presence: function (p) { pres = p; hello(); return Promise.resolve(); },
@@ -16062,7 +16063,7 @@ function cast2Release() {
   try { if (navigator.wakeLock) { navigator.wakeLock.request('screen').then(function (w) { CAST2.wl = w; }).catch(function () {}); } } catch (e) {}
 }
 function cast2Back() { try { sessionStorage.removeItem('elgfest-cast'); var k = CAST2.st && CAST2.st.code; if (k && /^[A-Z]{4}$/.test(k)) { sessionStorage.setItem('elgfest-tvkode', k); } } catch (e) {} CAST2.live = false; location.hash = 'tv'; location.reload(); }
-function cast2Stop() { var c = CAST2.conn; try { if (c) { c.terminate(); } } catch (e) {} setTimeout(cast2Back, 400); }
+function cast2Stop() { var c = CAST2.conn; CAST2.stopping = true; try { c.send(JSON.stringify({ t: 'slutt' })); } catch (e) {} setTimeout(function () { try { if (c) { c.terminate(); } } catch (e) {} setTimeout(cast2Back, 300); }, 700); }
 function cast2Ctl(st) {
   var el = document.getElementById('castCtl');
   if (!st) { if (el) { el.classList.remove('on'); } return; }
@@ -16097,14 +16098,16 @@ if (CAST2.recv) {
   [50, 600, 2000].forEach(function (t) { setTimeout(function () { window.dispatchEvent(new Event('resize')); }, t); });
   var c2Conns = [];
   var c2Send = function () {
-    var m = { t: 'st', code: (typeof H !== 'undefined' && H.code) || '', room: !!(typeof H !== 'undefined' && H.room), ph: typeof H !== 'undefined' ? H.phase : '', pl: (typeof H !== 'undefined' ? H.players : []).map(function (p) { return p.name; }) };
+    var m = { t: 'st', code: (typeof H !== 'undefined' && H.code) || '', room: !!(typeof H !== 'undefined' && H.room), ph: typeof H !== 'undefined' ? H.phase : '', pl: (typeof H !== 'undefined' ? H.players : []).map(function (p) { return p.n || p.name || ''; }) };
     var sb = document.getElementById('stemmeBtn'); if (sb) { m.stemme = sb.getAttribute('aria-pressed') !== 'false' && !/AV/.test(sb.textContent); }
     var js = JSON.stringify(m); c2Conns.forEach(function (c) { if (c.state === 'connected') { try { c.send(js); } catch (e) {} } });
   };
   var c2Add = function (c) {
     c2Conns.push(c);
     c.addEventListener('message', function (e) {
-      try { var m = JSON.parse(e.data); var b = m && m.t === 'stemme' ? document.getElementById('stemmeBtn') : null; if (b) { b.click(); setTimeout(c2Send, 300); } } catch (x) {}
+      try { var m = JSON.parse(e.data); var b = m && m.t === 'stemme' ? document.getElementById('stemmeBtn') : null; if (b) { b.click(); setTimeout(c2Send, 300); }
+        // Stopp: slipp rommet rent, så mobilene merker det med en gang og går over til Mac-en
+        if (m && m.t === 'slutt' && typeof H !== 'undefined' && H.room) { H.room.leave(); H.room = null; } } catch (x) {}
     });
     c2Send();
   };
