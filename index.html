@@ -49,6 +49,60 @@
   } catch (e) {}
 })();
 </script>
+<style id="cast2Css">
+/* CAST2 (cast2_patch.py): ett-trykks-knapper i cast-arket og fjernkontrollen når spillet er sendt til Chromecast */
+#castSheet .c2go{display:flex;align-items:center;gap:14px;width:100%;margin:2px 0 10px;padding:14px 18px;border-radius:16px;border:0;background:linear-gradient(180deg,#2fd3bd,#1f9f8d);color:#08201c;text-align:left;font:inherit;cursor:pointer;box-shadow:0 5px 0 #157566,0 12px 26px rgba(0,0,0,.35);transition:transform .15s,box-shadow .15s}
+#castSheet .c2go:hover{transform:translateY(-1px)}
+#castSheet .c2go:active{transform:translateY(4px);box-shadow:0 1px 0 #157566}
+#castSheet .c2go svg{width:34px;height:34px;flex:none}
+#castSheet .c2go b{display:block;font-size:20px;line-height:1.15}
+#castSheet .c2go small{display:block;font-size:13.5px;line-height:1.3;opacity:.85;margin-top:2px}
+#castSheet .c2go.c2ext{background:linear-gradient(180deg,#ffd66b,#f2a93b);color:#2a1a00;box-shadow:0 5px 0 #b9761d,0 12px 26px rgba(0,0,0,.35)}
+#castSheet .c2go.c2ext svg rect:last-child{fill:#ffe7a6}
+#castSheet .c2or{margin:2px 0 8px;font-size:13px;opacity:.7;text-align:center}
+#castCtl{position:fixed;inset:0;z-index:2147483000;display:none;align-items:center;justify-content:center;background:radial-gradient(120% 90% at 50% 20%,#2a1f4a 0%,#120c22 60%,#07050e 100%);color:var(--cream,#FFF6E8);font-family:var(--body,system-ui)}
+#castCtl.on{display:flex}
+#castCtl .k2{max-width:560px;width:calc(100% - 40px);text-align:center}
+#castCtl .k2tv{position:relative;width:120px;height:120px;margin:0 auto 26px;border-radius:30px;display:grid;place-items:center;background:rgba(47,211,189,.12);color:#2fd3bd;box-shadow:0 0 0 2px rgba(47,211,189,.35) inset}
+#castCtl .k2tv svg{width:64px;height:64px}
+#castCtl .k2tv.on i{position:absolute;inset:-10px;border-radius:38px;border:2px solid rgba(47,211,189,.5);animation:k2ring 2.2s ease-out infinite}
+@keyframes k2ring{from{opacity:1;transform:scale(.9)}to{opacity:0;transform:scale(1.25)}}
+#castCtl h2{margin:0 0 8px;font-family:var(--display,system-ui);font-weight:800;font-size:34px;line-height:1.15}
+#castCtl p{margin:0 0 14px;font-size:16px;line-height:1.45;opacity:.85}
+#castCtl .k2code{display:inline-block;margin:2px 0 16px;padding:8px 22px;border-radius:14px;background:#FFF6E8;color:#1b1430;font-family:var(--display,system-ui);font-weight:800;font-size:48px;line-height:1;letter-spacing:.14em}
+#castCtl .k2pl{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:0 0 18px}
+#castCtl .k2pl span{padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.1);font-weight:700;font-size:14px}
+#castCtl .k2b{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:6px 0 16px}
+#castCtl .k2b button{padding:12px 18px;border-radius:14px;border:2px solid rgba(255,255,255,.18);background:rgba(255,255,255,.08);color:inherit;font-family:inherit;font-weight:700;font-size:15px;line-height:1;cursor:pointer}
+#castCtl .k2b button:hover{background:rgba(255,255,255,.15)}
+#castCtl .k2b .stp{border-color:#ff7a7a;color:#ffb3b3}
+#castCtl .k2tip{font-size:13px;opacity:.6}
+#castCtl .k2spin{width:34px;height:34px;margin:4px auto 18px;border-radius:50%;border:4px solid rgba(255,255,255,.15);border-top-color:#2fd3bd;animation:k2spin .9s linear infinite}
+@keyframes k2spin{to{transform:rotate(360deg)}}
+html.castAway #tv,html.castAway #phone,html.castAway #castSheet{display:none!important}
+/* Mottakeren på Chromecast: ingen knapper eller peker som ikke hører hjemme på en TV */
+html.castRecv body{cursor:none}
+html.castRecv .castbtn,html.castRecv #castExit,html.castRecv #fsBtn{display:none!important}
+</style>
+<script>// CAST2 (cast2_patch.py): husk alle lydkontekster, så vi kan dempe denne fanen når spillet sendes til Chromecast
+(function () {
+  try {
+    window.__elgAC = [];
+    ['AudioContext', 'webkitAudioContext'].forEach(function (n) {
+      var A = window[n]; if (!A || A.__elgW) { return; }
+      var W = function (o) { var c = o === undefined ? new A() : new A(o); try { window.__elgAC.push(c); } catch (e) {} return c; };
+      W.prototype = A.prototype; W.__elgW = true; window[n] = W;
+    });
+    // Mottakeren (Chromecast-fanen): 3D låst til jevne 30 bilder/s, samme takt som castingen sender
+    if ((navigator.presentation && navigator.presentation.receiver) || /tvcast/.test(location.hash)) {
+      document.documentElement.classList.add('castRecv'); window.__elgCast30 = true;
+    }
+    // 3D i jevn 30-takt når spillet castes (lett.js leser __lett30). Ellers som før.
+    var v30 = !!window.__lett30;
+    Object.defineProperty(window, '__lett30', { configurable: true, get: function () { return v30 || !!window.__elgCast30; }, set: function (x) { v30 = !!x; } });
+  } catch (e) {}
+})();
+</script>
 <script>// Mobiler får alltid mobilskjermen (også liggende), og bare det de trenger.
 (function () {
   try {
@@ -140,7 +194,7 @@
         onPeers: function (f) { return ev.on('peers', f); },
         peers: list,
         presence: function () { return Promise.resolve(); },
-        leave: function () { try { peer.destroy(); } catch (e) {} return Promise.resolve(); }
+        leave: function () { conns.forEach(function (c) { try { c.close(); } catch (e) {} }); conns = []; try { peer.destroy(); } catch (e) {} return Promise.resolve(); }
       };
       setInterval(function () { conns.forEach(function (c) { send(c, { t: 'hb' }); }); }, 4000);
       start();
@@ -180,6 +234,7 @@
         });
       }
       document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible' && !left && !(conn && conn.open)) { connect(); } });
+      var hbF = 0; setInterval(function () { var sn = window.__elgTvSeen, nw = Date.now(); if (!left && conn && conn.open && sn && nw - sn > 12000 && nw - hbF > 10000) { hbF = nw; window.__elgTvLost = window.__elgTvLost || nw; connect(); } }, 3000);
       var api = {
         name: name,
         presence: function (p) { pres = p; hello(); return Promise.resolve(); },
@@ -8407,7 +8462,7 @@ if (kind === 'wow') { if (quiet) { mood('sjokk'); setTimeout(function () { mood(
 }
 
 // ---- host state ----
-var H = { code: (function () { try { var k = sessionStorage.getItem('elgfest-tvkode'); if (k && /^[A-Z]{4}$/.test(k)) { window.__elgKodeHusket = k; return k; } } catch (e) {} return pick(CODES); })(), players: [], phase: 'lobby', round: 0, matchups: [], cur: null, fin: null, run: 0, skip: false, room: null, local: null, used: {}, endsAt: 0, dur: 0, lastJoin: 0, game: 'svar', dg: null };
+var H = { code: (function () { try { var k = (/[#&]tvk=([A-Z]{4})/.exec(location.hash) || [])[1] || sessionStorage.getItem('elgfest-tvkode'); if (k && /^[A-Z]{4}$/.test(k)) { window.__elgKodeHusket = k; return k; } } catch (e) {} return pick(CODES); })(), players: [], phase: 'lobby', round: 0, matchups: [], cur: null, fin: null, run: 0, skip: false, room: null, local: null, used: {}, endsAt: 0, dur: 0, lastJoin: 0, game: 'svar', dg: null };
 $('code').textContent = ''; H.code.split('').forEach(function (ch, i) { var sp = h('span', 'cl', ch); sp.style.animationDelay = (i * 0.18) + 's'; $('code').appendChild(sp); });
 function P(k) { for (var i = 0; i < H.players.length; i++) { if (H.players[i].k === k) { return H.players[i]; } } return null; }
 function freeColor() { var used = H.players.map(function (p) { return p.c; }); for (var i = 0; i < COLORS.length; i++) { if (used.indexOf(COLORS[i]) < 0) { return COLORS[i]; } } return pick(COLORS); }
@@ -15945,6 +16000,136 @@ function castTV(on) {
 function castBtn() { var st = $('stage'); if (!st || st.querySelector('.castbtn')) { return; } var b = h('button', 'castbtn'); b.type = 'button'; b.innerHTML = CAST_ICO + '<span class="ctx">Cast til TV</span>'; b.setAttribute('aria-label', 'Cast til TV med AirPlay eller Chromecast'); b.title = 'Cast til TV (AirPlay eller Chromecast)'; b.addEventListener('click', castOpen); st.appendChild(b); }
 if (mode !== 'phone') { castBtn(); }
 window.castOpen = castOpen; window.castBtn = castBtn;
+// CAST2 (cast2_patch.py): ett trykk til Chromecast (Chrome sender spillet rett til TV-en), «Vis på TV-skjermen» for ekstra skjerm/AirPlay-skjerm, og jevnere bilde når spillet speiles
+var CAST2 = { recv: document.documentElement.classList.contains('castRecv'), conn: null, url: '', direct: false, ext: false, live: false, st: null, n: 0 };
+(function () {
+  var https = (location.protocol === 'https:' || location.hostname === 'localhost') && !/claude\.ai|claudeusercontent/.test(location.hostname);
+  CAST2.direct = https && !!window.PresentationRequest && !!navigator.presentation && !CAST2.recv && CAST.myDev !== 'android' && CAST.myDev !== 'ios' && (CAST.br === 'chrome' || CAST.br === 'edge');
+  CAST2.url = location.origin + location.pathname + '#tv&tvcast';
+  try { if (CAST2.direct) { new PresentationRequest([CAST2.url]).getAvailability().then(function (a) { CAST.cc = CAST.cc || a.value; a.addEventListener('change', function () { CAST.cc = CAST.cc || a.value; castRender(); }); castRender(); }).catch(function () {}); } } catch (e) {}
+  try { CAST2.ext = !!(window.screen && screen.isExtended) && 'getScreenDetails' in window; if (window.screen && screen.addEventListener) { screen.addEventListener('change', function () { CAST2.ext = !!screen.isExtended && 'getScreenDetails' in window; castRender(); }); } } catch (e) {}
+})();
+// Knapp(er) øverst i arket når nettleseren kan gjøre jobben selv
+function cast2Top() {
+  var o = '';
+  if (CAST2.direct && CAST.tab === 'cc' && CAST.dev === CAST.myDev) {
+    o += '<button class="c2go" type="button" data-c2="cc">' + CAST_ICO + '<span><b>Send til Chromecast</b><small>Ett trykk. Spillet kjører rett på TV-en, med lyd, uten nettleserkanter.</small></span></button><p class="c2or">… eller gjør det for hånd:</p>';
+  }
+  if (CAST2.ext) {
+    o += '<button class="c2go c2ext" type="button" data-c2="ext">' + MIR_ICO + '<span><b>Vis på TV-skjermen</b><small>Mac-en har en ekstra skjerm (HDMI eller AirPlay som egen skjerm). Spillet fyller den i fullskjerm.</small></span></button>';
+  }
+  return o;
+}
+// Ekstra skjerm (HDMI / «Bruk som egen skjerm» med AirPlay): fullskjerm på den skjermen som ikke er Mac-ens egen
+function cast2Ext() {
+  castClose();
+  window.getScreenDetails().then(function (sd) {
+    var tv = sd.screens.filter(function (s) { return s !== sd.currentScreen; })[0] || sd.screens.filter(function (s) { return !s.isPrimary; })[0];
+    document.body.classList.add('castOn'); castPoke(); window.__elgCast30 = true;
+    return document.documentElement.requestFullscreen(tv ? { screen: tv } : {});
+  }).then(function () { window.dispatchEvent(new Event('resize')); }).catch(function () { castTV(true); });
+}
+// Chromecast: Chrome åpner spillet i en egen, usynlig fane og sender den til TV-en. Denne fanen gir fra seg romkoden og blir fjernkontroll.
+function cast2Start() {
+  castClose();
+  var code = (typeof H !== 'undefined' && H.code) || '';
+  var req; try { req = new PresentationRequest([CAST2.url + (code ? '&tvk=' + code : '')]); } catch (e) { return cast2Fail(); }
+  cast2Ctl('pick');
+  req.start().then(function (c) { cast2Use(c, code); }).catch(function (e) { cast2Ctl(false); if (e && e.name === 'NotAllowedError') { return; } cast2Fail(); });
+}
+function cast2Fail() { CAST.tab = 'cc'; CAST2.noDirect = true; castOpen(); var b = document.querySelector('#castSheet .cbody'); if (b) { b.insertAdjacentHTML('afterbegin', '<div class="cno"><i>📡</i><div><b>Fant ingen Chromecast som tok imot.</b><br>Sjekk at TV-en er på og i samme Wi-Fi. Eller cast fanen for hånd slik:</div></div>'); } }
+function cast2Use(c, code) {
+  CAST2.conn = c; CAST2.code = code;
+  function up() {
+    if (c.state === 'connected') {
+      if (!CAST2.live) { CAST2.live = true; cast2Release(); try { sessionStorage.setItem('elgfest-cast', c.id); } catch (e) {} }
+      cast2Ctl('on');
+    }
+    if (c.state === 'terminated' || c.state === 'closed') { if (CAST2.live) { cast2Back(); } else { cast2Ctl(false); } }
+  }
+  c.addEventListener('connect', up); c.addEventListener('close', up); c.addEventListener('terminate', up);
+  c.addEventListener('message', function (e) { try { var m = JSON.parse(e.data); if (m && m.t === 'st') { CAST2.st = m; cast2Ctl('on'); } } catch (x) {} });
+  up();
+}
+// Gi fra oss rommet og hold denne fanen stille (ingen tegning, ingen lyd), så Mac-en bruker kreftene på TV-bildet
+function cast2Release() {
+  try { if (typeof H !== 'undefined' && H.room) { H.room.leave(); H.room = null; } } catch (e) {}
+  try { Array.prototype.forEach.call(document.querySelectorAll('audio,video'), function (a) { a.muted = true; try { a.pause(); } catch (x) {} }); } catch (e) {}
+  try { (window.__elgAC || []).forEach(function (a) { try { a.suspend(); } catch (x) {} }); } catch (e) {}
+  window.requestAnimationFrame = function () { return 0; };
+  // Kommer rommet inn igjen (f.eks. etter omlasting), gi det fra oss på nytt: TV-en eier koden nå
+  if (!CAST2.relT) { CAST2.relT = setInterval(function () { try { if (CAST2.live && typeof H !== 'undefined' && H.room) { H.room.leave(); H.room = null; } } catch (e) {} }, 1000); }
+  document.documentElement.classList.add('castAway');
+  try { if (navigator.wakeLock) { navigator.wakeLock.request('screen').then(function (w) { CAST2.wl = w; }).catch(function () {}); } } catch (e) {}
+}
+function cast2Back() { try { sessionStorage.removeItem('elgfest-cast'); var k = CAST2.st && CAST2.st.code; if (k && /^[A-Z]{4}$/.test(k)) { sessionStorage.setItem('elgfest-tvkode', k); } } catch (e) {} CAST2.live = false; location.hash = 'tv'; location.reload(); }
+function cast2Stop() { var c = CAST2.conn; CAST2.stopping = true; try { c.send(JSON.stringify({ t: 'slutt' })); } catch (e) {} setTimeout(function () { try { if (c) { c.terminate(); } } catch (e) {} setTimeout(cast2Back, 300); }, 700); }
+function cast2Ctl(st) {
+  var el = document.getElementById('castCtl');
+  if (!st) { if (el) { el.classList.remove('on'); } return; }
+  if (!el) {
+    el = document.createElement('div'); el.id = 'castCtl'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-live', 'polite');
+    document.body.appendChild(el);
+    el.addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b) { return; }
+      if (b.dataset.k === 'stopp') { cast2Stop(); }
+      if (b.dataset.k === 'avbryt') { cast2Ctl(false); }
+      if (b.dataset.k === 'spill') { var k = (CAST2.st && CAST2.st.code) || CAST2.code; window.open(location.pathname + '#mobil&kode=' + k, '_blank'); }
+      if (b.dataset.k === 'stemme' || b.dataset.k === 'lyd') { try { CAST2.conn.send(JSON.stringify({ t: b.dataset.k })); } catch (x) {} }
+    });
+  }
+  var m = CAST2.st, code = (m && m.code) || CAST2.code, o;
+  if (st === 'pick') {
+    o = '<div class="k2"><div class="k2tv">' + CAST_ICO + '</div><h2>Velg Chromecasten</h2><p>Chrome viser en liste øverst til høyre. Velg TV-en din.</p><div class="k2b"><button type="button" data-k="avbryt">Avbryt</button></div></div>';
+  } else {
+    var ready = !!(m && m.room), pl = (m && m.pl) || [];
+    o = '<div class="k2"><div class="k2tv on">' + CAST_ICO + '<i></i></div>' +
+      '<h2>' + (ready ? 'Elgfest vises på TV-en' : 'Starter Elgfest på TV-en …') + '</h2>' +
+      (ready ? '<p>Gjestene går til <b>' + location.host + location.pathname.replace(/\/$/, '') + '</b> på mobilen og skriver koden</p><div class="k2code">' + code + '</div>'
+        : '<p>Dette tar 5–15 sekunder. Mobiler som allerede var med, kobler seg på igjen av seg selv.</p><div class="k2spin"></div>') +
+      (pl.length ? '<div class="k2pl">' + pl.map(function (n) { return '<span>' + String(n).replace(/[<>&]/g, '') + '</span>'; }).join('') + '</div>' : '') +
+      '<div class="k2b"><button type="button" data-k="spill">🎮 Bli med som spiller herfra</button><button type="button" data-k="stemme">🗣️ Elgen snakker: ' + (m && m.stemme === false ? 'AV' : 'PÅ') + '</button><button type="button" class="stp" data-k="stopp">⏹ Stopp casting</button></div>' +
+      '<p class="k2tip">La denne fanen være åpen og Mac-en våken (lokket oppe). Den kan ligge i bakgrunnen. Spillet styres fra mobilene: den første som blir med er sjef.</p></div>';
+  }
+  el.innerHTML = o; el.classList.add('on');
+}
+// Mottakeren: kjør som ren TV, si fra til fjernkontrollen hvordan det går, lås opp lyden
+if (CAST2.recv) {
+  document.body.classList.add('castOn', 'castIdle');
+  [50, 600, 2000].forEach(function (t) { setTimeout(function () { window.dispatchEvent(new Event('resize')); }, t); });
+  var c2Conns = [];
+  var c2Send = function () {
+    var m = { t: 'st', code: (typeof H !== 'undefined' && H.code) || '', room: !!(typeof H !== 'undefined' && H.room), ph: typeof H !== 'undefined' ? H.phase : '', pl: (typeof H !== 'undefined' ? H.players : []).map(function (p) { return p.n || p.name || ''; }) };
+    var sb = document.getElementById('stemmeBtn'); if (sb) { m.stemme = sb.getAttribute('aria-pressed') !== 'false' && !/AV/.test(sb.textContent); }
+    var js = JSON.stringify(m); c2Conns.forEach(function (c) { if (c.state === 'connected') { try { c.send(js); } catch (e) {} } });
+  };
+  var c2Add = function (c) {
+    c2Conns.push(c);
+    c.addEventListener('message', function (e) {
+      try { var m = JSON.parse(e.data); var b = m && m.t === 'stemme' ? document.getElementById('stemmeBtn') : null; if (b) { b.click(); setTimeout(c2Send, 300); }
+        // Stopp: slipp rommet rent, så mobilene merker det med en gang og går over til Mac-en
+        if (m && m.t === 'slutt' && typeof H !== 'undefined' && H.room) { H.room.leave(); H.room = null; } } catch (x) {}
+    });
+    c2Send();
+  };
+  try { navigator.presentation.receiver.connectionList.then(function (l) { l.connections.forEach(c2Add); l.addEventListener('connectionavailable', function (e) { c2Add(e.connection); }); }); } catch (e) {}
+  setInterval(c2Send, 2000);
+  var c2Lyd = function () { try { window.dispatchEvent(new PointerEvent('pointerdown')); } catch (e) {} try { (window.__elgAC || []).forEach(function (a) { if (a.state === 'suspended') { a.resume().catch(function () {}); } }); } catch (e) {} };
+  [800, 2500, 6000, 12000].forEach(function (t) { setTimeout(c2Lyd, t); });
+}
+// Vanlig TV-modus (speiling/cast fane/AirPlay): 3D i jevn 30-takt mens den står på, så bildet ikke hakker i overføringen
+(function () { var ct = castTV; castTV = function (on) { window.__elgCast30 = !!on || CAST2.recv; return ct(on); }; })();
+// Arket: legg ett-trykks-knappene øverst
+(function () { var cr = castRender; castRender = function () { cr(); var sh = document.getElementById('castSheet'); if (!sh || !sh.classList.contains('on')) { return; } var b = sh.querySelector('.cbody'); var top = CAST2.noDirect ? (CAST2.ext ? cast2Top().replace(/^[\s\S]*?(<button class="c2go c2ext")/, '$1') : '') : cast2Top(); if (b && top && !b.querySelector('.c2go')) { b.insertAdjacentHTML('afterbegin', top); } }; })();
+document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('.c2go'); if (!b) { return; } if (b.dataset.c2 === 'cc') { cast2Start(); } else { cast2Ext(); } });
+// Lukket Mac-fanen seg (omlasting) mens castingen gikk? Koble til igjen som fjernkontroll.
+(function () {
+  if (CAST2.recv || !CAST2.direct) { return; }
+  var id = ''; try { id = sessionStorage.getItem('elgfest-cast') || ''; } catch (e) {}
+  if (!id) { return; }
+  try { new PresentationRequest([CAST2.url]).reconnect(id).then(function (c) { cast2Use(c, (typeof H !== 'undefined' && H.code) || ''); }).catch(function () { try { sessionStorage.removeItem('elgfest-cast'); } catch (x) {} }); } catch (e) {}
+})();
+window.__c2 = function (s) { return eval(s); }; // test/feilsøking: kjører kode i cast-scope
 function toLobby(nx) { if (H.toL) { return; } if (H.phase !== 'end') { backToLobby(); if (nx) { pickGame(nx); } return; } H.toL = 1; if (!nx) { dvDiveOut(backToLobby).then(function () { H.toL = 0; }); return; } var g = nx && gameById(nx); if (g) { stage.style.setProperty('--acc', g.acc); } var pr = wipe(g ? g.name : '', g ? 'Neste spill' : '', false); if (g) { $('wipe').querySelector('.wic').innerHTML = GICON[nx] || ''; } pr.then(function () { H.toL = 0; backToLobby(); if (nx) { pickGame(nx); } }); }
 $('againBtn').addEventListener('click', function () { toLobby(); });
 // living figures: now and then someone does a little something

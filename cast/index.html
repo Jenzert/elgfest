@@ -16073,13 +16073,14 @@ function cast2Ctl(st) {
     el.addEventListener('click', function (e) {
       var b = e.target.closest('button'); if (!b) { return; }
       if (b.dataset.k === 'stopp') { cast2Stop(); }
+      if (b.dataset.k === 'avbryt') { cast2Ctl(false); }
       if (b.dataset.k === 'spill') { var k = (CAST2.st && CAST2.st.code) || CAST2.code; window.open(location.pathname + '#mobil&kode=' + k, '_blank'); }
       if (b.dataset.k === 'stemme' || b.dataset.k === 'lyd') { try { CAST2.conn.send(JSON.stringify({ t: b.dataset.k })); } catch (x) {} }
     });
   }
   var m = CAST2.st, code = (m && m.code) || CAST2.code, o;
   if (st === 'pick') {
-    o = '<div class="k2"><div class="k2tv">' + CAST_ICO + '</div><h2>Velg Chromecasten</h2><p>Chrome viser en liste øverst til høyre. Velg TV-en din.</p></div>';
+    o = '<div class="k2"><div class="k2tv">' + CAST_ICO + '</div><h2>Velg Chromecasten</h2><p>Chrome viser en liste øverst til høyre. Velg TV-en din.</p><div class="k2b"><button type="button" data-k="avbryt">Avbryt</button></div></div>';
   } else {
     var ready = !!(m && m.room), pl = (m && m.pl) || [];
     o = '<div class="k2"><div class="k2tv on">' + CAST_ICO + '<i></i></div>' +
