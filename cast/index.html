@@ -194,7 +194,7 @@ html.castRecv .castbtn,html.castRecv #castExit,html.castRecv #fsBtn{display:none
         onPeers: function (f) { return ev.on('peers', f); },
         peers: list,
         presence: function () { return Promise.resolve(); },
-        leave: function () { try { peer.destroy(); } catch (e) {} return Promise.resolve(); }
+        leave: function () { conns.forEach(function (c) { try { c.close(); } catch (e) {} }); conns = []; try { peer.destroy(); } catch (e) {} return Promise.resolve(); }
       };
       setInterval(function () { conns.forEach(function (c) { send(c, { t: 'hb' }); }); }, 4000);
       start();
