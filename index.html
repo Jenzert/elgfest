@@ -19540,6 +19540,15 @@ html.lett .shmk .shmkl{display:none}
 #phone .ph textarea{height:68px;min-height:0}
 #phone .ph .cnt{margin-top:2px}
 }
+/* Mobil liggende (landskap, lav skjerm): Reflekser-knappene og Elgdilemma-kortene får plass uten å scrolle */
+@media (orientation:landscape) and (max-height:500px){
+#phone .rfgrid{grid-template-columns:repeat(4,1fr);gap:10px}
+#phone .rfb{min-height:0;height:calc(100vh - 150px);height:calc(100dvh - 150px);max-height:220px;font-size:clamp(44px,9vw,90px)}
+#phone .dmph{display:grid;grid-template-columns:1fr auto 1fr;align-items:stretch}
+#phone .dmpb{min-height:calc(100vh - 170px);min-height:calc(100dvh - 170px);max-height:none;padding:16px 18px 20px;font-size:clamp(18px,3.2vw,24px)}
+#phone .dmpb::after{font-size:120px;bottom:-24px}
+#phone .dmpor{margin:0 -14px;align-self:center}
+}
 </style>
 <script id="qrLib">//---------------------------------------------------------------------
 //
