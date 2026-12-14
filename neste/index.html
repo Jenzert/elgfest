@@ -19530,6 +19530,16 @@ html.lett .shmk .shmkl{display:none}
 .tiles:has(.tile:nth-child(7)){gap:10px 8px}
 .tiles:has(.tile:nth-child(7)) .tile{zoom:.68}
 .tiles:has(.tile:nth-child(8)) .tile{zoom:.6}
+/* Mobil, små skjermer (iPhone SE): fem figurer per rad i «X av Y ferdige» */
+@media (max-width:360px){.ph .pven .pvr{gap:4px 4px}.ph .pven .pvi{zoom:.88}}
+/* Mobil, lave skjermer (iPhone SE/mini): Send-knappen skal synes uten å scrolle på skrivesidene */
+@media (max-height:620px){
+#phone .ph .spcard{padding-top:8px;padding-bottom:8px;margin-bottom:8px}
+#phone .ph .spcard b{font-size:30px;line-height:1.1}
+#phone .ph .pq{font-size:18px;padding-top:10px;padding-bottom:10px;margin-bottom:6px}
+#phone .ph textarea{height:68px;min-height:0}
+#phone .ph .cnt{margin-top:2px}
+}
 </style>
 <script id="qrLib">//---------------------------------------------------------------------
 //
