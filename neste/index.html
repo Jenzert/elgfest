@@ -22308,6 +22308,17 @@ setInterval(function () { var xs = document.querySelectorAll('#s-bingo .ball .tx
 /* Studioet er lyst bak midten: mørkere poengtavle og tekstskygge på overskrifter */
 #stage.studioOn #s-scores .board{background-color:rgba(9,7,18,.80);box-shadow:0 30px 60px rgba(0,0,0,.55)}
 #stage.studioOn #s-write .head,#stage.studioOn #s-scores h2{text-shadow:0 4px 0 rgba(0,0,0,.35),0 0 28px rgba(0,0,0,.85)}
+/* Egne kulisser per spill: skog om natta og kunstgalleri (data-kulisse settes av studio.js) */
+#stage[data-kulisse=skog] .bg .studio{background-image:linear-gradient(180deg,rgba(7,5,15,.55) 0%,rgba(7,5,15,.2) 30%,rgba(7,5,15,0) 48%),radial-gradient(ellipse 75% 70% at 50% 55%,rgba(7,5,15,0) 55%,rgba(7,5,15,.55) 100%),url(/elgfest/studio/skog.jpg)}
+#stage[data-kulisse=skog] .bg .studioA{-webkit-mask-image:url(/elgfest/studio/skog-a.png);mask-image:url(/elgfest/studio/skog-a.png)}
+#stage[data-kulisse=galleri] .bg .studio{background-image:linear-gradient(180deg,rgba(7,5,15,.55) 0%,rgba(7,5,15,.2) 30%,rgba(7,5,15,0) 48%),radial-gradient(ellipse 75% 70% at 50% 55%,rgba(7,5,15,0) 55%,rgba(7,5,15,.55) 100%),url(/elgfest/studio/galleri.jpg)}
+#stage[data-kulisse=galleri] .bg .studioA{-webkit-mask-image:url(/elgfest/studio/galleri-a.png);mask-image:url(/elgfest/studio/galleri-a.png)}
+/* Langsom kamerabevegelse i kulissen (bare transform, billig for skjermkortet) */
+#stage.studioOn .bg .studio,#stage.studioOn .bg .studioA{transform-origin:50% 60%;will-change:transform,opacity}
+#stage.studioOn .bg .studio{animation:studioDrift 46s ease-in-out infinite alternate}
+#stage.studioOn .bg .studioA{animation:studioPuls 6s ease-in-out infinite alternate,studioDrift 46s ease-in-out infinite alternate}
+@keyframes studioDrift{from{transform:scale(1.02) translate3d(.6%,0,0)}to{transform:scale(1.07) translate3d(-.8%,-.6%,0)}}
+html.lett #stage.studioOn .bg .studio,html.lett #stage.studioOn .bg .studioA{animation:none}
 
 /* FORKLAR2: regel-stegene på tittelkortet blir tre kort med animert ikon */
 #s-title .rules.ri3{top:452px;left:270px;right:30px;gap:18px;align-items:stretch}
@@ -22332,6 +22343,9 @@ setInterval(function () { var xs = document.querySelectorAll('#s-bingo .ball .tx
       var ph = window.__elg && __elg.H ? __elg.H.phase : 'lobby';
       var on = !window.__utenStudio && ph && ph !== 'lobby' && ph !== 'title' && ph !== 'intro';
       if (st.classList.contains('studioOn') !== !!on) { st.classList.toggle('studioOn', !!on); }
+      var KUL = { raad: 'skog', spion: 'skog', tegn: 'galleri', auk: 'galleri', slag: 'galleri', staf: 'galleri' };
+      var g = window.__elg && __elg.H ? __elg.H.game : '', ku = KUL[g] || 'studio';
+      if (st.dataset.kulisse !== ku) { st.dataset.kulisse = ku; }
       var wh = document.getElementById('writeHead'), sw = document.getElementById('s-write');
       if (wh && sw && sw.classList.contains('on') && wh.offsetHeight && wh.dataset.fit !== wh.textContent && window.__fitHead) { window.__fitHead(); wh.dataset.fit = wh.textContent; }
     }
