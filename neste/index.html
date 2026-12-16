@@ -7796,7 +7796,7 @@ var ph = document.getElementById('phone') || document.body; var w = h('div', 'pa
 if (navigator.vibrate) { try { navigator.vibrate([20, 120, 20, 120, 60]); } catch (e) {} }
 setTimeout(function () { w.classList.add('crack'); }, 900); setTimeout(function () { w.classList.add('out'); }, 3600); setTimeout(function () { w.remove(); }, 4200);
 }
-function render(force) { render0(force); try { fmAfter(); } catch (e) {} try { julAfter(); } catch (e) {} try { paskAfter(); } catch (e) {} try { venAfter(); } catch (e) {} }
+function render(force) { render0(force); try { fmAfter(); } catch (e) {} try { julAfter(); } catch (e) {} try { paskAfter(); } catch (e) {} try { venAfter(); } catch (e) {} try { if (window.__kulPh) { window.__kulPh(S.ps); } } catch (e) {} }
 function venAfter() {
 var ps = S.ps, root = document.querySelector('.ph .center'); var old = document.querySelector('.ph .pven');
 if (!ps || !ps.dn || ps.dn.length < 2 || !root) { if (old) { old.remove(); } return; }
@@ -22313,12 +22313,28 @@ setInterval(function () { var xs = document.querySelectorAll('#s-bingo .ball .tx
 #stage[data-kulisse=skog] .bg .studioA{-webkit-mask-image:url(/elgfest/studio/skog-a.png);mask-image:url(/elgfest/studio/skog-a.png)}
 #stage[data-kulisse=galleri] .bg .studio{background-image:linear-gradient(180deg,rgba(7,5,15,.55) 0%,rgba(7,5,15,.2) 30%,rgba(7,5,15,0) 48%),radial-gradient(ellipse 75% 70% at 50% 55%,rgba(7,5,15,0) 55%,rgba(7,5,15,.55) 100%),url(/elgfest/studio/galleri.jpg)}
 #stage[data-kulisse=galleri] .bg .studioA{-webkit-mask-image:url(/elgfest/studio/galleri-a.png);mask-image:url(/elgfest/studio/galleri-a.png)}
+#stage[data-kulisse=arena] .bg .studio{background-image:linear-gradient(180deg,rgba(7,5,15,.55) 0%,rgba(7,5,15,.2) 30%,rgba(7,5,15,0) 48%),radial-gradient(ellipse 75% 70% at 50% 55%,rgba(7,5,15,0) 55%,rgba(7,5,15,.55) 100%),url(/elgfest/studio/arena.jpg)}
+#stage[data-kulisse=arena] .bg .studioA{-webkit-mask-image:url(/elgfest/studio/arena-a.png);mask-image:url(/elgfest/studio/arena-a.png)}
+#stage[data-kulisse=kasino] .bg .studio{background-image:linear-gradient(180deg,rgba(7,5,15,.55) 0%,rgba(7,5,15,.2) 30%,rgba(7,5,15,0) 48%),radial-gradient(ellipse 75% 70% at 50% 55%,rgba(7,5,15,0) 55%,rgba(7,5,15,.55) 100%),url(/elgfest/studio/kasino.jpg)}
+#stage[data-kulisse=kasino] .bg .studioA{-webkit-mask-image:url(/elgfest/studio/kasino-a.png);mask-image:url(/elgfest/studio/kasino-a.png)}
+#stage[data-kulisse=arkade] .bg .studio{background-image:linear-gradient(180deg,rgba(7,5,15,.55) 0%,rgba(7,5,15,.2) 30%,rgba(7,5,15,0) 48%),radial-gradient(ellipse 75% 70% at 50% 55%,rgba(7,5,15,0) 55%,rgba(7,5,15,.55) 100%),url(/elgfest/studio/arkade.jpg)}
+#stage[data-kulisse=arkade] .bg .studioA{-webkit-mask-image:url(/elgfest/studio/arkade-a.png);mask-image:url(/elgfest/studio/arkade-a.png)}
 /* Langsom kamerabevegelse i kulissen (bare transform, billig for skjermkortet) */
 #stage.studioOn .bg .studio,#stage.studioOn .bg .studioA{transform-origin:50% 60%;will-change:transform,opacity}
 #stage.studioOn .bg .studio{animation:studioDrift 46s ease-in-out infinite alternate}
 #stage.studioOn .bg .studioA{animation:studioPuls 6s ease-in-out infinite alternate,studioDrift 46s ease-in-out infinite alternate}
 @keyframes studioDrift{from{transform:scale(1.02) translate3d(.6%,0,0)}to{transform:scale(1.07) translate3d(-.8%,-.6%,0)}}
 html.lett #stage.studioOn .bg .studio,html.lett #stage.studioOn .bg .studioA{animation:none}
+/* Mobil: uskarp kulisse bak telefonskjermene */
+html[data-kul] #phone::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;background-size:cover;background-position:center;opacity:.55;transition:opacity .6s}
+html[data-kul] #phone::after{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;background:linear-gradient(180deg,rgba(10,8,20,.35),rgba(10,8,20,.75))}
+html[data-kul=studio] #phone::before{background-image:url(/elgfest/studio/m-studio.jpg)}
+html[data-kul=skog] #phone::before{background-image:url(/elgfest/studio/m-skog.jpg)}
+html[data-kul=galleri] #phone::before{background-image:url(/elgfest/studio/m-galleri.jpg)}
+html[data-kul=arena] #phone::before{background-image:url(/elgfest/studio/m-arena.jpg)}
+html[data-kul=kasino] #phone::before{background-image:url(/elgfest/studio/m-kasino.jpg)}
+html[data-kul=arkade] #phone::before{background-image:url(/elgfest/studio/m-arkade.jpg)}
+html[data-kul] #phone > .ph{z-index:1}
 
 /* FORKLAR2: regel-stegene på tittelkortet blir tre kort med animert ikon */
 #s-title .rules.ri3{top:452px;left:270px;right:30px;gap:18px;align-items:stretch}
@@ -22343,7 +22359,7 @@ html.lett #stage.studioOn .bg .studio,html.lett #stage.studioOn .bg .studioA{ani
       var ph = window.__elg && __elg.H ? __elg.H.phase : 'lobby';
       var on = !window.__utenStudio && ph && ph !== 'lobby' && ph !== 'title' && ph !== 'intro';
       if (st.classList.contains('studioOn') !== !!on) { st.classList.toggle('studioOn', !!on); }
-      var KUL = { raad: 'skog', spion: 'skog', tegn: 'galleri', auk: 'galleri', slag: 'galleri', staf: 'galleri' };
+      var KUL = { raad: 'skog', spion: 'skog', tegn: 'galleri', auk: 'galleri', slag: 'galleri', staf: 'galleri', svar: 'arena', dilem: 'arena', bloff: 'kasino', est: 'kasino', quiz: 'kasino', refleks: 'arkade', tid: 'arkade' };
       var g = window.__elg && __elg.H ? __elg.H.game : '', ku = KUL[g] || 'studio';
       if (st.dataset.kulisse !== ku) { st.dataset.kulisse = ku; }
       var wh = document.getElementById('writeHead'), sw = document.getElementById('s-write');
@@ -22363,6 +22379,13 @@ html.lett #stage.studioOn .bg .studio,html.lett #stage.studioOn .bg .studioA{ani
   function initHead() { var e = document.getElementById('writeHead'); if (e) { new MutationObserver(fitHead).observe(e, { childList: true, characterData: true, subtree: true }); } }
   if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', init); document.addEventListener('DOMContentLoaded', initHead); } else { init(); initHead(); }
 })();
+/* Mobilen får samme kulisse som TV-en, uskarpt bak skjermene (kalles fra render() på telefonen) */
+window.__kulPh = function (ps) {
+  if (window.__utenStudio) { return; }
+  var KUL = { raad: 'skog', spion: 'skog', tegn: 'galleri', auk: 'galleri', slag: 'galleri', staf: 'galleri', svar: 'arena', dilem: 'arena', bloff: 'kasino', est: 'kasino', quiz: 'kasino', refleks: 'arkade', tid: 'arkade' };
+  var g = ps && ps.g ? ps.g : '', k = g ? (KUL[g] || 'studio') : '';
+  var de = document.documentElement; if ((de.dataset.kul || '') !== k) { if (k) { de.dataset.kul = k; } else { delete de.dataset.kul; } }
+};
 
 /* FORKLAR2: gir hvert regel-steg et ikon (etter nøkkelord) og kortlayout */
 (function () {
