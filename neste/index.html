@@ -22342,6 +22342,7 @@ html[data-kul=kasino] #phone::before{background-image:url(/elgfest/studio/m-kasi
 html[data-kul=arkade] #phone::before{background-image:url(/elgfest/studio/m-arkade.jpg)}
 html[data-kul=detektiv] #phone::before{background-image:url(/elgfest/studio/m-detektiv.jpg)}
 html[data-kul=valg] #phone::before{background-image:url(/elgfest/studio/m-valg.jpg)}
+html[data-kul=gala] #phone::before{background-image:url(/elgfest/studio/m-gala.jpg)}
 html[data-kul] #phone > .ph{z-index:1}
 /* Levende kulisser: partikler (bare opacity/transform) */
 #stage .bg .studioFx{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .8s;overflow:hidden}
@@ -22409,6 +22410,7 @@ window.__kulPh = function (ps) {
   if (window.__utenStudio) { return; }
   var KUL = { raad: 'skog', spion: 'skog', tegn: 'galleri', auk: 'galleri', slag: 'galleri', staf: 'galleri', svar: 'arena', dilem: 'arena', bloff: 'kasino', est: 'kasino', quiz: 'kasino', refleks: 'arkade', tid: 'arkade', skrev: 'detektiv', hvem: 'valg' };
   var g = ps && ps.g ? ps.g : '', k = g ? (KUL[g] || 'studio') : '';
+  if (k && (ps.ph === 'podium' || ps.ph === 'end' || document.querySelector('#phone .ppod, #phone .pend'))) { k = 'gala'; }
   var de = document.documentElement; if ((de.dataset.kul || '') !== k) { if (k) { de.dataset.kul = k; } else { delete de.dataset.kul; } }
 };
 /* Levende kulisser: små partikler per kulisse (blitser i arenaen, ildfluer i skogen, konfetti på valgvaka …) */
