@@ -22323,6 +22323,8 @@ setInterval(function () { var xs = document.querySelectorAll('#s-bingo .ball .tx
 #stage[data-kulisse=detektiv] .bg .studioA{-webkit-mask-image:url(/elgfest/studio/detektiv-a.png);mask-image:url(/elgfest/studio/detektiv-a.png)}
 #stage[data-kulisse=valg] .bg .studio{background-image:linear-gradient(180deg,rgba(7,5,15,.55) 0%,rgba(7,5,15,.2) 30%,rgba(7,5,15,0) 48%),radial-gradient(ellipse 75% 70% at 50% 55%,rgba(7,5,15,0) 55%,rgba(7,5,15,.55) 100%),url(/elgfest/studio/valg.jpg)}
 #stage[data-kulisse=valg] .bg .studioA{-webkit-mask-image:url(/elgfest/studio/valg-a.png);mask-image:url(/elgfest/studio/valg-a.png)}
+#stage[data-kulisse=gala] .bg .studio{background-image:linear-gradient(180deg,rgba(7,5,15,.55) 0%,rgba(7,5,15,.2) 30%,rgba(7,5,15,0) 48%),radial-gradient(ellipse 75% 70% at 50% 55%,rgba(7,5,15,0) 55%,rgba(7,5,15,.55) 100%),url(/elgfest/studio/gala.jpg)}
+#stage[data-kulisse=gala] .bg .studioA{background:#ffc860;-webkit-mask-image:url(/elgfest/studio/gala-a.png);mask-image:url(/elgfest/studio/gala-a.png)}
 /* Langsom kamerabevegelse i kulissen (bare transform, billig for skjermkortet) */
 #stage.studioOn .bg .studio,#stage.studioOn .bg .studioA{transform-origin:50% 60%;will-change:transform,opacity}
 #stage.studioOn .bg .studio{animation:studioDrift 46s ease-in-out infinite alternate}
@@ -22383,7 +22385,7 @@ html.lett #stage .bg .studioFx{display:none}
       var on = !window.__utenStudio && ph && ph !== 'lobby' && ph !== 'title' && ph !== 'intro';
       if (st.classList.contains('studioOn') !== !!on) { st.classList.toggle('studioOn', !!on); }
       var KUL = { raad: 'skog', spion: 'skog', tegn: 'galleri', auk: 'galleri', slag: 'galleri', staf: 'galleri', svar: 'arena', dilem: 'arena', bloff: 'kasino', est: 'kasino', quiz: 'kasino', refleks: 'arkade', tid: 'arkade', skrev: 'detektiv', hvem: 'valg' };
-      var g = window.__elg && __elg.H ? __elg.H.game : '', ku = KUL[g] || 'studio';
+      var g = window.__elg && __elg.H ? __elg.H.game : '', ku = (ph === 'podium' || ph === 'end') ? 'gala' : (KUL[g] || 'studio');
       if (st.dataset.kulisse !== ku) { st.dataset.kulisse = ku; }
       var wh = document.getElementById('writeHead'), sw = document.getElementById('s-write');
       if (wh && sw && sw.classList.contains('on') && wh.offsetHeight && wh.dataset.fit !== wh.textContent && window.__fitHead) { window.__fitHead(); wh.dataset.fit = wh.textContent; }
@@ -22411,7 +22413,7 @@ window.__kulPh = function (ps) {
 };
 /* Levende kulisser: små partikler per kulisse (blitser i arenaen, ildfluer i skogen, konfetti på valgvaka …) */
 (function () {
-  var TYPE = { arena: 'flash', kasino: 'bulb', arkade: 'pixel', skog: 'fly', valg: 'confetti' };
+  var TYPE = { gala: 'bulb', arena: 'flash', kasino: 'bulb', arkade: 'pixel', skog: 'fly', valg: 'confetti' };
   var cur = null, fx = null;
   function r(a, b) { return a + Math.random() * (b - a); }
   function build(ku) {
