@@ -22319,6 +22319,10 @@ setInterval(function () { var xs = document.querySelectorAll('#s-bingo .ball .tx
 #stage[data-kulisse=kasino] .bg .studioA{-webkit-mask-image:url(/elgfest/studio/kasino-a.png);mask-image:url(/elgfest/studio/kasino-a.png)}
 #stage[data-kulisse=arkade] .bg .studio{background-image:linear-gradient(180deg,rgba(7,5,15,.55) 0%,rgba(7,5,15,.2) 30%,rgba(7,5,15,0) 48%),radial-gradient(ellipse 75% 70% at 50% 55%,rgba(7,5,15,0) 55%,rgba(7,5,15,.55) 100%),url(/elgfest/studio/arkade.jpg)}
 #stage[data-kulisse=arkade] .bg .studioA{-webkit-mask-image:url(/elgfest/studio/arkade-a.png);mask-image:url(/elgfest/studio/arkade-a.png)}
+#stage[data-kulisse=detektiv] .bg .studio{background-image:linear-gradient(180deg,rgba(7,5,15,.55) 0%,rgba(7,5,15,.2) 30%,rgba(7,5,15,0) 48%),radial-gradient(ellipse 75% 70% at 50% 55%,rgba(7,5,15,0) 55%,rgba(7,5,15,.55) 100%),url(/elgfest/studio/detektiv.jpg)}
+#stage[data-kulisse=detektiv] .bg .studioA{-webkit-mask-image:url(/elgfest/studio/detektiv-a.png);mask-image:url(/elgfest/studio/detektiv-a.png)}
+#stage[data-kulisse=valg] .bg .studio{background-image:linear-gradient(180deg,rgba(7,5,15,.55) 0%,rgba(7,5,15,.2) 30%,rgba(7,5,15,0) 48%),radial-gradient(ellipse 75% 70% at 50% 55%,rgba(7,5,15,0) 55%,rgba(7,5,15,.55) 100%),url(/elgfest/studio/valg.jpg)}
+#stage[data-kulisse=valg] .bg .studioA{-webkit-mask-image:url(/elgfest/studio/valg-a.png);mask-image:url(/elgfest/studio/valg-a.png)}
 /* Langsom kamerabevegelse i kulissen (bare transform, billig for skjermkortet) */
 #stage.studioOn .bg .studio,#stage.studioOn .bg .studioA{transform-origin:50% 60%;will-change:transform,opacity}
 #stage.studioOn .bg .studio{animation:studioDrift 46s ease-in-out infinite alternate}
@@ -22334,7 +22338,26 @@ html[data-kul=galleri] #phone::before{background-image:url(/elgfest/studio/m-gal
 html[data-kul=arena] #phone::before{background-image:url(/elgfest/studio/m-arena.jpg)}
 html[data-kul=kasino] #phone::before{background-image:url(/elgfest/studio/m-kasino.jpg)}
 html[data-kul=arkade] #phone::before{background-image:url(/elgfest/studio/m-arkade.jpg)}
+html[data-kul=detektiv] #phone::before{background-image:url(/elgfest/studio/m-detektiv.jpg)}
+html[data-kul=valg] #phone::before{background-image:url(/elgfest/studio/m-valg.jpg)}
 html[data-kul] #phone > .ph{z-index:1}
+/* Levende kulisser: partikler (bare opacity/transform) */
+#stage .bg .studioFx{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .8s;overflow:hidden}
+#stage.studioOn .bg .studioFx{opacity:1}
+html.lett #stage .bg .studioFx{display:none}
+.studioFx i{position:absolute;display:block;border-radius:50%;will-change:transform,opacity;animation-iteration-count:infinite;animation-timing-function:ease-in-out}
+.studioFx[data-t=dust] i{width:3px;height:3px;background:rgba(255,240,210,.55);box-shadow:0 0 6px rgba(255,240,210,.5);animation-name:sfxDust}
+@keyframes sfxDust{0%{transform:translate3d(0,0,0);opacity:0}20%{opacity:.8}80%{opacity:.6}100%{transform:translate3d(var(--dx),-80px,0);opacity:0}}
+.studioFx[data-t=flash] i{width:10px;height:10px;background:#fff;box-shadow:0 0 18px 8px rgba(255,255,255,.7);animation-name:sfxFlash;animation-timing-function:linear}
+@keyframes sfxFlash{0%,93%,100%{opacity:0;transform:scale(.4)}94%{opacity:1;transform:scale(1.2)}97%{opacity:.25;transform:scale(.8)}}
+.studioFx[data-t=bulb] i{width:6px;height:6px;background:#ffd890;box-shadow:0 0 12px 4px rgba(255,190,90,.65);animation-name:sfxBulb}
+@keyframes sfxBulb{0%,100%{opacity:.1;transform:scale(.6)}50%{opacity:.95;transform:scale(1.1)}}
+.studioFx[data-t=pixel] i{width:7px;height:7px;border-radius:1px;box-shadow:0 0 10px currentColor;animation-name:sfxPixel;animation-timing-function:linear}
+@keyframes sfxPixel{0%{transform:translate3d(0,0,0) rotate(0);opacity:0}15%{opacity:.9}85%{opacity:.7}100%{transform:translate3d(var(--dx),-260px,0) rotate(var(--rz));opacity:0}}
+.studioFx[data-t=fly] i{width:5px;height:5px;background:#e8ff8a;box-shadow:0 0 12px 4px rgba(210,255,110,.7);animation-name:sfxFly}
+@keyframes sfxFly{0%{transform:translate3d(0,0,0);opacity:0}25%{opacity:.9;transform:translate3d(calc(var(--dx)*.5),-20px,0)}50%{opacity:.2;transform:translate3d(var(--dx),10px,0)}75%{opacity:.95;transform:translate3d(calc(var(--dx)*.3),-30px,0)}100%{transform:translate3d(0,0,0);opacity:0}}
+.studioFx[data-t=confetti] i{width:7px;height:12px;border-radius:1px;opacity:.85;animation-name:sfxConf;animation-timing-function:linear}
+@keyframes sfxConf{0%{transform:translate3d(0,0,0) rotate(0)}100%{transform:translate3d(var(--dx),780px,0) rotate(var(--rz))}}
 
 /* FORKLAR2: regel-stegene på tittelkortet blir tre kort med animert ikon */
 #s-title .rules.ri3{top:452px;left:270px;right:30px;gap:18px;align-items:stretch}
@@ -22359,7 +22382,7 @@ html[data-kul] #phone > .ph{z-index:1}
       var ph = window.__elg && __elg.H ? __elg.H.phase : 'lobby';
       var on = !window.__utenStudio && ph && ph !== 'lobby' && ph !== 'title' && ph !== 'intro';
       if (st.classList.contains('studioOn') !== !!on) { st.classList.toggle('studioOn', !!on); }
-      var KUL = { raad: 'skog', spion: 'skog', tegn: 'galleri', auk: 'galleri', slag: 'galleri', staf: 'galleri', svar: 'arena', dilem: 'arena', bloff: 'kasino', est: 'kasino', quiz: 'kasino', refleks: 'arkade', tid: 'arkade' };
+      var KUL = { raad: 'skog', spion: 'skog', tegn: 'galleri', auk: 'galleri', slag: 'galleri', staf: 'galleri', svar: 'arena', dilem: 'arena', bloff: 'kasino', est: 'kasino', quiz: 'kasino', refleks: 'arkade', tid: 'arkade', skrev: 'detektiv', hvem: 'valg' };
       var g = window.__elg && __elg.H ? __elg.H.game : '', ku = KUL[g] || 'studio';
       if (st.dataset.kulisse !== ku) { st.dataset.kulisse = ku; }
       var wh = document.getElementById('writeHead'), sw = document.getElementById('s-write');
@@ -22382,10 +22405,38 @@ html[data-kul] #phone > .ph{z-index:1}
 /* Mobilen får samme kulisse som TV-en, uskarpt bak skjermene (kalles fra render() på telefonen) */
 window.__kulPh = function (ps) {
   if (window.__utenStudio) { return; }
-  var KUL = { raad: 'skog', spion: 'skog', tegn: 'galleri', auk: 'galleri', slag: 'galleri', staf: 'galleri', svar: 'arena', dilem: 'arena', bloff: 'kasino', est: 'kasino', quiz: 'kasino', refleks: 'arkade', tid: 'arkade' };
+  var KUL = { raad: 'skog', spion: 'skog', tegn: 'galleri', auk: 'galleri', slag: 'galleri', staf: 'galleri', svar: 'arena', dilem: 'arena', bloff: 'kasino', est: 'kasino', quiz: 'kasino', refleks: 'arkade', tid: 'arkade', skrev: 'detektiv', hvem: 'valg' };
   var g = ps && ps.g ? ps.g : '', k = g ? (KUL[g] || 'studio') : '';
   var de = document.documentElement; if ((de.dataset.kul || '') !== k) { if (k) { de.dataset.kul = k; } else { delete de.dataset.kul; } }
 };
+/* Levende kulisser: små partikler per kulisse (blitser i arenaen, ildfluer i skogen, konfetti på valgvaka …) */
+(function () {
+  var TYPE = { arena: 'flash', kasino: 'bulb', arkade: 'pixel', skog: 'fly', valg: 'confetti' };
+  var cur = null, fx = null;
+  function r(a, b) { return a + Math.random() * (b - a); }
+  function build(ku) {
+    var t = TYPE[ku] || 'dust', n = { flash: 22, bulb: 26, pixel: 18, fly: 20, confetti: 26, dust: 26 }[t];
+    fx.innerHTML = ''; fx.dataset.t = t;
+    var cols = { pixel: ['#ff3ad8', '#3ad8ff', '#ffe24a', '#3affb0'], confetti: ['#ff4a6a', '#ffd166', '#3ad8ff', '#ffffff', '#7affb0'] };
+    for (var i = 0; i < n; i++) {
+      var s = document.createElement('i'), y;
+      if (t === 'flash') { y = r(30, 52); } else if (t === 'fly') { y = r(40, 85); } else if (t === 'confetti') { y = r(-10, 0); } else if (t === 'pixel') { y = r(55, 95); } else { y = r(10, 90); }
+      s.style.left = r(2, 98).toFixed(1) + '%'; s.style.top = y.toFixed(1) + '%';
+      s.style.animationDelay = (-r(0, 12)).toFixed(2) + 's'; s.style.animationDuration = (t === 'flash' ? r(4, 11) : t === 'bulb' ? r(1.6, 3.6) : t === 'confetti' ? r(9, 16) : t === 'pixel' ? r(10, 18) : r(9, 20)).toFixed(2) + 's';
+      if (cols[t]) { s.style.background = cols[t][i % cols[t].length]; s.style.color = cols[t][i % cols[t].length]; }
+      s.style.setProperty('--dx', r(-60, 60).toFixed(0) + 'px'); s.style.setProperty('--rz', r(-400, 400).toFixed(0) + 'deg');
+      fx.appendChild(s);
+    }
+  }
+  function tick() {
+    var st = document.getElementById('stage'); if (!st) { return; }
+    var bg = st.querySelector('.bg'); if (!bg) { return; }
+    if (!fx) { fx = document.createElement('div'); fx.className = 'studioFx'; var a = bg.querySelector('.studioA'); if (a && a.nextSibling) { bg.insertBefore(fx, a.nextSibling); } else { bg.appendChild(fx); } }
+    var ku = st.dataset.kulisse || 'studio';
+    if (ku !== cur) { cur = ku; build(ku); }
+  }
+  setInterval(tick, 700);
+})();
 
 /* FORKLAR2: gir hvert regel-steg et ikon (etter nøkkelord) og kortlayout */
 (function () {
