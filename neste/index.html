@@ -22505,6 +22505,7 @@ window.__kulInn = function (bg) {
 /* Kulissen reagerer: ved avsløringer blinker scenelyset opp (fargelys + lysere kulisse + partikkelbyge) */
 window.__kulLys = function (bg) {
   try {
+    if (window.__ambJubel) { window.__ambJubel(); }
     if (document.documentElement.classList.contains('lett') || !bg || !bg.animate) { return; }
     var s = bg.querySelector('.studio'), a = bg.querySelector('.studioA'), fx = bg.querySelector('.studioFx');
     if (s) { s.animate([{ filter: 'brightness(1)' }, { filter: 'brightness(1.45) saturate(1.15)', offset: .18 }, { filter: 'brightness(1)' }], { duration: 1600, easing: 'ease-out' }); }
@@ -22512,6 +22513,50 @@ window.__kulLys = function (bg) {
     if (fx) { fx.animate([{ transform: 'scale(1)', opacity: 1 }, { transform: 'scale(1.06)', opacity: 1, offset: .2 }, { transform: 'scale(1)', opacity: 1 }], { duration: 1600, easing: 'ease-out' }); }
   } catch (e) {}
 };
+/* LYDKULISSER: svak bakgrunnslyd per kulisse (syntetisert, ingen filer). Følger lydknappen (SFX.on), bare på TV, av med window.__utenAmbiens */
+(function () {
+  var ac = null, out = null, nb = null, cur = '', nodes = [], timers = [], VOL = 0.07;
+  function sfxOn() { try { return window.__elg && __elg.SFX && __elg.SFX.on(); } catch (e) { return false; } }
+  function isTV() { try { return !window.__elg || !__elg.getMode || __elg.getMode() !== 'phone'; } catch (e) { return true; } }
+  function ctx() { if (!ac) { var C = window.AudioContext || window.webkitAudioContext; if (!C) { return null; } try { ac = new C(); out = ac.createGain(); out.gain.value = 0; out.connect(ac.destination); } catch (e) { ac = null; return null; } } if (ac.state === 'suspended') { try { ac.resume(); } catch (e) {} } return ac; }
+  ['pointerdown', 'keydown'].forEach(function (ev) { window.addEventListener(ev, function () { if (ac && ac.state === 'suspended') { try { ac.resume(); } catch (e) {} } }, { passive: true }); });
+  function noise() { if (!nb) { var n = ac.sampleRate * 2; nb = ac.createBuffer(1, n, ac.sampleRate); var d = nb.getChannelData(0), b0 = 0, b1 = 0, b2 = 0; for (var i = 0; i < n; i++) { var w = Math.random() * 2 - 1; b0 = 0.99765 * b0 + w * 0.0990460; b1 = 0.96300 * b1 + w * 0.2965164; b2 = 0.57000 * b2 + w * 1.0526913; d[i] = (b0 + b1 + b2 + w * 0.1848) * 0.2; } } return nb; }
+  function bed(type, f, q, vol, lfoHz, lfoAmt) { var s = ac.createBufferSource(); s.buffer = noise(); s.loop = true; var bf = ac.createBiquadFilter(); bf.type = type; bf.frequency.value = f; bf.Q.value = q; var g = ac.createGain(); g.gain.value = vol; s.connect(bf); bf.connect(g); g.connect(out); s.start(); nodes.push(s, bf, g);
+    if (lfoHz) { var l = ac.createOscillator(), lg = ac.createGain(); l.frequency.value = lfoHz; lg.gain.value = vol * lfoAmt; l.connect(lg); lg.connect(g.gain); l.start(); nodes.push(l, lg); } return g; }
+  function blip(f, dur, vol, type, at) { var t = ac.currentTime + (at || 0), o = ac.createOscillator(), g = ac.createGain(); o.type = type || 'sine'; o.frequency.setValueAtTime(f, t); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t + dur); o.connect(g); g.connect(out); o.start(t); o.stop(t + dur + 0.05); }
+  function every(fn, min, max) { var id = { t: 0 }; (function next() { id.t = setTimeout(function () { try { if (ac && out.gain.value > 0.001) { fn(); } } catch (e) {} next(); }, min + Math.random() * (max - min)); })(); timers.push(id); }
+  var SCENE = {
+    publikum: function () { bed('bandpass', 520, 0.6, 0.9, 0.11, 0.35); bed('bandpass', 1100, 1.2, 0.35, 0.07, 0.5); every(function () { blip(1900 + Math.random() * 900, 0.05, 0.05, 'triangle'); }, 2500, 7000); },
+    arena: function () { bed('bandpass', 480, 0.5, 1.1, 0.09, 0.4); bed('bandpass', 1200, 1, 0.45, 0.13, 0.5); every(function () { var t = ac.currentTime; for (var i = 0; i < 3; i++) { blip(2400 + Math.random() * 800, 0.03, 0.04, 'square', i * 0.04); } }, 3000, 9000); },
+    skog: function () { bed('lowpass', 380, 0.7, 0.6, 0.05, 0.6); every(function () { for (var i = 0; i < 6; i++) { blip(4300 + Math.random() * 200, 0.035, 0.035, 'sine', i * 0.07); } }, 900, 2600); every(function () { blip(420, 0.5, 0.05, 'sine'); blip(380, 0.6, 0.045, 'sine', 0.55); }, 14000, 30000); },
+    detektiv: function () { bed('highpass', 2600, 0.5, 0.75, 0.03, 0.2); bed('lowpass', 120, 0.7, 0.5, 0.04, 0.4); every(function () { blip(170 + Math.random() * 40, 1.4, 0.035, 'sawtooth'); }, 16000, 34000); },
+    kasino: function () { bed('bandpass', 600, 0.6, 0.85, 0.1, 0.35); every(function () { var f = 3200 + Math.random() * 1500; blip(f, 0.06, 0.06, 'triangle'); blip(f * 1.22, 0.05, 0.05, 'triangle', 0.07); }, 1800, 5000); every(function () { [523, 659, 784, 1047].forEach(function (f, i) { blip(f, 0.12, 0.035, 'square', i * 0.09); }); }, 12000, 26000); },
+    arkade: function () { var o = ac.createOscillator(), g = ac.createGain(), bf = ac.createBiquadFilter(); o.type = 'sawtooth'; o.frequency.value = 55; bf.type = 'lowpass'; bf.frequency.value = 240; g.gain.value = 0.25; o.connect(bf); bf.connect(g); g.connect(out); o.start(); nodes.push(o, g, bf); bed('bandpass', 700, 0.8, 0.4, 0.08, 0.4); every(function () { var b = 400 + Math.random() * 900; blip(b, 0.07, 0.045, 'square'); blip(b * 1.5, 0.07, 0.04, 'square', 0.08); }, 1500, 4200); },
+    galleri: function () { bed('bandpass', 420, 0.5, 0.6, 0.06, 0.3); every(function () { blip(5200, 0.02, 0.03, 'triangle'); blip(6400, 0.03, 0.025, 'triangle', 0.03); }, 7000, 15000); },
+    gala: function () { bed('bandpass', 520, 0.6, 1, 0.12, 0.4); bed('bandpass', 1300, 1, 0.45, 0.09, 0.5); }
+  };
+  SCENE.studio = SCENE.publikum; SCENE.valg = SCENE.publikum;
+  function stop() { nodes.forEach(function (n) { try { if (n.stop) { n.stop(); } n.disconnect(); } catch (e) {} }); nodes = []; timers.forEach(function (t) { clearTimeout(t.t); }); timers = []; }
+  function fade(v, sec) { try { var t = ac.currentTime; out.gain.cancelScheduledValues(t); out.gain.setValueAtTime(out.gain.value, t); out.gain.linearRampToValueAtTime(v, t + sec); } catch (e) {} }
+  function tick() {
+    var st = document.getElementById('stage'); if (!st) { return; }
+    var want = (!window.__utenAmbiens && !window.__utenStudio && sfxOn() && isTV() && st.classList.contains('studioOn')) ? (st.dataset.kulisse || 'studio') : '';
+    if (want === cur) { return; }
+    if (!want) { cur = ''; if (ac) { fade(0, 1.2); setTimeout(function () { if (!cur) { stop(); } }, 1400); } return; }
+    if (!ctx()) { return; }
+    var prev = cur; cur = want;
+    var go = function () { if (cur !== want) { return; } stop(); try { (SCENE[want] || SCENE.publikum)(); } catch (e) {} fade(VOL, 1.8); };
+    if (prev) { fade(0, 0.8); setTimeout(go, 850); } else { go(); }
+  }
+  setInterval(tick, 700);
+  /* Publikum reagerer på avsløringer: kort jubel/sus */
+  window.__ambJubel = function () {
+    try { if (!ac || !cur || out.gain.value < 0.01) { return; } var t = ac.currentTime, s = ac.createBufferSource(); s.buffer = noise(); var bf = ac.createBiquadFilter(); bf.type = 'bandpass'; bf.frequency.value = 900; bf.Q.value = 0.5; var g = ac.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(cur === 'skog' || cur === 'detektiv' ? 0.8 : 3.5, t + 0.35); g.gain.exponentialRampToValueAtTime(0.0001, t + 2.4); s.connect(bf); bf.connect(g); g.connect(out); s.start(t); s.stop(t + 2.5); } catch (e) {}
+  };
+  window.__ambRec = function () { if (!ac) { return null; } var d = ac.createMediaStreamDestination(); out.connect(d); var r = new MediaRecorder(d.stream), ch = []; r.ondataavailable = function (e) { ch.push(e.data); }; r.start(); return { stop: function () { return new Promise(function (res) { r.onstop = function () { var fr = new FileReader(); fr.onload = function () { res(fr.result); }; fr.readAsDataURL(new Blob(ch, { type: 'audio/webm' })); }; r.stop(); }); } }; };
+  window.__ambProbe = function () { if (!ac) { return null; } var an = ac.createAnalyser(); an.fftSize = 2048; out.connect(an); return function () { var d = new Float32Array(2048); an.getFloatTimeDomainData(d); var s = 0, m = 0; for (var i = 0; i < d.length; i++) { s += d[i] * d[i]; m = Math.max(m, Math.abs(d[i])); } return { rms: Math.sqrt(s / d.length), peak: m }; }; };
+  window.__ambiens = function () { return { scene: cur, vol: ac ? out.gain.value : 0, state: ac ? ac.state : 'none', nodes: nodes.length }; };
+})();
 
 /* FORKLAR2: gir hvert regel-steg et ikon (etter nøkkelord) og kortlayout */
 (function () {
