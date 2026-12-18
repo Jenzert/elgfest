@@ -22444,6 +22444,27 @@ html #s-pod .podstage .pcol .ptop small{margin-top:-4px;padding:1px 12px 3px;bor
 html #s-pod .podstage .pcol .pblk:after{left:-40px;right:-40px;bottom:-18px;height:36px;background:radial-gradient(ellipse,color-mix(in srgb,var(--pc) 45%,transparent),rgba(0,0,0,.55) 45%,transparent 72%)}
 html.lett #s-pod .podstage .pcol.p1.land .pblk span:after{animation:pallMed 1.1s ease-out .55s both}
 </style>
+<style id="realCss">
+/* REAL (real_patch.py): realisme-løft, del 1 – Bløffbingo-kuler som ekte blanke bingokuler */
+html #s-bingo .ball .bi{
+  background:
+    radial-gradient(circle at 50% 108%,color-mix(in srgb,var(--bc) 60%,#fff) 0,transparent 26%),
+    radial-gradient(circle at 36% 30%,color-mix(in srgb,var(--bc) 82%,#fff) 0,var(--bc) 30%,color-mix(in srgb,var(--bc) 85%,#000) 70%,color-mix(in srgb,var(--bc) 50%,#000) 100%);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.12),inset -10px -14px 26px rgba(0,0,0,.28),0 18px 30px rgba(0,0,0,.42),0 4px 8px rgba(0,0,0,.3);
+}
+html #s-bingo .ball .bi:before{
+  inset:20px;
+  background:radial-gradient(circle at 40% 34%,#fffefa 0,#fdf9ef 52%,#f1e9d8 82%,#ddd2bb 100%);
+  box-shadow:0 0 0 2px color-mix(in srgb,var(--bc) 55%,#000),inset -4px -6px 10px rgba(80,60,30,.18),inset 3px 4px 6px rgba(255,255,255,.7);
+}
+html #s-bingo .ball:after{content:"";position:absolute;left:0;top:0;width:160px;height:160px;border-radius:50%;pointer-events:none;z-index:2;
+  background:radial-gradient(ellipse 22px 11px at 30% 17%,#fff 0,rgba(255,255,255,.95) 40%,rgba(255,255,255,0) 100%),radial-gradient(ellipse 60px 34px at 36% 24%,rgba(255,255,255,.28),rgba(255,255,255,0) 100%),radial-gradient(ellipse 30px 12px at 70% 88%,rgba(255,255,255,.22),rgba(255,255,255,0) 100%);
+  transform:rotate(-18deg);transition:opacity .3s}
+html #s-bingo .ball.dim:after,html #s-bingo .on-f .ball:not(.focus):after{opacity:.4}
+html #s-bingo .ball .tx{text-shadow:0 1px 0 rgba(255,255,255,.6)}
+html #s-bingo .ball.truth .bi{box-shadow:inset -10px -14px 26px rgba(0,0,0,.28),0 0 0 8px var(--teal),0 0 60px rgba(61,217,193,.6)}
+html #s-bingo .ball:before{left:12px;width:136px;top:156px;height:26px;background:radial-gradient(ellipse,rgba(0,0,0,.6),rgba(0,0,0,.25) 45%,transparent 72%)}
+</style>
 <script id="studioJs">/* STUDIO: legger studio-lagene inn i #stage .bg og slår dem på utenfor lobbyen */
 (function () {
   function init() {
