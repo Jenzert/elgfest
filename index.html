@@ -22790,6 +22790,18 @@ html .rfsign .rfshape:before{content:"";position:absolute;left:8%;right:8%;top:5
   background:linear-gradient(rgba(255,255,255,.55),rgba(255,255,255,.08));pointer-events:none}
 html .rfsign .rfshape:after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:.35;mix-blend-mode:overlay;
   background:repeating-linear-gradient(0deg,rgba(255,255,255,.5) 0 1px,transparent 1px 4px),repeating-linear-gradient(90deg,rgba(0,0,0,.25) 0 1px,transparent 1px 4px)}
+
+/* del 35: Reflekser mobil – knappene som ekte arkadeknapper (kuppel, metallring, trykkdybde) */
+html .rfb{position:relative;overflow:hidden;border:4px solid #23203a!important;
+  background:radial-gradient(circle at 50% 38%,color-mix(in srgb,var(--c) 50%,#fff) 0,var(--c) 48%,color-mix(in srgb,var(--c) 68%,#000) 100%)!important;
+  text-shadow:0 2px 0 rgba(255,255,255,.35);
+  box-shadow:inset 0 0 0 2px rgba(255,255,255,.35),inset 0 -12px 18px color-mix(in srgb,var(--c) 40%,#000),inset 0 8px 14px rgba(255,255,255,.28),
+    0 0 0 3px #8e94a6,0 0 0 5px #3e4252,0 7px 0 1px #2a2c38,0 10px 14px rgba(0,0,0,.45)!important}
+html .rfb:before{content:"";position:absolute;left:7%;right:7%;top:5%;height:40%;border-radius:22px 22px 50% 50%/22px 22px 40% 40%;
+  background:linear-gradient(rgba(255,255,255,.5),rgba(255,255,255,.06));pointer-events:none}
+html .rfb:active{transform:translateY(5px) scale(.97)!important;
+  box-shadow:inset 0 0 0 2px rgba(255,255,255,.3),inset 0 -6px 12px color-mix(in srgb,var(--c) 40%,#000),inset 0 6px 10px rgba(255,255,255,.2),
+    0 0 0 3px #8e94a6,0 0 0 5px #3e4252,0 2px 0 1px #2a2c38,0 4px 8px rgba(0,0,0,.45)!important}
 </style>
 <script id="studioJs">/* STUDIO: legger studio-lagene inn i #stage .bg og slår dem på utenfor lobbyen */
 (function () {
