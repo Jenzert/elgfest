@@ -22375,6 +22375,10 @@ html.lett #stage .bg .studioFx{display:none}
 #stage.lobKul:not(.studioOn) .bg .studioA{opacity:.25}
 html.lett #stage.lobKul:not(.studioOn) .bg .studio{filter:none}
 
+/* Mobil: kulissen blinker opp samtidig med avsløringen på TV-en */
+html.kulBlink[data-kul] #phone::before{animation:kulBlinkPh 1.6s ease-out}
+@keyframes kulBlinkPh{0%{opacity:.55;filter:brightness(1)}15%{opacity:.95;filter:brightness(1.9) saturate(1.2)}100%{opacity:.55;filter:brightness(1)}}
+
 /* FORKLAR2: regel-stegene på tittelkortet blir tre kort med animert ikon */
 #s-title .rules.ri3{top:452px;left:270px;right:30px;gap:18px;align-items:stretch}
 #s-title .rules.ri3 .rule{position:relative;flex:0 1 236px;flex-direction:column;justify-content:flex-start;gap:8px;padding:16px 16px 14px;border-radius:24px;text-align:center;font-size:19px;line-height:1.2;background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,.03)),rgba(20,15,38,.88);border:2px solid color-mix(in srgb,var(--acc) 55%,transparent);box-shadow:0 14px 30px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.12),0 0 34px color-mix(in srgb,var(--acc) 22%,transparent);backdrop-filter:blur(4px)}
@@ -22426,7 +22430,9 @@ window.__kulPh = function (ps) {
   var KUL = { raad: 'skog', spion: 'skog', tegn: 'galleri', auk: 'galleri', slag: 'galleri', staf: 'galleri', svar: 'arena', dilem: 'arena', bloff: 'kasino', est: 'kasino', quiz: 'kasino', refleks: 'arkade', tid: 'arkade', skrev: 'detektiv', hvem: 'valg' };
   var g = ps && ps.g ? ps.g : '', k = g ? (KUL[g] || 'studio') : '';
   if (k && (ps.ph === 'podium' || ps.ph === 'end' || document.querySelector('#phone .ppod, #phone .pend'))) { k = 'gala'; }
-  var de = document.documentElement; if ((de.dataset.kul || '') !== k) { if (k) { de.dataset.kul = k; } else { delete de.dataset.kul; } }
+  var de = document.documentElement;
+  var ph = ps && ps.ph ? ps.ph : ''; if (ph !== window.__kulPhLast) { if (window.__kulPhLast && k && /reveal$|^r?show$|^(qrev|rres|sfvres|shchamp|asold)$/.test(ph)) { de.classList.remove('kulBlink'); void de.offsetWidth; de.classList.add('kulBlink'); clearTimeout(window.__kulBlinkT); window.__kulBlinkT = setTimeout(function () { de.classList.remove('kulBlink'); }, 1700); } window.__kulPhLast = ph; }
+  if ((de.dataset.kul || '') !== k) { if (k) { de.dataset.kul = k; } else { delete de.dataset.kul; } }
 };
 /* Levende kulisser: små partikler per kulisse (blitser i arenaen, ildfluer i skogen, konfetti på valgvaka …) */
 (function () {
