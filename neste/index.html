@@ -22370,6 +22370,11 @@ html.lett #stage .bg .studioFx{display:none}
 #stage.studioOn .bg .studio{transition:opacity .8s ease,filter 1.2s ease}
 #stage.studioOn.kInp .bg .studio{filter:brightness(.78) saturate(.9)}
 
+/* Lobbyen: kulissen til valgt spill skimtes svakt i bakgrunnen (byttes mykt når et annet spill velges) */
+#stage.lobKul:not(.studioOn) .bg .studio{opacity:.28;filter:blur(1.5px) saturate(.85);transition:opacity 1s ease,filter 1s ease}
+#stage.lobKul:not(.studioOn) .bg .studioA{opacity:.25}
+html.lett #stage.lobKul:not(.studioOn) .bg .studio{filter:none}
+
 /* FORKLAR2: regel-stegene på tittelkortet blir tre kort med animert ikon */
 #s-title .rules.ri3{top:452px;left:270px;right:30px;gap:18px;align-items:stretch}
 #s-title .rules.ri3 .rule{position:relative;flex:0 1 236px;flex-direction:column;justify-content:flex-start;gap:8px;padding:16px 16px 14px;border-radius:24px;text-align:center;font-size:19px;line-height:1.2;background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,.03)),rgba(20,15,38,.88);border:2px solid color-mix(in srgb,var(--acc) 55%,transparent);box-shadow:0 14px 30px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.12),0 0 34px color-mix(in srgb,var(--acc) 22%,transparent);backdrop-filter:blur(4px)}
@@ -22393,6 +22398,7 @@ html.lett #stage .bg .studioFx{display:none}
       var ph = window.__elg && __elg.H ? __elg.H.phase : 'lobby';
       var on = !window.__utenStudio && ph && ph !== 'lobby' && ph !== 'title' && ph !== 'intro';
       if (st.classList.contains('studioOn') !== !!on) { st.classList.toggle('studioOn', !!on); if (on && window.__kulInn) { window.__kulInn(bg); } }
+      var lk = !window.__utenStudio && ph === 'lobby'; if (st.classList.contains('lobKul') !== lk) { st.classList.toggle('lobKul', lk); }
       if (on && ph !== upd.lastPh) { if (upd.lastPh && st.classList.contains('kRev') && window.__kulLys) { window.__kulLys(bg); } upd.lastPh = ph; }
       var KUL = { raad: 'skog', spion: 'skog', tegn: 'galleri', auk: 'galleri', slag: 'galleri', staf: 'galleri', svar: 'arena', dilem: 'arena', bloff: 'kasino', est: 'kasino', quiz: 'kasino', refleks: 'arkade', tid: 'arkade', skrev: 'detektiv', hvem: 'valg' };
       var g = window.__elg && __elg.H ? __elg.H.game : '', ku = (ph === 'podium' || ph === 'end') ? 'gala' : (KUL[g] || 'studio');
