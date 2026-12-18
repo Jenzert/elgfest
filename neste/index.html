@@ -22884,6 +22884,12 @@ html #modBtn{background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,25
   box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 0 0 1px rgba(255,255,255,.06),0 0 0 2px #8e94a6,0 0 0 4px #3e4252,0 6px 0 3px #17132a,0 16px 30px rgba(0,0,0,.5)!important}
 html #modBtn .mico{background:radial-gradient(circle at 40% 30%,#4a3d7e,#241c44 70%)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 0 0 2px #8e94a6,0 3px 6px rgba(0,0,0,.4);border-color:transparent!important}
 html #modBtn .mchip.on{background-image:linear-gradient(180deg,rgba(255,255,255,.5),rgba(255,255,255,.08) 48%,rgba(0,0,0,0) 54%,rgba(0,0,0,.12));box-shadow:inset 0 0 0 1px rgba(255,255,255,.45),0 2px 0 rgba(0,0,0,.35)}
+
+/* del 46: mobilens reaksjonsknapper som blanke knotter med kromring */
+html :is(#phone,#sideFrame) .ph .rb{border-color:#23203a;
+  background-image:radial-gradient(ellipse 70% 45% at 50% 18%,rgba(255,255,255,.32),rgba(255,255,255,0) 70%),radial-gradient(circle at 50% 40%,#3a2f68,#211a40 72%)!important;
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.18),inset 0 -4px 8px rgba(0,0,0,.35),0 0 0 2px #8e94a6,0 0 0 3px #3e4252,0 4px 0 2px #0f0b22,0 8px 12px rgba(0,0,0,.45)!important}
+html :is(#phone,#sideFrame) .ph .rb:active{box-shadow:inset 0 2px 0 rgba(255,255,255,.12),inset 0 -2px 6px rgba(0,0,0,.35),0 0 0 2px #8e94a6,0 0 0 3px #3e4252,0 1px 0 2px #0f0b22,0 2px 4px rgba(0,0,0,.45)!important}
 </style>
 <script id="studioJs">/* STUDIO: legger studio-lagene inn i #stage .bg og slår dem på utenfor lobbyen */
 (function () {
