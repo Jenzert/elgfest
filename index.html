@@ -22877,6 +22877,13 @@ html #games .gcard.sel{
 html #lobbyPlayers .ptag{background-image:linear-gradient(180deg,rgba(255,255,255,.5),rgba(255,255,255,.1) 46%,rgba(0,0,0,0) 54%,rgba(0,0,0,.14))!important;
   text-shadow:0 1px 0 rgba(255,255,255,.45);
   box-shadow:inset 0 0 0 1px rgba(255,255,255,.5),inset 0 -2px 0 rgba(0,0,0,.18),0 0 0 2px rgba(20,16,40,.6),0 4px 0 1px rgba(20,16,40,.65),0 8px 14px rgba(0,0,0,.4)}
+
+/* del 45: lobbyens Moduser-kort som røykglass i metallramme (samme familie som regelkortene) */
+html #modBtn{background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.02) 40%,rgba(0,0,0,.18)),linear-gradient(160deg,rgba(46,36,82,.92),rgba(22,17,42,.94))!important;
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 0 0 1px rgba(255,255,255,.06),0 0 0 2px #8e94a6,0 0 0 4px #3e4252,0 6px 0 3px #17132a,0 16px 30px rgba(0,0,0,.5)!important}
+html #modBtn .mico{background:radial-gradient(circle at 40% 30%,#4a3d7e,#241c44 70%)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 0 0 2px #8e94a6,0 3px 6px rgba(0,0,0,.4);border-color:transparent!important}
+html #modBtn .mchip.on{background-image:linear-gradient(180deg,rgba(255,255,255,.5),rgba(255,255,255,.08) 48%,rgba(0,0,0,0) 54%,rgba(0,0,0,.12));box-shadow:inset 0 0 0 1px rgba(255,255,255,.45),0 2px 0 rgba(0,0,0,.35)}
 </style>
 <script id="studioJs">/* STUDIO: legger studio-lagene inn i #stage .bg og slår dem på utenfor lobbyen */
 (function () {
