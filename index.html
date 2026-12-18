@@ -22362,6 +22362,10 @@ html.lett #stage .bg .studioFx{display:none}
 .studioFx[data-t=confetti] i{width:7px;height:12px;border-radius:1px;opacity:.85;animation-name:sfxConf;animation-timing-function:linear}
 @keyframes sfxConf{0%{transform:translate3d(0,0,0) rotate(0)}100%{transform:translate3d(var(--dx),780px,0) rotate(var(--rz))}}
 
+/* Kamerasveip mellom kulisser */
+#stage .bg .studioOld{position:absolute;inset:0;pointer-events:none;transform-origin:50% 60%;will-change:transform,opacity,filter}
+#stage .bg .studioSweep{position:absolute;top:-10%;bottom:-10%;left:20%;width:60%;pointer-events:none;background:linear-gradient(90deg,rgba(255,230,180,0) 0%,rgba(255,236,200,.55) 45%,rgba(255,255,255,.85) 50%,rgba(255,236,200,.55) 55%,rgba(255,230,180,0) 100%);mix-blend-mode:screen;will-change:transform,opacity}
+
 /* FORKLAR2: regel-stegene på tittelkortet blir tre kort med animert ikon */
 #s-title .rules.ri3{top:452px;left:270px;right:30px;gap:18px;align-items:stretch}
 #s-title .rules.ri3 .rule{position:relative;flex:0 1 236px;flex-direction:column;justify-content:flex-start;gap:8px;padding:16px 16px 14px;border-radius:24px;text-align:center;font-size:19px;line-height:1.2;background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,.03)),rgba(20,15,38,.88);border:2px solid color-mix(in srgb,var(--acc) 55%,transparent);box-shadow:0 14px 30px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.12),0 0 34px color-mix(in srgb,var(--acc) 22%,transparent);backdrop-filter:blur(4px)}
@@ -22387,7 +22391,7 @@ html.lett #stage .bg .studioFx{display:none}
       if (st.classList.contains('studioOn') !== !!on) { st.classList.toggle('studioOn', !!on); }
       var KUL = { raad: 'skog', spion: 'skog', tegn: 'galleri', auk: 'galleri', slag: 'galleri', staf: 'galleri', svar: 'arena', dilem: 'arena', bloff: 'kasino', est: 'kasino', quiz: 'kasino', refleks: 'arkade', tid: 'arkade', skrev: 'detektiv', hvem: 'valg' };
       var g = window.__elg && __elg.H ? __elg.H.game : '', ku = (ph === 'podium' || ph === 'end') ? 'gala' : (KUL[g] || 'studio');
-      if (st.dataset.kulisse !== ku) { st.dataset.kulisse = ku; }
+      if (st.dataset.kulisse !== ku) { if (st.dataset.kulisse && on && window.__kulSveip) { window.__kulSveip(st, bg); } st.dataset.kulisse = ku; }
       var wh = document.getElementById('writeHead'), sw = document.getElementById('s-write');
       if (wh && sw && sw.classList.contains('on') && wh.offsetHeight && wh.dataset.fit !== wh.textContent && window.__fitHead) { window.__fitHead(); wh.dataset.fit = wh.textContent; }
     }
@@ -22441,6 +22445,25 @@ window.__kulPh = function (ps) {
   }
   setInterval(tick, 700);
 })();
+
+/* Filmatisk kamerasveip når kulissen byttes midt i spillet (f.eks. spillkulisse → gallaen når pallen starter):
+   den gamle kulissen flyr forbi kameraet og blir uskarp, et lyssveip går over bildet, og den nye tennes. */
+window.__kulSveip = function (st, bg) {
+  try {
+    if (document.documentElement.classList.contains('lett') || !bg || !bg.animate) { return; }
+    var cur = bg.querySelector('.studio'); if (!cur) { return; }
+    var cs = getComputedStyle(cur);
+    var old = document.createElement('div'); old.className = 'studioOld';
+    old.style.backgroundImage = cs.backgroundImage; old.style.backgroundSize = cs.backgroundSize; old.style.backgroundPosition = cs.backgroundPosition; old.style.backgroundRepeat = cs.backgroundRepeat; old.style.transform = cs.transform === 'none' ? '' : cs.transform;
+    var sw = document.createElement('div'); sw.className = 'studioSweep';
+    var fx = bg.querySelector('.studioFx'); var ref = fx ? fx.nextSibling : null;
+    bg.insertBefore(old, ref); bg.insertBefore(sw, ref);
+    var t0 = old.style.transform || 'scale(1.04)';
+    old.animate([{ transform: t0, filter: 'blur(0px) brightness(1)', opacity: 1 }, { transform: t0 + ' scale(1.35) translate3d(0,-3%,0)', filter: 'blur(14px) brightness(1.8)', opacity: 0 }], { duration: 1500, easing: 'cubic-bezier(.55,0,.35,1)', fill: 'forwards' }).onfinish = function () { old.remove(); };
+    sw.animate([{ transform: 'translate3d(-120%,0,0) skewX(-18deg)', opacity: 0 }, { opacity: 1, offset: .35 }, { transform: 'translate3d(120%,0,0) skewX(-18deg)', opacity: 0 }], { duration: 1300, delay: 250, easing: 'ease-in-out', fill: 'both' }).onfinish = function () { sw.remove(); };
+    cur.animate([{ filter: 'brightness(2.2) saturate(.6)', opacity: 0 }, { filter: 'brightness(1.4) saturate(.9)', opacity: 1, offset: .45 }, { filter: 'brightness(1) saturate(1)', opacity: 1 }], { duration: 1800, delay: 200, easing: 'ease-out', fill: 'backwards' });
+  } catch (e) {}
+};
 
 /* FORKLAR2: gir hvert regel-steg et ikon (etter nøkkelord) og kortlayout */
 (function () {
