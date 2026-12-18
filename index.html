@@ -22588,6 +22588,24 @@ html #s-auk .aci canvas{box-shadow:0 0 0 3px #f2ecdc,0 0 0 4px #8a6a2c,0 0 0 6px
 /* del 13: mobil – spørsmålskortets bokmerke dekket slutten av lange spørsmål */
 :is(#phone,#sideFrame) .ph .pq{padding-right:44px}
 :is(#phone,#sideFrame) .ph:has(.bidg) .pq{padding-left:44px}
+
+/* del 14 – Gjettometer-overgangen (#gauge): ekte måleinstrument med krombeslag, skala, metallviser og kromnav */
+html #stage #gauge .gdial:before{z-index:1}
+html #stage #gauge .gdial:after{content:"";position:absolute;inset:-30px;border-radius:50%;z-index:0;pointer-events:none;
+ background:
+  radial-gradient(circle closest-side,transparent 452px,#4a505b 453px,#f2f4f8 459px,#8a909c 467px,#e4e7ec 474px,#2e333c 480px,transparent 481px),
+  linear-gradient(transparent 50%,#121a28 50%),
+  radial-gradient(circle closest-side,#1a2232 0 292px,transparent 293px 327px,#121a28 328px 452px,transparent 453px),
+  repeating-conic-gradient(from -90deg,rgba(236,241,248,.85) 0 .45deg,transparent .45deg 3deg),
+  radial-gradient(circle closest-side,#1a2232,#121a28);
+ box-shadow:0 0 0 2px rgba(255,255,255,.08),0 30px 60px rgba(0,0,0,.55)}
+html #stage #gauge .gdial:before{-webkit-mask:radial-gradient(circle,transparent 330px,#000 332px,#000 440px,transparent 442px),repeating-conic-gradient(from -90deg,#000 0 29.4deg,transparent 29.4deg 30deg);-webkit-mask-composite:source-in;mask-composite:intersect;opacity:.92}
+html #stage #gauge .gn{z-index:3;width:20px;margin-left:-10px;border-radius:0;box-shadow:none;
+ clip-path:polygon(32% 0,68% 0,100% 100%,0 100%);
+ background:linear-gradient(#ff5b3d 0 92px,#b52c18 92px 97px,transparent 97px),linear-gradient(90deg,#7d838e,#f6f8fb 46%,#9aa1ad 54%,#c9ced8)}
+html #stage #gauge .ghub{z-index:4;background:radial-gradient(circle at 36% 30%,#fff 0,#dfe3e9 22%,#8d939e 58%,#41464f 100%);
+ box-shadow:0 0 0 9px #232a37,0 0 0 12px #aab0bb,0 0 0 14px #4a505b,0 14px 26px 10px rgba(0,0,0,.5)}
+html #stage #gauge .gdial i.gn+i.ghub:after{content:"";position:absolute;inset:22px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#fff,#b8bec8 60%,#6b717c)}
 </style>
 <script id="studioJs">/* STUDIO: legger studio-lagene inn i #stage .bg og slår dem på utenfor lobbyen */
 (function () {
