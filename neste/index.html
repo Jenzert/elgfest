@@ -22734,6 +22734,18 @@ html #s-title .rules.ri3 .rule i.ric{box-shadow:inset 0 2px 0 rgba(255,255,255,.
 html #stage:not(.srxOn) .bubble{background:radial-gradient(ellipse 100% 90% at 30% 10%,#fffdf6,#f4ecdc 70%,#ebe0c9);
  box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -2px 0 rgba(140,110,60,.12),0 2px 0 #e0d4ba,0 4px 0 #c6b693,0 14px 26px rgba(0,0,0,.4)}
 html #stage:not(.srxOn) .bubble:after{border-top-color:#ede3cd}
+
+/* del 28 – Auksjon: budtavla i mørk valnøtt med messingramme, «1 – 2 – Solgt» som lampeknapper som tennes */
+html #s-auk .aprice{border:0;border-radius:16px;
+ background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='120'><filter id='w'><feTurbulence type='fractalNoise' baseFrequency='.012 .35' numOctaves='3' seed='4'/><feColorMatrix values='0 0 0 0 .1  0 0 0 0 .05  0 0 0 0 .02  0 0 0 .55 0'/></filter><rect width='100%' height='100%' filter='url(%23w)'/></svg>"),linear-gradient(170deg,#4a2c1a,#2b170d 60%,#1d0f08);
+ box-shadow:inset 0 0 0 3px #1a0d06,inset 0 0 0 5px #c9a14a,inset 0 0 0 7px #6b4a16,inset 0 2px 0 7px rgba(255,236,180,.35),inset 0 -20px 40px rgba(0,0,0,.45),0 0 0 2px #e8c66a,0 0 0 4px #5a3a0c,0 20px 34px rgba(0,0,0,.55)}
+html #s-auk .aprice small{color:#e8c66a;text-shadow:0 1px 0 rgba(0,0,0,.6)}
+html #s-auk .aprice b{text-shadow:0 0 18px color-mix(in srgb,var(--acc) 60%,transparent),0 3px 0 rgba(0,0,0,.45)}
+html #s-auk .agoing i{position:relative;border-radius:999px;color:rgba(255,236,190,.55);
+ background:radial-gradient(ellipse 70% 60% at 50% 30%,rgba(255,255,255,.12),transparent 70%),linear-gradient(#3a2a1e,#1e140d);
+ box-shadow:inset 0 2px 4px rgba(0,0,0,.6),0 0 0 2px #8a6a2c,0 0 0 3px #3a2606,0 6px 10px rgba(0,0,0,.45)}
+html #s-auk .agoing.s1 i:nth-child(1),html #s-auk .agoing.s2 i:nth-child(2){color:#3a2606;background:radial-gradient(ellipse 70% 55% at 50% 28%,#fff8d8,#ffd36a 45%,#e09a1a);box-shadow:inset 0 -3px 5px rgba(120,60,0,.4),0 0 0 2px #8a6a2c,0 0 0 3px #3a2606,0 0 26px #ffc23a,0 6px 10px rgba(0,0,0,.45)}
+html #s-auk .agoing.s3 i:nth-child(3){color:#3a0e02;background:radial-gradient(ellipse 70% 55% at 50% 28%,#ffe0c8,#ff8a4a 45%,#d0420e);box-shadow:inset 0 -3px 5px rgba(120,30,0,.4),0 0 0 2px #8a6a2c,0 0 0 3px #3a2606,0 0 30px #ff6a2a,0 6px 10px rgba(0,0,0,.45)}
 </style>
 <script id="studioJs">/* STUDIO: legger studio-lagene inn i #stage .bg og slår dem på utenfor lobbyen */
 (function () {
