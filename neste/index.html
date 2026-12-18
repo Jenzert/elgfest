@@ -22388,7 +22388,7 @@ html.lett #stage .bg .studioFx{display:none}
     function upd() {
       var ph = window.__elg && __elg.H ? __elg.H.phase : 'lobby';
       var on = !window.__utenStudio && ph && ph !== 'lobby' && ph !== 'title' && ph !== 'intro';
-      if (st.classList.contains('studioOn') !== !!on) { st.classList.toggle('studioOn', !!on); }
+      if (st.classList.contains('studioOn') !== !!on) { st.classList.toggle('studioOn', !!on); if (on && window.__kulInn) { window.__kulInn(bg); } }
       var KUL = { raad: 'skog', spion: 'skog', tegn: 'galleri', auk: 'galleri', slag: 'galleri', staf: 'galleri', svar: 'arena', dilem: 'arena', bloff: 'kasino', est: 'kasino', quiz: 'kasino', refleks: 'arkade', tid: 'arkade', skrev: 'detektiv', hvem: 'valg' };
       var g = window.__elg && __elg.H ? __elg.H.game : '', ku = (ph === 'podium' || ph === 'end') ? 'gala' : (KUL[g] || 'studio');
       if (st.dataset.kulisse !== ku) { if (st.dataset.kulisse && on && window.__kulSveip) { window.__kulSveip(st, bg); } st.dataset.kulisse = ku; }
@@ -22462,6 +22462,20 @@ window.__kulSveip = function (st, bg) {
     old.animate([{ transform: t0, filter: 'blur(0px) brightness(1)', opacity: 1 }, { transform: t0 + ' scale(1.35) translate3d(0,-3%,0)', filter: 'blur(14px) brightness(1.8)', opacity: 0 }], { duration: 1500, easing: 'cubic-bezier(.55,0,.35,1)', fill: 'forwards' }).onfinish = function () { old.remove(); };
     sw.animate([{ transform: 'translate3d(-120%,0,0) skewX(-18deg)', opacity: 0 }, { opacity: 1, offset: .35 }, { transform: 'translate3d(120%,0,0) skewX(-18deg)', opacity: 0 }], { duration: 1300, delay: 250, easing: 'ease-in-out', fill: 'both' }).onfinish = function () { sw.remove(); };
     cur.animate([{ filter: 'brightness(2.2) saturate(.6)', opacity: 0 }, { filter: 'brightness(1.4) saturate(.9)', opacity: 1, offset: .45 }, { filter: 'brightness(1) saturate(1)', opacity: 1 }], { duration: 1800, delay: 200, easing: 'ease-out', fill: 'backwards' });
+  } catch (e) {}
+};
+
+/* Filmatisk inngang: når spillet går fra lobbyen inn i kulissen kjører kameraet inn fra mørkt og uskarpt, og et lyssveip går over bildet */
+window.__kulInn = function (bg) {
+  try {
+    if (document.documentElement.classList.contains('lett') || !bg || !bg.animate) { return; }
+    var cur = bg.querySelector('.studio'), acc = bg.querySelector('.studioA'); if (!cur) { return; }
+    cur.animate([{ filter: 'blur(16px) brightness(.15) saturate(.4)', opacity: 0 }, { filter: 'blur(5px) brightness(.7) saturate(.8)', opacity: 1, offset: .4 }, { filter: 'blur(0px) brightness(1) saturate(1)', opacity: 1 }], { duration: 2200, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards' });
+    if (acc) { acc.animate([{ opacity: 0 }, { opacity: 0, offset: .45 }, { opacity: 1 }], { duration: 2400, fill: 'backwards', composite: 'replace' }); }
+    var sw = document.createElement('div'); sw.className = 'studioSweep';
+    var fx = bg.querySelector('.studioFx'); bg.insertBefore(sw, fx ? fx.nextSibling : null);
+    sw.animate([{ transform: 'translate3d(-120%,0,0) skewX(-18deg)', opacity: 0 }, { opacity: .9, offset: .4 }, { transform: 'translate3d(120%,0,0) skewX(-18deg)', opacity: 0 }], { duration: 1400, delay: 700, easing: 'ease-in-out', fill: 'both' }).onfinish = function () { sw.remove(); };
+    bg.animate([{ transform: 'scale(1.18)' }, { transform: 'scale(1)' }], { duration: 2600, easing: 'cubic-bezier(.16,.8,.2,1)' });
   } catch (e) {}
 };
 
