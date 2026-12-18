@@ -22639,6 +22639,20 @@ html #stage #vsw .vsx{border:0;color:#3a2606;
   conic-gradient(from 30deg,#fff0bd,#e2ad3e,#9a6614,#f3d071,#c28c28,#fff0bd);
  box-shadow:inset 0 -6px 10px rgba(90,55,10,.5),inset 0 4px 6px rgba(255,255,255,.6),0 0 0 6px #241c33,0 0 0 11px #d5dae2,0 0 0 13px #6a707b,0 0 0 15px #2a2238,0 16px 0 14px rgba(0,0,0,.35),0 0 80px rgba(255,209,102,.6);
  text-shadow:0 2px 0 rgba(255,240,200,.85),0 -2px 0 rgba(60,35,5,.55)}
+
+/* del 17 – Lobby: romkoden som ekte fallbrett (split-flap) i metallramme */
+html #s-lobby #code{letter-spacing:0;padding:16px 16px 10px 16px;border-width:3px;
+ background:linear-gradient(#3a3450,#1d182b 60%,#151120);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.15),inset 0 -2px 0 rgba(0,0,0,.4),0 14px 30px rgba(0,0,0,.45)}
+html #s-lobby #code .cl{position:relative;display:inline-block;width:.8em;margin:0 .05em;padding:.1em 0 .06em;text-align:center;border-radius:9px;color:#fbf6e9;
+ background:linear-gradient(rgba(255,255,255,.09),rgba(255,255,255,0) 45%),linear-gradient(#2e2843 0 49.2%,#06040c 49.2% 50.8%,#1f1a2f 50.8% 100%);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.16),inset 0 -1px 0 rgba(0,0,0,.6),0 3px 0 #07050d,0 7px 12px rgba(0,0,0,.55)!important;
+ text-shadow:0 -1px 0 rgba(0,0,0,.6),0 2px 0 rgba(0,0,0,.35)!important;transform-origin:50% 50%}
+html #s-lobby #code .cl:before,html #s-lobby #code .cl:after{content:"";position:absolute;top:50%;width:5px;height:12px;margin-top:-6px;border-radius:2px;background:linear-gradient(#8d93a0,#3c414b)}
+html #s-lobby #code .cl:before{left:-2px}
+html #s-lobby #code .cl:after{right:-2px}
+html:not(.lett) #s-lobby #code .cl{animation:realFlap .9s cubic-bezier(.3,1.4,.5,1) both!important}
+@keyframes realFlap{0%{transform:rotateX(90deg);filter:brightness(.5)}55%{transform:rotateX(-14deg);filter:brightness(1.2)}100%{transform:none;filter:none}}
 </style>
 <script id="studioJs">/* STUDIO: legger studio-lagene inn i #stage .bg og slår dem på utenfor lobbyen */
 (function () {
