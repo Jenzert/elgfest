@@ -22895,6 +22895,53 @@ html :is(#phone,#sideFrame) .ph .rb:active{box-shadow:inset 0 2px 0 rgba(255,255
 html #stage .btn2:not(.ctrl .btn2){background-image:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.02) 46%,rgba(0,0,0,.14));
   box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 0 0 1px rgba(142,148,166,.55),0 4px 0 #120e24,0 8px 16px rgba(0,0,0,.4)}
 </style>
+<style id="filmCss">
+/* FILM: «DOBBEL POENG»-cutscene (film_patch.py) */
+#x2film{position:absolute;inset:0;z-index:60;pointer-events:none;overflow:hidden;opacity:0;visibility:hidden;perspective:900px}
+#x2film.go{visibility:visible;animation:x2Fade 2.5s ease both}
+@keyframes x2Fade{0%{opacity:0}8%{opacity:1}82%{opacity:1}100%{opacity:0}}
+#x2film .x2dim{position:absolute;inset:0;background:radial-gradient(ellipse 60% 55% at 50% 48%,rgba(40,24,6,.25),rgba(8,5,18,.82) 70%)}
+#x2film .x2ray{position:absolute;left:50%;top:46%;width:1600px;height:1600px;margin:-800px 0 0 -800px;border-radius:50%;
+  background:repeating-conic-gradient(from 0deg,rgba(255,209,102,.22) 0 6deg,transparent 6deg 18deg);
+  -webkit-mask:radial-gradient(circle,#000 8%,transparent 55%);mask:radial-gradient(circle,#000 8%,transparent 55%);opacity:0}
+#x2film.go .x2ray{animation:x2Ray 2.5s ease-out .25s both}
+@keyframes x2Ray{0%{opacity:0;transform:rotate(-20deg) scale(.6)}20%{opacity:1}100%{opacity:.6;transform:rotate(25deg) scale(1.05)}}
+#x2film .x2coin{position:absolute;left:50%;top:44%;width:250px;height:250px;margin:-125px 0 0 -125px;border-radius:50%;transform-style:preserve-3d;
+  display:grid;place-items:center;font:800 118px/1 var(--display);color:#5a3606;letter-spacing:-4px;
+  text-shadow:0 3px 0 rgba(255,242,200,.85),0 -2px 0 rgba(90,50,0,.6);
+  background:radial-gradient(circle at 34% 28%,#fff4c8 0,#ffd166 28%,#eaa63a 60%,#a8661a 100%);
+  box-shadow:inset 0 0 0 10px rgba(255,236,170,.55),inset 0 0 0 14px rgba(120,70,10,.35),inset 0 -16px 26px rgba(110,55,0,.4),
+    0 0 0 7px #c9cfd9,0 0 0 11px #5b616e,0 12px 0 7px #2c2f39,0 30px 50px rgba(0,0,0,.6),0 0 120px rgba(255,190,80,.7);opacity:0}
+#x2film .x2coin:after{content:"";position:absolute;inset:14px;border-radius:50%;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.7) 47%,transparent 59%);background-size:300% 100%;background-position:120% 0}
+#x2film.go .x2coin{animation:x2Coin 2.5s cubic-bezier(.2,.9,.3,1) both}
+#x2film.go .x2coin:after{animation:x2Shine .7s ease-in-out .95s both}
+@keyframes x2Coin{0%{opacity:0;transform:translateY(-520px) rotateY(-720deg) scale(.5)}
+  30%{opacity:1;transform:translateY(0) rotateY(-30deg) scale(1.12)}
+  38%{transform:translateY(0) rotateY(12deg) scale(.96)}
+  46%{transform:rotateY(0) scale(1.02)}
+  80%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.25)}}
+@keyframes x2Shine{to{background-position:-60% 0}}
+#x2film .x2ring{position:absolute;left:50%;top:44%;width:260px;height:260px;margin:-130px 0 0 -130px;border-radius:50%;border:6px solid rgba(255,226,150,.9);box-shadow:0 0 40px rgba(255,200,90,.8);opacity:0}
+#x2film.go .x2ring{animation:x2Ring .8s ease-out .72s both}
+#x2film.go .x2ring.b{animation-delay:.86s;border-width:3px}
+@keyframes x2Ring{0%{opacity:1;transform:scale(.8)}100%{opacity:0;transform:scale(3.4)}}
+#x2film .x2t{position:absolute;left:0;right:0;top:64%;text-align:center;font:800 76px/1 var(--display);letter-spacing:.06em;color:#ffe3a0;
+  text-shadow:0 4px 0 #8a5a14,0 8px 0 rgba(0,0,0,.35),0 0 40px rgba(255,190,80,.8)}
+#x2film .x2t span{display:inline-block;opacity:0}
+#x2film.go .x2t span{animation:x2Slam .42s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes x2Slam{0%{opacity:0;transform:translateY(-60px) scale(1.9)}100%{opacity:1;transform:none}}
+#x2film .x2s{position:absolute;left:0;right:0;top:calc(64% + 88px);text-align:center;font:800 22px/1 var(--body);letter-spacing:.32em;text-transform:uppercase;color:rgba(255,240,210,.85);opacity:0}
+#x2film.go .x2s{animation:x2Sub .5s ease 1.5s both}
+@keyframes x2Sub{from{opacity:0;letter-spacing:.6em}to{opacity:1}}
+#x2film .x2c{position:absolute;top:-60px;width:34px;height:34px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#fff2c4,#ffd166 40%,#c9862a);box-shadow:inset 0 0 0 3px rgba(255,236,170,.6),0 3px 6px rgba(0,0,0,.4);opacity:0}
+#x2film.go .x2c{animation:x2Fall var(--d,1.4s) cubic-bezier(.4,0,.8,.6) var(--w,0s) both}
+@keyframes x2Fall{0%{opacity:1;transform:translateY(0) rotateX(0) rotateZ(0)}90%{opacity:1}100%{opacity:0;transform:translateY(840px) rotateX(900deg) rotateZ(var(--r,90deg))}}
+#stage.x2on .bubble{z-index:61}
+html.lett #x2film .x2ray{display:none}
+@media (prefers-reduced-motion:reduce){#x2film.go .x2coin{animation:x2Fade 2.5s ease both}#x2film .x2c{display:none}}
+
+</style>
 <script id="studioJs">/* STUDIO: legger studio-lagene inn i #stage .bg og slår dem på utenfor lobbyen */
 (function () {
   function init() {
@@ -23096,5 +23143,49 @@ window.__kulLys = function (bg) {
   }
   if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', init); } else { init(); }
 })();
+</script>
+<script id="filmJs">
+/* FILM: «DOBBEL POENG»-cutscene – starter av seg selv når verten annonserer dobbel poeng (TV). Av med window.__utenX2 */
+(function () {
+  if (window.__x2Film) { return; } window.__x2Film = true;
+  var last = 0;
+  function play(sub) {
+    if (window.__utenX2) { return; }
+    var st = document.getElementById('stage'); if (!st || /mobil/.test(location.hash)) { return; }
+    var now = Date.now(); if (now - last < 9000) { return; } last = now;
+    var w = document.getElementById('x2film');
+    if (!w) { w = document.createElement('div'); w.id = 'x2film'; w.setAttribute('aria-hidden', 'true'); st.appendChild(w); }
+    var lett = document.documentElement.classList.contains('lett');
+    var html = '<i class="x2dim"></i><i class="x2ray"></i>';
+    var n = lett ? 10 : 26;
+    for (var i = 0; i < n; i++) {
+      html += '<i class="x2c" style="left:' + (Math.random() * 100).toFixed(1) + '%;--w:' + (0.55 + Math.random() * 1.1).toFixed(2) + 's;--d:' + (1.1 + Math.random() * 0.7).toFixed(2) + 's;--r:' + Math.round(Math.random() * 720 - 360) + 'deg;scale:' + (0.6 + Math.random() * 0.7).toFixed(2) + '"></i>';
+    }
+    html += '<i class="x2ring"></i><i class="x2ring b"></i><b class="x2coin">×2</b><div class="x2t">';
+    'DOBBEL POENG'.split('').forEach(function (c, k) { html += c === ' ' ? '<span>&nbsp;</span>' : '<span style="animation-delay:' + (0.75 + k * 0.045).toFixed(3) + 's">' + c + '</span>'; });
+    html += '</div><div class="x2s">' + (sub || 'Nå teller alt dobbelt') + '</div>';
+    w.innerHTML = html; w.classList.remove('go'); void w.offsetWidth; w.classList.add('go'); st.classList.add('x2on');
+    var S = window.__elg && window.__elg.SFX;
+    function sfx(nm, d) { setTimeout(function () { try { S && S.play(nm); } catch (e) {} }, d); }
+    sfx('whoosh', 0); sfx('boom', 720); sfx('coin', 900); sfx('coin', 1150); sfx('coin', 1400);
+    if (!window.__x2Hold) setTimeout(function () { w.classList.remove('go'); w.innerHTML = ''; st.classList.remove('x2on'); }, 2600);
+  }
+  window.__x2Play = play;
+  function hook() {
+    var b = document.getElementById('bubble');
+    if (b) {
+      new MutationObserver(function () {
+        var t = b.getAttribute('aria-label') || '';
+        if (/dobbel poeng/i.test(t)) { var r2 = /runde 2/i.test(t); setTimeout(function () { play(/siste kule/i.test(t) ? 'Siste kule' : r2 ? 'Runde 2' : 'Siste spørsmål'); }, r2 ? 900 : 0); }
+      }).observe(b, { attributes: true, attributeFilter: ['aria-label'] });
+    }
+    var q = document.getElementById('qQ');
+    if (q) {
+      new MutationObserver(function () { var bn = q.querySelector('.bn'); if (bn && bn.textContent === '×2') { play('Siste spørsmål'); } }).observe(q, { childList: true });
+    }
+  }
+  if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', hook); } else { hook(); }
+})();
+
 </script>
 
