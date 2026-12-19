@@ -22941,6 +22941,40 @@ html #stage .btn2:not(.ctrl .btn2){background-image:linear-gradient(180deg,rgba(
 html.lett #x2film .x2ray{display:none}
 @media (prefers-reduced-motion:reduce){#x2film.go .x2coin{animation:x2Fade 2.5s ease both}#x2film .x2c{display:none}}
 
+/* FILM: «NULL RIKTIGE» (høyballe) og «ALLE RIKTIG» (fyrverkeri) */
+#rkfilm{position:absolute;inset:0;z-index:60;pointer-events:none;overflow:hidden;visibility:hidden}
+#rkfilm.go{visibility:visible;animation:x2Fade 2.8s ease both}
+#rkfilm.none .rkdim{position:absolute;inset:0;background:linear-gradient(180deg,rgba(26,16,6,.72),rgba(60,40,18,.7) 60%,rgba(110,76,36,.85));-webkit-backdrop-filter:sepia(.8) blur(2px);backdrop-filter:sepia(.8) blur(2px)}
+#rkfilm.none .rksand{position:absolute;inset:0;background:radial-gradient(ellipse 80% 40% at 50% 100%,rgba(210,170,110,.45),transparent 70%)}
+#rkfilm .rktw{position:absolute;left:0;bottom:110px;width:190px;height:190px;opacity:0}
+#rkfilm.go .rktw{animation:rkRoll 2.6s cubic-bezier(.35,.1,.6,1) .1s both}
+#rkfilm .rktw svg{width:100%;height:100%;display:block;filter:drop-shadow(0 6px 4px rgba(40,25,10,.5))}
+#rkfilm.go .rktw svg{animation:rkSpin 2.6s linear .1s both}
+@keyframes rkRoll{0%{opacity:1;transform:translate(-200px,0)}15%{transform:translate(120px,-70px)}27%{transform:translate(330px,0)}40%{transform:translate(520px,-46px)}52%{transform:translate(700px,0)}64%{transform:translate(860px,-24px)}76%{transform:translate(1000px,0)}100%{opacity:1;transform:translate(1450px,0)}}
+@keyframes rkSpin{to{transform:rotate(1080deg)}}
+#rkfilm .rkdust{position:absolute;bottom:112px;width:80px;height:30px;border-radius:50%;background:radial-gradient(rgba(220,190,140,.75),transparent 70%);opacity:0}
+#rkfilm.go .rkdust{animation:rkDust .9s ease-out var(--w) both}
+@keyframes rkDust{0%{opacity:.9;transform:scale(.4)}100%{opacity:0;transform:scale(2.4) translateY(-14px)}}
+#rkfilm .rkt{position:absolute;left:0;right:0;top:38%;text-align:center;font:800 92px/1 var(--display);letter-spacing:.08em;color:#f3dcae;
+  text-shadow:0 4px 0 #7a5224,0 10px 18px rgba(40,20,0,.55);opacity:0}
+#rkfilm.go .rkt{animation:rkT 2.6s ease .35s both}
+@keyframes rkT{0%{opacity:0;letter-spacing:.4em;filter:blur(6px)}25%{opacity:1;letter-spacing:.08em;filter:none}85%{opacity:1}100%{opacity:0}}
+#rkfilm .rks{position:absolute;left:0;right:0;top:calc(38% + 104px);text-align:center;font:700 22px/1 var(--body);letter-spacing:.3em;text-transform:uppercase;color:rgba(250,230,190,.85);opacity:0}
+#rkfilm.go .rks{animation:x2Sub .5s ease 1s both}
+/* ALLE RIKTIG */
+#rkfilm.all .rkdim{position:absolute;inset:0;background:radial-gradient(ellipse 60% 55% at 50% 45%,rgba(20,50,34,.55),rgba(4,10,8,.86) 75%)}
+#rkfilm .rkstamp{position:absolute;left:0;right:0;margin:0 auto;top:40%;width:max-content;white-space:nowrap;padding:20px 44px;text-align:center;font:800 88px/1 var(--display);color:#eaffe8;letter-spacing:.03em;
+  border:8px solid #7cffb0;border-radius:22px;background:linear-gradient(180deg,rgba(60,200,120,.35),rgba(20,90,50,.45));
+  text-shadow:0 4px 0 #1d6a3c,0 0 30px rgba(124,255,176,.8);box-shadow:inset 0 0 0 3px rgba(255,255,255,.35),0 0 0 4px rgba(10,40,20,.6),0 0 80px rgba(124,255,176,.55);opacity:0}
+#rkfilm.go .rkstamp{animation:rkStamp 2.6s cubic-bezier(.3,1.6,.5,1) .15s both}
+@keyframes rkStamp{0%{opacity:0;transform:scale(2.6) rotate(-14deg)}14%{opacity:1;transform:scale(.94) rotate(-6deg)}22%{transform:scale(1) rotate(-6deg)}85%{opacity:1;transform:scale(1) rotate(-6deg)}100%{opacity:0;transform:scale(1.1) rotate(-6deg)}}
+#rkfilm .rkfw{position:absolute;width:6px;height:6px}
+#rkfilm .rkfw i{position:absolute;left:0;top:0;width:6px;height:6px;border-radius:50%;background:var(--c);box-shadow:0 0 10px var(--c);opacity:0}
+#rkfilm.go .rkfw i{animation:rkSpark 1.1s cubic-bezier(.1,.7,.3,1) var(--w) both}
+@keyframes rkSpark{0%{opacity:1;transform:rotate(var(--a)) translateX(0)}70%{opacity:1}100%{opacity:0;transform:rotate(var(--a)) translateX(var(--r)) translateY(30px)}}
+html.lett #rkfilm .rkdust,html.lett #rkfilm .rkfw:nth-child(n+4){display:none}
+
+
 </style>
 <script id="studioJs">/* STUDIO: legger studio-lagene inn i #stage .bg og slår dem på utenfor lobbyen */
 (function () {
@@ -23186,6 +23220,47 @@ window.__kulLys = function (bg) {
   }
   if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', hook); } else { hook(); }
 })();
+
+/* FILM: «NULL RIKTIGE» (høyballe ruller over scenen) og «ALLE RIKTIG» (stempel + fyrverkeri) i Sabotasjequiz. Av med window.__utenRiktig */
+(function () {
+  if (window.__rkFilm) { return; } window.__rkFilm = true;
+  var last = 0;
+  function weed() { var p = '', cx = 75, cy = 75; for (var i = 0; i < 34; i++) { var a = Math.random() * 6.28, r = 20 + Math.random() * 48, b = a + 1 + Math.random() * 2.5, r2 = 20 + Math.random() * 48;
+      p += 'M' + (cx + Math.cos(a) * r).toFixed(1) + ' ' + (cy + Math.sin(a) * r).toFixed(1) + ' Q' + (cx + (Math.random() - .5) * 90).toFixed(1) + ' ' + (cy + (Math.random() - .5) * 90).toFixed(1) + ' ' + (cx + Math.cos(b) * r2).toFixed(1) + ' ' + (cy + Math.sin(b) * r2).toFixed(1) + ' '; }
+    return '<svg viewBox="0 0 150 150"><path d="' + p + '" fill="none" stroke="#8a6234" stroke-width="2.4" stroke-linecap="round"/><path d="' + p.split(' Q').slice(0, 14).join(' Q').replace(/M[^Q]*$/, '') + '" fill="none" stroke="#c49a5c" stroke-width="1.3" stroke-linecap="round"/></svg>'; }
+  function play(kind) {
+    if (window.__utenRiktig) { return; }
+    var st = document.getElementById('stage'); if (!st || /mobil/.test(location.hash)) { return; }
+    var now = Date.now(); if (now - last < 6000) { return; } last = now;
+    var w = document.getElementById('rkfilm'); if (!w) { w = document.createElement('div'); w.id = 'rkfilm'; w.setAttribute('aria-hidden', 'true'); st.appendChild(w); }
+    var S = window.__elg && window.__elg.SFX; function sfx(nm, d) { setTimeout(function () { try { S && S.play(nm); } catch (e) {} }, d); }
+    var html = '<i class="rkdim"></i>';
+    if (kind === 'none') {
+      html += '<i class="rksand"></i><div class="rktw">' + weed() + '</div>';
+      [.2, .55, .85, 1.15, 1.45].forEach(function (t, k) { html += '<i class="rkdust" style="left:' + (60 + k * 180) + 'px;--w:' + t + 's"></i>'; });
+      html += '<div class="rkt">NULL RIKTIGE</div><div class="rks">Ikke én eneste</div>';
+      sfx('paskwind', 0); sfx('tick', 900); sfx('tick', 1250); sfx('tick', 1600);
+    } else {
+      html += '<div class="rkstamp">ALLE RIKTIG!</div>';
+      var cols = ['#7cffb0', '#ffd166', '#7cc8ff', '#ff8fa3', '#c9a7ff'];
+      for (var f = 0; f < 7; f++) { var x = 120 + Math.random() * 1040, y = 80 + Math.random() * 260, d = (0.3 + f * 0.22).toFixed(2), c = cols[f % cols.length];
+        html += '<div class="rkfw" style="left:' + x.toFixed(0) + 'px;top:' + y.toFixed(0) + 'px">';
+        for (var k = 0; k < 16; k++) { html += '<i style="--c:' + c + ';--a:' + (k * 22.5) + 'deg;--r:' + (70 + Math.random() * 50).toFixed(0) + 'px;--w:' + d + 's"></i>'; }
+        html += '</div>'; sfx('pop', 300 + f * 220); }
+      sfx('stamp', 150); sfx('fanfare', 350);
+    }
+    w.className = kind; w.innerHTML = html; void w.offsetWidth; w.classList.add('go');
+    if (!window.__x2Hold) { setTimeout(function () { w.className = ''; w.innerHTML = ''; }, 2900); }
+  }
+  window.__rkPlay = play;
+  function hook() {
+    var b = document.getElementById('bubble'); if (!b) { return; }
+    new MutationObserver(function () { var t = b.getAttribute('aria-label') || '';
+      if (/^(Alle hadde rett|Alle svarte riktig)/.test(t)) { play('all'); } else if (/^(Ingen hadde rett|Null riktige)/.test(t)) { play('none'); } }).observe(b, { attributes: true, attributeFilter: ['aria-label'] });
+  }
+  if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', hook); } else { hook(); }
+})();
+
 
 </script>
 
