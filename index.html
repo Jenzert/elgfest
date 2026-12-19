@@ -23275,7 +23275,7 @@ window.__kulLys = function (bg) {
   function weed() { var p = '', cx = 75, cy = 75; for (var i = 0; i < 34; i++) { var a = Math.random() * 6.28, r = 20 + Math.random() * 48, b = a + 1 + Math.random() * 2.5, r2 = 20 + Math.random() * 48;
       p += 'M' + (cx + Math.cos(a) * r).toFixed(1) + ' ' + (cy + Math.sin(a) * r).toFixed(1) + ' Q' + (cx + (Math.random() - .5) * 90).toFixed(1) + ' ' + (cy + (Math.random() - .5) * 90).toFixed(1) + ' ' + (cx + Math.cos(b) * r2).toFixed(1) + ' ' + (cy + Math.sin(b) * r2).toFixed(1) + ' '; }
     return '<svg viewBox="0 0 150 150"><path d="' + p + '" fill="none" stroke="#8a6234" stroke-width="2.4" stroke-linecap="round"/><path d="' + p.split(' Q').slice(0, 14).join(' Q').replace(/M[^Q]*$/, '') + '" fill="none" stroke="#c49a5c" stroke-width="1.3" stroke-linecap="round"/></svg>'; }
-  function play(kind) {
+  function play(kind, title, sub) {
     if (window.__utenRiktig) { return; }
     var st = document.getElementById('stage'); if (!st || /mobil/.test(location.hash)) { return; }
     var now = Date.now(); if (now - last < 6000) { return; } last = now;
@@ -23285,10 +23285,10 @@ window.__kulLys = function (bg) {
     if (kind === 'none') {
       html += '<i class="rksand"></i><div class="rktw">' + weed() + '</div>';
       [.2, .55, .85, 1.15, 1.45].forEach(function (t, k) { html += '<i class="rkdust" style="left:' + (60 + k * 180) + 'px;--w:' + t + 's"></i>'; });
-      html += '<div class="rkt">NULL RIKTIGE</div><div class="rks">Ikke én eneste</div>';
+      html += '<div class="rkt">' + (title || 'NULL RIKTIGE') + '</div><div class="rks">' + (sub || 'Ikke én eneste') + '</div>';
       sfx('paskwind', 0); sfx('tick', 900); sfx('tick', 1250); sfx('tick', 1600);
     } else {
-      html += '<div class="rkstamp">ALLE RIKTIG!</div>';
+      html += '<div class="rkstamp">' + (title || 'ALLE RIKTIG!') + '</div>';
       var cols = ['#7cffb0', '#ffd166', '#7cc8ff', '#ff8fa3', '#c9a7ff'];
       for (var f = 0; f < 7; f++) { var x = 120 + Math.random() * 1040, y = 80 + Math.random() * 260, d = (0.3 + f * 0.22).toFixed(2), c = cols[f % cols.length];
         html += '<div class="rkfw" style="left:' + x.toFixed(0) + 'px;top:' + y.toFixed(0) + 'px">';
@@ -23299,11 +23299,20 @@ window.__kulLys = function (bg) {
     w.className = kind; w.innerHTML = html; void w.offsetWidth; w.classList.add('go');
     if (!window.__x2Hold) { setTimeout(function () { w.className = ''; w.innerHTML = ''; }, 2900); }
   }
+  var RULES = [
+    [/^(Alle hadde rett|Alle svarte riktig)/, 'all'],
+    [/^Alle fikk den!/, 'all', 'ALLE FIKK DEN!'],
+    [/^(Ingen hadde rett|Null riktige)/, 'none'],
+    [/^Ingen gjettet riktig\. Kjenner dere|^Alle tok feil\. Dere må/, 'none', 'NULL RIKTIGE', 'Kjenner dere hverandre?'],
+    [/^Ingen gjettet riktig\. Dere kjenner ikke/, 'none', 'NULL RIKTIGE', 'Ingen leste flokken'],
+    [/^Ingen fikk den\. Historie/, 'none', 'NULL RIKTIGE', 'Historie er vanskelig'],
+    [/^(Ingen bud\?|Ingen ville ha den)/, 'none', 'INGEN BUD', 'Kunstneren beholder den']
+  ];
   window.__rkPlay = play;
   function hook() {
     var b = document.getElementById('bubble'); if (!b) { return; }
     new MutationObserver(function () { var t = b.getAttribute('aria-label') || '';
-      if (/^(Alle hadde rett|Alle svarte riktig)/.test(t)) { play('all'); } else if (/^(Ingen hadde rett|Null riktige)/.test(t)) { play('none'); } }).observe(b, { attributes: true, attributeFilter: ['aria-label'] });
+      for (var i = 0; i < RULES.length; i++) { if (RULES[i][0].test(t)) { play(RULES[i][1], RULES[i][2], RULES[i][3]); break; } } }).observe(b, { attributes: true, attributeFilter: ['aria-label'] });
   }
   if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', hook); } else { hook(); }
 })();
