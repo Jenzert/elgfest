@@ -23044,6 +23044,48 @@ html.lett #lufilm .lubub:nth-child(n+8){display:none}
 #alfilm.go .als{animation:x2Sub .5s ease 1.2s both}
 html.lett #alfilm .alsn:nth-child(n+12){display:none}
 
+/* FILM: «ELGMYNT» – myntkast ved likt i Slagord (film_patch.py). Bruker x2Fade/x2Slam/x2Sub/x2Ring fra x2.css */
+#mtfilm{position:absolute;inset:0;z-index:60;pointer-events:none;overflow:hidden;opacity:0;visibility:hidden;perspective:1100px}
+#mtfilm.go{visibility:visible;animation:mtFade 3s ease both}
+@keyframes mtFade{0%{opacity:0}7%{opacity:1}85%{opacity:1}100%{opacity:0}}
+#mtfilm .mtdim{position:absolute;inset:0;background:radial-gradient(ellipse 55% 60% at 50% 55%,rgba(30,22,10,.35),rgba(6,5,14,.84) 72%)}
+#mtfilm .mtspot{position:absolute;left:50%;top:-10%;width:520px;height:120%;margin-left:-260px;
+  background:linear-gradient(180deg,rgba(255,236,190,.28),rgba(255,236,190,.06) 70%,transparent);clip-path:polygon(40% 0,60% 0,100% 100%,0 100%);filter:blur(6px)}
+#mtfilm .mtfloor{position:absolute;left:50%;top:66%;width:520px;height:90px;margin-left:-260px;border-radius:50%;background:radial-gradient(ellipse,rgba(255,230,170,.22),transparent 70%)}
+#mtfilm .mtsh{position:absolute;left:50%;top:69%;width:170px;height:30px;margin:-15px 0 0 -85px;border-radius:50%;background:radial-gradient(ellipse,rgba(0,0,0,.7),transparent 70%)}
+#mtfilm.go .mtsh{animation:mtShadow 1.7s cubic-bezier(.3,0,.7,1) .2s both}
+@keyframes mtShadow{0%{transform:scale(1);opacity:.9}50%{transform:scale(.35);opacity:.25}100%{transform:scale(1);opacity:.9}}
+#mtfilm .mtpath{position:absolute;left:50%;top:54%;width:0;height:0}
+#mtfilm.go .mtpath{animation:mtUp 1.7s cubic-bezier(.3,0,.7,1) .2s both}
+@keyframes mtUp{0%{transform:translateY(0)}50%{transform:translateY(-270px)}100%{transform:translateY(0)}}
+#mtfilm .mtcoin{position:absolute;left:-100px;top:-100px;width:200px;height:200px;transform-style:preserve-3d}
+#mtfilm.go .mtcoin{animation:mtSpin 1.7s linear .2s both,mtWob .9s cubic-bezier(.2,.8,.3,1) 1.9s forwards}
+@keyframes mtSpin{0%{transform:rotateX(70deg)}100%{transform:rotateX(2160deg)}}
+@keyframes mtWob{0%{transform:rotateX(0) rotateY(0)}25%{transform:rotateX(18deg) rotateY(-10deg)}50%{transform:rotateX(-9deg) rotateY(6deg)}75%{transform:rotateX(4deg)}100%{transform:none}}
+#mtfilm .mtf{position:absolute;inset:0;border-radius:50%;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:grid;place-items:center;
+  font:800 104px/1 var(--display);color:#5a3606;text-shadow:0 3px 0 rgba(255,242,200,.85),0 -2px 0 rgba(90,50,0,.6);
+  background:radial-gradient(circle at 34% 28%,#fff4c8 0,#ffd166 28%,#eaa63a 60%,#a8661a 100%);
+  box-shadow:inset 0 0 0 9px rgba(255,236,170,.55),inset 0 0 0 13px rgba(120,70,10,.35),inset 0 -14px 24px rgba(110,55,0,.4),0 0 0 5px #b07a26,0 0 70px rgba(255,190,80,.55)}
+#mtfilm .mtf small{position:absolute;bottom:30px;font:800 13px/1 var(--body);letter-spacing:.28em;color:#6a420c;text-shadow:0 1px 0 rgba(255,240,200,.7)}
+#mtfilm .mtf.b{transform:rotateX(180deg);background:radial-gradient(circle at 34% 72%,#f4f0e6 0,#d6d9e0 30%,#9aa1ad 65%,#5d6370 100%);color:#3a3f4a;
+  box-shadow:inset 0 0 0 9px rgba(255,255,255,.4),inset 0 0 0 13px rgba(40,45,60,.3),0 0 0 5px #6b7180}
+#mtfilm .mtf.b small{color:#3a3f4a}
+#mtfilm .mtring{position:absolute;left:50%;top:54%;width:210px;height:210px;margin:-105px 0 0 -105px;border-radius:50%;border:5px solid rgba(255,226,150,.9);box-shadow:0 0 40px rgba(255,200,90,.8);opacity:0}
+#mtfilm.go .mtring{animation:x2Ring .8s ease-out 1.9s both}
+#mtfilm .mtarr{position:absolute;top:47%;font:800 90px/1 var(--display);color:#ffe3a0;text-shadow:0 0 30px rgba(255,190,80,.9),0 4px 0 #8a5a14;opacity:0}
+#mtfilm .mtarr.L{left:27%}#mtfilm .mtarr.R{right:27%}
+#mtfilm.go .mtarr{animation:mtArr .9s ease-in-out 2.1s both}
+@keyframes mtArr{0%{opacity:0;transform:translateX(0)}40%{opacity:1}100%{opacity:1;transform:translateX(var(--dx,-40px))}}
+#mtfilm .mtt{position:absolute;left:0;right:0;top:75%;text-align:center;font:800 70px/1 var(--display);letter-spacing:.08em;color:#ffe3a0;
+  text-shadow:0 4px 0 #8a5a14,0 8px 0 rgba(0,0,0,.35),0 0 40px rgba(255,190,80,.8)}
+#mtfilm .mtt span{display:inline-block;opacity:0}
+#mtfilm.go .mtt span{animation:x2Slam .42s cubic-bezier(.3,1.6,.5,1) both}
+#mtfilm .mts{position:absolute;left:0;right:0;top:calc(75% + 80px);text-align:center;font:800 22px/1 var(--body);letter-spacing:.3em;text-transform:uppercase;color:rgba(255,240,210,.88);opacity:0}
+#mtfilm.go .mts{animation:x2Sub .5s ease 2s both}
+#stage.mton .bubble{z-index:61}
+html.lett #mtfilm .mtspot{display:none}
+@media (prefers-reduced-motion:reduce){#mtfilm.go .mtcoin,#mtfilm.go .mtpath{animation:none}}
+
 
 </style>
 <script id="studioJs">/* STUDIO: legger studio-lagene inn i #stage .bg og slår dem på utenfor lobbyen */
@@ -23329,7 +23371,13 @@ window.__kulLys = function (bg) {
     [/^Ingen gjettet riktig\. Kjenner dere|^Alle tok feil\. Dere må/, 'none', 'NULL RIKTIGE', 'Kjenner dere hverandre?'],
     [/^Ingen gjettet riktig\. Dere kjenner ikke/, 'none', 'NULL RIKTIGE', 'Ingen leste flokken'],
     [/^Ingen fikk den\. Historie/, 'none', 'NULL RIKTIGE', 'Historie er vanskelig'],
-    [/^(Ingen bud\?|Ingen ville ha den)/, 'none', 'INGEN BUD', 'Kunstneren beholder den']
+    [/^(Ingen bud\?|Ingen ville ha den)/, 'none', 'INGEN BUD', 'Kunstneren beholder den'],
+    [/^Ingen traff\. Var dere/, 'none', 'NULL TREFF', 'Var dere i det hele tatt våkne?'],
+    [/^Ingen gjettet\. Elgen er skuffa/, 'none', 'INGEN GJETTET', 'Elgen er skuffa'],
+    [/^Ingen av dere svarte\./, 'none', 'KRIK … KRIK', 'Ingen av dere svarte'],
+    [/^Ingen skrev noe\./, 'none', 'BLANKT ARK', 'Dere er et mysterium'],
+    [/^Ingen tegnet noe\./, 'none', 'TOMT LERRET', 'Skuffende publikum'],
+    [/^Ingen stemte\./, 'none', 'INGEN STEMMER', 'Like ille som stafettene']
   ];
   window.__rkPlay = play;
   function hook() {
@@ -23426,6 +23474,36 @@ window.__kulLys = function (bg) {
     var b = document.getElementById('bubble'); if (!b) { return; }
     new MutationObserver(function () { var t = b.getAttribute('aria-label') || '', m;
       if ((m = /^(.+?) sto helt alene\. Modig\./.exec(t))) { play(m[1], 'Modig'); } else if ((m = /^(.+?) er en ensom elg i kveld\./.exec(t))) { play(m[1], 'En ensom elg i kveld'); } }).observe(b, { attributes: true, attributeFilter: ['aria-label'] });
+  }
+  if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', hook); } else { hook(); }
+})();
+
+/* FILM: «ELGMYNT» – myntkast når Slagord-duellen står likt. Av med window.__utenMynt */
+(function () {
+  if (window.__mtFilm) { return; } window.__mtFilm = true;
+  var last = 0;
+  function play(side) {
+    if (window.__utenMynt) { return; }
+    var st = document.getElementById('stage'); if (!st || /mobil/.test(location.hash)) { return; }
+    var now = Date.now(); if (now - last < 6000) { return; } last = now;
+    if (side !== 'L' && side !== 'R') { var wn = st.querySelector('#s-shirt .shirt.win'); side = wn && wn.classList.contains('R') ? 'R' : 'L'; }
+    var w = document.getElementById('mtfilm'); if (!w) { w = document.createElement('div'); w.id = 'mtfilm'; w.setAttribute('aria-hidden', 'true'); st.appendChild(w); }
+    var t = 'ELGMYNT', ts = '';
+    for (var i = 0; i < t.length; i++) { ts += '<span style="animation-delay:' + (0.1 + i * 0.06).toFixed(2) + 's">' + t[i] + '</span>'; }
+    w.innerHTML = '<i class="mtdim"></i><i class="mtspot"></i><i class="mtfloor"></i><i class="mtsh"></i>' +
+      '<div class="mtpath"><div class="mtcoin"><div class="mtf a">E<small>ELGFEST</small></div><div class="mtf b">★<small>LIKT</small></div></div></div>' +
+      '<i class="mtring"></i><b class="mtarr ' + side + '" style="--dx:' + (side === 'L' ? '-40px' : '40px') + '">' + (side === 'L' ? '◀' : '▶') + '</b>' +
+      '<div class="mtt">' + ts + '</div><div class="mts">' + (side === 'L' ? 'Venstre t-skjorte vinner' : 'Høyre t-skjorte vinner') + '</div>';
+    w.classList.remove('go'); void w.offsetWidth; w.classList.add('go'); st.classList.add('mton');
+    var S = window.__elg && window.__elg.SFX; function sfx(nm, d) { setTimeout(function () { try { S && S.play(nm); } catch (e) {} }, d); }
+    sfx('whoosh', 150); sfx('tick', 1050); sfx('clunk', 1880); sfx('coin', 2050);
+    if (!window.__x2Hold) { setTimeout(function () { w.classList.remove('go'); w.innerHTML = ''; st.classList.remove('mton'); }, 3100); }
+  }
+  window.__mtPlay = play;
+  function hook() {
+    var b = document.getElementById('bubble'); if (!b) { return; }
+    new MutationObserver(function () { var t = b.getAttribute('aria-label') || '';
+      if (/^Helt likt\. Jeg kaster mynt/.test(t)) { play(); } }).observe(b, { attributes: true, attributeFilter: ['aria-label'] });
   }
   if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', hook); } else { hook(); }
 })();
