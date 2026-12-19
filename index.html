@@ -23227,6 +23227,72 @@ html.lett #mtfilm .mtspot{display:none}
 #stage.smon .bubble{z-index:61}
 @media (prefers-reduced-motion:reduce){#smfilm.go .smc{animation:none}}
 
+/* FILM: «HELT DELT!» – skjermen sprekker i A og B når Elgdilemma står likt (film_patch.py) */
+#dlfilm{position:absolute;inset:0;z-index:60;pointer-events:none;overflow:hidden;opacity:0;visibility:hidden}
+#dlfilm.go{visibility:visible;animation:dlFade 2.9s ease both}
+@keyframes dlFade{0%{opacity:0}6%{opacity:1}86%{opacity:1}100%{opacity:0}}
+#dlfilm .dlh{position:absolute;top:0;bottom:0;width:50%;overflow:hidden;display:flex;align-items:center;box-shadow:inset 0 0 120px rgba(0,0,0,.25)}
+#dlfilm .dlh.a{left:0;background:linear-gradient(90deg,#ffa676,#f07a44);clip-path:polygon(0 0,100% 0,96% 14%,100% 27%,95% 41%,100% 55%,96% 70%,100% 84%,97% 100%,0 100%);justify-content:flex-start;padding-left:70px}
+#dlfilm .dlh.b{right:0;background:linear-gradient(270deg,#86ceff,#4a98e6);clip-path:polygon(0 0,100% 0,100% 100%,0 100%,3% 84%,0 70%,4% 55%,0 41%,5% 27%,0 14%,4% 0);justify-content:flex-end;padding-right:70px}
+#dlfilm .dldim{position:absolute;inset:0;background:radial-gradient(ellipse 20% 60% at 50% 50%,#2a1f45,#0b0818)}
+#dlfilm .dlh span{font:800 300px/1 var(--display);color:rgba(26,20,48,.22)}
+#dlfilm.go .dlh.a{animation:dlA 2.9s cubic-bezier(.2,.9,.3,1) both}
+#dlfilm.go .dlh.b{animation:dlB 2.9s cubic-bezier(.2,.9,.3,1) both}
+@keyframes dlA{0%{transform:translateX(-100%)}14%{transform:translateX(0)}30%{transform:translateX(0)}40%{transform:translateX(-36px) rotate(-1deg)}100%{transform:translateX(-46px) rotate(-1deg)}}
+@keyframes dlB{0%{transform:translateX(100%)}14%{transform:translateX(0)}30%{transform:translateX(0)}40%{transform:translateX(36px) rotate(1deg)}100%{transform:translateX(46px) rotate(1deg)}}
+#dlfilm .dlcrack{position:absolute;left:50%;top:0;bottom:0;width:90px;margin-left:-45px;
+  background:radial-gradient(ellipse 30% 50% at 50% 50%,rgba(255,250,230,.95),rgba(255,220,150,.4) 40%,transparent 70%);filter:blur(2px);opacity:0}
+#dlfilm.go .dlcrack{animation:dlCrack 2.9s ease both}
+@keyframes dlCrack{0%,30%{opacity:0;transform:scaleX(.2)}38%{opacity:1;transform:scaleX(1.4)}100%{opacity:.75;transform:scaleX(1)}}
+#dlfilm .dlbit{position:absolute;left:50%;top:50%;width:10px;height:10px;background:#fff4d6;clip-path:polygon(50% 0,100% 60%,30% 100%,0 40%);opacity:0}
+#dlfilm.go .dlbit{animation:dlBit .9s ease-out .88s}
+@keyframes dlBit{0%{opacity:1;transform:translate(0,var(--y0))}100%{opacity:0;transform:translate(var(--x),var(--y)) rotate(400deg)}}
+#dlfilm .dlt{position:absolute;left:0;right:0;top:300px;text-align:center;font:800 96px/1 var(--display);letter-spacing:.04em;color:#fff;
+  text-shadow:0 5px 0 #1a1430,0 10px 0 rgba(0,0,0,.35),0 0 40px rgba(255,255,255,.55);opacity:0}
+#dlfilm.go .dlt{animation:dlSlam .5s cubic-bezier(.3,1.6,.5,1) 1s both}
+@keyframes dlSlam{0%{opacity:0;transform:scale(2.4)}100%{opacity:1;transform:none}}
+#dlfilm .dls{position:absolute;left:0;right:0;top:420px;text-align:center;opacity:0}
+#dlfilm .dls span{display:inline-block;padding:10px 26px;border-radius:14px;background:rgba(26,20,48,.85);font:800 26px/1 var(--body);letter-spacing:.24em;color:#fff}
+#dlfilm .dls i{font-style:normal;color:#FF9F6B}#dlfilm .dls em{font-style:normal;color:#7CC8FF}
+#dlfilm.go .dls{animation:x2Sub .5s ease 1.4s forwards}
+#stage.dlon .bubble{z-index:61}
+@media (prefers-reduced-motion:reduce){#dlfilm.go .dlh{animation:none}}
+
+/* FILM: «I MÅL!» – stafettpinnen bryter målbåndet når Tegnestafetten kom hel fram (film_patch.py) */
+#mlfilm{position:absolute;inset:0;z-index:60;pointer-events:none;overflow:hidden;opacity:0;visibility:hidden}
+#mlfilm.go{visibility:visible;animation:mlFade 2.9s ease both}
+@keyframes mlFade{0%{opacity:0}6%{opacity:1}86%{opacity:1}100%{opacity:0}}
+#mlfilm .mldim{position:absolute;inset:0;background:radial-gradient(ellipse 60% 55% at 50% 50%,rgba(14,30,22,.74),rgba(6,10,14,.9) 72%)}
+#mlfilm .mlpost{position:absolute;top:120px;width:22px;height:420px;border-radius:6px;background:linear-gradient(90deg,#9aa0aa,#f2f5f9 40%,#7b818c);box-shadow:0 18px 30px rgba(0,0,0,.5)}
+#mlfilm .mlpost.l{left:250px}#mlfilm .mlpost.r{right:250px}
+#mlfilm .mlflag{position:absolute;left:250px;right:250px;top:110px;height:64px;border-radius:6px;
+  background:repeating-conic-gradient(#111 0 25%,#f4f4f4 0 50%) 0 0/32px 32px;box-shadow:0 10px 20px rgba(0,0,0,.5);display:grid;place-items:center}
+#mlfilm .mlflag b{padding:4px 22px;border-radius:8px;background:#111;color:#fff;font:800 30px/1 var(--display);letter-spacing:.2em}
+#mlfilm .mltape{position:absolute;top:356px;height:16px;width:396px;background:linear-gradient(180deg,#ff6b5a,#c8261a);box-shadow:0 4px 8px rgba(0,0,0,.4)}
+#mlfilm .mltape.l{left:272px;transform-origin:0 50%}#mlfilm .mltape.r{right:272px;transform-origin:100% 50%}
+#mlfilm.go .mltape.l{animation:mlTL 1.4s cubic-bezier(.2,.8,.3,1) .62s both}
+#mlfilm.go .mltape.r{animation:mlTR 1.4s cubic-bezier(.2,.8,.3,1) .62s both}
+@keyframes mlTL{0%{transform:none}25%{transform:rotate(-14deg) scaleX(.9)}60%{transform:rotate(72deg) scaleX(.55)}100%{transform:rotate(84deg) scaleX(.5)}}
+@keyframes mlTR{0%{transform:none}25%{transform:rotate(14deg) scaleX(.9)}60%{transform:rotate(-72deg) scaleX(.55)}100%{transform:rotate(-84deg) scaleX(.5)}}
+#mlfilm .mlbaton{position:absolute;left:50%;top:342px;width:150px;height:44px;margin-left:-75px;border-radius:22px;
+  background:linear-gradient(180deg,#fff4b0,#ffd166 30%,#e09a1c 70%,#8a5a0c);box-shadow:inset 0 0 0 3px rgba(255,255,255,.35),0 0 40px rgba(255,200,80,.7),0 14px 20px rgba(0,0,0,.45)}
+#mlfilm.go .mlbaton{animation:mlBat 1.3s cubic-bezier(.5,0,.6,1) both}
+@keyframes mlBat{0%{transform:translateX(-900px) rotate(-8deg)}48%{transform:translateX(0) rotate(0)}100%{transform:translateX(1100px) rotate(12deg)}}
+#mlfilm .mlstreak{position:absolute;left:0;top:358px;width:100%;height:12px;background:linear-gradient(90deg,transparent,rgba(255,220,140,.8) 50%,transparent);opacity:0}
+#mlfilm.go .mlstreak{animation:mlStreak .7s ease-out .5s}
+@keyframes mlStreak{0%{opacity:1;transform:scaleY(1)}100%{opacity:0;transform:scaleY(.1)}}
+#mlfilm .mlcf{position:absolute;top:340px;left:50%;width:10px;height:16px;background:var(--c);opacity:0}
+#mlfilm.go .mlcf{animation:mlCf 1.5s cubic-bezier(.2,.7,.4,1) .66s}
+@keyframes mlCf{0%{opacity:1;transform:translate(0,0) rotate(0)}100%{opacity:0;transform:translate(var(--x),var(--y)) rotate(720deg)}}
+#mlfilm .mlt{position:absolute;left:0;right:0;top:450px;text-align:center;font:800 104px/1 var(--display);letter-spacing:.05em;color:#b8ffcf;
+  text-shadow:0 5px 0 #1d6b3c,0 10px 0 rgba(0,0,0,.35),0 0 46px rgba(120,255,170,.6);opacity:0}
+#mlfilm.go .mlt{animation:mlSlam .5s cubic-bezier(.3,1.6,.5,1) .8s both}
+@keyframes mlSlam{0%{opacity:0;transform:scale(2.4)}100%{opacity:1;transform:none}}
+#mlfilm .mls{position:absolute;left:0;right:0;top:572px;text-align:center;font:800 24px/1 var(--body);letter-spacing:.28em;text-transform:uppercase;color:rgba(235,255,240,.92);opacity:0}
+#mlfilm.go .mls{animation:x2Sub .5s ease 1.25s forwards}
+#stage.mlon .bubble{z-index:61}
+@media (prefers-reduced-motion:reduce){#mlfilm.go .mlbaton,#mlfilm .mlcf{animation:none}}
+
 
 </style>
 <script id="studioJs">/* STUDIO: legger studio-lagene inn i #stage .bg og slår dem på utenfor lobbyen */
@@ -23477,14 +23543,14 @@ window.__kulLys = function (bg) {
 /* FILM: «NULL RIKTIGE» (høyballe ruller over scenen) og «ALLE RIKTIG» (stempel + fyrverkeri) i Sabotasjequiz. Av med window.__utenRiktig */
 (function () {
   if (window.__rkFilm) { return; } window.__rkFilm = true;
-  var last = 0;
+  var last = 0, __fSeq = 0;
   function weed() { var p = '', cx = 75, cy = 75; for (var i = 0; i < 34; i++) { var a = Math.random() * 6.28, r = 20 + Math.random() * 48, b = a + 1 + Math.random() * 2.5, r2 = 20 + Math.random() * 48;
       p += 'M' + (cx + Math.cos(a) * r).toFixed(1) + ' ' + (cy + Math.sin(a) * r).toFixed(1) + ' Q' + (cx + (Math.random() - .5) * 90).toFixed(1) + ' ' + (cy + (Math.random() - .5) * 90).toFixed(1) + ' ' + (cx + Math.cos(b) * r2).toFixed(1) + ' ' + (cy + Math.sin(b) * r2).toFixed(1) + ' '; }
     return '<svg viewBox="0 0 150 150"><path d="' + p + '" fill="none" stroke="#8a6234" stroke-width="2.4" stroke-linecap="round"/><path d="' + p.split(' Q').slice(0, 14).join(' Q').replace(/M[^Q]*$/, '') + '" fill="none" stroke="#c49a5c" stroke-width="1.3" stroke-linecap="round"/></svg>'; }
   function play(kind, title, sub) {
     if (window.__utenRiktig) { return; }
     var st = document.getElementById('stage'); if (!st || /mobil/.test(location.hash)) { return; }
-    var now = Date.now(); if (now - last < 6000) { return; } last = now;
+    var now = Date.now(); if (now - last < 6000) { return; } last = now; var my = ++__fSeq;
     var w = document.getElementById('rkfilm'); if (!w) { w = document.createElement('div'); w.id = 'rkfilm'; w.setAttribute('aria-hidden', 'true'); st.appendChild(w); }
     var S = window.__elg && window.__elg.SFX; function sfx(nm, d) { setTimeout(function () { try { S && S.play(nm); } catch (e) {} }, d); }
     var html = '<i class="rkdim"></i>';
@@ -23503,7 +23569,7 @@ window.__kulLys = function (bg) {
       sfx('stamp', 150); sfx('fanfare', 350);
     }
     w.className = kind; w.innerHTML = html; void w.offsetWidth; w.classList.add('go');
-    if (!window.__x2Hold) { setTimeout(function () { w.className = ''; w.innerHTML = ''; }, 2900); }
+    if (!window.__x2Hold) { setTimeout(function () { if (my !== __fSeq) { return; } w.className = ''; w.innerHTML = ''; }, 2900); }
   }
   var RULES = [
     [/^(Alle hadde rett|Alle svarte riktig)/, 'all'],
@@ -23520,7 +23586,10 @@ window.__kulLys = function (bg) {
     [/^Ingen tegnet noe\./, 'none', 'TOMT LERRET', 'Skuffende publikum'],
     [/^Ingen stemte\./, 'none', 'INGEN STEMMER', 'Like ille som stafettene'],
     [/^(Ingen gikk i fella|Alle holdt fingrene i fatet)/, 'all', 'INGEN GIKK I FELLA', 'Kongla er skuffet'],
-    [/^Alle visste det var .+?\. Du er en åpen bok|^.+?, du er lett å lese\./, 'all', 'ÅPEN BOK', 'Alle visste hvem det var']
+    [/^Alle visste det var .+?\. Du er en åpen bok|^.+?, du er lett å lese\./, 'all', 'ÅPEN BOK', 'Alle visste hvem det var'],
+    [/^Ingen skjønte det\. Kunst er vanskelig/, 'none', 'INGEN SKJØNTE DET', 'Kunst er vanskelig'],
+    [/^Alle skjønte det! /, 'all', 'ALLE SKJØNTE DET!'],
+    [/^.+? leverte et (tomt|blankt) ark\.|^Tomt ark fra .+?\. Det er visst|^.+? tegnet luft\. Den var fin/, 'none', 'BLANKT ARK', 'Moderne kunst']
   ];
   window.__rkPlay = play;
   function hook() {
@@ -23534,12 +23603,12 @@ window.__kulLys = function (bg) {
 /* FILM: «BLINK!» når verten sier at noen traff fasiten i Gjettometer. Av med window.__utenBlink */
 (function () {
   if (window.__blFilm) { return; } window.__blFilm = true;
-  var last = 0;
+  var last = 0, __fSeq = 0;
   function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function play(name) {
     if (window.__utenBlink) { return; }
     var st = document.getElementById('stage'); if (!st || /mobil/.test(location.hash)) { return; }
-    var now = Date.now(); if (now - last < 6000) { return; } last = now;
+    var now = Date.now(); if (now - last < 6000) { return; } last = now; var my = ++__fSeq;
     var w = document.getElementById('blfilm'); if (!w) { w = document.createElement('div'); w.id = 'blfilm'; w.setAttribute('aria-hidden', 'true'); st.appendChild(w); }
     var html = '<i class="bldim"></i><i class="bltg"></i><i class="blring"></i>';
     for (var k = 0; k < 12; k++) { html += '<i class="blsp" style="--a:' + (k * 30 + Math.random() * 20) + 'deg"></i>'; }
@@ -23547,7 +23616,7 @@ window.__kulLys = function (bg) {
     w.innerHTML = html; w.classList.remove('go'); void w.offsetWidth; w.classList.add('go');
     var S = window.__elg && window.__elg.SFX; function sfx(nm, d) { setTimeout(function () { try { S && S.play(nm); } catch (e) {} }, d); }
     sfx('whoosh', 250); sfx('thud', 840); sfx('boing', 900); sfx('fanfare', 1100);
-    if (!window.__x2Hold) { setTimeout(function () { w.classList.remove('go'); w.innerHTML = ''; }, 2900); }
+    if (!window.__x2Hold) { setTimeout(function () { if (my !== __fSeq) { return; } w.classList.remove('go'); w.innerHTML = ''; }, 2900); }
   }
   window.__blPlay = play;
   function hook() {
@@ -23561,11 +23630,11 @@ window.__kulLys = function (bg) {
 /* FILM: «ALLE BLE LURT!» når ingen fant sannheten i Bløffbingo. Av med window.__utenLurt */
 (function () {
   if (window.__luFilm) { return; } window.__luFilm = true;
-  var last = 0;
+  var last = 0, __fSeq = 0;
   function play() {
     if (window.__utenLurt) { return; }
     var st = document.getElementById('stage'); if (!st || /mobil/.test(location.hash)) { return; }
-    var now = Date.now(); if (now - last < 6000) { return; } last = now;
+    var now = Date.now(); if (now - last < 6000) { return; } last = now; var my = ++__fSeq;
     var w = document.getElementById('lufilm'); if (!w) { w = document.createElement('div'); w.id = 'lufilm'; w.setAttribute('aria-hidden', 'true'); st.appendChild(w); }
     var html = '<i class="ludim"></i>';
     for (var k = 0; k < 16; k++) { html += '<i class="lubub" style="left:' + (Math.random() * 100).toFixed(1) + '%;--s:' + (10 + Math.random() * 26).toFixed(0) + 'px;--d:' + (1.6 + Math.random()).toFixed(2) + 's;--w:' + (Math.random() * 1.2).toFixed(2) + 's;--x:' + (Math.random() * 80 - 40).toFixed(0) + 'px"></i>'; }
@@ -23573,7 +23642,7 @@ window.__kulLys = function (bg) {
     w.innerHTML = html; w.classList.remove('go'); void w.offsetWidth; w.classList.add('go');
     var S = window.__elg && window.__elg.SFX; function sfx(nm, d) { setTimeout(function () { try { S && S.play(nm); } catch (e) {} }, d); }
     sfx('whistle', 0); sfx('boing', 650); sfx('kqcrowd', 900);
-    if (!window.__x2Hold) { setTimeout(function () { w.classList.remove('go'); w.innerHTML = ''; }, 3100); }
+    if (!window.__x2Hold) { setTimeout(function () { if (my !== __fSeq) { return; } w.classList.remove('go'); w.innerHTML = ''; }, 3100); }
   }
   window.__luPlay = play;
   function hook() {
@@ -23587,7 +23656,7 @@ window.__kulLys = function (bg) {
 /* FILM: «X STO ALENE» når én spiller valgte motsatt av alle andre i Elgdilemma. Av med window.__utenAlene */
 (function () {
   if (window.__alFilm) { return; } window.__alFilm = true;
-  var last = 0;
+  var last = 0, __fSeq = 0;
   function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function findFig(st, name) {
     var all = st.querySelectorAll('*');
@@ -23600,7 +23669,7 @@ window.__kulLys = function (bg) {
   function play(name, sub) {
     if (window.__utenAlene) { return; }
     var st = document.getElementById('stage'); if (!st || /mobil/.test(location.hash)) { return; }
-    var now = Date.now(); if (now - last < 6000) { return; } last = now;
+    var now = Date.now(); if (now - last < 6000) { return; } last = now; var my = ++__fSeq;
     var w = document.getElementById('alfilm'); if (!w) { w = document.createElement('div'); w.id = 'alfilm'; w.setAttribute('aria-hidden', 'true'); st.appendChild(w); }
     var html = '<i class="aldark"></i><i class="albeam"></i><i class="alpool"></i>';
     for (var k = 0; k < 28; k++) { html += '<i class="alsn" style="left:' + (36 + Math.random() * 28).toFixed(1) + '%;--s:' + (2 + Math.random() * 4).toFixed(1) + 'px;--d:' + (2 + Math.random() * 1.2).toFixed(2) + 's;--w:' + (0.4 + Math.random() * 1.2).toFixed(2) + 's;--x:' + (Math.random() * 60 - 30).toFixed(0) + 'px"></i>'; }
@@ -23610,7 +23679,7 @@ window.__kulLys = function (bg) {
     w.classList.remove('go'); void w.offsetWidth; w.classList.add('go');
     var S = window.__elg && window.__elg.SFX; function sfx(nm, d) { setTimeout(function () { try { S && S.play(nm); } catch (e) {} }, d); }
     sfx('clunk', 380); sfx('paskwind', 500);
-    if (!window.__x2Hold) { setTimeout(function () { w.classList.remove('go'); w.innerHTML = ''; }, 3300); }
+    if (!window.__x2Hold) { setTimeout(function () { if (my !== __fSeq) { return; } w.classList.remove('go'); w.innerHTML = ''; }, 3300); }
   }
   window.__alPlay = play;
   function hook() {
@@ -23624,11 +23693,11 @@ window.__kulLys = function (bg) {
 /* FILM: «ELGMYNT» – myntkast når Slagord-duellen står likt. Av med window.__utenMynt */
 (function () {
   if (window.__mtFilm) { return; } window.__mtFilm = true;
-  var last = 0;
+  var last = 0, __fSeq = 0;
   function play(side) {
     if (window.__utenMynt) { return; }
     var st = document.getElementById('stage'); if (!st || /mobil/.test(location.hash)) { return; }
-    var now = Date.now(); if (now - last < 6000) { return; } last = now;
+    var now = Date.now(); if (now - last < 6000) { return; } last = now; var my = ++__fSeq;
     if (side !== 'L' && side !== 'R') { var wn = st.querySelector('#s-shirt .shirt.win'); side = wn && wn.classList.contains('R') ? 'R' : 'L'; }
     var w = document.getElementById('mtfilm'); if (!w) { w = document.createElement('div'); w.id = 'mtfilm'; w.setAttribute('aria-hidden', 'true'); st.appendChild(w); }
     var t = 'ELGMYNT', ts = '';
@@ -23640,7 +23709,7 @@ window.__kulLys = function (bg) {
     w.classList.remove('go'); void w.offsetWidth; w.classList.add('go'); st.classList.add('mton');
     var S = window.__elg && window.__elg.SFX; function sfx(nm, d) { setTimeout(function () { try { S && S.play(nm); } catch (e) {} }, d); }
     sfx('whoosh', 150); sfx('tick', 1050); sfx('clunk', 1880); sfx('coin', 2050);
-    if (!window.__x2Hold) { setTimeout(function () { w.classList.remove('go'); w.innerHTML = ''; st.classList.remove('mton'); }, 3100); }
+    if (!window.__x2Hold) { setTimeout(function () { if (my !== __fSeq) { return; } w.classList.remove('go'); w.innerHTML = ''; st.classList.remove('mton'); }, 3100); }
   }
   window.__mtPlay = play;
   function hook() {
@@ -23654,12 +23723,12 @@ window.__kulLys = function (bg) {
 /* FILM: «BOM!» når noen bommet langt i Gjettometer. Av med window.__utenBom */
 (function () {
   if (window.__bmFilm) { return; } window.__bmFilm = true;
-  var last = 0;
+  var last = 0, __fSeq = 0;
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function play(name, d) {
     if (window.__utenBom) { return; }
     var st = document.getElementById('stage'); if (!st || /mobil/.test(location.hash)) { return; }
-    var now = Date.now(); if (now - last < 6000) { return; } last = now;
+    var now = Date.now(); if (now - last < 6000) { return; } last = now; var my = ++__fSeq;
     var w = document.getElementById('bmfilm'); if (!w) { w = document.createElement('div'); w.id = 'bmfilm'; w.setAttribute('aria-hidden', 'true'); st.appendChild(w); }
     var nums = '';
     for (var k = 1; k <= 15; k++) { nums += '<i class="bmnum" style="left:' + (200 + k * 60 - 8) + 'px;animation-delay:' + (0.3 + k * 0.05).toFixed(2) + 's">' + (k * 10) + '</i>'; }
@@ -23668,7 +23737,7 @@ window.__kulLys = function (bg) {
     w.classList.remove('go'); void w.offsetWidth; w.classList.add('go'); st.classList.add('bmon');
     var S = window.__elg && window.__elg.SFX; function sfx(nm, dl) { setTimeout(function () { try { S && S.play(nm); } catch (e) {} }, dl); }
     sfx('whoosh', 250); sfx('boing', 1350); sfx('kqcrowd', 1600);
-    if (!window.__x2Hold) { setTimeout(function () { w.classList.remove('go'); w.innerHTML = ''; st.classList.remove('bmon'); }, 2600); }
+    if (!window.__x2Hold) { setTimeout(function () { if (my !== __fSeq) { return; } w.classList.remove('go'); w.innerHTML = ''; st.classList.remove('bmon'); }, 2600); }
   }
   window.__bmPlay = play;
   function hook() {
@@ -23682,12 +23751,12 @@ window.__kulLys = function (bg) {
 /* FILM: «KONGLA-FELLE!» når noen trykket på Kongla i Reflekser. Av med window.__utenFelle */
 (function () {
   if (window.__feFilm) { return; } window.__feFilm = true;
-  var last = 0;
+  var last = 0, __fSeq = 0;
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function play(names) {
     if (window.__utenFelle) { return; }
     var st = document.getElementById('stage'); if (!st || /mobil/.test(location.hash)) { return; }
-    var now = Date.now(); if (now - last < 6000) { return; } last = now;
+    var now = Date.now(); if (now - last < 6000) { return; } last = now; var my = ++__fSeq;
     var w = document.getElementById('fefilm'); if (!w) { w = document.createElement('div'); w.id = 'fefilm'; w.setAttribute('aria-hidden', 'true'); st.appendChild(w); }
     var sp = '';
     for (var k = 0; k < 18; k++) { var a = Math.random() * Math.PI * 2, r = 120 + Math.random() * 180; sp += '<i class="fesp" style="--x:' + (Math.cos(a) * r).toFixed(0) + 'px;--y:' + (Math.sin(a) * r * 0.6).toFixed(0) + 'px"></i>'; }
@@ -23698,7 +23767,7 @@ window.__kulLys = function (bg) {
     w.classList.remove('go'); void w.offsetWidth; w.classList.add('go'); st.classList.add('feon');
     var S = window.__elg && window.__elg.SFX; function sfx(nm, d) { setTimeout(function () { try { S && S.play(nm); } catch (e) {} }, d); }
     sfx('whoosh', 0); sfx('clunk', 600); sfx('buzz', 650); sfx('kqcrowd', 900);
-    if (!window.__x2Hold) { setTimeout(function () { w.classList.remove('go'); w.innerHTML = ''; st.classList.remove('feon'); }, 2800); }
+    if (!window.__x2Hold) { setTimeout(function () { if (my !== __fSeq) { return; } w.classList.remove('go'); w.innerHTML = ''; st.classList.remove('feon'); }, 2800); }
   }
   window.__fePlay = play;
   function hook() {
@@ -23767,6 +23836,61 @@ window.__kulLys = function (bg) {
     var b = document.getElementById('bubble'); if (!b) { return; }
     new MutationObserver(function () { var t = b.getAttribute('aria-label') || '';
       if (/^(Dere skrev det samme\. Enten er dere tvillinger|Samme svar\. To hjerner, én tanke|Snakket dere sammen\? Jeg ser alt)/.test(t)) { play(); } }).observe(b, { attributes: true, attributeFilter: ['aria-label'] });
+  }
+  if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', hook); } else { hook(); }
+})();
+
+/* FILM: «HELT DELT!» når Elgdilemma står likt. Av med window.__utenDelt */
+(function () {
+  if (window.__dlFilm) { return; } window.__dlFilm = true;
+  var last = 0, seq = 0;
+  function play() {
+    if (window.__utenDelt) { return; }
+    var st = document.getElementById('stage'); if (!st || /mobil/.test(location.hash)) { return; }
+    var now = Date.now(); if (now - last < 6000) { return; } last = now; var my = ++seq;
+    var w = document.getElementById('dlfilm'); if (!w) { w = document.createElement('div'); w.id = 'dlfilm'; w.setAttribute('aria-hidden', 'true'); st.appendChild(w); }
+    var bits = '';
+    for (var k = 0; k < 22; k++) { var sgn = k % 2 ? 1 : -1; bits += '<i class="dlbit" style="--y0:' + (Math.random() * 600 - 300).toFixed(0) + 'px;--x:' + (sgn * (60 + Math.random() * 260)).toFixed(0) + 'px;--y:' + (Math.random() * 600 - 300).toFixed(0) + 'px"></i>'; }
+    w.innerHTML = '<i class="dldim"></i><div class="dlh a"><span>A</span></div><div class="dlh b"><span>B</span></div><i class="dlcrack"></i>' + bits +
+      '<div class="dlt">HELT DELT!</div><div class="dls"><span><i>50</i> / <em>50</em></span></div>';
+    w.classList.remove('go'); void w.offsetWidth; w.classList.add('go'); st.classList.add('dlon');
+    var S = window.__elg && window.__elg.SFX; function sfx(nm, d) { setTimeout(function () { try { S && S.play(nm); } catch (e) {} }, d); }
+    sfx('whoosh', 0); sfx('clunk', 400); sfx('clunk', 880); sfx('boing', 1050);
+    if (!window.__x2Hold) { setTimeout(function () { if (my !== seq) { return; } w.classList.remove('go'); w.innerHTML = ''; st.classList.remove('dlon'); }, 3000); }
+  }
+  window.__dlPlay = play;
+  function hook() {
+    var b = document.getElementById('bubble'); if (!b) { return; }
+    new MutationObserver(function () { var t = b.getAttribute('aria-label') || '';
+      if (/^(Helt delt! Dere er en splittet flokk|Uavgjort\. Typisk\.)/.test(t)) { play(); } }).observe(b, { attributes: true, attributeFilter: ['aria-label'] });
+  }
+  if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', hook); } else { hook(); }
+})();
+
+/* FILM: «I MÅL!» når Tegnestafetten kom hel fram. Av med window.__utenMaal */
+(function () {
+  if (window.__mlFilm) { return; } window.__mlFilm = true;
+  var last = 0, seq = 0;
+  function play(sub) {
+    if (window.__utenMaal) { return; }
+    var st = document.getElementById('stage'); if (!st || /mobil/.test(location.hash)) { return; }
+    var now = Date.now(); if (now - last < 6000) { return; } last = now; var my = ++seq;
+    var w = document.getElementById('mlfilm'); if (!w) { w = document.createElement('div'); w.id = 'mlfilm'; w.setAttribute('aria-hidden', 'true'); st.appendChild(w); }
+    var cf = '', cols = ['#7cffb0', '#ffd166', '#7cc8ff', '#ff8fa3', '#fff'];
+    for (var k = 0; k < 36; k++) { var a = Math.random() * Math.PI * 2, r = 160 + Math.random() * 360; cf += '<i class="mlcf" style="--c:' + cols[k % 5] + ';--x:' + (Math.cos(a) * r).toFixed(0) + 'px;--y:' + (Math.sin(a) * r * 0.7 + 120).toFixed(0) + 'px"></i>'; }
+    w.innerHTML = '<i class="mldim"></i><i class="mlpost l"></i><i class="mlpost r"></i><div class="mlflag"><b>MÅL</b></div><i class="mltape l"></i><i class="mltape r"></i><i class="mlstreak"></i><i class="mlbaton"></i>' + cf +
+      '<div class="mlt">I MÅL!</div><div class="mls">' + (sub || 'Hele veien rundt') + '</div>';
+    w.classList.remove('go'); void w.offsetWidth; w.classList.add('go'); st.classList.add('mlon');
+    var S = window.__elg && window.__elg.SFX; function sfx(nm, d) { setTimeout(function () { try { S && S.play(nm); } catch (e) {} }, d); }
+    sfx('whoosh', 200); sfx('pop', 640); sfx('fanfare', 760); sfx('kqcrowd', 900);
+    if (!window.__x2Hold) { setTimeout(function () { if (my !== seq) { return; } w.classList.remove('go'); w.innerHTML = ''; st.classList.remove('mlon'); }, 3000); }
+  }
+  window.__mlPlay = play;
+  function hook() {
+    var b = document.getElementById('bubble'); if (!b) { return; }
+    new MutationObserver(function () { var t = b.getAttribute('aria-label') || '';
+      if (/^(Hele veien rundt! Alle i stafetten|Den kom fram! Dere er et team)/.test(t)) { play('Hele veien rundt'); }
+      else if (/^(Den kom fram i god behold|Samme som start\. Dere jukset)/.test(t)) { play('Kom fram i god behold'); } }).observe(b, { attributes: true, attributeFilter: ['aria-label'] });
   }
   if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', hook); } else { hook(); }
 })();
