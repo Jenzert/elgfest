@@ -22974,6 +22974,31 @@ html.lett #x2film .x2ray{display:none}
 @keyframes rkSpark{0%{opacity:1;transform:rotate(var(--a)) translateX(0)}70%{opacity:1}100%{opacity:0;transform:rotate(var(--a)) translateX(var(--r)) translateY(30px)}}
 html.lett #rkfilm .rkdust,html.lett #rkfilm .rkfw:nth-child(n+4){display:none}
 
+/* FILM: «BLINK!» – pil i blinken når noen treffer fasiten i Gjettometer */
+#blfilm{position:absolute;inset:0;z-index:60;pointer-events:none;overflow:hidden;visibility:hidden}
+#blfilm.go{visibility:visible;animation:x2Fade 2.8s ease both}
+#blfilm .bldim{position:absolute;inset:0;background:radial-gradient(ellipse 55% 60% at 50% 45%,rgba(40,20,8,.45),rgba(6,4,12,.88) 72%)}
+#blfilm .bltg{position:absolute;left:50%;top:42%;width:300px;height:300px;margin:-150px 0 0 -150px;border-radius:50%;
+  background:radial-gradient(circle,#ffd166 0 9%,#b8761d 9% 10%,#e2412f 10% 24%,#f6efe0 24% 38%,#e2412f 38% 52%,#f6efe0 52% 66%,#1f2a44 66% 80%,#f6efe0 80% 93%,#8a5a24 93% 100%);
+  box-shadow:inset 0 -10px 20px rgba(0,0,0,.35),inset 0 8px 14px rgba(255,255,255,.35),0 18px 30px rgba(0,0,0,.6),0 0 0 8px #6a4220,0 0 0 11px #3a2410;opacity:0}
+#blfilm.go .bltg{animation:blTg 2.8s cubic-bezier(.2,.9,.3,1) both}
+@keyframes blTg{0%{opacity:0;transform:scale(.6) rotateX(50deg)}18%{opacity:1;transform:none}30%{transform:none}33%{transform:translate(6px,-3px) rotate(2deg)}36%{transform:translate(-5px,2px) rotate(-1.5deg)}40%{transform:translate(3px,0) rotate(.8deg)}45%{transform:none}88%{opacity:1}100%{opacity:0}}
+#blfilm .blar{position:absolute;left:50%;top:42%;width:360px;height:14px;margin-top:-7px;transform-origin:0 50%;opacity:0}
+#blfilm .blar b{position:absolute;left:28px;right:40px;top:5px;height:4px;border-radius:2px;background:linear-gradient(#e8c89a,#8a6234)}
+#blfilm .blar i{position:absolute;left:0;top:0;width:0;height:0;border-top:7px solid transparent;border-bottom:7px solid transparent;border-right:30px solid #c9cfd9;filter:drop-shadow(0 0 2px #fff)}
+#blfilm .blar s{position:absolute;right:0;top:-6px;width:44px;height:26px;background:linear-gradient(180deg,#ff6b5a 0 45%,transparent 45% 55%,#ff6b5a 55%);clip-path:polygon(0 50%,30% 0,100% 0,72% 50%,100% 100%,30% 100%)}
+#blfilm.go .blar{animation:blAr 2.8s cubic-bezier(.5,0,.9,.4) both}
+@keyframes blAr{0%{opacity:0;transform:translate(900px,-260px) rotate(-16deg)}14%{opacity:1}30%{opacity:1;transform:translate(-14px,0) rotate(-16deg)}33%{transform:translate(-14px,0) rotate(-14deg)}36%{transform:translate(-14px,0) rotate(-18deg)}40%{transform:translate(-14px,0) rotate(-16deg)}88%{opacity:1}100%{opacity:0;transform:translate(-14px,0) rotate(-16deg)}}
+#blfilm .blsp{position:absolute;left:50%;top:42%;width:4px;height:12px;margin:-6px 0 0 -2px;border-radius:2px;background:#e8c89a;opacity:0}
+#blfilm.go .blsp{animation:blSp .7s ease-out .84s both}
+@keyframes blSp{0%{opacity:1;transform:rotate(var(--a)) translateY(0)}100%{opacity:0;transform:rotate(var(--a)) translateY(-90px)}}
+#blfilm .blring{position:absolute;left:50%;top:42%;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;border:4px solid #ffe3a0;opacity:0}
+#blfilm.go .blring{animation:x2Ring .7s ease-out .84s both}
+#blfilm .blt{position:absolute;left:0;right:0;top:calc(42% + 172px);text-align:center;font:800 96px/1 var(--display);letter-spacing:.04em;color:#ffe3a0;text-shadow:0 5px 0 #8a5a14,0 0 40px rgba(255,190,80,.8);opacity:0}
+#blfilm.go .blt{animation:x2Slam .45s cubic-bezier(.3,1.6,.5,1) .95s both}
+#blfilm .bls{position:absolute;left:0;right:0;top:calc(42% + 278px);text-align:center;font:800 26px/1 var(--body);letter-spacing:.2em;text-transform:uppercase;color:rgba(255,240,210,.9);opacity:0}
+#blfilm.go .bls{animation:x2Sub .5s ease 1.35s both}
+
 
 </style>
 <script id="studioJs">/* STUDIO: legger studio-lagene inn i #stage .bg og slår dem på utenfor lobbyen */
@@ -23257,6 +23282,33 @@ window.__kulLys = function (bg) {
     var b = document.getElementById('bubble'); if (!b) { return; }
     new MutationObserver(function () { var t = b.getAttribute('aria-label') || '';
       if (/^(Alle hadde rett|Alle svarte riktig)/.test(t)) { play('all'); } else if (/^(Ingen hadde rett|Null riktige)/.test(t)) { play('none'); } }).observe(b, { attributes: true, attributeFilter: ['aria-label'] });
+  }
+  if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', hook); } else { hook(); }
+})();
+
+/* FILM: «BLINK!» når verten sier at noen traff fasiten i Gjettometer. Av med window.__utenBlink */
+(function () {
+  if (window.__blFilm) { return; } window.__blFilm = true;
+  var last = 0;
+  function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function play(name) {
+    if (window.__utenBlink) { return; }
+    var st = document.getElementById('stage'); if (!st || /mobil/.test(location.hash)) { return; }
+    var now = Date.now(); if (now - last < 6000) { return; } last = now;
+    var w = document.getElementById('blfilm'); if (!w) { w = document.createElement('div'); w.id = 'blfilm'; w.setAttribute('aria-hidden', 'true'); st.appendChild(w); }
+    var html = '<i class="bldim"></i><i class="bltg"></i><i class="blring"></i>';
+    for (var k = 0; k < 12; k++) { html += '<i class="blsp" style="--a:' + (k * 30 + Math.random() * 20) + 'deg"></i>'; }
+    html += '<div class="blar"><i></i><b></b><s></s></div><div class="blt">BLINK!</div><div class="bls">' + (name ? esc(name) + ' traff fasiten' : 'Helt presist') + '</div>';
+    w.innerHTML = html; w.classList.remove('go'); void w.offsetWidth; w.classList.add('go');
+    var S = window.__elg && window.__elg.SFX; function sfx(nm, d) { setTimeout(function () { try { S && S.play(nm); } catch (e) {} }, d); }
+    sfx('whoosh', 250); sfx('thud', 840); sfx('boing', 900); sfx('fanfare', 1100);
+    if (!window.__x2Hold) { setTimeout(function () { w.classList.remove('go'); w.innerHTML = ''; }, 2900); }
+  }
+  window.__blPlay = play;
+  function hook() {
+    var b = document.getElementById('bubble'); if (!b) { return; }
+    new MutationObserver(function () { var t = b.getAttribute('aria-label') || '', m;
+      if ((m = /^(.+?) spikret det! Helt presist!/.exec(t)) || (m = /^Hva\? (.+?) traff blink!/.exec(t))) { play(m[1]); } }).observe(b, { attributes: true, attributeFilter: ['aria-label'] });
   }
   if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', hook); } else { hook(); }
 })();
