@@ -23021,6 +23021,29 @@ html.lett #rkfilm .rkdust,html.lett #rkfilm .rkfw:nth-child(n+4){display:none}
 @keyframes luBub{0%{opacity:.9;transform:translateY(0)}100%{opacity:0;transform:translateY(-640px) translateX(var(--x))}}
 html.lett #lufilm .lubub:nth-child(n+8){display:none}
 
+/* FILM: «X STO ALENE» – ensom elg i ett kaldt lyskjegle (Elgdilemma) */
+#alfilm{position:absolute;inset:0;z-index:60;pointer-events:none;overflow:hidden;visibility:hidden}
+#alfilm.go{visibility:visible;animation:x2Fade 3.2s ease both}
+#alfilm .aldark{position:absolute;inset:0;background:rgba(4,6,14,.93)}
+#alfilm .albeam{position:absolute;left:50%;top:-20px;width:520px;height:640px;margin-left:-260px;
+  background:linear-gradient(180deg,rgba(200,225,255,.5),rgba(170,205,255,.16) 70%,rgba(170,205,255,0));clip-path:polygon(42% 0,58% 0,100% 100%,0 100%);filter:blur(3px);opacity:0}
+#alfilm.go .albeam{animation:alBeam 3.2s ease both}
+@keyframes alBeam{0%,10%{opacity:0}13%{opacity:1}15%{opacity:.3}18%{opacity:1}100%{opacity:1}}
+#alfilm .alpool{position:absolute;left:50%;top:560px;width:420px;height:70px;margin-left:-210px;border-radius:50%;background:radial-gradient(ellipse,rgba(200,225,255,.55),rgba(200,225,255,0) 70%);opacity:0}
+#alfilm.go .alpool{animation:alBeam 3.2s ease both}
+#alfilm .alfig{position:absolute;left:50%;top:330px;width:200px;height:260px;margin-left:-100px;display:flex;align-items:flex-end;justify-content:center;opacity:0}
+#alfilm .alfig > *{position:static!important;transform:none!important;height:240px!important;width:auto!important;filter:drop-shadow(0 10px 8px rgba(0,0,0,.6)) saturate(.6) brightness(1.05)}
+#alfilm.go .alfig{animation:alFig 3.2s ease both}
+@keyframes alFig{0%,14%{opacity:0}20%{opacity:1}100%{opacity:1;transform:scale(1.04)}}
+#alfilm .alsn{position:absolute;top:-10px;width:var(--s);height:var(--s);border-radius:50%;background:rgba(235,245,255,.85);opacity:0}
+#alfilm.go .alsn{animation:alSn var(--d) linear var(--w) both}
+@keyframes alSn{0%{opacity:0;transform:translate(0,0)}10%{opacity:.9}100%{opacity:0;transform:translate(var(--x),620px)}}
+#alfilm .alt{position:absolute;left:0;right:0;top:92px;text-align:center;font:800 70px/1 var(--display);letter-spacing:.06em;color:#e8f1ff;text-shadow:0 0 30px rgba(150,190,255,.6),0 4px 0 rgba(0,0,0,.5);opacity:0}
+#alfilm.go .alt{animation:rkT 3s ease .5s both}
+#alfilm .als{position:absolute;left:0;right:0;top:178px;text-align:center;font:700 22px/1 var(--body);letter-spacing:.3em;text-transform:uppercase;color:rgba(220,232,255,.8);opacity:0}
+#alfilm.go .als{animation:x2Sub .5s ease 1.2s both}
+html.lett #alfilm .alsn:nth-child(n+12){display:none}
+
 
 </style>
 <script id="studioJs">/* STUDIO: legger studio-lagene inn i #stage .bg og slår dem på utenfor lobbyen */
@@ -23366,6 +23389,43 @@ window.__kulLys = function (bg) {
     var b = document.getElementById('bubble'); if (!b) { return; }
     new MutationObserver(function () { var t = b.getAttribute('aria-label') || '';
       if (/^Ingen visste det\. Det var «/.test(t) || /^Det var faktisk «.*Ingen trodde på det/.test(t)) { play(); } }).observe(b, { attributes: true, attributeFilter: ['aria-label'] });
+  }
+  if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', hook); } else { hook(); }
+})();
+
+/* FILM: «X STO ALENE» når én spiller valgte motsatt av alle andre i Elgdilemma. Av med window.__utenAlene */
+(function () {
+  if (window.__alFilm) { return; } window.__alFilm = true;
+  var last = 0;
+  function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function findFig(st, name) {
+    var all = st.querySelectorAll('*');
+    for (var i = 0; i < all.length; i++) { var e = all[i];
+      var own = ''; for (var c = e.firstChild; c; c = c.nextSibling) { if (c.nodeType === 3) { own += c.nodeValue; } }
+      if (own.trim() !== name || e.closest('#alfilm')) { continue; }
+      for (var a = e.parentElement, n = 0; a && a !== st && n < 4; a = a.parentElement, n++) { var f = a.querySelector('.figw'); if (f) { return f; } } }
+    return null;
+  }
+  function play(name, sub) {
+    if (window.__utenAlene) { return; }
+    var st = document.getElementById('stage'); if (!st || /mobil/.test(location.hash)) { return; }
+    var now = Date.now(); if (now - last < 6000) { return; } last = now;
+    var w = document.getElementById('alfilm'); if (!w) { w = document.createElement('div'); w.id = 'alfilm'; w.setAttribute('aria-hidden', 'true'); st.appendChild(w); }
+    var html = '<i class="aldark"></i><i class="albeam"></i><i class="alpool"></i>';
+    for (var k = 0; k < 28; k++) { html += '<i class="alsn" style="left:' + (36 + Math.random() * 28).toFixed(1) + '%;--s:' + (2 + Math.random() * 4).toFixed(1) + 'px;--d:' + (2 + Math.random() * 1.2).toFixed(2) + 's;--w:' + (0.4 + Math.random() * 1.2).toFixed(2) + 's;--x:' + (Math.random() * 60 - 30).toFixed(0) + 'px"></i>'; }
+    html += '<div class="alfig"></div><div class="alt">' + esc(String(name).toUpperCase()) + ' STO ALENE</div><div class="als">' + esc(sub) + '</div>';
+    w.innerHTML = html;
+    var f = findFig(st, name); if (f) { var c = f.cloneNode(true); w.querySelector('.alfig').appendChild(c); }
+    w.classList.remove('go'); void w.offsetWidth; w.classList.add('go');
+    var S = window.__elg && window.__elg.SFX; function sfx(nm, d) { setTimeout(function () { try { S && S.play(nm); } catch (e) {} }, d); }
+    sfx('clunk', 380); sfx('paskwind', 500);
+    if (!window.__x2Hold) { setTimeout(function () { w.classList.remove('go'); w.innerHTML = ''; }, 3300); }
+  }
+  window.__alPlay = play;
+  function hook() {
+    var b = document.getElementById('bubble'); if (!b) { return; }
+    new MutationObserver(function () { var t = b.getAttribute('aria-label') || '', m;
+      if ((m = /^(.+?) sto helt alene\. Modig\./.exec(t))) { play(m[1], 'Modig'); } else if ((m = /^(.+?) er en ensom elg i kveld\./.exec(t))) { play(m[1], 'En ensom elg i kveld'); } }).observe(b, { attributes: true, attributeFilter: ['aria-label'] });
   }
   if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', hook); } else { hook(); }
 })();
