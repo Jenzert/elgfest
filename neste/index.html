@@ -24376,6 +24376,9 @@ html.lett #mtfilm .mtspot{display:none}
 .ph .spcard.mini:not(.spy){flex-direction:column;gap:1px;padding:7px 12px 9px}
 .ph .spcard.mini small{font-size:11px;white-space:nowrap}
 .ph .spcard.mini b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+/* løft 21: Slagord på mobil – «VENSTRE/HØYRE» stod klistret inntil slagordet; nå en egen liten linje over */
+.ph .opt:has(> .side){flex-wrap:wrap;align-content:center;row-gap:2px}
+.ph .opt > .side{flex:0 0 100%;margin:0 0 2px;font-size:11px;letter-spacing:.14em}
 
 </style>
 <script id="studioJs">/* STUDIO: legger studio-lagene inn i #stage .bg og slår dem på utenfor lobbyen */
