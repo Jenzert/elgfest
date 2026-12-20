@@ -25960,6 +25960,37 @@ html[data-kul=bar] #phone::before{background-image:url(/elgfest/studio/m-bar.jpg
   } };
   MAP.fl = 'flipw';
 
+  // ===== OVERGANG spotWipe: følgespot i 3D sveiper over scenen og lander på spillerne (figurene ligger oppå som før) =====
+  PROPS.st = { dur: 2.35, build: function (F) {
+    var g = new THREE.Group();
+    // lampehus oppe til venstre som svinger
+    var lamp = new THREE.Group(); lamp.position.set(0, 7.8, 0.6); g.add(lamp); var blk = new THREE.MeshPhysicalMaterial({ color: 0x1b1824, metalness: 0.7, roughness: 0.35, clearcoat: 0.5 });
+    var can = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.55, 1.3, 32, 1, true), blk); can.material.side = THREE.DoubleSide; lamp.add(can); var lens = new THREE.Mesh(new THREE.CircleGeometry(0.5, 32), new THREE.MeshBasicMaterial({ color: 0xfff4d0, toneMapped: false })); lens.rotation.x = Math.PI / 2; lens.position.y = -0.64; lamp.add(lens);
+    var cone = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 2.4, 7.16, 40, 1, true), new THREE.MeshBasicMaterial({ map: F.beams[0].material.map, color: 0xfff0c8, transparent: true, opacity: 0.35, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, fog: false })); cone.geometry.translate(0, -3.58 - 0.64, 0); lamp.add(cone);
+    var pool = new THREE.Mesh(new THREE.CircleGeometry(1, 48), new THREE.MeshBasicMaterial({ map: F0.dotT, color: 0xfff0c8, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false })); pool.rotation.x = -Math.PI / 2; pool.position.y = 0.02; pool.scale.set(4.2, 1.6, 1); g.add(pool);
+    var sp = new THREE.SpotLight(0xfff0c8, 0, 30, 0.3, 0.45, 1.2); g.add(sp); g.add(sp.target);
+    // sceneframkant i lakk + rampelys
+    var edge = new THREE.Mesh(new THREE.BoxGeometry(14, 0.35, 0.3), new THREE.MeshPhysicalMaterial({ color: 0x2a1840, roughness: 0.3, clearcoat: 0.9 })); edge.position.set(0, 0.17, 2.6); g.add(edge);
+    var foot = []; for (var i = 0; i < 9; i++) { var b = new THREE.Mesh(new THREE.SphereGeometry(0.07, 10, 8), new THREE.MeshStandardMaterial({ color: 0xffe8b0, emissive: 0xffc060, emissiveIntensity: 0, toneMapped: false })); b.position.set(-4.8 + i * 1.2, 0.38, 2.7); g.add(b); foot.push(b); }
+    g.userData = { lamp: lamp, cone: cone, pool: pool, sp: sp, foot: foot, spk: sparks(g, 20, 0xffe6a8, 0.1) };
+    return g;
+  }, pose: function (F, g, t) {
+    var u = g.userData, hit = 0.8, o = t > 1.85 ? sm(1.85, 2.3, t) : 0;
+    F.floor.visible = true; F.back.visible = true; F.beams.forEach(function (b) { b.material.opacity = 0; }); F.spots.forEach(function (s) { s.intensity = 0; }); F.key.intensity = 0.12; F.rim.intensity = 0.35; F.floor.material.envMapIntensity = 0.35;
+    // sveip: fra høyre mot venstre, så inn på midten med et lite overskudd
+    var a = t < hit ? L(-0.55, 0.42, sm(0.05, 0.55, t)) * (1 - sm(0.55, hit, t)) : (Math.exp(-(t - hit) * 6) * Math.sin((t - hit) * 18) * 0.04);
+    u.lamp.rotation.set(0, 0, a); var on = Math.min(1, t * 6) * (1 - o);
+    u.cone.material.opacity = 0.3 * on * (t > hit ? 1.25 : 1); u.cone.scale.y = 1 / Math.cos(a); var dx = 7.8 * Math.tan(a);
+    u.pool.position.set(dx, 0.02, 0.6); u.pool.material.opacity = on * (t > hit ? 0.9 : 0.55); u.pool.scale.set(t > hit ? 4.6 : 3.4, t > hit ? 1.7 : 1.3, 1);
+    u.sp.position.copy(u.lamp.position); u.sp.target.position.set(dx, 0, 0.6); u.sp.intensity = (t > hit ? 70 : 40) * on;
+    u.foot.forEach(function (b, i) { b.material.emissiveIntensity = t > hit ? Math.max(0, Math.min(1, (t - hit) * 8 - Math.abs(i - 4) * 0.5)) * 1.4 * (1 - o) : 0; });
+    poseSparks(u.spk, { x: 0, y: 7.0, z: 0.7 }, t - hit, 0.7);
+    F.flare.visible = true; F.flare.position.set(0, 7.1, 0.7); F.flare.scale.set(2.6, 2.6, 1); F.flare.material.color.setHex(0xfff0c8); F.flare.material.opacity = on * (t > hit ? 0.9 : 0.45);
+    var c = sm(0, 2.3, t), sh = shake(t, hit, 0.05, 0.3); F.cam.position.set(sh, L(2.4, 2.0, c), L(12.6, 11.6, c)); F.cam.lookAt(0, 3.0, 0); F.cam.fov = 36; F.cam.updateProjectionMatrix();
+    F.sc.fog.color.setHex(0x0d0a1c); F.R.setClearColor(0x0d0a1c, 1);
+  } };
+  MAP.st = 'spotw';
+
   // koble på: se etter at wrapperne får .go
   function hook() {
     var st = document.getElementById('stage'); if (!st) { return; }
@@ -26038,6 +26069,9 @@ html[data-kul=bar] #phone::before{background-image:url(/elgfest/studio/m-bar.jpg
 #dmw.f3 .twring,#dmw.f3 .twfx{display:none}
 #flipw.f3 .xfcard,#flipw.f3 .fsub2{visibility:hidden}
 #flipw.f3 .twring,#flipw.f3 .twfx{display:none}
+#spotw.f3 .cone,#spotw.f3 .srow::before{visibility:hidden}
+#spotw.f3 .srow,#spotw.f3 .slab{z-index:3}
+#spotw.f3 .twring,#spotw.f3 .twfx{display:none}
 
 </style>
 <script id="filmJs">
