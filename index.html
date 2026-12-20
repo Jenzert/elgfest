@@ -12083,7 +12083,7 @@ var el = chElig(C);
 phase('cplay'); pushState(); $('wSub').textContent = 'Gjør det elgen sier, og trykk på mobilen. Sistemann chugger.';
 await wait(1800 + Math.random() * 2400);
 C.cmd = pick(CH_CMD); C.go = 1; C.goAt = Date.now();
-sg.className = 'chsign go'; sg.textContent = ''; sg.appendChild(h('b', 'chcmd', C.cmd)); sg.appendChild(h('small', null, 'og trykk!'));
+sg.className = 'chsign go'; sg.textContent = ''; sg.appendChild(h('b', 'chcmd' + (C.cmd.length > 16 ? ' long' : ''), C.cmd)); sg.appendChild(h('small', null, 'og trykk!'));
 SFX.play('sting'); say(C.cmd + ' Og trykk!', 'ler'); shake($('s-who'), 6); pushState();
 H.players.forEach(function (p) { if (p.bot && el.indexOf(p.k) >= 0) { later(450 + Math.random() * 2300, function () { chTap(p.k, C); }); } });
 await until(function () { return el.every(function (k) { return C.taps[k] != null; }); }, 9000);
@@ -24104,7 +24104,7 @@ html.lett #mtfilm .mtspot{display:none}
       if (st.classList.contains('studioOn') !== !!on) { st.classList.toggle('studioOn', !!on); if (on && window.__kulInn) { window.__kulInn(bg); } }
       var lk = !window.__utenStudio && ph === 'lobby'; if (st.classList.contains('lobKul') !== lk) { st.classList.toggle('lobKul', lk); }
       if (on && ph !== upd.lastPh) { if (upd.lastPh && st.classList.contains('kRev') && window.__kulLys) { window.__kulLys(bg); } upd.lastPh = ph; }
-      var KUL = { raad: 'skog', spion: 'skog', tegn: 'galleri', auk: 'galleri', slag: 'galleri', staf: 'galleri', svar: 'arena', dilem: 'arena', bloff: 'kasino', est: 'kasino', quiz: 'kasino', refleks: 'arkade', chug: 'arena', tid: 'arkade', skrev: 'detektiv', hvem: 'valg' };
+      var KUL = { raad: 'skog', spion: 'skog', tegn: 'galleri', auk: 'galleri', slag: 'galleri', staf: 'galleri', svar: 'arena', dilem: 'arena', bloff: 'kasino', est: 'kasino', quiz: 'kasino', refleks: 'arkade', chug: 'bar', tid: 'arkade', skrev: 'detektiv', hvem: 'valg' };
       var g = window.__elg && __elg.H ? __elg.H.game : '', ku = (ph === 'podium' || ph === 'end') ? 'gala' : (KUL[g] || 'studio');
       if (st.dataset.kulisse !== ku) { if (st.dataset.kulisse && on && window.__kulSveip) { window.__kulSveip(st, bg); } st.dataset.kulisse = ku; }
       var wh = document.getElementById('writeHead'), sw = document.getElementById('s-write');
@@ -24127,7 +24127,7 @@ html.lett #mtfilm .mtspot{display:none}
 /* Mobilen får samme kulisse som TV-en, uskarpt bak skjermene (kalles fra render() på telefonen) */
 window.__kulPh = function (ps) {
   if (window.__utenStudio) { return; }
-  var KUL = { raad: 'skog', spion: 'skog', tegn: 'galleri', auk: 'galleri', slag: 'galleri', staf: 'galleri', svar: 'arena', dilem: 'arena', bloff: 'kasino', est: 'kasino', quiz: 'kasino', refleks: 'arkade', chug: 'arena', tid: 'arkade', skrev: 'detektiv', hvem: 'valg' };
+  var KUL = { raad: 'skog', spion: 'skog', tegn: 'galleri', auk: 'galleri', slag: 'galleri', staf: 'galleri', svar: 'arena', dilem: 'arena', bloff: 'kasino', est: 'kasino', quiz: 'kasino', refleks: 'arkade', chug: 'bar', tid: 'arkade', skrev: 'detektiv', hvem: 'valg' };
   var g = ps && ps.g ? ps.g : '', k = g ? (KUL[g] || 'studio') : '';
   if (k && (ps.ph === 'podium' || ps.ph === 'end' || document.querySelector('#phone .ppod, #phone .pend'))) { k = 'gala'; }
   var de = document.documentElement;
@@ -24229,6 +24229,7 @@ window.__kulLys = function (bg) {
     galleri: function () { bed('bandpass', 420, 0.5, 0.6, 0.06, 0.3); every(function () { blip(5200, 0.02, 0.03, 'triangle'); blip(6400, 0.03, 0.025, 'triangle', 0.03); }, 7000, 15000); },
     gala: function () { bed('bandpass', 520, 0.6, 1, 0.12, 0.4); bed('bandpass', 1300, 1, 0.45, 0.09, 0.5); }
   };
+  SCENE.bar = function () { bed('bandpass', 450, 0.55, 1.0, 0.08, 0.4); bed('bandpass', 950, 1, 0.4, 0.11, 0.5); every(function () { var f = 2600 + Math.random() * 700; blip(f, 0.09, 0.05, 'sine'); blip(f * 1.5, 0.07, 0.03, 'sine', 0.012); }, 2200, 6500); every(function () { blip(90, 0.25, 0.04, 'sine'); }, 9000, 20000); };
   SCENE.studio = SCENE.publikum; SCENE.valg = SCENE.publikum;
   function stop() { nodes.forEach(function (n) { try { if (n.stop) { n.stop(); } n.disconnect(); } catch (e) {} }); nodes = []; timers.forEach(function (t) { clearTimeout(t.t); }); timers = []; }
   function fade(v, sec) { try { var t = ac.currentTime; out.gain.cancelScheduledValues(t); out.gain.setValueAtTime(out.gain.value, t); out.gain.linearRampToValueAtTime(v, t + sec); } catch (e) {} }
@@ -24299,6 +24300,7 @@ window.__kulLys = function (bg) {
 .chsign.wait b{font-family:var(--display);font-weight:800;font-size:46px;color:var(--cream,#F6F1E7);opacity:.85;animation:rfpulse 1s ease-in-out infinite}
 .chsign.go .chcmd{display:block;font:800 88px/1 var(--display);letter-spacing:-.01em;color:#FFE7A8;background:linear-gradient(180deg,#FFF6D8 10%,#FFC94A 55%,#E08A12 90%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 4px 0 #1A1430) drop-shadow(0 0 26px rgba(255,176,32,.65));animation:chCmd .42s cubic-bezier(.3,1.7,.5,1) both}
 .chsign.go small{display:block;margin-top:10px;font:800 30px/1 var(--display);letter-spacing:.14em;text-transform:uppercase;color:#F6F1E7;text-shadow:0 3px 0 #1A1430;animation:chCmd .4s cubic-bezier(.3,1.7,.5,1) .18s both}
+.chsign.go .chcmd.long{font-size:60px;white-space:nowrap}
 @keyframes chCmd{from{transform:scale(.25) rotate(-8deg);opacity:0}to{transform:none;opacity:1}}
 /* lykkehjulet */
 .chsign.wheel{top:196px;width:330px;height:330px;margin-left:-75px;animation:chWhIn .6s cubic-bezier(.3,1.4,.5,1) both}
@@ -24445,6 +24447,11 @@ html.lett #chfilm .cfcrowd i:nth-child(2n){display:none}
 .kq.go .kqdrop{animation:kqDrop .9s cubic-bezier(.2,.7,.4,1) .92s forwards}
 @keyframes kqDrop{0%{opacity:1;transform:translate(0,0) scale(.4)}60%{opacity:1}100%{opacity:0;transform:translate(var(--x),var(--y)) scale(1.1)}}
 .kq .kqgo.chskal{top:470px;font-size:140px;color:#FFD36A;text-shadow:0 0 40px rgba(255,170,40,.7),0 6px 0 #2a1406}
+
+/* BAR-kulissen (studio/bar.html → studio/bar.jpg, bar-a.png, m-bar.jpg) */
+#stage[data-kulisse=bar] .bg .studio{background-image:linear-gradient(180deg,rgba(7,5,15,.55) 0%,rgba(7,5,15,.2) 30%,rgba(7,5,15,0) 48%),radial-gradient(ellipse 75% 70% at 50% 55%,rgba(7,5,15,0) 55%,rgba(7,5,15,.55) 100%),url(/elgfest/studio/bar.jpg)}
+#stage[data-kulisse=bar] .bg .studioA{-webkit-mask-image:url(/elgfest/studio/bar-a.png);mask-image:url(/elgfest/studio/bar-a.png)}
+html[data-kul=bar] #phone::before{background-image:url(/elgfest/studio/m-bar.jpg)}
 
 </style>
 <script id="filmJs">
