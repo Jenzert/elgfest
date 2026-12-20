@@ -23536,6 +23536,47 @@ html.lett #mtfilm .mtspot{display:none}
 #tjfx .tj.go .tjnote{animation:tjNote 1s ease-out both}
 @keyframes tjNote{0%{opacity:0;transform:translate(0,0) scale(.4)}20%{opacity:1}100%{opacity:0;transform:translate(var(--nx),-70px) scale(1.1)}}
 
+/* FILM: Tegnestafett «BRUDD PÅ LINJA!» – to gamle telefoner, setningen går inn i den ene og kommer forvridd ut av den andre */
+#lnfilm{position:absolute;inset:0;z-index:60;pointer-events:none;overflow:hidden;visibility:hidden}
+#lnfilm.go{visibility:visible;animation:x2Fade 3.3s ease both}
+#lnfilm .lndim{position:absolute;inset:0;background:radial-gradient(ellipse 70% 60% at 50% 45%,rgba(40,16,32,.8),rgba(6,3,8,.95) 72%)}
+#lnfilm .lnph{position:absolute;top:44%;width:170px;height:120px;margin-top:-60px;opacity:0}
+#lnfilm .lnph.a{left:14%}#lnfilm .lnph.b{left:calc(86% - 170px)}
+#lnfilm .lnbase{position:absolute;left:10px;right:10px;bottom:0;height:70px;border-radius:30px 30px 12px 12px;background:linear-gradient(#e2412f,#a32a1d 70%,#6e1b12);box-shadow:inset 0 4px 0 rgba(255,255,255,.25),0 14px 24px rgba(0,0,0,.55)}
+#lnfilm .lnbase:after{content:'';position:absolute;left:50%;top:14px;width:56px;height:56px;margin-left:-28px;border-radius:50%;background:radial-gradient(circle,#f6efe0 0 18%,#2b1a14 19% 23%,#f6efe0 24% 100%);box-shadow:0 0 0 3px #6e1b12;
+  -webkit-mask:radial-gradient(circle,#000 0 60%,transparent 61%);mask:radial-gradient(circle,#000 0 60%,transparent 61%)}
+#lnfilm .lnhs{position:absolute;left:0;right:0;top:0;height:38px;border-radius:19px;background:linear-gradient(#ff6b5a,#c63b2a 60%,#8a2318);box-shadow:inset 0 3px 0 rgba(255,255,255,.3),0 6px 10px rgba(0,0,0,.45)}
+#lnfilm .lnhs:before,#lnfilm .lnhs:after{content:'';position:absolute;top:-4px;width:46px;height:46px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#ff7a6a,#a32a1d)}
+#lnfilm .lnhs:before{left:-10px}#lnfilm .lnhs:after{right:-10px}
+#lnfilm.go .lnph{animation:lnPh 3.3s cubic-bezier(.3,1.5,.5,1) both}
+#lnfilm.go .lnph.b{animation-delay:.12s}
+@keyframes lnPh{0%{opacity:0;transform:translateY(60px) scale(.6)}12%{opacity:1;transform:none}88%{opacity:1}100%{opacity:0}}
+#lnfilm.go .lnph.b .lnhs{animation:lnRing .08s linear 1.5s 10 alternate}
+@keyframes lnRing{from{transform:translateY(-4px) rotate(-6deg)}to{transform:translateY(-8px) rotate(6deg)}}
+#lnfilm .lncord{position:absolute;left:calc(14% + 160px);right:calc(14% + 160px);top:calc(44% + 30px);height:40px;opacity:0;
+  background:radial-gradient(ellipse 9px 16px at 50% 50%,transparent 6px,#3a3f47 7px 10px,transparent 11px) 0 0/18px 40px repeat-x}
+#lnfilm.go .lncord{animation:lnCord 3.3s ease both}
+@keyframes lnCord{0%,8%{opacity:0}16%{opacity:1}88%{opacity:1}100%{opacity:0}}
+#lnfilm .lnpulse{position:absolute;top:calc(44% + 34px);left:calc(14% + 160px);width:34px;height:34px;margin:-2px 0 0 -17px;border-radius:50%;opacity:0;
+  background:radial-gradient(circle,#fff 0,#ffe3a0 30%,rgba(255,160,60,.5) 60%,transparent 70%)}
+#lnfilm.go .lnpulse{animation:lnPulse 1s cubic-bezier(.5,0,.5,1) .6s both}
+@keyframes lnPulse{0%{opacity:0;left:calc(14% + 160px)}10%{opacity:1}45%{transform:translateY(-6px) scale(1.4)}50%{transform:translate(4px,6px) scale(.7);filter:hue-rotate(160deg)}55%{transform:none}90%{opacity:1}100%{opacity:0;left:calc(86% - 160px)}}
+#lnfilm .lnzap{position:absolute;left:50%;top:calc(44% + 50px);width:4px;height:14px;margin:-7px 0 0 -2px;border-radius:2px;background:#fff6c8;opacity:0}
+#lnfilm.go .lnzap{animation:blSp .5s ease-out 1.05s both}
+#lnfilm .lntx{position:absolute;top:calc(44% - 190px);width:380px;margin-left:-190px;padding:16px 20px;border-radius:14px;text-align:center;font:800 30px/1.15 var(--body);opacity:0;
+  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;box-shadow:0 14px 26px rgba(0,0,0,.5)}
+#lnfilm .lntx small{display:block;font:800 14px/1 var(--body);letter-spacing:.2em;text-transform:uppercase;opacity:.65;margin-bottom:8px}
+#lnfilm .lntx.a{left:calc(14% + 85px);background:#f6efe0;color:#1c1f25}
+#lnfilm .lntx.b{left:calc(86% - 85px);background:#fff3c4;color:#3a1410;transform:rotate(2deg)}
+#lnfilm.go .lntx.a{animation:lnTa 3.3s ease both}
+@keyframes lnTa{0%{opacity:0;transform:translateY(20px)}10%{opacity:1;transform:none}26%{opacity:1;transform:none}36%{opacity:.25;transform:translateY(60px) scale(.5)}88%{opacity:.25;transform:translateY(60px) scale(.5)}100%{opacity:0}}
+#lnfilm.go .lntx.b{animation:lnTb 3.3s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes lnTb{0%,48%{opacity:0;transform:translateY(60px) scale(.4) rotate(-10deg)}58%{opacity:1;transform:translateY(-6px) scale(1.06) rotate(4deg)}64%{transform:rotate(2deg)}88%{opacity:1;transform:rotate(2deg)}100%{opacity:0;transform:rotate(2deg)}}
+#lnfilm .lnt{position:absolute;left:0;right:0;top:calc(44% + 120px);text-align:center;font:800 92px/1 var(--display);letter-spacing:.04em;color:#ffd2e6;text-shadow:0 6px 0 #7a1d4a,0 0 40px rgba(255,90,170,.6);opacity:0}
+#lnfilm.go .lnt{animation:x2Slam .45s cubic-bezier(.3,1.6,.5,1) 1.75s both}
+#lnfilm .lns{position:absolute;left:0;right:0;top:calc(44% + 226px);text-align:center;font:800 24px/1 var(--body);letter-spacing:.2em;text-transform:uppercase;color:rgba(255,235,245,.9);opacity:0}
+#lnfilm.go .lns{animation:x2Sub .5s ease 2.1s both}
+
 </style>
 <script id="studioJs">/* STUDIO: legger studio-lagene inn i #stage .bg og slår dem på utenfor lobbyen */
 (function () {
@@ -24374,6 +24415,35 @@ window.__kulLys = function (bg) {
       var sign = document.getElementById('rfSign'); if (!sign || !sign.classList.contains('wait')) { return; }
       ms.forEach(function (m) { var f = m.target; if (f.classList && f.classList.contains('fig') && f.classList.contains('done') && !(m.oldValue || '').match(/\bdone\b/)) { show(f); } });
     }).observe(ws, { subtree: true, attributes: true, attributeFilter: ['class'], attributeOldValue: true });
+  }
+  if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', hook); } else { hook(); }
+})();
+
+/* FILM: Tegnestafett «BRUDD PÅ LINJA!» når setningen ble til noe helt annet. __lnPlay(a, b). Av med window.__utenLinje */
+(function () {
+  if (window.__lnFilm) { return; } window.__lnFilm = true;
+  var last = 0, __fSeq = 0;
+  function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function play(a, b) {
+    if (window.__utenLinje) { return; }
+    var st = document.getElementById('stage'); if (!st || /mobil/.test(location.hash)) { return; }
+    var now = Date.now(); if (now - last < 4000) { return; } last = now; var my = ++__fSeq;
+    var w = document.getElementById('lnfilm'); if (!w) { w = document.createElement('div'); w.id = 'lnfilm'; w.setAttribute('aria-hidden', 'true'); st.appendChild(w); }
+    var html = '<i class="lndim"></i><i class="lncord"></i><div class="lnph a"><i class="lnhs"></i><i class="lnbase"></i></div><div class="lnph b"><i class="lnhs"></i><i class="lnbase"></i></div><i class="lnpulse"></i>', k;
+    for (k = 0; k < 10; k++) { html += '<i class="lnzap" style="--a:' + (k * 36 + Math.random() * 20).toFixed(0) + 'deg"></i>'; }
+    html += '<div class="lntx a"><small>Startet som</small>' + esc(a) + '</div><div class="lntx b"><small>Kom fram som</small>' + esc(b) + '</div>' +
+      '<div class="lnt">BRUDD PÅ LINJA!</div><div class="lns">Hviskeleken har talt</div>';
+    w.innerHTML = html; w.classList.remove('go'); void w.offsetWidth; w.classList.add('go');
+    var S = window.__elg && window.__elg.SFX; function sfx(nm, d) { setTimeout(function () { try { S && S.play(nm); } catch (e) {} }, d); }
+    sfx('pop', 100); sfx('whoosh', 650); sfx('buzz', 1050); sfx('rattle', 1500); sfx('boing', 1700); sfx('stamp', 1800);
+    if (!window.__x2Hold) { setTimeout(function () { if (my !== __fSeq) { return; } w.classList.remove('go'); w.innerHTML = ''; }, 3400); }
+  }
+  window.__lnPlay = play;
+  function hook() {
+    var b = document.getElementById('bubble'); if (!b) { return; }
+    new MutationObserver(function () { var t = b.getAttribute('aria-label') || '', m;
+      if ((m = /^Fra «([\s\S]+)» til «([\s\S]+)»\. Klassisk\.$/.exec(t)) || (m = /^Det startet som «([\s\S]+)»\. Det endte som «([\s\S]+)»\. Jeg er stolt\.$/.exec(t)) || (m = /^«([\s\S]+)» ble til «([\s\S]+)»\. Sånn går det\.$/.exec(t))) { play(m[1], m[2]); }
+    }).observe(b, { attributes: true, attributeFilter: ['aria-label'] });
   }
   if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', hook); } else { hook(); }
 })();
