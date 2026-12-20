@@ -25682,6 +25682,39 @@ html[data-kul=bar] #phone::before{background-image:url(/elgfest/studio/m-bar.jpg
   } };
   MAP.gg = 'gauge';
 
+
+  // ===== OVERGANG «Stafett N» (batonWipe): stafettpinne i lakk som suser inn over løpebanen =====
+  PROPS.bt = { dur: 2.25, info: function (w) { var b = w.querySelector('.btn3 b'); return { txt: b ? b.textContent : 'Stafett' }; }, build: function (F) {
+    var g = new THREE.Group();
+    var tt = tex(512, 512, function (x, w, h) { x.fillStyle = '#b8402c'; x.fillRect(0, 0, w, h); for (var i = 0; i < 12000; i++) { x.fillStyle = Math.random() < 0.5 ? 'rgba(0,0,0,.09)' : 'rgba(255,200,170,.07)'; x.fillRect(Math.random() * w, Math.random() * h, 2, 2); } x.fillStyle = 'rgba(255,255,255,.9)'; [0, 1, 2, 3].forEach(function (k) { x.fillRect(0, k * 128, w, 7); }); });
+    tt.wrapS = tt.wrapT = THREE.RepeatWrapping; tt.repeat.set(1, 4); tt.rotation = Math.PI / 2;
+    var track = new THREE.Mesh(new THREE.PlaneGeometry(60, 9), new THREE.MeshStandardMaterial({ map: tt, roughness: 0.85 })); track.rotation.x = -Math.PI / 2; track.position.z = -1; g.add(track);
+    var grass = new THREE.Mesh(new THREE.PlaneGeometry(80, 40), new THREE.MeshStandardMaterial({ color: 0x1e5a2e, roughness: 1 })); grass.rotation.x = -Math.PI / 2; grass.position.set(0, -0.01, -10); g.add(grass);
+    var cv = document.createElement('canvas'); cv.width = 512; cv.height = 1024; var bt = new THREE.CanvasTexture(cv); bt.encoding = THREE.sRGBEncoding; bt.anisotropy = 8;
+    var body = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.42, 3.8, 64, 1, true, -Math.PI, Math.PI * 2), new THREE.MeshPhysicalMaterial({ map: bt, roughness: 0.3, clearcoat: 1, clearcoatRoughness: 0.05 }));
+    var bat = new THREE.Group(); bat.add(body); var capM = new THREE.MeshPhysicalMaterial({ color: 0xf26a2e, roughness: 0.3, clearcoat: 1 });
+    [-1, 1].forEach(function (s) { var c = new THREE.Mesh(new THREE.CylinderGeometry(0.44, 0.44, 0.5, 48), capM); c.position.y = s * 1.95; bat.add(c); var e = new THREE.Mesh(new THREE.SphereGeometry(0.44, 32, 16, 0, Math.PI * 2, 0, Math.PI / 2), capM); e.position.y = s * 2.2; e.rotation.x = s > 0 ? 0 : Math.PI; e.scale.y = 0.35; bat.add(e); });
+    bat.rotation.order = 'ZYX'; bat.rotation.z = Math.PI / 2; var bp = new THREE.Group(); bp.add(bat); g.add(bp);
+    var trail = new THREE.Mesh(new THREE.PlaneGeometry(9, 0.7), new THREE.MeshBasicMaterial({ map: tex(256, 16, function (x, w, h) { var gr = x.createLinearGradient(0, 0, w, 0); gr.addColorStop(0, 'rgba(255,230,160,0)'); gr.addColorStop(1, 'rgba(255,230,160,.8)'); x.fillStyle = gr; x.fillRect(0, 0, w, h); }), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false })); trail.position.x = -4.8; bp.add(trail);
+    var pl = new THREE.PointLight(0xffe0a0, 0, 8, 1.5); pl.position.set(0, 1.2, 2); g.add(pl);
+    g.userData = { bp: bp, bat: bat, cv: cv, bt: bt, trail: trail, pl: pl, txt: null, sp: sparks(g, 22, 0xffe6a8, 0.12) };
+    return g;
+  }, pose: function (F, g, t, live) {
+    var u = g.userData, txt = (live && live.info && live.info.txt) || 'Stafett 2';
+    if (u.txt !== txt) { u.txt = txt; var x = u.cv.getContext('2d'); var gr = x.createLinearGradient(0, 0, 512, 0); gr.addColorStop(0, '#d9a21c'); gr.addColorStop(0.5, '#ffd84d'); gr.addColorStop(1, '#d9a21c'); x.fillStyle = gr; x.fillRect(0, 0, 512, 1024);
+      x.save(); x.translate(256, 512); x.rotate(Math.PI / 2); x.font = '800 150px ' + FONT; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillStyle = 'rgba(120,70,0,.35)'; x.fillText(txt, 3, 5); x.fillStyle = '#3a1d0a'; x.fillText(txt, 0, 0); x.restore(); u.bt.needsUpdate = true; }
+    common(t, 0xfff0d0, 0.3); F.floor.visible = false; F.back.visible = false; F.beams.forEach(function (b) { b.material.opacity *= 0.3; });
+    var hit = 0.7, k = Math.min(1, t / hit), e = 1 - Math.pow(1 - k, 3), o = t > 1.75 ? Math.pow(Math.min(1, (t - 1.75) / 0.45), 2) : 0, bo = t > hit ? Math.exp(-(t - hit) * 6) * Math.sin((t - hit) * 20) * 0.06 : 0;
+    u.bp.position.set(L(-16, 0, e) + o * 18, L(2.4, 1.9, e) + bo, L(-6, 1.2, e)); u.bp.rotation.set(0, L(0.5, 0, e), L(0.25, -0.04, e) + bo);
+    u.bat.rotation.set(0, (1 - e) * Math.PI * 6, Math.PI / 2);
+    u.trail.material.opacity = (1 - e) * 0.9 + o * 0.9; u.trail.position.x = o > 0 ? -4.8 : -4.8; u.trail.scale.x = 1;
+    poseSparks(u.sp, { x: 0, y: 1.9, z: 1.2 }, t - hit, 0.7); u.pl.intensity = t > hit ? 16 * Math.exp(-(t - hit) * 3) + 2 : 0;
+    F.key.intensity = 1.0; F.key.position.set(-3, 6, 8);
+    var c = sm(0, 2.2, t), sh = shake(t, hit, 0.05, 0.3); F.cam.position.set(L(-1.2, 0.8, c) + sh, L(3.2, 2.8, c), L(9, 8.2, c)); F.cam.lookAt(0, 1.4, 0); F.cam.fov = 36; F.cam.updateProjectionMatrix();
+    F.sc.fog.color.setHex(0x10141c); F.R.setClearColor(0x10141c, 1);
+  } };
+  MAP.bt = 'batw';
+
   // koble på: se etter at wrapperne får .go
   function hook() {
     var st = document.getElementById('stage'); if (!st) { return; }
@@ -25745,6 +25778,8 @@ html[data-kul=bar] #phone::before{background-image:url(/elgfest/studio/m-bar.jpg
 #ballw.f3 .bsub{z-index:2}
 #gauge.f3 .gdial{visibility:hidden}
 #gauge.f3 .gl{z-index:3}
+#batw.f3 .lane,#batw.f3 .btn3{visibility:hidden}
+#batw.f3 .bsub3{z-index:3}
 
 </style>
 <script id="filmJs">
