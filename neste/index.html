@@ -25545,6 +25545,38 @@ html[data-kul=bar] #phone::before{background-image:url(/elgfest/studio/m-bar.jpg
   } };
   MAP.pw = 'podw';
 
+
+  // ===== OVERGANG «Duell!» (vsWipe): to lakkerte paneler smeller sammen, VS-medaljong i gull =====
+  PROPS.vs = { dur: 2.15, build: function (F) {
+    var g = new THREE.Group();
+    function panel(s) { var sh = s < 0 ? new THREE.Shape([new THREE.Vector2(-7.5, -4), new THREE.Vector2(-0.55, -4), new THREE.Vector2(0.75, 4), new THREE.Vector2(-7.5, 4)]) : new THREE.Shape([new THREE.Vector2(7.5, -4), new THREE.Vector2(7.5, 4), new THREE.Vector2(0.82, 4), new THREE.Vector2(-0.48, -4)]);
+      var geo = new THREE.ExtrudeGeometry(sh, { depth: 0.3, bevelEnabled: true, bevelThickness: 0.06, bevelSize: 0.06, bevelSegments: 3 }); geo.translate(0, 0, -0.15);
+      var lt = tex(256, 256, function (x, w, h) { var gr = x.createLinearGradient(0, 0, w, h); gr.addColorStop(0, s < 0 ? '#52e3cc' : '#ff8c4e'); gr.addColorStop(0.7, s < 0 ? '#138f7d' : '#c43c0c'); x.fillStyle = gr; x.fillRect(0, 0, w, h); x.strokeStyle = 'rgba(255,255,255,.08)'; x.lineWidth = 3; for (var i = -h; i < w; i += 22) { x.beginPath(); x.moveTo(i, h); x.lineTo(i + h * 0.5, 0); x.stroke(); } });
+      lt.repeat.set(1 / 15, 1 / 8); lt.offset.set(0.5, 0.5);
+      var m = new THREE.Mesh(geo, [new THREE.MeshPhysicalMaterial({ map: lt, roughness: 0.5, clearcoat: 0.7, clearcoatRoughness: 0.15, envMapIntensity: 0.12, toneMapped: false }), new THREE.MeshStandardMaterial({ color: 0xf6f1e7, roughness: 0.3, metalness: 0.6 })]);
+      var pv = new THREE.Group(); pv.add(m); g.add(pv); return pv; }
+    g.userData.L = panel(-1); g.userData.R = panel(1);
+    var gold = { metalness: 1, roughness: 0.22, envMapIntensity: 1.5 }, fa = coinFace('VS', 'DUELL');
+    var coin = new THREE.Mesh(new THREE.CylinderGeometry(1.15, 1.15, 0.2, 72), [new THREE.MeshStandardMaterial(Object.assign({ map: edgeTex() }, gold)), new THREE.MeshStandardMaterial(Object.assign({ map: fa, bumpMap: fa, bumpScale: 0.05 }, gold)), new THREE.MeshStandardMaterial(Object.assign({ map: fa }, gold))]);
+    coin.rotation.x = Math.PI / 2; coin.rotation.y = Math.PI / 2; var cp = new THREE.Group(); cp.add(coin); g.add(cp); g.userData.cp = cp;
+    var ring = new THREE.Mesh(new THREE.RingGeometry(1.2, 1.32, 64), new THREE.MeshBasicMaterial({ color: 0xffe6a0, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false, side: THREE.DoubleSide })); ring.position.z = 0.6; g.add(ring); g.userData.ring = ring;
+    var pl = new THREE.PointLight(0xffe0a0, 0, 9, 1.4); pl.position.set(0, 0.4, 2.5); g.add(pl); g.userData.pl = pl;
+    g.userData.sp = sparks(g, 26, 0xffe6a8, 0.13);
+    return g;
+  }, pose: function (F, g, t) {
+    var u = g.userData, hit = 0.52, out = 1.65;
+    F.spots.forEach(function (s) { s.intensity = 0; }); F.beams.forEach(function (b) { b.material.opacity = 0; }); F.floor.visible = false; F.back.visible = true; F.key.intensity = 0.85; F.key.position.set(-3, 4, 10); F.rim.intensity = 0.3;
+    var k = sm(0, 0.45, t), o = sm(out, out + 0.4, t);
+    u.L.position.set(L(-9, 0, k) - o * 9, 0, L(-1.5, -0.4, k)); u.L.rotation.y = L(1.1, 0, k) + o * 0.6; u.R.position.set(L(9, 0, k) + o * 9, 0, L(-1.5, -0.4, k)); u.R.rotation.y = -L(1.1, 0, k) - o * 0.6;
+    var ck = Math.max(0, Math.min(1, (t - (hit - 0.18)) / 0.18)), wob = t > hit ? Math.exp(-(t - hit) * 6) * Math.sin((t - hit) * 26) * 0.25 : 0;
+    u.cp.visible = t > hit - 0.18; u.cp.position.set(0, 0.25, L(5, 0.4, ck * ck)); u.cp.rotation.set(wob, (1 - ck) * 6.283 * 1.5, -0.14 + wob * 0.4); u.cp.scale.setScalar(1 - o * 0.6);
+    var rq = t - hit; u.ring.visible = rq > 0 && rq < 0.7; if (u.ring.visible) { u.ring.scale.setScalar(1 + rq * 6); u.ring.material.opacity = 1 - rq / 0.7; }
+    u.pl.intensity = rq > 0 ? 14 * Math.exp(-rq * 3) + 3 : (t > hit - 0.2 ? 8 : 0); poseSparks(u.sp, { x: 0, y: 0.25, z: 0.8 }, rq, 0.7);
+    F.flare.visible = true; F.flare.position.set(-0.35, 0.65, 1.0); F.flare.scale.set(2.4, 2.4, 1); F.flare.material.opacity = rq > 0 && rq < 0.5 ? Math.sin(rq / 0.5 * Math.PI) : 0;
+    var sh = shake(t, hit, 0.09, 0.35); F.cam.position.set(sh, sh * 0.5, L(10.6, 10, sm(0, 1.6, t))); F.cam.lookAt(0, 0, 0); F.cam.fov = 34; F.cam.updateProjectionMatrix();
+  } };
+  MAP.vs = 'vsw';
+
   // koble på: se etter at wrapperne får .go
   function hook() {
     var st = document.getElementById('stage'); if (!st) { return; }
@@ -25601,6 +25633,8 @@ html[data-kul=bar] #phone::before{background-image:url(/elgfest/studio/m-bar.jpg
 #slashw.f3 .st,#slashw.f3 .fl{z-index:2}
 #podw.f3 .pbeam,#podw.f3 .pblocks,#podw.f3 .pconf{display:none}
 #podw.f3 .plab{z-index:2}
+#vsw.f3 .vl,#vsw.f3 .vr,#vsw.f3 .vsx{display:none}
+#vsw.f3 .vt,#vsw.f3 .vsub{z-index:8}
 
 </style>
 <script id="filmJs">
