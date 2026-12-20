@@ -25577,6 +25577,49 @@ html[data-kul=bar] #phone::before{background-image:url(/elgfest/studio/m-bar.jpg
   } };
   MAP.vs = 'vsw';
 
+
+  // ===== OVERGANG «Poengtavla» (flapWipe): ekte flippetavle i 3D, flappene vipper over hengselen =====
+  PROPS.fp = { dur: 6, alpha: true, info: function (w) { var cs = w.querySelectorAll('.fcell'), sb = w.querySelector('.fsub'); return { w: w, cells: Array.prototype.map.call(cs, function (c) { return c.querySelector('b'); }), sub: sb ? sb.textContent : '' }; }, build: function (F) {
+    var g = new THREE.Group(), CH = 'ABCDEFGHIJKLMNOPQRSTUVWXYZÆØÅ0123456789!?-.: ', GW = 128, GH = 176, COLS = 8;
+    var at = tex(1024, 1024, function (x) { for (var i = 0; i < CH.length; i++) { var cx = (i % COLS) * GW, cy = Math.floor(i / COLS) * GH, gr = x.createLinearGradient(0, cy, 0, cy + GH); gr.addColorStop(0, '#221b38'); gr.addColorStop(0.5, '#171127'); gr.addColorStop(0.5, '#120d20'); gr.addColorStop(1, '#1a1430'); x.fillStyle = gr; x.fillRect(cx, cy, GW, GH);
+      x.font = '800 128px ' + FONT; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillStyle = '#f6f1e7'; x.fillText(CH[i], cx + GW / 2, cy + GH / 2 + 8); x.fillStyle = 'rgba(0,0,0,.65)'; x.fillRect(cx, cy + GH / 2 - 2, GW, 4); } });
+    at.anisotropy = 8; var gm = new THREE.MeshBasicMaterial({ map: at, toneMapped: false, side: THREE.FrontSide });
+    function rect(ch, half) { var i = CH.indexOf(ch); if (i < 0) { i = CH.length - 1; } var u0 = (i % COLS) * GW / 1024, u1 = u0 + GW / 1024, vt = 1 - Math.floor(i / COLS) * GH / 1024, vb = vt - GH / 1024, vm = (vt + vb) / 2; return half ? [u0, vm, u1, vb] : [u0, vt, u1, vm]; }
+    function setUV(m, r, rot) { var a = m.geometry.attributes.uv.array; var n = rot ? [r[2], r[3], r[0], r[3], r[2], r[1], r[0], r[1]] : [r[0], r[1], r[2], r[1], r[0], r[3], r[2], r[3]]; for (var k = 0; k < 8; k++) { a[k] = n[k]; } m.geometry.attributes.uv.needsUpdate = true; }
+    var CW = 0.62, CHH = 0.88, cells = [], board = new THREE.Group(); g.add(board);
+    for (var c = 0; c < 16; c++) { var cg = new THREE.Group();
+      var top = new THREE.Mesh(new THREE.PlaneGeometry(CW, CHH / 2), gm); top.geometry.translate(0, CHH / 4, 0); cg.add(top);
+      var bot = new THREE.Mesh(new THREE.PlaneGeometry(CW, CHH / 2), gm); bot.geometry.translate(0, -CHH / 4, 0); cg.add(bot);
+      var pv = new THREE.Group(); pv.position.z = 0.012; var ff = new THREE.Mesh(new THREE.PlaneGeometry(CW, CHH / 2), gm); ff.geometry.translate(0, CHH / 4, 0); pv.add(ff); var fb = new THREE.Mesh(new THREE.PlaneGeometry(CW, CHH / 2), gm); fb.geometry.translate(0, CHH / 4, 0); fb.rotation.y = Math.PI; pv.add(fb); cg.add(pv);
+      var fr = new THREE.Mesh(new THREE.BoxGeometry(CW + 0.06, CHH + 0.06, 0.05), new THREE.MeshStandardMaterial({ color: 0x0e0a1c, roughness: 0.4, metalness: 0.3 })); fr.position.z = -0.03; cg.add(fr);
+      board.add(cg); cells.push({ g: cg, top: top, bot: bot, pv: pv, ff: ff, fb: fb, cur: ' ', prev: ' ', ft: -9 }); }
+    var bm = new THREE.MeshPhysicalMaterial({ color: 0x2a2140, roughness: 0.35, metalness: 0.2, clearcoat: 0.8, clearcoatRoughness: 0.15 }), rm = new THREE.MeshStandardMaterial({ color: 0x8c80b0, metalness: 1, roughness: 0.25 });
+    var bodyGeo = function (w, h) { var gg = new THREE.ExtrudeGeometry(rrShape(w, h, 0.28), { depth: 0.22, bevelEnabled: true, bevelThickness: 0.05, bevelSize: 0.05, bevelSegments: 3 }); gg.translate(0, 0, -0.3); return gg; };
+    var body = new THREE.Mesh(bodyGeo(1, 1), bm); board.add(body);
+    var bolts = [-1, 1].map(function (s) { var b = new THREE.Mesh(new THREE.SphereGeometry(0.07, 16, 10), rm); board.add(b); return b; });
+    var scv = document.createElement('canvas'); scv.width = 1024; scv.height = 64; var stx = new THREE.CanvasTexture(scv); stx.encoding = THREE.sRGBEncoding; var sp = new THREE.Mesh(new THREE.PlaneGeometry(6, 0.375), new THREE.MeshBasicMaterial({ map: stx, transparent: true, toneMapped: false, depthWrite: false })); board.add(sp);
+    var gl = new THREE.PointLight(0xffd166, 0, 6, 1.5); gl.position.set(0, 0.2, 1.5); board.add(gl);
+    g.userData = { board: board, cells: cells, body: body, bodyGeo: bodyGeo, bolts: bolts, scv: scv, stx: stx, sp: sp, gm: gm, rect: rect, setUV: setUV, CW: CW, CHH: CHH, n: -1, sub: null, gl: gl };
+    return g;
+  }, pose: function (F, g, t, live) {
+    var u = g.userData, inf = live && live.info || { cells: [], sub: '' }, n = Math.min(16, inf.cells.length || 10), W = n * (u.CW + 0.1) - 0.1 + 0.9, Hh = u.CHH + 0.95;
+    if (u.n !== n) { u.n = n; u.body.geometry.dispose(); u.body.geometry = u.bodyGeo(W, Hh); u.cells.forEach(function (c, i) { c.g.visible = i < n; c.g.position.set(-W / 2 + 0.45 + u.CW / 2 + i * (u.CW + 0.1), 0.2, 0); c.cur = c.prev = ' '; c.ft = -9; }); u.bolts[0].position.set(-W / 2 + 0.22, Hh / 2 - 0.22, -0.02); u.bolts[1].position.set(W / 2 - 0.22, Hh / 2 - 0.22, -0.02); u.sp.position.set(0, -Hh / 2 + 0.3, 0.0); u.lit = null; }
+    if (u.sub !== inf.sub) { u.sub = inf.sub; var x = u.scv.getContext('2d'); x.clearRect(0, 0, 1024, 64); x.font = '800 34px ' + FONT; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillStyle = '#b8aecf'; x.fillText((inf.sub || '').toUpperCase().split('').join('\u200a'), 512, 34); u.stx.needsUpdate = true; }
+    var lit = !!(inf.w && inf.w.classList.contains('lit')); if (u.lit !== lit) { u.lit = lit; u.gm.color.setHex(lit ? 0xffd166 : 0xffffff); u.litT = t; }
+    u.gl.intensity = lit ? 10 * Math.exp(-(t - u.litT) * 2) + 2 : 0;
+    u.cells.forEach(function (c, i) { if (i >= n) { return; } var el = inf.cells[i], ch = el ? (el.textContent || ' ').toUpperCase().charAt(0) || ' ' : 'POENGTAVLA'.charAt(i) || ' ';
+      if (ch !== c.cur) { c.prev = c.cur; c.cur = ch; c.ft = t; }
+      var p = Math.min(1, (t - c.ft) / 0.085); u.setUV(c.top, u.rect(c.cur, 0)); u.setUV(c.bot, u.rect(p < 1 ? c.prev : c.cur, 1)); u.setUV(c.ff, u.rect(c.prev, 0)); u.setUV(c.fb, u.rect(c.cur, 1), true);
+      c.pv.visible = p < 1; c.pv.rotation.x = -Math.PI * p; });
+    // tavla faller inn ovenfra med sving, og ut nedover
+    if (inf.w && inf.w.classList.contains('out')) { if (u.tOut == null || u.tOut > t) { u.tOut = t; } } else { u.tOut = null; }
+    var k = Math.min(1, t / 0.55), e = 1 + 2.4 * Math.pow(k - 1, 3) + 1.4 * Math.pow(k - 1, 2), o = u.tOut != null ? sm(u.tOut, u.tOut + 0.5, t) : 0, sc = Math.min(1, 9.6 / W);
+    u.board.scale.setScalar(sc); u.board.position.set(0, L(6, 0.15, e) - o * 7, L(-1, 0, e)); u.board.rotation.set(L(-0.6, 0.1, e) + Math.sin(t * 1.3) * 0.03 + o * 0.5, Math.sin(t * 0.8) * 0.06, L(0.08, -0.035, e) + o * 0.07);
+    F.spots.forEach(function (sp) { sp.intensity = 0; }); F.key.intensity = 1.1; F.key.position.set(-2, 5, 9); F.rim.intensity = 0.8;
+    F.cam.position.set(0, 0.3, 10); F.cam.lookAt(0, 0, 0); F.cam.fov = 34; F.cam.updateProjectionMatrix();
+  } };
+  MAP.fp = 'flapw';
+
   // koble på: se etter at wrapperne får .go
   function hook() {
     var st = document.getElementById('stage'); if (!st) { return; }
@@ -25635,6 +25678,7 @@ html[data-kul=bar] #phone::before{background-image:url(/elgfest/studio/m-bar.jpg
 #podw.f3 .plab{z-index:2}
 #vsw.f3 .vl,#vsw.f3 .vr,#vsw.f3 .vsx{display:none}
 #vsw.f3 .vt,#vsw.f3 .vsub{z-index:8}
+#flapw.f3 .fboard{visibility:hidden}
 
 </style>
 <script id="filmJs">
