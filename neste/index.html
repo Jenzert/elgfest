@@ -23577,6 +23577,45 @@ html.lett #mtfilm .mtspot{display:none}
 #lnfilm .lns{position:absolute;left:0;right:0;top:calc(44% + 226px);text-align:center;font:800 24px/1 var(--body);letter-spacing:.2em;text-transform:uppercase;color:rgba(255,235,245,.9);opacity:0}
 #lnfilm.go .lns{animation:x2Sub .5s ease 2.1s both}
 
+/* FILM: Sabotasjequiz «SABOTASJE AVVERGET!» – bomba desarmeres (rød ledning klippes, nedtellingen stopper på 00:01) */
+#avfilm{position:absolute;inset:0;z-index:60;pointer-events:none;overflow:hidden;visibility:hidden}
+#avfilm.go{visibility:visible;animation:x2Fade 3.2s ease both}
+#avfilm .avdim{position:absolute;inset:0;background:radial-gradient(ellipse 60% 60% at 50% 42%,rgba(60,20,10,.75),rgba(5,3,3,.95) 72%)}
+#avfilm.go .avdim{animation:avAlarm .5s steps(1) 4}
+@keyframes avAlarm{50%{background:radial-gradient(ellipse 60% 60% at 50% 42%,rgba(140,20,10,.75),rgba(20,3,3,.95) 72%)}}
+#avfilm .avbomb{position:absolute;left:50%;top:38%;width:420px;height:220px;margin:-110px 0 0 -210px;opacity:0}
+#avfilm .avst{position:absolute;top:30px;width:90px;height:170px;border-radius:14px;background:linear-gradient(90deg,#7a2a14,#c8562e 40%,#e27a45 55%,#8a3418);box-shadow:inset 0 -10px 16px rgba(0,0,0,.35),0 12px 22px rgba(0,0,0,.55)}
+#avfilm .avst:before{content:'';position:absolute;left:-4px;right:-4px;top:26px;height:14px;background:#2b2f36;box-shadow:0 100px 0 #2b2f36}
+#avfilm .avst.s1{left:10px}#avfilm .avst.s2{left:110px}#avfilm .avst.s3{right:10px}
+#avfilm .avclock{position:absolute;left:150px;top:0;width:170px;height:84px;border-radius:10px;background:linear-gradient(#3a3f47,#1c1f25);box-shadow:0 0 0 4px #5d6674,0 10px 18px rgba(0,0,0,.6)}
+#avfilm .avclock b{position:absolute;left:10px;right:10px;top:12px;bottom:12px;border-radius:6px;background:#160404;font:800 46px/60px ui-monospace,Menlo,monospace;color:#ff3b2a;text-align:center;letter-spacing:.06em;text-shadow:0 0 12px #ff3b2a}
+#avfilm .avclock b.stop{color:#7dff9a;text-shadow:0 0 12px #2fe070;background:#041608}
+#avfilm .avw{position:absolute;height:9px;border-radius:5px;box-shadow:0 2px 3px rgba(0,0,0,.5);transform-origin:0 50%}
+#avfilm .avw.r{left:100px;top:56px;width:76px;background:#e2412f;transform:rotate(38deg);transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+#avfilm .avw.r2{left:159px;top:102px;width:76px;background:#e2412f;transform:rotate(38deg);transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+#avfilm .avw.r.cut{transform:rotate(56deg)}#avfilm .avw.r2.cut{transform:translate(10px,14px) rotate(24deg)}
+#avfilm .avw.b{left:200px;top:70px;width:110px;background:#3a8cff;transform:rotate(60deg)}
+#avfilm .avw.y{left:320px;top:60px;width:90px;background:#ffd23f;transform:rotate(130deg)}
+
+#avfilm .avcut{position:absolute;left:100px;top:70px;width:120px;height:130px;opacity:0;filter:drop-shadow(0 6px 8px rgba(0,0,0,.6))}
+#avfilm .avcut i{position:absolute;left:50%;top:0;width:20px;height:130px;margin-left:-10px;border-radius:10px 10px 6px 6px;transform-origin:50% 26%;background:linear-gradient(90deg,#9aa3b1,#eef1f6 50%,#8c95a3) 0 0/100% 32% no-repeat,linear-gradient(90deg,#a32a1d,#ff6b5a 50%,#a32a1d) 0 100%/100% 64% no-repeat;box-shadow:0 0 0 2px #1c1f25}
+#avfilm .avcut i:first-child{transform:rotate(-24deg)}#avfilm .avcut i:last-child{transform:rotate(24deg)}
+#avfilm.go .avcut{animation:avCutIn 3.2s cubic-bezier(.3,1.4,.5,1) both}
+@keyframes avCutIn{0%,20%{opacity:0;transform:translate(160px,140px) rotate(30deg)}34%{opacity:1;transform:none}86%{opacity:1}100%{opacity:0}}
+#avfilm.go .avcut i:first-child{animation:avSnipL 3.2s ease both}
+#avfilm.go .avcut i:last-child{animation:avSnipR 3.2s ease both}
+@keyframes avSnipL{0%,38%{transform:rotate(-24deg)}44%,100%{transform:rotate(-4deg)}}
+@keyframes avSnipR{0%,38%{transform:rotate(24deg)}44%,100%{transform:rotate(4deg)}}
+#avfilm.go .avbomb{animation:avBomb 3.2s cubic-bezier(.3,1.4,.5,1) both}
+@keyframes avBomb{0%{opacity:0;transform:scale(.5) rotate(-6deg)}12%{opacity:1;transform:none}86%{opacity:1}100%{opacity:0;transform:scale(.96)}}
+#avfilm .avsp{position:absolute;left:50%;top:38%;width:4px;height:12px;margin:-6px 0 0 -2px;border-radius:2px;background:#fff6c8;opacity:0}
+#avfilm.go .avsp{animation:blSp .5s ease-out 1.38s both}
+#avfilm .avt{position:absolute;left:0;right:0;top:calc(38% + 150px);text-align:center;font:800 82px/1 var(--display);letter-spacing:.04em;color:#c9ffd8;text-shadow:0 6px 0 #1d6a3a,0 0 46px rgba(60,230,120,.6);opacity:0}
+#avfilm.go .avt{animation:x2Slam .45s cubic-bezier(.3,1.6,.5,1) 1.55s both}
+#avfilm .avs{position:absolute;left:0;right:0;top:calc(38% + 250px);text-align:center;font:800 24px/1 var(--body);letter-spacing:.2em;text-transform:uppercase;color:rgba(230,255,238,.92);opacity:0}
+#avfilm.go .avs{animation:x2Sub .5s ease 1.9s both}
+@media (prefers-reduced-motion:reduce){#avfilm.go .avdim{animation:none}}
+
 </style>
 <script id="studioJs">/* STUDIO: legger studio-lagene inn i #stage .bg og slår dem på utenfor lobbyen */
 (function () {
@@ -24443,6 +24482,38 @@ window.__kulLys = function (bg) {
     var b = document.getElementById('bubble'); if (!b) { return; }
     new MutationObserver(function () { var t = b.getAttribute('aria-label') || '', m;
       if ((m = /^Fra «([\s\S]+)» til «([\s\S]+)»\. Klassisk\.$/.exec(t)) || (m = /^Det startet som «([\s\S]+)»\. Det endte som «([\s\S]+)»\. Jeg er stolt\.$/.exec(t)) || (m = /^«([\s\S]+)» ble til «([\s\S]+)»\. Sånn går det\.$/.exec(t))) { play(m[1], m[2]); }
+    }).observe(b, { attributes: true, attributeFilter: ['aria-label'] });
+  }
+  if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', hook); } else { hook(); }
+})();
+
+/* FILM: Sabotasjequiz «SABOTASJE AVVERGET!» når den saboterte likevel svarer riktig. __avPlay(offer, sabotør). Av med window.__utenAvverget */
+(function () {
+  if (window.__avFilm) { return; } window.__avFilm = true;
+  var last = 0, __fSeq = 0;
+  function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function play(n, by) {
+    if (window.__utenAvverget) { return; }
+    var st = document.getElementById('stage'); if (!st || /mobil/.test(location.hash)) { return; }
+    var now = Date.now(); if (now - last < 4000) { return; } last = now; var my = ++__fSeq;
+    var w = document.getElementById('avfilm'); if (!w) { w = document.createElement('div'); w.id = 'avfilm'; w.setAttribute('aria-hidden', 'true'); st.appendChild(w); }
+    var html = '<i class="avdim"></i><div class="avbomb"><i class="avst s1"></i><i class="avst s2"></i><i class="avst s3"></i><i class="avw b"></i><i class="avw y"></i><i class="avw r"></i><i class="avw r2"></i><div class="avclock"><b>00:03</b></div><div class="avcut"><i></i><i></i></div></div>', k;
+    for (k = 0; k < 10; k++) { html += '<i class="avsp" style="--a:' + (k * 36 + Math.random() * 20).toFixed(0) + 'deg"></i>'; }
+    html += '<div class="avt">SABOTASJE AVVERGET!</div><div class="avs">' + esc(n) + ' klarte det' + (by ? ' tross ' + esc(by) : '') + '</div>';
+    w.innerHTML = html; w.classList.remove('go'); void w.offsetWidth; w.classList.add('go');
+    var clk = w.querySelector('.avclock b'), wr = w.querySelectorAll('.avw.r, .avw.r2');
+    setTimeout(function () { if (my === __fSeq) { clk.textContent = '00:02'; } }, 450);
+    setTimeout(function () { if (my === __fSeq) { clk.textContent = '00:01'; } }, 950);
+    setTimeout(function () { if (my === __fSeq) { Array.prototype.forEach.call(wr, function (e) { e.classList.add('cut'); }); clk.classList.add('stop'); } }, 1380);
+    var S = window.__elg && window.__elg.SFX; function sfx(nm, d) { setTimeout(function () { try { S && S.play(nm); } catch (e) {} }, d); }
+    sfx('tick', 100); sfx('tick', 500); sfx('tick', 950); sfx('clunk', 1380); sfx('ding', 1500); sfx('fanfare', 1650);
+    if (!window.__x2Hold) { setTimeout(function () { if (my !== __fSeq) { return; } w.classList.remove('go'); w.innerHTML = ''; }, 3300); }
+  }
+  window.__avPlay = play;
+  function hook() {
+    var b = document.getElementById('bubble'); if (!b) { return; }
+    new MutationObserver(function () { var t = b.getAttribute('aria-label') || '', m;
+      if ((m = / Og (.+?) klarte det selv om (.+?) saboterte\. Bonus!/.exec(t))) { play(m[1], m[2]); }
     }).observe(b, { attributes: true, attributeFilter: ['aria-label'] });
   }
   if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', hook); } else { hook(); }
