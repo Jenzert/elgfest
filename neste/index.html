@@ -23617,6 +23617,15 @@ html.lett #mtfilm .mtspot{display:none}
 @media (prefers-reduced-motion:reduce){#avfilm.go .avdim{animation:none}}
 
 </style>
+<style id="dagligCss">
+/* DAGLIG: små lesbarhets- og kvalitetsløft (en regel per løft, nyeste nederst) */
+/* løft 9: Sabotasjequiz – «X velger sabotasje» på mørk glassplakett, ikke rett oppå kulisseskiltet */
+.sabt{position:relative;padding:12px 24px 14px;border-radius:16px;background:linear-gradient(180deg,rgba(26,16,34,.82),rgba(12,8,20,.9));-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+  box-shadow:0 0 0 1px rgba(255,255,255,.14),inset 0 1px 0 rgba(255,255,255,.16),0 14px 28px rgba(0,0,0,.5)}
+.sabt:before{content:'';position:absolute;left:18px;right:18px;top:0;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,var(--acc,#ff6b5a),transparent);opacity:.8}
+.sabt b{text-shadow:0 2px 0 rgba(0,0,0,.35)}
+
+</style>
 <script id="studioJs">/* STUDIO: legger studio-lagene inn i #stage .bg og slår dem på utenfor lobbyen */
 (function () {
   function init() {
