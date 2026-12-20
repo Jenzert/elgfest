@@ -12696,7 +12696,7 @@ else if (best) { say(fill(pick(EST_LINES.win), { n: ranked.filter(function (k) {
 else { say('Ingen gjettet. Elgen er skuffa.', 'sur'); }
 $('wSub').textContent = best ? 'Nærmest: ' + (P(best) ? P(best).n : '?') + ' (' + estFmt(dist[best]) + ' unna)' : 'Ingen gjettet';
 await wait(2600);
-if (worst && ranked.length > 2 && dist[worst] > (hi - lo) * 0.25 && Math.random() < 0.6) { say(fill(pick(EST_LINES.far), { n: P(worst) ? P(worst).n : '?', d: estFmt(dist[worst]) + ' ' + q[4] }), 'ler'); await wait(2600); }
+if (worst && ranked.length > 2 && dist[worst] > (hi - lo) * 0.25 && Math.random() < 0.6) { say(fill(pick(EST_LINES.far), { n: P(worst) ? P(worst).n : '?', d: estFmt(dist[worst]) + (q[4] ? ' ' + q[4] : (/år\b/i.test(q[1]) ? ' år' : '')) }), 'ler'); await wait(2600); }
 }
 
 // ================= Sabotasjequiz =================
