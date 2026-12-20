@@ -24235,3 +24235,26 @@ window.__kulLys = function (bg) {
 
 </script>
 
+<script>/*LAGG7 vibe-forvarming*/
+(function () {
+  if (/mobil/.test(location.hash)) { return; }
+  var tries = 0;
+  function go() {
+    if (++tries > 40 || window.__vcWarm) { return; }
+    var e = window.__elg, ph = e && e.H ? e.H.phase : '';
+    if (ph !== 'lobby' || (e.H && e.H.vc) || !window.THREE || typeof buildVibeStage !== 'function' || (window.__warmOk && !__warmOk())) { setTimeout(go, 5000); return; }
+    (window.requestIdleCallback || function (f) { return setTimeout(f, 50); })(function () {
+      if (window.__vcWarm || (window.__elg && __elg.H && (__elg.H.phase !== 'lobby' || __elg.H.vc)) || (window.__animNow && __animNow())) { setTimeout(go, 5000); return; }
+      window.__vcWarm = true;
+      try {
+        var cv = window.__vcCv || (window.__vcCv = document.createElement('canvas'));
+        if (!window.__vcCv.className) { cv.className = 'vc2cv'; }
+        var S = buildVibeStage(THREE, cv, { w: 1280, h: 720, pr: 1 });
+        if (S && S.render) { S.render(0.5); }
+        if (S && S.stop) { S.stop(); }
+      } catch (x) {}
+    }, { timeout: 3000 });
+  }
+  setTimeout(go, 30000);
+})();
+</script>
