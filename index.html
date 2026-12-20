@@ -2277,7 +2277,7 @@ animation:fmfoam 3.2s ease-in-out infinite}
 .fcell .ft{top:4px;border-radius:7px 7px 2px 2px;align-items:flex-start}
 .fcell .fb{bottom:4px;border-radius:2px 2px 7px 7px;align-items:flex-end;background:linear-gradient(#1F1933,#2A2242)}
 .fcell .ff{top:4px;border-radius:7px 7px 2px 2px;align-items:flex-start;transform-origin:50% 100%;opacity:0}
-.fcell.flip .ff{animation:fflap .11s linear}
+.fcell.flip .ff{animation:fflap .11s linear}.fcell.flip2 .ff{animation:fflap2 .11s linear}@keyframes fflap2{0%{transform:rotateX(0);opacity:1}100%{transform:rotateX(-90deg);opacity:1}}/*LAGG3*/
 @keyframes fflap{0%{transform:rotateX(0);opacity:1}100%{transform:rotateX(-90deg);opacity:1}}
 .fcell b{display:block;font:800 92px/114px var(--display);color:#F6F1E7;height:114px}
 .fcell:after{content:'';position:absolute;left:0;right:0;top:50%;height:4px;margin-top:-2px;background:#0C0818}
@@ -10106,7 +10106,7 @@ txt.split('').forEach(function (ch, i) { var c = h('div', 'fcell'); var top = h(
 board.appendChild(row); var sb = h('div', 'fsub', sub || ''); board.appendChild(sb); board.appendChild(h('i', 'fbolt l')); board.appendChild(h('i', 'fbolt r')); w.appendChild(board);
 void w.offsetWidth; w.classList.add('go'); SFX.play('whoosh');
 function setC(c, ch) { c.el.querySelectorAll('b').forEach(function (b) { b.textContent = ch; }); }
-cells.forEach(function (c) { var n = 5 + c.i * 2, k = 0; later(380, function step() { if (!w.isConnected || c.el.classList.contains('done')) { return; } var ch = k >= n ? c.to : FLAP_CH[Math.floor(Math.random() * FLAP_CH.length)]; setC(c, ch); c.el.classList.remove('flip'); void c.el.offsetWidth; c.el.classList.add('flip'); if (k % 2 === 0) { SFX.play('owclack'); } k++; if (k <= n) { setTimeout(step, T(55)); } else { c.el.classList.add('done'); } }); });
+cells.forEach(function (c) { var n = 5 + c.i * 2, k = 0; later(380, function step() { if (!w.isConnected || c.el.classList.contains('done')) { return; } var ch = k >= n ? c.to : FLAP_CH[Math.floor(Math.random() * FLAP_CH.length)]; setC(c, ch); if (c.el.classList.contains('flip')) { c.el.classList.remove('flip'); c.el.classList.add('flip2'); } else { c.el.classList.remove('flip2'); c.el.classList.add('flip'); } if (k % 2 === 0) { SFX.play('owclack'); } k++; if (k <= n) { setTimeout(step, T(55)); } else { c.el.classList.add('done'); } }); });
 var dur = 380 + (5 + cells.length * 2) * 55 + 250;
 later(dur, function () { /* FLAPSIKKER */ cells.forEach(function (c) { if (!c.el.classList.contains('done')) { setC(c, c.to); c.el.classList.add('done'); } }); w.classList.add('lit'); SFX.play('sting'); });
 return wait(dur + 650).then(function () { w.classList.add('out'); later(700, function () { w.remove(); }); return wait(260); });
