@@ -23486,6 +23486,37 @@ html.lett #mtfilm .mtspot{display:none}
 #gagfx.go .gghrt{animation:gagHrt 1.8s ease-out both}
 @keyframes gagHrt{0%{opacity:0;transform:translateY(0) scale(.3)}20%{opacity:1;transform:translateY(-20px) scale(1)}100%{opacity:0;transform:translateY(-130px) translateX(var(--hx)) scale(.8)}}
 
+/* FILM: Elgreflekser «NY REKORD!» – stoppeklokke og lyn når noen slår kveldens raskeste tid */
+#rkdfilm{position:absolute;inset:0;z-index:60;pointer-events:none;overflow:hidden;visibility:hidden}
+#rkdfilm.go{visibility:visible;animation:x2Fade 3s ease both}
+#rkdfilm .rddim{position:absolute;inset:0;background:radial-gradient(ellipse 60% 60% at 50% 42%,rgba(20,40,60,.55),rgba(3,5,10,.93) 72%)}
+#rkdfilm .rdflash{position:absolute;inset:0;background:#e8f4ff;opacity:0;mix-blend-mode:screen}
+#rkdfilm.go .rdflash{animation:rdFlash 3s steps(1) both}
+@keyframes rdFlash{0%{opacity:0}4%{opacity:.85}6%{opacity:0}9%{opacity:.5}11%{opacity:0}38%{opacity:.6}40%{opacity:0}}
+#rkdfilm .rdbolt{position:absolute;top:-4%;width:120px;height:62%;opacity:0;background:linear-gradient(#fff,#bfe3ff);filter:drop-shadow(0 0 14px #7cc8ff) drop-shadow(0 0 30px #4a9cff);
+  clip-path:polygon(52% 0,30% 44%,48% 44%,22% 100%,74% 36%,54% 36%,78% 0)}
+#rkdfilm.go .rdbolt{animation:rdBolt 3s steps(1) both}
+@keyframes rdBolt{0%{opacity:0}4%{opacity:1}7%{opacity:0}9%{opacity:1}12%{opacity:0}38%{opacity:1}41%{opacity:0}}
+#rkdfilm .rdwatch{position:absolute;left:50%;top:40%;width:300px;height:300px;margin:-150px 0 0 -150px;border-radius:50%;opacity:0;
+  background:radial-gradient(circle at 50% 50%,#f8f6ef 0 62%,#d9d4c4 63% 66%,transparent 67%),radial-gradient(circle at 35% 28%,#fafcff,#b3bcc9 40%,#5d6674 75%,#2c323b);
+  box-shadow:0 26px 50px rgba(0,0,0,.65),0 0 60px rgba(124,200,255,.35)}
+#rkdfilm .rdwatch:before{content:'';position:absolute;left:50%;top:-46px;width:44px;height:40px;margin-left:-22px;border-radius:8px 8px 4px 4px;background:linear-gradient(90deg,#8c95a3,#eef1f6,#8c95a3)}
+#rkdfilm .rdwatch:after{content:'';position:absolute;left:50%;top:-62px;width:70px;height:20px;margin-left:-35px;border-radius:10px;background:linear-gradient(90deg,#8c95a3,#eef1f6,#8c95a3)}
+#rkdfilm .rdtick{position:absolute;left:50%;top:50%;width:4px;height:16px;margin:-8px 0 0 -2px;background:#2c323b;transform:rotate(var(--a)) translateY(-118px)}
+#rkdfilm .rdhand{position:absolute;left:50%;top:50%;width:6px;height:120px;margin:-114px 0 0 -3px;border-radius:3px;background:#e2412f;transform-origin:50% 114px;box-shadow:0 0 6px rgba(226,65,47,.6)}
+#rkdfilm .rdhand:after{content:'';position:absolute;left:50%;top:106px;width:22px;height:22px;margin-left:-11px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#c63b2a)}
+#rkdfilm.go .rdwatch{animation:rdWatch 3s cubic-bezier(.3,1.5,.5,1) both}
+@keyframes rdWatch{0%{opacity:0;transform:scale(.3) rotate(-30deg)}14%{opacity:1;transform:scale(1.06)}20%{transform:none}38%{transform:none}40%{transform:translateY(-6px)}43%{transform:none}86%{opacity:1}100%{opacity:0;transform:scale(.95)}}
+#rkdfilm.go .rdhand{animation:rdHand 1.1s cubic-bezier(.2,.7,.3,1) .35s both}
+@keyframes rdHand{from{transform:rotate(-30deg)}to{transform:rotate(var(--end))}}
+#rkdfilm .rdtime{position:absolute;left:50%;top:calc(40% + 40px);width:220px;margin-left:-110px;text-align:center;font:800 46px/1 ui-monospace,Menlo,monospace;color:#1c1f25;letter-spacing:.02em}
+#rkdfilm .rdtime small{font-size:22px;margin-left:4px;color:#5d6674}
+#rkdfilm .rdt{position:absolute;left:0;right:0;top:calc(40% + 190px);text-align:center;font:800 100px/1 var(--display);letter-spacing:.05em;color:#dff1ff;text-shadow:0 6px 0 #2a5a8a,0 0 46px rgba(124,200,255,.85);opacity:0}
+#rkdfilm.go .rdt{animation:x2Slam .45s cubic-bezier(.3,1.6,.5,1) 1.25s both}
+#rkdfilm .rds{position:absolute;left:0;right:0;top:calc(40% + 300px);text-align:center;font:800 26px/1 var(--body);letter-spacing:.2em;text-transform:uppercase;color:rgba(225,240,255,.92);opacity:0}
+#rkdfilm.go .rds{animation:x2Sub .5s ease 1.6s both}
+@media (prefers-reduced-motion:reduce){#rkdfilm .rdflash,#rkdfilm .rdbolt{display:none}}
+
 </style>
 <script id="studioJs">/* STUDIO: legger studio-lagene inn i #stage .bg og slår dem på utenfor lobbyen */
 (function () {
@@ -24262,6 +24293,40 @@ window.__kulLys = function (bg) {
       else if (/^Svarer du med et spørsmål\?/.test(t)) { play('spm'); }
       else if (/^(Dere skriver om meg\.|Elg i svaret\. Smisking virker)/.test(t)) { play('elg'); }
       else if (/(Kort og godt\. Mest kort\.|^Ett ord\. Modig\. Eller lat\.|Det er ikke et svar, det er et sukk\.)/.test(t)) { play('kort'); }
+    }).observe(b, { attributes: true, attributeFilter: ['aria-label'] });
+  }
+  if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', hook); } else { hook(); }
+})();
+
+/* FILM: Elgreflekser «NY REKORD!» når noen slår kveldens raskeste reaksjonstid (ikke første runde). __rdPlay(navn, sek, forrige). Av med window.__utenRekord */
+(function () {
+  if (window.__rdFilm) { return; } window.__rdFilm = true;
+  var last = 0, __fSeq = 0, best = null, nRek = 0;
+  function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function play(name, sec, prev) {
+    if (window.__utenRekord) { return; }
+    var st = document.getElementById('stage'); if (!st || /mobil/.test(location.hash)) { return; }
+    var now = Date.now(); if (now - last < 4000) { return; } last = now; var my = ++__fSeq;
+    var w = document.getElementById('rkdfilm'); if (!w) { w = document.createElement('div'); w.id = 'rkdfilm'; w.setAttribute('aria-hidden', 'true'); st.appendChild(w); }
+    var html = '<i class="rddim"></i><i class="rdflash"></i><i class="rdbolt" style="left:18%"></i><i class="rdbolt" style="left:74%;transform:scaleX(-1)"></i><div class="rdwatch">', k;
+    for (k = 0; k < 12; k++) { html += '<i class="rdtick" style="--a:' + (k * 30) + 'deg"></i>'; }
+    html += '<i class="rdhand" style="--end:' + Math.round(Math.min(1, sec) * 360) + 'deg"></i><div class="rdtime">' + sec.toFixed(2).replace('.', ',') + '<small>s</small></div></div>' +
+      '<div class="rdt">NY REKORD!</div><div class="rds">' + esc(name) + (prev ? ' · forrige rekord ' + prev.toFixed(2).replace('.', ',') + ' s' : '') + '</div>';
+    w.innerHTML = html; w.classList.remove('go'); void w.offsetWidth; w.classList.add('go');
+    var S = window.__elg && window.__elg.SFX; function sfx(nm, d) { setTimeout(function () { try { S && S.play(nm); } catch (e) {} }, d); }
+    sfx('bang', 100); sfx('tick', 400); sfx('tick', 700); sfx('ding', 1150); sfx('fanfare', 1300);
+    if (!window.__x2Hold) { setTimeout(function () { if (my !== __fSeq) { return; } w.classList.remove('go'); w.innerHTML = ''; }, 3100); }
+  }
+  window.__rdPlay = play;
+  function hook() {
+    var b = document.getElementById('bubble'); if (!b) { return; }
+    new MutationObserver(function () { var t = b.getAttribute('aria-label') || '';
+      if (/^Elgreflekser\. Se på TV-en/.test(t)) { best = null; nRek = 0; return; }
+      if (!/^(.+? var lynrask!|.+? tok den\. Hvordan\?|Raskest var .+?\.)$/.test(t)) { return; }
+      var e = document.getElementById('wSub'), m = e && /^Raskest: (.+) på ([\d.]+) s/.exec(e.textContent || '');
+      if (!m) { return; } var sec = parseFloat(m[2]); if (!(sec > 0)) { return; }
+      if (best == null) { best = sec; return; }
+      if (sec < best) { var prev = best; best = sec; if (prev - sec >= 0.02 && nRek < 2) { nRek++; play(m[1], sec, prev); } }
     }).observe(b, { attributes: true, attributeFilter: ['aria-label'] });
   }
   if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', hook); } else { hook(); }
