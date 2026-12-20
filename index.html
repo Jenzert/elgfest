@@ -25783,6 +25783,37 @@ html[data-kul=bar] #phone::before{background-image:url(/elgfest/studio/m-bar.jpg
   } };
   MAP.ak = 'aukw';
 
+
+  // ===== OVERGANG «Runde N» i Hvem skrev? (envWipe): konvolutt med vokssegl, klaffen åpnes og kortet glir opp =====
+  PROPS.ev = { dur: 2.3, info: function (w) { var b = w.querySelector('.ecard b'), s2 = w.querySelector('.esub'); return { txt: b ? b.textContent : 'Runde', sub: s2 ? s2.textContent : '' }; }, build: function (F) {
+    var g = new THREE.Group(), env = new THREE.Group(); g.add(env); var W = 4.2, H = 2.7;
+    var grain = tex(256, 256, function (x, w, h) { x.fillStyle = '#fff'; x.fillRect(0, 0, w, h); for (var i = 0; i < 2600; i++) { x.fillStyle = 'rgba(' + (Math.random() < 0.5 ? '120,90,50' : '255,255,255') + ',' + (0.04 + Math.random() * 0.08).toFixed(2) + ')'; x.fillRect(Math.random() * w, Math.random() * h, 1 + Math.random() * 2, 1); } }); grain.wrapS = grain.wrapT = THREE.RepeatWrapping; grain.repeat.set(2, 2);
+    var pap = new THREE.MeshStandardMaterial({ color: 0xf0d9a8, map: grain, roughness: 0.85, side: THREE.DoubleSide }), pap2 = new THREE.MeshStandardMaterial({ color: 0xe2c48c, map: grain, roughness: 0.85, side: THREE.DoubleSide }), inner = new THREE.MeshStandardMaterial({ color: 0x8f2b2b, roughness: 0.7, side: THREE.DoubleSide });
+    var back = new THREE.Mesh(new THREE.PlaneGeometry(W, H), inner); back.position.z = -0.06; env.add(back); var backO = new THREE.Mesh(new THREE.BoxGeometry(W, H, 0.02), pap2); backO.position.z = -0.08; env.add(backO);
+    var fs = new THREE.Shape(); fs.moveTo(-W / 2, -H / 2); fs.lineTo(W / 2, -H / 2); fs.lineTo(W / 2, H / 2 - 0.05); fs.lineTo(0, -0.15); fs.lineTo(-W / 2, H / 2 - 0.05); fs.lineTo(-W / 2, -H / 2);
+    var front = new THREE.Mesh(new THREE.ShapeGeometry(fs), pap); front.position.z = 0.06; env.add(front);
+    var seam = new THREE.Mesh(new THREE.ShapeGeometry(new THREE.Shape([new THREE.Vector2(-W / 2, -H / 2), new THREE.Vector2(0, 0.05), new THREE.Vector2(W / 2, -H / 2)])), new THREE.MeshStandardMaterial({ color: 0xe9d4a8, roughness: 0.9, side: THREE.DoubleSide })); seam.position.z = 0.065; env.add(seam);
+    var flp = new THREE.Group(); flp.position.set(0, H / 2, 0.07); var fsh = new THREE.Shape([new THREE.Vector2(-W / 2, 0), new THREE.Vector2(W / 2, 0), new THREE.Vector2(0, -H * 0.62)]); var flap = new THREE.Mesh(new THREE.ShapeGeometry(fsh), pap2); flp.add(flap);
+    var seal = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.34, 0.08, 32), new THREE.MeshPhysicalMaterial({ color: 0x7e0c12, roughness: 0.3, clearcoat: 1 })); seal.rotation.x = Math.PI / 2; seal.position.set(0, -H * 0.58, 0.04); flp.add(seal); env.add(flp);
+    var cv = document.createElement('canvas'); cv.width = 1024; cv.height = 640; var ct = new THREE.CanvasTexture(cv); ct.encoding = THREE.sRGBEncoding; ct.anisotropy = 8;
+    var cgeo = new THREE.ExtrudeGeometry(rrShape(3.6, 2.25, 0.12), { depth: 0.02, bevelEnabled: false }); var card = new THREE.Mesh(cgeo, [new THREE.MeshStandardMaterial({ map: ct, roughness: 0.6 }), new THREE.MeshStandardMaterial({ color: 0xf8f3e6 })]); ct.repeat.set(1 / 3.6, 1 / 2.25); ct.offset.set(0.5, 0.5); env.add(card);
+    g.userData = { env: env, flp: flp, seal: seal, card: card, cv: cv, ct: ct, txt: null, H: H, sp: sparks(g, 14, 0xff8a70, 0.1) };
+    return g;
+  }, pose: function (F, g, t, live) {
+    var u = g.userData, txt = (live && live.info && live.info.txt) || 'Runde 2', sub = live && live.info ? live.info.sub || '' : 'Runde 2 av 5';
+    if (u.txt !== txt + sub) { u.txt = txt + sub; var x = u.cv.getContext('2d'), W = 1024, H = 640; x.fillStyle = '#fdf9ef'; x.fillRect(0, 0, W, H); x.strokeStyle = 'rgba(180,140,80,.45)'; x.lineWidth = 5; x.strokeRect(30, 30, W - 60, H - 60); x.fillStyle = 'rgba(90,70,120,.12)'; for (var i = 0; i < 2; i++) { x.fillRect(120, 500 + i * 40, W - 300, 3); } if (sub) { x.font = '800 54px ' + FONT; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillStyle = '#b0442c'; x.fillText(sub.toUpperCase().split('').join('\u200a'), W / 2, 410); }
+      x.font = '800 ' + (txt.length > 10 ? 130 : 160) + 'px ' + FONT; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillStyle = '#1a1430'; x.fillText(txt, W / 2, 250); x.font = '400 70px serif'; x.fillText('\u270D\uFE0F', W - 130, 525); u.ct.needsUpdate = true; }
+    common(t, 0xffe6c8, 0.45); F.sc.fog.color.setHex(0x1a0810); F.R.setClearColor(0x1a0810, 1); F.spots.forEach(function (sp, i) { sp.intensity = i === 1 ? 30 : 16; });
+    var k = sm(0, 0.45, t), o = t > 1.8 ? sm(1.8, 2.25, t) : 0, op = sm(0.3, 0.62, t), hit = 0.65, cu = sm(0.6, 1.05, t);
+    u.env.position.set(L(-9, 0, k) + o * 10, L(1.2, 1.7, k) - cu * 0.7, 0); u.env.rotation.set(-0.1, L(0.6, 0, k) - o * 0.4, L(0.2, -0.03, k));
+    u.flp.rotation.x = -op * Math.PI * 0.94; u.seal.visible = t < 0.42;
+    poseSparks(u.sp, { x: u.env.position.x, y: u.env.position.y + u.H / 2 - 0.9, z: 0.4 }, t - 0.42, 0.5);
+    u.card.position.set(0, L(-0.2, 2.25, cu), L(0, 0.25, cu)); u.card.rotation.set(L(0, 0.08, cu), 0, L(0, 0.04, cu)); u.card.position.z = cu < 0.02 ? 0 : 0.02 + 0.3 * cu;
+    F.key.intensity = 1.0; F.key.position.set(-3, 6, 8);
+    var c = sm(0, 2.2, t), sh = shake(t, hit, 0.03, 0.2); F.cam.position.set(L(-0.6, 0.4, c) + sh, L(2.6, 3.0, c), L(10.6, 9.8, c)); F.cam.lookAt(0, L(2.1, 2.6, c), 0); F.cam.fov = 36; F.cam.updateProjectionMatrix();
+  } };
+  MAP.ev = 'envw';
+
   // koble på: se etter at wrapperne får .go
   function hook() {
     var st = document.getElementById('stage'); if (!st) { return; }
@@ -25851,6 +25882,9 @@ html[data-kul=bar] #phone::before{background-image:url(/elgfest/studio/m-bar.jpg
 #calw.f3 .cal{visibility:hidden}
 #aukw.f3 .ptag,#aukw.f3 .gav,#aukw.f3 .ablk,#aukw.f3 .ahole,#aukw.f3 .ptag *{visibility:hidden!important}
 #aukw.f3 .asub{z-index:3}
+#envw.f3 .env{visibility:hidden}
+#envw.f3 .esub{visibility:hidden}
+#envw.f3 .twring,#envw.f3 .twfx{display:none}
 
 </style>
 <script id="filmJs">
