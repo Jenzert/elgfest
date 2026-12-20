@@ -23470,6 +23470,21 @@ html.lett #mtfilm .mtspot{display:none}
 #gagfx.go .gglens{animation:gagLens 2.8s cubic-bezier(.4,0,.2,1) both}
 @keyframes gagLens{0%{opacity:0;transform:translate(160px,160px) rotate(20deg)}20%{opacity:1;transform:translate(0,0)}34%{transform:translate(-14px,4px)}48%{transform:translate(10px,-4px)}62%{transform:translate(0,0)}86%{opacity:1}100%{opacity:0;transform:translate(160px,160px)}}
 @media (prefers-reduced-motion:reduce){#stage .txt.gagShake{animation:none}}
+/* emoji / spørsmål / elg */
+#gagfx .ggemo{width:400px;height:200px;white-space:nowrap;text-align:center;font:140px/200px system-ui,'Apple Color Emoji','Segoe UI Emoji',sans-serif;opacity:0;filter:drop-shadow(0 16px 18px rgba(0,0,0,.5))}
+#gagfx.go .ggemo{animation:gagEmo 2.8s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes gagEmo{0%{opacity:0;transform:translateY(60px) scale(.2)}16%{opacity:1;transform:translateY(-40px) scale(1.15) rotate(-8deg)}28%{transform:translateY(0) scale(1) rotate(6deg)}40%{transform:translateY(-18px) rotate(-4deg)}52%{transform:translateY(0) rotate(2deg)}86%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-30px) scale(.9)}}
+#gagfx .ggq{width:150px;height:190px;text-align:center;font:800 190px/190px var(--display);color:#ffd166;opacity:0;transform-origin:50% 90%;
+  text-shadow:0 3px 0 #e0a93a,0 6px 0 #b8761d,0 9px 0 #8a5a14,0 12px 0 #6a420c,0 22px 24px rgba(0,0,0,.55)}
+#gagfx.go .ggq{animation:gagQ 2.8s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes gagQ{0%{opacity:0;transform:scale(.2) rotate(-30deg)}16%{opacity:1;transform:scale(1.1) rotate(10deg)}26%{transform:rotate(-8deg)}36%{transform:rotate(6deg)}46%{transform:rotate(-3deg)}56%{transform:none}86%{opacity:1}100%{opacity:0;transform:scale(.9)}}
+#gagfx .ggant{width:130px;height:130px;opacity:0;transform-origin:50% 100%}
+#gagfx .ggant svg{width:100%;height:100%;filter:drop-shadow(0 4px 3px rgba(0,0,0,.45))}
+#gagfx.go .ggant{animation:gagAnt 2.8s cubic-bezier(.3,1.7,.5,1) both}
+@keyframes gagAnt{0%{opacity:0;transform:scale(var(--fl),0)}18%{opacity:1;transform:scale(var(--fl),1.15)}26%{transform:scale(var(--fl),1)}86%{opacity:1;transform:scale(var(--fl),1)}100%{opacity:0;transform:scale(var(--fl),.6)}}
+#gagfx .gghrt{font:800 46px/1 system-ui,sans-serif;color:#ff5f7e;opacity:0;text-shadow:0 4px 8px rgba(0,0,0,.4)}
+#gagfx.go .gghrt{animation:gagHrt 1.8s ease-out both}
+@keyframes gagHrt{0%{opacity:0;transform:translateY(0) scale(.3)}20%{opacity:1;transform:translateY(-20px) scale(1)}100%{opacity:0;transform:translateY(-130px) translateX(var(--hx)) scale(.8)}}
 
 </style>
 <script id="studioJs">/* STUDIO: legger studio-lagene inn i #stage .bg og slår dem på utenfor lobbyen */
@@ -24189,6 +24204,9 @@ window.__kulLys = function (bg) {
     cs.forEach(function (c) { var t = c.querySelector('.txt').textContent.trim(), sc = 0;
       if (kind === 'caps') { sc = t === t.toUpperCase() && t !== t.toLowerCase() ? 1 + t.length : 0; }
       else if (kind === 'lang') { sc = t.length; }
+      else if (kind === 'emoji') { sc = !/[A-Za-z0-9æøåÆØÅ]/.test(t) ? 5 : 0; }
+      else if (kind === 'spm') { sc = /\?\s*$/.test(t) ? 5 : 0; }
+      else if (kind === 'elg') { sc = /\belg/i.test(t) ? 5 : 0; }
       else { var L = t.replace(/[^\wæøåÆØÅ]/g, '').length; sc = L && L <= 4 ? 10 - L : 0; }
       if (sc > bs) { bs = sc; best = c; } });
     return bs > 0 ? best : null;
@@ -24213,12 +24231,25 @@ window.__kulLys = function (bg) {
       html += '<div class="gg ggroll" style="left:' + (q.x + 18) + 'px;top:' + (q.y + q.h - 6) + 'px;width:' + (q.w - 36) + 'px;--ph:' + ph + 'px"><i class="ggpaper"></i><i class="ggcyl"></i></div>';
       html += '<div class="gg ggtag" style="left:' + (q.x + q.w - 120) + 'px;top:' + (q.y - 26) + 'px">ROMAN</div>';
       sfx('flick', 80); sfx('whoosh', 200); sfx('thud', 1050);
+    } else if (kind === 'emoji') {
+      var em = c.querySelector('.txt').textContent.trim().slice(0, 8);
+      html += '<div class="gg ggemo" style="left:' + (q.x + q.w / 2 - 200) + 'px;top:' + (q.y + q.h / 2 - 110) + 'px"></div>';
+      sfx('pop', 100); sfx('boing', 350);
+    } else if (kind === 'spm') {
+      html += '<div class="gg ggq" style="left:' + (left ? q.x - 40 : q.x + q.w - 110) + 'px;top:' + (q.y - 120) + 'px">?</div>';
+      sfx('boing', 120); sfx('pluck', 500);
+    } else if (kind === 'elg') {
+      var ANT = '<svg viewBox="0 0 90 90"><path d="M44 88 C40 70 36 58 26 50 C18 44 8 42 4 30 C14 36 20 34 22 26 C24 36 30 40 34 34 C34 26 30 18 34 6 C40 16 40 26 42 32 C46 26 50 16 58 10 C56 22 50 32 50 42 C56 38 64 30 74 30 C68 40 58 46 52 54 C50 64 50 76 52 88 Z" fill="#c9a27a" stroke="#6b4a2a" stroke-width="3" stroke-linejoin="round"/></svg>';
+      html += '<div class="gg ggant" style="left:' + (q.x + 6) + 'px;top:' + (q.y - 74) + 'px;--fl:-1">' + ANT + '</div>';
+      html += '<div class="gg ggant" style="left:' + (q.x + q.w - 136) + 'px;top:' + (q.y - 112) + 'px;--fl:1">' + ANT + '</div>';
+      for (k = 0; k < 5; k++) { html += '<i class="gg gghrt" style="left:' + (q.x + q.w * (0.2 + k * 0.15)) + 'px;top:' + (q.y + 10) + 'px;--hx:' + (Math.random() * 60 - 30).toFixed(0) + 'px;animation-delay:' + (0.4 + k * 0.18).toFixed(2) + 's">♥</i>'; }
+      sfx('pluck', 100); sfx('heart', 450);
     } else {
       html += '<div class="gg gglens" style="left:' + (q.x + q.w / 2 - 85) + 'px;top:' + (q.y + q.h / 2 - 95) + 'px"><s></s><i></i></div>';
       html += '<div class="gg ggpow" style="left:' + (q.x + q.w - 60) + 'px;top:' + (q.y - 34) + 'px;font-size:36px">MEST KORT</div>';
       sfx('whoosh', 60); sfx('tick', 900); sfx('pop', 1100);
     }
-    w.innerHTML = html; w.classList.remove('go'); void w.offsetWidth; w.classList.add('go');
+    w.innerHTML = html; if (kind === 'emoji') { w.querySelector('.ggemo').textContent = em; } w.classList.remove('go'); void w.offsetWidth; w.classList.add('go');
     if (!window.__x2Hold) { setTimeout(function () { if (my !== __fSeq) { return; } w.classList.remove('go'); w.innerHTML = ''; }, 3000); }
   }
   window.__ggPlay = play;
@@ -24227,6 +24258,9 @@ window.__kulLys = function (bg) {
     new MutationObserver(function () { var t = b.getAttribute('aria-label') || '';
       if (/^(Hvorfor roper du\?|STORE BOKSTAVER\.)/.test(t)) { play('caps'); }
       else if (/^(Noen skrev en hel roman|Det der er ikke et svar, det er et foredrag|Fikk du betalt per ord)/.test(t)) { play('lang'); }
+      else if (/^(Bare en emoji\.|Bilder i stedet for ord\.)/.test(t)) { play('emoji'); }
+      else if (/^Svarer du med et spørsmål\?/.test(t)) { play('spm'); }
+      else if (/^(Dere skriver om meg\.|Elg i svaret\. Smisking virker)/.test(t)) { play('elg'); }
       else if (/(Kort og godt\. Mest kort\.|^Ett ord\. Modig\. Eller lat\.|Det er ikke et svar, det er et sukk\.)/.test(t)) { play('kort'); }
     }).observe(b, { attributes: true, attributeFilter: ['aria-label'] });
   }
