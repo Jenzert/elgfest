@@ -12935,7 +12935,7 @@ var D = H.dg = { items: [], cur: null, pseudo: { ans: {} }, lies: {}, badT: {}, 
 var dp = freshOrder(SHIRT_DRAW, 'shd'), bp = shuffle(BOT_DRAW), bi = 0; noteSeen('shd', dp.slice(0, H.players.length), SHIRT_DRAW.length);
 H.players.forEach(function (p, i) { var it = { id: 's' + Math.random().toString(36).slice(2, 7), k: p.k, s: null, t: dp[i % dp.length] }; if (p.bot) { it.rec = bp[bi++ % bp.length][1]; } D.items.push(it); });
 // draw
-show('s-write'); $('writeHead').innerHTML = 'Tegn en <em>t-skjorte</em>-tegning!'; $('tiles').textContent = ''; tileFor = [D.pseudo]; renderTiles();
+show('s-write'); $('writeHead').innerHTML = 'Tegn et <em>t-skjortemotiv</em>!'; $('tiles').textContent = ''; tileFor = [D.pseudo]; renderTiles();
 phase('draw'); timer('writeTimer', 'writeSecs', SDRAW_MS); say(pick(SHIRT_LINES.draw));
 D.items.forEach(function (it) { if (it.rec) { later(3000 + Math.random() * 10000, function () { if (H.phase === 'draw' && it.s == null) { it.s = it.rec(J); D.pseudo.ans[it.k] = 1; renderTiles(); pushState(); } }); } });
 function allDrawn() { return D.items.every(function (it) { return it.s != null || !P(it.k); }); }
