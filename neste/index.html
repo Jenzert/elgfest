@@ -23517,6 +23517,25 @@ html.lett #mtfilm .mtspot{display:none}
 #rkdfilm.go .rds{animation:x2Sub .5s ease 1.6s both}
 @media (prefers-reduced-motion:reduce){#rkdfilm .rdflash,#rkdfilm .rdbolt{display:none}}
 
+/* FILM: Elgreflekser «TJUVSTART!» – gult kort og fløyte over spilleren som trykket før signalet */
+#tjfx{position:absolute;inset:0;z-index:57;pointer-events:none;overflow:visible}
+#tjfx .tj{position:absolute;width:160px;height:200px;margin-left:-80px}
+#tjfx .tjcard{position:absolute;left:50%;top:0;width:74px;height:100px;margin-left:-37px;border-radius:7px;background:linear-gradient(135deg,#fff3a0,#ffd23f 45%,#e6b100);
+  box-shadow:inset 0 0 0 2px rgba(255,255,255,.5),0 10px 18px rgba(0,0,0,.45);transform-origin:50% 120%;opacity:0}
+#tjfx .tjcard:after{content:'';position:absolute;left:10px;top:8px;width:20px;height:84px;border-radius:4px;background:linear-gradient(90deg,rgba(255,255,255,.55),transparent)}
+#tjfx .tjhand{position:absolute;left:50%;top:84px;width:40px;height:52px;margin-left:-20px;border-radius:14px 14px 8px 8px;background:linear-gradient(90deg,#1c1f25,#3a3f47 50%,#1c1f25);opacity:0}
+#tjfx .tjhand:before{content:'';position:absolute;left:4px;top:-6px;width:32px;height:16px;border-radius:8px;background:repeating-linear-gradient(90deg,#d9a77a 0 7px,#c08d62 7px 8px)}
+#tjfx .tj.go .tjcard{animation:tjCard 2.4s cubic-bezier(.3,1.6,.5,1) both}
+#tjfx .tj.go .tjhand{animation:tjHand 2.4s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes tjCard{0%{opacity:0;transform:translateY(60px) rotate(-20deg)}16%{opacity:1;transform:translateY(-8px) rotate(8deg)}24%{transform:rotate(4deg)}84%{opacity:1;transform:rotate(4deg)}100%{opacity:0;transform:translateY(40px) rotate(-10deg)}}
+@keyframes tjHand{0%{opacity:0;transform:translateY(60px)}16%{opacity:1;transform:translateY(-8px)}24%{transform:none}84%{opacity:1}100%{opacity:0;transform:translateY(40px)}}
+#tjfx .tjlab{position:absolute;left:50%;top:-38px;white-space:nowrap;transform:translateX(-50%);padding:6px 12px;border-radius:6px;font:800 24px/1 var(--display);letter-spacing:.06em;color:#fff;background:#e2412f;box-shadow:0 0 0 2px #ffd6cf,0 6px 14px rgba(0,0,0,.45);opacity:0}
+#tjfx .tj.go .tjlab{animation:tjLab 2.4s cubic-bezier(.3,1.7,.5,1) .15s both}
+@keyframes tjLab{0%{opacity:0;transform:translateX(-50%) scale(.3)}14%{opacity:1;transform:translateX(-50%) scale(1.1) rotate(-4deg)}22%{transform:translateX(-50%) rotate(-3deg)}84%{opacity:1;transform:translateX(-50%) rotate(-3deg)}100%{opacity:0;transform:translateX(-50%) scale(.8)}}
+#tjfx .tjnote{position:absolute;left:50%;top:40px;font:800 30px/1 system-ui,sans-serif;color:#fff;opacity:0;text-shadow:0 2px 6px rgba(0,0,0,.6)}
+#tjfx .tj.go .tjnote{animation:tjNote 1s ease-out both}
+@keyframes tjNote{0%{opacity:0;transform:translate(0,0) scale(.4)}20%{opacity:1}100%{opacity:0;transform:translate(var(--nx),-70px) scale(1.1)}}
+
 </style>
 <script id="studioJs">/* STUDIO: legger studio-lagene inn i #stage .bg og slår dem på utenfor lobbyen */
 (function () {
@@ -24328,6 +24347,33 @@ window.__kulLys = function (bg) {
       if (best == null) { best = sec; return; }
       if (sec < best) { var prev = best; best = sec; if (prev - sec >= 0.02 && nRek < 2) { nRek++; play(m[1], sec, prev); } }
     }).observe(b, { attributes: true, attributeFilter: ['aria-label'] });
+  }
+  if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', hook); } else { hook(); }
+})();
+
+/* FILM: Elgreflekser «TJUVSTART!» – gult kort over spilleren som trykket før signalet. Av med window.__utenTjuv */
+(function () {
+  if (window.__tjFilm) { return; } window.__tjFilm = true;
+  function pos(el, st) { var r = el.getBoundingClientRect(), sr = st.getBoundingClientRect(), k = sr.width / (st.offsetWidth || 1280); return { x: (r.left - sr.left) / k, y: (r.top - sr.top) / k, w: r.width / k, h: r.height / k }; }
+  function show(fig) {
+    if (window.__utenTjuv) { return; }
+    var st = document.getElementById('stage'); if (!st || /mobil/.test(location.hash)) { return; }
+    var fa = fig.querySelector('.fa') || fig, q = pos(fa, st);
+    var w = document.getElementById('tjfx'); if (!w) { w = document.createElement('div'); w.id = 'tjfx'; w.setAttribute('aria-hidden', 'true'); st.appendChild(w); }
+    var d = document.createElement('div'); d.className = 'tj';
+    d.style.left = (q.x + q.w / 2) + 'px'; d.style.top = Math.max(50, q.y - 150) + 'px';
+    d.innerHTML = '<i class="tjhand"></i><i class="tjcard"></i><b class="tjlab">TJUVSTART!</b><i class="tjnote" style="--nx:-40px">♪</i><i class="tjnote" style="--nx:40px;animation-delay:.12s">♫</i>';
+    w.appendChild(d); void d.offsetWidth; d.classList.add('go');
+    var S = window.__elg && window.__elg.SFX; try { S && S.play('whistle'); } catch (e) {}
+    setTimeout(function () { d.remove(); }, 2500);
+  }
+  window.__tjPlay = function (k) { var f = document.querySelector('#wStage .fig[data-k="' + k + '"]') || document.querySelector('#wStage .fig'); if (f) { show(f); } };
+  function hook() {
+    var ws = document.getElementById('wStage'); if (!ws) { return; }
+    new MutationObserver(function (ms) {
+      var sign = document.getElementById('rfSign'); if (!sign || !sign.classList.contains('wait')) { return; }
+      ms.forEach(function (m) { var f = m.target; if (f.classList && f.classList.contains('fig') && f.classList.contains('done') && !(m.oldValue || '').match(/\bdone\b/)) { show(f); } });
+    }).observe(ws, { subtree: true, attributes: true, attributeFilter: ['class'], attributeOldValue: true });
   }
   if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', hook); } else { hook(); }
 })();
