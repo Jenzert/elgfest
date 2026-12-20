@@ -19,7 +19,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="https://jenzert.github.io/elgfest/favicon-32.png?v=2">
 <link rel="icon" type="image/png" sizes="192x192" href="https://jenzert.github.io/elgfest/icon-192.png?v=2">
 
-<script>/*LAGG2 animNow*/window.__animNow = function () { var nw = Date.now(); if (window.__anT && nw - window.__anT < 150) { return window.__anV; } window.__anT = nw; return (window.__anV = window.__animNow0()); }; window.__animNow0 = function () { try { if (document.querySelector('.anm.play')) { return true; } var ks = document.querySelectorAll('#stage > .kq, .vc2'); for (var q = 0; q < ks.length; q++) { var cs = getComputedStyle(ks[q]); if (cs.display !== 'none' && cs.visibility !== 'hidden' && +cs.opacity > 0.05) { return true; } } var a = document.getAnimations ? document.getAnimations() : [], W = innerWidth * innerHeight * 0.12; for (var n = 0; n < a.length; n++) { if (a[n].playState !== 'running') { continue; } var e = a[n].effect, tm = e && e.getTiming ? e.getTiming() : null; if (!tm || tm.iterations === Infinity || !e.target || !e.target.getBoundingClientRect) { continue; } var rc = e.target.getBoundingClientRect(); if (rc.width * rc.height > W) { return true; } } } catch (e) {} return false; };</script>
+<script>/*LAGG2 animNow*/window.__animNow = function () { var nw = Date.now(); if (window.__anT && nw - window.__anT < 150) { return window.__anV; } window.__anT = nw; return (window.__anV = window.__animNow0()); }; window.__warmOk = function () { /*LAGG5*/ if (window.__animNow()) { return false; } var e = window.__elg, ph = e && e.H ? e.H.phase : 'lobby'; if (!e || !e.H || ph === 'lobby') { return true; } return !!(e.INPUT_PH && e.INPUT_PH.indexOf(ph) >= 0 && ph !== 'rplay'); }; window.__animNow0 = function () { try { if (document.querySelector('.anm.play')) { return true; } var ks = document.querySelectorAll('#stage > .kq, .vc2'); for (var q = 0; q < ks.length; q++) { var cs = getComputedStyle(ks[q]); if (cs.display !== 'none' && cs.visibility !== 'hidden' && +cs.opacity > 0.05) { return true; } } var a = document.getAnimations ? document.getAnimations() : [], W = innerWidth * innerHeight * 0.12; for (var n = 0; n < a.length; n++) { if (a[n].playState !== 'running') { continue; } var e = a[n].effect, tm = e && e.getTiming ? e.getTiming() : null; if (!tm || tm.iterations === Infinity || !e.target || !e.target.getBoundingClientRect) { continue; } var rc = e.target.getBoundingClientRect(); if (rc.width * rc.height > W) { return true; } } } catch (e) {} return false; };</script>
 <script>// LETT MODUS (standard på TV): mindre GPU-arbeid. Skru av med #full i adressen.
 (function () {
   try {
@@ -7438,7 +7438,7 @@ return '<svg viewBox="0 0 100 140" aria-hidden="true"><ellipse class="shad" cx="
 var queue = [], busy = false;
 function idle(fn) { (window.requestIdleCallback || function (f) { return setTimeout(f, 120); })(fn); }
 function animNow() { try { if (document.querySelector('.anm.play')) { return true; } var a = document.getAnimations ? document.getAnimations() : []; for (var n = 0; n < a.length; n++) { if (a[n].playState !== 'running') { continue; } var tm = a[n].effect && a[n].effect.getTiming ? a[n].effect.getTiming() : null; if (!tm || tm.iterations === Infinity) { continue; } var tg = a[n].effect.target; if (!tg || !tg.getBoundingClientRect) { continue; } var rc = tg.getBoundingClientRect(); if (rc.width * rc.height > 0.12 * innerWidth * innerHeight) { return true; } } } catch (e) {} return false; }
-function pump() { if (!queue.length) { busy = false; return; } busy = true; (window.requestIdleCallback || function (f) { return setTimeout(f, 120); })(function () { if (animNow()) { setTimeout(pump, 500); return; } var j = queue.shift(); window.__fig3Async = true; try { FIG3.head(j[0], j[1], j[2], j[3]); } catch (e) {} window.__fig3Async = false; setTimeout(pump, 40); }, { timeout: 2500 }); } /*LAGG-FIX pumpe*/
+function pump() { if (!queue.length) { busy = false; return; } busy = true; (window.requestIdleCallback || function (f) { return setTimeout(f, 120); })(function () { if (animNow() || (window.__warmOk && !__warmOk())) { setTimeout(pump, 500); return; } var j = queue.shift(); window.__fig3Async = true; try { FIG3.head(j[0], j[1], j[2], j[3]); } catch (e) {} window.__fig3Async = false; setTimeout(pump, 40); }, { timeout: 2500 }); } /*LAGG-FIX pumpe*/
 var oldFigEl = figEl;
 figEl = function (i, mood, ht, c) { var el = oldFigEl(i, mood, ht, c); if (window.__noWarm) { return el; } var L = lookOf(c || '#3DD9C1'); var ai = ((i || 0) % 8 + 8) % 8; ['idle', 'happy', 'wow', 'sad', 'blink', POSES[SIG[ai]].f, 'laugh', 'cool', 'wink'].forEach(function (m) { queue.push([ai, m, L, c || '#3DD9C1']); }); if (!busy) { pump(); } return el; };
 // ---------- poses: when a player is ready, their animal strikes a pose ----------
@@ -14819,7 +14819,7 @@ function kw3WarmModes(done) {
   K.modesWarm = 1; var ms = ['win', 'lead', 'spy', 'ko', 'gavel', 'sab', 'avis', 'scale', 'time', 'fin', 'slot', 'cat', 'apr', 'lie', 'f1', 'open', 'chain', 'pho', 'gal', 'meas', 'lin', 'proj', 'trl', 'aw', 'win'], i = 0, ric = window.requestIdleCallback || function (f) { return setTimeout(f, 120); };
   var tk = Object.keys(K.tex)[0], tmp = tk ? new THREE.Sprite(new THREE.SpriteMaterial({ map: K.tex[tk], transparent: true, alphaTest: 0.04 })) : null; if (tmp) { tmp.position.set(0, 0, 0.8); tmp.scale.set(2, 3.3, 1); tmp.visible = false; K.sc.add(tmp); }
   function step() {
-    if (K.live || (window.__animNow && __animNow())) { setTimeout(function () { ric(step, { timeout: 2000 }); }, 1500); return; } /*LAGG2 kw3*/
+    if (K.live || (window.__warmOk && !__warmOk())) { setTimeout(function () { ric(step, { timeout: 2000 }); }, 1500); return; } /*LAGG2 kw3*/
     var m = ms[i++]; if (!m) { if (tmp) { K.sc.remove(tmp); tmp.material.dispose(); } K.modesWarm = 2; if (done) { done(); } return; }
     try {
       kw3Mode(m); if (m === 'trl') { Object.keys(KW3_TRL).forEach(function (k) { kw3TrlSet(k, null); }); Object.keys(K.trl).forEach(function (k) { K.trl[k].g.visible = true; }); } if (m === 'ko') { if (!K.fx) { kw3Fx(K); } K.fx.g.visible = true; } if (m === 'pho' && K.pho) { K.pho.labs.forEach(function (l) { l.s.visible = true; }); K.pho.lz.visible = true; } if (m === 'chain' && K.ch) { K.ch.sh.visible = true; } if (m === 'sab') { kw3Orb(K, '💥'); K.orb.g.visible = true; K.orb.g.children[0].visible = K.orb.em.visible = true; K.orb.tr.forEach(function (q) { q.visible = true; }); }
@@ -23375,6 +23375,59 @@ html.lett #mtfilm .mtspot{display:none}
 #kpfilm.hi.go .kpvault:before{animation:kpIn 1s ease .7s both}
 @keyframes kpIn{from{opacity:0}to{opacity:1}}
 
+/* FILM: Elgspionen – «KODEN KNEKT!» (spionen gjettet ordet) / «BURA INNE!» (spionen gjettet feil) */
+#kdfilm{position:absolute;inset:0;z-index:60;pointer-events:none;overflow:hidden;visibility:hidden}
+#kdfilm.go{visibility:visible;animation:x2Fade 3.2s ease both}
+#kdfilm .kddim{position:absolute;inset:0;background:radial-gradient(ellipse 60% 60% at 50% 42%,rgba(10,40,20,.55),rgba(2,6,4,.94) 72%)}
+#kdfilm.no .kddim{background:radial-gradient(ellipse 60% 60% at 50% 42%,rgba(40,10,10,.78),rgba(6,2,4,.96) 72%)}
+/* KNEKT: terminalskjerm */
+#kdfilm .kdscr{position:absolute;left:50%;top:38%;width:860px;height:300px;margin:-150px 0 0 -430px;border-radius:26px;opacity:0;
+  background:radial-gradient(ellipse at 50% 45%,#0f3a1f,#05140a 80%);box-shadow:0 0 0 14px #1d2126,0 0 0 17px #3b424b,0 0 0 19px #0b0d10,0 30px 70px rgba(0,0,0,.8),inset 0 0 70px rgba(0,0,0,.85)}
+#kdfilm .kdscr:before{content:'';position:absolute;inset:0;border-radius:inherit;background:repeating-linear-gradient(transparent 0 3px,rgba(0,0,0,.28) 3px 5px)}
+#kdfilm .kdscr:after{content:'';position:absolute;inset:0;border-radius:inherit;background:linear-gradient(160deg,rgba(255,255,255,.12),transparent 40%)}
+#kdfilm.ok.go .kdscr{animation:kdOn 3.2s ease both}
+@keyframes kdOn{0%{opacity:0;transform:scaleY(.02)}8%{opacity:1;transform:scaleY(.02)}14%{transform:scaleY(1)}88%{opacity:1;transform:none}100%{opacity:0}}
+#kdfilm .kdtop{position:absolute;left:34px;right:34px;top:26px;font:700 20px/1 ui-monospace,Menlo,monospace;letter-spacing:.16em;color:#5fe08a;opacity:.75;text-shadow:0 0 8px #2f9a55}
+#kdfilm .kdw{position:absolute;left:0;right:0;top:50%;margin-top:-50px;text-align:center;font:800 96px/100px ui-monospace,Menlo,monospace;letter-spacing:.08em;color:#8dffb0;text-shadow:0 0 14px #2fe070,0 0 40px rgba(40,220,110,.6);white-space:nowrap}
+#kdfilm .kdw.long{font-size:64px}
+#kdfilm .kdw.done{animation:kdPulse .5s ease 2}
+@keyframes kdPulse{50%{color:#fff;text-shadow:0 0 20px #8dffb0,0 0 70px #2fe070}}
+#kdfilm .kdbar{position:absolute;left:34px;right:34px;bottom:30px;height:14px;border-radius:7px;background:#0b2614;box-shadow:inset 0 0 0 2px #1e5a33;overflow:hidden}
+#kdfilm .kdbar b{position:absolute;left:0;top:0;bottom:0;width:0;background:linear-gradient(90deg,#2fe070,#b8ffcf);box-shadow:0 0 12px #2fe070}
+#kdfilm.ok.go .kdbar b{animation:kdBar 1.3s steps(14) .5s both}
+@keyframes kdBar{to{width:100%}}
+#kdfilm .kdt{position:absolute;left:0;right:0;top:calc(38% + 190px);text-align:center;font:800 96px/1 var(--display);letter-spacing:.05em;color:#b8ffcf;text-shadow:0 6px 0 #1d6a3a,0 0 46px rgba(60,230,120,.75);opacity:0}
+#kdfilm.go .kdt{animation:x2Slam .45s cubic-bezier(.3,1.6,.5,1) 1.85s both}
+#kdfilm .kds{position:absolute;left:0;right:0;top:calc(38% + 300px);text-align:center;font:800 26px/1 var(--body);letter-spacing:.2em;text-transform:uppercase;color:rgba(225,255,235,.92);opacity:0}
+#kdfilm.go .kds{animation:x2Sub .5s ease 2.2s both}
+/* BURA INNE: alarmlys + håndjern */
+#kdfilm .kdsiren{position:absolute;left:50%;top:-30%;width:1800px;height:1800px;margin-left:-900px;opacity:0;
+  background:conic-gradient(from 0deg,rgba(255,40,40,.32) 0 22deg,transparent 22deg 180deg,rgba(60,120,255,.28) 180deg 202deg,transparent 202deg);
+  -webkit-mask:radial-gradient(circle,#000 0,transparent 62%);mask:radial-gradient(circle,#000 0,transparent 62%)}
+#kdfilm.no.go .kdsiren{animation:kdSiren .8s linear infinite,kdSirenF 3.2s ease both}
+@keyframes kdSiren{to{transform:rotate(360deg)}}
+@keyframes kdSirenF{0%{opacity:0}10%{opacity:1}85%{opacity:1}100%{opacity:0}}
+#kdfilm .kdcuff{position:absolute;left:50%;top:38%;width:170px;height:170px;margin:-85px 0 0 -85px;opacity:0}
+#kdfilm .kdcuff i{position:absolute;inset:0;border-radius:50%;border:22px solid #c7ced8;box-shadow:inset 0 3px 0 rgba(255,255,255,.7),inset 0 -4px 6px rgba(0,0,0,.45),0 4px 0 #59606b,0 14px 26px rgba(0,0,0,.6)}
+#kdfilm .kdcuff s{position:absolute;right:-26px;top:50%;width:54px;height:40px;margin-top:-20px;border-radius:8px;background:linear-gradient(#e6ebf1,#7d8591);box-shadow:inset 0 2px 0 #fff,0 4px 8px rgba(0,0,0,.5)}
+#kdfilm .kdcuff.l{margin-left:-245px}#kdfilm .kdcuff.r{margin-left:75px}
+#kdfilm .kdcuff.r s{right:auto;left:-26px}
+#kdfilm.no.go .kdcuff.l{animation:kdCuffL 3.2s cubic-bezier(.5,0,.3,1.4) both}
+#kdfilm.no.go .kdcuff.r{animation:kdCuffR 3.2s cubic-bezier(.5,0,.3,1.4) both}
+@keyframes kdCuffL{0%{opacity:0;transform:translateX(-700px) rotate(-200deg)}26%{opacity:1;transform:none}29%{transform:scale(.94)}33%{transform:none}88%{opacity:1}100%{opacity:0}}
+@keyframes kdCuffR{0%{opacity:0;transform:translateX(700px) rotate(200deg)}26%{opacity:1;transform:none}29%{transform:scale(.94)}33%{transform:none}88%{opacity:1}100%{opacity:0}}
+#kdfilm .kdchain{position:absolute;left:50%;top:38%;width:150px;height:18px;margin:-9px 0 0 -75px;opacity:0;background-size:46px 18px !important;background-repeat:repeat-x !important;
+  background:radial-gradient(ellipse 9px 7px at 12px 50%,transparent 4px,#b9c1cc 5px 8px,transparent 9px),radial-gradient(ellipse 9px 7px at 35px 50%,transparent 4px,#b9c1cc 5px 8px,transparent 9px),radial-gradient(ellipse 9px 7px at 58px 50%,transparent 4px,#b9c1cc 5px 8px,transparent 9px)}
+#kdfilm.no.go .kdchain{animation:kdChain 3.2s steps(1) both}
+@keyframes kdChain{0%{opacity:0}26%{opacity:1}88%{opacity:1}100%{opacity:0}}
+#kdfilm .kdspark{position:absolute;left:50%;top:38%;width:4px;height:14px;margin:-7px 0 0 -2px;border-radius:2px;background:#fff6c8;opacity:0}
+#kdfilm.no.go .kdspark{animation:blSp .5s ease-out .82s both}
+#kdfilm.no .kdt{color:#ffd2cc;text-shadow:0 6px 0 #7a1d1d,0 0 46px rgba(255,70,60,.7)}
+#kdfilm.no.go .kdt{animation-delay:1.05s}
+#kdfilm.no .kds{color:rgba(255,232,228,.92)}
+#kdfilm.no.go .kds{animation-delay:1.4s}
+@media (prefers-reduced-motion:reduce){#kdfilm.no.go .kdsiren{animation:kdSirenF 3.2s ease both}}
+
 </style>
 <script id="studioJs">/* STUDIO: legger studio-lagene inn i #stage .bg og slår dem på utenfor lobbyen */
 (function () {
@@ -24030,6 +24083,53 @@ window.__kulLys = function (bg) {
       if ((m = /^Jackpot! (.+?) gjorde et kupp\./.exec(t)) || (m = /^Et kupp! (.+?) har nese for kunst\./.exec(t))) { play('hi', m[1]); }
       else if ((m = /^Au\. Den var verdt (-?\d+)\. Beklager, (.+?)\.$/.exec(t))) { play('lo', m[2], m[1]); }
       else if ((m = /^Skrot\. (-?\d+) nøtter, (.+?)\. Lærepenger\./.exec(t))) { play('lo', m[2], m[1]); }
+    }).observe(b, { attributes: true, attributeFilter: ['aria-label'] });
+  }
+  if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', hook); } else { hook(); }
+})();
+
+/* FILM: Elgspionen «KODEN KNEKT!» / «BURA INNE!» etter spionens gjetning. __kdPlay('ok'|'no', navn, ord). Av med window.__utenKode */
+(function () {
+  if (window.__kdFilm) { return; } window.__kdFilm = true;
+  var last = 0, __fSeq = 0;
+  function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function word() { var e = document.getElementById('wSub'), m = e && /Ordet var: (.+)$/.exec(e.textContent || ''); return m ? m[1].trim() : ''; }
+  function play(kind, name, wd) {
+    if (window.__utenKode) { return; }
+    var st = document.getElementById('stage'); if (!st || /mobil/.test(location.hash)) { return; }
+    var now = Date.now(); if (now - last < 4000) { return; } last = now; var my = ++__fSeq;
+    kind = kind === 'no' ? 'no' : 'ok'; if (wd == null) { wd = word(); } wd = String(wd || 'ELG').toUpperCase();
+    var w = document.getElementById('kdfilm'); if (!w) { w = document.createElement('div'); w.id = 'kdfilm'; w.setAttribute('aria-hidden', 'true'); st.appendChild(w); }
+    var html = '<i class="kddim"></i>', k;
+    if (kind === 'ok') {
+      html += '<div class="kdscr"><div class="kdtop">ELGPOLITIET · DEKRYPTERER …</div><div class="kdw' + (wd.length > 11 ? ' long' : '') + '"></div><div class="kdbar"><b></b></div></div>' +
+        '<div class="kdt">KODEN KNEKT!</div><div class="kds">' + (name ? esc(name) + ' gjettet ordet' : 'Spionen vinner likevel') + '</div>';
+    } else {
+      html += '<i class="kdsiren"></i><i class="kdchain"></i><div class="kdcuff l"><i></i><s></s></div><div class="kdcuff r"><i></i><s></s></div>';
+      for (k = 0; k < 10; k++) { html += '<i class="kdspark" style="--a:' + (k * 36 + Math.random() * 20).toFixed(0) + 'deg"></i>'; }
+      html += '<div class="kdt">BURA INNE!</div><div class="kds">' + (name ? esc(name) + ' bommet på ordet · ' : '') + 'Gjengen vinner</div>';
+    }
+    w.className = kind; w.innerHTML = html; void w.offsetWidth; w.classList.add('go');
+    var S = window.__elg && window.__elg.SFX; function sfx(nm, d) { setTimeout(function () { try { S && S.play(nm); } catch (e) {} }, d); }
+    if (kind === 'ok') {
+      var el = w.querySelector('.kdw'), A = 'ABCDEFGHIJKLMNOPQRSTUVWXYZÆØÅ0123456789#$%&', t0 = Date.now();
+      (function tick() {
+        if (my !== __fSeq || !el.isConnected) { return; }
+        var p = Math.min(1, (Date.now() - t0 - 450) / 1350), n = Math.floor(p * wd.length), out = '';
+        for (var i = 0; i < wd.length; i++) { out += i < n || wd[i] === ' ' ? wd[i] : A[Math.floor(Math.random() * A.length)]; }
+        el.textContent = out;
+        if (p < 1) { setTimeout(tick, 55); } else { el.textContent = wd; el.classList.add('done'); }
+      })();
+      for (k = 0; k < 7; k++) { sfx('tick', 500 + k * 190); } sfx('ding', 1800); sfx('fanfare', 1900);
+    } else { sfx('buzz', 50); sfx('whoosh', 300); sfx('clunk', 830); sfx('stamp', 1100); sfx('buzz', 1500); }
+    if (!window.__x2Hold) { setTimeout(function () { if (my !== __fSeq) { return; } w.classList.remove('go'); w.innerHTML = ''; }, 3300); }
+  }
+  window.__kdPlay = play;
+  function hook() {
+    var b = document.getElementById('bubble'); if (!b) { return; }
+    new MutationObserver(function () { var t = b.getAttribute('aria-label') || '', m;
+      if ((m = /^Men (.+?) gjettet ordet! Spionen vinner likevel\./.exec(t))) { play('ok', m[1]); }
+      else if ((m = /^Og (.+?) gjettet feil\. Gjengen vinner!/.exec(t))) { play('no', m[1]); }
     }).observe(b, { attributes: true, attributeFilter: ['aria-label'] });
   }
   if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', hook); } else { hook(); }
