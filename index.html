@@ -12798,6 +12798,15 @@ async function srDeathAlt(dv, x, hero, fig, p) {
 async function srDeathAlt2(dv, x, hero, fig, p) {
   var hq = stagePos(fig), hx = hq.x + hq.w * 0.5, hy = hq.y + hq.h * 0.24, slow = kinoOk();
   async function felt() { hero.classList.remove('tremble'); x.querySelectorAll('.dodword').forEach(function (e) { e.remove(); }); if (slow) { await kinoFeltFall(x, hero, p); await kinoFelt(x, p); } else { hero.classList.add('fall'); SFX.play('thud'); shake(x, 10); await srW(1400); } x.querySelectorAll('.dodword').forEach(function (e) { e.remove(); }); }
+  if (slow && dv !== 'gun' && typeof kinoDod3D === 'function' && !window.__uten3dDod) {
+    var ok3 = false; try { ok3 = await kinoDod3D(dv, p); } catch (e3) { ok3 = false; }
+    if (ok3) {
+      if (dv === 'lyn') { hero.classList.add('dodburnt'); figMood(fig, 'sad'); await felt(); say('Fhu. Det lukter grillfest.', 'lur'); await srW(600); }
+      else if (dv === 'tre') { hero.classList.add('dodsquash'); figMood(fig, 'sad'); hero.appendChild(h('div', 'srxstars', '💫')); await srW(500); await kinoFelt(x, p); say('Skogen tok deg. Ikke jeg.', 'lur'); await srW(500); }
+      else { figMood(fig, 'sad'); hero.style.transition = 'none'; hero.style.opacity = '0'; await srW(400); await kinoFelt(x, p); say('Ulvene var sultne. Det var ikke meg.', 'lur'); await srW(500); }
+      return;
+    }
+  }
   if (dv === 'lyn') {
     x.classList.add('dodstorm'); var rain = h('div', 'dodrain'); x.appendChild(rain); SFX.play('paskwind'); srDcap(x, 'Skogen, kl. 03:13 · uvær', '⚡ Lynet velger selv');
     await srW(900); x.classList.add('dodflash'); SFX.play('thunder'); await srW(160); x.classList.remove('dodflash');
@@ -14891,7 +14900,7 @@ function kb3Place() {
   K.vic.position.copy(p); K.vShadow.position.set(p.x, 0.02, p.z); K.vKey.position.set(p.x + 3, 9, p.z + 3); K.vKey.target.position.set(p.x, 1.5, p.z);
 }
 // bygg skogen mens tittelkortet går, så det ikke hakker under henrettelsen
-function kb3Warm() { if (!kb3Ok() || KB3) { return; } setTimeout(function () { (window.requestIdleCallback || function (f) { return setTimeout(f, 50); })(function () { try { if (!KB3) { kb3World(); var K = KB3; K.e.tick(performance.now()); K.R.compile(K.sc, K.cam); } } catch (e) { KB3 = null; } }, { timeout: 3000 }); }, 2500); }
+function kb3Warm() { if (!kb3Ok() || KB3) { return; } setTimeout(function () { (window.requestIdleCallback || function (f) { return setTimeout(f, 50); })(function () { try { if (!KB3) { kb3World(); var K = KB3; K.e.tick(performance.now()); try { var DD = kd3Build(K); DD.g.visible = true; DD.bolt.visible = true; K.R.compile(K.sc, K.cam); DD.g.visible = false; } catch (e2) { K.R.compile(K.sc, K.cam); } } } catch (e) { KB3 = null; } }, { timeout: 3000 }); }, 2500); }
 window.kb3Warm = kb3Warm;
 // kalles når noen jages ut, mens trommene går: bygger scenen i bakgrunnen
 function kinoBullet3DPrep(p) {
@@ -14962,6 +14971,200 @@ async function kinoBullet3D() {
   finally { live = false; setTimeout(function () { if (w.parentNode) { w.remove(); } }, 400); K.ready = false; }
   return true;
 }
+// ---- CINE: Skogsrådets dødsscener (lyn, fallende gran, ulveflokk) i ekte 3D, i samme skog som skuddet ----
+function kd3Rnd(s) { return function () { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; }; }
+function kd3Build(K) {
+  if (K.dd) { return K.dd; }
+  var D = { g: new THREE.Group() }, rnd = kd3Rnd(41), V = THREE.Vector3; K.sc.add(D.g); D.g.visible = false;
+  var dotT = K.dust.material.map, smT = K.puffs[0].s.material.map;
+  D.vp = new V(1.4, 0, 1.2);
+  var skT = kb3Tex(512, 256, function (x, w, hh) { var g = x.createLinearGradient(0, 0, 0, hh); g.addColorStop(0, '#020308'); g.addColorStop(0.35, '#0c1426'); g.addColorStop(0.5, '#141f3a'); g.addColorStop(0.62, '#060912'); g.addColorStop(1, '#060912'); x.fillStyle = g; x.fillRect(0, 0, w, hh);
+    for (var c = 0; c < 70; c++) { var cx = rnd() * w, cy = hh * (0.12 + rnd() * 0.4), r = 20 + rnd() * 60, gg = x.createRadialGradient(cx, cy, 0, cx, cy, r); gg.addColorStop(0, 'rgba(120,140,190,' + (0.05 + rnd() * 0.08).toFixed(2) + ')'); gg.addColorStop(1, 'rgba(120,140,190,0)'); x.fillStyle = gg; x.fillRect(cx - r, cy - r, r * 2, r * 2); } });
+  D.sky = new THREE.Mesh(new THREE.SphereGeometry(90, 32, 16), new THREE.MeshBasicMaterial({ map: skT, side: THREE.BackSide, fog: false, depthWrite: false })); D.sky.renderOrder = -10; D.g.add(D.sky);
+  // regn: streker som faller skrått, i lyset fra lynet
+  var rN = 1600, rP = new Float32Array(rN * 6), rB = new Float32Array(rN * 4);
+  for (var i = 0; i < rN; i++) { rB[i * 4] = (rnd() - 0.5) * 34; rB[i * 4 + 1] = rnd() * 18; rB[i * 4 + 2] = (rnd() - 0.5) * 26 + 1; rB[i * 4 + 3] = 13 + rnd() * 7; }
+  var rG = new THREE.BufferGeometry(); rG.setAttribute('position', new THREE.BufferAttribute(rP, 3));
+  D.rain = new THREE.LineSegments(rG, new THREE.LineBasicMaterial({ color: 0xa9c2ec, transparent: true, opacity: 0.38, depthWrite: false })); D.rP = rP; D.rB = rB; D.rain.frustumCulled = false; D.g.add(D.rain);
+  // lynet: hovedkanal og greiner som rør, en kjerne og en glorie
+  function boltPts(a, b, n, amp) { var pts = [a.clone()]; for (var k = 1; k < n; k++) { var u = k / n, p = a.clone().lerp(b, u); p.x += (rnd() - 0.5) * amp * (1 - u * 0.6); p.z += (rnd() - 0.5) * amp * 0.6; pts.push(p); } pts.push(b.clone()); return pts; }
+  function tube(pts, r) { var cp = new THREE.CurvePath(); for (var k = 0; k < pts.length - 1; k++) { cp.add(new THREE.LineCurve3(pts[k], pts[k + 1])); } return new THREE.TubeGeometry(cp, (pts.length - 1) * 3, r, 5, false); }
+  var top = new V(D.vp.x + 5, 26, D.vp.z - 9), hit = new V(D.vp.x, 2.2, D.vp.z), main = boltPts(top, hit, 16, 2.6);
+  var coreM = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false, fog: false });
+  var glowM = new THREE.MeshBasicMaterial({ color: 0x7fa6ff, transparent: true, opacity: 0.32, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false, fog: false });
+  D.bolt = new THREE.Group(); D.bolts = [];
+  function addB(pts, r, delay) { var c = new THREE.Mesh(tube(pts, r), coreM), gl = new THREE.Mesh(tube(pts, r * 5), glowM); D.bolt.add(c); D.bolt.add(gl); D.bolts.push({ c: c, g: gl, d: delay }); }
+  addB(main, 0.06, 0);
+  [3, 6, 9, 11].forEach(function (k, j) { var a = main[k], b = a.clone().add(new V((j % 2 ? 1 : -1) * (2 + rnd() * 3), -3 - rnd() * 4, (rnd() - 0.5) * 3)); addB(boltPts(a, b, 6, 1.2), 0.03, 0.15 + j * 0.05); });
+  D.g.add(D.bolt);
+  D.zap = new THREE.PointLight(0xcfdcff, 0, 40, 1.4); D.zap.position.set(D.vp.x, 3, D.vp.z + 0.5); D.g.add(D.zap);
+  D.skyL = new THREE.DirectionalLight(0xbcd0ff, 0); D.skyL.position.set(8, 20, -10); D.g.add(D.skyL);
+  // svidd ring i bakken + glør
+  var scT = kb3Tex(256, 256, function (x) { var g = x.createRadialGradient(128, 128, 10, 128, 128, 128); g.addColorStop(0, 'rgba(255,190,90,1)'); g.addColorStop(0.35, 'rgba(255,90,20,.7)'); g.addColorStop(0.7, 'rgba(120,20,0,.25)'); g.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = g; x.fillRect(0, 0, 256, 256); });
+  D.scorch = new THREE.Mesh(new THREE.CircleGeometry(1.8, 32), new THREE.MeshBasicMaterial({ map: scT, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false })); D.scorch.rotation.x = -Math.PI / 2; D.scorch.position.set(D.vp.x, 0.03, D.vp.z); D.g.add(D.scorch);
+  var eN = 120, eP = new Float32Array(eN * 3), eV = []; for (i = 0; i < eN; i++) { var an = rnd() * 6.28, sp = 1.5 + rnd() * 5; eV.push([Math.cos(an) * sp, 3 + rnd() * 6, Math.sin(an) * sp * 0.7]); }
+  var eG = new THREE.BufferGeometry(); eG.setAttribute('position', new THREE.BufferAttribute(eP, 3));
+  D.emb = new THREE.Points(eG, new THREE.PointsMaterial({ map: dotT, size: 0.16, color: 0xffb060, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false })); D.emb.frustumCulled = false; D.eP = eP; D.eV = eV; D.g.add(D.emb);
+  // røyk som stiger fra offeret
+  D.smoke = []; for (i = 0; i < 12; i++) { var s = new THREE.Sprite(new THREE.SpriteMaterial({ map: smT, color: 0x37333a, transparent: true, depthWrite: false, opacity: 0 })); D.g.add(s); D.smoke.push({ s: s, o: new V((rnd() - 0.5) * 0.9, rnd() * 0.6, (rnd() - 0.5) * 0.6), v: 0.5 + rnd() * 0.6, r: rnd() * 6, d: rnd() * 0.5 }); }
+  // grana som faller
+  var barkT = kb3Tex(64, 256, function (x, w, hh) { x.fillStyle = '#33261b'; x.fillRect(0, 0, w, hh); for (var q = 0; q < 160; q++) { x.fillStyle = rnd() < 0.5 ? 'rgba(0,0,0,.4)' : 'rgba(150,120,90,.18)'; x.fillRect(rnd() * w, rnd() * hh, 2 + rnd() * 5, 10 + rnd() * 40); } });
+  var barkM = new THREE.MeshStandardMaterial({ map: barkT, roughness: 1 }), nd1 = new THREE.MeshStandardMaterial({ color: 0x0f2a17, roughness: 0.9 }), nd2 = new THREE.MeshStandardMaterial({ color: 0x0a1f10, roughness: 0.95 });
+  D.tp = new THREE.Group(); D.ti = new THREE.Group(); D.tp.add(D.ti); var tb = new V(D.vp.x + 3.2, 0, D.vp.z - 8.6); D.tp.position.copy(tb);
+  var dir = D.vp.clone().sub(tb); dir.y = 0; D.tLen = dir.length(); D.tp.rotation.y = Math.atan2(dir.x, dir.z);
+  var th = 12.5, st = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.48, th, 12), barkM); st.position.y = th / 2; st.castShadow = true; D.ti.add(st);
+  function jag(r, hgt) { var g = new THREE.ConeGeometry(r, hgt, 18, 3, true), pa = g.attributes.position; for (var q = 0; q < pa.count; q++) { var y = pa.getY(q), u = (hgt / 2 - y) / hgt, j = 1 + (rnd() - 0.5) * 0.45 * u, ang = Math.atan2(pa.getZ(q), pa.getX(q)), spike = 1 + 0.22 * u * Math.max(0, Math.sin(ang * 9 + rnd())); pa.setX(q, pa.getX(q) * j * spike); pa.setZ(q, pa.getZ(q) * j * spike); pa.setY(q, y - u * u * 0.5 * rnd()); } g.computeVertexNormals(); return g; }
+  nd1.side = nd2.side = THREE.DoubleSide;
+  for (var k2 = 0; k2 < 13; k2++) { var cr = 3.0 - k2 * 0.21, cn = new THREE.Mesh(jag(cr, 1.9), k2 % 2 ? nd1 : nd2); cn.position.y = 2.6 + k2 * 0.78; cn.rotation.y = k2 * 1.3; cn.castShadow = true; D.ti.add(cn); }
+  var tip0 = new THREE.Mesh(new THREE.ConeGeometry(0.4, 1.8, 8), nd1); tip0.position.y = 2.6 + 13 * 0.78 + 0.4; D.ti.add(tip0);
+  D.tRim = new THREE.SpotLight(0xa8c0ff, 0, 40, 0.6, 0.6, 1.2); D.tRim.position.set(tb.x - 6, 3, tb.z + 6); D.tRim.target.position.set(tb.x, 8, tb.z); D.g.add(D.tRim); D.g.add(D.tRim.target);
+  var stump = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.6, 0.5, 12), barkM); stump.position.copy(tb); stump.position.y = 0.25; D.stump = stump; D.g.add(stump);
+  D.g.add(D.tp); D.th = th;
+  // støvsky og barnåler når grana treffer
+  D.dustS = []; for (i = 0; i < 16; i++) { var ds = new THREE.Sprite(new THREE.SpriteMaterial({ map: smT, color: 0x8b7a60, transparent: true, depthWrite: false, opacity: 0 })); D.g.add(ds); var a2 = rnd() * 6.28; D.dustS.push({ s: ds, dx: Math.cos(a2), dz: Math.sin(a2), sp: 1.5 + rnd() * 2.5, r: rnd() * 6 }); }
+  var nN = 160, nP = new Float32Array(nN * 3), nV = []; for (i = 0; i < nN; i++) { var a3 = rnd() * 6.28, s3 = 1 + rnd() * 4; nV.push([Math.cos(a3) * s3, 2 + rnd() * 5, Math.sin(a3) * s3]); }
+  var nG = new THREE.BufferGeometry(); nG.setAttribute('position', new THREE.BufferAttribute(nP, 3));
+  D.ndl = new THREE.Points(nG, new THREE.PointsMaterial({ size: 0.06, color: 0x3d6b35, transparent: true, depthWrite: false })); D.ndl.frustumCulled = false; D.nP = nP; D.nV = nV; D.g.add(D.ndl);
+  // ulveflokken: mørke ulver med glødende øyne som sirkler inn
+  var wM = new THREE.MeshStandardMaterial({ color: 0x121216, roughness: 0.9 }), wM2 = wM;
+  var eyeM = new THREE.SpriteMaterial({ map: dotT, color: 0xff2a1a, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false, fog: false });
+  function mk(g, geo, m, x, y, z, sx, sy, sz) { var o = new THREE.Mesh(geo, m); o.position.set(x, y, z); o.scale.set(sx, sy, sz); o.castShadow = true; g.add(o); return o; }
+  var sph = new THREE.SphereGeometry(1, 14, 10), cone = new THREE.ConeGeometry(1, 1, 8), cyl = new THREE.CylinderGeometry(1, 0.7, 1, 7), cap = new THREE.CapsuleGeometry(0.34, 0.9, 6, 12), box = new THREE.BoxGeometry(1, 1, 1);
+  D.wolves = [];
+  var hatM = new THREE.MeshStandardMaterial({ color: 0xff8fb8, roughness: 0.6 });
+  D.hat = new THREE.Mesh(new THREE.ConeGeometry(0.28, 0.7, 16), hatM); D.hat.position.set(D.vp.x + 0.3, 0.2, D.vp.z + 0.3); D.hat.rotation.set(1.3, 0, 0.5); D.g.add(D.hat);
+  for (i = 0; i < 7; i++) {
+    var w = new THREE.Group(), b = new THREE.Group(); w.add(b);
+    var torso = mk(b, cap, wM, 0, 1.1, -0.05, 1, 1, 1); torso.rotation.x = Math.PI / 2 - 0.08;
+    var chest = mk(b, sph, wM, 0, 1.12, 0.45, 0.36, 0.44, 0.42);
+    var nk = mk(b, cap, wM, 0, 1.38, 0.78, 0.62, 0.62, 0.62); nk.rotation.x = 0.9;
+    var hd = new THREE.Group(); hd.position.set(0, 1.6, 1.02); b.add(hd);
+    mk(hd, sph, wM, 0, 0, 0, 0.24, 0.23, 0.3); var sn = mk(hd, box, wM, 0, -0.08, 0.32, 0.17, 0.14, 0.36); sn.rotation.x = 0.12; mk(hd, sph, wM, 0, -0.06, 0.5, 0.05, 0.045, 0.04);
+    [-1, 1].forEach(function (sd) { var ea = mk(hd, cone, wM, sd * 0.13, 0.27, -0.06, 0.07, 0.24, 0.05); ea.rotation.z = -sd * 0.25;
+      var ey = new THREE.Sprite(eyeM); ey.scale.set(0.2, 0.2, 1); ey.position.set(sd * 0.1, 0.07, 0.3); hd.add(ey); });
+    var tl = mk(b, sph, wM, 0, 0.95, -1.0, 0.14, 0.14, 0.5); tl.rotation.x = -0.75;
+    var legs = []; [[-0.2, 0.45, 1], [0.2, 0.45, 1], [-0.18, -0.6, 0], [0.18, -0.6, 0]].forEach(function (q) { var lp = new THREE.Group(); lp.position.set(q[0], 0.98, q[1]); b.add(lp); mk(lp, sph, wM, 0, -0.12, 0, 0.13, 0.26, 0.15); mk(lp, cyl, wM, 0, -0.55, q[2] ? 0.02 : -0.04, 0.065, 0.62, 0.065); mk(lp, sph, wM, 0, -0.9, 0.06, 0.07, 0.05, 0.11); legs.push(lp); });
+    w.scale.setScalar(1.15); D.g.add(w); D.wolves.push({ w: w, b: b, hd: hd, legs: legs, a: i / 7 * 6.283 + 0.25 + (rnd() - 0.5) * 0.3, r0: 12 + rnd() * 4, ph: rnd() * 6, d: 0.2 + i * 0.18 });
+  }
+  D.wRim = new THREE.DirectionalLight(0x9fb4ff, 0); D.wRim.position.set(-4, 6, -16); D.g.add(D.wRim);
+  D.wKey = new THREE.SpotLight(0x9fb4ff, 0, 30, 0.5, 0.7, 1.2); D.wKey.position.set(D.vp.x - 2, 12, D.vp.z + 5); D.wKey.target.position.copy(D.vp); D.g.add(D.wKey); D.g.add(D.wKey.target);
+  // DOM-lag oppå lerretet: sted og tid, tittel, det store ordet, svart og klør
+  var w2 = K.wrap; D.cap = kqE(w2, 'kd3cap'); D.word = kqE(w2, 'kd3word'); D.blk = kqE(w2, 'kd3blk'); D.claw = kqE(w2, 'kd3claw'); D.claw.innerHTML = '<i></i><i></i><i></i>';
+  K.dd = D; return D;
+}
+// kamera-hjelpere
+var _kdv = null;
+function kd3Cam(K, px, py, pz, lx, ly, lz, fov, sh) {
+  var s = sh || 0, t = performance.now() / 1000;
+  K.cam.position.set(px + s * Math.sin(t * 91) * 0.08, py + s * Math.sin(t * 73 + 1) * 0.08, pz); K.cam.lookAt(lx, ly, lz); K.cam.fov = fov; K.cam.updateProjectionMatrix();
+}
+function kd3L(a, b, k) { return a + (b - a) * k; }
+// stiller hele scenen for tidspunkt t (sekunder) og rendrer
+function kd3Pose(kind, t) {
+  var K = KB3; if (!K) { return; } var D = kd3Build(K), S = kb3Sm, vp = D.vp, sh = 0;
+  D.g.visible = true; K.eg.visible = false; K.bullet.visible = false; K.trail.visible = false; K.glowS.material.opacity = 0; K.casing.visible = false; K.flash.material.opacity = 0; K.flashL.intensity = 0;
+  K.rings.forEach(function (r) { r.visible = false; }); K.puffs.forEach(function (p) { p.s.material.opacity = 0; });
+  K.vic.position.set(vp.x, 0, vp.z); K.vShadow.position.set(vp.x, 0.02, vp.z); K.vKey.position.set(vp.x + 3, 9, vp.z + 3); K.vKey.target.position.set(vp.x, 1.5, vp.z);
+  K.key.target.position.set(vp.x, 1.5, vp.z); K.beam.position.set(vp.x - 0.3, 7.5, vp.z + 0.3); K.beam.rotation.z = -0.06;
+  var lyn = kind === 'lyn', tre = kind === 'tre', ulv = kind === 'ulv';
+  D.rain.visible = lyn; D.bolt.visible = false; D.scorch.visible = lyn; D.emb.visible = lyn; D.smoke.forEach(function (q) { q.s.visible = lyn; });
+  D.tp.visible = tre; D.stump.visible = tre; D.ndl.visible = tre; D.dustS.forEach(function (q) { q.s.visible = tre; });
+  D.wolves.forEach(function (q) { q.w.visible = ulv; }); D.hat.visible = false; D.tRim.intensity = tre ? 6 : 0; D.wRim.intensity = ulv ? 2.4 : 0; D.wKey.intensity = 0; D.zap.intensity = 0; D.skyL.intensity = 0;
+  var vc = 1, vsy = 1, vx = 0, vis = true, fogD = 0.045, expo = 1.1, beamO = 0.22, keyI = 9;
+  K.vic.material.rotation = 0;
+  if (lyn) {
+    var T0 = 2.75; // nedslaget
+    var rp = D.rP, rb = D.rB; for (var i = 0, n = rb.length / 4; i < n; i++) { var y = ((rb[i * 4 + 1] - rb[i * 4 + 3] * t) % 18 + 18) % 18, x = rb[i * 4] + 0.25 * (18 - y) * 0.1; rp[i * 6] = x; rp[i * 6 + 1] = y; rp[i * 6 + 2] = rb[i * 4 + 2]; rp[i * 6 + 3] = x - 0.08; rp[i * 6 + 4] = y - 0.55; rp[i * 6 + 5] = rb[i * 4 + 2]; }
+    D.rain.geometry.attributes.position.needsUpdate = true;
+    // lyn i det fjerne før nedslaget
+    var fl = 0; [[0.7, 0.12], [1.55, 0.1], [1.75, 0.08]].forEach(function (q) { var d = t - q[0]; if (d > 0 && d < q[1]) { fl = Math.max(fl, 1 - d / q[1]); } });
+    var hitK = t >= T0 ? Math.max(0, 1 - (t - T0) / 0.5) : 0, strobe = t >= T0 && t < T0 + 0.5 ? (Math.floor((t - T0) * 22) % 3 === 1 ? 0.25 : 1) : 1;
+    D.skyL.intensity = 3.5 * fl + 6 * hitK * strobe; expo = 1.0 + 1.3 * fl + 2.2 * hitK * strobe;
+    D.bolt.visible = t >= T0 - 0.06 && t < T0 + 0.55;
+    if (D.bolt.visible) { var gr = S(T0 - 0.06, T0 + 0.02, t), fade = t < T0 + 0.12 ? 1 : strobe * Math.max(0, 1 - (t - T0 - 0.12) / 0.43);
+      D.bolts.forEach(function (b) { var ic = b.c.geometry.index.count, k = Math.max(0, Math.min(1, gr - b.d * 0.2)); b.c.geometry.setDrawRange(0, Math.floor(ic * k / 3) * 3); b.g.geometry.setDrawRange(0, Math.floor(b.g.geometry.index.count * k / 3) * 3); b.c.material.opacity = fade; b.g.material.opacity = 0.32 * fade; }); }
+    D.zap.intensity = 260 * hitK * strobe;
+    var after = Math.max(0, t - T0);
+    D.scorch.visible = t >= T0; D.scorch.material.opacity = t >= T0 ? 0.25 + 0.75 * Math.max(0, 1 - after / 2.2) : 0; D.scorch.scale.setScalar(0.6 + 0.6 * S(0, 0.3, after));
+    D.emb.visible = t >= T0; if (t >= T0) { var ep = D.eP; D.eV.forEach(function (v, j) { var a = Math.min(after, 1.6); ep[j * 3] = vp.x + v[0] * a * 0.6; ep[j * 3 + 1] = Math.max(0.05, 2 + v[1] * a - 4.9 * a * a); ep[j * 3 + 2] = vp.z + v[2] * a * 0.6; }); D.emb.geometry.attributes.position.needsUpdate = true; D.emb.material.opacity = Math.max(0, 1 - after / 2.2); }
+    D.smoke.forEach(function (q) { var a = after - q.d; q.s.visible = a > 0; if (a <= 0) { return; } q.s.position.set(vp.x + q.o.x + a * 0.15, 1.2 + q.o.y + a * q.v, vp.z + q.o.z); var s = 0.8 + a * 0.9; q.s.scale.set(s, s, 1); q.s.material.opacity = Math.min(0.42, a * 2) * Math.max(0, 1 - a / 2.6); q.s.material.rotation = q.r + a * 0.3; });
+    vc = t >= T0 ? kd3L(1, 0.018, S(0, 0.08, after)) : 1; if (t < T0 && t > 1.6) { vx = Math.sin(t * 60) * 0.025; }
+    fogD = 0.05; beamO = 0.12 + 0.3 * hitK; keyI = 4 + 30 * hitK;
+    // kamera: total i regnet → nært på ansiktet → vidt idet lynet slår ned → sakte inn mot det svidde offeret
+    if (t < 1.6) { var k1 = S(0, 1.6, t); kd3Cam(K, kd3L(9, 6.5, k1), kd3L(1.2, 1.6, k1), kd3L(15, 11, k1), vp.x, 2.2 + 1.5 * (1 - k1), vp.z, 40); }
+    else if (t < T0 - 0.05) { var k2 = S(1.6, T0, t); kd3Cam(K, vp.x + 0.9, 2.2, vp.z + kd3L(4.6, 3.6, k2), vp.x, kd3L(2.0, 2.3, k2), vp.z, 30); }
+    else if (t < T0 + 1.2) { sh = Math.max(0, 1 - (t - T0) / 0.9) * 3; var k3 = S(T0, T0 + 1.2, t); kd3Cam(K, vp.x - 7.5, 0.9, vp.z + 13 - k3, vp.x + 1.5, 6.5 - 2 * k3, vp.z - 2, 46, sh); }
+    else { var k4 = S(T0 + 1.2, T0 + 3, t); kd3Cam(K, vp.x + kd3L(3.8, 2.4, k4), kd3L(2.4, 2.1, k4), vp.z + kd3L(6.5, 4.2, k4), vp.x, 1.7, vp.z, 32); }
+  } else if (tre) {
+    var TF = 2.5, TH = 3.35; // grana begynner å falle / treffer
+    var ang = t < TF ? 0.035 * Math.sin(t * 2.2) + 0.06 * S(1.2, TF, t) : Math.min(1.4, 0.06 + 1.34 * Math.pow((t - TF) / (TH - TF), 2.2));
+    if (t > TH) { var bt = t - TH; ang = 1.4 - 0.05 * Math.abs(Math.sin(bt * 9)) * Math.exp(-bt * 4); }
+    D.ti.rotation.x = ang; keyI = 5;
+    var aft = Math.max(0, t - TH);
+    D.dustS.forEach(function (q) { var a = aft; q.s.visible = t > TH; if (!q.s.visible) { return; } var r = q.sp * (1 - Math.exp(-a * 2.2)); q.s.position.set(vp.x + q.dx * r, 0.5 + a * 0.35, vp.z + q.dz * r * 0.7); var s = 1.6 + a * 1.6; q.s.scale.set(s, s * 0.8, 1); q.s.material.opacity = 0.6 * Math.min(1, a * 5) * Math.max(0, 1 - a / 2.4); q.s.material.rotation = q.r + a * 0.2; });
+    D.ndl.visible = t > TH; if (t > TH) { var np = D.nP; D.nV.forEach(function (v, j) { var a = Math.min(aft, 1.3); np[j * 3] = vp.x + v[0] * a; np[j * 3 + 1] = Math.max(0.03, 0.8 + v[1] * a - 4.9 * a * a); np[j * 3 + 2] = vp.z + v[2] * a; }); D.ndl.geometry.attributes.position.needsUpdate = true; }
+    if (t > 1.2 && t < TH) { vx = Math.sin(t * 50) * 0.02; }
+    if (t > TH) { vsy = kd3L(1, 0.22, S(0, 0.06, aft)); }
+    sh = t > TH ? Math.max(0, 1 - aft / 0.8) * 4 : (t > 1.3 && t < 1.5 ? 0.6 : 0);
+    // kamera: froskeperspektiv opp langs stammen → nært på offeret → fra siden idet grana faller → inn mot støvet
+    if (t < 1.25) { var k5 = S(0, 1.25, t); kd3Cam(K, D.tp.position.x - 3.2, 0.5, D.tp.position.z + 5.5, D.tp.position.x - 0.5, kd3L(5, 10, k5), D.tp.position.z, 50); }
+    else if (t < TF) { var k6 = S(1.25, TF, t); kd3Cam(K, vp.x - 0.6, 2.3, vp.z + kd3L(4.4, 3.5, k6), vp.x, kd3L(2.3, 2.8, k6), vp.z - 1, 32); }
+    else if (t < TH + 0.9) { kd3Cam(K, vp.x - 13, 2.2, vp.z - 1.5, vp.x + 1, 3.2, vp.z - 3.4, 44, sh); }
+    else { var k7 = S(TH + 0.9, TH + 2.6, t); kd3Cam(K, vp.x - kd3L(7, 4.6, k7), kd3L(2.6, 2.0, k7), vp.z + kd3L(5, 4, k7), vp.x, 0.8, vp.z - 0.5, 36); }
+  } else if (ulv) {
+    var TL = 3.45; // angrepet
+    fogD = 0.06; beamO = 0.1; keyI = 2.5; expo = 0.95; D.wKey.intensity = 0.8;
+    D.wolves.forEach(function (q) {
+      var p = S(q.d, TL - 0.2, t), r = kd3L(q.r0, 3.4, p), a = q.a + 0.12 * Math.sin(t * 0.6 + q.ph) - 0.15 * p;
+      if (t > TL - 0.2) { var lu = S(TL - 0.2, TL + 0.05, t); r = kd3L(3.4, 0.9, lu); }
+      q.w.position.set(vp.x + Math.cos(a) * r, 0, vp.z + Math.sin(a) * r * 0.8); q.w.rotation.y = Math.atan2(vp.x - q.w.position.x, vp.z - q.w.position.z);
+      var walk = t < TL + 0.1 ? 1 : 0; q.legs.forEach(function (lg, j) { lg.rotation.x = walk * 0.45 * Math.sin(t * 7 + q.ph + (j % 2 ? 0 : Math.PI) + (j > 1 ? 1.2 : 0)); });
+      q.b.position.y = 0.04 * Math.abs(Math.sin(t * 7 + q.ph)); q.hd.rotation.x = 0.15 + 0.08 * Math.sin(t * 2 + q.ph); q.b.rotation.x = t > TL - 0.25 && t < TL + 0.1 ? -0.25 : 0;
+      q.w.visible = t < TL + 0.32;
+    });
+    if (t > 1.1 && t < TL) { vx = Math.sin(t * 55) * 0.025; }
+    vis = t < TL + 0.32; D.hat.visible = !vis;
+    if (t < 1.8) { var k8 = S(0, 1.8, t), oa = kd3L(0.4, -0.35, k8); kd3Cam(K, vp.x + Math.sin(oa) * 10, 2.3, vp.z + Math.cos(oa) * 10, vp.x, 1.6, vp.z, 42); }
+    else if (t < 2.75) { var k9 = S(1.8, 2.75, t); kd3Cam(K, vp.x + 0.5, 2.2, vp.z + kd3L(4.2, 3.4, k9), vp.x, 2.25, vp.z, 30); }
+    else if (t < TL + 0.35) { var ka = S(2.75, TL + 0.3, t); kd3Cam(K, vp.x + 0.01, kd3L(13, 9.5, ka), vp.z + kd3L(4.5, 2.2, ka), vp.x, 0.6, vp.z, 44, t > TL - 0.1 ? 2.5 : 0); }
+    else { var kb = S(TL + 0.35, TL + 2.3, t); kd3Cam(K, vp.x + kd3L(2, 1.2, kb), kd3L(3.2, 2.4, kb), vp.z + kd3L(8, 6, kb), vp.x, 0.9, vp.z, 34); }
+  }
+  K.vic.visible = vis; K.vShadow.visible = vis;
+  K.vic.material.color.setRGB(vc, vc * (lyn && vc < 1 ? 0.92 : 1), vc * (lyn && vc < 1 ? 0.88 : 1));
+  K.vic.scale.set(2.4 * (vsy < 1 ? 1.25 : 1), 3.36 * vsy, 1); K.vic.position.x += vx;
+  K.sc.fog.density = fogD; K.R.toneMappingExposure = expo; K.beam.material.opacity = beamO; K.key.intensity = keyI;
+  var dp = K.dP; for (var j = 1; j < dp.length; j += 3) { dp[j] += 0.0004 * Math.sin(j + t); } K.dust.geometry.attributes.position.needsUpdate = true;
+  K.R.render(K.sc, K.cam);
+}
+// tilbake til slik skuddscenen vil ha det
+function kd3Reset(K) {
+  if (!K || !K.dd) { return; } K.dd.g.visible = false; K.eg.visible = true; K.vic.visible = true; K.vShadow.visible = true; K.casing.visible = true;
+  K.vic.material.color.setRGB(1, 1, 1); K.vic.scale.set(2.4, 3.36, 1); K.sc.fog.density = 0.045; K.R.toneMappingExposure = 1.1; K.beam.material.opacity = 0.22; K.key.intensity = 9;
+  K.wrap.classList.remove('kd3', 'kdw', 'kdb', 'kdc', 'kdcap', 'lyn', 'tre', 'ulv');
+}
+var KD3_CAP = { lyn: ['Skogen, kl. 03:13 · uvær', '⚡ Lynet velger selv', 'KRASJ!', 2.75, 5.6], tre: ['Skogen, kl. 03:14 · storm i toppene', '🌲 Det knaker i skogen', 'TIMBER!', 2.5, 5.9], ulv: ['Skogen, kl. 03:15 · fullmåne', '🐺 Flokken er sulten', 'AUUUUU!', 2.7, 5.7] };
+async function kinoDod3D(kind, p) {
+  var K = KB3; if (!K || !K.ready || !KD3_CAP[kind]) { return false; }
+  var D; try { D = kd3Build(K); } catch (e) { return false; }
+  var cp = KD3_CAP[kind], w = K.wrap, dur = cp[4]; w.classList.remove('go', 'out', 'hit'); w.classList.add('kd3', kind);
+  D.cap.innerHTML = '<small></small><b></b>'; D.cap.firstChild.textContent = cp[0]; D.cap.lastChild.textContent = cp[1]; D.word.textContent = cp[2]; D.word.setAttribute('data-t', cp[2]);
+  stage.appendChild(w); void w.offsetWidth;
+  var t0 = performance.now(), live = true, flags = {};
+  function at(k, s, f) { if (!flags[k] && s) { flags[k] = 1; try { f(); } catch (e) {} } }
+  function snd(n, v) { try { SFX.play(n, v); } catch (e) {} }
+  kd3Pose(kind, 0); w.classList.add('go');
+  (function loop() { if (!live) { return; } var t = Math.min(dur, (performance.now() - t0) / 1000); kd3Pose(kind, t);
+    at('cap', t > 0.25, function () { w.classList.add('kdcap'); });
+    if (kind === 'lyn') { at('a', true, function () { snd('paskwind'); }); at('b', t > 0.7, function () { snd('thunder'); }); at('c', t > 2.7, function () { snd('boom'); snd('thunder'); w.classList.add('hit'); }); at('w', t > 2.95, function () { w.classList.add('kdw'); }); }
+    else if (kind === 'tre') { at('a', true, function () { snd('rumble'); }); at('b', t > 1.3, function () { snd('snap'); }); at('w', t > 2.35, function () { w.classList.add('kdw'); snd('whoosh'); }); at('c', t > 3.35, function () { snd('boom'); snd('thud'); }); }
+    else { at('a', true, function () { snd('paskwind'); }); at('h', t > 0.5, function () { snd('heart'); }); at('h2', t > 1.2, function () { snd('heart'); }); at('h3', t > 1.9, function () { snd('heart'); }); at('w', t > 2.6, function () { w.classList.add('kdw'); snd('swoon'); }); at('c', t > 3.42, function () { w.classList.add('kdb', 'kdc'); snd('devhit'); }); at('d', t > 4.0, function () { w.classList.remove('kdb'); }); }
+    requestAnimationFrame(loop); })();
+  try { await wait(dur * 1000); w.classList.add('out'); await wait(170); }
+  finally { live = false; setTimeout(function () { if (w.parentNode) { w.remove(); } kd3Reset(K); }, 400); K.ready = false; }
+  return true;
+}
+window.kinoDod3D = kinoDod3D; window.kd3Pose = kd3Pose; window.kd3Reset = function () { kd3Reset(KB3); };
+
 window.kinoBullet3D = kinoBullet3D; window.kinoBullet3DPrep = kinoBullet3DPrep; window.kb3Pose = kb3Pose; window.kb3Get = function () { return KB3; };
 
 // ---- «Og vinneren er …» i 3D: scene med teppe, gulv som speiler, lyskastere som leter, elgen som konferansier ----
@@ -23324,6 +23527,33 @@ html :is(#phone,#sideFrame) .ph .rb:active{box-shadow:inset 0 2px 0 rgba(255,255
 /* del 47: sekundærknappene på TV-en (Se demo, Legg til bot, Neste spill) som røykglass med metallkant */
 html #stage .btn2:not(.ctrl .btn2){background-image:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.02) 46%,rgba(0,0,0,.14));
   box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 0 0 1px rgba(142,148,166,.55),0 4px 0 #120e24,0 8px 16px rgba(0,0,0,.4)}
+</style>
+<style id="cineCss">
+/* CINE: tekstlag for dødsscenene i 3D */
+.kqb3.kd3 .kqb3lab{display:none}
+.kqb3 .kd3cap,.kqb3 .kd3word,.kqb3 .kd3blk,.kqb3 .kd3claw{display:none}
+.kqb3.kd3 .kd3cap,.kqb3.kd3 .kd3word,.kqb3.kd3 .kd3blk,.kqb3.kd3 .kd3claw{display:block}
+.kqb3 .kd3cap{left:64px;top:92px;z-index:5;opacity:0;transform:translateX(-24px);transition:opacity .5s,transform .7s cubic-bezier(.2,.8,.2,1);padding:10px 18px 12px 16px;border-left:3px solid #ffd166;background:linear-gradient(90deg,rgba(6,8,14,.78),rgba(6,8,14,0));}
+.kqb3.kdcap .kd3cap{opacity:1;transform:none}
+.kqb3 .kd3cap small{display:block;font:700 13px var(--display);letter-spacing:.3em;text-transform:uppercase;color:rgba(214,226,255,.7)}
+.kqb3 .kd3cap b{display:block;font:900 30px var(--display);color:#fff;margin-top:4px;text-shadow:0 2px 16px rgba(0,0,0,.6)}
+.kqb3.ulv .kd3cap{border-color:#ff3b30}.kqb3.tre .kd3cap{border-color:#7fd36a}
+.kqb3 .kd3word{left:0;right:0;top:34%;text-align:center;z-index:5;font:900 150px/1 var(--display);letter-spacing:.02em;opacity:0;transform:scale(2.4) rotate(-4deg);
+  color:transparent;background:linear-gradient(180deg,#fffbe8 0%,#ffe27a 38%,#ff9b2f 62%,#b8460c 100%);-webkit-background-clip:text;background-clip:text;
+  filter:drop-shadow(0 3px 0 #6b2a05) drop-shadow(0 6px 0 #4a1c03) drop-shadow(0 10px 0 #2c1002) drop-shadow(0 0 30px rgba(255,160,60,.55));pointer-events:none}
+.kqb3.tre .kd3word{background-image:linear-gradient(180deg,#f4ffe6 0%,#b9f08a 40%,#58b23c 66%,#1f5a17 100%);filter:drop-shadow(0 3px 0 #1d3d12) drop-shadow(0 6px 0 #142b0c) drop-shadow(0 10px 0 #0b1907) drop-shadow(0 0 30px rgba(150,240,110,.45))}
+.kqb3.ulv .kd3word{background-image:linear-gradient(180deg,#ffffff 0%,#d9e4ff 45%,#8ea6d8 70%,#3c4b74 100%);filter:drop-shadow(0 3px 0 #29344f) drop-shadow(0 6px 0 #1b2338) drop-shadow(0 10px 0 #0f1422) drop-shadow(0 0 34px rgba(160,190,255,.5));letter-spacing:.06em}
+.kqb3.kdw .kd3word{animation:kd3W 2.6s cubic-bezier(.15,.9,.25,1) forwards}
+@keyframes kd3W{0%{opacity:0;transform:scale(2.4) rotate(-4deg)}12%{opacity:1;transform:scale(.94) rotate(-3deg)}20%{transform:scale(1.03) rotate(-3deg)}70%{opacity:1;transform:scale(1.08) rotate(-3deg)}100%{opacity:0;transform:scale(1.14) rotate(-3deg)}}
+.kqb3 .kd3blk{inset:0;background:#000;opacity:0;z-index:4;transition:opacity .08s}
+.kqb3.kdb .kd3blk{opacity:1}
+.kqb3 .kd3claw{inset:0;z-index:6;pointer-events:none}
+.kqb3 .kd3claw i{position:absolute;left:30%;width:46%;height:16px;border-radius:50%;background:linear-gradient(90deg,rgba(255,40,40,0),#ff2b2b 30%,#ffd0c8 50%,#ff2b2b 70%,rgba(255,40,40,0));box-shadow:0 0 26px 6px rgba(255,30,30,.6);transform:rotate(-28deg) scaleX(0);transform-origin:0 50%;opacity:0}
+.kqb3 .kd3claw i:nth-child(1){top:36%}.kqb3 .kd3claw i:nth-child(2){top:47%;left:32%}.kqb3 .kd3claw i:nth-child(3){top:58%;left:34%;width:40%}
+.kqb3.kdc .kd3claw i{animation:kd3C 1.3s ease-out forwards}
+.kqb3.kdc .kd3claw i:nth-child(2){animation-delay:.06s}.kqb3.kdc .kd3claw i:nth-child(3){animation-delay:.12s}
+@keyframes kd3C{0%{opacity:1;transform:rotate(-28deg) scaleX(0)}14%{opacity:1;transform:rotate(-28deg) scaleX(1)}70%{opacity:1}100%{opacity:0;transform:rotate(-28deg) scaleX(1)}}
+
 </style>
 <style id="filmCss">
 /* FILM: «DOBBEL POENG»-cutscene (film_patch.py) */
