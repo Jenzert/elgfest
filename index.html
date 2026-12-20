@@ -25515,6 +25515,36 @@ html[data-kul=bar] #phone::before{background-image:url(/elgfest/studio/m-bar.jpg
   } };
   MAP.sw = 'slashw';
 
+
+  // ===== OVERGANG «Pallen» (podWipe): lakkerte metallsokler som reiser seg, lyskjegler og konfetti =====
+  PROPS.pw = { dur: 3.0, build: function (F) {
+    var g = new THREE.Group(), bl = [];
+    [[2, 2.1, -2.15, 0.5, 0xd9dee8, 0.2], [1, 3.0, 0, 0.75, 0xffc23a, 0.22], [3, 1.55, 2.15, 0.25, 0xcf8150, 0.3]].forEach(function (q) {
+      var H = q[1], m = new THREE.MeshPhysicalMaterial({ color: q[4], metalness: 0.8, roughness: q[5], clearcoat: 1, clearcoatRoughness: 0.08, envMapIntensity: 1.5 });
+      var geo = new THREE.ExtrudeGeometry(rrShape(1.95, H, 0.1), { depth: 1.5, bevelEnabled: true, bevelThickness: 0.06, bevelSize: 0.06, bevelSegments: 3, curveSegments: 4 }); geo.translate(0, H / 2, -0.75);
+      var b = new THREE.Group(); b.add(new THREE.Mesh(geo, m));
+      var top = new THREE.Mesh(new THREE.BoxGeometry(2.0, 0.08, 1.55), new THREE.MeshStandardMaterial({ color: 0x15101e, roughness: 0.15, metalness: 0.3 })); top.position.y = H + 0.07; b.add(top);
+      var nt = tex(256, 256, function (x) { x.font = '800 210px ' + FONT; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillStyle = 'rgba(255,255,255,.45)'; x.fillText(String(q[0]), 131, 142); x.fillStyle = '#1d1630'; x.fillText(String(q[0]), 128, 138); });
+      var np = new THREE.Mesh(new THREE.PlaneGeometry(1.15, 1.15), new THREE.MeshStandardMaterial({ map: nt, transparent: true, roughness: 0.3, metalness: 0.2, depthWrite: false })); np.position.set(0, H - 0.72, 0.82); b.add(np);
+      b.position.x = q[2]; g.add(b); bl.push({ b: b, H: H, d: q[3] });
+    });
+    g.userData.bl = bl;
+    var cN = 160, cf = new THREE.InstancedMesh(new THREE.PlaneGeometry(0.08, 0.15), new THREE.MeshStandardMaterial({ side: THREE.DoubleSide, roughness: 0.5, metalness: 0.3, emissive: 0x333333 }), cN), cols = [0xffd166, 0xf6f1e7, 0xff8fa3, 0x3dd9c1, 0xc9a7ff], cd = [];
+    for (var i = 0; i < cN; i++) { cf.setColorAt(i, new THREE.Color(cols[i % 5])); cd.push({ x: (Math.random() - 0.5) * 12, z: (Math.random() - 0.5) * 5, v: 1.2 + Math.random() * 1.6, d: 1.05 + Math.random() * 0.6, r: Math.random() * 12, w: Math.random() * 6 }); }
+    cf.frustumCulled = false; g.add(cf); g.userData.cf = cf; g.userData.cd = cd; g.userData.o = new THREE.Object3D();
+    var pl = new THREE.PointLight(0xffd890, 0, 9, 1.4); pl.position.set(0, 4.2, 2); g.add(pl); g.userData.pl = pl;
+    return g;
+  }, pose: function (F, g, t) {
+    var u = g.userData; common(t, 0xffe0a8, 0.25);
+    F.beams.forEach(function (b, i) { b.rotation.z = (i - 1) * 0.14; b.material.opacity = (i === 1 ? 0.26 : 0.17) * Math.min(1, t * 3); F.spots[i].target.position.set((i - 1) * 2.15, 0, 0); });
+    u.bl.forEach(function (q) { var k = Math.max(0, Math.min(1, (t - q.d) / 0.42)), e = 1 + 2.2 * Math.pow(k - 1, 3) + 1.2 * Math.pow(k - 1, 2); q.b.position.y = -q.H - 0.3 + (q.H + 0.3) * e; q.b.visible = t > q.d - 0.02; });
+    var D = u.o; u.cd.forEach(function (q, i) { var d = t - q.d; if (d < 0) { D.position.set(0, -50, 0); } else { D.position.set(q.x + Math.sin(d * 2 + q.w) * 0.4, 7.5 - q.v * d * 1.6, q.z); D.rotation.set(q.r * d, q.r * d * 0.6, q.w); } D.updateMatrix(); u.cf.setMatrixAt(i, D.matrix); }); u.cf.instanceMatrix.needsUpdate = true;
+    var land = t - 1.17; u.pl.intensity = land > 0 ? 30 * Math.exp(-land * 3) + 4 : 0;
+    F.flare.visible = true; F.flare.position.set(0, 3.1, 0.9); F.flare.scale.set(2.6, 2.6, 1); F.flare.material.opacity = land > 0 && land < 0.6 ? Math.sin(land / 0.6 * Math.PI) * 0.7 : 0;
+    var c = sm(0, 3, t), sh = shake(t, 1.17, 0.04, 0.25); F.cam.position.set(Math.sin(t * 0.5) * 0.6 + sh, L(1.4, 2.2, c), L(12.5, 10.8, c)); F.cam.lookAt(0, L(3.2, 3.5, c), 0); F.key.intensity = 1.3; F.key.position.set(2, 5, 9); F.cam.fov = 38; F.cam.updateProjectionMatrix();
+  } };
+  MAP.pw = 'podw';
+
   // koble på: se etter at wrapperne får .go
   function hook() {
     var st = document.getElementById('stage'); if (!st) { return; }
@@ -25569,6 +25599,8 @@ html[data-kul=bar] #phone::before{background-image:url(/elgfest/studio/m-bar.jpg
 #fefilm.f3 .fekon,#fefilm.f3 .fet,#fefilm.f3 .fes{z-index:2}
 #slashw.f3 .sb,#slashw.f3 .sl,#slashw.f3 .lf{display:none}
 #slashw.f3 .st,#slashw.f3 .fl{z-index:2}
+#podw.f3 .pbeam,#podw.f3 .pblocks,#podw.f3 .pconf{display:none}
+#podw.f3 .plab{z-index:2}
 
 </style>
 <script id="filmJs">
