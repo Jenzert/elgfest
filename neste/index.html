@@ -24810,11 +24810,11 @@ html[data-kul=bar] #phone::before{background-image:url(/elgfest/studio/m-bar.jpg
   function render() { F.R.render(F.sc, F.cam); }
   function frame(t) {
     var P = PROPS[LIVE.id]; Object.keys(F.props).forEach(function (k) { F.props[k].visible = k === LIVE.id; });
-    F.flare.material.opacity = 0; F.R.toneMappingExposure = 1.1;
+    F.flare.material.opacity = 0; F.R.toneMappingExposure = 1.1; F.sc.fog.color.setHex(0x07050c); F.R.setClearColor(0x07050c, 1);
     P.pose(F, F.props[LIVE.id], t, LIVE); render();
   }
   function start(w, id) {
-    if (!ok()) { return; }
+    if (!ok() || window.__fm3NoLive) { return; }
     try { build(); } catch (e) { F_BAD = true; return; }
     if (!F.props[id]) { return; }
     stop(); var P = PROPS[id];
@@ -24829,7 +24829,7 @@ html[data-kul=bar] #phone::before{background-image:url(/elgfest/studio/m-bar.jpg
       requestAnimationFrame(loop); })();
   }
   function stop() { if (!LIVE) { return; } var w = LIVE.w; LIVE = null; w.classList.remove('f3'); if (F && F.cv.parentNode) { F.cv.parentNode.removeChild(F.cv); } }
-  window.__fm3Pose = function (id, t, wsel) { build(); var w = document.getElementById(MAP[id] || id) || document.body; LIVE = { id: id, w: w, t0: 0, dur: 9, info: PROPS[id].info ? PROPS[id].info(w) : null }; if (!F.cv.parentNode) { w.insertBefore(F.cv, w.firstChild); } w.classList.add('f3'); frame(t); return F; };
+  window.__fm3Pose = function (id, t, wsel) { build(); var w = document.getElementById(MAP[id] || id) || document.body; LIVE = { id: id, w: w, t0: 0, dur: 9, info: PROPS[id].info ? PROPS[id].info(w) : null }; if (F.cv.parentNode !== w || w.firstChild !== F.cv) { w.insertBefore(F.cv, w.firstChild); } w.classList.add('f3'); frame(t); return F; };
   window.__fm3Get = function () { return F; };
 
   // ===== DOBBEL POENG: gullmynt med preget ×2, myntregn og skinnende kant =====
@@ -24931,6 +24931,154 @@ html[data-kul=bar] #phone::before{background-image:url(/elgfest/studio/m-bar.jpg
   } };
   MAP.bl = 'blfilm';
 
+  // ===== felles: gullmynt-tekstur =====
+  function coinFace(big, small, dark) { return tex(512, 512, function (x, w, h) { var gr = x.createRadialGradient(w * 0.38, h * 0.32, 10, w / 2, h / 2, w * 0.52); gr.addColorStop(0, dark ? '#e8eef8' : '#fff3c4'); gr.addColorStop(0.45, dark ? '#aab4c4' : '#f2c25a'); gr.addColorStop(1, dark ? '#5c6676' : '#b67a22'); x.fillStyle = gr; x.fillRect(0, 0, w, h);
+    var ink = dark ? 'rgba(40,48,60,.6)' : 'rgba(120,70,10,.55)'; x.strokeStyle = ink; x.lineWidth = 10; x.beginPath(); x.arc(w / 2, h / 2, w * 0.43, 0, 7); x.stroke(); x.strokeStyle = 'rgba(255,248,225,.6)'; x.lineWidth = 4; x.beginPath(); x.arc(w / 2, h / 2, w * 0.405, 0, 7); x.stroke();
+    for (var i = 0; i < 48; i++) { var a = i / 48 * 6.283; x.fillStyle = ink; x.beginPath(); x.arc(w / 2 + Math.cos(a) * w * 0.465, h / 2 + Math.sin(a) * h * 0.465, 4, 0, 7); x.fill(); }
+    x.textAlign = 'center'; x.textBaseline = 'middle'; x.font = '900 ' + (big.length > 1 ? 230 : 270) + 'px ' + FONT; x.fillStyle = 'rgba(255,248,215,.9)'; x.fillText(big, w / 2 + 4, h / 2 + 4); x.fillStyle = dark ? '#2c3440' : '#7a4a0c'; x.fillText(big, w / 2, h / 2 - 2);
+    if (small) { x.font = '800 30px ' + FONT; x.fillStyle = dark ? 'rgba(40,48,60,.85)' : 'rgba(110,62,8,.85)'; x.fillText(small.split('').join(' '), w / 2, h * 0.8); } }); }
+  function edgeTex() { var t = tex(256, 16, function (x, w, h) { for (var i = 0; i < w; i += 4) { x.fillStyle = i % 8 ? '#e9b649' : '#9b6418'; x.fillRect(i, 0, 4, h); } }); t.wrapS = THREE.RepeatWrapping; t.repeat.set(6, 1); return t; }
+
+  // ===== ELGMYNT: mynten kastes høyt, snurrer, lander flatt og vipper ut, pil mot vinneren =====
+  PROPS.mt = { dur: 3.1, info: function (w) { return { R: !!w.querySelector('.mtarr.R') }; }, build: function (F) {
+    var g = new THREE.Group(), gold = { metalness: 1, roughness: 0.24, envMapIntensity: 1.4 };
+    var fa = coinFace('E', 'ELGFEST'), fb = coinFace('★', 'LIKT');
+    var mE = new THREE.MeshStandardMaterial(Object.assign({ map: edgeTex() }, gold)), mA = new THREE.MeshStandardMaterial(Object.assign({ map: fa, bumpMap: fa, bumpScale: 0.04 }, gold)), mB = new THREE.MeshStandardMaterial(Object.assign({ map: fb, bumpMap: fb, bumpScale: 0.04 }, gold));
+    var coin = new THREE.Mesh(new THREE.CylinderGeometry(0.9, 0.9, 0.13, 72), [mE, mA, mB]); coin.rotation.y = Math.PI / 2; var cp = new THREE.Group(); cp.add(coin); g.add(cp); g.userData.cp = cp; g.userData.coin = coin;
+    // podie
+    var ped = new THREE.Mesh(new THREE.CylinderGeometry(2.4, 2.6, 0.35, 64), new THREE.MeshStandardMaterial({ color: 0x1a1220, roughness: 0.25, metalness: 0.4 })); ped.position.y = 0.175; g.add(ped);
+    var edge = new THREE.Mesh(new THREE.TorusGeometry(2.4, 0.035, 8, 96), new THREE.MeshBasicMaterial({ color: 0xffc860, toneMapped: false })); edge.rotation.x = Math.PI / 2; edge.position.y = 0.35; g.add(edge);
+    var sh = new THREE.Mesh(new THREE.CircleGeometry(0.9, 32), new THREE.MeshBasicMaterial({ color: 0, transparent: true, opacity: 0.5, depthWrite: false })); sh.rotation.x = -Math.PI / 2; sh.position.y = 0.36; g.add(sh); g.userData.sh = sh;
+    var glow = new THREE.PointLight(0xffc060, 0, 8, 1.6); g.add(glow); g.userData.glow = glow;
+    return g;
+  }, pose: function (F, g, t, live) {
+    var u = g.userData, cp = u.cp, T0 = 0.2, T1 = 1.9, top = 0.43 + 0.04;
+    common(t, 0xffd27a, 0.5);
+    var R = live && live.info && live.info.R;
+    if (t < T1) { var k = Math.max(0, (t - T0) / (T1 - T0)), y = top + 6.2 * 4 * k * (1 - k); cp.position.set(0, Math.max(top, y), 0); cp.rotation.set(k * 6.283 * 4.5 + Math.PI / 2, 0, 0.25 * Math.sin(k * 9)); }
+    else { var d = t - T1, wob = 0.5 * Math.exp(-d * 4) * Math.sin(d * 22); cp.position.set(0, top, 0); cp.rotation.set(wob, d * 0.4, (R ? -1 : 1) * 0.0 + wob * 0.6); }
+    var hk = Math.max(0, cp.position.y - top); u.sh.scale.setScalar(Math.max(0.3, 1 - hk * 0.12)); u.sh.material.opacity = 0.5 * Math.max(0.15, 1 - hk * 0.15);
+    u.glow.position.set(0, 1.5, 1); u.glow.intensity = t > T1 ? 10 * Math.exp(-(t - T1) * 2) + 2 : 2;
+    F.flare.visible = true; var fk = t - T1 - 0.15; F.flare.position.set(0.5, top + 0.1, 0.6); F.flare.scale.set(1.8, 1.8, 1); F.flare.material.opacity = fk > 0 && fk < 0.5 ? Math.sin(fk / 0.5 * Math.PI) * 0.8 : 0;
+    // kamera: følger mynten opp, så ned i nærbilde ovenfra-skrått når den lander, liten sving mot vinnersiden
+    if (t < T1) { var c = sm(0, T1, t), yy = cp.position.y; F.cam.position.set(L(-1.5, -0.6, c), L(1.6, 2.6, c) + yy * 0.35, L(9, 7.5, c)); F.cam.lookAt(0, yy * 0.75 + 0.6, 0); F.cam.fov = 36; }
+    else { var c2 = sm(T1, 3.1, t), sh2 = Math.exp(-(t - T1) * 9) * 0.06; F.cam.position.set((R ? 1 : -1) * L(0.2, 1.2, c2) + sh2 * Math.sin(t * 90), L(3.4, 3.0, c2), L(5.2, 4.6, c2)); F.cam.lookAt(0, 0.2, 0); F.cam.fov = 34; }
+    F.cam.updateProjectionMatrix();
+  } };
+  MAP.mt = 'mtfilm';
+
+  // ===== BOM!: ekte målebånd som skytes ut over gulvet, flagget langt borte =====
+  PROPS.bm = { dur: 2.7, build: function (F) {
+    var g = new THREE.Group();
+    var caseM = new THREE.MeshStandardMaterial({ color: 0xffc21a, roughness: 0.35, metalness: 0.1 }), blk = new THREE.MeshStandardMaterial({ color: 0x18181c, roughness: 0.5 }), chrome = new THREE.MeshStandardMaterial({ color: 0xdfe6f0, metalness: 1, roughness: 0.2 });
+    var cs = new THREE.Group(); var box = new THREE.Mesh(new THREE.BoxGeometry(1.1, 1.1, 0.5), caseM); cs.add(box);
+    var dial = new THREE.Mesh(new THREE.CylinderGeometry(0.36, 0.36, 0.06, 40), blk); dial.rotation.x = Math.PI / 2; dial.position.z = 0.27; cs.add(dial);
+    var ring = new THREE.Mesh(new THREE.TorusGeometry(0.36, 0.04, 10, 40), chrome); ring.position.z = 0.3; cs.add(ring);
+    var lock = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.32, 0.12), blk); lock.position.set(0, 0.5, 0.2); cs.add(lock);
+    cs.position.set(-5.2, 0.55, 0); g.add(cs); g.userData.cs = cs;
+    var tT = tex(2048, 64, function (x, w, h) { x.fillStyle = '#ffd21f'; x.fillRect(0, 0, w, h); x.fillStyle = '#1b1b1b'; for (var i = 0; i <= 200; i++) { var X = i * (w / 200), L2 = i % 10 === 0 ? 30 : i % 5 === 0 ? 20 : 11; x.fillRect(X, 0, 2, L2); } x.font = '800 22px ' + FONT; x.textAlign = 'center'; for (var n = 1; n <= 20; n++) { x.fillStyle = n % 5 ? '#1b1b1b' : '#d0181f'; x.fillText(String(n * 10), n * (w / 20), 56); } });
+    var tape = new THREE.Mesh(new THREE.PlaneGeometry(1, 0.5), new THREE.MeshStandardMaterial({ map: tT, roughness: 0.4, metalness: 0.2, side: THREE.DoubleSide })); tape.geometry.translate(0.5, 0, 0); tape.rotation.x = -Math.PI / 2 + 0.05; tape.position.set(-4.7, 0.06, 0.05); g.add(tape); g.userData.tape = tape; g.userData.tT = tT;
+    var hook = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.22, 0.36), chrome); g.add(hook); g.userData.hook = hook;
+    // flagget
+    var fl = new THREE.Group(); var pole = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 2.4, 10), chrome); pole.position.y = 1.2; fl.add(pole);
+    var flT = tex(256, 160, function (x, w, h) { x.fillStyle = '#d0181f'; x.fillRect(0, 0, w, h); x.fillStyle = '#fff'; x.font = '900 70px ' + FONT; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('FASIT', w / 2, h / 2); });
+    var cloth = new THREE.Mesh(new THREE.PlaneGeometry(1.2, 0.75, 12, 4), new THREE.MeshStandardMaterial({ map: flT, roughness: 0.8, side: THREE.DoubleSide })); cloth.position.set(0.62, 2.0, 0); fl.add(cloth); g.userData.cloth = cloth; g.userData.cb = cloth.geometry.attributes.position.array.slice();
+    var base = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.36, 0.1, 24), blk); base.position.y = 0.05; fl.add(base);
+    fl.position.set(7.5, 0, -0.4); g.add(fl); g.userData.fl = fl;
+    return g;
+  }, pose: function (F, g, t) {
+    var u = g.userData; common(t, 0xffe08a, 0.4);
+    var k = sm(0.3, 1.35, t), len = 0.05 + k * 11.6; u.tape.scale.set(len, 1, 1); u.tT.repeat.set(len / 11.6, 1); u.tT.offset.x = 0; u.tT.needsUpdate = false;
+    u.hook.position.set(-4.7 + len, 0.12, 0.05);
+    u.cs.rotation.set(0, 0.35, 0.06 * Math.sin(t * 40) * (t > 0.3 && t < 1.35 ? 1 : 0));
+    var fk = sm(1.25, 1.6, t); u.fl.position.y = L(-2.6, 0, fk); u.fl.rotation.z = 0.25 * Math.exp(-Math.max(0, t - 1.6) * 4) * Math.sin((t - 1.6) * 18) * (t > 1.6 ? 1 : 0);
+    var pa = u.cloth.geometry.attributes.position, cb = u.cb; for (var i = 0; i < pa.count; i++) { var x0 = cb[i * 3]; pa.array[i * 3 + 2] = 0.08 * Math.sin(x0 * 5 - t * 8) * (x0 + 0.6); } pa.needsUpdate = true;
+    // kamera: rir langs båndet fra hylsa til flagget, så vidt bilde
+    if (t < 1.4) { var c = sm(0.2, 1.4, t), hx = -4.7 + len; F.cam.position.set(L(-7.2, hx - 2.2, c), 1.6, 3.6); F.cam.lookAt(L(-4.8, hx + 0.8, c), 0.3, 0); F.cam.fov = 40; }
+    else { var c2 = sm(1.4, 2.7, t); F.cam.position.set(L(2.5, 1.8, c2), L(1.5, 1.9, c2), L(7.5, 8.6, c2)); F.cam.lookAt(L(4.5, 1.2, c2), 0.6, 0); F.cam.fov = 42; }
+    F.cam.updateProjectionMatrix();
+  } };
+  MAP.bm = 'bmfilm';
+
+  // ===== ALLE BLE LURT!: treskilt på fiskekrok, dingler inn under vann med bobler og lysstriper =====
+  PROPS.lu = { dur: 3.1, build: function (F) {
+    var g = new THREE.Group();
+    var wT = tex(1024, 512, function (x, w, h) { x.fillStyle = '#7b4a24'; x.fillRect(0, 0, w, h); for (var i = 0; i < 90; i++) { x.strokeStyle = 'rgba(' + (40 + Math.random() * 40 | 0) + ',20,8,' + (0.2 + Math.random() * 0.3).toFixed(2) + ')'; x.lineWidth = 1 + Math.random() * 3; x.beginPath(); var y = Math.random() * h; x.moveTo(0, y); for (var X = 0; X < w; X += 40) { x.lineTo(X, y + Math.sin(X / 90 + i) * 6); } x.stroke(); }
+      x.textAlign = 'center'; x.textBaseline = 'middle'; x.font = '900 150px ' + FONT; x.fillStyle = 'rgba(30,14,4,.55)'; x.fillText('ALLE BLE', w / 2 + 5, h * 0.3 + 6); x.fillText('LURT!', w / 2 + 5, h * 0.6 + 6); x.fillStyle = '#ffe9c2'; x.fillText('ALLE BLE', w / 2, h * 0.3); x.fillText('LURT!', w / 2, h * 0.6);
+      x.font = '800 40px ' + FONT; x.fillStyle = '#ffd9a0'; x.fillText('S A N N H E T E N   S L A P P   U N N A', w / 2, h * 0.86); });
+    var woodM = new THREE.MeshStandardMaterial({ map: wT, roughness: 0.75 }), sideM = new THREE.MeshStandardMaterial({ color: 0x5a331a, roughness: 0.8 });
+    var sign = new THREE.Mesh(new THREE.BoxGeometry(4, 2, 0.18), [sideM, sideM, sideM, sideM, woodM, sideM]);
+    var chrome = new THREE.MeshStandardMaterial({ color: 0xdfe6f0, metalness: 1, roughness: 0.18 });
+    var hk = new THREE.Mesh(new THREE.TorusGeometry(0.28, 0.045, 10, 32, Math.PI * 1.35), chrome); hk.rotation.z = Math.PI * 0.95; hk.position.set(0, 1.35, 0.12);
+    var shank = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 0.9, 10), chrome); shank.position.set(0.28, 1.8, 0.12);
+    var eye = new THREE.Mesh(new THREE.TorusGeometry(0.08, 0.025, 8, 20), chrome); eye.position.set(0.28, 2.28, 0.12); eye.rotation.y = Math.PI / 2;
+    var line = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.008, 20, 4), new THREE.MeshBasicMaterial({ color: 0xdfe8ff, transparent: true, opacity: 0.6 })); line.position.set(0.28, 12.3, 0.12);
+    var rings = new THREE.Mesh(new THREE.TorusGeometry(0.06, 0.02, 6, 16), chrome); rings.position.set(-1.6, 1.0, 0.12); var rings2 = rings.clone(); rings2.position.x = 1.6;
+    var chain = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 1.0, 4), chrome); chain.position.set(-0.78, 1.18, 0.12); chain.rotation.z = -1.2; var chain2 = chain.clone(); chain2.position.x = 0.78; chain2.rotation.z = 1.2;
+    var rig = new THREE.Group(); [sign, hk, shank, eye, line, rings, rings2, chain, chain2].forEach(function (o) { rig.add(o); }); g.add(rig); g.userData.rig = rig;
+    // bobler
+    var bT = tex(64, 64, function (x) { x.strokeStyle = 'rgba(220,240,255,.9)'; x.lineWidth = 3; x.beginPath(); x.arc(32, 32, 26, 0, 7); x.stroke(); x.fillStyle = 'rgba(255,255,255,.8)'; x.beginPath(); x.arc(22, 22, 6, 0, 7); x.fill(); });
+    var bub = []; var bM = new THREE.SpriteMaterial({ map: bT, transparent: true, depthWrite: false }); for (var i = 0; i < 40; i++) { var s = new THREE.Sprite(bM); g.add(s); bub.push({ s: s, x: (Math.random() - 0.5) * 12, z: (Math.random() - 0.5) * 6, d: Math.random() * 2, v: 1 + Math.random() * 1.5, r: 0.05 + Math.random() * 0.14 }); }
+    g.userData.bub = bub;
+    // lysstriper fra overflaten
+    var rays = []; for (var r = 0; r < 6; r++) { var rm = new THREE.Mesh(new THREE.PlaneGeometry(1.2, 16), new THREE.MeshBasicMaterial({ map: F.beams[0].material.map, color: 0x66d0ff, transparent: true, opacity: 0.12, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, fog: false })); rm.position.set(-6 + r * 2.4, 6, -3); rm.rotation.z = 0.3; g.add(rm); rays.push(rm); }
+    g.userData.rays = rays;
+    return g;
+  }, pose: function (F, g, t) {
+    var u = g.userData; common(t, 0x5fc8ff, 0.3); F.beams.forEach(function (b) { b.material.opacity *= 0.4; });
+    var k = sm(0, 0.9, t), y = L(7.5, 1.5, k) + (t > 0.9 ? 0.25 * Math.exp(-(t - 0.9) * 3) * Math.sin((t - 0.9) * 9) : 0);
+    u.rig.position.set(0, y, 0); u.rig.rotation.z = 0.18 * Math.exp(-Math.max(0, t - 0.6) * 1.2) * Math.sin(t * 4.2); u.rig.rotation.y = 0.12 * Math.sin(t * 1.6);
+    u.bub.forEach(function (q) { var a = (t * q.v + q.d) % 4; q.s.position.set(q.x + 0.2 * Math.sin(a * 3 + q.d * 5), -0.5 + a * 2.5, q.z); q.s.scale.set(q.r * 2, q.r * 2, 1); q.s.material.opacity = 0.8; });
+    u.rays.forEach(function (r, i) { r.material.opacity = 0.08 + 0.06 * Math.sin(t * 2 + i * 1.7); r.rotation.z = 0.3 + 0.05 * Math.sin(t + i); });
+    F.R.toneMappingExposure = 1.0;
+    var c = sm(0, 3.1, t); F.cam.position.set(L(-1.2, 0.8, c), L(3.2, 2.4, c), L(8.6, 7.4, c)); F.cam.lookAt(0, L(2.8, 2.3, c), 0); F.cam.fov = 38; F.cam.updateProjectionMatrix();
+    F.sc.fog.color.setHex(0x041824); F.R.setClearColor(0x041824, 1);
+  } };
+  MAP.lu = 'lufilm';
+
+  // ===== NULL RIKTIGE / ALLE RIKTIG: tumbleweed på tom scene, eller fyrverkeri i 3D =====
+  PROPS.rk = { dur: 2.9, info: function (w) { return { all: w.classList.contains('all') }; }, build: function (F) {
+    var g = new THREE.Group(), rnd = rndF(17);
+    // tumbleweed: kvister i en ball
+    var tw = new THREE.Group(), twM = new THREE.MeshStandardMaterial({ color: 0x9a7a4a, roughness: 0.9 }), tg = new THREE.CylinderGeometry(0.025, 0.025, 1, 4);
+    for (var i = 0; i < 70; i++) { var m = new THREE.Mesh(tg, twM), th = rnd() * 6.283, ph = Math.acos(2 * rnd() - 1), r = 0.55 + rnd() * 0.15; m.position.set(Math.sin(ph) * Math.cos(th) * r * 0.5, Math.cos(ph) * r * 0.5, Math.sin(ph) * Math.sin(th) * r * 0.5); m.scale.y = 0.6 + rnd() * 0.8; m.rotation.set(rnd() * 6, rnd() * 6, rnd() * 6); tw.add(m); }
+    g.add(tw); g.userData.tw = tw;
+    var sand = new THREE.Mesh(new THREE.CircleGeometry(14, 48), new THREE.MeshStandardMaterial({ color: 0x4a3620, roughness: 1, transparent: true, opacity: 0.45 })); sand.rotation.x = -Math.PI / 2; sand.position.y = 0.01; g.add(sand); g.userData.sand = sand;
+    var dust = []; var dM = new THREE.SpriteMaterial({ map: F.dotT, color: 0xc9a46a, transparent: true, depthWrite: false }); for (var d = 0; d < 12; d++) { var s = new THREE.Sprite(dM.clone()); g.add(s); dust.push(s); } g.userData.dust = dust;
+    // fyrverkeri: Points med fargede skall
+    var NB = 7, NP = 90, pos = new Float32Array(NB * NP * 3), col = new Float32Array(NB * NP * 3), dirs = [], cs = [0x7cffb0, 0xffd166, 0x7cc8ff, 0xff8fa3, 0xc9a7ff], c = new THREE.Color();
+    var bursts = []; for (var b = 0; b < NB; b++) { bursts.push({ x: (rnd() - 0.5) * 12, y: 4.5 + rnd() * 3, z: -3 - rnd() * 4, t: 0.3 + b * 0.22 }); c.setHex(cs[b % cs.length]); for (var p = 0; p < NP; p++) { var a1 = rnd() * 6.283, a2 = Math.acos(2 * rnd() - 1); dirs.push([Math.sin(a2) * Math.cos(a1), Math.cos(a2), Math.sin(a2) * Math.sin(a1), 1.8 + rnd() * 0.6]); var j = (b * NP + p) * 3; col[j] = c.r; col[j + 1] = c.g; col[j + 2] = c.b; } }
+    var pg = new THREE.BufferGeometry(); pg.setAttribute('position', new THREE.BufferAttribute(pos, 3)); pg.setAttribute('color', new THREE.BufferAttribute(col, 3));
+    var pts = new THREE.Points(pg, new THREE.PointsMaterial({ map: F.dotT, size: 0.22, vertexColors: true, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false, fog: false })); pts.frustumCulled = false; g.add(pts);
+    g.userData.fw = { pts: pts, pos: pos, dirs: dirs, bursts: bursts, NP: NP };
+    var trails = []; for (var q = 0; q < NB; q++) { var ts = new THREE.Sprite(new THREE.SpriteMaterial({ map: F.dotT, color: 0xfff0c0, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false })); ts.scale.set(0.25, 0.25, 1); g.add(ts); trails.push(ts); } g.userData.trails = trails;
+    var fl = new THREE.PointLight(0xffffff, 0, 30, 1.2); fl.position.set(0, 6, -3); g.add(fl); g.userData.fl = fl;
+    return g;
+  }, pose: function (F, g, t, live) {
+    var u = g.userData, all = live && live.info && live.info.all;
+    u.tw.visible = !all; u.sand.visible = !all; u.dust.forEach(function (d) { d.visible = !all; }); u.fw.pts.visible = all; u.trails.forEach(function (s) { s.visible = all; });
+    if (!all) {
+      common(t, 0xffb070, 0.2); F.beams.forEach(function (b, i) { b.material.opacity *= i === 1 ? 1 : 0.2; });
+      var k = (t - 0.1) / 2.6, x = L(-9, 9, k), bounce = Math.abs(Math.sin(t * 4.5)) * 0.6 * Math.exp(-0.1 * t);
+      u.tw.position.set(x, 0.55 + bounce, 0.5); u.tw.rotation.z = -x / 0.6; u.tw.rotation.x = t * 0.7;
+      u.dust.forEach(function (d, i) { var a = t - i * 0.2; var dx = L(-9, 9, (i * 0.2 - 0.1) / 2.6); d.visible = a > 0 && a < 1.2; if (!d.visible) { return; } d.position.set(dx, 0.2 + a * 0.4, 0.5); var s = 0.4 + a * 1.2; d.scale.set(s, s, 1); d.material.opacity = 0.5 * (1 - a / 1.2); });
+      F.cam.position.set(L(-1.5, 1.5, t / 2.9), 1.0, 8.5); F.cam.lookAt(u.tw.position.x * 0.35, 1.2, 0); F.cam.fov = 40;
+      F.sc.fog.color.setHex(0x120a08); F.R.setClearColor(0x120a08, 1);
+    } else {
+      common(t, 0xb0ffd0, 1.2);
+      var fw = u.fw, pos = fw.pos, fl = 0;
+      fw.bursts.forEach(function (b, bi) { var a = t - b.t - 0.35, tr = u.trails[bi];
+        tr.visible = t > b.t && a < 0; if (tr.visible) { var rk = (t - b.t) / 0.35; tr.position.set(b.x, L(0, b.y, rk * (2 - rk)), b.z); }
+        for (var p = 0; p < fw.NP; p++) { var d = fw.dirs[bi * fw.NP + p], j = (bi * fw.NP + p) * 3; if (a < 0) { pos[j] = 0; pos[j + 1] = -99; pos[j + 2] = 0; continue; } var r = d[3] * (1 - Math.exp(-a * 3)); pos[j] = b.x + d[0] * r; pos[j + 1] = b.y + d[1] * r - 0.9 * a * a; pos[j + 2] = b.z + d[2] * r; }
+        if (a > 0 && a < 0.3) { fl = Math.max(fl, 1 - a / 0.3); } });
+      fw.pts.geometry.attributes.position.needsUpdate = true; fw.pts.material.opacity = Math.max(0, 1 - Math.max(0, t - 2.2) / 0.7);
+      u.fl.intensity = 30 * fl;
+      var c = sm(0, 2.9, t); F.cam.position.set(L(0, 0.6, c), L(1.2, 1.6, c), L(11, 9.5, c)); F.cam.lookAt(0, L(3.4, 4, c), -2); F.cam.fov = 44;
+    }
+    F.cam.updateProjectionMatrix();
+  } };
+  MAP.rk = 'rkfilm';
+
   // koble på: se etter at wrapperne får .go
   function hook() {
     var st = document.getElementById('stage'); if (!st) { return; }
@@ -24952,6 +25100,13 @@ html[data-kul=bar] #phone::before{background-image:url(/elgfest/studio/m-bar.jpg
 #x2film.f3 .x2t{top:70%}#x2film.f3 .x2s{top:calc(70% + 88px)}
 #blfilm.f3 .bldim,#blfilm.f3 .bltg,#blfilm.f3 .blring,#blfilm.f3 .blsp,#blfilm.f3 .blar{display:none}
 #blfilm.f3 .blt,#blfilm.f3 .bls{z-index:2;position:absolute}
+#mtfilm.f3 .mtdim,#mtfilm.f3 .mtspot,#mtfilm.f3 .mtfloor,#mtfilm.f3 .mtsh,#mtfilm.f3 .mtpath,#mtfilm.f3 .mtring{display:none}
+#mtfilm.f3 .mtarr,#mtfilm.f3 .mtt,#mtfilm.f3 .mts{z-index:2}
+#bmfilm.f3 .bmdim,#bmfilm.f3 .bmtape,#bmfilm.f3 .bmnum,#bmfilm.f3 .bmcase,#bmfilm.f3 .bmflag{display:none}
+#bmfilm.f3 .bmt,#bmfilm.f3 .bms{z-index:2}
+#lufilm.f3 .ludim,#lufilm.f3 .lubub,#lufilm.f3 .lurig{display:none}
+#rkfilm.f3 .rkdim,#rkfilm.f3 .rksand,#rkfilm.f3 .rktw,#rkfilm.f3 .rkdust,#rkfilm.f3 .rkfw{display:none}
+#rkfilm.f3 .rkt,#rkfilm.f3 .rks,#rkfilm.f3 .rkstamp{z-index:2}
 
 </style>
 <script id="filmJs">
