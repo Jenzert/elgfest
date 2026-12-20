@@ -26144,6 +26144,54 @@ html[data-kul=bar] #phone::before{background-image:url(/elgfest/studio/m-bar.jpg
   } };
   MAP.gf = 'giftw';
 
+  // ===== OVERGANG eggWipe (Påske): malt påskeegg i 3D lander, rister, sprekker og en kylling titter opp =====
+  PROPS.eg = { dur: 2.95, info: function (w) { var b = w.querySelector('.egcard b'), s2 = w.querySelector('.egcard small'); return { txt: b ? b.textContent : '', sub: s2 ? s2.textContent : '' }; }, build: function (F) {
+    var g = new THREE.Group(), egg = new THREE.Group(); g.add(egg); var CUT = 0.2, HH = 1.45;
+    var cv = document.createElement('canvas'); cv.width = 1024; cv.height = 512; var et = new THREE.CanvasTexture(cv); et.encoding = THREE.sRGBEncoding; et.anisotropy = 8;
+    function paint(crack) { var x = cv.getContext('2d'), w = 1024, h = 512, bands = ['#C3B1FF', '#FFD43B', '#A7E8BD', '#FFB3C7', '#7FD1FF', '#FF9F1C']; for (var i = 0; i < 6; i++) { x.fillStyle = bands[i]; x.fillRect(0, i * h / 6, w, h / 6 + 1); }
+      x.strokeStyle = '#fffdf6'; x.lineWidth = 10; for (var j = 1; j < 6; j++) { var yy = j * h / 6; x.beginPath(); for (var k = 0; k <= 32; k++) { x.lineTo(k * w / 32, yy + (k % 2 ? 12 : -12)); } x.stroke(); }
+      x.fillStyle = 'rgba(255,255,255,.75)'; for (var d = 0; d < 70; d++) { x.beginPath(); x.arc(Math.random() * w, Math.random() * h, 5 + Math.random() * 6, 0, 7); x.fill(); }
+      if (crack) { var cy = h * (1 - (CUT + HH) / (2 * HH)); x.strokeStyle = '#3a2410'; x.lineWidth = 7; x.beginPath(); for (var m = 0; m <= 24; m++) { x.lineTo(m * w / 24, cy + (m % 2 ? 22 : -22)); } x.stroke(); }
+      et.needsUpdate = true; }
+    paint(false);
+    function prof(y0, y1) { var pts = []; for (var i = 0; i <= 40; i++) { var a = i / 40 * Math.PI, y = -Math.cos(a) * HH; if (y < y0 - 1e-6 || y > y1 + 1e-6) { continue; } pts.push(new THREE.Vector2(Math.max(0.001, Math.sin(a) * 1.05 * (1 - 0.14 * y / HH)), y)); } var ya = Math.max(-HH, y0), yb = Math.min(HH, y1); [ya, yb].forEach(function (y) { var a = Math.acos(-y / HH); pts.push(new THREE.Vector2(Math.max(0.001, Math.sin(a) * 1.05 * (1 - 0.14 * y / HH)), y)); }); pts.sort(function (p, q) { return p.y - q.y; }); return pts; }
+    function half(y0, y1) { var geo = new THREE.LatheGeometry(prof(y0, y1), 64), uv = geo.attributes.uv, pa = geo.attributes.position; for (var i = 0; i < uv.count; i++) { uv.setY(i, (pa.getY(i) + HH) / (2 * HH)); } return geo; }
+    var shell = new THREE.MeshPhysicalMaterial({ map: et, roughness: 0.25, clearcoat: 1, clearcoatRoughness: 0.1, side: THREE.DoubleSide });
+    var bot = new THREE.Mesh(half(-HH, CUT), shell); bot.position.y = HH; egg.add(bot);
+    var topG = new THREE.Group(); topG.position.set(0, HH + CUT, 0); var top = new THREE.Mesh(half(CUT, HH), shell); top.position.y = -CUT; topG.add(top); egg.add(topG);
+    // kylling
+    var fluff = new THREE.MeshPhysicalMaterial({ color: 0xffd43b, roughness: 0.8, sheen: 1, sheenColor: new THREE.Color(0xfff2a0), sheenRoughness: 0.5 }), blk = new THREE.MeshStandardMaterial({ color: 0x1a1430, roughness: 0.2 }), org = new THREE.MeshStandardMaterial({ color: 0xff8a1c, roughness: 0.4 });
+    var ck = new THREE.Group(), cb = new THREE.Mesh(new THREE.SphereGeometry(0.55, 32, 24), fluff); ck.add(cb); var hd = new THREE.Mesh(new THREE.SphereGeometry(0.42, 32, 24), fluff); hd.position.set(0, 0.62, 0.05); ck.add(hd);
+    [-1, 1].forEach(function (s) { var e = new THREE.Mesh(new THREE.SphereGeometry(0.065, 12, 10), blk); e.position.set(s * 0.15, 0.72, 0.4); ck.add(e); var wg = new THREE.Mesh(new THREE.SphereGeometry(0.25, 16, 12), fluff); wg.scale.set(0.45, 0.9, 0.7); wg.position.set(s * 0.55, 0.05, 0); wg.rotation.z = s * 0.4; ck.add(wg); });
+    var bk = new THREE.Mesh(new THREE.ConeGeometry(0.09, 0.2, 12), org); bk.rotation.x = Math.PI / 2; bk.position.set(0, 0.6, 0.5); ck.add(bk); var tuft = new THREE.Mesh(new THREE.ConeGeometry(0.07, 0.22, 10), fluff); tuft.position.set(0.03, 1.1, 0); tuft.rotation.z = -0.3; ck.add(tuft);
+    ck.position.y = HH * 0.75; egg.add(ck);
+    // kortet
+    var ccv = document.createElement('canvas'); ccv.width = 1024; ccv.height = 420; var ct = new THREE.CanvasTexture(ccv); ct.encoding = THREE.sRGBEncoding; ct.anisotropy = 8; ct.repeat.set(1 / 4.4, 1 / 1.8); ct.offset.set(0.5, 0.5);
+    var card = new THREE.Mesh(new THREE.ExtrudeGeometry(rrShape(4.4, 1.8, 0.25), { depth: 0.03, bevelEnabled: false }), [new THREE.MeshStandardMaterial({ map: ct, roughness: 0.5, toneMapped: false }), new THREE.MeshStandardMaterial({ color: 0xffd43b, roughness: 0.4 })]); var cdp = new THREE.Group(); cdp.add(card); g.add(cdp);
+    var glow = new THREE.PointLight(0xfff0b0, 0, 7, 1.5); glow.position.set(0, HH * 2 + 0.5, 0.5); egg.add(glow);
+    var grass = new THREE.Group(), gm = new THREE.MeshStandardMaterial({ color: 0x8fd16a, roughness: 0.6 }); for (var i = 0; i < 70; i++) { var a = Math.random() * 6.283, r = 1.0 + Math.random() * 1.2, bl = new THREE.Mesh(new THREE.ConeGeometry(0.05, 0.4 + Math.random() * 0.4, 5), gm); bl.position.set(Math.cos(a) * r, 0.2, Math.sin(a) * r * 0.7); bl.rotation.set((Math.random() - 0.5) * 0.6, 0, (Math.random() - 0.5) * 0.6); grass.add(bl); } g.add(grass);
+    g.userData = { egg: egg, topG: topG, ck: ck, cdp: cdp, ccv: ccv, ct: ct, key: null, glow: glow, paint: paint, cracked: false, HH: HH, sp: sparks(g, 34, 0xffd43b, 0.12), sp2: sparks(g, 20, 0xc3b1ff, 0.11) };
+    return g;
+  }, pose: function (F, g, t, live) {
+    var u = g.userData, txt = (live && live.info && live.info.txt) || 'Runde 2', sub = live && live.info ? live.info.sub || '' : 'God påske!', key = txt + '|' + sub;
+    if (u.key !== key) { u.key = key; var x = u.ccv.getContext('2d'), W = 1024, H = 420; x.fillStyle = '#fffdf6'; x.fillRect(0, 0, W, H); x.strokeStyle = '#C3B1FF'; x.lineWidth = 12; x.setLineDash([24, 14]); x.strokeRect(24, 24, W - 48, H - 48); x.setLineDash([]); x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillStyle = '#e07a00'; x.font = '800 ' + (txt.length > 12 ? 110 : 140) + 'px ' + FONT; x.fillText(txt, W / 2, sub ? 170 : 215, W - 80); if (sub) { x.font = '700 50px ' + FONT; x.fillStyle = '#4a8a3a'; x.fillText(sub, W / 2, 310, W - 100); } u.ct.needsUpdate = true; }
+    var land = 0.56, crk = 1.15, open = 1.45, o = t > 2.65 ? sm(2.65, 2.95, t) : 0, cr = t >= crk;
+    if (cr !== u.cracked) { u.cracked = cr; u.paint(cr); }
+    F.floor.visible = true; F.back.visible = true; F.floor.material.envMapIntensity = 0.4; F.rim.intensity = 0.5; F.key.intensity = 0.8; F.key.position.set(-3, 6, 8); F.R.toneMappingExposure = 1.0;
+    F.beams.forEach(function (b, i) { b.material.color.setHex([0xffd6f0, 0xfff6d0, 0xd0f0ff][i]); b.material.opacity = (i === 1 ? 0.18 : 0.12) * Math.min(1, t * 3); b.rotation.z = (i - 1) * 0.3; });
+    F.spots.forEach(function (sp, i) { sp.color.setHex([0xffb8e0, 0xfff6d0, 0xb8e0ff][i]); sp.intensity = i === 1 ? 13 : 6; sp.target.position.set((i - 1) * 2, 0, 0); });
+    var fall = t < land ? sm(0, land, t) : 1, bnc = t > land ? Math.exp(-(t - land) * 7) * Math.abs(Math.sin((t - land) * 12)) * 0.5 : 0, rk = t > 0.82 && t < open ? Math.sin((t - 0.82) * 38) * 0.12 * (t < crk ? 1 : 0.5) : 0;
+    u.egg.position.set(0, L(10, 0, fall * fall) + bnc, 0); u.egg.rotation.set(0, t * 0.4, L(-0.3, 0, sm(0, land, t)) + rk);
+    var op = t > open ? Math.min(1, (t - open) / 0.45) : 0; u.topG.position.set(op * 1.6, u.HH + 0.2 + op * 2.4 - op * op * 1.2, op * 0.3); u.topG.rotation.set(0, 0, -op * 1.4);
+    var cu = t > open ? sm(open, open + 0.4, t) : 0, cwb = t > open + 0.4 ? Math.sin((t - open) * 9) * 0.08 : 0; u.ck.position.y = u.HH * 0.75 + cu * 1.25; u.ck.rotation.set(0, -t * 0.4, cwb); u.ck.visible = t > open - 0.05;
+    var ck2 = t > open + 0.15 ? sm(open + 0.15, open + 0.7, t) : 0; u.cdp.visible = t > open + 0.18; u.cdp.position.set(0, L(2.2, 5.0, ck2) + o * 6, L(0, 0.9, ck2)); u.cdp.rotation.set(L(-0.4, -0.08, ck2), 0, L(0.1, -0.03, ck2)); u.cdp.scale.setScalar(L(0.3, 1, ck2));
+    u.glow.intensity = t > open ? 8 * (1 - o) : 0;
+    poseSparks(u.sp, { x: 0, y: u.HH * 2, z: 0 }, t - open, 0.8); poseSparks(u.sp2, { x: 0, y: u.HH * 2, z: 0 }, t - open - 0.05, 0.7);
+    var c = sm(0, 2.9, t), sh = shake(t, land, 0.06, 0.3) + shake(t, crk, 0.04, 0.2); F.cam.position.set(L(-1.0, 0.8, c) + sh, L(3.4, 4.0, c) + sh * 0.5, L(11.6, 10.8, c)); F.cam.lookAt(0, L(1.9, 2.9, c), 0); F.cam.fov = 38; F.cam.updateProjectionMatrix();
+    F.sc.fog.color.setHex(0x1c1430); F.R.setClearColor(0x1c1430, 1);
+  } };
+  MAP.eg = 'eggw';
+
   // koble på: se etter at wrapperne får .go
   function hook() {
     var st = document.getElementById('stage'); if (!st) { return; }
@@ -26234,6 +26282,8 @@ html[data-kul=bar] #phone::before{background-image:url(/elgfest/studio/m-bar.jpg
 .giftw.f3 .jggbox,.giftw.f3 .jgrays,.giftw.f3 .jggsnow{visibility:hidden}
 .giftw.f3:before{display:none}
 .giftw.f3 .twring,.giftw.f3 .twfx{display:none}
+.eggw.f3 .egbox,.eggw.f3 .egrays,.eggw.f3 .egsnow,.eggw.f3 .egfl{visibility:hidden}
+.eggw.f3 .twring,.eggw.f3 .twfx{display:none}
 
 </style>
 <script id="filmJs">
