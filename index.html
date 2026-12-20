@@ -24359,6 +24359,15 @@ html.lett #mtfilm .mtspot{display:none}
 @keyframes dgRfWait{50%{transform:scale(.965);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 0 0 2px rgba(79,224,160,.15),0 14px 30px rgba(0,0,0,.5),0 0 18px rgba(79,224,160,.08);color:rgba(255,244,224,.7)}}
 /* løft 16: Lobbyen – forhåndsvisningen av valgt spill ble liggende oppå «Moduser»-panelet og dekket Julebord/Festmodus */
 .modopen #pvBox,#pvBox:has(~ .modopen),body:has(.modopen) #pvBox{opacity:0!important;visibility:hidden!important;transition:none!important}
+/* løft 17: Mobil vibe check – de seks vibe-knappene gikk under kanten (Trøtt/Diva kuttet); nå tre i bredden, litt mindre figur */
+.vcp-pick .vcp-grid{grid-template-columns:repeat(3,1fr);gap:10px}
+.vcp-pick .vcp-b{padding:12px 4px 10px;border-radius:18px}
+.vcp-pick .vcp-b span{font-size:38px}
+.vcp-pick .vcp-b small{font-size:16px}
+.vcp-pick .vcp-k{width:96px!important}
+.vcp-pick h2{font-size:36px;margin-top:4px}
+.vcp-pick p{margin-bottom:12px}
+@media (max-height:620px){.vcp-pick .vcp-k{width:70px!important}.vcp-pick h2{font-size:30px}.vcp-pick p{font-size:15px;margin-bottom:10px}.vcp-pick .vcp-b span{font-size:32px}}
 
 </style>
 <script id="studioJs">/* STUDIO: legger studio-lagene inn i #stage .bg og slår dem på utenfor lobbyen */
