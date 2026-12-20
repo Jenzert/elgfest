@@ -6887,7 +6887,7 @@ function lookOf(c) { var v = LOOK[c]; return lookOk(v) ? lookPad(v) : lookPad(nu
 var CHAR_THE = ['reven', 'grevlingen', 'ugla', 'haren', 'bjørnen', 'ekornet', 'pinnsvinet', 'frosken'];
 var FIG3 = (function () {
 if (typeof THREE === 'undefined') { return null; }
-var R = null, cache = {}, PX = 3.6, ENV = null, RIM_K = 1;
+var R = null, cache = {}, PX = 3.6, ENV = null, RIM_K = 1, SHOT_CB = null;
 var V3 = THREE.Vector3;
 function renderer() {
 if (R !== null) { return R; }
@@ -6987,8 +6987,8 @@ function shot(sc, x0, x1, y0, y1) {
 var rr = renderer(); if (!rr) { return null; }
 var w = Math.round((x1 - x0) * PX), h = Math.round((y1 - y0) * PX);
 rr.setSize(w, h, false); var cam = new THREE.OrthographicCamera(x0 - 50, x1 - 50, 70 - y0, 70 - y1, 1, 2000); cam.position.set(0, 0, 600); cam.lookAt(0, 0, 0);
-rr.render(sc, cam); var url = rr.domElement.toDataURL('image/png');
-sc.traverse(function (o) { if (o.geometry) { o.geometry.dispose(); } if (o.material) { (Array.isArray(o.material) ? o.material : [o.material]).forEach(function (m) { if (m.alphaMap && m.alphaMap !== TX.strand) { m.alphaMap.dispose(); } if (m.map && m.map.userData && m.map.userData.own) { m.map.dispose(); } m.dispose(); }); } });
+rr.render(sc, cam); var url; if (SHOT_CB && rr.domElement.toBlob && window.URL && URL.createObjectURL) { var scb = SHOT_CB; SHOT_CB = null; try { rr.domElement.toBlob(function (b) { scb(b ? URL.createObjectURL(b) : null); }, 'image/png'); } catch (e) { url = rr.domElement.toDataURL('image/png'); } } else { SHOT_CB = null; url = rr.domElement.toDataURL('image/png'); }
+sc.traverse(function (o) { if (o.geometry) { o.geometry.dispose(); } if (o.material) { (Array.isArray(o.material) ? o.material : [o.material]).forEach(function (m) { if (m.alphaMap && m.alphaMap !== TX.strand) { m.alphaMap.dispose(); } if (m.map && m.map.userData && m.map.userData.own) { m.map.dispose(); } /*LAGG-FIX: behold materialet, så shaderen gjenbrukes*/ }); } });
 return url;
 }
 // ---------- species: colours for Vanlig / Vinter / Natt / Eventyr ----------
@@ -7263,6 +7263,7 @@ var HEAD_BOX = [-12, 112, -34, 96];
 function headURL(i, mood, L, c) {
 L = lookPad(L); var k = 'h' + i + mood + L[0] + '.' + L[1] + '.' + L[6] + c; if (cache[k] !== undefined) { return cache[k]; }
 var sc = new THREE.Scene(); lights(sc); var g = head(i, mood, L, c); g.position.set(0, 8, 0); g.rotation.set(0.05, -0.1, 0); sc.add(g);
+if (window.__fig3Async) { SHOT_CB = function (u) { if (u && cache[k] === undefined) { cache[k] = u; } }; var su = shot(sc, HEAD_BOX[0], HEAD_BOX[1], HEAD_BOX[2], HEAD_BOX[3]); if (su) { cache[k] = su; } return su; }
 return (cache[k] = shot(sc, HEAD_BOX[0], HEAD_BOX[1], HEAD_BOX[2], HEAD_BOX[3]));
 }
 // ---------- the body ----------
@@ -7434,7 +7435,8 @@ return '<svg viewBox="0 0 100 140" aria-hidden="true"><ellipse class="shad" cx="
 // warm the cache for the other moods while nothing else is going on
 var queue = [], busy = false;
 function idle(fn) { (window.requestIdleCallback || function (f) { return setTimeout(f, 120); })(fn); }
-function pump() { if (!queue.length) { busy = false; return; } busy = true; idle(function () { var j = queue.shift(); try { FIG3.head(j[0], j[1], j[2], j[3]); } catch (e) {} pump(); }); }
+function animNow() { try { if (document.querySelector('.anm.play')) { return true; } var a = document.getAnimations ? document.getAnimations() : []; for (var n = 0; n < a.length; n++) { if (a[n].playState !== 'running') { continue; } var tm = a[n].effect && a[n].effect.getTiming ? a[n].effect.getTiming() : null; if (!tm || tm.iterations === Infinity) { continue; } var tg = a[n].effect.target; if (!tg || !tg.getBoundingClientRect) { continue; } var rc = tg.getBoundingClientRect(); if (rc.width * rc.height > 0.12 * innerWidth * innerHeight) { return true; } } } catch (e) {} return false; }
+function pump() { if (!queue.length) { busy = false; return; } busy = true; (window.requestIdleCallback || function (f) { return setTimeout(f, 120); })(function () { if (animNow()) { setTimeout(pump, 500); return; } var j = queue.shift(); window.__fig3Async = true; try { FIG3.head(j[0], j[1], j[2], j[3]); } catch (e) {} window.__fig3Async = false; setTimeout(pump, 40); }, { timeout: 2500 }); } /*LAGG-FIX pumpe*/
 var oldFigEl = figEl;
 figEl = function (i, mood, ht, c) { var el = oldFigEl(i, mood, ht, c); if (window.__noWarm) { return el; } var L = lookOf(c || '#3DD9C1'); var ai = ((i || 0) % 8 + 8) % 8; ['idle', 'happy', 'wow', 'sad', 'blink', POSES[SIG[ai]].f, 'laugh', 'cool', 'wink'].forEach(function (m) { queue.push([ai, m, L, c || '#3DD9C1']); }); if (!busy) { pump(); } return el; };
 // ---------- poses: when a player is ready, their animal strikes a pose ----------
