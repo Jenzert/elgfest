@@ -25923,6 +25923,43 @@ html[data-kul=bar] #phone::before{background-image:url(/elgfest/studio/m-bar.jpg
   } };
   MAP.dm = 'dmw';
 
+  // ===== OVERGANG «Runde N» i spørsmålsspill (flipWipe): stort quizkort faller ned foran en lyspære-ramme og snus =====
+  PROPS.fl = { dur: 2.25, info: function (w) { var b = w.querySelector('.xfback b'), s2 = w.querySelector('.fsub2'); return { txt: b ? b.textContent : 'Runde', sub: s2 ? s2.textContent : '' }; }, build: function (F) {
+    var g = new THREE.Group(), CW = 4.4, CH = 3.0;
+    // ramme med lyspærer
+    var fr = new THREE.Group(); g.add(fr); var frM = new THREE.MeshPhysicalMaterial({ color: 0x2a1d4f, roughness: 0.3, clearcoat: 0.9 }), gold = new THREE.MeshStandardMaterial({ color: 0xe0b050, metalness: 1, roughness: 0.25 });
+    var outer = rrShape(7.4, 5.2, 0.6), hole = rrShape(6.4, 4.2, 0.4); outer.holes.push(new THREE.Path(hole.getPoints(24)));
+    var frame = new THREE.Mesh(new THREE.ExtrudeGeometry(outer, { depth: 0.25, bevelEnabled: true, bevelThickness: 0.05, bevelSize: 0.05, bevelSegments: 2 }), [frM, gold]); frame.position.z = -1.2; fr.add(frame);
+    var back = new THREE.Mesh(new THREE.PlaneGeometry(6.6, 4.4), new THREE.MeshStandardMaterial({ map: tex(256, 256, function (x, w, h) { var gr = x.createRadialGradient(w / 2, h / 2, 10, w / 2, h / 2, w * 0.7); gr.addColorStop(0, '#8a6ae0'); gr.addColorStop(1, '#2a1a60'); x.fillStyle = gr; x.fillRect(0, 0, w, h); x.strokeStyle = 'rgba(255,255,255,.07)'; x.lineWidth = 6; for (var i = 0; i < 16; i++) { x.beginPath(); x.moveTo(w / 2, h / 2); x.lineTo(w / 2 + Math.cos(i / 16 * 6.283) * w, h / 2 + Math.sin(i / 16 * 6.283) * h); x.stroke(); } }), roughness: 0.8 })); back.position.z = -1.15; fr.add(back);
+    var bulbs = [], bG = new THREE.SphereGeometry(0.11, 14, 10), perim = rrShape(6.9, 4.7, 0.5).getSpacedPoints(34); for (var i = 0; i < 34; i++) { var m = new THREE.MeshStandardMaterial({ color: 0xfff2c8, emissive: 0xffd27a, emissiveIntensity: 1, roughness: 0.3, toneMapped: false }), b = new THREE.Mesh(bG, m); b.position.set(perim[i].x, perim[i].y, -0.88); fr.add(b); bulbs.push(b); }
+    // kortet: kropp + forside + bakside
+    var body = new THREE.Mesh(new THREE.ExtrudeGeometry(rrShape(CW, CH, 0.32), { depth: 0.12, bevelEnabled: true, bevelThickness: 0.03, bevelSize: 0.03, bevelSegments: 2 }), [new THREE.MeshStandardMaterial({ color: 0x1a1430 }), new THREE.MeshPhysicalMaterial({ color: 0x1a1430, roughness: 0.3, clearcoat: 0.8 })]); body.position.z = -0.06;
+    var fT = tex(1024, 700, function (x, w, h) { var gr = x.createRadialGradient(w * 0.35, h * 0.25, 20, w / 2, h / 2, w * 0.65); gr.addColorStop(0, '#ffeab0'); gr.addColorStop(0.5, '#FFD166'); gr.addColorStop(1, '#e8962e'); x.fillStyle = gr; x.fillRect(0, 0, w, h); x.fillStyle = 'rgba(255,255,255,.18)'; for (var i = 0; i < 60; i++) { x.beginPath(); x.arc(Math.random() * w, Math.random() * h, 3 + Math.random() * 6, 0, 7); x.fill(); } x.font = '800 520px ' + FONT; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillStyle = 'rgba(120,60,0,.35)'; x.fillText('?', w / 2 + 14, h / 2 + 50); x.fillStyle = '#1a1430'; x.fillText('?', w / 2, h / 2 + 36); });
+    fT.repeat.set(1 / CW, 1 / CH); fT.offset.set(0.5, 0.5);
+    var face = new THREE.Mesh(new THREE.ShapeGeometry(rrShape(CW - 0.12, CH - 0.12, 0.28), 8), new THREE.MeshPhysicalMaterial({ map: fT, roughness: 0.35, clearcoat: 0.7, clearcoatRoughness: 0.15, toneMapped: false })); face.position.z = 0.1;
+    var cv = document.createElement('canvas'); cv.width = 1024; cv.height = 700; var bT = new THREE.CanvasTexture(cv); bT.encoding = THREE.sRGBEncoding; bT.anisotropy = 8; bT.repeat.set(1 / CW, 1 / CH); bT.offset.set(0.5, 0.5);
+    var rev = new THREE.Mesh(new THREE.ShapeGeometry(rrShape(CW - 0.12, CH - 0.12, 0.28), 8), new THREE.MeshPhysicalMaterial({ map: bT, color: 0xe2dacb, roughness: 0.4, clearcoat: 0.5 })); rev.rotation.y = Math.PI; rev.position.z = -0.1;
+    var card = new THREE.Group(); card.add(body); card.add(face); card.add(rev); var cp = new THREE.Group(); cp.add(card); g.add(cp);
+    var pl = new THREE.PointLight(0xfff0c8, 0, 9, 1.4); pl.position.set(0, 0.5, 3); g.add(pl);
+    g.userData = { fr: fr, bulbs: bulbs, card: card, cp: cp, cv: cv, bT: bT, key: null, pl: pl, sp: sparks(g, 26, 0xffe2a0, 0.12) };
+    return g;
+  }, pose: function (F, g, t, live) {
+    var u = g.userData, txt = (live && live.info && live.info.txt) || 'Runde 2', sub = live && live.info ? live.info.sub || '' : 'Runde 2 av 5', key = txt + '|' + sub;
+    if (u.key !== key) { u.key = key; var x = u.cv.getContext('2d'), W = 1024, H = 700; var gr = x.createLinearGradient(0, 0, W, H); gr.addColorStop(0, '#fffdf6'); gr.addColorStop(1, '#e9dfc8'); x.fillStyle = gr; x.fillRect(0, 0, W, H); x.strokeStyle = 'rgba(107,79,199,.35)'; x.lineWidth = 8; x.strokeRect(40, 40, W - 80, H - 80); x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillStyle = '#1a1430'; x.font = '800 ' + (txt.length > 10 ? 130 : 160) + 'px ' + FONT; x.fillText(txt, W / 2, sub ? 300 : 350); if (sub) { x.font = '800 48px ' + FONT; x.fillStyle = '#6b4fc7'; x.fillText(sub.toUpperCase().split('').join('\u200a'), W / 2, 460); } u.bT.needsUpdate = true; }
+    var hit = 0.7, k = sm(0, 0.45, t), o = t > 1.75 ? sm(1.75, 2.2, t) : 0, fk = t < 0.5 ? 0 : Math.min(1, (t - 0.5) / 0.22), fo = fk < 1 ? fk * fk * (3 - 2 * fk) : 1, ov = t > 0.72 ? Math.exp(-(t - 0.72) * 7) * Math.sin((t - 0.72) * 22) * 0.18 : 0;
+    F.floor.visible = false; F.back.visible = true; F.beams.forEach(function (b, i) { b.material.color.setHex(0xd8c8ff); b.material.opacity = (i === 1 ? 0.1 : 0.16) * Math.min(1, t * 3); b.rotation.z = (i - 1) * (0.4 + 0.1 * Math.sin(t * 2 + i)); });
+    F.spots.forEach(function (sp, i) { sp.color.setHex(i === 1 ? 0xfff0d8 : 0xb8a0ff); sp.intensity = i === 1 ? 14 : 10; sp.target.position.set((i - 1) * 2, 0, 0); });
+    F.key.intensity = 0.9; F.key.position.set(-2, 4, 9); F.rim.intensity = 0.4;
+    u.fr.position.set(0, 0.3 - sm(1.85, 2.25, t) * 8, 0); u.fr.scale.setScalar(L(0.6, 1, sm(0, 0.35, t)) * (1 - o * 0.2)); u.fr.visible = t > 0.02;
+    u.bulbs.forEach(function (b, i) { var on = t > hit && t < hit + 0.3 ? 1 : ((i + Math.floor(t * 14)) % 3 === 0 ? 1 : 0.18); b.material.emissiveIntensity = on * 1.6 * (1 - o); });
+    u.cp.position.set(0, L(7, 0.3, k) - o * 8, L(0, 0.4, k)); u.cp.rotation.set(0, 0, L(-0.14, -0.035, k) + fo * 0.07);
+    u.card.rotation.y = fo * Math.PI + ov; u.card.position.z = Math.sin(fo * Math.PI) * 0.8;
+    poseSparks(u.sp, { x: 0, y: 0.3, z: 0.8 }, t - hit, 0.6); u.pl.intensity = t > hit ? 10 * Math.exp(-(t - hit) * 4) + 1 : 1;
+    var c = sm(0, 2.2, t), sh = shake(t, hit, 0.05, 0.3); F.cam.position.set(L(0.6, -0.4, c) + sh, L(0.8, 1.1, c) + sh * 0.5, L(10.6, 9.6, c)); F.cam.lookAt(0, 0.6, 0); F.cam.fov = 36; F.cam.updateProjectionMatrix();
+    F.sc.fog.color.setHex(0x150c30); F.R.setClearColor(0x150c30, 1);
+  } };
+  MAP.fl = 'flipw';
+
   // koble på: se etter at wrapperne får .go
   function hook() {
     var st = document.getElementById('stage'); if (!st) { return; }
@@ -25999,6 +26036,8 @@ html[data-kul=bar] #phone::before{background-image:url(/elgfest/studio/m-bar.jpg
 #spyw.f3 .twring,#spyw.f3 .twfx{display:none}
 #dmw.f3 .dmh,#dmw.f3 .dmeller,#dmw.f3 .dmplq,#dmw.f3 .dmsub{visibility:hidden}
 #dmw.f3 .twring,#dmw.f3 .twfx{display:none}
+#flipw.f3 .xfcard,#flipw.f3 .fsub2{visibility:hidden}
+#flipw.f3 .twring,#flipw.f3 .twfx{display:none}
 
 </style>
 <script id="filmJs">
