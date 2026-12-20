@@ -8133,15 +8133,15 @@ ph.appendChild(grid); timeline(ph); return;
 }
 if (ps.er && ps.ph === 'ereveal') {
 var er = ps.er, mr = er.res[S.key]; ph = shell();
-if (!mr) { centerMsg(ph, '🙈', 'Du gjettet ikke', 'Svaret var ' + estFmt(er.a) + ' ' + er.u + '.'); return; }
+if (!mr) { centerMsg(ph, '🙈', 'Du gjettet ikke', 'Svaret var ' + estFmt(er.a) + (er.u ? ' ' + er.u : '') + '.'); return; }
 var em = mr[2] ? (mr[3] ? '🎯' : mr[0] === 1 ? '🏆' : '👍') : '🙃';
-var c0 = centerMsg(ph, em, mr[3] ? 'Blink!' : mr[0] + '. plass av ' + er.n, 'Du sa ' + estFmt(mr[1]) + '. Svaret var ' + estFmt(er.a) + ' ' + er.u + '.' + (mr[2] ? ' +' + mr[2] + ' poeng.' : ''));
+var c0 = centerMsg(ph, em, mr[3] ? 'Blink!' : mr[0] + '. plass av ' + er.n, 'Du sa ' + estFmt(mr[1]) + '. Svaret var ' + estFmt(er.a) + (er.u ? ' ' + er.u : '') + '.' + (mr[2] ? ' +' + mr[2] + ' poeng.' : ''));
 if (c0) { c0.classList.add(mr[2] ? 'pgood' : 'pbad'); if (!mr[2]) { figMood(c0.querySelector('.pava'), 'sad'); } }
 return;
 }
 if (ps.es && ps.ph === 'eguess') {
 var es = ps.es; ph = shell();
-if (S.voted[es.id] != null) { centerMsg(ph, '🔒', 'Låst: ' + estFmt(S.voted[es.id]) + ' ' + es.u, 'Se på TV-en. Var du nærmest?'); timeline(ph); return; }
+if (S.voted[es.id] != null) { centerMsg(ph, '🔒', 'Låst: ' + estFmt(S.voted[es.id]) + (es.u ? ' ' + es.u : ''), 'Se på TV-en. Var du nærmest?'); timeline(ph); return; }
 ph.appendChild(h('div', 'step', 'Gjett tallet')); ph.appendChild(h('div', 'pq small', es.q));
 var rng = es.hi - es.lo, stp = rng <= 30 ? 1 : rng <= 300 ? 1 : rng <= 3000 ? 10 : rng <= 30000 ? 100 : 500;
 if (S.estV == null || S.estId !== es.id) { S.estId = es.id; S.estV = Math.round((es.lo + es.hi) / 2 / stp) * stp; }
