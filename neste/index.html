@@ -24357,6 +24357,8 @@ html.lett #mtfilm .mtspot{display:none}
   box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 0 0 2px rgba(79,224,160,.35),0 14px 30px rgba(0,0,0,.5),0 0 40px rgba(79,224,160,.18);
   animation:dgRfWait 1.1s ease-in-out infinite}
 @keyframes dgRfWait{50%{transform:scale(.965);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 0 0 2px rgba(79,224,160,.15),0 14px 30px rgba(0,0,0,.5),0 0 18px rgba(79,224,160,.08);color:rgba(255,244,224,.7)}}
+/* løft 16: Lobbyen – forhåndsvisningen av valgt spill ble liggende oppå «Moduser»-panelet og dekket Julebord/Festmodus */
+.modopen #pvBox,#pvBox:has(~ .modopen),body:has(.modopen) #pvBox{opacity:0!important;visibility:hidden!important;transition:none!important}
 
 </style>
 <script id="studioJs">/* STUDIO: legger studio-lagene inn i #stage .bg og slår dem på utenfor lobbyen */
