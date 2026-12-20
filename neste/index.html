@@ -23294,6 +23294,81 @@ html.lett #mtfilm .mtspot{display:none}
 @media (prefers-reduced-motion:reduce){#mlfilm.go .mlbaton,#mlfilm .mlcf{animation:none}}
 
 
+/* FILM: Auksjon – «KUPP!» (hvelvdør åpner seg, maleriet stiger opp i gull) og «SKROT!» (maleriet havner i containeren) */
+#kpfilm{position:absolute;inset:0;z-index:60;pointer-events:none;overflow:hidden;visibility:hidden;perspective:1200px}
+#kpfilm.go{visibility:visible;animation:x2Fade 3s ease both}
+#kpfilm .kpdim{position:absolute;inset:0;background:radial-gradient(ellipse 60% 65% at 50% 44%,rgba(60,40,10,.5),rgba(5,4,10,.92) 70%)}
+/* --- KUPP --- */
+#kpfilm .kpglow{position:absolute;left:50%;top:40%;width:560px;height:560px;margin:-280px 0 0 -280px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,236,170,.95) 0,rgba(255,196,80,.6) 25%,rgba(255,160,40,.15) 55%,transparent 70%);opacity:0;mix-blend-mode:screen}
+#kpfilm.hi.go .kpglow{animation:kpGlow 3s ease .55s both}
+@keyframes kpGlow{0%{opacity:0;transform:scale(.3)}30%{opacity:1;transform:scale(1)}85%{opacity:.9}100%{opacity:0;transform:scale(1.15)}}
+#kpfilm .kprays{position:absolute;left:50%;top:40%;width:1400px;height:1400px;margin:-700px 0 0 -700px;opacity:0;
+  background:repeating-conic-gradient(from 0deg,rgba(255,214,120,.22) 0 5deg,transparent 5deg 15deg);
+  -webkit-mask:radial-gradient(circle,#000 0,transparent 60%);mask:radial-gradient(circle,#000 0,transparent 60%)}
+#kpfilm.hi.go .kprays{animation:x2Ray 3s ease-out .6s both}
+#kpfilm .kpvault{position:absolute;left:50%;top:40%;width:340px;height:340px;margin:-170px 0 0 -170px;border-radius:50%;
+  background:radial-gradient(circle at 50% 50%,#2b2620 0 60%,#0d0b08 61% 100%);overflow:visible;box-shadow:0 0 0 14px #4a4f58,0 0 0 18px #1c1f25,0 30px 60px rgba(0,0,0,.7)}
+#kpfilm .kpdoor{position:absolute;inset:0;border-radius:50%;transform-origin:0 50%;
+  background:radial-gradient(circle at 38% 32%,#dfe5ee 0,#9aa3b1 22%,#5f6774 55%,#353b45 80%,#22262d 100%);
+  box-shadow:inset 0 0 0 10px rgba(0,0,0,.25),inset 0 0 0 12px rgba(255,255,255,.18),inset 0 -14px 30px rgba(0,0,0,.45)}
+#kpfilm .kpdoor:before{content:'';position:absolute;inset:44px;border-radius:50%;border:6px solid rgba(30,34,40,.55);box-shadow:inset 0 0 0 2px rgba(255,255,255,.25)}
+#kpfilm .kpwheel{position:absolute;left:50%;top:50%;width:150px;height:150px;margin:-75px 0 0 -75px;border-radius:50%;
+  background:conic-gradient(from 0deg,transparent 0 40deg,#c9ced6 40deg 50deg,transparent 50deg 160deg,#c9ced6 160deg 170deg,transparent 170deg 280deg,#c9ced6 280deg 290deg,transparent 290deg);
+  box-shadow:0 0 0 7px #b9bfc8,0 0 0 9px #3a3f47}
+#kpfilm .kpwheel:after{content:'';position:absolute;left:50%;top:50%;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#8d96a3 60%,#3a3f47)}
+#kpfilm .kpbolt{position:absolute;width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f4f6f9,#6b7480 70%);box-shadow:0 2px 3px rgba(0,0,0,.5)}
+#kpfilm.hi.go .kpwheel{animation:kpWheel .6s cubic-bezier(.5,0,.4,1) .1s both}
+@keyframes kpWheel{from{transform:rotate(0)}to{transform:rotate(-200deg)}}
+#kpfilm.hi.go .kpdoor{animation:kpDoor 1.1s cubic-bezier(.6,0,.25,1) .55s both}
+@keyframes kpDoor{0%{transform:rotateY(0)}12%{transform:rotateY(4deg)}100%{transform:rotateY(-108deg)}}
+#kpfilm .kpart{position:absolute;left:50%;top:40%;width:210px;height:210px;margin:-105px 0 0 -105px;opacity:0;padding:12px;
+  background:linear-gradient(135deg,#fff3c4,#e0a93a 30%,#8a5a14 55%,#f7d77a 75%,#a8701c);box-shadow:0 0 0 3px #5a3a0c,0 24px 40px rgba(0,0,0,.6),0 0 60px rgba(255,200,90,.8)}
+#kpfilm .kpart canvas,#kpfilm .kpart i{display:block;width:100%;height:100%;background:#f6efe0;box-shadow:inset 0 0 0 8px #efe4cc,inset 0 0 0 9px #b79a63}
+#kpfilm.hi.go .kpart{animation:kpRise 2.2s cubic-bezier(.2,.9,.3,1) 1s both}
+@keyframes kpRise{0%{opacity:0;transform:translateY(40px) scale(.4)}30%{opacity:1;transform:translateY(-30px) scale(1.08) rotate(-2deg)}45%{transform:translateY(-24px) scale(1) rotate(1deg)}85%{opacity:1}100%{opacity:0;transform:translateY(-30px) scale(1)}}
+#kpfilm .kpnut{position:absolute;top:-60px;width:34px;height:40px;border-radius:50% 50% 46% 46%/58% 58% 42% 42%;opacity:0;
+  background:radial-gradient(ellipse at 40% 70%,#c88a3c,#7a4a1c 70%);box-shadow:inset 0 -4px 6px rgba(0,0,0,.3)}
+#kpfilm .kpnut:before{content:'';position:absolute;left:-2px;right:-2px;top:-4px;height:17px;border-radius:50% 50% 30% 30%;background:repeating-linear-gradient(45deg,#5a3612 0 3px,#8a5a26 3px 6px)}
+#kpfilm.hi.go .kpnut{animation:x2Fall 1.9s cubic-bezier(.4,0,.8,.6) both}
+#kpfilm .kpt{position:absolute;left:0;right:0;top:calc(40% + 190px);text-align:center;font:800 104px/1 var(--display);letter-spacing:.05em;color:#ffe3a0;text-shadow:0 6px 0 #8a5a14,0 0 46px rgba(255,190,80,.85);opacity:0}
+#kpfilm.hi.go .kpt{animation:x2Slam .45s cubic-bezier(.3,1.6,.5,1) 1.3s both}
+#kpfilm .kps{position:absolute;left:0;right:0;top:calc(40% + 304px);text-align:center;font:800 26px/1 var(--body);letter-spacing:.2em;text-transform:uppercase;color:rgba(255,240,210,.92);opacity:0}
+#kpfilm.go .kps{animation:x2Sub .5s ease 1.7s both}
+/* --- SKROT --- */
+#kpfilm.lo .kpdim{background:radial-gradient(ellipse 60% 65% at 50% 55%,rgba(30,34,40,.55),rgba(4,5,8,.93) 72%)}
+#kpfilm .kplamp{position:absolute;left:50%;top:-10%;width:520px;height:90%;margin-left:-260px;opacity:0;
+  background:linear-gradient(rgba(210,225,240,.28),rgba(210,225,240,.05));clip-path:polygon(44% 0,56% 0,100% 100%,0 100%)}
+#kpfilm.lo.go .kplamp{animation:kpFlick 3s steps(1) both}
+@keyframes kpFlick{0%{opacity:0}6%{opacity:1}9%{opacity:.2}12%{opacity:1}55%{opacity:1}57%{opacity:.4}59%{opacity:1}90%{opacity:1}100%{opacity:0}}
+#kpfilm .kpskip{position:absolute;left:50%;top:46%;width:380px;height:150px;margin-left:-190px;
+  background:linear-gradient(#3f6b45,#2a4a2f 60%,#1d3322);clip-path:polygon(0 0,100% 0,90% 100%,10% 100%);
+  box-shadow:inset 0 10px 0 rgba(255,255,255,.08);z-index:2}
+#kpfilm .kpskip:before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 46px,rgba(0,0,0,.22) 46px 52px)}
+#kpfilm .kpskip:after{content:'SKROT';position:absolute;left:0;right:0;top:50px;text-align:center;font:800 34px/1 var(--display);letter-spacing:.3em;color:rgba(240,230,190,.55)}
+#kpfilm .kprim{position:absolute;left:50%;top:46%;width:400px;height:16px;margin:-8px 0 0 -200px;border-radius:4px;background:linear-gradient(#5d8a62,#2a4a2f);box-shadow:0 3px 6px rgba(0,0,0,.5);z-index:3}
+#kpfilm .kpskip,#kpfilm .kprim{opacity:0}
+#kpfilm.lo.go .kpskip,#kpfilm.lo.go .kprim{animation:kpSkip 3s ease both}
+@keyframes kpSkip{0%{opacity:0;transform:translateY(80px)}14%{opacity:1;transform:none}48%{transform:none}50%{transform:translateY(5px)}53%{transform:none}88%{opacity:1}100%{opacity:0}}
+#kpfilm.lo .kpart{top:calc(46% - 225px);width:170px;height:170px;margin:-85px 0 0 -85px;padding:9px;background:linear-gradient(135deg,#8b7a62,#5a4a36);box-shadow:0 0 0 2px #2b2116,0 18px 30px rgba(0,0,0,.6);filter:saturate(.55)}
+#kpfilm.lo.go .kpart{animation:kpDrop 3s cubic-bezier(.5,0,.75,.3) .25s both}
+@keyframes kpDrop{0%{opacity:0;transform:translateY(-120px) rotate(-8deg)}10%{opacity:1;transform:translateY(0) rotate(-6deg)}30%{transform:translateY(0) rotate(4deg)}46%{transform:translateY(215px) rotate(28deg)}50%{transform:translateY(207px) rotate(24deg)}54%{transform:translateY(215px) rotate(28deg)}88%{opacity:1}100%{opacity:0;transform:translateY(215px) rotate(28deg)}}
+#kpfilm .kpdust{position:absolute;left:50%;top:46%;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;background:radial-gradient(circle,rgba(200,190,170,.6),transparent 70%);opacity:0}
+#kpfilm.lo.go .kpdust{animation:kpDust 1.1s ease-out 1.45s both}
+@keyframes kpDust{0%{opacity:.9;transform:translate(0,0) scale(.5)}100%{opacity:0;transform:translate(var(--dx),-70px) scale(3.2)}}
+#kpfilm .kpfly{position:absolute;left:50%;top:46%;width:16px;height:10px;margin-left:-8px;background:#a89878;opacity:0}
+#kpfilm.lo.go .kpfly{animation:kpFly .9s ease-out 1.45s both}
+@keyframes kpFly{0%{opacity:1;transform:translate(0,0) rotate(0)}100%{opacity:0;transform:translate(var(--dx),-130px) rotate(260deg)}}
+#kpfilm .kpx{position:absolute;left:0;right:0;top:calc(46% + 178px);text-align:center;font:800 100px/1 var(--display);letter-spacing:.08em;color:#cfd3d8;text-shadow:0 6px 0 #4a4f58,0 0 30px rgba(150,170,200,.5);opacity:0}
+#kpfilm.lo.go .kpx{animation:kpStamp .4s cubic-bezier(.3,1.6,.5,1) 1.55s both}
+@keyframes kpStamp{0%{opacity:0;transform:scale(2.2) rotate(-6deg)}100%{opacity:1;transform:rotate(-3deg)}}
+#kpfilm.lo .kps{top:calc(46% + 290px);color:rgba(210,220,232,.9)}
+#kpfilm.lo.go .kps{animation-delay:1.9s}
+@media (prefers-reduced-motion:reduce){#kpfilm .kpnut,#kpfilm .kpfly,#kpfilm .kpdust{display:none}}
+#kpfilm .kpvault:before{content:'';position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,#fff4c8 0,#ffc85a 40%,#b8761d 75%,#5a3a0c 100%);opacity:0}
+#kpfilm.hi.go .kpvault:before{animation:kpIn 1s ease .7s both}
+@keyframes kpIn{from{opacity:0}to{opacity:1}}
+
 </style>
 <script id="studioJs">/* STUDIO: legger studio-lagene inn i #stage .bg og slår dem på utenfor lobbyen */
 (function () {
@@ -23895,6 +23970,64 @@ window.__kulLys = function (bg) {
   if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', hook); } else { hook(); }
 })();
 
+
+/* FILM: Auksjon «KUPP!» / «SKROT!» når elgen takserer. __kpPlay('hi'|'lo', navn, verdi). Av med window.__utenKupp */
+(function () {
+  if (window.__kpFilm) { return; } window.__kpFilm = true;
+  var last = 0, __fSeq = 0;
+  function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function findArt(name, kind) {
+    var cards = document.querySelectorAll('#aGrid .ac'), hit = null, any = null;
+    for (var i = 0; i < cards.length; i++) {
+      var cap = cards[i].querySelector('.acc'), sp = cap && cap.lastElementChild, t = sp ? sp.textContent : '';
+      if (name && t.indexOf(name + ' ·') !== 0) { continue; }
+      if (!any) { any = cards[i]; }
+      if (!hit && cards[i].classList.contains(kind === 'hi' ? 'gold' : 'junk')) { hit = cards[i]; }
+    }
+    var c = (hit || any); var cv = c && c.querySelector('canvas');
+    if (!cv) { return null; }
+    var n = document.createElement('canvas'); n.width = cv.width; n.height = cv.height;
+    try { n.getContext('2d').drawImage(cv, 0, 0); } catch (e) { return null; }
+    return n;
+  }
+  function play(kind, name, val) {
+    if (window.__utenKupp) { return; }
+    var st = document.getElementById('stage'); if (!st || /mobil/.test(location.hash)) { return; }
+    var now = Date.now(); if (now - last < 2000) { return; } last = now; var my = ++__fSeq;
+    kind = kind === 'lo' ? 'lo' : 'hi';
+    var w = document.getElementById('kpfilm'); if (!w) { w = document.createElement('div'); w.id = 'kpfilm'; w.setAttribute('aria-hidden', 'true'); st.appendChild(w); }
+    var html = '<i class="kpdim"></i>', k;
+    if (kind === 'hi') {
+      html += '<i class="kprays"></i><div class="kpvault"><div class="kpdoor">';
+      for (k = 0; k < 8; k++) { var a = k * Math.PI / 4; html += '<i class="kpbolt" style="left:' + (162 + Math.cos(a) * 140).toFixed(0) + 'px;top:' + (162 + Math.sin(a) * 140).toFixed(0) + 'px"></i>'; }
+      html += '<i class="kpwheel"></i></div></div><i class="kpglow"></i><div class="kpart"></div>';
+      for (k = 0; k < 16; k++) { html += '<i class="kpnut" style="left:' + (4 + Math.random() * 92).toFixed(1) + '%;animation-delay:' + (1.15 + Math.random() * 1.1).toFixed(2) + 's;--r:' + (Math.random() * 360 - 180).toFixed(0) + 'deg"></i>'; }
+      html += '<div class="kpt">KUPP!</div><div class="kps">' + (name ? esc(name) + ' har nese for kunst' : 'Et skikkelig kupp') + '</div>';
+    } else {
+      html += '<i class="kplamp"></i><div class="kpart"></div><i class="kpskip"></i><i class="kprim"></i>';
+      for (k = 0; k < 6; k++) { html += '<i class="kpdust" style="--dx:' + (k * 36 - 90) + 'px"></i>'; }
+      for (k = 0; k < 7; k++) { html += '<i class="kpfly" style="--dx:' + (Math.random() * 300 - 150).toFixed(0) + 'px"></i>'; }
+      html += '<div class="kpx">SKROT!</div><div class="kps">' + (val != null ? 'Verdt ' + esc(val) + ' nøtter' : 'Lærepenger') + (name ? ' · ' + esc(name) : '') + '</div>';
+    }
+    w.className = kind; w.innerHTML = html;
+    var art = w.querySelector('.kpart'), cv = findArt(name, kind); art.appendChild(cv || document.createElement('i'));
+    void w.offsetWidth; w.classList.add('go');
+    var S = window.__elg && window.__elg.SFX; function sfx(nm, d) { setTimeout(function () { try { S && S.play(nm); } catch (e) {} }, d); }
+    if (kind === 'hi') { sfx('rattle', 100); sfx('clunk', 600); sfx('whoosh', 700); sfx('coin', 1200); sfx('fanfare', 1350); sfx('coin', 1700); }
+    else { sfx('flick', 150); sfx('whoosh', 900); sfx('bang', 1450); sfx('thud', 1500); sfx('stamp', 1600); }
+    if (!window.__x2Hold) { setTimeout(function () { if (my !== __fSeq) { return; } w.classList.remove('go'); w.innerHTML = ''; }, 3100); }
+  }
+  window.__kpPlay = play;
+  function hook() {
+    var b = document.getElementById('bubble'); if (!b) { return; }
+    new MutationObserver(function () { var t = b.getAttribute('aria-label') || '', m;
+      if ((m = /^Jackpot! (.+?) gjorde et kupp\./.exec(t)) || (m = /^Et kupp! (.+?) har nese for kunst\./.exec(t))) { play('hi', m[1]); }
+      else if ((m = /^Au\. Den var verdt (-?\d+)\. Beklager, (.+?)\.$/.exec(t))) { play('lo', m[2], m[1]); }
+      else if ((m = /^Skrot\. (-?\d+) nøtter, (.+?)\. Lærepenger\./.exec(t))) { play('lo', m[2], m[1]); }
+    }).observe(b, { attributes: true, attributeFilter: ['aria-label'] });
+  }
+  if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', hook); } else { hook(); }
+})();
 
 </script>
 
