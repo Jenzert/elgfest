@@ -24769,7 +24769,7 @@ html[data-kul=bar] #phone::before{background-image:url(/elgfest/studio/m-bar.jpg
     if (F) { return F; }
     var lett = document.documentElement.classList.contains('lett'), W = lett ? 960 : 1280, H = lett ? 540 : 720;
     var cv = document.createElement('canvas'); cv.className = 'fm3cv';
-    var R = new THREE.WebGLRenderer({ canvas: cv, antialias: !lett, alpha: false, powerPreference: 'high-performance', preserveDrawingBuffer: !!window.__kb3keep });
+    var R = new THREE.WebGLRenderer({ canvas: cv, antialias: !lett, alpha: true, powerPreference: 'high-performance', preserveDrawingBuffer: !!window.__kb3keep });
     if (!R.getContext()) { throw new Error('no gl'); }
     R.setPixelRatio(1); R.setSize(W, H, false); R.outputEncoding = THREE.sRGBEncoding; R.toneMapping = THREE.ACESFilmicToneMapping; R.toneMappingExposure = 1.1; R.setClearColor(0x07050c, 1);
     var sc = new THREE.Scene(); sc.fog = new THREE.FogExp2(0x07050c, 0.045);
@@ -24803,7 +24803,7 @@ html[data-kul=bar] #phone::before{background-image:url(/elgfest/studio/m-bar.jpg
     var dotT = tex(32, 32, function (x) { var g = x.createRadialGradient(16, 16, 0, 16, 16, 16); g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = g; x.fillRect(0, 0, 32, 32); });
     var dust = new THREE.Points(dG, new THREE.PointsMaterial({ map: dotT, size: 0.05, transparent: true, opacity: 0.6, depthWrite: false, blending: THREE.AdditiveBlending, color: 0xfff0d0 })); sc.add(dust);
     var flare = new THREE.Sprite(new THREE.SpriteMaterial({ map: dotT, color: 0xffd27a, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false, fog: false })); sc.add(flare);
-    F = { cv: cv, R: R, sc: sc, cam: cam, beams: beams, spots: spots, key: key, rim: rim, dust: dust, dP: dP, dotT: dotT, flare: flare, floor: floor, back: back, props: {}, W: W, H: H, lett: lett };
+    F = { set: [floor, back, dust].concat(beams), cv: cv, R: R, sc: sc, cam: cam, beams: beams, spots: spots, key: key, rim: rim, dust: dust, dP: dP, dotT: dotT, flare: flare, floor: floor, back: back, props: {}, W: W, H: H, lett: lett };
     Object.keys(PROPS).forEach(function (k) { try { var g = PROPS[k].build(F); g.visible = false; sc.add(g); F.props[k] = g; } catch (e) { if (window.console) { console.warn('fm3', k, e); } } });
     return F;
   }
@@ -24819,11 +24819,13 @@ html[data-kul=bar] #phone::before{background-image:url(/elgfest/studio/m-bar.jpg
   function render() { F.R.render(F.sc, F.cam); }
   function frame(t) {
     var P = PROPS[LIVE.id]; Object.keys(F.props).forEach(function (k) { F.props[k].visible = k === LIVE.id; });
-    F.flare.material.opacity = 0; F.floor.material.envMapIntensity = 0.6; F.R.toneMappingExposure = 1.1; F.sc.fog.color.setHex(0x07050c); F.R.setClearColor(0x07050c, 1); F.key.intensity = 1.2; F.rim.intensity = 1.4; F.spots.forEach(function (sp, i) { sp.intensity = i === 1 ? 38 : 30; });
+    F.flare.material.opacity = 0; F.flare.material.color.setHex(0xffd27a); F.key.position.set(3, 6, 8); F.floor.material.envMapIntensity = 0.6; F.R.toneMappingExposure = 1.1; F.sc.fog.color.setHex(0x07050c); F.R.setClearColor(0x07050c, 1); F.key.intensity = 1.2; F.rim.intensity = 1.4; F.spots.forEach(function (sp, i) { sp.intensity = i === 1 ? 38 : 30; });
+    var al = !!P.alpha; F.set.forEach(function (o) { o.visible = !al; }); if (al) { F.R.setClearColor(0x000000, 0); F.sc.fog.density = 0.0001; } else { F.sc.fog.density = 0.045; }
     P.pose(F, F.props[LIVE.id], t, LIVE); render();
   }
   function start(w, id) {
     if (!ok() || window.__fm3NoLive) { return; }
+    if (PROPS[id] && PROPS[id].alpha && !F) { return; }
     try { build(); } catch (e) { F_BAD = true; return; }
     if (!F.props[id]) { return; }
     stop(); var P = PROPS[id];
@@ -24833,7 +24835,7 @@ html[data-kul=bar] #phone::before{background-image:url(/elgfest/studio/m-bar.jpg
     frame(0);
     (function loop() { if (LIVE !== live) { return; } var now = performance.now(), t = (now - live.t0) / 1000, ft = now - last; last = now;
       if (t > 0.4) { live.n++; live.slow += ft > 45 ? 1 : 0; if (live.n > 20 && live.slow / live.n > 0.6) { F_BAD = true; } }
-      if (t > live.dur || !w.classList.contains('go')) { stop(); return; }
+      if (t > live.dur || !w.classList.contains('go') || !w.isConnected) { stop(); return; }
       try { frame(t); } catch (e) { stop(); return; }
       requestAnimationFrame(loop); })();
   }
@@ -25485,6 +25487,34 @@ html[data-kul=bar] #phone::before{background-image:url(/elgfest/studio/m-bar.jpg
   } };
   MAP.fe = 'fefilm';
 
+
+  // ===== OVERGANG «kutt» (slashWipe): tre lakkerte skråplater i 3D med lysglimt =====
+  PROPS.sw = { dur: 1.75, alpha: true, info: function (w) { var a = w.style.getPropertyValue('--ga'); return { acc: a && a.trim() ? a.trim() : '#FFB547', fin: w.classList.contains('fin') }; }, build: function (F) {
+    var g = new THREE.Group(), sk = Math.tan(22 * Math.PI / 180);
+    function para(w, h) { var s = new THREE.Shape(), o = h * sk / 2; s.moveTo(-w / 2 - o, -h / 2); s.lineTo(w / 2 - o, -h / 2); s.lineTo(w / 2 + o, h / 2); s.lineTo(-w / 2 + o, h / 2); s.lineTo(-w / 2 - o, -h / 2); return s; }
+    function slab(w, h, d, m) { var geo = new THREE.ExtrudeGeometry(para(w, h), { depth: d, bevelEnabled: true, bevelThickness: 0.035, bevelSize: 0.035, bevelSegments: 2 }); geo.translate(0, 0, -d / 2); return new THREE.Mesh(geo, m); }
+    var mA = new THREE.MeshPhysicalMaterial({ color: 0xffb547, roughness: 0.55, metalness: 0, clearcoat: 0.35, clearcoatRoughness: 0.35, envMapIntensity: 0.15, toneMapped: false }), mC = new THREE.MeshPhysicalMaterial({ color: 0x3dd9c1, roughness: 0.55, metalness: 0, clearcoat: 0.35, clearcoatRoughness: 0.35, envMapIntensity: 0.15, toneMapped: false });
+    var lt = tex(512, 64, function (x, w, h) { x.fillStyle = '#120d22'; x.fillRect(0, 0, w, h); for (var i = 0; i < w; i += 2) { x.fillStyle = 'rgba(255,255,255,' + (0.015 + Math.random() * 0.03).toFixed(3) + ')'; x.fillRect(i, 0, 1, h); } for (var k = 0; k < w; k += 48) { x.fillStyle = 'rgba(255,255,255,.06)'; x.fillRect(k, 0, 2, h); } }); lt.wrapS = lt.wrapT = THREE.RepeatWrapping; lt.repeat.set(0.12, 0.4);
+    var mB = new THREE.MeshStandardMaterial({ map: lt, color: 0x6c6690, roughness: 0.9, metalness: 0, envMapIntensity: 0.04, toneMapped: false }), mT = new THREE.MeshStandardMaterial({ color: 0xf6f1e7, roughness: 0.3, metalness: 0.5, toneMapped: false });
+    var A = slab(17, 0.73, 0.22, mA), B = new THREE.Group(), C = slab(17, 0.73, 0.22, mC); B.add(slab(17, 2.57, 0.3, mB)); var trim = slab(17.3, 2.72, 0.2, mT); trim.position.z = -0.08; B.add(trim);
+    [A, B, C].forEach(function (o) { g.add(o); }); g.userData.s = [{ o: A, y: 1.74, e: -1.5, d: 0, z: 0.15, od: 0.08 }, { o: B, y: 0, e: 0, d: 0.07, z: 0, od: 0 }, { o: C, y: -1.74, e: 1.5, d: 0.14, z: 0.15, od: 0.12 }];
+    g.userData.mA = mA; g.userData.mT = mT;
+    var gl = new THREE.PointLight(0xffffff, 0, 7, 1.2); g.add(gl); g.userData.gl = gl;
+    return g;
+  }, pose: function (F, g, t, live) {
+    var u = g.userData, inf = live && live.info || { acc: '#FFB547' };
+    if (u.acc !== inf.acc) { u.acc = inf.acc; try { u.mA.color.set(inf.acc); } catch (e) { u.mA.color.setHex(0xffb547); } }
+    u.mT.color.setHex(inf.fin ? 0xffd166 : 0xf6f1e7); u.mT.metalness = inf.fin ? 1 : 0.5;
+    F.spots.forEach(function (s) { s.intensity = 0; }); F.rim.intensity = 0.4; F.key.intensity = 0.75; F.key.position.set(-1, 3, 10); F.R.toneMappingExposure = 1.0;
+    function ein(x) { return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
+    u.s.forEach(function (q) { var a = Math.min(1, Math.max(0, (t - q.d) / 0.38)), b = Math.min(1, Math.max(0, (t - 1.15 - q.od) / 0.42)), ea = ein(a), eb = ein(b);
+      var x = L(-20, q.e, ea) + eb * 21, z = L(-2.5, q.z, ea) + eb * 2.2, ry = L(0.45, 0, ea) - eb * 0.35; q.o.position.set(x, q.y, z); q.o.rotation.set(0, ry, 0); q.o.visible = a > 0 && b < 1; });
+    var gk = (t - 0.34) / 0.8; u.gl.intensity = gk > 0 && gk < 1 ? 7 * Math.sin(gk * Math.PI) : 0; u.gl.position.set(L(-7, 7, gk), 0.6, 1.6);
+    F.flare.visible = true; F.flare.position.set(L(-6, 6, gk), 0.05, 1.3); F.flare.scale.set(7, 0.14, 1); F.flare.material.color.setHex(0xfff4dc); F.flare.material.opacity = gk > 0 && gk < 1 ? 0.55 * Math.sin(gk * Math.PI) : 0;
+    var c = sm(0.2, 1.15, t); F.cam.position.set(0, 0, L(10, 9.6, c)); F.cam.lookAt(0, 0, 0); F.cam.fov = 34; F.cam.updateProjectionMatrix();
+  } };
+  MAP.sw = 'slashw';
+
   // koble på: se etter at wrapperne får .go
   function hook() {
     var st = document.getElementById('stage'); if (!st) { return; }
@@ -25537,6 +25567,8 @@ html[data-kul=bar] #phone::before{background-image:url(/elgfest/studio/m-bar.jpg
 #mlfilm.f3 .mlt,#mlfilm.f3 .mls{z-index:2}
 #fefilm.f3 .fedim,#fefilm.f3 .fetrap,#fefilm.f3 .fesp,#fefilm.f3 .fered{display:none}
 #fefilm.f3 .fekon,#fefilm.f3 .fet,#fefilm.f3 .fes{z-index:2}
+#slashw.f3 .sb,#slashw.f3 .sl,#slashw.f3 .lf{display:none}
+#slashw.f3 .st,#slashw.f3 .fl{z-index:2}
 
 </style>
 <script id="filmJs">
