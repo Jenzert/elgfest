@@ -25620,6 +25620,36 @@ html[data-kul=bar] #phone::before{background-image:url(/elgfest/studio/m-bar.jpg
   } };
   MAP.fp = 'flapw';
 
+
+  // ===== OVERGANG «Kule N» (ballWipe, Bløffbingo): blank bingokule som ruller inn over filtbordet =====
+  PROPS.bb = { dur: 2.3, info: function (w) { var b = w.querySelector('.bbi b'), bw = w.querySelector('.bbw'), c = bw ? bw.style.getPropertyValue('--bc') : ''; return { txt: b ? b.textContent : 'Kule', col: c && c.trim() ? c.trim() : '#FFD166' }; }, build: function (F) {
+    var g = new THREE.Group(), R = 1.25;
+    var ft = tex(512, 512, function (x, w, h) { x.fillStyle = '#1d6b45'; x.fillRect(0, 0, w, h); for (var i = 0; i < 9000; i++) { x.fillStyle = Math.random() < 0.5 ? 'rgba(0,0,0,.08)' : 'rgba(255,255,255,.05)'; x.fillRect(Math.random() * w, Math.random() * h, 1.5, 1.5); } }); ft.wrapS = ft.wrapT = THREE.RepeatWrapping; ft.repeat.set(8, 8);
+    var felt = new THREE.Mesh(new THREE.PlaneGeometry(60, 40), new THREE.MeshStandardMaterial({ map: ft, roughness: 1, color: 0x6f9a7e })); felt.rotation.x = -Math.PI / 2; g.add(felt);
+    var rim = new THREE.Mesh(new THREE.BoxGeometry(60, 0.5, 0.8), new THREE.MeshStandardMaterial({ color: 0x5a3418, roughness: 0.35, metalness: 0.1 })); rim.position.set(0, 0.25, -7); g.add(rim);
+    var cv = document.createElement('canvas'); cv.width = 1024; cv.height = 512; var bt = new THREE.CanvasTexture(cv); bt.encoding = THREE.sRGBEncoding; bt.anisotropy = 8;
+    var ball = new THREE.Mesh(new THREE.SphereGeometry(R, 64, 40), new THREE.MeshPhysicalMaterial({ map: bt, roughness: 0.25, clearcoat: 1, clearcoatRoughness: 0.04 })); var bp = new THREE.Group(); bp.add(ball); g.add(bp);
+    var sh = new THREE.Mesh(new THREE.CircleGeometry(R * 1.1, 40), new THREE.MeshBasicMaterial({ color: 0, transparent: true, opacity: 0.5, depthWrite: false, map: tex(64, 64, function (x) { var gr = x.createRadialGradient(32, 32, 0, 32, 32, 32); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = gr; x.fillRect(0, 0, 64, 64); }) })); sh.rotation.x = -Math.PI / 2; sh.position.y = 0.01; g.add(sh);
+    var pl = new THREE.PointLight(0xfff0d8, 0, 8, 1.5); pl.position.set(-1.5, 3.5, 3); g.add(pl);
+    g.userData = { bp: bp, ball: ball, cv: cv, bt: bt, sh: sh, R: R, key: '', pl: pl };
+    return g;
+  }, pose: function (F, g, t, live) {
+    var u = g.userData, inf = live && live.info || { txt: 'Kule 2', col: '#7CC8FF' }, kk = inf.txt + inf.col;
+    if (u.key !== kk) { u.key = kk; var x = u.cv.getContext('2d'), W = 1024, H = 512; x.fillStyle = inf.col; x.fillRect(0, 0, W, H); var gr = x.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, 'rgba(255,255,255,.18)'); gr.addColorStop(0.5, 'rgba(255,255,255,0)'); gr.addColorStop(1, 'rgba(0,0,0,.18)'); x.fillStyle = gr; x.fillRect(0, 0, W, H);
+      [256, 768].forEach(function (cx, side) { x.save(); x.translate(cx, H / 2); x.scale(1, 1.0); x.beginPath(); x.arc(0, 0, 100, 0, 7); x.fillStyle = 'rgba(0,0,0,.3)'; x.fill(); x.beginPath(); x.arc(0, 0, 92, 0, 7); x.fillStyle = '#f7f1e4'; x.fill();
+        var words = inf.txt.split(' '), fs = 46; x.font = '800 ' + fs + 'px ' + FONT; x.fillStyle = '#1a1430'; x.textAlign = 'center'; x.textBaseline = 'middle'; if (words.length > 1) { x.fillText(words[0], 0, -26); x.font = '800 72px ' + FONT; x.fillText(words.slice(1).join(' '), 0, 30); } else { x.fillText(inf.txt, 0, 4); } x.restore(); });
+      u.bt.needsUpdate = true; }
+    common(t, 0xfff0d8, 0.2); F.floor.visible = false; F.back.visible = false; F.beams.forEach(function (b, i) { b.material.opacity *= i === 1 ? 0.8 : 0.3; }); F.spots[1].target.position.set(0, 0, 0); F.spots[1].intensity = 16; F.spots[0].intensity = 6; F.spots[2].intensity = 6;
+    var k = Math.min(1, t / 0.85), e = 1 - Math.pow(1 - k, 3), bo = t > 0.85 ? Math.exp(-(t - 0.85) * 7) * Math.sin((t - 0.85) * 22) * 0.15 : 0, o = t > 1.6 ? Math.pow(Math.min(1, (t - 1.6) / 0.5), 2) : 0;
+    var px = L(-11, 0, e) + bo + o * 13, py = u.R + (k < 1 ? Math.abs(Math.sin(k * Math.PI * 3)) * (1 - k) * 1.4 : 0);
+    u.bp.position.set(px, py, 0); u.ball.rotation.set(0, 0, 0); u.bp.rotation.set(0.12, 0, -px / u.R);
+    u.sh.position.x = px; u.sh.scale.setScalar(1 - (py - u.R) * 0.25); u.sh.material.opacity = 0.55 - (py - u.R) * 0.2;
+    u.pl.intensity = 2.5; F.key.intensity = 0.7; F.key.position.set(-3, 7, 6); F.rim.intensity = 0.8;
+    var c = sm(0, 2.2, t), sh2 = shake(t, 0.85, 0.03, 0.2); F.cam.position.set(L(-1.5, 0.5, c) + sh2, L(4.2, 3.4, c), L(8.5, 7.2, c)); F.cam.lookAt(0, 1.1, 0); F.cam.fov = 36; F.cam.updateProjectionMatrix();
+    F.sc.fog.color.setHex(0x0a2016); F.R.setClearColor(0x0a2016, 1);
+  } };
+  MAP.bb = 'ballw';
+
   // koble på: se etter at wrapperne får .go
   function hook() {
     var st = document.getElementById('stage'); if (!st) { return; }
@@ -25679,6 +25709,8 @@ html[data-kul=bar] #phone::before{background-image:url(/elgfest/studio/m-bar.jpg
 #vsw.f3 .vl,#vsw.f3 .vr,#vsw.f3 .vsx{display:none}
 #vsw.f3 .vt,#vsw.f3 .vsub{z-index:8}
 #flapw.f3 .fboard{visibility:hidden}
+#ballw.f3 .bbw{visibility:hidden}
+#ballw.f3 .bsub{z-index:2}
 
 </style>
 <script id="filmJs">
