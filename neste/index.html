@@ -25994,6 +25994,47 @@ html[data-kul=bar] #phone::before{background-image:url(/elgfest/studio/m-bar.jpg
   } };
   MAP.st = 'spotw';
 
+  // ===== OVERGANG «Neste spill» (nextWipe): kortstokk med spillkort i 3D, vinnerkortet faller ned og de andre flyr =====
+  PROPS.nx = { dur: 2.65, info: function (w) { return { cards: Array.prototype.map.call(w.querySelectorAll('.nxc'), function (c) { var ic = c.querySelector('.nxi'), sm2 = c.querySelector('small'), b = c.querySelector('b'); return { acc: (c.style.getPropertyValue('--acc') || '#FFD166').trim(), name: b ? b.textContent : '', sub: sm2 ? sm2.textContent : '', svg: ic ? ic.innerHTML : '', hero: c.classList.contains('hero') }; }) }; }, build: function (F) {
+    var g = new THREE.Group(), cards = [];
+    function mk(hero) { var CW = hero ? 3.2 : 1.85, CH = hero ? 3.35 : 2.46, cv = document.createElement('canvas'); cv.width = 512; cv.height = Math.round(512 * CH / CW); var t = new THREE.CanvasTexture(cv); t.encoding = THREE.sRGBEncoding; t.anisotropy = 8; t.repeat.set(1 / CW, 1 / CH); t.offset.set(0.5, 0.5);
+      var edge = new THREE.MeshPhysicalMaterial({ color: 0x1a1430, roughness: 0.3, clearcoat: 0.8 }), body = new THREE.Mesh(new THREE.ExtrudeGeometry(rrShape(CW, CH, hero ? 0.3 : 0.2), { depth: 0.06, bevelEnabled: true, bevelThickness: 0.02, bevelSize: 0.02, bevelSegments: 2 }), [edge, edge]); body.position.z = -0.08;
+      var face = new THREE.Mesh(new THREE.ShapeGeometry(rrShape(CW - 0.04, CH - 0.04, hero ? 0.28 : 0.18), 8), new THREE.MeshPhysicalMaterial({ map: t, roughness: 0.35, clearcoat: 0.6, clearcoatRoughness: 0.2, toneMapped: false })); face.position.z = 0.005;
+      var p = new THREE.Group(), c = new THREE.Group(); c.add(body); c.add(face); p.add(c); g.add(p); return { p: p, cv: cv, t: t, hero: hero, img: null, sig: null }; }
+    for (var i = 0; i < 6; i++) { cards.push(mk(false)); } var hero = mk(true);
+    var pl = new THREE.PointLight(0xffffff, 0, 10, 1.4); pl.position.set(0, 0.5, 3.5); g.add(pl);
+    g.userData = { cards: cards, hero: hero, pl: pl, inf: null, sp: sparks(g, 30, 0xfff0c8, 0.12), acc: new THREE.Color(0xffd166) };
+    return g;
+  }, pose: function (F, g, t, live) {
+    var u = g.userData, inf = live && live.info && live.info.cards && live.info.cards.length ? live.info : { cards: [{ acc: '#3DD9C1', name: 'Bløffbingo' }, { acc: '#FF8FA3', name: 'Elgtegning' }, { acc: '#9B6BFF', name: 'Tidslinja' }, { acc: '#FFD166', name: 'Auksjon' }, { acc: '#7FD1FF', name: 'Reflekser' }, { acc: '#FF9F6B', name: 'Slagord' }, { acc: '#FFD166', name: 'Svarduell', sub: 'Det morsomste svaret vinner', hero: true }] };
+    var sig = inf.cards.map(function (c) { return c.name + c.acc + (c.hero ? '*' : ''); }).join('|');
+    if (u.inf !== sig) { u.inf = sig; var small = inf.cards.filter(function (c) { return !c.hero; }), hc = inf.cards.filter(function (c) { return c.hero; })[0] || inf.cards[0];
+      function draw(cd, d) { var x = cd.cv.getContext('2d'), W = cd.cv.width, H = cd.cv.height, hero = cd.hero;
+        if (hero) { var gr = x.createLinearGradient(0, 0, W, H); gr.addColorStop(0, d.acc); gr.addColorStop(1, d.acc); x.fillStyle = gr; x.fillRect(0, 0, W, H); x.fillStyle = 'rgba(255,255,255,.22)'; x.fillRect(0, 0, W, H * 0.45); }
+        else { x.fillStyle = '#2a2147'; x.fillRect(0, 0, W, H); x.globalAlpha = 0.16; x.fillStyle = d.acc; x.fillRect(0, 0, W, H); x.globalAlpha = 1; x.strokeStyle = d.acc; x.lineWidth = 22; x.strokeRect(11, 11, W - 22, H - 22); }
+        if (cd.img) { var s = hero ? 190 : 170; x.drawImage(cd.img, (W - s) / 2, hero ? 70 : 150, s, s); }
+        x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillStyle = hero ? '#1a1430' : '#F6F1E7'; var nm = d.name || '', fs = hero ? (nm.length > 12 ? 58 : 72) : (nm.length > 10 ? 52 : 62); x.font = '800 ' + fs + 'px ' + FONT; x.fillText(nm, W / 2, hero ? 330 : 420, W - 40);
+        if (hero && d.sub) { x.font = '700 30px ' + FONT; x.fillStyle = 'rgba(26,20,48,.8)'; var words = d.sub.split(' '), line = '', y = 400; words.forEach(function (wd) { var tl = line ? line + ' ' + wd : wd; if (x.measureText(tl).width > W - 70) { x.fillText(line, W / 2, y); y += 38; line = wd; } else { line = tl; } }); if (line) { x.fillText(line, W / 2, y); } }
+        cd.t.needsUpdate = true; }
+      function load(cd, d) { cd.img = null; draw(cd, d); if (!d.svg) { return; } var sv = d.svg.replace(/currentColor/g, cd.hero ? '#1a1430' : d.acc); if (!/xmlns=/.test(sv)) { sv = sv.replace('<svg', '<svg xmlns="http://www.w3.org/2000/svg"'); } var im = new Image(); im.onload = function () { if (u.inf === sig) { cd.img = im; draw(cd, d); } }; im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(sv); }
+      u.cards.forEach(function (cd, i) { cd.p.visible = !!small[i]; if (small[i]) { load(cd, small[i]); } }); load(u.hero, hc); u.acc.set(hc.acc || '#FFD166'); }
+    var pick = 1.0, o = t > 2.2 ? sm(2.2, 2.6, t) : 0, n = u.cards.length;
+    F.floor.visible = false; F.back.visible = true; var ac = u.acc.getHex();
+    F.beams.forEach(function (b, i) { b.material.color.setHex(t > pick ? ac : 0xfff0d8); b.material.opacity = (i === 1 ? 0.14 : 0.18) * Math.min(1, t * 3) * (1 - o); b.rotation.z = (i - 1) * (0.35 + 0.15 * Math.sin(t * 2.2 + i)); });
+    F.spots.forEach(function (sp, i) { sp.color.setHex(t > pick ? ac : 0xfff0d8); sp.intensity = i === 1 ? 12 : 8; sp.target.position.set((i - 1) * 2, 0, 0); });
+    F.key.intensity = 0.9; F.key.position.set(-2, 4, 9); F.rim.intensity = 0.4;
+    u.cards.forEach(function (cd, i) { var k = sm(0.05 + i * 0.06, 0.5 + i * 0.06, t), off = i - 2.5, gone = t > pick ? sm(pick, pick + 0.45, t) : 0;
+      cd.p.position.set(off * 1.55 * k + off * 3.5 * gone, L(-6, -0.2 - Math.abs(off) * 0.12, k) - gone * 6, L(0, -0.6 + Math.abs(off) * -0.05, k) + i * 0.01); cd.p.rotation.set(-gone * 0.8, L(0.6, 0, k) + off * 0.06, -off * 0.13 * k - off * 0.3 * gone); });
+    var hk = t > pick - 0.12 ? Math.min(1, (t - pick + 0.12) / 0.32) : 0, hb = t > pick + 0.2 ? Math.exp(-(t - pick - 0.2) * 6) * Math.sin((t - pick - 0.2) * 20) * 0.12 : 0;
+    u.hero.p.visible = t > pick - 0.15; u.hero.p.position.set(0, L(7, 0.05, hk * hk) - o * 0 + hb * 0.5 + L(0, 7.5, o), L(1.2, 0.6, hk)); u.hero.p.rotation.set(hb * 0.3, (1 - hk) * 0.4, L(-0.35, -0.05, hk) + hb * 0.5 + o * 0.2);
+    poseSparks(u.sp, { x: 0, y: 0.2, z: 1.2 }, t - pick - 0.2, 0.7); u.sp.forEach(function (q) { q.s.material.color.setHex(ac); });
+    u.pl.color.setHex(ac); u.pl.intensity = t > pick + 0.2 ? 10 * Math.exp(-(t - pick - 0.2) * 4) + 1.5 : 1;
+    F.flare.visible = true; F.flare.position.set(0.9, 1.75, 0.4); F.flare.scale.set(3, 3, 1); F.flare.material.color.setHex(ac); var rq = t - pick - 0.2; F.flare.material.opacity = rq > 0 && rq < 0.5 ? Math.sin(rq / 0.5 * Math.PI) * 0.4 : 0;
+    var c = sm(0, 2.6, t), sh = shake(t, pick + 0.2, 0.06, 0.3); F.cam.position.set(L(-0.6, 0.6, c) + sh, L(0.9, 0.6, c) + sh * 0.5, L(10.4, 9.4, c)); F.cam.lookAt(0, 0.1, 0); F.cam.fov = 36; F.cam.updateProjectionMatrix();
+    F.sc.fog.color.setHex(0x120d22); F.R.setClearColor(0x120d22, 1);
+  } };
+  MAP.nx = 'nxw';
+
   // koble på: se etter at wrapperne får .go
   function hook() {
     var st = document.getElementById('stage'); if (!st) { return; }
@@ -26075,6 +26116,8 @@ html[data-kul=bar] #phone::before{background-image:url(/elgfest/studio/m-bar.jpg
 #spotw.f3 .cone,#spotw.f3 .srow::before{visibility:hidden}
 #spotw.f3 .srow,#spotw.f3 .slab{z-index:3}
 #spotw.f3 .twring,#spotw.f3 .twfx{display:none}
+.nxw.f3 .nxdeck{visibility:hidden}
+.nxw.f3 .nxsub{z-index:3}
 
 </style>
 <script id="filmJs">
