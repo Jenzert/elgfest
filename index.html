@@ -24460,6 +24460,17 @@ html.lett :is(#phone,#sideFrame) .ph .center:has(> .dvtvh) > .pava::after{animat
 #s-bingo .bwho .wh > span:not(.figw){position:relative;z-index:1;margin-top:-2px;padding:2px 10px 3px;border-radius:999px;font-size:12px;letter-spacing:.02em;color:#efeaff;
   background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.03)),rgba(26,20,48,.88);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 0 0 1px rgba(255,255,255,.06),0 3px 8px rgba(0,0,0,.5)}
 #s-bingo .bwho .wh.ok > span:not(.figw){color:var(--night);background:linear-gradient(180deg,rgba(255,255,255,.35),rgba(255,255,255,0)),var(--teal)}
+/* løft 33: Elgtegning – «Hva er dette?», tidtakeren og spillerne sto rett oppå maleriene i galleriet mens alle skriver falske titler; nå på en glasstavle med navneskilt */
+#s-draw.on-l .dpanel{bottom:auto;isolation:isolate}
+#s-draw.on-l .dpanel::before{content:"";position:absolute;inset:-16px -20px -18px;z-index:-1;border-radius:20px;pointer-events:none;
+  background:linear-gradient(180deg,rgba(30,22,56,.80),rgba(12,8,26,.88));-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 0 0 1px rgba(255,255,255,.07),0 16px 34px rgba(0,0,0,.5);animation:dgPanel .45s ease-out both}
+#s-draw.on-l .dpanel::after{content:"";position:absolute;left:-4px;right:-4px;top:-16px;height:2px;border-radius:2px;pointer-events:none;background:linear-gradient(90deg,transparent,var(--acc),transparent);opacity:.8}
+@keyframes dgPanel{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
+#s-draw .dwho{margin-top:12px}
+#s-draw .dwho .wh > span:not(.figw){position:relative;z-index:1;margin-top:-2px;padding:2px 9px 3px;border-radius:999px;font-size:12px;letter-spacing:.02em;color:#efeaff;
+  background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.03)),rgba(26,20,48,.9);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 0 0 1px rgba(255,255,255,.06),0 3px 8px rgba(0,0,0,.5)}
+#s-draw .dwho .wh.ok > span:not(.figw){color:var(--night);background:linear-gradient(180deg,rgba(255,255,255,.35),rgba(255,255,255,0)),var(--teal)}
 
 </style>
 <script id="studioJs">/* STUDIO: legger studio-lagene inn i #stage .bg og slår dem på utenfor lobbyen */
