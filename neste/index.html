@@ -25443,7 +25443,7 @@ html[data-kul=bar] #phone::before{background-image:url(/elgfest/studio/m-bar.jpg
     var stand = new THREE.Mesh(new THREE.BoxGeometry(0.5, 1.2, 0.3), shell); stand.position.set(0, -2.0, -0.1); mon.add(stand); var foot = new THREE.Mesh(new THREE.BoxGeometry(2.0, 0.12, 1.0), shell); foot.position.y = -2.6; mon.add(foot);
     mon.position.y = 2.7; ok.add(mon);
     var desk = new THREE.Mesh(new THREE.BoxGeometry(8, 0.15, 3), new THREE.MeshStandardMaterial({ color: 0x2b1d14, roughness: 0.5 })); desk.position.set(0, 0.0, 0); ok.add(desk);
-    var glow = new THREE.PointLight(0x50ffa0, 0, 10, 1.4); glow.position.set(0, 2.7, 1.5); ok.add(glow); g.userData.glow = glow;
+    var glow = new THREE.PointLight(0x50ffa0, 0, 3.4, 1.4); glow.position.set(0, 2.7, 1.5); ok.add(glow); g.userData.glow = glow;
     // bura inne
     var no = new THREE.Group(); g.add(no); g.userData.no = no;
     var chrome = new THREE.MeshStandardMaterial({ color: 0xdfe6f0, metalness: 1, roughness: 0.15 });
@@ -25663,7 +25663,7 @@ html[data-kul=bar] #phone::before{background-image:url(/elgfest/studio/m-bar.jpg
     var gold = new THREE.MeshStandardMaterial({ color: 0xffc040, metalness: 1, roughness: 0.18, envMapIntensity: 1.6 }), eq = new THREE.Group(), bg = new THREE.ExtrudeGeometry(rrShape(1.2, 0.26, 0.12), { depth: 0.18, bevelEnabled: true, bevelThickness: 0.05, bevelSize: 0.05, bevelSegments: 3 });
     [-1, 1].forEach(function (s) { var b = new THREE.Mesh(bg, gold); b.position.y = s * 0.26; eq.add(b); }); g.add(eq); g.userData.eq = eq;
     var ring = new THREE.Mesh(new THREE.RingGeometry(0.9, 1.0, 64), new THREE.MeshBasicMaterial({ color: 0xffe6a0, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false, side: THREE.DoubleSide })); ring.position.set(0, 1.6, 0.2); g.add(ring); g.userData.ring = ring;
-    var pl = new THREE.PointLight(0xffd890, 0, 8, 1.5); pl.position.set(0, 1.8, 1.5); g.add(pl); g.userData.pl = pl;
+    var pl = new THREE.PointLight(0xffd890, 0, 2.7, 1.5); pl.position.set(0, 1.8, 1.5); g.add(pl); g.userData.pl = pl;
     g.userData.sp = sparks(g, 22, 0xfff0c0, 0.12);
     return g;
   }, pose: function (F, g, t, live) {
@@ -25696,7 +25696,7 @@ html[data-kul=bar] #phone::before{background-image:url(/elgfest/studio/m-bar.jpg
     var A = slab(true, 0xf07a44, 'A'), B = slab(false, 0x4a98e6, 'B'); g.add(A); g.add(B); g.userData.A = A; g.userData.B = B;
     var crack = new THREE.Mesh(new THREE.PlaneGeometry(0.5, 4.8), new THREE.MeshBasicMaterial({ map: tex(64, 256, function (x, w, h) { var gr = x.createLinearGradient(0, 0, w, 0); gr.addColorStop(0, 'rgba(255,255,255,0)'); gr.addColorStop(0.5, 'rgba(255,250,230,1)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = gr; x.fillRect(0, 0, w, h); }), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false })); crack.position.set(0, 2.5, -0.1); g.add(crack); g.userData.crack = crack;
     var cg = new THREE.BoxGeometry(1, 1, 1), bits = []; for (var i = 0; i < 26; i++) { var o = new THREE.Mesh(cg, i % 2 ? A.children[0].material : B.children[0].material), s = 0.08 + Math.random() * 0.2; o.scale.set(s, s * (0.6 + Math.random()), s); g.add(o); bits.push({ o: o, y0: 0.6 + Math.random() * 3.8, v: new THREE.Vector3((i % 2 ? -1 : 1) * (1 + Math.random() * 3), Math.random() * 3, 1 + Math.random() * 3), r: new THREE.Vector3(Math.random() * 9, Math.random() * 9, 0) }); } g.userData.bits = bits;
-    var pl = new THREE.PointLight(0xfff2d0, 0, 10, 1.5); pl.position.set(0, 2.5, 1.5); g.add(pl); g.userData.pl = pl;
+    var pl = new THREE.PointLight(0xfff2d0, 0, 3.4, 1.5); pl.position.set(0, 2.5, 1.5); g.add(pl); g.userData.pl = pl;
     return g;
   }, pose: function (F, g, t) {
     var u = g.userData; common(t, 0xfff0d8, 0.3);
@@ -25723,7 +25723,7 @@ html[data-kul=bar] #phone::before{background-image:url(/elgfest/studio/m-bar.jpg
     bat.rotation.x = Math.PI / 2; var bp = new THREE.Group(); bp.add(bat); g.add(bp); g.userData.bp = bp; g.userData.bat = bat;
     var trail = new THREE.Mesh(new THREE.PlaneGeometry(0.35, 5), new THREE.MeshBasicMaterial({ map: tex(16, 256, function (x, w, h) { var gr = x.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, 'rgba(255,240,200,0)'); gr.addColorStop(1, 'rgba(255,240,200,.85)'); x.fillStyle = gr; x.fillRect(0, 0, w, h); }), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false, side: THREE.DoubleSide })); trail.rotation.x = -Math.PI / 2; trail.position.z = -2.6; bp.add(trail);
     var cN = 140, cf = new THREE.InstancedMesh(new THREE.PlaneGeometry(0.09, 0.16), new THREE.MeshStandardMaterial({ side: THREE.DoubleSide, roughness: 0.6, emissive: 0x222222 }), cN), cols = [0x7cffb0, 0xffd166, 0x7cc8ff, 0xff8fa3, 0xffffff], cd = []; for (var i = 0; i < cN; i++) { cf.setColorAt(i, new THREE.Color(cols[i % 5])); var a = Math.random() * 6.283, sp = 2 + Math.random() * 5; cd.push({ vx: Math.cos(a) * sp, vy: 2 + Math.random() * 5, vz: Math.sin(a) * sp * 0.5 + 1.5, r: Math.random() * 20 }); } cf.frustumCulled = false; g.add(cf); g.userData.cf = cf; g.userData.cd = cd; g.userData.d = new THREE.Object3D();
-    var pl = new THREE.PointLight(0xffe6a0, 0, 10, 1.5); pl.position.set(0, 1.8, 1.2); g.add(pl); g.userData.pl = pl;
+    var pl = new THREE.PointLight(0xffe6a0, 0, 2.6, 1.5); pl.position.set(0, 1.8, 1.2); g.add(pl); g.userData.pl = pl;
     return g;
   }, pose: function (F, g, t) {
     var u = g.userData, N = u.N, hit = 0.62, len = 3.4, br = t > hit, k = sm(hit, hit + 0.9, t), y0 = 1.55;
