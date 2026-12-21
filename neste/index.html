@@ -24886,13 +24886,25 @@ html[data-kul=bar] #phone::before{background-image:url(/elgfest/studio/m-bar.jpg
     var dotT = tex(32, 32, function (x) { var g = x.createRadialGradient(16, 16, 0, 16, 16, 16); g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = g; x.fillRect(0, 0, 32, 32); });
     var dust = new THREE.Points(dG, new THREE.PointsMaterial({ map: dotT, size: 0.05, transparent: true, opacity: 0.6, depthWrite: false, blending: THREE.AdditiveBlending, color: 0xfff0d0 })); sc.add(dust);
     var flare = new THREE.Sprite(new THREE.SpriteMaterial({ map: dotT, color: 0xffd27a, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false, fog: false })); sc.add(flare);
-    F = { set: [floor, back, dust].concat(beams), cv: cv, R: R, sc: sc, cam: cam, beams: beams, spots: spots, key: key, rim: rim, dust: dust, dP: dP, dotT: dotT, flare: flare, floor: floor, back: back, props: {}, W: W, H: H, lett: lett };
-    Object.keys(PROPS).forEach(function (k) { try { var g = PROPS[k].build(F); g.visible = false; sc.add(g); F.props[k] = g; } catch (e) { if (window.console) { console.warn('fm3', k, e); } } });
+    F = { set: [floor, back, dust].concat(beams), cv: cv, R: R, sc: sc, cam: cam, beams: beams, spots: spots, key: key, rim: rim, dust: dust, dP: dP, dotT: dotT, flare: flare, floor: floor, back: back, props: {}, fail: {}, warm: {}, W: W, H: H, lett: lett };
     return F;
+  }
+  // én 3D-scene bygges først når den trengs (eller i et ledig øyeblikk), ikke alle på én gang
+  function ensure(k) { if (!F || F.props[k] || F.fail[k] || !PROPS[k]) { return F && F.props[k]; } try { var g = PROPS[k].build(F); g.visible = false; F.sc.add(g); F.props[k] = g; } catch (e) { F.fail[k] = 1; if (window.console) { console.warn('fm3', k, e); } } return F.props[k]; }
+  function idle(f, ms) { setTimeout(function () { (window.requestIdleCallback || function (g) { return setTimeout(g, 50); })(f, { timeout: 4000 }); }, ms || 0); }
+  function warmOne() {
+    if (!F || F_BAD) { return; }
+    if (LIVE || (window.__warmOk && !window.__warmOk())) { idle(warmOne, 3000); return; }
+    var k = ['sw', 'kn', 'dr', 'fp', 'pw', 'nx', 'vs', 'x2', 'bl'].concat(Object.keys(PROPS)).filter(function (q) { return !F.props[q] && !F.fail[q] && !F.warm[q]; })[0]; if (!k) { return; }
+    F.warm[k] = 1;
+    try { var g = ensure(k); if (g) { Object.keys(F.props).forEach(function (q) { F.props[q].visible = q === k; }); g.visible = true; F.R.compile(F.sc, F.cam); F.R.render(F.sc, F.cam); g.visible = false; } } catch (e) { F.fail[k] = 1; }
+    idle(warmOne, 250);
   }
   function warm() {
     if (F || !ok()) { return; }
-    try { build(); Object.keys(F.props).forEach(function (k) { F.props[k].visible = true; }); F.R.compile(F.sc, F.cam); F.cam.position.set(0, 2, 9); F.cam.lookAt(0, 1.5, 0); F.R.render(F.sc, F.cam); Object.keys(F.props).forEach(function (k) { F.props[k].visible = false; }); } catch (e) { F = null; F_BAD = true; }
+    if (window.__warmOk && !window.__warmOk()) { setTimeout(function () { (window.requestIdleCallback || function (f) { return setTimeout(f, 100); })(warm, { timeout: 4000 }); }, 3000); return; } // bare i lobbyen / mens folk skriver, aldri midt i en animasjon
+    try { build(); F.cam.position.set(0, 2, 9); F.cam.lookAt(0, 1.5, 0); F.R.compile(F.sc, F.cam); F.R.render(F.sc, F.cam); } catch (e) { F = null; F_BAD = true; return; }
+    idle(warmOne, 500);
   }
   // felles stemning per film: farge på lys, kameraets grunnbevegelse
   function common(t, col, sweep) {
@@ -24911,7 +24923,7 @@ html[data-kul=bar] #phone::before{background-image:url(/elgfest/studio/m-bar.jpg
     if (PROPS[id] && PROPS[id].alpha && !F) { return; }
     if (PROPS[id] && PROPS[id].low && LIVE && LIVE.id !== id && LIVE.w.isConnected) { return; } // trommevirvelen tar aldri lerretet fra en film som spilles
     try { build(); } catch (e) { F_BAD = true; return; }
-    if (!F.props[id]) { return; }
+    if (!ensure(id)) { return; }
     stop(); var P = PROPS[id];
     LIVE = { id: id, w: w, t0: performance.now(), dur: P.dur, slow: 0, n: 0, info: P.info ? P.info(w) : null }; if (P.durOf && LIVE.info) { LIVE.dur = P.durOf(LIVE.info); }
     w.insertBefore(F.cv, w.firstChild); w.classList.add('f3');
@@ -24920,11 +24932,12 @@ html[data-kul=bar] #phone::before{background-image:url(/elgfest/studio/m-bar.jpg
     (function loop() { if (LIVE !== live) { return; } var now = performance.now(), t = (now - live.t0) / 1000, ft = now - last; last = now;
       if (t > 0.4) { live.n++; live.slow += ft > 45 ? 1 : 0; if (live.n > 20 && live.slow / live.n > 0.6) { F_BAD = true; } }
       if (t > live.dur || !w.classList.contains(P.trig || 'go') || !w.isConnected) { stop(); return; }
-      try { frame(t); } catch (e) { stop(); return; }
+      try { frame(t); } catch (e) { if (window.console) { console.warn('fm3 frame', live.id, e && e.message); } stop(); return; }
       requestAnimationFrame(loop); })();
   }
-  function stop() { if (!LIVE) { return; } var w = LIVE.w; LIVE = null; w.classList.remove('f3'); if (F && F.cv.parentNode) { F.cv.parentNode.removeChild(F.cv); } }
-  window.__fm3Pose = function (id, t, wsel) { build(); var w = document.getElementById(MAP[id] || id) || document.body; LIVE = { id: id, w: w, t0: 0, dur: 9, info: PROPS[id].info ? PROPS[id].info(w) : null }; if (F.cv.parentNode !== w || w.firstChild !== F.cv) { w.insertBefore(F.cv, w.firstChild); } w.classList.add('f3'); frame(t); return F; };
+  var DONE = window.WeakSet ? new WeakSet() : null; // en film som er ferdig spilt, starter ikke på nytt fordi klassen endrer seg
+  function stop() { if (!LIVE) { return; } var w = LIVE.w; LIVE = null; if (DONE) { DONE.add(w); } w.classList.remove('f3'); if (F && F.cv.parentNode) { F.cv.parentNode.removeChild(F.cv); } }
+  window.__fm3Pose = function (id, t, wsel) { build(); ensure(id); var w = document.getElementById(MAP[id] || id) || document.body; LIVE = { id: id, w: w, t0: 0, dur: 9, info: PROPS[id].info ? PROPS[id].info(w) : null }; if (F.cv.parentNode !== w || w.firstChild !== F.cv) { w.insertBefore(F.cv, w.firstChild); } w.classList.add('f3'); frame(t); return F; };
   window.__fm3Get = function () { return F; };
 
   // ===== DOBBEL POENG: gullmynt med preget ×2, myntregn og skinnende kant =====
@@ -26369,8 +26382,8 @@ html[data-kul=bar] #phone::before{background-image:url(/elgfest/studio/m-bar.jpg
   function hook() {
     var st = document.getElementById('stage'); if (!st) { return; }
     var inv = {}; Object.keys(MAP).forEach(function (k) { inv[MAP[k]] = k; });
-    new MutationObserver(function (ms) { ms.forEach(function (m) { var w = m.target; if (w && inv[w.id] && w.classList.contains(PROPS[inv[w.id]].trig || 'go') && !(LIVE && LIVE.w === w)) { start(w, inv[w.id]); } }); })
-      .observe(st, { attributes: true, attributeFilter: ['class'], subtree: true });
+    new MutationObserver(function (ms) { ms.forEach(function (m) { var w = m.target; if (w && inv[w.id] && DONE && (' ' + (m.oldValue || '') + ' ').indexOf(' ' + (PROPS[inv[w.id]].trig || 'go') + ' ') < 0) { DONE.delete(w); } if (w && inv[w.id] && w.classList.contains(PROPS[inv[w.id]].trig || 'go') && !(LIVE && LIVE.w === w) && !(DONE && DONE.has(w))) { start(w, inv[w.id]); } }); })
+      .observe(st, { attributes: true, attributeFilter: ['class'], attributeOldValue: true, subtree: true });
     // varm opp i lobbyen når det er rolig
     setTimeout(function () { (window.requestIdleCallback || function (f) { return setTimeout(f, 100); })(warm, { timeout: 4000 }); }, 25000);
   }
