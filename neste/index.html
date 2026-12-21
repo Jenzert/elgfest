@@ -24842,10 +24842,11 @@ html[data-kul=bar] #phone::before{background-image:url(/elgfest/studio/m-bar.jpg
   function start(w, id) {
     if (!ok() || window.__fm3NoLive) { return; }
     if (PROPS[id] && PROPS[id].alpha && !F) { return; }
+    if (PROPS[id] && PROPS[id].low && LIVE && LIVE.id !== id && LIVE.w.isConnected) { return; } // trommevirvelen tar aldri lerretet fra en film som spilles
     try { build(); } catch (e) { F_BAD = true; return; }
     if (!F.props[id]) { return; }
     stop(); var P = PROPS[id];
-    LIVE = { id: id, w: w, t0: performance.now(), dur: P.dur, slow: 0, n: 0, info: P.info ? P.info(w) : null };
+    LIVE = { id: id, w: w, t0: performance.now(), dur: P.dur, slow: 0, n: 0, info: P.info ? P.info(w) : null }; if (P.durOf && LIVE.info) { LIVE.dur = P.durOf(LIVE.info); }
     w.insertBefore(F.cv, w.firstChild); w.classList.add('f3');
     var live = LIVE, last = performance.now();
     frame(0);
@@ -26229,7 +26230,7 @@ html[data-kul=bar] #phone::before{background-image:url(/elgfest/studio/m-bar.jpg
   MAP.bu = 'bubw';
 
   // ===== TROMMEVIRVEL (kinoDrum): skarptromme med stikker og cymbal i 3D, ekte lyskastere sveiper over skjermen =====
-  PROPS.dr = { dur: 3.2, alpha: true, info: function (w) { var ms = parseFloat(w.style.getPropertyValue('--ms')) || 1.3, acc = (w.style.getPropertyValue('--acc') || '#FFD166').trim(); return { w: w, ms: ms, acc: acc }; }, build: function (F) {
+  PROPS.dr = { dur: 3.2, alpha: true, low: true, durOf: function (i) { return (i.ms || 1.3) + 0.7; }, info: function (w) { var ms = parseFloat(w.style.getPropertyValue('--ms')) || 1.3, acc = (w.style.getPropertyValue('--acc') || '#FFD166').trim(); return { w: w, ms: ms, acc: acc }; }, build: function (F) {
     var g = new THREE.Group(), dr = new THREE.Group(); g.add(dr);
     var chrome = new THREE.MeshStandardMaterial({ color: 0xe8ecf2, metalness: 1, roughness: 0.15 }), shellM = new THREE.MeshPhysicalMaterial({ color: 0xc81e2e, metalness: 0.3, roughness: 0.25, clearcoat: 1, clearcoatRoughness: 0.05 }), head = new THREE.MeshStandardMaterial({ color: 0xcfc6b4, roughness: 0.7 });
     var shell = new THREE.Mesh(new THREE.CylinderGeometry(1, 1, 0.8, 48, 1, true), shellM); dr.add(shell); var top = new THREE.Mesh(new THREE.CircleGeometry(1, 48), head); top.rotation.x = -Math.PI / 2; top.position.y = 0.41; dr.add(top);
@@ -26251,7 +26252,7 @@ html[data-kul=bar] #phone::before{background-image:url(/elgfest/studio/m-bar.jpg
     var u = g.userData, inf = live && live.info || { ms: 1.3, acc: '#FFD166' }, ms = inf.ms, hit = Math.max(0.2, ms - 0.14), w = inf.w, out = w ? w.classList.contains('out') : t > ms + 0.08, ac = new THREE.Color(inf.acc);
     var vis = Math.min(1, t * 5) * (out ? Math.max(0, 1 - (t - ms - 0.08) / 0.4) : 1);
     // stikkene: tempoet øker mot treffet
-    var ph = t < hit ? (t * 9 + t * t * 14) * Math.PI : 0, up = t >= hit ? Math.max(0, 1 - (t - hit) * 3) : 0;
+    var rr = Math.min(1, t / hit), ph = t < hit ? (t * 8 + rr * rr * hit * 9) * Math.PI : 0, up = t >= hit ? Math.max(0, 1 - (t - hit) * 3) : 0;
     u.sL.rotation.z = t < hit ? Math.max(0, Math.sin(ph)) * 0.45 : 0.9 * up; u.sR.rotation.z = t < hit ? Math.max(0, Math.sin(ph + Math.PI)) * 0.45 : 0.9 * up;
     var cw = t > hit ? Math.exp(-(t - hit) * 3) * Math.sin((t - hit) * 30) * 0.25 : 0; u.cy.rotation.set(cw, 0, cw * 0.6);
     u.dr.position.set(4.55, L(-6, -2.2, sm(0, 0.3, t)), 0); u.dr.visible = vis > 0.02; u.dr.scale.setScalar(0.62 * (0.4 + 0.6 * vis));
