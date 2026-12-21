@@ -24415,6 +24415,13 @@ html .harQr #modBtn .mchip{padding:2px 5px!important;font-size:10.5px!important}
 html.lett :is(#phone,#sideFrame) .ph .center:has(> .dvtvh) > .pava::after{animation:none}
 @media (prefers-reduced-motion:reduce){:is(#phone,#sideFrame) .ph .center:has(> .dvtvh) > .pava::after{animation:none}}
 :is(#phone,#sideFrame) .ph .center:has(> .dvtvh) > .dvtvh{margin-top:30px}
+/* løft 28: Svarduell – stemmegiverne under kortene svevde i lufta; nå små lysende sokler og navnelapp i emalje */
+#s-duel .tags .tag.vf{position:relative}
+#s-duel .tags .tag.vf::before{content:"";position:absolute;left:50%;top:calc(var(--dgFh,104px) - 12px);width:64px;height:16px;margin-left:-32px;z-index:-1;pointer-events:none;border-radius:50%;
+  background:radial-gradient(ellipse at 50% 40%,rgba(255,255,255,.22),rgba(120,100,220,.35) 45%,rgba(20,14,40,.9) 72%,transparent 74%);
+  box-shadow:0 0 14px rgba(140,120,255,.35)}
+#s-duel .tags .tag.vf > span:not(.figw){margin-top:2px;padding:2px 9px 3px;border-radius:999px;font-size:12px;letter-spacing:.02em;
+  background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.04)),rgba(26,20,48,.85);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 2px 6px rgba(0,0,0,.4)}
 
 </style>
 <script id="studioJs">/* STUDIO: legger studio-lagene inn i #stage .bg og slår dem på utenfor lobbyen */
