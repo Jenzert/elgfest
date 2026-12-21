@@ -24387,6 +24387,15 @@ html.lett #mtfilm .mtspot{display:none}
 /* løft 24: «Spill selv her» – «Slik spiller du»-kortet ble sentrert i hele den lange mobilsiden og havnet halvveis under kanten; nå ligger det over den synlige mobilen */
 #sideFrame{contain:paint}
 #sideFrame .elgIntro{position:fixed;overflow:auto}
+/* løft 25: Lobbyen – spillmenyen lå rett på kulissen (VS-skjerm/ELGFEST-skilt skinte gjennom ikonene); nå på en mørk glasshylle med aksentlist, samme plass i layouten */
+#s-lobby #games{position:relative;padding:9px 12px 10px;margin:-9px -12px -10px;border-radius:20px;isolation:isolate}
+#s-lobby #games::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(180deg,rgba(34,25,62,.80),rgba(14,10,28,.88));-webkit-backdrop-filter:blur(8px) saturate(1.2);backdrop-filter:blur(8px) saturate(1.2);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.14),inset 0 -1px 0 rgba(0,0,0,.4),0 0 0 1px rgba(255,255,255,.07),0 18px 40px rgba(0,0,0,.45)}
+#s-lobby #games::after{content:"";position:absolute;left:18px;right:18px;top:0;height:2px;border-radius:2px;pointer-events:none;
+  background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--acc,#3DD9C1) 85%,#fff),transparent);opacity:.75}
+#s-lobby #games .gcard:not(.sel){background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.015))!important;border-radius:14px;box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+#s-lobby #games .gcard:not(.sel):hover{background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.03))!important}
 
 </style>
 <script id="studioJs">/* STUDIO: legger studio-lagene inn i #stage .bg og slår dem på utenfor lobbyen */
