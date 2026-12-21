@@ -24924,10 +24924,67 @@ html[data-kul=bar] #phone::before{background-image:url(/elgfest/studio/m-bar.jpg
       c.toBlob(function (b) { if (!b) { return; } var u = URL.createObjectURL(b), st = document.createElement('style'); st.id = 'fm3bombCss'; st.textContent = '#s-who .chbomb svg{background:url(' + u + ') center/100% 100% no-repeat}#s-who .chbomb svg>circle,#s-who .chbomb svg>ellipse,#s-who .chbomb svg>rect{display:none}#s-who .chbomb .fz{stroke:#B8915A;stroke-width:4.5}'; document.head.appendChild(st); });
     } catch (e) { if (window.console) { console.warn('fm3 bomb', e); } }
   }
+  // små 3D-motiver bakes til bilder: ortho-kamera der 1 enhet = 1 css-piksel; crops = [[cx, cy, w, h], …] rundt origo, 2× oppløsning
+  function bakeShot(bs, crops, cb) {
+    var W = F.W, H = F.H, a = W / H, cam = new THREE.OrthographicCamera(-100 * a, 100 * a, 100, -100, 1, 600); cam.position.set(0, 0, 300); cam.lookAt(0, 0, 0);
+    var ex = F.R.toneMappingExposure; F.R.toneMappingExposure = 1.1; F.R.setClearColor(0x000000, 0); F.R.render(bs, cam); F.R.toneMappingExposure = ex;
+    var px = H / 200, out = [], n = crops.length;
+    crops.forEach(function (q, i) { var c = document.createElement('canvas'); c.width = Math.round(q[2] * 2); c.height = Math.round(q[3] * 2);
+      c.getContext('2d').drawImage(F.cv, Math.round(W / 2 + (q[0] - q[2] / 2) * px), Math.round(H / 2 - (q[1] + q[3] / 2) * px), Math.round(q[2] * px), Math.round(q[3] * px), 0, 0, c.width, c.height);
+      c.toBlob(function (b) { out[i] = b ? URL.createObjectURL(b) : ''; if (--n === 0) { cb(out); } }); });
+  }
+  function bakeScene() { var bs = new THREE.Scene(); bs.environment = F.sc.environment; var k = new THREE.DirectionalLight(0xfff2dc, 1.7); k.position.set(-80, 120, 160); bs.add(k); var r = new THREE.DirectionalLight(0xffc890, 0.8); r.position.set(120, -40, 60); bs.add(r); bs.add(new THREE.HemisphereLight(0x8090c0, 0x201010, 0.45)); return bs; }
+  function disposeAll(o) { o.traverse(function (q) { if (q.geometry) { q.geometry.dispose(); } if (q.material && q.material.dispose) { q.material.dispose(); } }); }
+  // Svarduell-spøkene: megafon, lupe og papirrull (skriftrull med trehåndtak) i ekte 3D
+  function bakeGag() {
+    if (!F || F.gagDone) { return; } F.gagDone = 1;
+    try {
+      var css = [], todo = 3, fin = function () { if (--todo) { return; } var st = document.createElement('style'); st.id = 'fm3gagCss'; st.textContent = css.join(''); document.head.appendChild(st); };
+      // megafon (boks 150×110, origo i midten)
+      var bs = bakeScene(), m = new THREE.Group(); bs.add(m); m.rotation.set(0.08, 0.42, -0.06);
+      var red = new THREE.MeshPhysicalMaterial({ color: 0xe23a26, roughness: 0.3, clearcoat: 1, clearcoatRoughness: 0.08, envMapIntensity: 1.3, side: THREE.DoubleSide });
+      var cone = new THREE.Mesh(new THREE.LatheGeometry([new THREE.Vector2(13, -52), new THREE.Vector2(17, -30), new THREE.Vector2(30, 10), new THREE.Vector2(44, 46), new THREE.Vector2(46, 52)], 48), red); cone.rotation.z = -Math.PI / 2; cone.position.x = 12; m.add(cone);
+      var inner = new THREE.Mesh(new THREE.CircleGeometry(43, 40), new THREE.MeshStandardMaterial({ color: 0x1a0a08, roughness: 0.9 })); inner.rotation.y = Math.PI / 2; inner.position.x = 56; m.add(inner);
+      var white = new THREE.MeshStandardMaterial({ color: 0xf4f4f2, roughness: 0.35, envMapIntensity: 1.2 }), rim = new THREE.Mesh(new THREE.TorusGeometry(46, 3.6, 14, 48), white); rim.rotation.y = Math.PI / 2; rim.position.x = 64; m.add(rim);
+      var body = new THREE.Mesh(new THREE.CylinderGeometry(14, 14, 34, 32), white); body.rotation.z = Math.PI / 2; body.position.x = -55; m.add(body);
+      var cap = new THREE.Mesh(new THREE.SphereGeometry(14, 24, 16, 0, Math.PI * 2, 0, Math.PI / 2), white); cap.rotation.z = Math.PI / 2; cap.position.x = -72; m.add(cap);
+      var band = new THREE.Mesh(new THREE.TorusGeometry(14.5, 2, 10, 32), red); band.rotation.y = Math.PI / 2; band.position.x = -40; m.add(band);
+      var grip = new THREE.Mesh(new THREE.BoxGeometry(14, 40, 16), new THREE.MeshStandardMaterial({ color: 0x2a2d33, roughness: 0.6 })); grip.position.set(-60, -26, 0); grip.rotation.z = -0.15; m.add(grip);
+      var trig = new THREE.Mesh(new THREE.BoxGeometry(6, 12, 8), red); trig.position.set(-50, -18, 0); m.add(trig);
+      bakeShot(bs, [[0, 0, 160, 116]], function (u) { css.push('#gagfx .ggmeg>i{display:none}#gagfx .ggmeg{background:url(' + u[0] + ') center/100% 100% no-repeat;filter:drop-shadow(0 10px 12px rgba(0,0,0,.45))}'); fin(); });
+      disposeAll(bs);
+      // lupe (boks 170×170; bildet 240×240 fra boksens øvre venstre hjørne)
+      bs = bakeScene(); var L = new THREE.Group(); L.position.set(-35, 35, 0); L.rotation.set(0.12, -0.18, 0); bs.add(L);
+      var metal = new THREE.MeshStandardMaterial({ color: 0x2b2f36, metalness: 0.85, roughness: 0.3, envMapIntensity: 1.5 }), chrome = new THREE.MeshStandardMaterial({ color: 0xdfe6ee, metalness: 1, roughness: 0.12, envMapIntensity: 2 });
+      var ring = new THREE.Mesh(new THREE.TorusGeometry(79, 7, 18, 72), metal); L.add(ring);
+      var ring2 = new THREE.Mesh(new THREE.TorusGeometry(72.5, 1.8, 10, 72), chrome); ring2.position.z = 4; L.add(ring2);
+      var glass = new THREE.Mesh(new THREE.SphereGeometry(140, 48, 16, 0, Math.PI * 2, 0, 0.55), new THREE.MeshPhysicalMaterial({ color: 0xcfe4ff, roughness: 0.02, transparent: true, opacity: 0.12, clearcoat: 1, envMapIntensity: 2.2, depthWrite: false })); glass.rotation.x = Math.PI / 2; glass.position.z = -118; L.add(glass);
+      var hd = new THREE.Group(); hd.position.set(60, -60, 0); hd.rotation.z = Math.PI / 4; L.add(hd);
+      var wood = new THREE.MeshPhysicalMaterial({ color: 0x7a4a1c, roughness: 0.35, clearcoat: 0.8, envMapIntensity: 1.1 });
+      var stem = new THREE.Mesh(new THREE.CylinderGeometry(8, 8, 18, 24), chrome); stem.position.y = 38; hd.add(stem);
+      var fer = new THREE.Mesh(new THREE.CylinderGeometry(12, 11, 12, 28), chrome); fer.position.y = 26; hd.add(fer);
+      var hdl = new THREE.Mesh(new THREE.CapsuleGeometry(12, 66, 8, 24), wood); hdl.position.y = -20; hd.add(hdl);
+      bakeShot(bs, [[0, 0, 240, 240]], function (u) { css.push('#gagfx .gglens>i,#gagfx .gglens>s{display:none}#gagfx .gglens:after{content:"";position:absolute;left:0;top:0;width:240px;height:240px;background:url(' + u[0] + ') center/100% 100% no-repeat;filter:drop-shadow(0 12px 14px rgba(0,0,0,.5))}'); fin(); });
+      disposeAll(bs);
+      // papirrull: skriftrull med trehåndtak – venstre ende, midtstykke og høyre ende
+      bs = bakeScene(); var R = new THREE.Group(); R.rotation.x = 0.35; bs.add(R);
+      var pc = document.createElement('canvas'); pc.width = 8; pc.height = 64; var pg = pc.getContext('2d'), gr = pg.createLinearGradient(0, 0, 0, 64); gr.addColorStop(0, '#d9caa6'); gr.addColorStop(0.45, '#fbf5e6'); gr.addColorStop(1, '#cbb98f'); pg.fillStyle = gr; pg.fillRect(0, 0, 8, 64);
+      var paper = new THREE.MeshStandardMaterial({ color: 0xfff6e2, roughness: 0.85 }), pap = new THREE.Mesh(new THREE.CylinderGeometry(12, 12, 160, 40), paper); pap.rotation.z = Math.PI / 2; R.add(pap);
+      var edge = new THREE.Mesh(new THREE.BoxGeometry(160, 0.8, 1.6), new THREE.MeshStandardMaterial({ color: 0xc9b58a, roughness: 0.9 })); edge.position.set(0, -11.6, 3.5); R.add(edge);
+      [-1, 1].forEach(function (sg) {
+        var disk = new THREE.Mesh(new THREE.CylinderGeometry(16, 16, 4, 32), wood); disk.rotation.z = Math.PI / 2; disk.position.x = sg * 82; R.add(disk);
+        var brass = new THREE.Mesh(new THREE.TorusGeometry(16, 1.2, 8, 32), new THREE.MeshStandardMaterial({ color: 0xd4a84a, metalness: 1, roughness: 0.25, envMapIntensity: 1.8 })); brass.rotation.y = Math.PI / 2; brass.position.x = sg * 84; R.add(brass);
+        var neck = new THREE.Mesh(new THREE.CylinderGeometry(4, 5, 8, 16), wood); neck.rotation.z = Math.PI / 2; neck.position.x = sg * 88; R.add(neck);
+        var knob = new THREE.Mesh(new THREE.SphereGeometry(7.5, 24, 16), wood); knob.position.x = sg * 96; R.add(knob); });
+      bakeShot(bs, [[-84, 0, 40, 40], [0, 0, 20, 40], [84, 0, 40, 40]], function (u) { css.push('#gagfx .ggcyl{left:-28px;right:-28px;height:40px;margin-top:-8px;border-radius:0;box-shadow:none;background:url(' + u[0] + ') left/40px 100% no-repeat,url(' + u[2] + ') right/40px 100% no-repeat,url(' + u[1] + ') center/calc(100% - 64px) 100% no-repeat;filter:drop-shadow(0 6px 6px rgba(0,0,0,.45))}'); fin(); });
+      disposeAll(bs);
+    } catch (e) { if (window.console) { console.warn('fm3 gag', e); } }
+  }
   function warmOne() {
     if (!F || F_BAD) { return; }
     if (LIVE || (window.__warmOk && !window.__warmOk())) { idle(warmOne, 3000); return; }
     if (!F.bombDone) { bakeBomb(); idle(warmOne, 250); return; }
+    if (!F.gagDone) { bakeGag(); idle(warmOne, 250); return; }
     var k = ['sw', 'kn', 'dr', 'fp', 'pw', 'nx', 'vs', 'x2', 'bl'].concat(Object.keys(PROPS)).filter(function (q) { return !F.props[q] && !F.fail[q] && !F.warm[q]; })[0]; if (!k) { return; }
     F.warm[k] = 1;
     try { var g = ensure(k); if (g) { Object.keys(F.props).forEach(function (q) { F.props[q].visible = q === k; }); g.visible = true; F.R.compile(F.sc, F.cam); F.R.render(F.sc, F.cam); g.visible = false; } } catch (e) { F.fail[k] = 1; }
@@ -24970,7 +25027,7 @@ html[data-kul=bar] #phone::before{background-image:url(/elgfest/studio/m-bar.jpg
   }
   var DONE = window.WeakSet ? new WeakSet() : null; // en film som er ferdig spilt, starter ikke på nytt fordi klassen endrer seg
   function stop() { if (!LIVE) { return; } var w = LIVE.w; LIVE = null; if (DONE) { DONE.add(w); } w.classList.remove('f3'); if (F && F.cv.parentNode) { F.cv.parentNode.removeChild(F.cv); } }
-  window.__fm3Bomb = function () { build(); bakeBomb(); };
+  window.__fm3Bomb = function () { build(); bakeBomb(); bakeGag(); };
   window.__fm3Pose = function (id, t, wsel) { build(); ensure(id); var w = document.getElementById(MAP[id] || id) || document.body; LIVE = { id: id, w: w, t0: 0, dur: 9, info: PROPS[id].info ? PROPS[id].info(w) : null }; if (F.cv.parentNode !== w || w.firstChild !== F.cv) { w.insertBefore(F.cv, w.firstChild); } w.classList.add('f3'); frame(t); return F; };
   window.__fm3Get = function () { return F; };
 
