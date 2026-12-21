@@ -24511,6 +24511,14 @@ html.lett #s-who .chsign.wait b{animation:none;-webkit-backdrop-filter:none;back
 #s-scores .board.n4 .brow{margin-top:20px}
 #s-scores .board.n4{padding-bottom:20px}
 #s-scores .brow.lead .rk{color:#FFD166;text-shadow:0 0 14px rgba(255,209,102,.45),0 2px 0 rgba(0,0,0,.4)}
+/* løft 42: Mobil stemmeknapper (Hvem i rommet, Hvem skrev? m.fl.) – flate lilla bokser; nå lyskjegle ovenfra på figuren og en lys sokkelflekk, turkis lys når valgt */
+:is(#phone,#sideFrame) .ph:not(.srph) .pgrid .pbtn::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:radial-gradient(ellipse 38% 16% at 50% calc(50% + 14px),rgba(255,230,180,.20),transparent 70%),
+    conic-gradient(from 160deg at 50% -6%,transparent 0deg,rgba(255,236,200,.10) 12deg,rgba(255,240,215,.16) 20deg,rgba(255,236,200,.10) 28deg,transparent 40deg,transparent 360deg);
+  -webkit-mask-image:linear-gradient(180deg,#000 62%,transparent 80%);mask-image:linear-gradient(180deg,#000 62%,transparent 80%);transition:opacity .25s}
+:is(#phone,#sideFrame) .ph:not(.srph) .pgrid .pbtn.pick::after{background:radial-gradient(ellipse 40% 18% at 50% calc(50% + 14px),rgba(120,255,225,.32),transparent 70%),
+    conic-gradient(from 160deg at 50% -6%,transparent 0deg,rgba(150,255,225,.14) 12deg,rgba(170,255,235,.24) 20deg,rgba(150,255,225,.14) 28deg,transparent 40deg,transparent 360deg)}
+:is(#phone,#sideFrame) .ph:not(.srph) .pgrid .pbtn > *{position:relative;z-index:1}
 
 </style>
 <script id="studioJs">/* STUDIO: legger studio-lagene inn i #stage .bg og slår dem på utenfor lobbyen */
