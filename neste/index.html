@@ -24900,7 +24900,7 @@ html[data-kul=bar] #phone::before{background-image:url(/elgfest/studio/m-bar.jpg
     // gulv: blank svart lakk med svake fliser
     var flT = tex(512, 512, function (x, w, h) { x.fillStyle = '#0b0910'; x.fillRect(0, 0, w, h); x.strokeStyle = 'rgba(255,220,160,.05)'; x.lineWidth = 2; for (var i = 0; i <= 8; i++) { x.beginPath(); x.moveTo(i * 64, 0); x.lineTo(i * 64, h); x.stroke(); x.beginPath(); x.moveTo(0, i * 64); x.lineTo(w, i * 64); x.stroke(); } });
     flT.wrapS = flT.wrapT = THREE.RepeatWrapping; flT.repeat.set(10, 10);
-    var floor = new THREE.Mesh(new THREE.PlaneGeometry(80, 80), new THREE.MeshStandardMaterial({ map: flT, roughness: 0.18, metalness: 0.6, envMapIntensity: 0.6 })); floor.rotation.x = -Math.PI / 2; sc.add(floor);
+    var floor = new THREE.Mesh(new THREE.PlaneGeometry(80, 80), new THREE.MeshStandardMaterial({ map: flT, roughness: 0.34, metalness: 0.6, envMapIntensity: 0.6 })); floor.rotation.x = -Math.PI / 2; sc.add(floor);
     // bakvegg: mørk fløyel med lysfall
     var bwT = tex(512, 256, function (x, w, h) { var g = x.createRadialGradient(w / 2, h * 0.55, 10, w / 2, h * 0.55, w * 0.55); g.addColorStop(0, '#2a1830'); g.addColorStop(1, '#07050c'); x.fillStyle = g; x.fillRect(0, 0, w, h); for (var i = 0; i < 64; i++) { x.fillStyle = 'rgba(0,0,0,' + (0.15 + rnd() * 0.2).toFixed(2) + ')'; x.fillRect(i * 8, 0, 3, h); } });
     var back = new THREE.Mesh(new THREE.PlaneGeometry(60, 26), new THREE.MeshStandardMaterial({ map: bwT, roughness: 1 })); back.position.set(0, 12, -14); sc.add(back);
@@ -24920,7 +24920,12 @@ html[data-kul=bar] #phone::before{background-image:url(/elgfest/studio/m-bar.jpg
     var dotT = tex(32, 32, function (x) { var g = x.createRadialGradient(16, 16, 0, 16, 16, 16); g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = g; x.fillRect(0, 0, 32, 32); });
     var dust = new THREE.Points(dG, new THREE.PointsMaterial({ map: dotT, size: 0.05, transparent: true, opacity: 0.6, depthWrite: false, blending: THREE.AdditiveBlending, color: 0xfff0d0 })); sc.add(dust);
     var flare = new THREE.Sprite(new THREE.SpriteMaterial({ map: dotT, color: 0xffd27a, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false, fog: false })); sc.add(flare);
-    F = { set: [floor, back, dust].concat(beams), cv: cv, R: R, sc: sc, cam: cam, beams: beams, spots: spots, key: key, rim: rim, dust: dust, dP: dP, dotT: dotT, flare: flare, floor: floor, back: back, props: {}, fail: {}, warm: {}, W: W, H: H, lett: lett };
+    // filmatisk: uskarpe lyskuler (bokeh) langt bak og vignett festet til kameraet
+    var bkT = tex(64, 64, function (x) { var g = x.createRadialGradient(32, 32, 0, 32, 32, 31); g.addColorStop(0, 'rgba(255,255,255,.35)'); g.addColorStop(0.78, 'rgba(255,255,255,.55)'); g.addColorStop(0.9, 'rgba(255,255,255,.9)'); g.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = g; x.fillRect(0, 0, 64, 64); });
+    var bokeh = new THREE.Group(), bk = []; for (var b = 0; b < 26; b++) { var bs = new THREE.Sprite(new THREE.SpriteMaterial({ map: bkT, color: 0xffd890, transparent: true, opacity: 0.08 + rnd() * 0.11, depthWrite: false, blending: THREE.AdditiveBlending, fog: false, toneMapped: false })); var z = -7 - rnd() * 5, sz = 0.5 + rnd() * 1.3; bs.scale.set(sz, sz, 1); bs.position.set((rnd() - 0.5) * 26, 1 + rnd() * 8, z); bokeh.add(bs); bk.push({ s: bs, x: bs.position.x, y: bs.position.y, p: rnd() * 6.28, o: bs.material.opacity }); } sc.add(bokeh);
+    var vgT = tex(256, 256, function (x) { var g = x.createRadialGradient(128, 128, 60, 128, 128, 182); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(0.6, 'rgba(0,0,0,.18)'); g.addColorStop(1, 'rgba(0,0,0,.62)'); x.fillStyle = g; x.fillRect(0, 0, 256, 256); });
+    var vig = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: vgT, transparent: true, depthTest: false, depthWrite: false, fog: false, toneMapped: false })); vig.position.z = -0.5; vig.renderOrder = 999; cam.add(vig); sc.add(cam);
+    F = { set: [floor, back, dust, bokeh, vig].concat(beams), bokeh: bk, vig: vig, cv: cv, R: R, sc: sc, cam: cam, beams: beams, spots: spots, key: key, rim: rim, dust: dust, dP: dP, dotT: dotT, flare: flare, floor: floor, back: back, props: {}, fail: {}, warm: {}, W: W, H: H, lett: lett };
     return F;
   }
   // én 3D-scene bygges først når den trengs (eller i et ledig øyeblikk), ikke alle på én gang
@@ -25057,7 +25062,12 @@ html[data-kul=bar] #phone::before{background-image:url(/elgfest/studio/m-bar.jpg
     var P = PROPS[LIVE.id]; Object.keys(F.props).forEach(function (k) { F.props[k].visible = k === LIVE.id; }); if (F.cam.aspect !== 16 / 9) { F.cam.aspect = 16 / 9; F.cam.updateProjectionMatrix(); }
     F.flare.material.opacity = 0; F.flare.material.color.setHex(0xffd27a); F.key.position.set(3, 6, 8); F.floor.material.envMapIntensity = 0.6; F.R.toneMappingExposure = 1.1; F.sc.fog.color.setHex(0x07050c); F.R.setClearColor(0x07050c, 1); F.key.intensity = 1.2; F.rim.intensity = 1.4; F.spots.forEach(function (sp, i) { sp.intensity = i === 1 ? 38 : 30; });
     var al = !!P.alpha; F.set.forEach(function (o) { o.visible = !al; }); if (al) { F.R.setClearColor(0x000000, 0); F.sc.fog.density = 0.0001; } else { F.sc.fog.density = 0.045; }
-    P.pose(F, F.props[LIVE.id], t, LIVE); render();
+    P.pose(F, F.props[LIVE.id], t, LIVE);
+    if (!al) { // filmatisk finish: håndholdt mikrobevegelse, bokeh i filmens lysfarge, vignett tilpasset brennvidden
+      var hc = F.cam; hc.position.x += 0.012 * Math.sin(t * 1.7) + 0.006 * Math.sin(t * 3.1 + 2); hc.position.y += 0.009 * Math.sin(t * 2.3 + 1); hc.rotateZ(0.0035 * Math.sin(t * 1.1)); hc.updateMatrixWorld();
+      var bc = F.beams[1].material.color, bo = Math.min(1, F.beams[1].material.opacity / 0.15); F.bokeh.forEach(function (q, i) { q.s.material.color.copy(bc); q.s.position.x = q.x + 0.25 * Math.sin(t * 0.3 + q.p); q.s.position.y = q.y + 0.15 * Math.sin(t * 0.4 + q.p * 2); q.s.material.opacity = bo * q.o * (0.75 + 0.25 * Math.sin(t * 1.3 + q.p)); });
+      var vh = 2 * 0.5 * Math.tan(hc.fov * Math.PI / 360); F.vig.scale.set(vh * hc.aspect * 1.02, vh * 1.02, 1); }
+    render();
   }
   function start(w, id) {
     if (!ok() || window.__fm3NoLive) { return; }
@@ -25105,6 +25115,7 @@ html[data-kul=bar] #phone::before{background-image:url(/elgfest/studio/m-bar.jpg
     var ringT = tex(256, 256, function (x) { var gr = x.createRadialGradient(128, 128, 90, 128, 128, 128); gr.addColorStop(0, 'rgba(255,210,120,0)'); gr.addColorStop(0.7, 'rgba(255,220,140,.9)'); gr.addColorStop(1, 'rgba(255,200,100,0)'); x.fillStyle = gr; x.fillRect(0, 0, 320, 320); });
     var ring = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: ringT, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false })); ring.rotation.x = -Math.PI / 2; ring.position.y = 0.02; g.add(ring); g.userData.ring = ring;
     var glow = new THREE.PointLight(0xffc060, 0, 10, 1.6); glow.position.set(0, 1.8, 1.2); g.add(glow); g.userData.glow = glow;
+    F0 = F; g.userData.gs = sparks(g, 34, 0xffd27a, 0.09);
     return g;
   }, pose: function (F, g, t) {
     var u = g.userData, cp = u.coin, LAND = 0.72;
@@ -25121,7 +25132,7 @@ html[data-kul=bar] #phone::before{background-image:url(/elgfest/studio/m-bar.jpg
     var rd = u.rd, rain = u.rain, m4 = u.m4;
     for (var i = 0; i < rd.length; i++) { var q = rd[i], a = t - 0.3 - q.d * 0.6; if (a < 0) { u.v.set(0, -50, 0); } else { var yy = q.y0 - 0.5 * 9.8 * a * a; if (yy < 0.04) { yy = 0.04; } u.v.set(q.x, yy, q.z); }
       u.e.set(q.rx + q.sx * a, 0, q.rz + q.sz * a); u.q.setFromEuler(u.e); m4.compose(u.v, u.q, u.s); rain.setMatrixAt(i, m4); }
-    rain.instanceMatrix.needsUpdate = true;
+    rain.instanceMatrix.needsUpdate = true; poseSparks(u.gs, { x: 0, y: 0.6, z: 0 }, t - LAND, 0.9);
     // blink i kanten idet den lander
     F.flare.visible = true; var fk = t - LAND - 0.25; F.flare.material.opacity = fk > 0 && fk < 0.5 ? Math.sin(fk / 0.5 * Math.PI) : 0; F.flare.position.set(-0.75, 2.4, 0.3); F.flare.scale.set(2.2, 2.2, 1);
     // kamera: lav og vid → presser inn mot mynten, liten rystelse ved landing
@@ -25567,7 +25578,10 @@ html[data-kul=bar] #phone::before{background-image:url(/elgfest/studio/m-bar.jpg
     var pu = (t - 0.6) / (cut - 0.6); u.pulse.visible = pu > 0 && pu < 1; if (u.pulse.visible) { var p = u.path.getPoint(pu * 0.5); u.pulse.position.copy(p); u.pl.position.copy(p); u.pulse.material.opacity = 0.6 + 0.4 * Math.sin(t * 40); } u.pl.intensity = u.pulse.visible ? 6 : (t > cut && t < cut + 0.3 ? 30 * (1 - (t - cut) / 0.3) : 0);
     poseSparks(u.sp, { x: 0, y: 1.3, z: 1.2 }, t - cut, 0.7);
     var ring = t > 1.5 && t < 2.6, hs = u.B.userData.hs; hs.position.y = 0.98 + (ring ? 0.12 + 0.05 * Math.abs(Math.sin(t * 50)) : 0); hs.rotation.z = ring ? 0.12 * Math.sin(t * 80) : 0; u.B.rotation.z = ring ? 0.02 * Math.sin(t * 80) : 0;
-    var c = sm(0, 3.4, t), sh = shake(t, cut, 0.05, 0.3); F.cam.position.set(L(-1.6, 1.0, c) + sh, L(2.6, 2.2, c), L(9.5, 10.5, c)); F.cam.lookAt(L(-0.6, 0.6, c), 0.5, 0); F.cam.fov = 38; F.cam.updateProjectionMatrix();
+    // kamera: følger ledningen fra A mot bruddet, slår inn på gnistene, svinger så over til telefonen som ringer forgjeves
+    var sh = shake(t, cut, 0.07, 0.35), a1 = sm(0, 1.0, t), a2 = sm(0.95, 1.2, t), a3 = sm(1.45, 2.4, t), P0 = [L(-3.2, -0.6, a1), L(2.0, 1.6, a1), L(7.4, 5.6, a1)], T0 = [L(-2.4, -0.3, a1), L(0.7, 0.9, a1), 0];
+    var P1 = [L(P0[0], 0.3, a2), L(P0[1], 1.45, a2), L(P0[2], 4.1, a2)], T1 = [L(T0[0], 0, a2), L(T0[1], 1.1, a2), L(0, 1.0, a2)];
+    F.cam.position.set(L(P1[0], 1.6, a3) + sh, L(P1[1], 1.7, a3) + sh * 0.5, L(P1[2], 6.0, a3)); F.cam.lookAt(L(T1[0], 3.3, a3), L(T1[1], 0.85, a3), L(T1[2], 0, a3)); F.cam.fov = L(36, 33, a2); F.cam.updateProjectionMatrix();
   } };
   MAP.ln = 'lnfilm';
 
