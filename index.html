@@ -25276,10 +25276,17 @@ html[data-kul=bar] #phone::before{background-image:url(/elgfest/studio/m-bar.jpg
   PROPS.rk = { dur: 2.9, info: function (w) { return { all: w.classList.contains('all') }; }, build: function (F) {
     var g = new THREE.Group(), rnd = rndF(17);
     // tumbleweed: kvister i en ball
-    var tw = new THREE.Group(), twM = new THREE.MeshStandardMaterial({ color: 0x9a7a4a, roughness: 0.9 }), tg = new THREE.CylinderGeometry(0.025, 0.025, 1, 4);
-    for (var i = 0; i < 70; i++) { var m = new THREE.Mesh(tg, twM), th = rnd() * 6.283, ph = Math.acos(2 * rnd() - 1), r = 0.55 + rnd() * 0.15; m.position.set(Math.sin(ph) * Math.cos(th) * r * 0.5, Math.cos(ph) * r * 0.5, Math.sin(ph) * Math.sin(th) * r * 0.5); m.scale.y = 0.6 + rnd() * 0.8; m.rotation.set(rnd() * 6, rnd() * 6, rnd() * 6); tw.add(m); }
+    // tumbleweed: sammenfiltrede, buede kvister (store sirkelbuer rundt kula + korte grener), mørk kjerne
+    var tw = new THREE.Group(), twM = new THREE.MeshStandardMaterial({ color: 0xb08a58, roughness: 0.85 }), twD = new THREE.MeshStandardMaterial({ color: 0x6e5232, roughness: 0.9 }), V = THREE.Vector3;
+    for (var i = 0; i < 46; i++) { var ax = new V(rnd() - 0.5, rnd() - 0.5, rnd() - 0.5).normalize(), b1 = new V(1, 0, 0).cross(ax); if (b1.lengthSq() < 0.01) { b1 = new V(0, 1, 0).cross(ax); } b1.normalize(); var b2 = ax.clone().cross(b1), R = 0.42 + rnd() * 0.16, a0 = rnd() * 6.283, sp = 2.2 + rnd() * 2.4, pts = [];
+      for (var q = 0; q <= 9; q++) { var a = a0 + sp * q / 9, w = 1 + 0.12 * Math.sin(q * 1.9 + i); pts.push(b1.clone().multiplyScalar(Math.cos(a) * R * w).add(b2.clone().multiplyScalar(Math.sin(a) * R * w)).add(ax.clone().multiplyScalar((rnd() - 0.5) * 0.08))); }
+      tw.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 18, 0.012 + rnd() * 0.012, 4, false), i % 4 ? twM : twD)); }
+    for (var i2 = 0; i2 < 40; i2++) { var d0 = new V(rnd() - 0.5, rnd() - 0.5, rnd() - 0.5).normalize(), p0 = d0.clone().multiplyScalar(0.2 + rnd() * 0.25), p1 = d0.clone().multiplyScalar(0.5 + rnd() * 0.12).add(new V(rnd() - 0.5, rnd() - 0.5, rnd() - 0.5).multiplyScalar(0.25));
+      tw.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.LineCurve3(p0, p1), 1, 0.01, 3, false), twD)); }
     g.add(tw); g.userData.tw = tw;
-    var sand = new THREE.Mesh(new THREE.CircleGeometry(14, 48), new THREE.MeshStandardMaterial({ color: 0x4a3620, roughness: 1, transparent: true, opacity: 0.45 })); sand.rotation.x = -Math.PI / 2; sand.position.y = 0.01; g.add(sand); g.userData.sand = sand;
+    var shd = new THREE.Mesh(new THREE.CircleGeometry(0.6, 24), new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.45, depthWrite: false })); shd.rotation.x = -Math.PI / 2; shd.position.y = 0.02; g.add(shd); g.userData.shd = shd;
+    var sandT = tex(256, 256, function (x, w, h) { var gr = x.createRadialGradient(128, 128, 0, 128, 128, 128); gr.addColorStop(0, 'rgba(120,88,52,.75)'); gr.addColorStop(0.55, 'rgba(96,70,40,.4)'); gr.addColorStop(1, 'rgba(80,60,36,0)'); x.fillStyle = gr; x.fillRect(0, 0, w, h); for (var i = 0; i < 900; i++) { var dx = Math.random() * w, dy = Math.random() * h, rr = Math.hypot(dx - 128, dy - 128) / 128; if (rr < 0.95) { x.fillStyle = 'rgba(40,28,16,' + (0.12 * (1 - rr)).toFixed(3) + ')'; x.fillRect(dx, dy, 2, 2); } } });
+    var sand = new THREE.Mesh(new THREE.CircleGeometry(9, 48), new THREE.MeshStandardMaterial({ map: sandT, roughness: 1, transparent: true, depthWrite: false })); sand.rotation.x = -Math.PI / 2; sand.position.y = 0.01; g.add(sand); g.userData.sand = sand;
     var dust = []; var dM = new THREE.SpriteMaterial({ map: F.dotT, color: 0xc9a46a, transparent: true, depthWrite: false }); for (var d = 0; d < 12; d++) { var s = new THREE.Sprite(dM.clone()); g.add(s); dust.push(s); } g.userData.dust = dust;
     // fyrverkeri: Points med fargede skall
     var NB = 7, NP = 90, pos = new Float32Array(NB * NP * 3), col = new Float32Array(NB * NP * 3), dirs = [], cs = [0x7cffb0, 0xffd166, 0x7cc8ff, 0xff8fa3, 0xc9a7ff], c = new THREE.Color();
@@ -25292,11 +25299,11 @@ html[data-kul=bar] #phone::before{background-image:url(/elgfest/studio/m-bar.jpg
     return g;
   }, pose: function (F, g, t, live) {
     var u = g.userData, all = live && live.info && live.info.all;
-    u.tw.visible = !all; u.sand.visible = !all; u.dust.forEach(function (d) { d.visible = !all; }); u.fw.pts.visible = all; u.trails.forEach(function (s) { s.visible = all; });
+    u.tw.visible = !all; u.sand.visible = !all; u.shd.visible = false; u.dust.forEach(function (d) { d.visible = !all; }); u.fw.pts.visible = all; u.trails.forEach(function (s) { s.visible = all; });
     if (!all) {
       common(t, 0xffb070, 0.2); F.beams.forEach(function (b, i) { b.material.opacity *= i === 1 ? 1 : 0.2; });
       var k = (t - 0.1) / 2.6, x = L(-9, 9, k), bounce = Math.abs(Math.sin(t * 4.5)) * 0.6 * Math.exp(-0.1 * t);
-      u.tw.position.set(x, 0.55 + bounce, 0.5); u.tw.rotation.z = -x / 0.6; u.tw.rotation.x = t * 0.7;
+      u.tw.position.set(x, 0.55 + bounce, 0.5); u.tw.rotation.z = -x / 0.6; u.tw.rotation.x = t * 0.7; u.shd.visible = true; u.shd.position.set(x, 0.02, 0.5); var ss = 1 - bounce * 0.5; u.shd.scale.set(ss, ss, 1); u.shd.material.opacity = 0.45 * ss;
       u.dust.forEach(function (d, i) { var a = t - i * 0.2; var dx = L(-9, 9, (i * 0.2 - 0.1) / 2.6); d.visible = a > 0 && a < 1.2; if (!d.visible) { return; } d.position.set(dx, 0.2 + a * 0.4, 0.5); var s = 0.4 + a * 1.2; d.scale.set(s, s, 1); d.material.opacity = 0.5 * (1 - a / 1.2); });
       F.cam.position.set(L(-1.5, 1.5, t / 2.9), 1.0, 8.5); F.cam.lookAt(u.tw.position.x * 0.35, 1.2, 0); F.cam.fov = 40;
       F.sc.fog.color.setHex(0x120a08); F.R.setClearColor(0x120a08, 1);
