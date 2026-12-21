@@ -26223,6 +26223,41 @@ html[data-kul=bar] #phone::before{background-image:url(/elgfest/studio/m-bar.jpg
   } };
   MAP.bu = 'bubw';
 
+  // ===== TROMMEVIRVEL (kinoDrum): skarptromme med stikker og cymbal i 3D, ekte lyskastere sveiper over skjermen =====
+  PROPS.dr = { dur: 3.2, alpha: true, info: function (w) { var ms = parseFloat(w.style.getPropertyValue('--ms')) || 1.3, acc = (w.style.getPropertyValue('--acc') || '#FFD166').trim(); return { w: w, ms: ms, acc: acc }; }, build: function (F) {
+    var g = new THREE.Group(), dr = new THREE.Group(); g.add(dr);
+    var chrome = new THREE.MeshStandardMaterial({ color: 0xe8ecf2, metalness: 1, roughness: 0.15 }), shellM = new THREE.MeshPhysicalMaterial({ color: 0xc81e2e, metalness: 0.3, roughness: 0.25, clearcoat: 1, clearcoatRoughness: 0.05 }), head = new THREE.MeshStandardMaterial({ color: 0xcfc6b4, roughness: 0.7 });
+    var shell = new THREE.Mesh(new THREE.CylinderGeometry(1, 1, 0.8, 48, 1, true), shellM); dr.add(shell); var top = new THREE.Mesh(new THREE.CircleGeometry(1, 48), head); top.rotation.x = -Math.PI / 2; top.position.y = 0.41; dr.add(top);
+    [-0.42, 0.42].forEach(function (y) { var h = new THREE.Mesh(new THREE.TorusGeometry(1.02, 0.045, 10, 48), chrome); h.rotation.x = Math.PI / 2; h.position.y = y; dr.add(h); });
+    for (var i = 0; i < 8; i++) { var a = i / 8 * Math.PI * 2, rd = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 0.86, 8), chrome); rd.position.set(Math.cos(a) * 1.06, 0, Math.sin(a) * 1.06); dr.add(rd); var lg = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.16, 0.06), chrome); lg.position.set(Math.cos(a) * 1.07, 0, Math.sin(a) * 1.07); lg.rotation.y = -a; dr.add(lg); }
+    var wood = new THREE.MeshPhysicalMaterial({ color: 0xe2b77a, roughness: 0.4, clearcoat: 0.5 });
+    function stick() { var p = new THREE.Group(), s = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.055, 1.9, 12), wood); s.rotation.z = Math.PI / 2; s.position.x = -0.95; p.add(s); var tp = new THREE.Mesh(new THREE.SphereGeometry(0.06, 12, 8), wood); tp.scale.set(1.5, 1, 1); tp.position.x = -1.9; p.add(tp); dr.add(p); return p; }
+    var sL = stick(), sR = stick(); sL.position.set(0.9, 1.0, 0.35); sR.position.set(0.9, 1.0, -0.35);
+    // cymbal
+    var cy = new THREE.Group(); cy.position.set(-1.5, 1.3, -0.6); var cym = new THREE.Mesh(new THREE.ConeGeometry(0.75, 0.12, 48, 1, true), new THREE.MeshStandardMaterial({ color: 0xd9a948, metalness: 1, roughness: 0.22, side: THREE.DoubleSide })); cy.add(cym); var bell = new THREE.Mesh(new THREE.SphereGeometry(0.16, 16, 8, 0, Math.PI * 2, 0, Math.PI / 2), cym.material); bell.position.y = 0.05; cy.add(bell); dr.add(cy);
+    var stand = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 3, 8), chrome); stand.position.set(-1.5, -0.2, -0.6); dr.add(stand);
+    dr.position.set(4.3, -2.6, 0); dr.rotation.set(0.5, -0.5, 0); dr.scale.setScalar(0.85);
+    // lyskastere
+    var cT = F.beams[0].material.map, beams = []; [-1, 1].forEach(function (s) { var b = new THREE.Mesh(new THREE.CylinderGeometry(0.25, 2.2, 13, 32, 1, true), new THREE.MeshBasicMaterial({ map: cT, color: 0xfff0c8, transparent: true, opacity: 0.25, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, fog: false })); b.geometry.translate(0, -6.5, 0); b.geometry.rotateZ(Math.PI); var p = new THREE.Group(); p.position.set(s * 1.5, -4.6, -2); p.add(b); g.add(p); beams.push(p); });
+    var pl = new THREE.PointLight(0xfff0c8, 0, 8, 1.4); pl.position.set(3.2, -1, 2.5); g.add(pl);
+    g.userData = { dr: dr, sL: sL, sR: sR, cy: cy, beams: beams, pl: pl, sp: sparks(g, 18, 0xffe2a0, 0.1) };
+    return g;
+  }, pose: function (F, g, t, live) {
+    var u = g.userData, inf = live && live.info || { ms: 1.3, acc: '#FFD166' }, ms = inf.ms, hit = Math.max(0.2, ms - 0.14), w = inf.w, out = w ? w.classList.contains('out') : t > ms + 0.08, ac = new THREE.Color(inf.acc);
+    var vis = Math.min(1, t * 5) * (out ? Math.max(0, 1 - (t - ms - 0.08) / 0.4) : 1);
+    // stikkene: tempoet øker mot treffet
+    var ph = t < hit ? (t * 9 + t * t * 14) * Math.PI : 0, up = t >= hit ? Math.max(0, 1 - (t - hit) * 3) : 0;
+    u.sL.rotation.z = t < hit ? Math.max(0, Math.sin(ph)) * 0.45 : 0.9 * up; u.sR.rotation.z = t < hit ? Math.max(0, Math.sin(ph + Math.PI)) * 0.45 : 0.9 * up;
+    var cw = t > hit ? Math.exp(-(t - hit) * 3) * Math.sin((t - hit) * 30) * 0.25 : 0; u.cy.rotation.set(cw, 0, cw * 0.6);
+    u.dr.position.set(4.55, L(-6, -2.2, sm(0, 0.3, t)), 0); u.dr.visible = vis > 0.02; u.dr.scale.setScalar(0.62 * (0.4 + 0.6 * vis));
+    u.beams.forEach(function (p, i) { var s = i ? 1 : -1; p.rotation.z = s * (0.35 + Math.sin(t * (i ? 6.2 : 5.1) + i) * 0.35); p.children[0].material.opacity = 0.22 * vis * (t > hit ? 0.3 : 1); p.children[0].material.color.copy(ac).lerp(new THREE.Color(0xffffff), 0.6); });
+    poseSparks(u.sp, { x: 3.6, y: -1.2, z: 0.5 }, t - hit, 0.6); u.pl.intensity = t > hit ? 10 * Math.exp(-(t - hit) * 4) : 1.5 * vis;
+    F.flare.visible = true; F.flare.position.set(3.6, -1.2, 0.8); F.flare.scale.set(2.4, 2.4, 1); F.flare.material.color.copy(ac); var rq = t - hit; F.flare.material.opacity = rq > 0 && rq < 0.4 ? Math.sin(rq / 0.4 * Math.PI) * 0.8 : 0;
+    F.key.intensity = 1.0; F.key.position.set(-3, 5, 9); F.rim.intensity = 0.6;
+    F.cam.position.set(0, 0, 10); F.cam.lookAt(0, 0, 0); F.cam.fov = 36; F.cam.updateProjectionMatrix();
+  } };
+  MAP.dr = 'kqdrum';
+
   // koble på: se etter at wrapperne får .go
   function hook() {
     var st = document.getElementById('stage'); if (!st) { return; }
@@ -26316,6 +26351,7 @@ html[data-kul=bar] #phone::before{background-image:url(/elgfest/studio/m-bar.jpg
 .eggw.f3 .egbox,.eggw.f3 .egrays,.eggw.f3 .egsnow,.eggw.f3 .egfl{visibility:hidden}
 .eggw.f3 .twring,.eggw.f3 .twfx{display:none}
 .bubw.f3 .obub{visibility:hidden}
+.kqd.f3 .kqsearch{visibility:hidden}
 
 </style>
 <script id="filmJs">
