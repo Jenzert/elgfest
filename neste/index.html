@@ -13309,7 +13309,7 @@ await wait(3000); mood('chill'); $('aStamp').classList.remove('go', 'none'); s.c
 async function aukAppraise(lots) {
 phase('appr'); if (kinoOk()) { await kinoAppraise(lots); } else { await wipe('Takseringen'); } info('');
 var s = $('s-auk'); s.className = 'scr on-appr'; show('s-auk'); aukWho();
-var g = $('aGrid'); g.textContent = ''; var cards = []; g.appendChild(h('h2', 'agh', 'Elgen takserer'));
+var g = $('aGrid'); g.textContent = ''; var cards = []; var agh = h('h2', 'agh'); agh.appendChild(h('span', null, 'Elgen takserer')); g.appendChild(agh);
 var vals = lots.map(function () { return pick(AUK_VAL); });
 lots.forEach(function (it, i) {
 var o = P(it.own), c = h('div', 'ac'); c.style.animationDelay = (i * 0.07) + 's';
@@ -24441,6 +24441,16 @@ html.lett :is(#phone,#sideFrame) .ph .center:has(> .dvtvh) > .pava::after{animat
 #s-staf .sfhead small{color:#cfc6ee}
 #s-staf .sfhead b{max-width:none;white-space:nowrap}
 #s-staf .sfhead:empty{display:none}
+/* løft 31: Auksjon «Elgen takserer» – overskriften sto grønn rett på maleriene i galleriet, og «betalte»-lappene under bildene var små og uleselige over kulissen */
+#s-auk .agh{animation:none;margin:0 0 10px}
+#s-auk .agh > span{position:relative;display:inline-block;padding:4px 28px 9px;border-radius:16px;isolation:isolate;text-shadow:0 2px 0 rgba(0,0,0,.35);
+  background:linear-gradient(180deg,rgba(30,22,56,.82),rgba(12,8,26,.9));-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 0 0 1px rgba(255,255,255,.07),0 12px 28px rgba(0,0,0,.45);animation:drop .5s cubic-bezier(.3,1.5,.5,1)}
+#s-auk .agh > span::after{content:"";position:absolute;left:16px;right:16px;top:0;height:2px;border-radius:2px;pointer-events:none;background:linear-gradient(90deg,transparent,var(--acc),transparent);opacity:.8}
+#s-auk .agrid .acc{position:relative;left:50%;transform:translateX(-50%);width:max-content;max-width:172px;box-sizing:border-box;gap:5px;margin-top:10px;padding:2px 9px 2px 3px;border-radius:999px;font-size:12.5px;color:#efeaff;white-space:nowrap;
+  background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.02)),rgba(20,14,40,.86);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 0 0 1px rgba(255,255,255,.06),0 4px 12px rgba(0,0,0,.45)}
+#s-auk .agrid .acc > span{overflow:hidden;text-overflow:ellipsis}
+#s-auk .agrid .acc .ava{width:22px!important;height:22px!important}
 
 </style>
 <script id="studioJs">/* STUDIO: legger studio-lagene inn i #stage .bg og slår dem på utenfor lobbyen */
