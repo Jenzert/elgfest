@@ -25221,13 +25221,17 @@ html[data-kul=bar] #phone::before{background-image:url(/elgfest/studio/m-bar.jpg
   PROPS.bm = { dur: 2.7, build: function (F) {
     var g = new THREE.Group();
     var caseM = new THREE.MeshStandardMaterial({ color: 0xffc21a, roughness: 0.35, metalness: 0.1 }), blk = new THREE.MeshStandardMaterial({ color: 0x18181c, roughness: 0.5 }), chrome = new THREE.MeshStandardMaterial({ color: 0xdfe6f0, metalness: 1, roughness: 0.2 });
-    var cs = new THREE.Group(); var box = new THREE.Mesh(new THREE.BoxGeometry(1.1, 1.1, 0.5), caseM); cs.add(box);
+    var cs = new THREE.Group(); caseM.roughness = 0.28; var bg0 = new THREE.ExtrudeGeometry(rrShape(1.1, 1.1, 0.34), { depth: 0.42, bevelEnabled: true, bevelThickness: 0.05, bevelSize: 0.05, bevelSegments: 4, curveSegments: 12 }); bg0.translate(0, 0, -0.21); var box = new THREE.Mesh(bg0, caseM); cs.add(box);
+    var rub = new THREE.MeshStandardMaterial({ color: 0x232328, roughness: 0.85 }); var grip = new THREE.Mesh(new THREE.ExtrudeGeometry(rrShape(1.18, 1.18, 0.37), { depth: 0.16, bevelEnabled: true, bevelThickness: 0.03, bevelSize: 0.03, bevelSegments: 3, curveSegments: 12 }), rub); grip.geometry.translate(0, 0, -0.08); cs.add(grip);
+    var clip = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.8, 0.05), chrome); clip.position.set(0, 0.05, -0.3); cs.add(clip);
+    var mouth = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.1, 0.5), blk); mouth.position.set(0.58, -0.5, 0); cs.add(mouth);
+    var lbl0 = new THREE.Mesh(new THREE.CircleGeometry(0.22, 32), new THREE.MeshStandardMaterial({ map: tex(128, 128, function (x, w, h) { x.fillStyle = '#d0181f'; x.beginPath(); x.arc(64, 64, 62, 0, 7); x.fill(); x.fillStyle = '#fff'; x.font = '900 34px ' + FONT; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('5 m', 64, 66); }), roughness: 0.4 })); lbl0.position.z = 0.335; cs.add(lbl0);
     var dial = new THREE.Mesh(new THREE.CylinderGeometry(0.36, 0.36, 0.06, 40), blk); dial.rotation.x = Math.PI / 2; dial.position.z = 0.27; cs.add(dial);
     var ring = new THREE.Mesh(new THREE.TorusGeometry(0.36, 0.04, 10, 40), chrome); ring.position.z = 0.3; cs.add(ring);
-    var lock = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.32, 0.12), blk); lock.position.set(0, 0.5, 0.2); cs.add(lock);
+    var lock = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.12, 0.3), new THREE.MeshStandardMaterial({ color: 0xd0181f, roughness: 0.4 })); lock.position.set(0.1, 0.62, 0); cs.add(lock);
     cs.position.set(-5.2, 0.55, 0); g.add(cs); g.userData.cs = cs;
     var tT = tex(2048, 64, function (x, w, h) { x.fillStyle = '#ffd21f'; x.fillRect(0, 0, w, h); x.fillStyle = '#1b1b1b'; for (var i = 0; i <= 200; i++) { var X = i * (w / 200), L2 = i % 10 === 0 ? 30 : i % 5 === 0 ? 20 : 11; x.fillRect(X, 0, 2, L2); } x.font = '800 22px ' + FONT; x.textAlign = 'center'; for (var n = 1; n <= 20; n++) { x.fillStyle = n % 5 ? '#1b1b1b' : '#d0181f'; x.fillText(String(n * 10), n * (w / 20), 56); } });
-    var tape = new THREE.Mesh(new THREE.PlaneGeometry(1, 0.5), new THREE.MeshStandardMaterial({ map: tT, roughness: 0.4, metalness: 0.2, side: THREE.DoubleSide })); tape.geometry.translate(0.5, 0, 0); tape.rotation.x = -Math.PI / 2 + 0.05; tape.position.set(-4.7, 0.06, 0.05); g.add(tape); g.userData.tape = tape; g.userData.tT = tT;
+    var tpG = new THREE.PlaneGeometry(1, 0.5, 1, 6), tpA = tpG.attributes.position; for (var ti = 0; ti < tpA.count; ti++) { var yy = tpA.getY(ti); tpA.setZ(ti, -0.18 * yy * yy); } tpG.computeVertexNormals(); var tape = new THREE.Mesh(tpG, new THREE.MeshStandardMaterial({ map: tT, roughness: 0.4, metalness: 0.2, side: THREE.DoubleSide })); tape.geometry.translate(0.5, 0, 0); tape.rotation.x = -Math.PI / 2 + 0.05; tape.position.set(-4.7, 0.06, 0.05); g.add(tape); g.userData.tape = tape; g.userData.tT = tT;
     var hook = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.22, 0.36), chrome); g.add(hook); g.userData.hook = hook;
     // flagget
     var fl = new THREE.Group(); var pole = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 2.4, 10), chrome); pole.position.y = 1.2; fl.add(pole);
