@@ -24899,7 +24899,7 @@ html[data-kul=bar] #phone::before{background-image:url(/elgfest/studio/m-bar.jpg
       var sp = new THREE.SpotLight(0xffe2b0, s ? 30 : 38, 40, 0.32, 0.6, 1.5); sp.position.set(s * 6, 14, -3); sc.add(sp); sc.add(sp.target); spots.push(sp);
     });
     var key = new THREE.DirectionalLight(0xfff0dd, 1.2); key.position.set(3, 6, 8); sc.add(key);
-    var rim = new THREE.DirectionalLight(0x9db0ff, 1.4); rim.position.set(-5, 4, -6); sc.add(rim);
+    var rim = new THREE.DirectionalLight(0x9db0ff, 1.4); rim.position.set(-5, 10, -6); sc.add(rim);
     // støv i lyset
     var dN = 420, dG = new THREE.BufferGeometry(), dP = new Float32Array(dN * 3); for (var d = 0; d < dN; d++) { dP[d * 3] = (rnd() - 0.5) * 20; dP[d * 3 + 1] = rnd() * 10; dP[d * 3 + 2] = (rnd() - 0.5) * 10 - 1; }
     dG.setAttribute('position', new THREE.BufferAttribute(dP, 3));
@@ -25690,25 +25690,46 @@ html[data-kul=bar] #phone::before{background-image:url(/elgfest/studio/m-bar.jpg
   } };
   MAP.ml = 'mlfilm';
 
-  // ===== KONGLA-FELLE!: rustent stål-saks som smeller igjen =====
+  // ===== KONGLA-FELLE!: tung rusten saksefelle med kongle som åte – kjevene smeller igjen, kongla spretter av gårde =====
   PROPS.fe = { dur: 2.8, build: function (F) {
-    F0 = F; var g = new THREE.Group(), st = new THREE.MeshStandardMaterial({ color: 0x8a8e96, metalness: 1, roughness: 0.38 }), rust = new THREE.MeshStandardMaterial({ color: 0x6a4a36, metalness: 0.6, roughness: 0.7 });
-    var base = new THREE.Mesh(new THREE.BoxGeometry(3.4, 0.1, 0.5), rust); base.position.y = 0.05; g.add(base);
-    var pan = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.42, 0.06, 32), st); pan.position.y = 0.13; g.add(pan);
-    [-1, 1].forEach(function (s) { var sp = new THREE.Mesh(new THREE.TorusGeometry(0.22, 0.05, 8, 24), st); sp.position.set(s * 1.85, 0.2, 0); sp.rotation.y = Math.PI / 2; g.add(sp); var lv = new THREE.Mesh(new THREE.BoxGeometry(1.2, 0.06, 0.18), rust); lv.position.set(s * 2.4, 0.08, 0); g.add(lv); });
-    var jaws = []; [-1, 1].forEach(function (s) { var j = new THREE.Group(), arc = new THREE.Mesh(new THREE.TorusGeometry(1.5, 0.07, 10, 48, Math.PI), st); j.add(arc);
-      for (var i = 1; i < 12; i++) { var a = i / 12 * Math.PI, c = new THREE.Mesh(new THREE.ConeGeometry(0.07, 0.24, 6), st); c.position.set(Math.cos(a) * 1.42, Math.sin(a) * 1.42, s * 0.03); c.rotation.z = a + Math.PI / 2; j.add(c); }
-      j.position.set(0, 0.1, 0); var pv = new THREE.Group(); pv.add(j); g.add(pv); jaws.push(pv); }); g.userData.jaws = jaws;
-    var ch = []; for (var i = 0; i < 6; i++) { var l = new THREE.Mesh(new THREE.TorusGeometry(0.1, 0.03, 6, 14), rust); l.position.set(1.8 + i * 0.17, 0.05, 0.4 + i * 0.12); l.rotation.set(Math.PI / 2, i % 2 ? Math.PI / 2 : 0, 0); g.add(l); }
-    var pl = new THREE.PointLight(0xff4030, 0, 8, 1.5); pl.position.set(0, 1.5, 1.5); g.add(pl); g.userData.pl = pl;
-    g.userData.sp = sparks(g, 20, 0xffd0a0, 0.11);
+    F0 = F; var g = new THREE.Group();
+    var rT = tex(256, 256, function (x, w, h) { x.fillStyle = '#5b3a26'; x.fillRect(0, 0, w, h); for (var i = 0; i < 2600; i++) { var r = Math.random(); x.fillStyle = r < 0.35 ? 'rgba(150,72,30,.35)' : r < 0.6 ? 'rgba(40,26,20,.35)' : r < 0.8 ? 'rgba(120,118,116,.3)' : 'rgba(196,110,48,.28)'; var s = 2 + Math.random() * 9; x.beginPath(); x.arc(Math.random() * w, Math.random() * h, s, 0, 7); x.fill(); } });
+    rT.wrapS = rT.wrapT = THREE.RepeatWrapping;
+    var rust = new THREE.MeshStandardMaterial({ map: rT, color: 0xb0a49a, metalness: 0.5, roughness: 0.78, envMapIntensity: 0.6 }), steel = new THREE.MeshStandardMaterial({ map: rT, color: 0xd8d4d0, metalness: 0.9, roughness: 0.42, envMapIntensity: 1.3 }), edge = new THREE.MeshStandardMaterial({ color: 0xcfd3d8, metalness: 1, roughness: 0.22, envMapIntensity: 1.8 });
+    // bunnplate, tallerken (pedal) og leddbolter
+    var base = new THREE.Mesh(new THREE.BoxGeometry(3.3, 0.14, 0.62), rust); base.position.y = 0.07; g.add(base);
+    var pan = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.52, 0.08, 40), steel); pan.position.y = 0.18; g.add(pan);
+    var panR = new THREE.Mesh(new THREE.TorusGeometry(0.5, 0.03, 8, 40), edge); panR.rotation.x = Math.PI / 2; panR.position.y = 0.22; g.add(panR);
+    [-1, 1].forEach(function (s) { var b = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.09, 0.8, 16), edge); b.rotation.x = Math.PI / 2; b.position.set(s * 1.48, 0.16, 0); g.add(b); });
+    // kjevene: halvsirkel med tenner langs innsiden, ekstrudert stål
+    function jawGeo() { var Ro = 1.5, Ri = 1.34, Rt = 1.08, n = 13, sh = new THREE.Shape(); sh.moveTo(Ro, 0); sh.absarc(0, 0, Ro, 0, Math.PI, false); sh.lineTo(-Ri, 0);
+      for (var i = n - 1; i >= 0; i--) { var a0 = (i + 1) / n * Math.PI, a1 = (i + 0.5) / n * Math.PI, a2 = i / n * Math.PI; sh.lineTo(Math.cos(a0) * Ri, Math.sin(a0) * Ri); sh.lineTo(Math.cos(a1) * Rt, Math.sin(a1) * Rt); sh.lineTo(Math.cos(a2) * Ri, Math.sin(a2) * Ri); }
+      sh.lineTo(Ro, 0); var geo = new THREE.ExtrudeGeometry(sh, { depth: 0.07, bevelEnabled: true, bevelThickness: 0.025, bevelSize: 0.02, bevelSegments: 2, curveSegments: 40 }); geo.translate(0, 0, -0.035); return geo; }
+    var jg = jawGeo(), jaws = []; [-1, 1].forEach(function (s) { var pv = new THREE.Group(); pv.position.set(0, 0.16, s * 0.05); var j = new THREE.Mesh(jg, steel); pv.add(j); g.add(pv); jaws.push(pv); }); g.userData.jaws = jaws;
+    // bladfjærer på begge sider
+    [-1, 1].forEach(function (s) { var cv = new THREE.CatmullRomCurve3([new THREE.Vector3(s * 1.5, 0.22, 0), new THREE.Vector3(s * 2.1, 0.42, 0), new THREE.Vector3(s * 2.75, 0.3, 0), new THREE.Vector3(s * 2.95, 0.12, 0), new THREE.Vector3(s * 2.6, 0.06, 0), new THREE.Vector3(s * 1.9, 0.09, 0)]);
+      var tb = new THREE.Mesh(new THREE.TubeGeometry(cv, 40, 0.07, 10, false), rust); tb.scale.z = 1.8; g.add(tb);
+      var lp = new THREE.Mesh(new THREE.TorusGeometry(0.2, 0.045, 8, 24), edge); lp.rotation.y = Math.PI / 2; lp.position.set(s * 1.62, 0.26, 0); g.add(lp); });
+    // kjetting og jordspyd
+    var chG = new THREE.TorusGeometry(0.085, 0.026, 8, 18); for (var i = 0; i < 10; i++) { var l = new THREE.Mesh(chG, steel); l.scale.x = 1.6; l.position.set(-1.55 - i * 0.2, 0.04 + (i % 2 ? 0 : 0.03), -0.35 - i * 0.13); l.rotation.set(i % 2 ? Math.PI / 2 : 0, 0.55, 0); g.add(l); }
+    var stake = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.015, 0.7, 10), rust); stake.position.set(-3.6, 0.2, -1.7); stake.rotation.z = 0.2; g.add(stake);
+    // kongla som åte
+    var cone = new THREE.Group(), brown = new THREE.MeshStandardMaterial({ color: 0x7a4a24, roughness: 0.75 }), tip = new THREE.MeshStandardMaterial({ color: 0xb07a46, roughness: 0.7 });
+    var core = new THREE.Mesh(new THREE.SphereGeometry(0.22, 20, 14), brown); core.scale.set(1, 1.55, 1); cone.add(core);
+    var scG = new THREE.SphereGeometry(0.11, 10, 6, 0, Math.PI * 2, 0, Math.PI / 2); for (var k = 0; k < 64; k++) { var h = k / 63, an = k * 2.399, r = 0.24 * Math.sin(Math.PI * (0.08 + h * 0.86)), sc = new THREE.Mesh(scG, k % 3 ? brown : tip); sc.scale.set(1.1, 0.45, 0.8); sc.position.set(Math.cos(an) * r, -0.32 + h * 0.66, Math.sin(an) * r); sc.lookAt(Math.cos(an) * r * 3, -0.32 + h * 0.66 - 0.25, Math.sin(an) * r * 3); sc.rotateX(-Math.PI / 2); cone.add(sc); }
+    cone.position.set(0, 0.55, 0); cone.rotation.z = 0.15; g.add(cone); g.userData.cone = cone;
+    var pl = new THREE.PointLight(0xff5a30, 0, 12, 1.5); pl.position.set(0, 5.5, -2.6); g.add(pl); g.userData.pl = pl;
+    g.userData.sp = sparks(g, 26, 0xffd0a0, 0.1); g.userData.dust = sparks(g, 18, 0x8a7a6a, 0.22);
     return g;
   }, pose: function (F, g, t) {
-    var u = g.userData, snap = 0.62, k = Math.min(1, Math.max(0, (t - 0.42) / (snap - 0.42))), e = k * k * k, bo = t > snap ? Math.exp(-(t - snap) * 9) * Math.sin((t - snap) * 40) * 0.08 : 0;
-    common(t, t > snap && t < snap + 0.5 ? 0xff7060 : 0xffe0b0, 0.4);
-    u.jaws.forEach(function (j, i) { var s = i ? 1 : -1; j.rotation.x = s * (L(1.5, 0.06, e) + bo); });
-    u.pl.intensity = t > snap ? 26 * Math.exp(-(t - snap) * 4) : 0; poseSparks(u.sp, { x: 0, y: 1.5, z: 0 }, t - snap, 0.6);
-    var c = sm(0, 2.8, t), sh = shake(t, snap, 0.08, 0.35); F.cam.position.set(L(-1.4, 1.0, c) + sh, L(3.6, 3.2, c) + sh * 0.5, L(8.5, 9.5, c)); F.cam.lookAt(0, L(1.0, 1.2, c), 0); F.cam.fov = 38; F.cam.updateProjectionMatrix();
+    var u = g.userData, snap = 0.62, k = Math.min(1, Math.max(0, (t - 0.42) / (snap - 0.42))), e = k * k * k, bo = t > snap ? Math.exp(-(t - snap) * 9) * Math.sin((t - snap) * 40) * 0.07 : 0;
+    common(t, t > snap && t < snap + 0.5 ? 0xff7060 : 0xffd8a8, 0.35); F.rim.intensity = 0.5; F.key.intensity = 1.45; F.key.position.set(-3, 6, 6);
+    u.jaws.forEach(function (j, i) { var s = i ? 1 : -1; j.rotation.x = s * (L(1.52, 0.05, e) + bo); });
+    // kongla skjelver, spretter så opp og bort i en bue
+    var d = t - snap, c = u.cone; if (d < 0) { c.position.set(Math.sin(t * 60) * 0.01 * sm(0.2, 0.6, t), 0.55, 0); c.rotation.set(0, t * 0.6, 0.15); }
+    else { var fl = Math.min(d, 1.25); c.position.set(fl * 1.9, 0.55 + fl * 4.6 - 4.9 * fl * fl, fl * 0.9); if (d > 1.25) { var r = d - 1.25; c.position.set(2.375 + r * 0.7, 0.33 + Math.abs(Math.sin(r * 9)) * 0.25 * Math.exp(-r * 4), 1.125 + r * 0.25); } c.rotation.set(d * 9, t * 0.6, 0.15 + d * 7); }
+    u.pl.intensity = d > 0 ? 45 * Math.exp(-d * 4) : 0; poseSparks(u.sp, { x: 0, y: 1.45, z: 0 }, d, 0.6); poseSparks(u.dust, { x: 0, y: 0.15, z: 0 }, d * 0.5, 0.5);
+    var c2 = sm(0, 2.8, t), sh = shake(t, snap, 0.1, 0.4); F.cam.position.set(L(-2.4, 1.3, c2) + sh, L(1.35, 2.1, c2) + sh * 0.5, L(5.6, 6.9, c2)); F.cam.lookAt(L(0, 0.5, c2), L(0.55, 0.9, c2), 0); F.cam.fov = 36; F.cam.updateProjectionMatrix();
   } };
   MAP.fe = 'fefilm';
 
