@@ -25354,13 +25354,22 @@ html[data-kul=bar] #phone::before{background-image:url(/elgfest/studio/m-bar.jpg
     var nd = []; for (var i = 0; i < 50; i++) { nd.push({ x: (rnd() - 0.5) * 11, z: (rnd() - 0.5) * 4 + 1, y0: 7 + rnd() * 4, d: 1.1 + rnd() * 1.1, r: rnd() * 6 }); } g.userData.nuts = nuts; g.userData.nd = nd;
     // skrot: grønn container
     var lo = new THREE.Group(); g.add(lo); g.userData.lo = lo;
-    var green = new THREE.MeshStandardMaterial({ color: 0x1d4526, roughness: 0.6, metalness: 0.5 }), rust = new THREE.MeshStandardMaterial({ color: 0x5a3a22, roughness: 0.9 });
+    var cT = tex(512, 256, function (x, w, h) { x.fillStyle = '#1e4a28'; x.fillRect(0, 0, w, h); for (var i = 0; i < w; i += 32) { var gr = x.createLinearGradient(i, 0, i + 32, 0); gr.addColorStop(0, 'rgba(0,0,0,.14)'); gr.addColorStop(0.35, 'rgba(255,255,255,.05)'); gr.addColorStop(0.6, 'rgba(255,255,255,.015)'); gr.addColorStop(1, 'rgba(0,0,0,.16)'); x.fillStyle = gr; x.fillRect(i, 0, 32, h); }
+      for (var k = 0; k < 26; k++) { var rx = Math.random() * w, rl = 20 + Math.random() * 120, gr2 = x.createLinearGradient(0, 0, 0, rl); gr2.addColorStop(0, 'rgba(120,64,28,.55)'); gr2.addColorStop(1, 'rgba(120,64,28,0)'); x.fillStyle = gr2; x.fillRect(rx, Math.random() < 0.5 ? 0 : h * 0.4, 3 + Math.random() * 4, rl); }
+      for (var m = 0; m < 400; m++) { x.fillStyle = Math.random() < 0.5 ? 'rgba(20,30,20,.25)' : 'rgba(200,220,190,.12)'; x.fillRect(Math.random() * w, Math.random() * h, 1 + Math.random() * 6, 1); }
+      x.fillStyle = 'rgba(0,0,0,.35)'; x.fillRect(0, h - 14, w, 14); });
+    var cB = tex(512, 4, function (x, w, h) { for (var i = 0; i < w; i += 32) { var gr = x.createLinearGradient(i, 0, i + 32, 0); gr.addColorStop(0, '#000'); gr.addColorStop(0.5, '#fff'); gr.addColorStop(1, '#000'); x.fillStyle = gr; x.fillRect(i, 0, 32, h); } });
+    var green = new THREE.MeshStandardMaterial({ map: cT, bumpMap: cB, bumpScale: 0.03, color: 0xffffff, roughness: 0.6, metalness: 0.35, envMapIntensity: 0.8 }), rust = new THREE.MeshStandardMaterial({ color: 0x173a1f, roughness: 0.55, metalness: 0.5 });
     var bin = new THREE.Group(); var bw = 3.2, bh = 1.6, bd = 1.8;
     [[0, bh / 2, bd / 2, bw, bh, 0.08], [0, bh / 2, -bd / 2, bw, bh, 0.08], [bw / 2, bh / 2, 0, 0.08, bh, bd], [-bw / 2, bh / 2, 0, 0.08, bh, bd], [0, 0.04, 0, bw, 0.08, bd]].forEach(function (q) { var m = new THREE.Mesh(new THREE.BoxGeometry(q[3], q[4], q[5]), green); m.position.set(q[0], q[1], q[2]); bin.add(m); });
     for (var r = 0; r < 5; r++) { var rib = new THREE.Mesh(new THREE.BoxGeometry(0.1, bh, 0.06), rust); rib.position.set(-1.3 + r * 0.65, bh / 2, bd / 2 + 0.05); bin.add(rib); }
     var lidP = new THREE.Group(); lidP.position.set(0, bh, -bd / 2); var lid = new THREE.Mesh(new THREE.BoxGeometry(bw + 0.1, 0.08, bd + 0.05), green); lid.position.z = bd / 2; lidP.add(lid); bin.add(lidP); g.userData.lid = lidP;
-    var lbl = new THREE.Mesh(new THREE.PlaneGeometry(1.4, 0.4), new THREE.MeshStandardMaterial({ map: tex(256, 72, function (x, w, h) { x.fillStyle = '#e8e2d2'; x.fillRect(0, 0, w, h); x.fillStyle = '#2f6b3a'; x.font = '900 46px ' + FONT; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('RESTAVFALL', w / 2, h / 2 + 2); }), roughness: 0.7 })); lbl.position.set(0, 0.95, bd / 2 + 0.09); bin.add(lbl);
-    lo.add(bin); g.userData.bin = bin;
+    var lbl = new THREE.Mesh(new THREE.PlaneGeometry(1.4, 0.4), new THREE.MeshStandardMaterial({ map: tex(256, 72, function (x, w, h) { x.fillStyle = '#e8e2d2'; x.fillRect(0, 0, w, h); x.fillStyle = '#2f6b3a'; x.font = '900 40px ' + FONT; x.textAlign = 'center'; x.textBaseline = 'middle'; var tw0 = x.measureText('RESTAVFALL').width; if (tw0 > w - 24) { x.font = '900 ' + Math.floor(40 * (w - 24) / tw0) + 'px ' + FONT; } x.fillText('RESTAVFALL', w / 2, h / 2 + 2); x.strokeStyle = '#2f6b3a'; x.lineWidth = 4; x.strokeRect(4, 4, w - 8, h - 8); }), roughness: 0.7 })); lbl.position.set(0, 0.95, bd / 2 + 0.09); bin.add(lbl);
+    var tyre = new THREE.MeshStandardMaterial({ color: 0x141414, roughness: 0.8 }), hubM = new THREE.MeshStandardMaterial({ color: 0x9aa0a8, metalness: 1, roughness: 0.35 });
+    [[-1.3, 0.7], [1.3, 0.7], [-1.3, -0.7], [1.3, -0.7]].forEach(function (q) { var wh = new THREE.Mesh(new THREE.CylinderGeometry(0.17, 0.17, 0.12, 20), tyre); wh.rotation.x = Math.PI / 2; wh.position.set(q[0], -0.08, q[1]); bin.add(wh); var hb = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.07, 0.14, 12), hubM); hb.rotation.x = Math.PI / 2; hb.position.copy(wh.position); bin.add(hb); });
+    var lip = new THREE.Mesh(new THREE.BoxGeometry(bw + 0.16, 0.14, 0.14), green); lip.position.set(0, bh - 0.04, bd / 2 + 0.06); bin.add(lip);
+    [-1, 1].forEach(function (sg) { var pk = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.22, bd * 0.7), hubM); pk.position.set(sg * (bw / 2 + 0.07), bh * 0.72, 0); bin.add(pk); });
+    lo.add(bin); bin.position.y = 0.25; g.userData.bin = bin;
     var lamp = new THREE.SpotLight(0xe0f0c0, 0, 20, 0.5, 0.6, 1.4); lamp.position.set(0, 7, 2); lamp.target.position.set(0, 0.8, 0); lo.add(lamp); lo.add(lamp.target); g.userData.lamp = lamp;
     var flies = []; for (var f = 0; f < 7; f++) { var fs = new THREE.Sprite(new THREE.SpriteMaterial({ map: F.dotT, color: 0x111111, transparent: true })); fs.scale.set(0.09, 0.09, 1); lo.add(fs); flies.push({ s: fs, p: rnd() * 6, r: 0.4 + rnd() * 0.6 }); } g.userData.flies = flies;
     return g;
@@ -25381,7 +25390,7 @@ html[data-kul=bar] #phone::before{background-image:url(/elgfest/studio/m-bar.jpg
       var c = sm(0, 3.1, t); F.cam.position.set(L(3.2, 1.2, c), L(2.2, 2.4, c), L(10, 8.2, c)); F.cam.lookAt(L(0.6, 0.2, c), 2.5, 0); F.cam.fov = 38;
     } else {
       common(t, 0xd8e0c0, 0.2); F.beams.forEach(function (b, i) { b.material.opacity *= i === 1 ? 0.6 : 0.1; }); F.spots.forEach(function (sp, i) { sp.intensity = i === 1 ? 14 : 4; }); F.rim.intensity = 0.5;
-      u.lamp.intensity = 16 * (0.85 + 0.15 * Math.sin(t * 37) * Math.sin(t * 13));
+      u.lamp.intensity = 9 * (0.85 + 0.15 * Math.sin(t * 37) * Math.sin(t * 13));
       var fk = Math.min(1, Math.max(0, (t - 0.8) / 0.65)); pic.visible = true; pic.scale.setScalar(0.9);
       pic.position.set(L(-5, 0, fk), L(4.2, 0.9, fk * fk) + Math.sin(fk * Math.PI) * 1.4, 0); pic.rotation.set(fk * 1.2, 0, -fk * 7);
       if (t > 1.45) { pic.visible = false; }
