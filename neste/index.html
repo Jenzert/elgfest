@@ -24991,11 +24991,37 @@ html[data-kul=bar] #phone::before{background-image:url(/elgfest/studio/m-bar.jpg
       disposeAll(bs);
     } catch (e) { if (window.console) { console.warn('fm3 gag', e); } }
   }
+  // Elgreflekser TJUVSTART: gult kort i 3D (fasede kanter, lakkglans, samme sterke gulfarge som før) og dommerhånd med svart erme
+  function bakeTjuv() {
+    if (!F || F.tjDone) { return; } F.tjDone = 1;
+    try {
+      var out = {}, fin = function () { if (!out.c || !out.h) { return; } var st = document.createElement('style'); st.id = 'fm3tjCss';
+        st.textContent = '#tjfx .tjcard{background:none;box-shadow:none}#tjfx .tjcard:after{left:-6px;top:-6px;width:86px;height:112px;border-radius:0;background:url(' + out.c + ') center/100% 100% no-repeat;filter:drop-shadow(0 10px 12px rgba(0,0,0,.45))}#tjfx .tjhand{background:none}#tjfx .tjhand:before{display:none}#tjfx .tjhand:after{content:"";position:absolute;left:-8px;top:-10px;width:56px;height:70px;background:url(' + out.h + ') center/100% 100% no-repeat;filter:drop-shadow(0 6px 8px rgba(0,0,0,.4))}';
+        document.head.appendChild(st); };
+      var bs = bakeScene(), cw = 37, ch = 50, cr = 7, cs = new THREE.Shape(); cs.moveTo(-cw + cr, -ch); cs.lineTo(cw - cr, -ch); cs.quadraticCurveTo(cw, -ch, cw, -ch + cr); cs.lineTo(cw, ch - cr); cs.quadraticCurveTo(cw, ch, cw - cr, ch); cs.lineTo(-cw + cr, ch); cs.quadraticCurveTo(-cw, ch, -cw, ch - cr); cs.lineTo(-cw, -ch + cr); cs.quadraticCurveTo(-cw, -ch, -cw + cr, -ch);
+      var tc = document.createElement('canvas'); tc.width = 148; tc.height = 200; var g = tc.getContext('2d'), gr = g.createLinearGradient(0, 0, 148, 200); gr.addColorStop(0, '#fff3a0'); gr.addColorStop(0.45, '#ffd23f'); gr.addColorStop(1, '#e6b100'); g.fillStyle = gr; g.fillRect(0, 0, 148, 200);
+      var gl = g.createLinearGradient(20, 0, 60, 0); gl.addColorStop(0, 'rgba(255,255,255,.55)'); gl.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gl; g.beginPath(); g.moveTo(28, 16); g.lineTo(60, 16); g.lineTo(60, 184); g.lineTo(28, 184); g.fill();
+      var tx = new THREE.CanvasTexture(tc); if (THREE.sRGBEncoding) { tx.encoding = THREE.sRGBEncoding; } else { tx.colorSpace = THREE.SRGBColorSpace; } tx.repeat.set(1 / 74, 1 / 100); tx.offset.set(0.5, 0.5);
+      var cg = new THREE.ExtrudeGeometry(cs, { depth: 2, bevelEnabled: true, bevelThickness: 1.4, bevelSize: 1.6, bevelSegments: 5, curveSegments: 10 }); cg.translate(0, 0, -1);
+      var card = new THREE.Mesh(cg, new THREE.MeshStandardMaterial({ color: 0x1c1606, emissive: 0xffffff, emissiveMap: tx, roughness: 0.3, metalness: 0, envMapIntensity: 0.3, toneMapped: false })); card.rotation.set(-0.14, 0.3, 0.02); card.scale.set(0.95, 0.95, 1); bs.add(card);
+      bakeShot(bs, [[0, 0, 86, 112]], function (u) { out.c = u[0]; fin(); });
+      bs.remove(card); card.geometry.dispose(); card.material.dispose(); tx.dispose();
+      var hand = new THREE.Group(); bs.add(hand); hand.rotation.set(0.25, 0.3, 0); hand.position.y = -2;
+      var sleeve = new THREE.Mesh(new THREE.CylinderGeometry(19, 21, 44, 32), new THREE.MeshStandardMaterial({ color: 0x15171c, roughness: 0.75, envMapIntensity: 0.8 })); sleeve.scale.z = 0.62; sleeve.position.y = -9; hand.add(sleeve);
+      var cuff = new THREE.Mesh(new THREE.TorusGeometry(19.5, 2.2, 10, 40), new THREE.MeshStandardMaterial({ color: 0xf2f2f2, roughness: 0.6 })); cuff.rotation.x = Math.PI / 2; cuff.scale.y = 0.62; cuff.position.y = 12; hand.add(cuff);
+      var skin = new THREE.MeshPhysicalMaterial({ color: 0xd9a17a, roughness: 0.55, sheen: 0.4, sheenColor: new THREE.Color(0xffc0a0) }), palm = new THREE.Mesh(new THREE.SphereGeometry(16, 28, 20), skin); palm.scale.set(1.05, 0.62, 0.62); palm.position.y = 17; hand.add(palm);
+      for (var i = 0; i < 4; i++) { var fg = new THREE.Mesh(new THREE.CapsuleGeometry(3.9, 9, 6, 14), skin); fg.position.set(-12 + i * 8, 25 + (i === 1 || i === 2 ? 1.5 : 0), 6); fg.rotation.x = 0.5; hand.add(fg); }
+      var th = new THREE.Mesh(new THREE.CapsuleGeometry(4, 10, 6, 14), skin); th.position.set(-17, 18, 7); th.rotation.z = -0.9; hand.add(th);
+      bakeShot(bs, [[0, 0, 56, 70]], function (u) { out.h = u[0]; fin(); });
+      disposeAll(bs);
+    } catch (e) { if (window.console) { console.warn('fm3 tjuv', e); } }
+  }
   function warmOne() {
     if (!F || F_BAD) { return; }
     if (LIVE || (window.__warmOk && !window.__warmOk())) { idle(warmOne, 3000); return; }
     if (!F.bombDone) { bakeBomb(); idle(warmOne, 250); return; }
     if (!F.gagDone) { bakeGag(); idle(warmOne, 250); return; }
+    if (!F.tjDone) { bakeTjuv(); idle(warmOne, 250); return; }
     var k = ['sw', 'kn', 'dr', 'fp', 'pw', 'nx', 'vs', 'x2', 'bl'].concat(Object.keys(PROPS)).filter(function (q) { return !F.props[q] && !F.fail[q] && !F.warm[q]; })[0]; if (!k) { return; }
     F.warm[k] = 1;
     try { var g = ensure(k); if (g) { Object.keys(F.props).forEach(function (q) { F.props[q].visible = q === k; }); g.visible = true; F.R.compile(F.sc, F.cam); F.R.render(F.sc, F.cam); g.visible = false; } } catch (e) { F.fail[k] = 1; }
@@ -25038,7 +25064,7 @@ html[data-kul=bar] #phone::before{background-image:url(/elgfest/studio/m-bar.jpg
   }
   var DONE = window.WeakSet ? new WeakSet() : null; // en film som er ferdig spilt, starter ikke på nytt fordi klassen endrer seg
   function stop() { if (!LIVE) { return; } var w = LIVE.w; LIVE = null; if (DONE) { DONE.add(w); } w.classList.remove('f3'); if (F && F.cv.parentNode) { F.cv.parentNode.removeChild(F.cv); } }
-  window.__fm3Bomb = function () { build(); bakeBomb(); bakeGag(); };
+  window.__fm3Bomb = function () { build(); bakeBomb(); bakeGag(); bakeTjuv(); };
   window.__fm3Pose = function (id, t, wsel) { build(); ensure(id); var w = document.getElementById(MAP[id] || id) || document.body; LIVE = { id: id, w: w, t0: 0, dur: 9, info: PROPS[id].info ? PROPS[id].info(w) : null }; if (F.cv.parentNode !== w || w.firstChild !== F.cv) { w.insertBefore(F.cv, w.firstChild); } w.classList.add('f3'); frame(t); return F; };
   window.__fm3Get = function () { return F; };
 
