@@ -25298,7 +25298,7 @@ html[data-kul=bar] #phone::before{background-image:url(/elgfest/studio/m-bar.jpg
     return F;
   }
   // én 3D-scene bygges først når den trengs (eller i et ledig øyeblikk), ikke alle på én gang
-  function ensure(k) { if (!F || F.props[k] || F.fail[k] || !PROPS[k]) { return F && F.props[k]; } try { var g = PROPS[k].build(F); g.visible = false; F.sc.add(g); F.props[k] = g; } catch (e) { F.fail[k] = 1; if (window.console) { console.warn('fm3', k, e); } } return F.props[k]; }
+  function ensure(k) { if (!F || F.props[k] || F.fail[k] || !PROPS[k]) { return F && F.props[k]; } try { F0 = F; var g = PROPS[k].build(F); g.visible = false; F.sc.add(g); F.props[k] = g; } catch (e) { F.fail[k] = 1; if (window.console) { console.warn('fm3', k, e); } } return F.props[k]; }
   function idle(f, ms) { setTimeout(function () { (window.requestIdleCallback || function (g) { return setTimeout(g, 50); })(f, { timeout: 4000 }); }, ms || 0); }
   // Chug-tidsbomba: en ekte 3D-bombe rendres én gang til et bilde (blank svart kule, messinghette, nagler) og legges bak lunta i SVG-en
   function bakeBomb() {
@@ -25410,7 +25410,9 @@ html[data-kul=bar] #phone::before{background-image:url(/elgfest/studio/m-bar.jpg
     if (!F.bombDone) { bakeBomb(); idle(warmOne, 250); return; }
     if (!F.gagDone) { bakeGag(); idle(warmOne, 250); return; }
     if (!F.tjDone) { bakeTjuv(); idle(warmOne, 250); return; }
-    var k = ['sw', 'wp', 'kn', 'dr', 'fp', 'pw', 'nx', 'vs', 'x2', 'bl'].concat(Object.keys(PROPS)).filter(function (q) { return !F.props[q] && !F.fail[q] && !F.warm[q]; })[0]; if (!k) { return; }
+    var GW = { bloff: ['bb'], auk: ['ak'], hvem: ['st'], staf: ['bt', 'br'], skrev: ['ev'], quiz: ['fl'], spion: ['sp'], est: ['gg'], dilem: ['dm'], tid: ['cl'], svar: ['vs', 'bu', 'x2'], tegn: ['br'], slag: ['br'], chug: ['wh'] }, gm = ''; try { gm = window.__elg && window.__elg.H ? window.__elg.H.game : ''; } catch (e) {}
+    var fest = []; try { if (window.__elg && window.__elg.PASK && window.__elg.PASK.on) { fest.push('eg'); } if (document.documentElement.classList.contains('jul') || /jul/i.test(document.body.className)) { fest.push('gf'); } } catch (e) {}
+    var k = (GW[gm] || []).concat(fest, ['sw', 'wp', 'kn', 'dr', 'fp', 'pw', 'nx', 'vs', 'x2', 'bl']).concat(Object.keys(PROPS)).filter(function (q) { return !F.props[q] && !F.fail[q] && !F.warm[q]; })[0]; if (!k) { return; }
     F.warm[k] = 1;
     try { var g = ensure(k); if (g) { Object.keys(F.props).forEach(function (q) { F.props[q].visible = q === k; }); g.visible = true; F.R.compile(F.sc, F.cam); F.R.render(F.sc, F.cam); g.visible = false; } } catch (e) { F.fail[k] = 1; }
     idle(warmOne, 250);
