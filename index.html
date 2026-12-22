@@ -24882,6 +24882,21 @@ html #s-quiz .qopts .qt.yes::before{content:"";position:absolute;inset:0;border-
   animation:dgStafSpot .8s steps(1) both}
 @keyframes dgStafSpot{0%{opacity:0}25%{opacity:.9}40%{opacity:.2}60%{opacity:1}100%{opacity:1}}
 @media (prefers-reduced-motion:reduce){#s-staf .sfb .sfby .figw::before{animation:none}}
+/* løft 62: mobilens «K.O.» (du tapte duellen) – fra grå flate til ekte knockout: blodrød ringhjørne med tau, hvitt blink og sjokkbølge i slaget, tittelen smeller inn og rister */
+html .kqpc-x{background:radial-gradient(ellipse 70% 55% at 50% 42%,#4a0d18 0,#22050b 55%,#070103 100%)}
+html .kqpc-x .kqpcfx{inset:0;opacity:1;background:
+  linear-gradient(180deg,transparent 70%,rgba(226,69,60,.8) 70.4% 71.8%,rgba(90,10,20,.6) 71.8% 72.4%,transparent 72.6% 78%,rgba(246,241,231,.6) 78.4% 79.6%,transparent 80% 86%,rgba(226,69,60,.75) 86.4% 87.8%,transparent 88.2%),
+  radial-gradient(ellipse 60% 18% at 50% 100%,rgba(255,80,60,.25),transparent 70%)}
+html .kqpc-x::before{content:"";position:absolute;inset:0;background:#fff;pointer-events:none;z-index:3;animation:dgKoFlash .45s ease-out .1s both}
+@keyframes dgKoFlash{0%{opacity:0}15%{opacity:.9}100%{opacity:0}}
+html .kqpc-x::after{content:"";position:absolute;left:50%;top:44%;width:240px;height:240px;margin:-120px 0 0 -120px;border-radius:50%;pointer-events:none;border:6px solid rgba(255,120,90,.8);box-shadow:0 0 30px rgba(255,80,60,.6),inset 0 0 30px rgba(255,80,60,.4);animation:dgKoWave .7s cubic-bezier(.2,.7,.3,1) .15s both}
+@keyframes dgKoWave{0%{opacity:1;scale:.2}100%{opacity:0;scale:2.4}}
+html .kqpc-x .kqpcb{color:#fff;font-size:86px;letter-spacing:.04em;text-shadow:0 0 18px rgba(255,70,50,.85),0 0 4px rgba(255,200,180,.9),0 6px 0 #7a0f1a,0 10px 18px rgba(0,0,0,.7);animation:dgKoSlam .5s cubic-bezier(.2,1.4,.4,1) .1s both,kqpcShake .1s linear .62s 6}
+@keyframes dgKoSlam{0%{opacity:0;scale:3.2;rotate:-8deg}70%{opacity:1;scale:.92;rotate:2deg}100%{opacity:1;scale:1;rotate:-3deg}}
+html .kqpc-x .kqpcic{animation:kqpcPop .45s cubic-bezier(.2,1.7,.4,1) .55s both,dgKoOrbit 1.6s linear 1s infinite}
+@keyframes dgKoOrbit{to{rotate:360deg}}
+html .kqpc-x .kqpcs{color:#ffb3a8;letter-spacing:.08em;text-transform:uppercase;font-size:15px;animation:kqpcPop .4s ease-out .75s both}
+@media (prefers-reduced-motion:reduce){html .kqpc-x::before,html .kqpc-x::after,html .kqpc-x .kqpcb,html .kqpc-x .kqpcic{animation:none}}
 
 </style>
 <script id="studioJs">/* STUDIO: legger studio-lagene inn i #stage .bg og slår dem på utenfor lobbyen */
