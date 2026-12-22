@@ -25309,6 +25309,7 @@ html[data-kul=bar] #phone::before{background-image:url(/elgfest/studio/m-bar.jpg
     var vgT = tex(256, 256, function (x) { var g = x.createRadialGradient(128, 128, 60, 128, 128, 182); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(0.6, 'rgba(0,0,0,.18)'); g.addColorStop(1, 'rgba(0,0,0,.62)'); x.fillStyle = g; x.fillRect(0, 0, 256, 256); });
     var vig = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: vgT, transparent: true, depthTest: false, depthWrite: false, fog: false, toneMapped: false })); vig.position.z = -0.5; vig.renderOrder = 999; cam.add(vig); sc.add(cam);
     F = { set: [floor, back, dust, bokeh, vig].concat(beams), bokeh: bk, vig: vig, cv: cv, R: R, sc: sc, cam: cam, beams: beams, spots: spots, key: key, rim: rim, dust: dust, dP: dP, dotT: dotT, flare: flare, floor: floor, back: back, props: {}, fail: {}, warm: {}, W: W, H: H, lett: lett };
+    F0 = F; F.hg = glint(sc, 0xfff2dc); F.hsp = sparks(sc, 30, 0xffe2a8, 0.08);
     return F;
   }
   // én 3D-scene bygges først når den trengs (eller i et ledig øyeblikk), ikke alle på én gang
@@ -25443,11 +25444,15 @@ html[data-kul=bar] #phone::before{background-image:url(/elgfest/studio/m-bar.jpg
     var dp = F.dP; for (var j = 1; j < dp.length; j += 3) { dp[j] += 0.002 * Math.sin(j * 1.7 + t); } F.dust.geometry.attributes.position.needsUpdate = true;
   }
   function render() { F.R.render(F.sc, F.cam); }
+  var HIT = { bb: 0.75, gg: 0.9, bt: 0.7, cl: 0.9, ak: 0.72, ev: 0.65, sp: 0.76, dm: 0.56, fl: 0.7, st: 0.8 };
   function frame(t) {
     var P = PROPS[LIVE.id]; Object.keys(F.props).forEach(function (k) { F.props[k].visible = k === LIVE.id; }); if (F.cam.aspect !== 16 / 9) { F.cam.aspect = 16 / 9; F.cam.updateProjectionMatrix(); }
     F.flare.material.opacity = 0; F.flare.material.color.setHex(0xffd27a); F.key.position.set(3, 6, 8); F.floor.material.envMapIntensity = 0.6; F.R.toneMappingExposure = 1.1; F.sc.fog.color.setHex(0x07050c); F.R.setClearColor(0x07050c, 1); F.key.intensity = 1.2; F.rim.intensity = 1.4; F.spots.forEach(function (sp, i) { sp.intensity = i === 1 ? 38 : 30; });
     var al = !!P.alpha; F.set.forEach(function (o) { o.visible = !al; }); if (al) { F.R.setClearColor(0x000000, 0); F.sc.fog.density = 0.0001; } else { F.sc.fog.density = 0.045; }
+    if (F.hg) { F.hg.intensity = 0; F.hsp.forEach(function (q) { q.s.visible = false; }); }
     P.pose(F, F.props[LIVE.id], t, LIVE);
+    // spillenes egne overganger: lysstreif over lakken og gnister i det de lander
+    var HT = HIT[LIVE.id]; if (HT != null && F.hg) { poseGlint(F.hg, t - HT - 0.08, 0.9, -3.2, 3.2, 0.7, 1.6, 10); poseSparks(F.hsp, { x: 0, y: 0.1, z: 1.0 }, t - HT, 0.7); }
     if (!al) { // filmatisk finish: håndholdt mikrobevegelse, bokeh i filmens lysfarge, vignett tilpasset brennvidden
       var hc = F.cam; hc.position.x += 0.012 * Math.sin(t * 1.7) + 0.006 * Math.sin(t * 3.1 + 2); hc.position.y += 0.009 * Math.sin(t * 2.3 + 1); hc.rotateZ(0.0035 * Math.sin(t * 1.1)); hc.updateMatrixWorld();
       var bc = F.beams[1].material.color, bo = Math.min(1, F.beams[1].material.opacity / 0.15); F.bokeh.forEach(function (q, i) { q.s.material.color.copy(bc); q.s.position.x = q.x + 0.25 * Math.sin(t * 0.3 + q.p); q.s.position.y = q.y + 0.15 * Math.sin(t * 0.4 + q.p * 2); q.s.material.opacity = bo * q.o * (0.75 + 0.25 * Math.sin(t * 1.3 + q.p)); });
