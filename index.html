@@ -27502,3 +27502,18 @@ html[data-kul=bar] #phone::before{background-image:url(/elgfest/studio/m-bar.jpg
 })();
 </script>
 <!-- navn_patch 20.12 -->
+<script id="dagligJs">
+/* løft 46: Bløffbingo – når alle velger kule, sto det bare «Velg kula du tror er sann» uten å vise hvor mange som har valgt (alle andre spill viser «n av m klare») */
+(function () {
+  setInterval(function () {
+    try {
+      var E = window.__elg, H = E && E.H, sub = document.getElementById('bSub'), scr = document.getElementById('s-bingo');
+      if (!H || !sub || !scr || !scr.classList.contains('on') || H.game !== 'bloff' || H.phase !== 'guess' || !H.dg || !H.dg.picks) { return; }
+      var n = 0, m = H.players.length; Object.keys(H.dg.picks).forEach(function (k) { if (H.dg.picks[k] != null) { n++; } });
+      var t = 'Velg kula du tror er sann · ' + n + ' av ' + m + ' har valgt';
+      if (sub.textContent !== t) { sub.textContent = t; }
+    } catch (e) {}
+  }, 400);
+})();
+
+</script>
