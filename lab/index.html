@@ -189,6 +189,7 @@ textarea{width:100%;min-height:110px;resize:vertical;border-radius:8px;border:1p
   }
   function setup(my) {
     var g = G(), w = W(), d = w.document, H = g.H;
+    S.perf = S.perf || {}; S.perf[S.game] = {}; save();
     if (H.phase !== 'lobby') { return; }
     try { if (S.fm && !g.FM.on) { g.fmCycle(); } } catch (e) {}
     g.pickGame(S.game);
@@ -232,12 +233,37 @@ textarea{width:100%;min-height:110px;resize:vertical;border-radius:8px;border:1p
     GAMES.forEach(function (g) { var n = (S.notes[g[0]] || '').trim(); if (n) { out.push('', '■ ' + g[1], n); } });
     if ((S.notes._ || '').trim()) { out.push('', '■ Generelt', S.notes._.trim()); }
     if (out.length === 1) { out.push('(ingen notater ennå)'); }
+    out = out.concat(perfReport());
     var txt = out.join('\n');
     function ok() { $('copied').classList.add('on'); setTimeout(function () { $('copied').classList.remove('on'); }, 2500); }
     if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(txt).then(ok, fallback); } else { fallback(); }
     function fallback() { var ta = document.createElement('textarea'); ta.value = txt; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); ok(); } catch (e) {} ta.remove(); }
   });
 
+  // ---- bildefrekvensmåler: tapte bilder per spill og fase (kommer med i «Kopier alle notater»)
+  var fpsNow = 0, fpsWin = [], lastT = 0, lastSave = 0;
+  function perfTick(t) {
+    requestAnimationFrame(perfTick);
+    var dt = lastT ? t - lastT : 0; lastT = t; if (!dt || document.hidden || dt > 1000) { return; }
+    fpsWin.push(dt); if (fpsWin.length > 60) { fpsWin.shift(); }
+    var g = G(); if (!g || !g.H || !g.H.game || g.H.phase === 'lobby') { return; }
+    S.perf = S.perf || {}; var pg = S.perf[g.H.game] = S.perf[g.H.game] || {}, ph = g.H.phase || '?';
+    var r = pg[ph] = pg[ph] || { f: 0, ms: 0, drop: 0, long: 0, worst: 0 };
+    r.f++; r.ms += dt; if (dt > 25) { r.drop += Math.max(1, Math.round(dt / 16.7) - 1); } if (dt > 50) { r.long++; } if (dt > r.worst) { r.worst = Math.round(dt); }
+    try { var lt = W().document.documentElement.classList.contains('lett'); if (lt) { pg._lett = 1; } } catch (e) {}
+    if (t - lastSave > 3000) { lastSave = t; save(); }
+  }
+  requestAnimationFrame(perfTick);
+  function fpsAvg() { if (!fpsWin.length) { return 0; } var s2 = 0; fpsWin.forEach(function (d) { s2 += d; }); return Math.round(1000 / (s2 / fpsWin.length)); }
+  function perfReport() {
+    var P = S.perf || {}, out = [];
+    GAMES.forEach(function (g) { var pg = P[g[0]]; if (!pg) { return; } var rows = [];
+      Object.keys(pg).forEach(function (ph) { if (ph.charAt(0) === '_') { return; } var r = pg[ph]; if (r.f < 10) { return; }
+        var sec = r.ms / 1000; rows.push('  ' + ph + ': ' + Math.round(r.f / sec) + ' fps, ' + r.drop + ' tapte bilder på ' + sec.toFixed(0) + ' s (' + (r.drop / sec).toFixed(1) + '/s), ' + r.long + ' hakk over 50 ms, verste ' + r.worst + ' ms'); });
+      if (rows.length) { out.push('', '■ ' + g[1] + (pg._lett ? ' (lett-modus)' : ''), rows.join('\n')); } });
+    if (!out.length) { return []; }
+    return ['', '—— Bildefrekvens (' + (screen.width + '×' + screen.height) + ', ' + navigator.userAgent.replace(/^.*\) /, '').slice(0, 60) + ') ——'].concat(out);
+  }
   var PH = { lobby: 'Lobby', end: 'Ferdig', podium: 'Pallen' };
   setInterval(function () {
     var g = G(); if (!g || !g.H) { return; }
@@ -245,7 +271,7 @@ textarea{width:100%;min-height:110px;resize:vertical;border-radius:8px;border:1p
     var left = H.endsAt > Date.now() ? Math.ceil((H.endsAt - Date.now()) / 1000) + ' s igjen' : '';
     stat.innerHTML = '';
     var b = document.createElement('b'); b.textContent = gn ? gn[1] : H.game; stat.appendChild(b);
-    stat.appendChild(document.createTextNode(' · ' + (PH[H.phase] || H.phase) + ' · ' + H.players.length + ' spillere' + (left ? ' · ' + left : '') + (g.FM && g.FM.on ? ' · 🍺' : '')));
+    stat.appendChild(document.createTextNode(' · ' + (PH[H.phase] || H.phase) + ' · ' + H.players.length + ' spillere' + (left ? ' · ' + left : '') + (g.FM && g.FM.on ? ' · 🍺' : '') + ' · ' + fpsAvg() + ' fps'));
   }, 500);
 
   renderGames();
