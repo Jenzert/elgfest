@@ -6431,7 +6431,7 @@ last: ['Siste ord? Nei? Fint.', 'Skogen husker deg.', 'Rådet har talt.'],
 bear: 'Bjørnen våkner! {b} river med seg {v}.',
 reveal: { ulv: 'Det VAR en ulv! Bra jobba, skog.', ravn: '{n} var Ravnen. Ulvenes lille hjelper. Ingen savner deg.', bjorn: '{n} var Bjørnen! Og bjørnen går ikke alene …', lemen: '{n} var lemenet! Det var akkurat det det ville. Gratulerer, liksom.', elg: '{n} var en helt vanlig elg. Uskyldig. Oi.' },
 endBig: { elg: 'Elgene vant!', elg0: 'Elgene vant!', ulv: 'Ulvene vant!', ravn: 'Ravnen vant!', lemen: 'Lemenet vant!', elglem: 'Elgene og lemenet vant!', none: 'Ingen vant' },
-end: { elg: 'Elgene vant! Alle ulvene er ute av skogen. Ulvene var {w}.', elg0: 'Ingen ulver i skogen i natt, og ingen uskyldige ble jaget ut. Elgene vant!', ulv: 'Ulvene vant! De er like mange som dere, eller tiden er ute. Ulvene var {w}.', ravn: 'Ingen ulver i natt, men dere jaget ut en uskyldig. Ravnen ler.', lemen: 'Lemenet ble jaget ut i første runde og fikk viljen sin! Alle andre tapte. Ulvene var {w}.', elglem: 'Ulven ble tatt, og lemenet fikk viljen sin. Begge vinner!', none: 'Ingen vant. Skogen er forvirret. Det er jeg også.' }
+end: { elg: 'Elgene vant! Alle ulvene er ute av skogen. Ulvene var {w}.', elg0: 'Ingen ulver i skogen i natt, og ingen uskyldige ble jaget ut. Elgene vant!', ulv: 'Ulvene vant! De er like mange som dere, eller tiden er ute. Ulvene var {w}.', ravn: 'Ingen ulver i natt, men dere jaget ut en uskyldig. Ravnen ler.', lemen: 'Lemenet ble jaget ut i første runde og fikk viljen sin! Alle andre tapte. Ulvene var {w}.', elglem: 'Alle ulvene er ute av skogen, og lemenet fikk viljen sin. Begge vinner!', none: 'Ingen vant. Skogen er forvirret. Det er jeg også.' }
 };
 var SR_BACK_SVG = '<svg viewBox="0 0 60 84" aria-hidden="true"><rect x="3" y="3" width="54" height="78" rx="7" fill="none" stroke="#FFD166" stroke-width="2" opacity=".7"/><path d="M30 14 L42 34 H36 L46 50 H38 L48 66 H12 L22 50 H14 L24 34 H18 Z" fill="#FFD166" opacity=".85"/><rect x="27" y="66" width="6" height="8" fill="#FFD166" opacity=".85"/><circle cx="46" cy="14" r="5" fill="#F6F1E7" opacity=".8"/><circle cx="48.5" cy="12.5" r="4.4" fill="#2a1f55"/></svg>';
 // ---------- Tidslinja ----------
@@ -12694,7 +12694,6 @@ var al = srAlive(R), wa = al.filter(function (k) { return R.roles[k] === 'ulv'; 
 var outRoles = R.outAll.map(function (k) { return R.orig[k]; });
 if (!w0) { if (R.lemWin) { return 'lemen'; } if (!R.outAll.length) { return 'elg0'; } return R.order.some(function (k) { return R.orig[k] === 'ravn'; }) ? 'ravn' : 'none'; }
 if (!wa) { return R.lemWin ? 'elglem' : 'elg'; }
-if (R.lemWin) { return 'lemen'; }
 if (wa >= others || n >= SR_MAXR || al.length <= 2) { return 'ulv'; }
 return null;
 }
@@ -12925,7 +12924,7 @@ R.cards[vk].classList.add('flip'); srCine(false); await wait(500);
 }
 function srResult(R) {
 var head = R.win || srCheck(R, SR_MAXR) || 'none', win = {};
-if (head === 'elg' || head === 'elg0' || head === 'elglem') { win.elg = 1; } if (head === 'ulv' || head === 'ravn') { win.ulv = 1; } if (head === 'lemen' || head === 'elglem') { win.lemen = 1; }
+if (head === 'elg' || head === 'elg0' || head === 'elglem') { win.elg = 1; } if (head === 'ulv' || head === 'ravn') { win.ulv = 1; } if (head === 'lemen' || head === 'elglem' || R.lemWin) { win.lemen = 1; }
 return { win: win, head: head };
 }
 async function srReveal(R) {
@@ -12944,7 +12943,7 @@ var o = SR_ROLES[R.orig[k]] || SR_ROLES.elg; tm[k] = won ? [o.i, 'Du vant!', 'Du
 });
 var hb = srBig(RAAD_LINES.endBig[res.head] || 'Ingen vant', wolves.length ? 'Ulv' + (wolves.length > 1 ? 'ene' : 'en') + ': ' + wolves.join(' og ') : 'Begge ulvene lå under mosen', 'win t-' + (w.ulv ? 'ulv' : w.lemen && !w.elg ? 'lemen' : 'elg'));
 $('s-raad').classList.add('on-w'); SFX.play('fanfare'); shake($('s-raad'), 10); myRes(tm);
-say(fill(line, { w: wolves.join(' og ') || 'ingen' }), 'ler'); mood('ler'); await wait(5200); hb.out(); mood('chill'); srCine(false);
+say(fill(line, { w: wolves.join(' og ') || 'ingen' }) + (R.lemWin && res.head === 'ulv' ? ' Og lemenet fikk viljen sin.' : ''), 'ler'); mood('ler'); await wait(5200); hb.out(); mood('chill'); srCine(false);
 $('s-raad').classList.remove('on-w');
 }
 // testkrok: spill av én utstemming direkte (brukes bare av testskript)
