@@ -24897,6 +24897,14 @@ html .kqpc-x .kqpcic{animation:kqpcPop .45s cubic-bezier(.2,1.7,.4,1) .55s both,
 @keyframes dgKoOrbit{to{rotate:360deg}}
 html .kqpc-x .kqpcs{color:#ffb3a8;letter-spacing:.08em;text-transform:uppercase;font-size:15px;animation:kqpcPop .4s ease-out .75s both}
 @media (prefers-reduced-motion:reduce){html .kqpc-x::before,html .kqpc-x::after,html .kqpc-x .kqpcb,html .kqpc-x .kqpcic{animation:none}}
+/* løft 63: Chug – Tidsbomba: den som holder bomba står i et pulserende rødt faresignal på gulvet og skjelver */
+#s-who .fig:has(> .chbomb):before{left:-22%;right:-22%;bottom:44px;height:64px;z-index:3;opacity:1;mix-blend-mode:screen;
+  background:radial-gradient(closest-side,rgba(255,150,110,1),rgba(255,60,40,.75) 40%,rgba(255,40,20,0) 100%);animation:dgBombFloor .5s ease-in-out infinite alternate}
+@keyframes dgBombFloor{from{opacity:.55;scale:.9}to{opacity:1;scale:1.08}}
+#s-who .fig:has(> .chbomb) .fa{animation:dgTremble .14s linear infinite}
+@keyframes dgTremble{0%,100%{translate:0 0}25%{translate:-1.5px 0}75%{translate:1.5px 0}}
+html.lett #s-who .fig:has(> .chbomb) .fa{animation:none}
+@media (prefers-reduced-motion:reduce){#s-who .fig:has(> .chbomb):before,#s-who .fig:has(> .chbomb) .fa{animation:none}}
 
 </style>
 <script id="studioJs">/* STUDIO: legger studio-lagene inn i #stage .bg og slår dem på utenfor lobbyen */
