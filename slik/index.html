@@ -8314,7 +8314,7 @@ if (ps.ph === 'lobby' && S.lastPh) { S.sent = {}; S.voted = {}; S.badN = {}; S.p
 else if (ps.ph !== 'draw' && S.pres.dr) { S.pres.dr = 0; send({}); }
 S.lastPh = ps.ph;
 }
-render(); try { if (window.kqPhoneCue) { window.kqPhoneCue(root, ps, S.key); } } catch (e) {}
+render(); try { if (window.kqPhoneCue) { window.kqPhoneCue(root, ps, S.key); } } catch (e) {} try { if (window.__slikPhone) { window.__slikPhone(root, ps, S.key, send); } } catch (e) {} /*SLIKPH*/
 },
 fail: function (msg) { S.err = msg; render(true); },
 img: function (m) { if (!m || typeof m.id !== 'string' || typeof m.p !== 'string' || !(m.n >= 1 && m.n <= 4) || !(m.i >= 0 && m.i < m.n)) { return; } var im = S.img[m.id] || (S.img[m.id] = { parts: [], got: 0, n: m.n }); if (im.parts[m.i] == null) { im.parts[m.i] = m.p; im.got++; sfPaint(); } },
@@ -8562,7 +8562,7 @@ function handleInput(k, pr) {
 if (!pr || pr.role !== 'p') { return; }
 var p = P(k);
 if (!p) { var n = clean(pr.n, 14); if (n) { addPlayer(k, n, false, null, pr.lk && pr.lk.v); var np0 = P(k); if (np0 && pr.lk && typeof pr.lk.n === 'number') { np0.lkN = pr.lk.n; } } return; }
-var changed = false; if (fmInput(k, p, pr)) { changed = true; } if (julInput(k, p, pr)) { changed = true; } if (paskInput(k, p, pr)) { changed = true; }
+var changed = false; /*SLIKSKIP*/ if (pr.slk && pr.slk !== p.slkN) { p.slkN = pr.slk; if (H.slikOn && k === vipKey() && window.__slikSkip) { window.__slikSkip(); } } if (fmInput(k, p, pr)) { changed = true; } if (julInput(k, p, pr)) { changed = true; } if (paskInput(k, p, pr)) { changed = true; }
 if (H.phase === 'lobby' && k === vipKey()) {
 if (pr.gp && typeof pr.gp.n === 'number' && pr.gp.n > (p.gpN || 0)) { p.gpN = pr.gp.n; var og = GAMES.filter(function (g) { return g.open; }), gi0 = og.map(function (g) { return g.id; }).indexOf(H.game); var ng = og[((gi0 < 0 ? 0 : gi0) + (pr.gp.d > 0 ? 1 : -1) + og.length) % og.length]; if (ng) { pickGame(ng.id); } }
 if (typeof pr.go === 'number' && pr.go > (p.goN || 0)) { p.goN = pr.go; if (H.players.length >= 3) { $('startBtn').click(); } else { say('Vi trenger minst tre spillere. Få med en venn til.', 'chill'); } }
@@ -8665,6 +8665,7 @@ if (SF && SF.act && H.phase === 'draw') { ps.dw = {}; SF.act.forEach(function (i
 if (SF && SF.vid && H.phase === 'sfvote') { ps.sfv = { id: SF.vid, o: SF.chains.map(function (ch) { return { c: ch.c, own: ch.owner, a: ch.it[0].x, b: ch.it[ch.it.length - 1].x }; }) }; }
 if (SF && SF.act && H.phase === 'sguess') { ps.sg = {}; SF.act.forEach(function (it) { ps.sg[it.k] = { id: it.id, e: it.prev && it.prev.s && it.prev.s.length ? 0 : 1 }; }); }
 if (D && D.cur && H.phase === 'guess') { ps.dq = { id: D.cur.id, a: D.cur.k, o: D.opts.map(function (o) { return o.x; }), q: D.cur.q }; }
+if (H.slikOn) { ps.slk = { v: vipKey(), g: H.game }; } /*SLIKPS*/
 return ps;
 }
 function pushState() {
@@ -8777,7 +8778,7 @@ go.catch(function (e) { if (e !== 'stop') { console.error(e); } });
 }
 async function titleCard(big, sub, line, rules) { if (typeof kw3Warm === 'function' && kinoOk()) { kw3Warm(); }
 var rl = $('titleRules'); rl.textContent = ''; (rules || []).forEach(function (r, i) { var d = h('div', 'rule'); d.appendChild(h('b', null, String(i + 1))); d.appendChild(h('span', null, r)); d.style.transitionDelay = (0.9 + i * 0.35) + 's'; rl.appendChild(d); });
-phase('title'); if (rules && H.kqRun !== H.run && kinoOk()) { H.kqRun = H.run; await kinoTrailer(H.game); /*SLIK*/ try { var slkG = gameById(H.game) || {}; if (window.__slikPlay && await window.__slikPlay({ game: H.game, name: slkG.name, acc: slkG.acc, icon: GICON[H.game] || '', players: H.players, M: M, SFX: SFX, setLayout: setLayout, voiceOn: STEMME.isOn(), alive: (function (id) { return function () { return H.run === id; }; })(H.run) })) { H.slikRun = H.run; FORKLART[H.game] = 1; } } catch (e) { console.warn('slik', e); } } else { await wipe(''); } $('titleIc').innerHTML = GICON[H.game] || ''; show('s-title'); var s = $('s-title'); s.classList.remove('go'); var tb = $('titleBig'); tb.textContent = ''; tb.style.fontSize = big.length > 13 ? '116px' : ''; big.split(' ').forEach(function (w, i) { var sp = h('span', null, w); sp.style.animationDelay = (i * 0.25) + 's'; tb.appendChild(sp); tb.appendChild(document.createTextNode(' ')); }); $('titleSub').textContent = sub;
+phase('title'); if (rules && H.kqRun !== H.run && kinoOk()) { H.kqRun = H.run; await kinoTrailer(H.game); /*SLIK*/ try { var slkG = gameById(H.game) || {}; if (window.__slikWill && window.__slikWill(H.game)) { H.slikOn = 1; pushState(); } if (window.__slikPlay && await window.__slikPlay({ game: H.game, name: slkG.name, acc: slkG.acc, icon: GICON[H.game] || '', players: H.players, M: M, SFX: SFX, setLayout: setLayout, voiceOn: STEMME.isOn(), alive: (function (id) { return function () { return H.run === id; }; })(H.run) })) { H.slikRun = H.run; FORKLART[H.game] = 1; } } catch (e) { console.warn('slik', e); } if (H.slikOn) { H.slikOn = 0; pushState(); } } else { await wipe(''); } $('titleIc').innerHTML = GICON[H.game] || ''; show('s-title'); var s = $('s-title'); s.classList.remove('go'); var tb = $('titleBig'); tb.textContent = ''; tb.style.fontSize = big.length > 13 ? '116px' : ''; big.split(' ').forEach(function (w, i) { var sp = h('span', null, w); sp.style.animationDelay = (i * 0.25) + 's'; tb.appendChild(sp); tb.appendChild(document.createTextNode(' ')); }); $('titleSub').textContent = sub;
 void s.offsetWidth; await wait(250); s.classList.add('go'); SFX.play('whoosh'); later(380, function () { shake(s, 14); burst(640, 300, 40, BRAND, 420); SFX.play('thud'); }); say(line, 'chill'); if (rules && H.slikRun && H.slikRun === H.run) { H.slikRun = 0; await wait(2800); } else if (rules && typeof stemmeForklar === 'function' && await stemmeForklar()) { await wait(900); } else { await wait(rules ? 5200 : 3000); }
 }
 async function playRound(r) {
@@ -27723,6 +27724,23 @@ html[data-kul=bar] #phone::before{background-image:url(/elgfest/studio/m-bar.jpg
 html.lett #slikw .sk-korn,html.lett #slikw .sk-scr::before{display:none}
 html.lett #slikw .sk-bg{filter:brightness(.42) saturate(1.1)}
 html.slikOn #fsBtn{opacity:0!important;pointer-events:none}
+
+/* mobilen: verten kan hoppe over */
+.skm{position:fixed;left:12px;right:12px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:2147482000;padding:14px 14px 14px;border-radius:22px;background:linear-gradient(180deg,rgba(32,28,48,.92),rgba(16,14,26,.95));-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 0 0 1.5px color-mix(in srgb,var(--acc,#3DD9C1) 60%,transparent),0 18px 40px rgba(0,0,0,.55);color:#F6F1E7;font-family:var(--display,system-ui);transform:translateY(140%);transition:transform .5s cubic-bezier(.2,.9,.25,1.1)}
+.skm.on{transform:none}
+.skm.out{transform:translateY(140%);transition:transform .35s ease-in}
+.skm-top{display:flex;align-items:center;gap:12px}
+.skm-tv{flex:none;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;color:var(--acc,#3DD9C1);background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);animation:skmP 1.6s ease-in-out infinite}
+.skm-tv svg{width:26px;height:22px}
+@keyframes skmP{50%{box-shadow:inset 0 0 0 1px rgba(255,255,255,.12),0 0 18px color-mix(in srgb,var(--acc,#3DD9C1) 55%,transparent)}}
+.skm-tx small{display:block;font-size:11px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:#FFD166}
+.skm-tx b{display:block;font-size:19px;line-height:1.15;font-weight:800}
+.skm-btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:12px;padding:14px;border:0;border-radius:16px;background:linear-gradient(180deg,color-mix(in srgb,var(--acc,#3DD9C1) 78%,#fff),var(--acc,#3DD9C1));color:#0d0c14;font:800 18px var(--display,system-ui);box-shadow:0 5px 0 color-mix(in srgb,var(--acc,#3DD9C1) 45%,#000),0 10px 22px rgba(0,0,0,.4);-webkit-tap-highlight-color:transparent}
+.skm-btn svg{width:18px;height:18px}
+.skm-btn:active{transform:translateY(4px);box-shadow:0 1px 0 color-mix(in srgb,var(--acc,#3DD9C1) 45%,#000)}
+.skm-btn:disabled{opacity:.6}
+.skm-note{margin:10px 2px 0;font:600 14px/1.3 var(--body,system-ui);color:rgba(246,241,231,.65)}
+.skm.skm-in{position:absolute;left:10px;right:10px;bottom:12px;z-index:50}
 </style>
 <script id="slikJs">/* Slik spiller du: forklaringsvideo før hvert spill (Elgfest).
    window.__slikPlay(ctx) kalles fra titleCard() rett etter traileren. Returnerer true hvis videoen ble vist.
@@ -27754,6 +27772,30 @@ var GAME = {
   }
 };
 window.__slikHas = function (g) { return !!GAME[g] && !off(); };
+window.__slikWill = function (g) { return !!GAME[g] && !off() && !DONE[g]; };
+var CUR = null;
+window.__slikSkip = function () { if (CUR) { CUR(); } };
+
+// ---------- mobilen: «Hopp over» for verten mens videoen går ----------
+var PHC = null;
+window.__slikPhone = function (root, ps, key, send) {
+  var on = !!(ps && ps.slk && ps.ph === 'title');
+  if (!on) { if (PHC) { var o = PHC; PHC = null; o.classList.add('out'); setTimeout(function () { o.remove(); }, 400); } return; }
+  if (PHC && PHC.isConnected && PHC.dataset.g === ps.slk.g) { return; }
+  if (PHC) { PHC.remove(); }
+  var vip = key && ps.slk.v === key, gname = '';
+  try { (window.GAMES || []).forEach(function (x) { if (x.id === ps.slk.g) { gname = x.name; } }); } catch (e) {}
+  var c = el('div', 'skm'); c.dataset.g = ps.slk.g;
+  var top = el('div', 'skm-top'); top.appendChild(html('span', 'skm-tv', '<svg viewBox="0 0 32 26" aria-hidden="true"><rect x="2" y="2" width="28" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M11 24h10" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M13.5 7.5v7l6-3.5z" fill="currentColor"/></svg>'));
+  var tx = el('div', 'skm-tx'); tx.appendChild(el('small', null, 'Se på TV-en')); tx.appendChild(el('b', null, 'Elgen forklarer ' + (gname || 'spillet'))); top.appendChild(tx); c.appendChild(top);
+  if (vip) {
+    var b = el('button', 'skm-btn'); b.type = 'button'; b.innerHTML = '<span>Hopp over forklaringen</span>' + SKIP_SVG;
+    b.addEventListener('click', function () { if (b.disabled) { return; } b.disabled = true; b.querySelector('span').textContent = 'Hopper over …'; try { send({ slk: Date.now() }); } catch (e) {} try { if (navigator.vibrate) { navigator.vibrate(30); } } catch (e) {} });
+    c.appendChild(b);
+  } else { c.appendChild(el('p', 'skm-note', 'Verten kan hoppe over hvis dere kan reglene.')); }
+  var side = root && root.closest ? root.closest('#sideFrame, #side') : null;
+  if (side) { c.classList.add('skm-in'); if (getComputedStyle(side).position === 'static') { side.style.position = 'relative'; } side.appendChild(c); } else { document.body.appendChild(c); } PHC = c; void c.offsetWidth; c.classList.add('on');
+};
 
 // ---------- lyd ----------
 function preload(g) {
@@ -27795,6 +27837,7 @@ window.__slikPlay = async function (c) {
   stage.appendChild(w);
 
   function doSkip() { if (R.skip) { return; } R.skip = true; }
+  CUR = doSkip;
   skip.addEventListener('click', function (e) { e.stopPropagation(); doSkip(); });
   function onKey(e) { if (/^( |Spacebar|Enter|Escape|ArrowRight)$/.test(e.key)) { e.preventDefault(); e.stopPropagation(); doSkip(); } }
   window.addEventListener('keydown', onKey, true);
@@ -27836,7 +27879,7 @@ window.__slikPlay = async function (c) {
     await R.W(1100);
   }
   // --- rydd ---
-  var skipped = R.skip; R.skip = true;
+  var skipped = R.skip; R.skip = true; CUR = null;
   R.timers.forEach(clearTimeout); wordsT.forEach(clearTimeout);
   window.removeEventListener('keydown', onKey, true);
   if (R.cur) { try { R.cur.pause(); } catch (e) {} }
