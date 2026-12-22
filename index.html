@@ -24556,6 +24556,15 @@ html.lett :is(#phone,#sideFrame) .ph .jhero::before{animation:none}
 html.lett #s-lobby .gcap:not(:empty),html.lett #s-lobby #joinTxt{-webkit-backdrop-filter:none;backdrop-filter:none}
 #s-lobby .gcap:not(:empty){margin-top:-5px;margin-bottom:-7px}
 #s-lobby #joinTxt{margin-top:2px;margin-bottom:-7px}
+/* løft 51: Poengtavla – filmatisk inngang: kameraet glir inn mot tavla (dolly), og en lysrefleks sveiper over glasset når radene er på plass. Billig: bare scale/translate og én bakgrunnsanimasjon, av i html.lett */
+#s-scores.on .board{animation:dgDolly 1.5s cubic-bezier(.2,.8,.2,1) both}
+@keyframes dgDolly{from{scale:1.06;translate:0 18px;filter:brightness(.8)}to{scale:1;translate:0 0;filter:none}}
+#s-scores .board::after{content:"";position:absolute;left:-26px;right:-20px;top:-18px;bottom:-10px;border-radius:22px;pointer-events:none;z-index:3;opacity:0;
+  background:linear-gradient(105deg,transparent 36%,rgba(255,255,255,.10) 45%,rgba(255,245,220,.34) 50%,rgba(255,255,255,.10) 55%,transparent 64%) no-repeat;background-size:260% 100%;background-position:160% 0}
+#s-scores .board.show::after{animation:dgGlint 1.9s cubic-bezier(.45,0,.25,1) .9s 1 both}
+@keyframes dgGlint{0%{opacity:0;background-position:160% 0}12%{opacity:1}88%{opacity:1}100%{opacity:0;background-position:-60% 0}}
+html.lett #s-scores.on .board,html.lett #s-scores .board.show::after{animation:none}
+@media (prefers-reduced-motion:reduce){#s-scores.on .board,#s-scores .board.show::after{animation:none}}
 
 </style>
 <script id="studioJs">/* STUDIO: legger studio-lagene inn i #stage .bg og slår dem på utenfor lobbyen */
