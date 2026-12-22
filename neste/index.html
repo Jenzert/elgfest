@@ -24565,6 +24565,14 @@ html.lett #s-lobby .gcap:not(:empty),html.lett #s-lobby #joinTxt{-webkit-backdro
 @keyframes dgGlint{0%{opacity:0;background-position:160% 0}12%{opacity:1}88%{opacity:1}100%{opacity:0;background-position:-60% 0}}
 html.lett #s-scores.on .board,html.lett #s-scores .board.show::after{animation:none}
 @media (prefers-reduced-motion:reduce){#s-scores.on .board,#s-scores .board.show::after{animation:none}}
+/* løft 52: mobilens «Se på TV-en» – dybde: speilbilde i den blanke sokkelen, støv som svever i lyskjeglen og varm glød bak figuren */
+:is(#phone,#sideFrame) .ph .center:has(> .dvtvh) > .pava > svg{-webkit-box-reflect:below -16px linear-gradient(transparent 74%,rgba(0,0,0,.38));filter:drop-shadow(0 -2px 3px rgba(255,226,170,.28))}
+:is(#phone,#sideFrame) .ph .center:has(> .dvtvh) > .pava::before{content:"";position:absolute;left:50%;top:-80px;width:220px;height:250px;margin-left:-110px;z-index:-2;pointer-events:none;
+  background:radial-gradient(circle,rgba(255,240,210,.85) 0 1px,transparent 1.7px) 31px 43px/67px 59px,radial-gradient(circle,rgba(255,236,200,.5) 0 1.3px,transparent 2.2px) 9px 17px/43px 73px,radial-gradient(circle,rgba(255,250,235,.7) 0 .8px,transparent 1.4px) 21px 5px/89px 37px,radial-gradient(circle,rgba(255,230,190,.35) 0 1.8px,transparent 2.8px) 50px 60px/101px 83px,radial-gradient(ellipse 44% 36% at 50% 64%,rgba(255,214,150,.28),rgba(255,190,120,.07) 60%,transparent 76%);
+  clip-path:polygon(40% 0,60% 0,100% 100%,0 100%);-webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 55%,#000 30%,transparent 78%);mask-image:radial-gradient(ellipse 50% 50% at 50% 55%,#000 30%,transparent 78%);
+  animation:dgStov 19s linear infinite}
+@keyframes dgStov{from{background-position:31px 43px,9px 17px,21px 5px,50px 60px,0 0}to{background-position:48px -16px,-3px -56px,40px -32px,64px -23px,0 0}}
+@media (prefers-reduced-motion:reduce){:is(#phone,#sideFrame) .ph .center:has(> .dvtvh) > .pava::before{animation:none}}
 
 </style>
 <script id="studioJs">/* STUDIO: legger studio-lagene inn i #stage .bg og slår dem på utenfor lobbyen */
