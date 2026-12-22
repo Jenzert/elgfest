@@ -24573,6 +24573,17 @@ html.lett #s-scores.on .board,html.lett #s-scores .board.show::after{animation:n
   animation:dgStov 19s linear infinite}
 @keyframes dgStov{from{background-position:31px 43px,9px 17px,21px 5px,50px 60px,0 0}to{background-position:48px -16px,-3px -56px,40px -32px,64px -23px,0 0}}
 @media (prefers-reduced-motion:reduce){:is(#phone,#sideFrame) .ph .center:has(> .dvtvh) > .pava::before{animation:none}}
+/* løft 53: Tegnestafett/Hvem skrev-skriving – figurene svevde over galleriets lyslist; nå står hver på en lakkert sokkel med messingkant og et varmt lysbasseng */
+#s-write .tile > .figw{position:relative;isolation:isolate}
+#s-write .tile > .figw::after{content:"";position:absolute;left:50%;bottom:-12px;width:118px;height:36px;margin-left:-59px;z-index:-1;pointer-events:none;
+  border-radius:50% 50% 12px 12px/14px 14px 8px 8px;
+  background:radial-gradient(ellipse 50% 13px at 50% 40%,rgba(255,230,180,.35),transparent 70%) no-repeat,radial-gradient(ellipse 50% 13px at 50% 13px,#b2505c 0,#7c2c3a 58%,#f0c878 63%,#a87a36 69%,transparent 73%) no-repeat,linear-gradient(90deg,#2a1219 0,#5a2432 30%,#46192a 70%,#1e0c13 100%);
+  box-shadow:inset 0 -3px 0 rgba(255,209,140,.45),inset 0 -6px 10px rgba(0,0,0,.35),0 14px 22px rgba(0,0,0,.6)}
+#s-write .tile > .figw::before{content:"";position:absolute;left:50%;bottom:-30px;width:190px;height:70px;margin-left:-95px;z-index:-2;pointer-events:none;border-radius:50%;
+  background:radial-gradient(ellipse 50% 50% at 50% 50%,rgba(255,214,150,.38),rgba(255,190,120,.12) 55%,transparent 72%)}
+#s-write .tile.typing > .figw::after{animation:dgSokkelV 2.4s ease-in-out infinite}
+@keyframes dgSokkelV{50%{box-shadow:inset 0 -3px 0 rgba(255,225,160,.8),inset 0 -6px 12px rgba(255,200,120,.3),0 14px 22px rgba(0,0,0,.6)}}
+html.lett #s-write .tile.typing > .figw::after{animation:none}
 
 </style>
 <script id="studioJs">/* STUDIO: legger studio-lagene inn i #stage .bg og slår dem på utenfor lobbyen */
