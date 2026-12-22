@@ -24844,6 +24844,15 @@ html #s-raad.srnight .srtc.kt .kback{animation:none;box-shadow:0 0 0 1px rgba(19
 #stage[data-kulisse=arena] #s-write .tile > .figw::before{background:radial-gradient(ellipse 50% 50% at 50% 50%,color-mix(in srgb,var(--gacc,#3DD9C1) 30%,transparent),color-mix(in srgb,var(--gacc,#3DD9C1) 8%,transparent) 55%,transparent 72%)}
 #stage[data-kulisse=detektiv] #s-write .tile > .figw::after{
   background:radial-gradient(ellipse 50% 13px at 50% 40%,rgba(255,230,180,.22),transparent 70%) no-repeat,radial-gradient(ellipse 50% 13px at 50% 13px,#6a4a32 0,#4a3020 58%,#d8b26a 63%,#8a6430 69%,transparent 73%) no-repeat,linear-gradient(90deg,#1a110a 0,#3a2618 30%,#2c1c12 70%,#130c07 100%)}
+/* løft 57: Svarduell/Slagord – når en stemme lander under kortet, slår det en lysring ut fra føttene, og vinnerkortets prosent gløder */
+#s-duel .tags .tag.vf::after,.shirt .stags .tag.vf::after{content:"";position:absolute;left:50%;top:calc(var(--dgFh,104px) - 16px);width:96px;height:24px;margin-left:-48px;z-index:-1;pointer-events:none;border-radius:50%;
+  border:2px solid color-mix(in srgb,var(--gacc,#3DD9C1) 85%,#fff);box-shadow:0 0 14px color-mix(in srgb,var(--gacc,#3DD9C1) 60%,transparent),inset 0 0 10px color-mix(in srgb,var(--gacc,#3DD9C1) 40%,transparent);opacity:0;scale:.3}
+.shirt .stags .tag.vf::after{top:calc(var(--dgFh2,88px) - 13px);width:84px;height:20px;margin-left:-42px}
+#s-duel .tags .tag.vf.in::after,.shirt .stags .tag.vf.in::after{animation:dgLand .7s cubic-bezier(.2,.7,.3,1) .32s 1}
+@keyframes dgLand{0%{opacity:1;scale:.3}100%{opacity:0;scale:1.7}}
+#s-duel.on-r .acard.win .pct{text-shadow:0 0 18px color-mix(in srgb,var(--gacc,#3DD9C1) 55%,transparent);animation:dgPct .9s cubic-bezier(.3,1.7,.5,1) .4s 1 both}
+@keyframes dgPct{0%{scale:1}40%{scale:1.25}100%{scale:1}}
+@media (prefers-reduced-motion:reduce){#s-duel .tags .tag.vf.in::after,.shirt .stags .tag.vf.in::after,#s-duel.on-r .acard.win .pct{animation:none}}
 
 </style>
 <script id="studioJs">/* STUDIO: legger studio-lagene inn i #stage .bg og slår dem på utenfor lobbyen */
