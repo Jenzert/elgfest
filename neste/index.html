@@ -24853,6 +24853,14 @@ html #s-raad.srnight .srtc.kt .kback{animation:none;box-shadow:0 0 0 1px rgba(19
 #s-duel.on-r .acard.win .pct{text-shadow:0 0 18px color-mix(in srgb,var(--gacc,#3DD9C1) 55%,transparent);animation:dgPct .9s cubic-bezier(.3,1.7,.5,1) .4s 1 both}
 @keyframes dgPct{0%{scale:1}40%{scale:1.25}100%{scale:1}}
 @media (prefers-reduced-motion:reduce){#s-duel .tags .tag.vf.in::after,.shirt .stags .tag.vf.in::after,#s-duel.on-r .acard.win .pct{animation:none}}
+/* løft 58: Bløffbingo – den sanne kula får en roterende strålekrans bak seg når den avsløres, og kula i fokus får en lysring på bordet */
+html #s-bingo .ball.truth::before{left:50%;top:80px;width:470px;height:470px;margin:-235px 0 0 -235px;border-radius:50%;z-index:-1;
+  background:repeating-conic-gradient(from 0deg,rgba(255,226,150,.30) 0 5deg,transparent 5deg 15deg),radial-gradient(circle,color-mix(in srgb,var(--teal,#3DD9C1) 40%,transparent) 0 22%,transparent 60%);
+  -webkit-mask-image:radial-gradient(circle,#000 18%,rgba(0,0,0,.55) 40%,transparent 70%);mask-image:radial-gradient(circle,#000 18%,rgba(0,0,0,.55) 40%,transparent 70%);
+  animation:dgRaysIn .8s cubic-bezier(.2,.8,.2,1) both,dgPodRays 36s linear .8s infinite}
+@keyframes dgRaysIn{from{opacity:0;scale:.3}to{opacity:1;scale:1}}
+html.lett #s-bingo .ball.truth::before{animation:dgRaysIn .8s cubic-bezier(.2,.8,.2,1) both}
+@media (prefers-reduced-motion:reduce){html #s-bingo .ball.truth::before{animation:none}}
 
 </style>
 <script id="studioJs">/* STUDIO: legger studio-lagene inn i #stage .bg og slår dem på utenfor lobbyen */
