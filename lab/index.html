@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elgfest – testlab</title>
+<style>
+:root{--bg:#120e22;--pan:#1d1736;--line:#3a3160;--tx:#f6f1e7;--dim:#a99fc9;--acc:#ffb547;--ok:#3dd9c1}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--tx);font:14px/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+#wrap{display:flex;height:100vh}
+#tvbox{flex:1;position:relative;min-width:0}
+#tv{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
+#panel{width:330px;flex:none;background:var(--pan);border-left:1px solid var(--line);display:flex;flex-direction:column;overflow:hidden}
+#panel header{padding:12px 14px 8px;border-bottom:1px solid var(--line)}
+#panel h1{margin:0;font-size:17px;letter-spacing:.3px}
+#panel h1 span{color:var(--acc)}
+#status{margin-top:6px;font-size:12px;color:var(--dim);min-height:16px}
+#status b{color:var(--tx)}
+#scroll{flex:1;overflow:auto;padding:10px 14px 16px}
+h2{font-size:11px;text-transform:uppercase;letter-spacing:1.2px;color:var(--dim);margin:14px 0 6px}
+h2:first-child{margin-top:2px}
+#games{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+#games button{position:relative;text-align:left;padding:7px 8px 7px 10px;border-radius:8px;border:1px solid var(--line);background:#261f45;color:var(--tx);font:600 13px/1.2 inherit;cursor:pointer;border-left:4px solid var(--c,#888)}
+#games button:hover{background:#30285a}
+#games button.cur{outline:2px solid var(--acc)}
+#games button.done::after{content:"✓";position:absolute;right:7px;top:6px;color:var(--ok)}
+#games button.note::before{content:"✎";position:absolute;right:20px;top:6px;color:var(--acc);font-size:12px}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.seg{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{border:0;background:#261f45;color:var(--dim);padding:6px 9px;font:600 12px inherit;cursor:pointer}
+.seg button.on{background:var(--acc);color:#1a1430}
+.big{flex:1;padding:10px;border-radius:9px;border:0;font:700 14px inherit;cursor:pointer;background:#30285a;color:var(--tx)}
+.big.skip{background:var(--acc);color:#1a1430}
+.big:active{transform:scale(.97)}
+label.chk{display:flex;gap:7px;align-items:center;cursor:pointer;color:var(--tx)}
+textarea{width:100%;min-height:110px;resize:vertical;border-radius:8px;border:1px solid var(--line);background:#120e22;color:var(--tx);padding:8px;font:13px/1.4 inherit}
+#noteFor{color:var(--acc)}
+.small{font-size:12px;color:var(--dim)}
+.small kbd{background:#30285a;border-radius:4px;padding:0 5px;color:var(--tx);font:600 11px inherit}
+#copied{color:var(--ok);font-size:12px;opacity:0;transition:opacity .3s}
+#copied.on{opacity:1}
+</style>
+</head>
+<body>
+<div id="wrap">
+  <div id="tvbox"><iframe id="tv" title="Elgfest TV" allow="fullscreen; autoplay"></iframe></div>
+  <aside id="panel">
+    <header>
+      <h1>Elgfest <span>testlab</span></h1>
+      <div id="status">Laster …</div>
+    </header>
+    <div id="scroll">
+      <h2>1 · Velg spill (starter med en gang)</h2>
+      <div id="games"></div>
+
+      <h2>2 · Oppsett</h2>
+      <div class="row" style="margin-bottom:7px">
+        <span class="small" style="width:62px">Spillere</span>
+        <div class="seg" id="segN"></div>
+      </div>
+      <div class="row" style="margin-bottom:7px">
+        <span class="small" style="width:62px">Du</span>
+        <div class="seg" id="segMe"><button data-v="1">Spiller med</button><button data-v="0">Ser bare på</button></div>
+      </div>
+      <div class="row" style="margin-bottom:7px">
+        <span class="small" style="width:62px">Tempo</span>
+        <div class="seg" id="segFast"><button data-v="0">Normalt</button><button data-v="1">Raskt (×8)</button></div>
+      </div>
+      <div class="row" style="flex-direction:column;align-items:flex-start;gap:5px">
+        <label class="chk"><input type="checkbox" id="fm"> 🍺 Festmodus (slurker)</label>
+        <label class="chk"><input type="checkbox" id="snd"> 🔊 Lyd og stemme</label>
+      </div>
+
+      <h2>3 · Styr</h2>
+      <div class="row">
+        <button class="big skip" id="skip" title="Hopper over ventetid og nedtelling">⏭ Hopp fram</button>
+        <button class="big" id="again" title="Start samme spill på nytt">↻ På nytt</button>
+      </div>
+      <div class="row" style="margin-top:6px">
+        <button class="big" id="lobby" title="Tilbake til lobbyen uten å starte">🏠 Lobby</button>
+        <button class="big" id="full" title="Fullskjerm for spillet">⛶ Fullskjerm</button>
+      </div>
+      <p class="small">Snarveier: <kbd>N</kbd> hopp fram · <kbd>R</kbd> på nytt. Botene svarer selv. Med «Spiller med» får du en mobil ved siden av TV-en.</p>
+
+      <h2>4 · Notater til <span id="noteFor">spillet</span></h2>
+      <textarea id="note" placeholder="Hva bør endres? Regler, tempo, forklaring, slurker …"></textarea>
+      <div class="row" style="margin-top:6px">
+        <button class="big" id="copy">📋 Kopier alle notater</button>
+      </div>
+      <div id="copied">Kopiert! Lim inn i chatten til Claude.</div>
+    </div>
+  </aside>
+</div>
+<script>
+(function () {
+  'use strict';
+  var GAMES = [
+    ['svar','Svarduell','#3DD9C1'],['tegn','Elgtegning','#FF7A3D'],['bloff','Bløffbingo','#FF8FA3'],
+    ['hvem','Hvem i rommet','#FFD166'],['slag','Slagordfabrikken','#7FD1FF'],['quiz','Sabotasjequiz','#B69CFF'],
+    ['auk','Auksjon i skogen','#B6F07A'],['staf','Tegnestafett','#FFA9E0'],['spion','Elgposter','#9BE15D'],
+    ['raad','Skogsrådet','#FF6B5A'],['tid','Tidslinja','#FFB547'],['est','Gjettometer','#7FD1FF'],
+    ['skrev','Hvem skrev?','#C9A7FF'],['refleks','Reflekser','#FF7A3D'],['dilem','Dilemma','#FFD166'],['chug','Chug','#FFB547']
+  ];
+  var LS = 'elglab-v1';
+  var S = { n: 5, me: 1, fast: 0, fm: false, snd: false, game: null, notes: {}, done: {} };
+  try { var old = JSON.parse(localStorage.getItem(LS) || 'null'); if (old) { for (var k in old) { S[k] = old[k]; } } } catch (e) {}
+  function save() { try { localStorage.setItem(LS, JSON.stringify(S)); } catch (e) {} }
+  function $(id) { return document.getElementById(id); }
+  var tv = $('tv'), stat = $('status');
+
+  // Spillnavn hentes fra spillet selv når det er lastet (holder seg oppdatert)
+  function names() {
+    try {
+      var d = tv.contentDocument; var cards = d.querySelectorAll('#games .gcard[data-g]');
+      if (cards.length) {
+        var list = [];
+        cards.forEach(function (c) { var g = c.dataset.g, nm = (c.getAttribute('aria-label') || g).split(':')[0], col = c.style.getPropertyValue('--acc') || '#888'; list.push([g, nm.trim(), col.trim()]); });
+        GAMES = list;
+      }
+    } catch (e) {}
+  }
+  function renderGames() {
+    var box = $('games'); box.textContent = '';
+    GAMES.forEach(function (g) {
+      var b = document.createElement('button'); b.type = 'button'; b.textContent = g[1]; b.style.setProperty('--c', g[2]);
+      if (S.game === g[0]) { b.classList.add('cur'); }
+      if (S.done[g[0]]) { b.classList.add('done'); }
+      if ((S.notes[g[0]] || '').trim()) { b.classList.add('note'); }
+      b.addEventListener('click', function () { S.game = g[0]; save(); go(true); });
+      box.appendChild(b);
+    });
+    var gn = GAMES.filter(function (g) { return g[0] === S.game; })[0];
+    $('noteFor').textContent = gn ? gn[1] : 'spillet';
+    $('note').value = S.game ? (S.notes[S.game] || '') : (S.notes._ || '');
+  }
+  function seg(id, key, vals) {
+    var el = $(id);
+    if (vals) { el.textContent = ''; vals.forEach(function (v) { var b = document.createElement('button'); b.dataset.v = v; b.textContent = v; el.appendChild(b); }); }
+    function upd() { [].forEach.call(el.children, function (b) { b.classList.toggle('on', String(S[key]) === b.dataset.v); }); }
+    [].forEach.call(el.children, function (b) { b.addEventListener('click', function () { S[key] = +b.dataset.v; save(); upd(); if (key === 'fast') { go(!!S.game && G() && G().H.phase !== 'lobby'); } }); });
+    upd();
+  }
+  seg('segN', 'n', [3, 4, 5, 6, 7, 8]); seg('segMe', 'me'); seg('segFast', 'fast');
+  $('fm').checked = !!S.fm; $('snd').checked = !!S.snd;
+  $('fm').addEventListener('change', function () { S.fm = this.checked; save(); });
+  $('snd').addEventListener('change', function () { S.snd = this.checked; save(); var pv = null; try { pv = localStorage.getItem('elgSnd'); } catch (e) {} applySound(); try { if (pv === null) { localStorage.removeItem('elgSnd'); } else { localStorage.setItem('elgSnd', pv); } } catch (e) {} });
+  $('note').addEventListener('input', function () { S.notes[S.game || '_'] = this.value; save(); renderGames(); });
+
+  function W() { try { return tv.contentWindow; } catch (e) { return null; } }
+  function G() { var w = W(); return w && w.__elg; }
+
+  // ---- lyd: av som standard. Ingenting spilles før du skrur på selv.
+  var mutedHooks = false;
+  function applySound() {
+    var w = W(), g = G(); if (!w) { return; }
+    try { if (g && g.SFX && g.SFX.set) { g.SFX.set(!!S.snd); } } catch (e) {}
+    try {
+      if (!mutedHooks) {
+        mutedHooks = true;
+        var MP = w.HTMLMediaElement.prototype, op = MP.play;
+        MP.play = function () { if (!S.snd) { this.muted = true; } return op.apply(this, arguments); };
+        if (w.speechSynthesis) { var os = w.speechSynthesis.speak.bind(w.speechSynthesis); w.speechSynthesis.speak = function (u) { if (S.snd) { os(u); } }; }
+        var AC = w.AudioContext || w.webkitAudioContext;
+        if (AC) { var or = AC.prototype.resume; AC.prototype.resume = function () { if (!S.snd) { return Promise.resolve(); } return or.apply(this, arguments); }; }
+      }
+      w.document.querySelectorAll('audio,video').forEach(function (m) { m.muted = !S.snd; });
+    } catch (e) {}
+  }
+
+  var token = 0, prevSnd = null;
+  function go(start) {
+    var my = ++token;
+    mutedHooks = false;
+    try { prevSnd = localStorage.getItem('elgSnd'); if (!S.snd) { localStorage.setItem('elgSnd', '0'); } } catch (e) {}
+    stat.innerHTML = 'Laster spillet …';
+    tv.src = '../?lab=' + Date.now() + '#tv' + (S.fast ? '-fast' : '');
+    var t0 = Date.now();
+    (function wait() {
+      if (my !== token) { return; }
+      var g = G();
+      if (!g || !g.H || !W().document.getElementById('startBtn')) { if (Date.now() - t0 > 30000) { stat.textContent = 'Fikk ikke lastet spillet. Prøv 🏠 Lobby.'; return; } return setTimeout(wait, 200); }
+      applySound();
+      try { if (prevSnd === null) { localStorage.removeItem('elgSnd'); } else { localStorage.setItem('elgSnd', prevSnd); } } catch (e) {}
+      names(); renderGames(); hookKeys();
+      if (!start || !S.game) { return; }
+      setTimeout(function () { if (my === token) { setup(my); } }, 1200);
+    })();
+  }
+  function setup(my) {
+    var g = G(), w = W(), d = w.document, H = g.H;
+    if (H.phase !== 'lobby') { return; }
+    try { if (S.fm && !g.FM.on) { g.fmCycle(); } } catch (e) {}
+    g.pickGame(S.game);
+    function bots() { var n = 0; while (H.players.length < S.n && n++ < 10) { g.addBot(); } }
+    function startNow() {
+      setTimeout(function () {
+        if (my !== token) { return; }
+        bots();
+        var sb = d.getElementById('startBtn'); sb.disabled = false; sb.click();
+        S.done[S.game] = 1; save(); renderGames();
+      }, 900);
+    }
+    if (S.me) {
+      g.openDemo();
+      var t0 = Date.now();
+      (function join() {
+        if (my !== token) { return; }
+        var inp = d.querySelector('#sideFrame #nameIn'), btn = d.querySelector('#sideFrame .send');
+        if (!inp || !btn) { if (Date.now() - t0 < 5000) { return setTimeout(join, 150); } bots(); return startNow(); }
+        var nm = 'Jens'; try { nm = localStorage.getItem('elgfest-navn') || 'Jens'; } catch (e) {}
+        inp.value = nm; inp.dispatchEvent(new w.Event('input', { bubbles: true })); btn.click();
+        startNow();
+      })();
+    } else { bots(); startNow(); }
+  }
+
+  function skip() { var g = G(); if (!g) { return; } g.H.skip = true; if (g.H.endsAt > Date.now()) { g.H.endsAt = Date.now(); } }
+  $('skip').addEventListener('click', skip);
+  $('again').addEventListener('click', function () { go(true); });
+  $('lobby').addEventListener('click', function () { go(false); });
+  $('full').addEventListener('click', function () { var e = $('tvbox'); (e.requestFullscreen || e.webkitRequestFullscreen).call(e); });
+  function key(e) {
+    var t = e.target && e.target.tagName; if (t === 'TEXTAREA' || t === 'INPUT') { return; }
+    if (e.key === 'n' || e.key === 'N') { skip(); } else if (e.key === 'r' || e.key === 'R') { go(true); }
+  }
+  document.addEventListener('keydown', key);
+  function hookKeys() { try { W().document.addEventListener('keydown', key); } catch (e) {} }
+
+  $('copy').addEventListener('click', function () {
+    var out = ['Notater fra testlab (' + new Date().toLocaleString('no-NO') + '):'];
+    GAMES.forEach(function (g) { var n = (S.notes[g[0]] || '').trim(); if (n) { out.push('', '■ ' + g[1], n); } });
+    if ((S.notes._ || '').trim()) { out.push('', '■ Generelt', S.notes._.trim()); }
+    if (out.length === 1) { out.push('(ingen notater ennå)'); }
+    var txt = out.join('\n');
+    function ok() { $('copied').classList.add('on'); setTimeout(function () { $('copied').classList.remove('on'); }, 2500); }
+    if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(txt).then(ok, fallback); } else { fallback(); }
+    function fallback() { var ta = document.createElement('textarea'); ta.value = txt; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); ok(); } catch (e) {} ta.remove(); }
+  });
+
+  var PH = { lobby: 'Lobby', end: 'Ferdig', podium: 'Pallen' };
+  setInterval(function () {
+    var g = G(); if (!g || !g.H) { return; }
+    var H = g.H, gn = GAMES.filter(function (x) { return x[0] === H.game; })[0];
+    var left = H.endsAt > Date.now() ? Math.ceil((H.endsAt - Date.now()) / 1000) + ' s igjen' : '';
+    stat.innerHTML = '';
+    var b = document.createElement('b'); b.textContent = gn ? gn[1] : H.game; stat.appendChild(b);
+    stat.appendChild(document.createTextNode(' · ' + (PH[H.phase] || H.phase) + ' · ' + H.players.length + ' spillere' + (left ? ' · ' + left : '') + (g.FM && g.FM.on ? ' · 🍺' : '')));
+  }, 500);
+
+  renderGames();
+  go(false);
+})();
+</script>
+</body>
+</html>
