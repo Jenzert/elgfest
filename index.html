@@ -24916,6 +24916,15 @@ html .kqpc{background-color:#07060d}
 html .kqpc-a{background-image:radial-gradient(ellipse 80% 60% at 50% 45%,#3a1020,#07060d)}
 html .kqpc-u{background-image:radial-gradient(ellipse 80% 60% at 50% 45%,#16301c,#07060d)}
 html .kqpc-j{background-image:radial-gradient(ellipse 80% 60% at 50% 45%,#3a2a10,#07060d)}
+/* løft 66: mobilens «Pssst.» før Djevelelgen – to røde øyne som blunker langt inne i mørket, med svak glød rundt, og 👀 som kikker fra side til side */
+.vcp-dark{position:relative;isolation:isolate}
+.vcp-dark::after{content:"";display:block;width:220px;height:110px;margin:26px auto 0;pointer-events:none;
+  background:radial-gradient(circle 5px at 89px 55px,#ff3b2a 0 2px,rgba(255,40,20,.55) 4px,transparent 5px),radial-gradient(circle 5px at 131px 55px,#ff3b2a 0 2px,rgba(255,40,20,.55) 4px,transparent 5px),radial-gradient(ellipse 50% 50% at 50% 50%,rgba(200,30,15,.28),transparent 70%);
+  animation:dgEyes 4.2s steps(1) infinite}
+@keyframes dgEyes{0%,8%{opacity:.15}10%,46%{opacity:1}47%,49%{opacity:.15}50%,80%{opacity:1}81%,100%{opacity:.15}}
+.vcp-dark b{animation:dgPeek 2.2s ease-in-out infinite}
+@keyframes dgPeek{0%,20%{translate:0 0}35%,55%{translate:-10px 0}70%,90%{translate:10px 0}100%{translate:0 0}}
+@media (prefers-reduced-motion:reduce){.vcp-dark::after,.vcp-dark b{animation:none}}
 
 </style>
 <script id="studioJs">/* STUDIO: legger studio-lagene inn i #stage .bg og slår dem på utenfor lobbyen */
