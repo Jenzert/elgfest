@@ -24862,6 +24862,12 @@ html #s-bingo .ball.truth::before{left:50%;top:80px;width:470px;height:470px;mar
 @keyframes dgRaysIn{from{opacity:0;scale:.3}to{opacity:1;scale:1}}
 html.lett #s-bingo .ball.truth::before{animation:dgRaysIn .8s cubic-bezier(.2,.8,.2,1) both}
 @media (prefers-reduced-motion:reduce){html #s-bingo .ball.truth::before{animation:none}}
+/* løft 59: Elgtegning – tegningen henger under en messinglampe: varmt lys faller ovenfra, kantene på papiret går svakt i skygge */
+#s-draw .paper::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:3;mix-blend-mode:multiply;
+  background:radial-gradient(ellipse 75% 85% at 50% 8%,rgba(255,244,220,0) 0,rgba(255,236,200,0) 45%,rgba(214,190,150,.32) 100%),linear-gradient(180deg,rgba(255,226,170,.16),rgba(255,226,170,0) 40%)}
+#s-draw .paper::after{content:"";position:absolute;left:50%;top:-34px;width:190px;height:16px;margin-left:-95px;border-radius:8px 8px 40px 40px;pointer-events:none;z-index:4;
+  background:linear-gradient(180deg,#f4d58a,#b78a3a 55%,#6e4e1c);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 3px 6px rgba(0,0,0,.45),0 26px 50px 6px rgba(255,220,150,.32);opacity:0;transition:opacity .6s ease .8s}
+#s-draw.on-p .paper::after{opacity:1}
 
 </style>
 <script id="studioJs">/* STUDIO: legger studio-lagene inn i #stage .bg og slår dem på utenfor lobbyen */
