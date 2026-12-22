@@ -24538,6 +24538,10 @@ html .est .eruler .eunit{padding:2px 10px;border-radius:999px;background:rgba(16
 /* løft 47: Skrivetid i galleriet/detektivkontoret (Tegnestafett, Elgtegning, Auksjon, Slagord, Hvem skrev?) – raden var forskjøvet mot høyre, så siste spiller sto utenfor scenen; nå midt på scenen som i Svarduell (ved 6+ spillere som før) */
 #s-write .tiles{left:250px;right:250px}
 #s-write .tiles:has(> .tile:nth-child(6)){left:330px;right:70px}
+/* løft 48: Skrivetid – overskrift og tidslinje følger spillerraden inn på midten av scenen (de lå forskjøvet mot høyre etter løft 47) */
+#s-write:not(:has(.tile:nth-child(6))) .head{left:200px;right:200px}
+#s-write:not(:has(.tile:nth-child(6))) .timer{left:290px;right:290px}
+#s-write:not(:has(.tile:nth-child(6))) .secs{right:290px}
 
 </style>
 <script id="studioJs">/* STUDIO: legger studio-lagene inn i #stage .bg og slår dem på utenfor lobbyen */
