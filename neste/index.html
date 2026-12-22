@@ -24867,6 +24867,12 @@ html.lett #s-bingo .ball.truth::before{animation:dgRaysIn .8s cubic-bezier(.2,.8
 #s-draw .paper::after{content:"";position:absolute;left:50%;top:-34px;width:190px;height:16px;margin-left:-95px;border-radius:8px 8px 40px 40px;pointer-events:none;z-index:4;
   background:linear-gradient(180deg,#f4d58a,#b78a3a 55%,#6e4e1c);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 3px 6px rgba(0,0,0,.45),0 26px 50px 6px rgba(255,220,150,.32);opacity:0;transition:opacity .6s ease .8s}
 #s-draw.on-p .paper::after{opacity:1}
+/* løft 60: Sabotasjequiz – når fasiten avsløres, sveiper et lysglimt over det riktige svaret */
+html #s-quiz .qopts .qt.yes::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:1;
+  background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.12) 44%,rgba(255,250,230,.45) 50%,rgba(255,255,255,.12) 56%,transparent 65%) no-repeat;background-size:260% 100%;background-position:160% 0;
+  animation:dgQtGlint 1.1s cubic-bezier(.45,0,.25,1) .25s 1 both}
+@keyframes dgQtGlint{from{background-position:160% 0}to{background-position:-60% 0}}
+@media (prefers-reduced-motion:reduce){html #s-quiz .qopts .qt.yes::before{animation:none;opacity:0}}
 
 </style>
 <script id="studioJs">/* STUDIO: legger studio-lagene inn i #stage .bg og slår dem på utenfor lobbyen */
