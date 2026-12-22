@@ -7404,7 +7404,15 @@ var pal = PAL[i][L[6]], sc = new THREE.Scene(); lights(sc); var g = armGroup(sid
 var b = side < 0 ? ARM_BOX.l : ARM_BOX.r;
 return (cache[k] = shot(sc, b[0], b[1], b[2], b[3]));
 }
-return { head: headURL, body: bodyURL, arm: armURL, HB: HEAD_BOX, AB: ARM_BOX, ok: function () { return !!renderer(); } };
+/*HENR-FIG*/ function full3d(i, mood, c, L, o) { o = o || {}; L = lookPad(L); var pal = PAL[i][L[6]], root = new THREE.Group(), g = new THREE.Group(); g.rotation.y = -0.08; root.add(g);
+reseed(i + 40); tail(g, i, pal, L); torso(g, L[2], c, i, pal, L); if (!o.sit) { lower(g, L[3], c, i, pal); shoes(g, c); }
+g.add(cyl(8, 9.5, 8, furLimb(pal.h), 0, TY + 17, -1, 24)); if (i === 6) { var sp = new THREE.Group(); sp.position.set(0, TY + 2, -3); sp.scale.set(0.8, 0.92, 0.75); spines(sp, pal, 18, true); g.add(sp); } neckwear(g, L[4], i, c, pal);
+var arms = [-1, 1].map(function (sd) { var a = armGroup(sd, L[2], c, i, pal, sd > 0 ? L[5] : 0), sx = (sd < 0 ? SH.l[0] : SH.r[0]) - 50, sy = 70 - SH.l[1], pv = new THREE.Group(); pv.position.set(sx, sy, 0); a.position.set(-sx, -sy, 0); pv.add(a); pv.rotation.y = -0.08; root.add(pv); return pv; });
+var hp = new THREE.Group(); hp.position.set(0, TY + 20, 0); root.add(hp); var hh = head(i, mood, L, c); hh.position.set(0, 8 - (TY + 20), 0); hh.rotation.set(0.05, -0.1, 0); hp.add(hh);
+root.traverse(function (m) { if (m.isMesh) { m.castShadow = true; } });
+return { g: root, head: hp, h: hh, armL: arms[0], armR: arms[1] }; }
+function head3d(i, mood, c, L) { L = lookPad(L); var hh = head(i, mood, L, c); hh.position.set(0, 8 - (TY + 20), 0); hh.rotation.set(0.05, -0.1, 0); hh.traverse(function (m) { if (m.isMesh) { m.castShadow = true; } }); return hh; } /*HENR-FIG-END*/
+return { full3d: full3d, head3d: head3d, head: headURL, body: bodyURL, arm: armURL, HB: HEAD_BOX, AB: ARM_BOX, ok: function () { return !!renderer(); } };
 })();
 // ---------- hook the SVG builders up to the 3D renders ----------
 (function () {
@@ -15164,6 +15172,224 @@ async function kinoDod3D(kind, p) {
 }
 window.kinoDod3D = kinoDod3D; window.kd3Pose = kd3Pose; window.kd3Reset = function () { kd3Reset(KB3); };
 
+/*HENR-JS*/
+// ---- HENR: henrettelsen i Skogsrådet med ekte 3D-figur (i stedet for pappskilt), treff, sakte fall og FELT i samme skog ----
+(function () { // henr
+if (typeof THREE === 'undefined' || typeof kb3Pose !== 'function' || typeof FIG3 === 'undefined' || !FIG3 || !FIG3.full3d) { return; }
+var oPose = kb3Pose, oPrep = kinoBullet3DPrep, oShot = kinoBullet3D, oFall = kinoFeltFall, oFelt = kinoFelt;
+var V = THREE.Vector3, S = kb3Sm, TI = 2.32, TL = 4.25, TEND = 9.5;
+function lerp(a, b, k) { return a + (b - a) * k; }
+// bygger figuren til den som skal henrettes, med to hoder (redd og knust) og en pivot ved føttene
+function hvBuild(K, p) {
+  var L = typeof lookOf === 'function' ? lookOf(p.c) : null, i = ((p.a || 0) % 8 + 8) % 8;
+  var f = FIG3.full3d(i, 'wow', p.c, L), sad = FIG3.head3d(i, 'sad', p.c, L); sad.visible = false; f.head.add(sad);
+  var pivot = new THREE.Group(), fall = new THREE.Group(), yaw = new THREE.Group(); pivot.add(fall); fall.add(yaw); yaw.add(f.g);
+  // mål hodet og skaler slik at hodets midte havner der kula sikter (2,45 over bakken)
+  f.g.updateMatrixWorld(true); var hb = new THREE.Box3().setFromObject(f.h), hc = new V(); hb.getCenter(hc);
+  var s = 2.45 / (hc.y + 66); f.g.scale.setScalar(s); f.g.position.y = 66 * s;
+  var mats = []; pivot.traverse(function (o) { if (o.isMesh) { o.receiveShadow = false; (Array.isArray(o.material) ? o.material : [o.material]).forEach(function (m) { if (m && m.color && mats.indexOf(m) < 0) { mats.push(m); } }); } });
+  // materialer deles med figurene i spillet: lag egne kopier så forkulling ikke smitter
+  var map = new Map(); pivot.traverse(function (o) { if (o.isMesh) { if (Array.isArray(o.material)) { o.material = o.material.map(function (m) { if (!map.has(m)) { map.set(m, m.clone()); } return map.get(m); }); } else if (o.material) { if (!map.has(o.material)) { map.set(o.material, o.material.clone()); } o.material = map.get(o.material); } } });
+  mats = []; map.forEach(function (m) { if (m.color) { m.userData.c0 = m.color.clone(); mats.push(m); } });
+  K.sc.add(pivot);
+  return { pivot: pivot, fall: fall, yaw: yaw, f: f, sad: sad, s: s, mats: mats, vc: 1, hc: (hc.y + 66) * s, k: p.k };
+}
+// treff: gnister og pelsdotter fra hodet, støv når kroppen treffer bakken
+function fxBuild(K) {
+  if (K.hfx) { return K.hfx; }
+  var dotT = K.dust.material.map, smT = K.puffs[0].s.material.map, X = {}, r = kd3Rnd(77);
+  function pts(n, col, size, add) { var P = new Float32Array(n * 3), G = new THREE.BufferGeometry(); G.setAttribute('position', new THREE.BufferAttribute(P, 3)); var o = new THREE.Points(G, new THREE.PointsMaterial({ map: dotT, size: size, color: col, transparent: true, depthWrite: false, blending: add ? THREE.AdditiveBlending : THREE.NormalBlending, toneMapped: !add })); o.frustumCulled = false; o.visible = false; K.sc.add(o); var vv = []; for (var q = 0; q < n; q++) { vv.push(new V(r() - 0.5, r() - 0.3, r() - 0.5).normalize().multiplyScalar(0.6 + r() * 2.6)); } return { o: o, P: P, v: vv }; }
+  X.sp = pts(90, 0xffc46a, 0.07, true); X.fur = pts(60, 0xf3ece2, 0.09, false);
+  X.dust = []; for (var q = 0; q < 14; q++) { var sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: smT, color: 0x6d6452, transparent: true, depthWrite: false, opacity: 0 })); sp.visible = false; K.sc.add(sp); var a = q / 14 * 6.283 + r() * 0.3; X.dust.push({ s: sp, dx: Math.cos(a), dz: Math.sin(a), sp: 0.8 + r() * 1.6, r: r() * 6 }); }
+  X.hitL = new THREE.PointLight(0xffb060, 0, 5, 2); K.sc.add(X.hitL);
+  K.hfx = X; return X;
+}
+// figurene bygges og kompileres på forhånd, én per ledig øyeblikk mens Skogsrådet spilles
+var HVC = {};
+function hvKey(p) { return p.k + '|' + p.a + '|' + p.c + '|' + (typeof LOOK !== 'undefined' && LOOK[p.c] ? String(LOOK[p.c]) : ''); }
+function hvGet(K, p) {
+  var key = hvKey(p), H = HVC[key];
+  if (!H || H.K !== K) { H = hvBuild(K, p); H.K = K; H.key = key; HVC[key] = H; K.R.compile(K.sc, K.cam); H.sad.visible = true; K.R.compile(K.sc, K.cam); H.sad.visible = false; }
+  Object.keys(HVC).forEach(function (k) { if (HVC[k] !== H && HVC[k].K === K) { HVC[k].pivot.visible = false; } });
+  return H;
+}
+function hvWarmAll() {
+  var K = KB3; if (!K || !H || !H.players) { return; }
+  var todo = H.players.filter(function (p) { var c = HVC[hvKey(p)]; return !c || c.K !== K; });
+  if (!todo.length) { return; }
+  (window.requestIdleCallback || function (f) { return setTimeout(f, 200); })(function () {
+    var K2 = KB3; if (!K2 || K2.cont || (K2.wrap && K2.wrap.isConnected)) { setTimeout(hvWarmAll, 1500); return; }
+    try { fxBuild(K2); hookScene(K2); var Hh = hvGet(K2, todo[0]); Hh.pivot.visible = false; } catch (e) { return; }
+    setTimeout(hvWarmAll, 700);
+  }, { timeout: 4000 });
+}
+var oWarm = kb3Warm;
+kb3Warm = function () { oWarm(); var n = 0; (function wt() { if (KB3) { setTimeout(hvWarmAll, 1200); return; } if (++n < 40) { setTimeout(wt, 1000); } })(); };
+window.kb3Warm = kb3Warm;
+function setVc(H, vc) { if (Math.abs(H.vc - vc) < 0.004) { return; } H.vc = vc; H.mats.forEach(function (m) { m.color.copy(m.userData.c0).multiplyScalar(vc); }); }
+// dødsscenene (lyn, gran, ulv) styrer pappskiltet; her flytter vi den ekte figuren etter det
+function hvSync() {
+  var K = KB3, H = K && K.hv; if (!H) { return; }
+  if (!(K.dd && K.dd.g.visible)) { if (K.hvMode !== 'bullet') { H.pivot.visible = false; } else { K.vic.visible = false; } return; }
+  K.hvMode = 'kd3';
+  var v = K.vic; H.pivot.visible = v.visible; H.pivot.position.set(v.position.x, 0, v.position.z); H.pivot.rotation.set(0, 0.25, 0); H.fall.rotation.set(0, 0, 0); H.yaw.rotation.set(0, 0, 0);
+  var sy = v.scale.y / 3.36; H.fall.scale.set(sy < 1 ? 1.25 : 1, sy, sy < 1 ? 1.25 : 1); setVc(H, v.material.color.r);
+  H.sad.visible = sy < 0.9 || v.material.color.r < 0.9; H.f.h.visible = !H.sad.visible; H.f.head.rotation.set(0, 0, 0); H.f.armL.rotation.z = 0; H.f.armR.rotation.z = 0;
+  v.visible = false; H.pivot.updateMatrixWorld(true);
+}
+function hookScene(K) { if (K.sc.__hv) { return; } K.sc.__hv = 1; K.sc.onBeforeRender = function () { try { hvSync(); } catch (e) {} }; }
+
+var _a = null;
+kb3Pose = function (t, prime) {
+  var K = KB3; if (!K) { return; } var H = K.hv; if (!H) { return oPose(t, prime); }
+  K.hvMode = 'bullet'; hookScene(K);
+  if (!_a) { _a = { m: new V(), hd: new V(), d: new V(), c: new V(), l: new V(), q: new V(), up: new V(0, 1, 0), side: new V(), upv: new V(), land: new V() }; }
+  var A = _a, n = prime ? 50 : 1, i, j;
+  for (i = 0; i < n; i++) { K.e.tick(performance.now() + (prime ? i * 16 : 0)); }
+  if (K.parts.rArm) { K.parts.rArm.visible = true; } if (K.parts.rHang) { K.parts.rHang.visible = false; }
+  K.eg.updateMatrixWorld(true); K.tip.getWorldPosition(A.m);
+  // offeret står med ryggen til elgen og ser rett fram (elgen sniker seg inn bakfra)
+  var vp = K.vic.position; A.d.set(vp.x - A.m.x, 0, vp.z - A.m.z).normalize();
+  H.pivot.visible = true; H.pivot.position.set(vp.x, 0, vp.z); H.pivot.rotation.set(0, Math.atan2(A.d.x, A.d.z), 0); H.fall.scale.set(1, 1, 1); setVc(H, 1);
+  var u = t - TI, hitK = u > 0 ? 1 : 0;
+  // fallet: rykk i hodet, knærne gir etter, så faller kroppen forover i sakte film og treffer bakken
+  var th = 0, lift = 0, hx = 0;
+  if (u > 0) {
+    var kf = Math.min(1, u / (TL - TI)); th = 1.42 * Math.pow(S(0, 1, kf * 0.55 + kf * kf * 0.45), 1.15);
+    if (t > TL) { var bt = t - TL; th = 1.42 - 0.07 * Math.abs(Math.sin(bt * 10)) * Math.exp(-bt * 5); }
+    lift = 0.22 * S(0.55, 1, kf); hx = 0.55 * Math.exp(-u * 7) * Math.sin(Math.min(u * 18, 3.14));
+  }
+  H.fall.rotation.set(th, 0, 0); H.fall.position.set(0, lift, -0.25 * S(0, 0.25, u > 0 ? u : 0)); H.yaw.rotation.set(0, u > 0 ? 1.45 * S(0.1, 1.7, u) : 0.35 * S(2.0, 2.3, t), 0);
+  H.f.head.rotation.set(0.25 * S(0, 0.08, u) + hx, u > 0 ? 0.25 * S(0.2, 1.2, u) : 0.3 * S(1.9, 2.25, t), u > 0 ? -0.2 * S(1.2, 2.0, u) : 0);
+  var arm = u > 0 ? S(0.05, 0.9, u) * (1 - 0.6 * S(1.8, 2.3, u)) : 0; H.f.armL.rotation.z = -1.3 * arm; H.f.armR.rotation.z = 1.5 * arm;
+  H.sad.visible = u > 0.02; H.f.h.visible = !H.sad.visible;
+  if (t < 2.2) { var tr = Math.sin(t * 47) * 0.006; H.yaw.rotation.z = tr; } else { H.yaw.rotation.z = 0; }
+  H.pivot.updateMatrixWorld(true); K.vic.visible = false; K.vShadow.visible = true; K.vShadow.position.set(vp.x + A.d.x * 1.2 * S(0, 1, th / 1.42), 0.02, vp.z + A.d.z * 1.2 * S(0, 1, th / 1.42));
+  // siktepunktet er hodets midte slik figuren står før treffet
+  A.hd.set(vp.x, H.hc, vp.z);
+  var d3 = A.q.copy(A.hd).sub(A.m), Ld = d3.length(); d3.normalize();
+  var ub = 0.05 + 0.75 * S(0.15, 2.05, t) * 0.9 + 0.75 * 0.1 * Math.min(1, t / 2.05); if (t > 2.05) { ub = 0.8 + 0.2 * S(2.05, TI, t); }
+  K.bullet.position.copy(A.m).addScaledVector(d3, Ld * ub); K.bullet.quaternion.setFromUnitVectors(new V(1, 0, 0), d3); K.bullet.visible = t < TI; K.bullet.rotateX(t * 9);
+  var tl = Math.min(Ld * ub, 1.6); K.trail.scale.set(tl, 1, 1); K.trail.position.copy(K.bullet.position).addScaledVector(d3, -tl / 2); K.trail.quaternion.setFromUnitVectors(new V(1, 0, 0), d3); K.trail.visible = K.bullet.visible;
+  K.glowS.position.copy(K.bullet.position); K.glowS.material.opacity = K.bullet.visible ? 0.55 : 0;
+  K.rings.forEach(function (rg, j2) { var u0 = 0.12 + j2 * 0.12, born = Math.min(ub, 1) - u0 - (t > TI ? (t - TI) * 0.25 : 0); rg.visible = born > 0 && born < 0.5; if (!rg.visible) { return; } rg.position.copy(A.m).addScaledVector(d3, Ld * u0); rg.quaternion.setFromUnitVectors(new V(0, 0, 1), d3); rg.scale.setScalar(0.12 + born * 1.3); rg.material.opacity = 0.75 * (1 - born / 0.5); });
+  var fk = Math.max(0, 1 - t / 0.45); K.flash.position.copy(A.m).addScaledVector(d3, 0.18); K.flash.scale.setScalar(0.4 + 1.4 * fk); K.flash.material.opacity = fk; K.flash.material.rotation = t * 0.6; K.flashL.position.copy(K.flash.position); K.flashL.intensity = 40 * fk * fk;
+  var ts = Math.min(t, 2.6) + Math.max(0, t - 2.6) * 0.5;
+  K.puffs.forEach(function (pf, j2) { var age = 0.08 + ts * 0.35; pf.s.position.copy(A.m).addScaledVector(d3, 0.1 + j2 * 0.035).addScaledVector(pf.v, age); var s = 0.15 + age * 0.9; pf.s.scale.set(s, s, 1); pf.s.material.opacity = 0.5 * Math.max(0, 1 - age / 1.6); pf.s.material.rotation = pf.r + t * 0.2; });
+  var sd0 = A.side.crossVectors(d3, A.up).normalize(), tc = Math.min(t, 3.2); K.casing.position.copy(A.m).addScaledVector(d3, -0.3 - 0.05 * tc).addScaledVector(sd0, 0.35 + 0.25 * tc).add(new V(0, Math.max(-A.m.y + 0.05, 0.25 + 0.3 * tc - 0.06 * tc * tc - (t > 2.6 ? 1.6 * (t - 2.6) * (t - 2.6) : 0)), 0)); K.casing.rotation.set(tc * 3.1, 0.6, tc * 4.3);
+  K.key.target.position.set(K.eg.position.x, 2.5, K.eg.position.z); K.beam.position.set(K.eg.position.x - 0.4, 7.5, K.eg.position.z + 0.4); K.beam.rotation.z = -0.08;
+  K.vKey.position.set(vp.x + A.d.x * 3 + A.d.z * 3.5, 8, vp.z + A.d.z * 3 - A.d.x * 3.5); K.vKey.target.position.set(vp.x + A.d.x * 1.4 * S(0, 1, th / 1.42), 1.2, vp.z + A.d.z * 1.4 * S(0, 1, th / 1.42)); K.vKey.intensity = 5;
+  // treffeffekter
+  var X = fxBuild(K);
+  var su = u > 0 ? u : -1;
+  X.sp.o.visible = su > 0 && su < 0.9; X.fur.o.visible = su > 0 && su < 2.2;
+  if (su > 0) {
+    var ag = Math.min(su, 0.9); for (j = 0; j < X.sp.v.length; j++) { var vv = X.sp.v[j]; X.sp.P[j * 3] = A.hd.x + (vv.x + d3.x * 2.2) * ag * 1.4; X.sp.P[j * 3 + 1] = Math.max(0.03, A.hd.y + vv.y * ag * 1.4 - 2.5 * ag * ag); X.sp.P[j * 3 + 2] = A.hd.z + (vv.z + d3.z * 2.2) * ag * 1.4; }
+    X.sp.o.geometry.attributes.position.needsUpdate = true; X.sp.o.material.opacity = Math.max(0, 1 - su / 0.9);
+    var af = Math.min(su, 2.2); for (j = 0; j < X.fur.v.length; j++) { var fv = X.fur.v[j], k1 = 1 - Math.exp(-af * 3); X.fur.P[j * 3] = A.hd.x + (fv.x * 0.6 + d3.x * 0.5) * k1 + Math.sin(af * 3 + j) * 0.05; X.fur.P[j * 3 + 1] = Math.max(0.03, A.hd.y + fv.y * 0.35 * k1 - 0.35 * af); X.fur.P[j * 3 + 2] = A.hd.z + (fv.z * 0.6 + d3.z * 0.5) * k1; }
+    X.fur.o.geometry.attributes.position.needsUpdate = true; X.fur.o.material.opacity = 0.9 * Math.max(0, 1 - af / 2.2);
+  }
+  X.hitL.position.copy(A.hd); X.hitL.intensity = su > 0 ? 30 * Math.exp(-su * 9) : 0;
+  A.land.set(vp.x + A.d.x * 2.3, 0, vp.z + A.d.z * 2.3);
+  var la = t - TL; X.dust.forEach(function (q) { q.s.visible = la > 0 && la < 3; if (!q.s.visible) { return; } var rr = q.sp * (1 - Math.exp(-la * 2.4)); q.s.position.set(A.land.x + q.dx * rr - A.d.x * 0.8, 0.25 + la * 0.22, A.land.z + q.dz * rr * 0.8 - A.d.z * 0.8); var s = 0.7 + la * 0.9; q.s.scale.set(s, s * 0.7, 1); q.s.material.opacity = 0.5 * Math.min(1, la * 6) * Math.max(0, 1 - la / 2.6); q.s.material.rotation = q.r + la * 0.2; });
+  // kamera: 1) elgen og flammen, 2) rundt kula, 3) offeret i profil idet kula kommer, 4) fra siden mens kroppen faller, 5) ovenfra over den som ligger
+  var side = A.side.crossVectors(d3, A.up).normalize(), upv = A.upv.crossVectors(side, d3).normalize(), bp = K.bullet.position, fov = 34, sh = 0;
+  if (t < 0.5) {
+    var k1c = t / 0.5; K.eg.getWorldPosition(A.l); A.l.y = 4.6;
+    A.c.copy(A.m).addScaledVector(d3, 1.6 - 0.3 * k1c).addScaledVector(side, 2.7 - 0.2 * k1c).add(new V(0, 0.45, 0));
+    A.l.lerpVectors(A.m, A.l, 0.45); fov = 40 - 4 * k1c;
+  } else if (t < 2.02) {
+    var k2 = S(0.5, 2.02, t), a = 0.35 + 2.45 * k2, r2 = 1.25 - 0.25 * Math.sin(k2 * Math.PI);
+    A.c.copy(bp).addScaledVector(d3, Math.cos(a) * r2).addScaledVector(side, -Math.sin(a) * r2).addScaledVector(upv, 0.22);
+    A.l.copy(bp).addScaledVector(d3, 0.15); fov = 34 - 6 * Math.sin(k2 * Math.PI);
+  } else if (t < TI + 0.32) {
+    var k3 = S(2.02, TI + 0.3, t);
+    A.c.copy(A.hd).addScaledVector(side, -4.4 + 0.5 * k3).addScaledVector(d3, 2.0).add(new V(0, 0.1, 0));
+    A.l.copy(A.hd).addScaledVector(d3, -0.7 + 0.4 * k3).add(new V(0, -0.35, 0)); fov = 30 - 4 * k3; sh = u > 0 ? 3 * Math.exp(-u * 10) : 0;
+  } else if (t < TL + 0.9) {
+    var k4 = S(TI + 0.32, TL + 0.9, t), cx = lerp(0.6, 1.5, k4);
+    A.c.set(vp.x, 0, vp.z).addScaledVector(d3, cx).addScaledVector(side, lerp(-6.2, -5.4, k4)); A.c.y = lerp(1.1, 0.75, k4);
+    A.l.set(vp.x, 0, vp.z).addScaledVector(d3, lerp(0.7, 1.7, k4)); A.l.y = lerp(1.45, 0.6, k4); fov = 36;
+    sh = t > TL ? 2.2 * Math.exp(-(t - TL) * 6) : 0;
+  } else {
+    var k5 = S(TL + 0.9, TEND, t);
+    A.c.set(vp.x, 0, vp.z).addScaledVector(d3, lerp(1.2, 1.6, k5)).addScaledVector(side, lerp(-4.8, -3.9, k5)); A.c.y = lerp(1.9, 3.0, k5);
+    A.l.set(vp.x, 0, vp.z).addScaledVector(d3, 1.5); A.l.y = 0.45; fov = lerp(36, 31, k5);
+  }
+  if (sh) { var tt = performance.now() / 1000; A.c.x += Math.sin(tt * 91) * 0.03 * sh; A.c.y += Math.sin(tt * 73 + 1) * 0.03 * sh; }
+  K.cam.position.copy(A.c); K.cam.lookAt(A.l); K.cam.fov = fov; K.cam.updateProjectionMatrix();
+  var dp = K.dP; for (j = 1; j < dp.length; j += 3) { dp[j] += 0.0004 * Math.sin(j + t); } K.dust.geometry.attributes.position.needsUpdate = true;
+  K.R.toneMappingExposure = 1.1 + (su > 0 ? 0.9 * Math.exp(-su * 8) : 0);
+  K.R.render(K.sc, K.cam);
+};
+
+// klargjøring mens trommene går: bygg figuren og kompiler shaderne, så første bilde ikke hakker
+kinoBullet3DPrep = function (p) {
+  if (!kb3Ok() || !p) { return; }
+  var W3; try { W3 = kb3World(); } catch (e) { KB3 = null; return; }
+  W3.ready = false; W3.k = p.k; W3.cont = false;
+  var go = function () {
+    if (W3.k !== p.k || KB3 !== W3) { return; }
+    var q0 = performance.now();
+    try {
+      W3.hv = null; oPose(0, true); kb3Place(); fxBuild(W3); hookScene(W3);
+      var fresh = !HVC[hvKey(p)] || HVC[hvKey(p)].K !== W3; W3.hv = hvGet(W3, p); setVc(W3.hv, 1);
+      if (fresh) { var dd = W3.dd, ddv = dd && dd.g.visible; if (dd) { dd.g.visible = true; } kb3Pose(TI + 0.1); W3.R.compile(W3.sc, W3.cam); if (dd) { dd.g.visible = !!ddv; } }
+      kb3Pose(0); W3.ready = true; window.__henrPrep = { ms: Math.round(performance.now() - q0), fresh: fresh };
+    } catch (e) { if (window.console) { console.warn('henr', e); } if (W3.hv) { W3.hv.pivot.visible = false; W3.hv = null; } oPrep(p); }
+  };
+  (window.requestIdleCallback || function (f) { return setTimeout(f, 30); })(go, { timeout: 900 });
+};
+
+// skuddet: bullet time som ikke slutter ved treffet; filmen går videre med fallet mens Skogsrådet legger på FELT
+kinoBullet3D = async function () {
+  var K = KB3; if (!K || !K.ready) { return false; } if (!K.hv) { return oShot(); }
+  var w = K.wrap; w.classList.remove('go', 'out', 'hit', 'hvfall', 'hvend'); stage.appendChild(w); void w.offsetWidth;
+  K.e.set('gunKick', performance.now());
+  var D = T(2500) / 1000, sp = T(1000) / 1000, t0 = performance.now(), live = true, landed = false, tHit = 0;
+  K.cont = true; K.stopLoop = function () { live = false; };
+  try { SFX.play('whoosh'); later(150, function () { try { SFX.play('drum', 0.6); } catch (e) {} }); } catch (e) {}
+  kb3Pose(0); w.classList.add('go');
+  (function loop() {
+    if (!live) { return; } var now = performance.now(), el = (now - t0) / 1000, t = el / D * 2.5;
+    if (t > TI) { if (!tHit) { tHit = now; } t = TI + (now - tHit) / 1000 / sp; }
+    if (t >= TEND) { kb3Pose(TEND); live = false; return; }
+    kb3Pose(t);
+    if (t > 2.24 && !w.classList.contains('hit')) { w.classList.add('hit'); }
+    if (t > TI + 0.4 && !w.classList.contains('hvfall')) { w.classList.add('hvfall'); }
+    if (t > TL && !landed) { landed = true; try { SFX.play('thud'); } catch (e) {} }
+    requestAnimationFrame(loop);
+  })();
+  await wait(2400);
+  // vaktpost: blir ikke FELT-scenen ferdig, tar vi ned lerretet selv
+  setTimeout(function () { if (K.cont) { hvEnd(K); } }, T(14000));
+  return true;
+};
+function hvEnd(K) {
+  if (!K) { return; } var w = K.wrap; K.cont = false; if (K.stopLoop) { K.stopLoop(); }
+  w.classList.add('out'); setTimeout(function () { if (!K.cont) { if (w.parentNode) { w.remove(); } w.classList.remove('hvfall', 'hvend', 'out'); } }, 600); K.ready = false; K.hvMode = null;
+}
+kinoFeltFall = async function (x, hero, p) {
+  var K = KB3; if (!K || !K.cont) { return oFall(x, hero, p); }
+  var fw = kqFeltWrap(x, p); fw.classList.add('hv3');
+  // 2D-figuren faller under lerretet, så den ligger der når skogen kommer tilbake
+  hero.classList.add('kqslow', 'fall'); hero.appendChild(h('div', 'srxstars', '💫'));
+  await wait(2250);
+};
+kinoFelt = async function (x, p) {
+  var K = KB3; if (!K || !K.cont) { return oFelt(x, p); }
+  var w = document.getElementById('kqfelt'), reuse = !!(w && w.classList.contains('go') && !w.classList.contains('out'));
+  if (!reuse) { w = kqFeltWrap(x, p); }
+  try { later(reuse ? 0 : 250, function () { try { SFX.play('drum', 0.5); } catch (e) {} }); } catch (e) {}
+  later(reuse ? 380 : 650, function () { if (w.isConnected) { w.classList.add('txt'); try { SFX.play('stamp'); } catch (e) {} } });
+  try { await wait(reuse ? 2500 : 2700); w.classList.add('out'); K.wrap.classList.add('hvend'); if (x) { x.classList.remove('kqfezoom'); } await wait(550); }
+  finally { setTimeout(function () { if (w.parentNode) { w.remove(); } }, 500); if (x) { x.classList.remove('kqfezoom'); } hvEnd(K); }
+};
+window.kinoBullet3D = kinoBullet3D; window.kinoBullet3DPrep = kinoBullet3DPrep; window.kb3Pose = kb3Pose; window.kinoFeltFall = kinoFeltFall; window.kinoFelt = kinoFelt;
+window.__henrPose = function (t) { kb3Pose(t); };
+})();
+
+/*HENR-JS-END*/
 window.kinoBullet3D = kinoBullet3D; window.kinoBullet3DPrep = kinoBullet3DPrep; window.kb3Pose = kb3Pose; window.kb3Get = function () { return KB3; };
 
 // ---- «Og vinneren er …» i 3D: scene med teppe, gulv som speiler, lyskastere som leter, elgen som konferansier ----
@@ -26857,6 +27083,12 @@ html[data-kul=bar] #phone::before{background-image:url(/elgfest/studio/m-bar.jpg
 #wipe.f3 i{visibility:hidden}
 #wipe.f3 .wl{z-index:2;position:absolute}
 #curtain.f3 .cl,#curtain.f3 .cr,#curtain.f3 .cv{visibility:hidden}
+
+</style>
+<style id="henrCss">
+.kq.kqb3.hvend,.kq.kqb3.hvend.out{opacity:0;transition:opacity .55s ease}
+.kqb3 .kqb3lab{transition:opacity .4s}
+.kqb3.hvfall .kqb3lab{opacity:0}
 
 </style>
 <script id="filmJs">
