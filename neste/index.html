@@ -24924,6 +24924,20 @@ html .kqpc-j{background-image:radial-gradient(ellipse 80% 60% at 50% 45%,#3a2a10
 .vcp-dark b{animation:dgPeek 2.2s ease-in-out infinite}
 @keyframes dgPeek{0%,20%{translate:0 0}35%,55%{translate:-10px 0}70%,90%{translate:10px 0}100%{translate:0 0}}
 @media (prefers-reduced-motion:reduce){.vcp-dark::after,.vcp-dark b{animation:none}}
+/* løft 67: ledige plasser i lobbyen – glasskapsel med lys ovenfra, egen sokkel og et pustende «+» i stedet for en mørk prikk */
+#lobbyPlayers .pf.ghost:not(.gfirst) .ptag:empty{visibility:hidden}
+#lobbyPlayers .pf.ghost{position:relative;isolation:isolate}
+#lobbyPlayers .pf.ghost:not(.gfirst) .gsil{position:relative;opacity:1;animation:none;border:1.5px solid rgba(160,140,255,.32)!important;
+  background:linear-gradient(180deg,rgba(150,130,255,.16),rgba(90,70,180,.06) 60%,rgba(40,30,90,.18));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -8px 14px rgba(20,12,50,.5),0 0 18px rgba(120,100,255,.12)}
+#lobbyPlayers .pf.ghost:not(.gfirst) .gsil::before{content:"+";position:absolute;inset:0;display:grid;place-items:center;font:800 26px/1 system-ui,sans-serif;color:rgba(200,190,255,.55);animation:dgSeat 3s ease-in-out infinite}
+#lobbyPlayers .pf.ghost:not(.gfirst) .gsil::after{content:"";position:absolute;left:7px;top:5px;width:9px;height:36px;border-radius:6px;background:linear-gradient(180deg,rgba(255,255,255,.35),transparent);opacity:.7}
+#lobbyPlayers .pf.ghost::before{content:"";position:absolute;left:50%;top:92px;width:60px;height:16px;margin-left:-30px;border-radius:50%;z-index:-1;background:radial-gradient(ellipse at 50% 35%,#3e3474,#221c44 70%);box-shadow:0 3px 0 #15102c,0 7px 10px rgba(0,0,0,.4),inset 0 1px 0 rgba(170,150,255,.25)}
+#lobbyPlayers .pf.ghost:not(.gfirst)::after{content:"";position:absolute;left:50%;top:-6px;width:70px;height:112px;margin-left:-35px;z-index:-2;pointer-events:none;background:linear-gradient(180deg,rgba(170,150,255,.0),rgba(170,150,255,.10) 70%,transparent);clip-path:polygon(38% 0,62% 0,100% 100%,0 100%);animation:dgSeatL 4s ease-in-out infinite alternate}
+#lobbyPlayers .pf.ghost:not(.gfirst):nth-child(odd)::after{animation-delay:-2s}
+@keyframes dgSeat{0%,100%{opacity:.45;transform:scale(.92)}50%{opacity:1;transform:scale(1.06)}}
+@keyframes dgSeatL{from{opacity:.5}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){#lobbyPlayers .pf.ghost .gsil::before,#lobbyPlayers .pf.ghost::after{animation:none}}
 
 </style>
 <script id="studioJs">/* STUDIO: legger studio-lagene inn i #stage .bg og slår dem på utenfor lobbyen */
