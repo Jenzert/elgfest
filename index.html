@@ -6266,7 +6266,7 @@ title: 'Hvem i rommet. Stem på vennene dine. Ingen blir sure. Kanskje.',
 vote: ['Stem på den som passer best. Du kan stemme på deg selv. Det gjør jeg.', 'Vær ærlig nå. Ingen får vite hva du stemte.'],
 guess: 'Hvem tror du fikk flest stemmer?',
 win: ['{n} vant den. Rommet har talt.', 'Det ble {n}. Ingen overraskelse. Eller jo.', '{n}! Folket har talt.'],
-tie: 'Delt førsteplass. Dere er like {q}',
+tie: ['Delt førsteplass! Dere deler æren.', 'Helt likt! Rommet klarte ikke å velge.'],
 right: ['{c} kjenner gjengen sin.', '{c} gjettet riktig. Mistenkelig godt.', '{c} så den komme.'],
 none: ['Ingen gjettet riktig. Kjenner dere hverandre i det hele tatt?', 'Alle tok feil. Dere må snakke mer sammen.']
 };
@@ -10006,7 +10006,7 @@ add(EST_Q, [
 [1891, 'Hvilket år ble basketball oppfunnet?', 1800, 2000, ''],
 [330, 'Hvor høyt er Eiffeltårnet i meter, med antenner?', 50, 1000, 'meter'],
 [4, 'Hvor mange magekammer har en ku?', 1, 12, 'kammer'],
-[1951, 'Hvilket år kom både den britiske og den amerikanske «Dennis», samme dag?', 1900, 2000, ''],
+[1951, 'Hvilket år kom tegneseriefiguren «Dennis» ut i både Storbritannia og USA – på samme dag?', 1900, 2000, ''],
 [10, 'Hvor mange dager kan et dovendyr skrike for å finne en partner?', 1, 100, 'dager']
 ]);
 add(QUIZ, [
@@ -11689,7 +11689,7 @@ var s = $('s-bingo'); s.className = 'scr'; show('s-bingo');
 var qc = $('bQ'); qc.textContent = ''; qc.appendChild(h('div', 'bn', String(n))); qc.appendChild(bingoQ(q[0]));
 $('bBalls').textContent = ''; $('bWho').textContent = ''; $('bSub').textContent = '';
 void s.offsetWidth; s.classList.add('on-p');
-say(n === total ? BINGO_LINES.last : fill(pick(BINGO_LINES.q), { q: q[0].replace('___', 'blank') }), 'chill');
+say(n === total ? BINGO_LINES.last : fill(pick(BINGO_LINES.q), { q: q[0].replace('___', 'dut-dut') }), 'chill');
 await wait(2600);
 // lie
 var all = H.players.map(function (p) { return p.k; });
@@ -11824,7 +11824,7 @@ if (top.length === 1) { kinoSpot(figs[top[0]]); } top.forEach(function (k) { var
 Object.keys(figs).forEach(function (k) { if (top.indexOf(k) < 0) { figMood(figs[k].querySelector('.fa').firstChild, cnt[k] ? 'idle' : 'sad'); figs[k].classList.add('lose'); } });
 shake(s, 10); mood('ler');
 var tn = top.map(function (k) { return P(k).n; });
-$('wSub').textContent = top.length === 1 ? tn[0] + ' fikk flest stemmer' : 'Delt: ' + (window.elgNavn ? elgNavn(tn, H.players.length) : tn.join(' og ')); say(top.length === 1 ? fill(WHO_LINES.win, { n: tn[0] }) : fill(WHO_LINES.tie, { q: q.replace(/^Hvem /, '').replace(/\?$/, '') + '.' }), 'ler');
+$('wSub').textContent = top.length === 1 ? tn[0] + ' fikk flest stemmer' : 'Delt: ' + (window.elgNavn ? elgNavn(tn, H.players.length) : tn.join(' og ')); say(top.length === 1 ? fill(WHO_LINES.win, { n: tn[0] }) : fill(WHO_LINES.tie, {}), 'ler');
 if (kinoOk()) { await kinoAvis(top, q, best); await wait(300); } else { await wait(2600); }
 // who guessed right
 var right = Object.keys(W.guesses).filter(function (k) { return P(k) && top.indexOf(W.guesses[k]) >= 0; });
@@ -11894,7 +11894,7 @@ var maj = cnt[0] === cnt[1] ? -1 : cnt[0] > cnt[1] ? 0 : 1, mult = n === total ?
 if (kinoOk()) { await kinoScale(q, cnt, D.pick); }
 box.classList.add('done');
 if (maj < 0) { cards.forEach(function (cd) { cd.classList.add('tie'); }); say(pick(DM_LINES.split), 'ler'); SFX.play('boing'); }
-else { cards[maj].classList.add('win'); cards[1 - maj].classList.add('lose'); kinoSpot(cards[maj]); var q2 = stagePos(cards[maj]); burst(q2.x + q2.w / 2, q2.y + 40, 34, ['#FFD166', '#F6F1E7', '#FF9F6B'], 220); SFX.play('sting'); shake(s, 8); say(fill(pick(DM_LINES.win), { x: q[maj].charAt(0).toLowerCase() + q[maj].slice(1) }), 'ler'); }
+else { cards[maj].classList.add('win'); cards[1 - maj].classList.add('lose'); kinoSpot(cards[maj]); var q2 = stagePos(cards[maj]); burst(q2.x + q2.w / 2, q2.y + 40, 34, ['#FFD166', '#F6F1E7', '#FF9F6B'], 220); SFX.play('sting'); shake(s, 8); say((function (t) { return t.charAt(0).toUpperCase() + t.slice(1); })(fill(pick(DM_LINES.win), { x: q[maj].charAt(0).toLowerCase() + q[maj].slice(1) })), 'ler'); }
 await wait(2600);
 var lone = maj >= 0 && cnt[1 - maj] === 1 ? Object.keys(D.pick).filter(function (k) { return D.pick[k] === 1 - maj; })[0] : null;
 if (lone && P(lone)) { say(fill(pick(DM_LINES.alone), { n: P(lone).n }), 'ler'); await wait(2200); }
@@ -12682,7 +12682,7 @@ R.st = 'show'; R.vid = rid(); phase('rshow');
 await srVoteReveal(R);
 // 5) den/de som jages ut
 if (!R.out.length) { await srNobody(R); }
-for (var i = 0; i < R.out.length; i++) { var vk = R.out[i]; await srExecute(R, vk, false); R.alive[vk] = false; R.outAll.push(vk); if (R.roles[vk] === 'lemen' && n === 1) { R.lemWin = vk; } if (R.roles[vk] === 'bjorn' && R.votes[vk] && R.out.indexOf(R.votes[vk]) < 0 && R.alive[R.votes[vk]]) { R.out.push(R.votes[vk]); R.bearBy = vk; await srBear(R, vk, R.votes[vk]); R.alive[R.votes[vk]] = false; R.outAll.push(R.votes[vk]); if (R.roles[R.votes[vk]] === 'lemen' && n === 1) { R.lemWin = R.votes[vk]; } } }
+for (var i = 0; i < R.out.length; i++) { var vk = R.out[i]; if (R.alive[vk] === false) { continue; } await srExecute(R, vk, false); R.alive[vk] = false; R.outAll.push(vk); if (R.roles[vk] === 'lemen' && n === 1) { R.lemWin = vk; } if (R.roles[vk] === 'bjorn' && R.votes[vk] && R.out.indexOf(R.votes[vk]) < 0 && R.alive[R.votes[vk]]) { R.out.push(R.votes[vk]); R.bearBy = vk; await srBear(R, vk, R.votes[vk]); R.alive[R.votes[vk]] = false; R.outAll.push(R.votes[vk]); if (R.roles[R.votes[vk]] === 'lemen' && n === 1) { R.lemWin = R.votes[vk]; } } }
 // lemenet: etter første runde er det bare en elg
 if (n === 1) { R.order.forEach(function (k) { if (R.roles[k] === 'lemen' && R.alive[k]) { R.roles[k] = 'elg'; R.lemTurned = k; } }); }
 R.win = srCheck(R, n); pushState();
@@ -13117,7 +13117,7 @@ await wait(rk === 0 ? 520 : 300);
 pushState();
 var worst = ranked[ranked.length - 1];
 if (nailed.length) { say(fill(pick(EST_LINES.nail), { n: nailed.map(function (k) { return P(k) ? P(k).n : '?'; }).join(' og ') }), 'sjokk'); }
-else if (best) { say(fill(pick(EST_LINES.win), { n: ranked.filter(function (k) { return dist[k] === dist[best]; }).map(function (k) { return P(k) ? P(k).n : '?'; }).join(' og ') }), 'ler'); }
+else if (best) { say(fill(pick(EST_LINES.win), { n: ranked.filter(function (k) { return dist[k] === dist[best]; }).map(function (k) { return P(k) ? P(k).n : '?'; }).reduce(function (a, b, i, l) { return i === 0 ? b : a + (i === l.length - 1 ? ' og ' : ', ') + b; }, '') }), 'ler'); }
 else { say('Ingen gjettet. Elgen er skuffa.', 'sur'); }
 $('wSub').textContent = best ? 'Nærmest: ' + (P(best) ? P(best).n : '?') + ' (' + estFmt(dist[best]) + ' unna)' : 'Ingen gjettet';
 await wait(2600);
@@ -13209,7 +13209,7 @@ keys.forEach(function (k) { if (Q.ans[k].o !== Q.ci) { var w = qwEl(k); if (w) {
 H.players.forEach(function (p) { if (Q.ans[p.k] == null) { var w = qwEl(p.k); if (w) { w.classList.add('wrong'); } } });
 $('qSub').textContent = right.length + ' av ' + H.players.length + ' hadde rett';
 var qm = {}; H.players.forEach(function (p) { var a = Q.ans[p.k]; if (a == null) { qm[p.k] = ['⏰', 'For sent!', 'Svaret var «' + Q.o[Q.ci] + '».', 0]; } else if (a.o === Q.ci) { var ri = right.indexOf(p.k); qm[p.k] = [ri === 0 ? '⚡' : '✅', ri === 0 ? 'Raskest!' : 'Riktig!', 'Du var nr. ' + (ri + 1) + ' av ' + right.length + ' som svarte riktig.', 1]; } else { qm[p.k] = ['❌', 'Feil', 'Riktig svar var «' + Q.o[Q.ci] + '».', 0]; } }); myRes(qm);
-var line = right.length === H.players.length ? QUIZ_LINES.all : !right.length ? QUIZ_LINES.none : fill(QUIZ_LINES.fast, { n: P(right[0]).n });
+var line = right.length === H.players.length ? fill(QUIZ_LINES.all, {}) : !right.length ? fill(QUIZ_LINES.none, {}) : fill(QUIZ_LINES.fast, { n: P(right[0]).n });
 if (Q.sab && right.indexOf(Q.sab.k) >= 0) { line += ' Og ' + P(Q.sab.k).n + ' klarte det selv om ' + P(Q.sab.by).n + ' saboterte. Bonus!'; }
 mood(right.length ? 'ler' : 'chill'); say(line, 'ler');
 await wait(3600); mood('chill'); s.classList.remove('on-p');
