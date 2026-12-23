@@ -7921,6 +7921,7 @@ else if (ps.ph === 'hguess' && ps.hg) { sig = 'hg' + ps.hg.id + (S.voted[ps.hg.i
 else if (ps.ph === 'swrite' && ps.sw && ps.sw[S.key]) { sig = 'sw' + ps.sw[S.key].id + (S.sent[ps.sw[S.key].id] ? 'd' : ''); }
 else if (ps.ph === 'sfvote' && ps.sfv) { sig = 'sfv' + ps.sfv.id + (S.voted[ps.sfv.id] != null ? 'v' : ''); }
 else if (ps.ph === 'sguess' && ps.sg && ps.sg[S.key]) { sig = 'sg' + ps.sg[S.key].id + (S.sent[ps.sg[S.key].id] ? 'd' : ''); }
+else if (ps.mx && /^mix/.test(ps.ph) && window.miksSig) { sig = miksSig(ps, S); }
 else if (ps.ph === 'podium') { sig = 'pod' + (ps.pt ? 't' : '') + (ps.pod || []).join(','); }
 else { sig = 'o' + ps.ph + (ps.ph === 'scores' || ps.ph === 'end' ? JSON.stringify(rank()) + (ps.aw ? 'A' : '') : '') + ps.pl.length + (ps.ph === 'lobby' ? ps.g + (ps.vip || '') + (ps.fm ? 'f' + ps.fm.on + ps.fm.max : '') + (ps.jul ? 'j' : '') + (ps.pask ? 'p' : '') + (S.edit ? 'E' : '') : ''); }
 if (!m && ps && ps.ph && ps.ph !== 'lobby' && sig !== 'join' && sig !== 'wait' && window.elgVenterom) { sig = 'spect' + (ps.g || ''); } if (sig === S.sig && !force) { updTimer(); return; }
@@ -8025,6 +8026,7 @@ var as = ps.dw[S.key]; ph = shell();
 if (S.sent[as.id]) { var cdn = centerMsg(ph, null, 'Mesterverk levert!', 'Se på TV-en mens de andre tegner.'); var dav = figEl(m.a, 'happy', 175, m.c); dav.classList.add('pava'); cdn.insertBefore(dav, cdn.firstChild); timeline(ph); return; }
 drawPad(ph, as.t, as.id); return;
 }
+if (m && ps.mx && /^mix/.test(ps.ph) && window.miksPhone) { ph = shell(); miksPhone(ph, ps, m, { S: S, send: send, centerMsg: centerMsg, timeline: timeline, render: render, h: h, GI: typeof GICON !== 'undefined' ? GICON : {} }); return; }
 if ((ps.ph === 'dpick' || ps.ph === 'dguess') && ps.dm) { var dm0 = ps.dm, dkey = dm0.id + dm0.st; ph = shell();
  if (S.voted[dkey] != null) { var cdm = centerMsg(ph, null, dm0.st === 'p' ? 'Valgt!' : 'Gjetning sendt', dm0.st === 'p' ? 'Snart skal du gjette hva de andre valgte.' : 'Se på TV-en.'); var dmv = figEl(m.a, 'happy', 165, m.c); dmv.classList.add('pava', 'pspot'); cdm.insertBefore(dmv, cdm.firstChild); timeline(ph); return; }
  ph.appendChild(h('div', 'step', dm0.st === 'p' ? 'Hva ville du helst?' : 'Hva valgte flertallet?'));
@@ -8777,7 +8779,7 @@ setLayout('wide'); withLadies(true); phase('intro'); info(''); await wait(900); 
 say(LINES.intro[0], 'chill', 1800); await wait(3600); say(LINES.intro[1], 'chill', 1500); await wait(3200);
 withLadies(false); setLayout('corner');
 await playRound(1);
-await playRound(2);
+if (!(window.MIKS && MIKS.active)) { await playRound(2); }
 await finalRound();
 await endScreen();
 })();
@@ -12338,7 +12340,7 @@ var go = (async function () {
 phase('intro'); await lobbyOut(); await crt(); setLayout('corner'); info('Elgposter · rom ' + H.code);
 await ladyIntro('Damer, én av dem lyver. Vi finner ut hvem.');
 await titleCard('Elgposter', 'Alle vet ordet. Nesten alle.', SPY_LINES.title, RULES.spion);
-var N = Math.min(3, H.players.length), spies = shuffle(H.players.map(function (p) { return p.k; })).slice(0, N), cats = shuffle(Object.keys(SPY_CATS));
+var N = Math.min(window.MIKS && MIKS.active ? 2 : 3, H.players.length), spies = shuffle(H.players.map(function (p) { return p.k; })).slice(0, N), cats = shuffle(Object.keys(SPY_CATS));
 for (var i = 0; i < N; i++) { await spyRound(spies[i], cats[i % cats.length], i + 1, N); if (i < N - 1) { await scores('Stillingen'); } }
 H.sp = null;
 await scores('Sluttstilling');
@@ -17057,6 +17059,305 @@ renderGames(); renderLobby(); STEMME.build();
 var lastLL = ''; function lobbyLine() { var n = H.players.length, pool = LINES.lobby.slice(1); pool = pool.concat(n < 3 ? LINES.lobbyFew : LINES.lobbyFull.concat(LINES.lobbyFull)); if (n === 4) { pool.push(LINES.lobbyFour); } var l = pick(pool); if (l === lastLL) { l = pick(pool); } lastLL = l; return l.replace('{k}', n); }
 var li = 0; setInterval(function () { if (H.phase === 'lobby' && !H.vc && Date.now() - H.lastJoin > 6000 && !bubble.classList.contains('on')) { say(lobbyLine()); } }, 9000);
 setTimeout(function () { say(LINES.lobby[li++]); }, 900);
+/*MIKS-TV-START*/
+/* ELGMIKS (miks/miks_patch.py) – denne delen settes inn i startTV(), før window.__elg: alle spillene blandet i ett mesterskap.
+   - Slås på i Moduser (🎰 Elgmiks): 4 spill → 6 spill → alle spill → av.
+   - Miksmaskinen (spilleautomat) trekker tre spill med ulik type. Den som ligger sist, velger på mobilen.
+   - Hvert spill spilles i kortversjon. Plass i spillet gir miks-poeng (10-7-5-3-2-1), finalen teller dobbelt.
+   - Mellom spillene: Miks-tavla (vanlig poengtavle med miks-poeng). Til slutt pall og priser for hele kvelden. */
+(function () {
+  if (typeof H === 'undefined' || typeof GAMES === 'undefined') { return; }
+  var CAT = { tegn: 'tegn', auk: 'tegn', slag: 'tegn', staf: 'tegn', svar: 'ord', bloff: 'ord', skrev: 'ord', spion: 'ord', quiz: 'kjapp', tid: 'kjapp', est: 'kjapp', refleks: 'kjapp', hvem: 'sosial', dilem: 'sosial', raad: 'sosial', chug: 'drikk' };
+  var CATN = { tegn: '✏️ Tegne', ord: '✍️ Skrive og bløffe', kjapp: '⚡ Kjapt og smart', sosial: '👥 Sosialt', drikk: '🍺 Drikkelek' };
+  var SIZES = [4, 6, 0]; // 0 = alle
+  var PTS = [10, 7, 5, 3, 2, 1, 1, 1];
+  var CAP = { bingo: 3, who: 4, quiz: 4, skrev: 2, dm: 4, est: 4 };
+  var VARS = { RF_N: 5, TID_ROUNDS: 4, SR_MAXR: 4 };
+  var LN = {
+    on: ['Elgmiks. Alle spillene i én gryte. Jeg rører.', 'Elgmiks er på. Ingen vet hva som kommer. Ikke jeg heller.', 'Elgmiks! Litt av alt. Som en god buffet.'],
+    off: ['Elgmiks av. Dere velger spill selv. Modig.', 'Greit. Ett spill av gangen. Som i gamle dager.'],
+    pickOff: 'Elgmiks av. Vi kjører {g}.',
+    intro: 'Velkommen til Elgmiks! Miksmaskinen trekker spillene.',
+    intro2: 'Den som ligger sist, får velge. Plass gir miks-poeng. Finalen teller dobbelt.',
+    pull: ['Ok, maskin. Gi meg noe bra.', 'Hva blir det nå?', 'Snurr, din gamle skrothaug!', 'Kom igjen. Lykkehjulets fetter.'],
+    first: '{n} trekker det første valget. Velg på mobilen!',
+    last: ['{n}, du ligger sist. Du får velge. Trøstepremie.', 'Sistemann velger! {n}, nå er det din tur.', '{n} ligger sist, men har makta. Velg klokt.', '{n} velger. Det er det eneste du vinner i kveld. Foreløpig.'],
+    one: 'Bare ett spill igjen i maskinen. {g}!',
+    slow: 'For tregt. Elgen velger. {g}!',
+    chosen: ['{n} valgte {g}!', '{g}! Godt valg, {n}. Tror jeg.', '{g}. {n} har talt.', '{n} vil ha {g}. Da blir det sånn.'],
+    finale: 'Finaleetappe! Dobbel miks-poeng. Alt kan skje.',
+    etappe: '{n} vant etappen. {p} miks-poeng!',
+    etappeDelt: 'Delt etappeseier! {n}.',
+    sluttTitle: 'Elgmiks · sluttstilling'
+  };
+  var MIKS = window.MIKS = { on: false, si: 0, active: false, n: 0, k: 0, played: [], tot: {}, aw: {}, board: false, pass: false, lastCat: null };
+  function fill2(t, o) { return String(t).replace(/\{(\w)\}/g, function (a, b) { return o[b] != null ? o[b] : a; }); }
+  function pk(a) { return a[Math.floor(Math.random() * a.length)]; }
+  function nm(id) { var g = gameById(id); return g ? g.name : id; }
+  function eligible() {
+    return GAMES.filter(function (g) {
+      if (!g.open) { return false; }
+      if (g.id === 'raad' && H.players.length < 4) { return false; }
+      if (g.id === 'chug' && !(typeof FM !== 'undefined' && FM.on)) { return false; }
+      return true;
+    }).map(function (g) { return g.id; });
+  }
+  function sizeN() { var s = SIZES[MIKS.si], all = eligible().length; return s ? Math.min(s, all) : all; }
+  function sizeTxt() { var s = SIZES[MIKS.si]; return s ? s + ' spill' : 'Alle spill'; }
+  function minTxt(n) { var m = n * 7; return m < 60 ? 'ca. ' + (Math.round(m / 5) * 5) + ' min' : 'ca. ' + (Math.round(m / 30) / 2).toString().replace('.', ',') + ' t'; }
+
+  // ---------- Moduser-knappen ----------
+  var btn = null;
+  function build() {
+    var lb = $('s-lobby'); if (!lb || btn || mode === 'phone') { return; }
+    btn = h('button'); btn.id = 'miksBtn'; btn.type = 'button'; btn.setAttribute('aria-pressed', 'false');
+    btn.innerHTML = '<span class="mkico" aria-hidden="true">🎰</span><span class="mktx"><small>Alle spillene blandet</small><b>Elgmiks</b><span class="mks"></span></span><span class="mksw">AV</span>';
+    lb.appendChild(btn);
+    btn.addEventListener('click', cycle);
+    ui();
+  }
+  function ui() {
+    if (!btn) { return; }
+    btn.classList.toggle('on', MIKS.on); btn.setAttribute('aria-pressed', MIKS.on ? 'true' : 'false');
+    var n = sizeN();
+    btn.querySelector('.mks').textContent = MIKS.on ? sizeTxt() + ' · ' + minTxt(n) + ' · trykk igjen for flere' : 'Maskinen trekker, sistemann velger';
+    btn.querySelector('.mksw').textContent = MIKS.on ? (SIZES[MIKS.si] ? String(SIZES[MIKS.si]) : 'ALLE') : 'AV';
+    lobbyLook();
+  }
+  function cycle() {
+    if (H.phase !== 'lobby') { return; }
+    if (!MIKS.on) { MIKS.on = true; MIKS.si = 0; } else if (MIKS.si < SIZES.length - 1) { MIKS.si++; } else { MIKS.on = false; MIKS.si = 0; }
+    ui(); try { SFX.play(MIKS.on ? 'coin' : 'pluck'); } catch (e) {}
+    if (MIKS.on && MIKS.si === 0) { say(pk(LN.on), 'ler'); } else if (MIKS.on) { say('Elgmiks med ' + sizeTxt().toLowerCase() + '. ' + (SIZES[MIKS.si] ? 'Notert.' : 'Hele menyen. Respekt.'), 'ler'); } else { say(pk(LN.off), 'chill'); }
+    if (btn) { btn.classList.remove('pop'); void btn.offsetWidth; btn.classList.add('pop'); }
+    try { pushState(); } catch (e) {}
+  }
+  function lobbyLook() {
+    var gb = $('games'), sb = $('startBtn'), cap = $('gcap'); if (!gb) { return; }
+    gb.classList.toggle('mkOn', MIKS.on);
+    if (sb && sb.dataset.mkTxt == null) { sb.dataset.mkTxt = sb.textContent; }
+    if (sb) { sb.textContent = MIKS.on ? 'Start Elgmiks' : sb.dataset.mkTxt; }
+    if (!MIKS.on) { return; }
+    var el = eligible();
+    Array.prototype.forEach.call(gb.querySelectorAll('.gcard'), function (c, i) { c.classList.remove('sel'); c.setAttribute('aria-pressed', 'false'); var inn = el.indexOf(c.dataset.g) >= 0; c.classList.toggle('mkin', inn); c.classList.toggle('mkout', !inn); c.style.setProperty('--mkd', (i * 0.11).toFixed(2) + 's'); });
+    if (cap) { cap.textContent = ''; cap.style.setProperty('--acc', '#FFD166'); cap.appendChild(h('b', null, '🎰 Elgmiks')); var n = sizeN(); cap.appendChild(h('span', null, (SIZES[MIKS.si] ? n + ' av ' + el.length + ' spill' : 'Alle ' + n + ' spillene') + ' · maskinen trekker, sistemann velger · ' + minTxt(n))); }
+  }
+  if (typeof renderGames === 'function') { var oRG = renderGames; renderGames = function () { var r = oRG.apply(this, arguments); try { lobbyLook(); } catch (e) {} return r; }; }
+  if (typeof renderLobby === 'function') { var oRL = renderLobby; renderLobby = function () { var r = oRL.apply(this, arguments); try { if (MIKS.on) { lobbyLook(); } if (btn) { ui(); } } catch (e) {} return r; }; }
+  if (typeof pickGame === 'function') { var oPG = pickGame; pickGame = function (id, el) { if (MIKS.on && el && H.phase === 'lobby') { MIKS.on = false; MIKS.si = 0; H.game = null; ui(); var r = oPG.apply(this, arguments); say(fill2(LN.pickOff, { g: nm(id) }), 'chill'); return r; } return oPG.apply(this, arguments); }; }
+
+  // ---------- start: fanger «Start spillet» (også sjefen fra mobilen og «Se demo») ----------
+  document.addEventListener('click', function (e) {
+    var sb = $('startBtn'); if (!sb || e.target !== sb || !MIKS.on || MIKS.pass || MIKS.active) { return; }
+    if (H.players.length < 3 || H.phase !== 'lobby') { return; }
+    e.stopImmediatePropagation(); e.preventDefault(); mixStart();
+  }, true);
+
+  async function mixStart() {
+    MIKS.active = true; MIKS.n = sizeN(); MIKS.k = 0; MIKS.played = []; MIKS.tot = {}; MIKS.aw = {}; MIKS.lastCat = null; MIKS.first = true;
+    H.players.forEach(function (p) { MIKS.tot[p.k] = 0; });
+    phase('mixslot'); pushState();
+    try { await lobbyOut(); } catch (e) {}
+    try { await etappe(); } catch (e) { if (e !== 'stop') { console.error(e); } }
+  }
+  function totOf(p) { return MIKS.tot[p.k] || 0; }
+  function chooser() {
+    var pl = H.players.slice(); if (!pl.length) { return null; }
+    if (MIKS.k === 0) { var hum = pl.filter(function (p) { return !p.bot; }); return pk(hum.length ? hum : pl); }
+    var lo = Math.min.apply(null, pl.map(totOf)); return pk(pl.filter(function (p) { return totOf(p) === lo; }));
+  }
+  function candidates() {
+    var pool = shuffle(eligible().filter(function (id) { return MIKS.played.indexOf(id) < 0; }));
+    pool.sort(function (a, b) { return (CAT[a] === MIKS.lastCat ? 1 : 0) - (CAT[b] === MIKS.lastCat ? 1 : 0); });
+    var out = [], cats = {};
+    pool.forEach(function (id) { if (out.length < 3 && !cats[CAT[id]]) { cats[CAT[id]] = 1; out.push(id); } });
+    pool.forEach(function (id) { if (out.length < 3 && out.indexOf(id) < 0) { out.push(id); } });
+    return out;
+  }
+
+  // ---------- Miksmaskinen (TV) ----------
+  var CH = 250; // korthøyde i vinduene
+  function card(id, opt) {
+    opt = opt || {}; var c = h('div', 'mkc' + (opt.cls ? ' ' + opt.cls : ''));
+    if (opt.rule) { c.classList.add('mkrule'); c.appendChild(h('i', 'mkrn', opt.rule[0])); c.appendChild(h('b', null, opt.rule[1])); c.appendChild(h('small', null, opt.rule[2])); return c; }
+    if (!id) { c.classList.add('mkempty'); c.appendChild(h('i', 'mkri', '🦌')); c.appendChild(h('b', null, 'Ferdig spilt')); return c; }
+    var g = gameById(id); c.style.setProperty('--ac', g.acc); c.dataset.g = id; if (g.name.length >= 13) { c.classList.add('long'); }
+    var ic = h('div', 'mkci'); ic.innerHTML = GICON[id] || ''; c.appendChild(ic);
+    c.appendChild(h('b', null, g.name)); c.appendChild(h('small', null, CATN[CAT[id]] || ''));
+    return c;
+  }
+  function scene() {
+    var s = $('s-miks'); if (s) { return s; }
+    s = h('div', 'scr'); s.id = 's-miks'; s.setAttribute('aria-live', 'polite');
+    s.innerHTML = '<div class="mkbg"></div><div class="mkspot l"></div><div class="mkspot r"></div>' +
+      '<div class="mkm"><div class="mkglow"></div><div class="mktop"><div class="mkbulbs"></div><span class="mksign"><small>ELGFEST</small>MIKSMASKINEN</span></div>' +
+      '<div class="mkcab"><div class="mkreels"><div class="mkwin"><div class="mkstrip"></div></div><div class="mkwin"><div class="mkstrip"></div></div><div class="mkwin"><div class="mkstrip"></div></div><div class="mkpay"></div></div>' +
+      '<div class="mkplate"><b class="mket"></b><span class="mkprog"></span></div></div>' +
+      '<div class="mkbase"></div><div class="mklev"><i class="mkrod"></i><b class="mkknob"></b><i class="mkpiv"></i></div></div>' +
+      '<div class="mkwho"><span class="mkwf"></span><span class="mkwt"><b></b><small></small></span><span class="mkbar"><b></b></span></div><div class="mkfl"></div>';
+    var bl = s.querySelector('.mkbulbs'); for (var i = 0; i < 26; i++) { var b = h('i'); b.style.setProperty('--i', i); bl.appendChild(b); }
+    var anchor = $('s-lobby'); (anchor && anchor.parentNode ? anchor.parentNode : stage).insertBefore(s, anchor ? anchor.nextSibling : null);
+    return s;
+  }
+  function setReel(i, cards) { var s = $('s-miks'), st = s.querySelectorAll('.mkstrip')[i]; st.textContent = ''; st.style.transform = 'translateY(0)'; cards.forEach(function (c) { st.appendChild(c); }); return st; }
+  function prog() {
+    var pr = $('s-miks').querySelector('.mkprog'); pr.textContent = '';
+    for (var i = 0; i < MIKS.n; i++) { var id = MIKS.played[i], d = h('i', id ? 'done' : i === MIKS.k ? 'now' : ''); if (id) { d.innerHTML = GICON[id] || ''; d.style.setProperty('--ac', gameById(id).acc); d.title = nm(id); } else { d.textContent = i === MIKS.n - 1 ? '★' : '?'; } pr.appendChild(d); }
+  }
+  function spin(st, target, ms, k) {
+    var n = 10 + k * 4, cards = [];
+    var prevC = st.firstChild; if (prevC) { cards.push(prevC.cloneNode(true)); }
+    var all = GAMES.filter(function (g) { return g.open; }).map(function (g) { return g.id; });
+    for (var i = 0; i < n; i++) { cards.push(card(pk(all))); }
+    cards.push(target);
+    st.textContent = ''; cards.forEach(function (c) { st.appendChild(c); });
+    var end = -(cards.length - 1) * CH;
+    st.classList.add('blur');
+    var a = st.animate([{ transform: 'translateY(0)' }, { transform: 'translateY(' + (end - 34) + 'px)', offset: 0.9 }, { transform: 'translateY(' + (end + 10) + 'px)', offset: 0.96 }, { transform: 'translateY(' + end + 'px)' }], { duration: T(ms), easing: 'cubic-bezier(.2,.55,.3,1)', fill: 'forwards' });
+    setTimeout(function () { st.classList.remove('blur'); }, T(ms * 0.78));
+    return new Promise(function (res) { a.onfinish = function () { st.style.transform = 'translateY(' + end + 'px)'; a.cancel(); res(); }; });
+  }
+  function ticks(ms) { var t = 0, gap = 60; (function nx() { if (t > ms) { return; } try { SFX.play('tick'); } catch (e) {} gap = Math.min(260, gap * 1.07); t += gap; setTimeout(nx, T(gap)); })(); }
+  function pull() {
+    var s = $('s-miks'), rod = s.querySelector('.mkrod'), kn = s.querySelector('.mkknob'); if (!rod.animate) { return; }
+    var o = { duration: T(900), easing: 'cubic-bezier(.4,0,.2,1)' };
+    rod.animate([{ transform: 'scaleY(1)' }, { transform: 'scaleY(-.55)', offset: 0.35 }, { transform: 'scaleY(-.55)', offset: 0.5 }, { transform: 'scaleY(1)' }], o);
+    kn.animate([{ transform: 'translateY(0)' }, { transform: 'translateY(232px)', offset: 0.35 }, { transform: 'translateY(232px)', offset: 0.5 }, { transform: 'translateY(0)' }], o);
+    try { SFX.play('whoosh'); } catch (e) {}
+  }
+  function who(p, txt, sub, ms) {
+    var w = $('s-miks').querySelector('.mkwho'); var f = w.querySelector('.mkwf'); f.textContent = '';
+    if (p) { var fg = figEl(p.a, 'happy', 92, p.c); f.appendChild(fg); w.style.setProperty('--pc', p.c); }
+    w.querySelector('b').textContent = txt; w.querySelector('small').textContent = sub || '';
+    var bar = w.querySelector('.mkbar b'); bar.style.transition = 'none'; bar.style.width = '100%'; w.classList.toggle('timed', !!ms); void bar.offsetWidth;
+    if (ms) { bar.style.transition = 'width ' + T(ms) + 'ms linear'; bar.style.width = '0%'; }
+    w.classList.add('on');
+  }
+  async function etappe() {
+    var s = scene(), fin = MIKS.k === MIKS.n - 1;
+    var cand = candidates(); if (!cand.length) { return finish(); }
+    H.mx = { id: 'mx' + Math.random().toString(36).slice(2, 7), n: MIKS.k + 1, of: MIKS.n, fin: fin ? 1 : 0, o: [], by: null, byN: '', ch: null };
+    phase('mixslot'); H.endsAt = 0; H.dur = 0;
+    show('s-miks'); s.classList.add('on'); s.classList.toggle('fin', fin); s.classList.remove('picked', 'spun');
+    Array.prototype.forEach.call(s.querySelectorAll('.mkwin'), function (w) { w.classList.remove('pick', 'dim', 'stop'); });
+    s.querySelector('.mkwho').classList.remove('on');
+    s.querySelector('.mket').textContent = fin ? 'FINALE · DOBBEL POENG' : 'ETAPPE ' + (MIKS.k + 1) + ' AV ' + MIKS.n;
+    prog(); setLayout('corner'); info('Elgmiks · etappe ' + (MIKS.k + 1) + ' av ' + MIKS.n + ' · rom ' + H.code); pushState();
+    if (MIKS.first) {
+      [['1', 'Maskinen trekker', 'tre spill av ulik type'], ['2', 'Sistemann velger', 'den som ligger sist, velger på mobilen'], ['3', 'Plass gir poeng', '10 · 7 · 5 · 3 · 2 · 1. Finalen ×2']].forEach(function (r, i) { setReel(i, [card(null, { rule: r })]); });
+      s.classList.add('intro'); await wait(500); mood('ler'); say(LN.intro, 'ler', 2600); await wait(3200); say(LN.intro2, 'chill', 3000); await wait(4600); s.classList.remove('intro');
+    } else {
+      var last = MIKS.played[MIKS.played.length - 1]; [0, 1, 2].forEach(function (i) { setReel(i, [card(i === 1 ? last : pk(MIKS.played))]); });
+      await wait(400);
+      if (fin) { mood('jubel'); say(LN.finale, 'jubel', 2600); try { SFX.play('drum', 1.2); } catch (e) {} await wait(2800); }
+    }
+    MIKS.first = false;
+    // spaken + hjulene
+    say(pk(LN.pull), 'lur'); pull(); await wait(450); s.classList.add('spin');
+    var sts = s.querySelectorAll('.mkstrip'), ps = [], dur = [1900, 2500, 3100];
+    ticks(dur[2] * 0.9);
+    for (var i = 0; i < 3; i++) { (function (i) { var tg = card(cand[i] || null); ps.push(spin(sts[i], tg, dur[i], i).then(function () { var w = s.querySelectorAll('.mkwin')[i]; w.classList.add('stop'); try { SFX.play('thud'); } catch (e) {} })); })(i); }
+    await Promise.all(ps); s.classList.remove('spin'); s.classList.add('spun'); try { SFX.play('sting'); } catch (e) {}
+    await wait(500);
+    // hvem velger?
+    var pick = null, cp = chooser();
+    if (cand.length === 1) { pick = 0; say(fill2(LN.one, { g: nm(cand[0]) }), 'ler'); await wait(2400); }
+    else if (cp) {
+      H.mx.o = cand.slice(); H.mx.by = cp.k; H.mx.byN = cp.n; H.mx.ch = null;
+      var ms = 16000; phase('mixvalg'); H.dur = T(ms); H.endsAt = Date.now() + T(ms); pushState();
+      say(fill2(MIKS.k === 0 ? LN.first : pk(LN.last), { n: cp.n }), 'lur', 3000);
+      who(cp, cp.n + ' velger', MIKS.k === 0 ? 'Velg første spill på mobilen' : 'Ligger sist · velger på mobilen', ms);
+      if (cp.bot) { later(2600 + Math.random() * 2500, function () { if (H.mx && H.mx.ch == null) { H.mx.ch = Math.floor(Math.random() * cand.length); pushState(); } }); }
+      await until(function () { return H.mx && H.mx.ch != null; }, ms);
+      pick = H.mx.ch;
+      if (pick == null) { pick = Math.floor(Math.random() * cand.length); H.mx.ch = pick; H.mx.slow = 1; say(fill2(LN.slow, { g: nm(cand[pick]) }), 'sur'); }
+      else { say(fill2(pk(LN.chosen), { n: cp.n, g: nm(cand[pick]) }), 'jubel'); }
+      H.endsAt = 0; H.dur = 0; pushState();
+    } else { pick = 0; }
+    var id = cand[pick];
+    // valgt: lyser opp, de andre dimmes, kortet suser mot kamera
+    s.classList.add('picked');
+    Array.prototype.forEach.call(s.querySelectorAll('.mkwin'), function (w, j) { w.classList.toggle('pick', j === pick); w.classList.toggle('dim', j !== pick); });
+    var wq = stagePos(s.querySelectorAll('.mkwin')[pick]); burst(wq.x + wq.w / 2, wq.y + wq.h / 2, 30, [gameById(id).acc, '#FFD166', '#FFF6DC'], 170);
+    try { SFX.play('fanfare'); } catch (e) {}
+    $('s-miks').querySelector('.mkwho b').textContent = nm(id); $('s-miks').querySelector('.mkwho small').textContent = (fin ? 'Finaleetappe · dobbel poeng · ' : 'Etappe ' + (MIKS.k + 1) + ' av ' + MIKS.n + ' · ') + (CATN[CAT[id]] || ''); $('s-miks').querySelector('.mkwho').classList.remove('timed');
+    await wait(2600);
+    var cardEl = s.querySelectorAll('.mkwin')[pick].querySelector('.mkstrip').lastChild;
+    if (cardEl && cardEl.animate && !(typeof REDUCE !== 'undefined' && REDUCE)) {
+      var fl = s.querySelector('.mkfl'); cardEl.classList.add('zoom');
+      cardEl.animate([{ transform: 'scale(1)', filter: 'brightness(1)' }, { transform: 'scale(1.18)', filter: 'brightness(1.1)', offset: 0.4 }, { transform: 'scale(4.5)', filter: 'brightness(2.2)' }], { duration: T(900), easing: 'cubic-bezier(.6,0,.9,.5)', fill: 'forwards' });
+      fl.animate([{ opacity: 0 }, { opacity: 0, offset: 0.5 }, { opacity: 1 }], { duration: T(900), fill: 'forwards' });
+      try { SFX.play('whoosh'); } catch (e) {}
+      await wait(950);
+    }
+    MIKS.played.push(id); MIKS.lastCat = CAT[id]; MIKS.cur = id; H.mx = null;
+    startGame(id);
+  }
+  function startGame(id) {
+    var s = $('s-miks');
+    applyVars(true);
+    H.game = id; H.round = 0; H.matchups = []; H.cur = null; H.fin = null; H.dg = null; H.wr = null; H.sm = null; H.endsAt = 0;
+    H.phase = 'lobby'; MIKS.pass = true;
+    var sb = $('startBtn'); var was = sb.disabled; sb.disabled = false;
+    try { sb.click(); } finally { MIKS.pass = false; sb.disabled = was; }
+    setTimeout(function () { if (s) { s.classList.remove('on'); var fl = s.querySelector('.mkfl'); if (fl.getAnimations) { fl.getAnimations().forEach(function (a) { a.cancel(); }); } } }, T(500));
+  }
+  // kortversjoner: færre runder i hvert spill
+  var saved = null;
+  function applyVars(on) {
+    if (on && !saved) { saved = { RF_N: RF_N, TID_ROUNDS: TID_ROUNDS, SR_MAXR: SR_MAXR }; RF_N = VARS.RF_N; TID_ROUNDS = VARS.TID_ROUNDS; SR_MAXR = VARS.SR_MAXR; }
+    if (!on && saved) { RF_N = saved.RF_N; TID_ROUNDS = saved.TID_ROUNDS; SR_MAXR = saved.SR_MAXR; saved = null; }
+  }
+  if (typeof freshTake === 'function') { var oFT = freshTake; freshTake = function (list, n, key, total) { if (MIKS.active && CAP[key] && n > CAP[key]) { n = CAP[key]; } return oFT.call(this, list, n, key, total); }; }
+  // ingen «Stillingen» midt i spillene i Elgmiks (bare sluttstilling), og ingen ekstra slurker/vibe check på Miks-tavla
+  if (typeof scores === 'function') { var oSC = scores; scores = function (title) { if (MIKS.active && !MIKS.board && /^Stillingen/.test(title || '')) { return Promise.resolve(); } return oSC.apply(this, arguments); }; }
+  if (typeof fmScores === 'function') { var oFS = fmScores; fmScores = function () { if (MIKS.board) { return Promise.resolve(); } return oFS.apply(this, arguments); }; }
+
+  // ---------- etter hvert spill ----------
+  function award(fin) {
+    var pl = H.players.slice(), res = {};
+    pl.forEach(function (p) { var rk = 1 + pl.filter(function (o) { return o.s > p.s; }).length; var v = (PTS[rk - 1] || 1) * (fin ? 2 : 1); res[p.k] = v; MIKS.tot[p.k] = (MIKS.tot[p.k] || 0) + v; });
+    return res;
+  }
+  async function board(res, title) {
+    var top = H.players.slice().sort(function (a, b) { return res[b.k] - res[a.k]; }), best = top[0] ? res[top[0].k] : 0, tops = top.filter(function (p) { return res[p.k] === best; });
+    H.players.forEach(function (p) { p.s = MIKS.tot[p.k] || 0; p.gain = res[p.k] || 0; p.aw = MIKS.aw[p.k] || null; });
+    var vr = H.vcRun; H.vcRun = H.run; MIKS.board = true;
+    try {
+      if (tops.length && tops.length < H.players.length) { say(tops.length === 1 ? fill2(LN.etappe, { n: tops[0].n, p: best }) : fill2(LN.etappeDelt, { n: (window.elgNavn ? elgNavn(tops.map(function (p) { return p.n; }), H.players.length) : tops.map(function (p) { return p.n; }).join(' og ')) }), 'jubel'); await wait(2200); }
+      await scores(title);
+    } finally { MIKS.board = false; H.vcRun = vr; }
+    H.players.forEach(function (p) { MIKS.aw[p.k] = p.aw; });
+  }
+  function finish() { MIKS.active = false; applyVars(false); }
+  if (typeof endScreen === 'function') {
+    var oES = endScreen;
+    endScreen = async function () {
+      if (!MIKS.active) { return oES.apply(this, arguments); }
+      applyVars(false);
+      var last = MIKS.played.length >= MIKS.n || !candidates().length, fin = last && MIKS.n > 1;
+      var res = award(fin);
+      MIKS.k = MIKS.played.length;
+      if (last) {
+        await board(res, LN.sluttTitle);
+        H.players.forEach(function (p) { p.s = MIKS.tot[p.k] || 0; p.gain = 0; p.aw = MIKS.aw[p.k] || null; });
+        finish();
+        return oES.apply(this, arguments);
+      }
+      await board(res, 'Elgmiks · etter ' + MIKS.k + ' av ' + MIKS.n);
+      return etappe();
+    };
+  }
+  if (typeof backToLobby === 'function') { var oBL = backToLobby; backToLobby = function () { finish(); H.mx = null; var s = $('s-miks'); if (s) { s.classList.remove('on'); } var r = oBL.apply(this, arguments); try { lobbyLook(); ui(); } catch (e) {} return r; }; }
+
+  // ---------- mobil: valget ----------
+  if (typeof publicState === 'function') { var oPS = publicState; publicState = function () { var ps = oPS.apply(this, arguments); try { if (H.mx && /^mix/.test(H.phase)) { ps.mx = { id: H.mx.id, n: H.mx.n, of: H.mx.of, fin: H.mx.fin, o: H.mx.o, by: H.mx.by, byN: H.mx.byN, ch: H.mx.ch }; } if (MIKS.active) { ps.mk = { n: MIKS.k + 1, of: MIKS.n }; } } catch (e) {} return ps; }; }
+  if (typeof handleInput === 'function') { var oHI = handleInput; handleInput = function (k, pr) { var r = oHI.apply(this, arguments); try { if (pr && pr.mx && H.mx && pr.mx.id === H.mx.id && k === H.mx.by && H.mx.ch == null && H.phase === 'mixvalg') { var c = pr.mx.c | 0; if (c >= 0 && c < H.mx.o.length) { H.mx.ch = c; pushState(); } } } catch (e) {} return r; }; }
+
+  build();
+  window.__miks = { MIKS: MIKS, cycle: cycle, candidates: candidates, eligible: eligible, ui: ui, start: mixStart };
+})();
+/*MIKS-TV-SLUTT*/
 window.__elg = { PASK: PASK, paskSet: paskSet, paskCycle: paskCycle, paskEntre: paskEntre, paskBuildEntre: paskBuildEntre, paskHud: paskHud, eggWipe: eggWipe, SFX: SFX, INPUT_PH: INPUT_PH, getMode: function () { return mode; }, giftWipe: giftWipe, JUL: JUL, julSet: julSet, julCycle: julCycle, jelg: function () { return elg; }, STEMME: STEMME, podWipe: podWipe, nextWipe: nextWipe, gameById: gameById, flapWipe: flapWipe, brushWipe: brushWipe, bubbleWipe: bubbleWipe, FM: FM, slurk: slurk, sip: sip, fmCycle: fmCycle, fmGiveLater: fmGiveLater, fmEndBoard: fmEndBoard, scores: scores, endScreen: endScreen, setLayout: setLayout, H: H, wipe: wipe, addBot: addBot, openDemo: openDemo, handleInput: handleInput, pickGame: pickGame, podium: podium, tauntFx: tauntFx, figEl: figEl, vibeCheck: vibeCheck, vibeCheckOld: vibeCheckOld, konWipe: konWipe, konPeek: konPeek, KON: KON, M: M, publicState: publicState };
 }
 
@@ -17652,6 +17953,7 @@ body.srcineOn #fsBtn{opacity:0;pointer-events:none;transition:opacity .4s}
     var lb = document.getElementById('s-lobby'); if (!lb || document.getElementById('modBtn')) { return; }
     var col = lb.querySelector('.col') || lb;
     var MODES = [
+      { id: 'miksBtn', ico: '🎰', kort: 'Miks', cls: 'm' },
       { id: 'julBtn', ico: '🎄', kort: 'Jul', cls: 'j' },
       { id: 'paskBtn', ico: '🐣', kort: 'Påske', cls: 'p' },
       { id: 'fmBtn', ico: '🍺', kort: 'Fest', cls: 'f' },
@@ -27946,4 +28248,182 @@ html[data-kul=bar] #phone::before{background-image:url(/elgfest/studio/m-bar.jpg
   }, 400);
 })();
 
+</script>
+<style id="miksCss">
+/* ELGMIKS (miks/miks_patch.py) */
+/* --- Moduser-raden --- */
+#miksBtn{position:absolute;left:-9999px;display:flex;align-items:center;gap:14px;cursor:pointer;text-align:left;font:inherit;color:var(--cream,#FFF6DC);background:linear-gradient(180deg,#2E2452,#241c46);border:2px dashed var(--line,#4a3f7a);border-radius:22px;transition:transform .2s cubic-bezier(.3,1.6,.5,1)}
+#miksBtn:hover{transform:translateY(-2px)}
+#miksBtn .mkico{flex:0 0 auto;display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff7b8a,#b3122a 60%,#6d0716);border:3px solid #f1d27a;box-shadow:inset 0 -4px 8px rgba(0,0,0,.35),0 0 0 3px rgba(0,0,0,.25);transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
+#miksBtn .mktx{display:flex;flex-direction:column;gap:2px;min-width:0}
+#miksBtn .mktx small{font-weight:800;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted,#a99fd0)}
+#miksBtn .mktx b{font:800 27px/1 var(--display,inherit);letter-spacing:-.5px}
+#miksBtn .mks{font-size:13px;color:var(--muted,#a99fd0);line-height:1.25}
+#miksBtn .mksw{margin-left:auto;flex:0 0 auto;font:800 15px var(--display,inherit);padding:6px 12px;border-radius:999px;background:var(--panel2,#2E2452);border:2px solid var(--line,#4a3f7a);color:var(--muted,#a99fd0);min-width:52px;text-align:center}
+#miksBtn.on{border:3px solid #f1d27a;background:linear-gradient(180deg,#8d1426,#5a0b18 70%,#3d0711);box-shadow:0 8px 0 #2a040b,0 0 38px rgba(255,90,110,.35),inset 0 1px 0 rgba(255,255,255,.25)}
+#miksBtn.on .mkico{transform:rotate(-10deg) scale(1.06);border-color:#fff1b8}
+#miksBtn.on .mktx small,#miksBtn.on .mks{color:#ffd9b0}
+#miksBtn.on .mksw{background:linear-gradient(180deg,#ffe9a3,#e8b84a);color:#4a0812;border-color:#fff4cc}
+#miksBtn.pop{animation:fmpop .5s cubic-bezier(.3,1.7,.5,1)}
+#modMiksFix,#modList > #miksBtn{border-style:dashed}
+#modList > #miksBtn.on{border-style:solid!important}
+#modList > button{min-height:66px!important;padding-top:8px!important;padding-bottom:8px!important}
+#modList > button > span:first-child{width:50px!important;height:50px!important;font-size:26px!important}
+#modList > button b{font-size:23px!important}
+#modList{gap:8px!important}
+#modPanel{padding-top:20px!important;padding-bottom:16px!important;gap:10px!important}
+#modBtn .mchip.on.m{background:#ff6b7f;border-color:#ffc2cb}
+/* --- lobbyen når Elgmiks er på --- */
+#games.mkOn .gcard.mkin{border-color:color-mix(in srgb,var(--acc) 70%,#FFD166);box-shadow:0 0 0 2px color-mix(in srgb,var(--acc) 30%,transparent),0 8px 18px rgba(0,0,0,.3);animation:mkCard 3.2s ease-in-out var(--mkd,0s) infinite}
+#games.mkOn .gcard.mkout{opacity:.38;filter:grayscale(.8)}
+@keyframes mkCard{0%,100%{transform:none}8%{transform:translateY(-3px) scale(1.04)}16%{transform:none}}
+html.lett #games.mkOn .gcard.mkin{animation:none}
+#s-lobby #gcap b{transition:color .2s}
+/* --- Miksmaskinen (TV) --- */
+#s-miks{z-index:2;overflow:hidden;border-radius:inherit}
+#s-miks .mkbg{position:absolute;inset:0;background:url(/elgfest/studio/kasino.jpg) center 62%/cover;filter:brightness(.55) saturate(1.1) blur(2.5px);transform:scale(1.03)}
+#s-miks .mkbg::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 70% at 58% 45%,transparent 30%,rgba(8,2,10,.75) 100%)}
+#s-miks .mkspot{position:absolute;top:-80px;width:340px;height:900px;background:linear-gradient(180deg,rgba(255,236,190,.34),rgba(255,236,190,0) 85%);clip-path:polygon(42% 0,58% 0,100% 100%,0 100%);mix-blend-mode:screen;transform-origin:50% 0;animation:mkSpot 7s ease-in-out infinite alternate;pointer-events:none}
+#s-miks .mkspot.l{left:330px;transform:rotate(-14deg)}
+#s-miks .mkspot.r{left:900px;transform:rotate(14deg);animation-delay:-3.5s}
+@keyframes mkSpot{0%{opacity:.55}100%{opacity:.95}}
+#s-miks.fin .mkspot{background:linear-gradient(180deg,rgba(255,90,90,.42),rgba(255,60,60,0) 85%)}
+/* skapet */
+#s-miks .mkm{position:absolute;left:418px;top:26px;width:700px;height:600px;transform:scale(.94);transform-origin:50% 100%;transition:transform .9s cubic-bezier(.2,1.2,.3,1)}
+#s-miks.on .mkm{animation:mkIn .9s cubic-bezier(.2,1.1,.3,1) both}
+@keyframes mkIn{0%{transform:translateY(80px) scale(.8);opacity:0}100%{transform:scale(.94);opacity:1}}
+#s-miks .mkglow{position:absolute;left:-60px;right:-60px;bottom:-40px;height:120px;background:radial-gradient(ellipse at 50% 50%,rgba(255,80,100,.45),transparent 70%);filter:blur(6px)}
+#s-miks.fin .mkglow{background:radial-gradient(ellipse at 50% 50%,rgba(255,60,60,.7),transparent 70%)}
+#s-miks .mktop{position:absolute;left:50px;right:50px;top:0;height:118px;border-radius:120px 120px 16px 16px;background:linear-gradient(180deg,#c21a33,#7c0b1c 70%,#540714);border:6px solid #e9c46a;box-shadow:inset 0 0 0 3px #7a5513,inset 0 10px 22px rgba(255,255,255,.25),0 10px 30px rgba(0,0,0,.5);display:grid;place-items:center}
+#s-miks .mksign{position:relative;font:900 50px/1 var(--display,inherit);letter-spacing:.04em;color:#ffe9a8;background:linear-gradient(180deg,#fff7d6,#ffd46b 45%,#d99a22 55%,#ffe7a1);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 3px 0 #5b0612) drop-shadow(0 0 14px rgba(255,200,90,.55));margin-top:18px;text-align:center}
+#s-miks .mksign small{display:block;font:800 14px/1 var(--display,inherit);letter-spacing:.5em;margin-bottom:6px;-webkit-text-fill-color:#ffd9a0;filter:none}
+#s-miks.fin .mksign{background:linear-gradient(180deg,#fff,#ff9a9a 45%,#ff3b3b 55%,#ffc2c2);-webkit-background-clip:text;background-clip:text;animation:mkFinPuls .9s ease-in-out infinite alternate}
+@keyframes mkFinPuls{0%{filter:drop-shadow(0 3px 0 #5b0612) drop-shadow(0 0 8px rgba(255,60,60,.5))}100%{filter:drop-shadow(0 3px 0 #5b0612) drop-shadow(0 0 26px rgba(255,80,80,.95))}}
+#s-miks .mkbulbs{position:absolute;inset:6px;pointer-events:none}
+#s-miks .mkbulbs i{position:absolute;width:12px;height:12px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#fffbe6,#ffd36b 55%,#b77b12);box-shadow:0 0 8px 2px rgba(255,214,110,.75);animation:mkBulb 1.04s steps(1) infinite;animation-delay:calc(var(--i) * -.08s)}
+@keyframes mkBulb{0%{opacity:1}50%{opacity:.25;box-shadow:none}}
+#s-miks.spin .mkbulbs i{animation-duration:.32s}
+/* lyspærer langs buen */
+#s-miks .mkbulbs i{top:calc(50% - 50% * sin(calc((var(--i) + .5) * 6.923deg)) - 6px);left:calc(50% - 48% * cos(calc((var(--i) + .5) * 6.923deg)) - 6px)}
+#s-miks .mkcab{position:absolute;left:24px;right:24px;top:110px;height:400px;border-radius:26px;background:linear-gradient(90deg,#4d0712,#8e1427 18%,#a4182e 50%,#8e1427 82%,#4d0712);border:6px solid #d9b35a;box-shadow:inset 0 0 0 3px #6f4c10,inset 0 18px 30px rgba(255,255,255,.12),inset 0 -30px 40px rgba(0,0,0,.4),0 26px 50px rgba(0,0,0,.6)}
+#s-miks .mkreels{position:absolute;left:28px;right:28px;top:26px;height:278px;border-radius:18px;background:#0d0a14;border:5px solid;border-color:#7d7a86 #c9c6d1 #e9e6ef #9b98a4;box-shadow:inset 0 0 0 2px #2a2733,0 2px 0 rgba(255,255,255,.2);display:flex;gap:10px;padding:10px}
+#s-miks .mkwin{position:relative;flex:1;height:250px;overflow:hidden;border-radius:10px;background:#fbf4e1;transition:transform .45s cubic-bezier(.3,1.6,.5,1),filter .45s,box-shadow .45s}
+#s-miks .mkwin::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.55),rgba(0,0,0,0) 22%,rgba(0,0,0,0) 78%,rgba(0,0,0,.55)),linear-gradient(105deg,rgba(255,255,255,.28),rgba(255,255,255,0) 32%);box-shadow:inset 0 0 0 2px rgba(0,0,0,.35)}
+#s-miks .mkwin.stop{animation:mkStop .35s cubic-bezier(.3,1.8,.5,1)}
+@keyframes mkStop{0%{transform:translateY(0)}40%{transform:translateY(5px)}100%{transform:none}}
+#s-miks .mkwin.pick{transform:scale(1.07);z-index:2;box-shadow:0 0 0 5px #FFD166,0 0 0 9px rgba(255,209,102,.3),0 0 50px 10px rgba(255,209,102,.55)}
+#s-miks .mkwin.dim{filter:grayscale(.85) brightness(.45)}
+#s-miks .mkstrip{position:absolute;left:0;right:0;top:0;will-change:transform}
+#s-miks .mkstrip.blur .mkc{filter:blur(2.5px)}
+#s-miks .mkpay{position:absolute;left:-14px;right:-14px;top:50%;height:0;pointer-events:none}
+#s-miks .mkpay::before,#s-miks .mkpay::after{content:'';position:absolute;top:-13px;border:13px solid transparent}
+#s-miks .mkpay::before{left:0;border-left:16px solid #ffd166;filter:drop-shadow(0 0 6px rgba(255,209,102,.8))}
+#s-miks .mkpay::after{right:0;border-right:16px solid #ffd166;filter:drop-shadow(0 0 6px rgba(255,209,102,.8))}
+/* kortene på hjulene */
+#s-miks .mkc{height:250px;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:12px 10px;text-align:center;color:#1b1433;background:radial-gradient(ellipse at 50% 30%,color-mix(in srgb,var(--ac,#FFD166) 30%,#fffaf0),#f6ecd3 75%);border-bottom:2px solid rgba(0,0,0,.08)}
+#s-miks .mkc .mkci{width:104px;height:104px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--ac) 60%,#fff),var(--ac) 70%);box-shadow:inset 0 -6px 10px rgba(0,0,0,.18),0 6px 0 color-mix(in srgb,var(--ac) 55%,#000),0 12px 18px rgba(0,0,0,.18)}
+#s-miks .mkc .mkci svg{width:64px;height:64px;filter:drop-shadow(0 2px 0 rgba(0,0,0,.15))}
+#s-miks .mkc b{font:800 25px/1.05 var(--display,inherit);letter-spacing:-.3px}
+#s-miks .mkc.long b{font-size:20px;letter-spacing:-.5px}
+#s-miks .mkc small{font-size:13px;font-weight:800;padding:3px 10px;border-radius:999px;background:rgba(27,20,51,.08);color:#4b4266}
+#s-miks .mkc.mkempty{background:#2a2337;color:#a99fd0}
+#s-miks .mkc .mkri{font-style:normal;font-size:58px}
+#s-miks .mkc.mkrule{background:linear-gradient(180deg,#fff8e4,#f3e4bf)}
+#s-miks .mkc.mkrule .mkrn{font:900 46px/1 var(--display,inherit);font-style:normal;width:76px;height:76px;border-radius:50%;display:grid;place-items:center;color:#5a0b18;background:radial-gradient(circle at 35% 30%,#fff3c4,#e8b84a 65%,#a8741a);box-shadow:inset 0 -4px 6px rgba(0,0,0,.2),0 5px 0 #7a5513}
+#s-miks .mkc.mkrule b{font-size:26px}
+#s-miks .mkc.mkrule small{background:none;font-size:15px;font-weight:700;padding:0 6px;line-height:1.25}
+#s-miks.intro .mkwin{animation:mkRule .6s cubic-bezier(.3,1.5,.5,1) both}
+#s-miks.intro .mkwin:nth-child(2){animation-delay:1.2s}
+#s-miks.intro .mkwin:nth-child(3){animation-delay:2.4s}
+@keyframes mkRule{0%{transform:rotateX(80deg);filter:brightness(.3)}100%{transform:none;filter:none}}
+/* skiltet under hjulene */
+#s-miks .mkplate{position:absolute;left:120px;right:120px;bottom:22px;height:62px;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;background:linear-gradient(180deg,#2b1d0b,#120c05);border:3px solid #d9b35a;box-shadow:inset 0 2px 0 rgba(255,255,255,.15),0 4px 10px rgba(0,0,0,.4)}
+#s-miks .mket{font:800 19px/1 var(--display,inherit);letter-spacing:.22em;color:#ffd166;text-shadow:0 0 10px rgba(255,209,102,.55)}
+#s-miks.fin .mket{color:#ff8080;text-shadow:0 0 12px rgba(255,80,80,.8)}
+#s-miks .mkprog{display:flex;gap:6px}
+#s-miks .mkprog i{width:18px;height:18px;border-radius:50%;display:grid;place-items:center;font:800 10px/1 var(--display,inherit);font-style:normal;color:#8a7a55;background:#2c2210;border:1.5px solid #6f5a2a}
+#s-miks .mkprog i.done{background:var(--ac);border-color:#fff3c4}
+#s-miks .mkprog i.done svg{width:13px;height:13px}
+#s-miks .mkprog i.now{color:#1b1433;background:#ffd166;border-color:#fff3c4;box-shadow:0 0 10px rgba(255,209,102,.8)}
+#s-miks .mkbase{position:absolute;left:0;right:0;top:500px;height:76px;border-radius:12px 12px 26px 26px;background:linear-gradient(180deg,#3a0610,#1d0308);border:5px solid #b38a36;box-shadow:inset 0 10px 18px rgba(255,255,255,.08),0 24px 40px rgba(0,0,0,.6)}
+#s-miks .mkbase::before{content:'';position:absolute;left:26%;right:26%;top:14px;height:40px;border-radius:8px 8px 18px 18px;background:linear-gradient(180deg,#0b0306 0 38%,#55525e 38%,#d9d6e0 55%,#8b8896 80%,#55525e);box-shadow:inset 0 3px 6px rgba(0,0,0,.8),0 1px 0 rgba(255,255,255,.15)}
+#s-miks .mkbase::after{content:'';position:absolute;left:calc(26% + 20px);right:calc(26% + 20px);top:32px;height:12px;border-radius:50%;background:radial-gradient(ellipse at 50% 50%,#ffe39a,#d29a2a 55%,transparent 72%);opacity:.75;filter:blur(1px)}
+#s-miks .mkcab::before,#s-miks .mkcab::after{content:'';position:absolute;top:18px;bottom:18px;width:12px;border-radius:6px;background:linear-gradient(90deg,#6d6a76,#f4f2f8 45%,#8b8896);box-shadow:0 0 10px rgba(255,255,255,.15)}
+#s-miks .mkcab::before{left:6px}
+#s-miks .mkcab::after{right:6px}
+#s-miks .mkm::after{content:'';position:absolute;left:-20px;right:-20px;top:574px;height:40px;border-radius:50%;background:radial-gradient(ellipse at 50% 30%,rgba(0,0,0,.75),transparent 70%)}
+/* spaken */
+#s-miks .mklev{position:absolute;right:-30px;top:150px;width:40px;height:300px}
+#s-miks .mkpiv{position:absolute;left:4px;top:226px;width:32px;height:60px;border-radius:10px;background:linear-gradient(90deg,#8b8896,#e8e6ee 45%,#7d7a86);box-shadow:0 6px 12px rgba(0,0,0,.5)}
+#s-miks .mkrod{position:absolute;left:15px;top:20px;width:10px;height:220px;border-radius:5px;background:linear-gradient(90deg,#8b8896,#f4f2f8 40%,#6d6a76);transform-origin:50% 100%}
+#s-miks .mkknob{position:absolute;left:-4px;top:-6px;width:48px;height:48px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffb3bd,#e11d3a 50%,#7a0616);box-shadow:inset 0 -4px 8px rgba(0,0,0,.35),0 6px 12px rgba(0,0,0,.45)}
+/* hvem velger */
+#s-miks .mkwho{position:absolute;left:470px;right:110px;bottom:14px;height:86px;display:flex;align-items:center;gap:14px;padding:0 20px 0 8px;border-radius:24px;background:rgba(14,10,24,.78);border:2px solid color-mix(in srgb,var(--pc,#FFD166) 70%,#fff);box-shadow:0 14px 30px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.12);backdrop-filter:blur(6px);opacity:0;transform:translateY(30px);transition:opacity .4s,transform .5s cubic-bezier(.3,1.5,.5,1)}
+#s-miks .mkwho.on{opacity:1;transform:none}
+#s-miks .mkwf{width:86px;height:86px;flex:0 0 auto;position:relative;overflow:visible}
+#s-miks .mkwf .figw{position:absolute;left:50%;bottom:-6px;transform:translateX(-50%)}
+#s-miks .mkwt{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}
+#s-miks .mkwt b{font:800 28px/1.05 var(--display,inherit);color:#fff6dc;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#s-miks .mkwt small{font-size:15px;color:#cfc6ee;font-weight:700}
+#s-miks .mkbar{position:absolute;left:24px;right:24px;bottom:7px;height:5px;border-radius:3px;background:rgba(255,255,255,.1);overflow:hidden;opacity:0}
+#s-miks .mkwho.timed .mkbar{opacity:1}
+#s-miks .mkbar b{display:block;height:100%;width:100%;background:linear-gradient(90deg,#ff6b7f,#ffd166)}
+#s-miks .mkc.zoom{position:relative;z-index:3}
+#s-miks .mkfl{position:absolute;inset:0;background:#fff8e6;opacity:0;pointer-events:none;z-index:5}
+html.lett #s-miks .mkspot{animation:none}
+/* --- mobilen --- */
+.ph.mkph .mkptag{align-self:center;margin:4px auto 2px;font:800 12px/1 var(--display,inherit);letter-spacing:.18em;padding:6px 12px;border-radius:999px;color:#4a0812;background:linear-gradient(180deg,#ffe9a3,#e8b84a);box-shadow:0 3px 0 #8a5a12}
+.ph.mkph .mkpg{display:flex;flex-direction:column;gap:12px;margin-top:6px}
+.ph.mkph .mkpb{position:relative;display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:14px 14px 14px 12px;border-radius:20px;border:3px solid var(--ac);background:linear-gradient(160deg,color-mix(in srgb,var(--ac) 28%,#2a2150),#211a40 75%);color:#fff6dc;font:inherit;cursor:pointer;animation:mkpIn .45s cubic-bezier(.3,1.5,.5,1) both;box-shadow:0 6px 0 color-mix(in srgb,var(--ac) 45%,#0d0a1c)}
+.ph.mkph .mkpb:active{transform:translateY(4px);box-shadow:0 2px 0 color-mix(in srgb,var(--ac) 45%,#0d0a1c)}
+.ph.mkph .mkpb.pick{background:var(--ac);color:#1b1433}
+@keyframes mkpIn{0%{transform:translateY(24px) scale(.9);opacity:0}100%{transform:none;opacity:1}}
+.ph.mkph .mkpi{flex:0 0 auto;width:62px;height:62px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--ac) 55%,#fff),var(--ac) 70%);box-shadow:inset 0 -4px 6px rgba(0,0,0,.2)}
+.ph.mkph .mkpi svg{width:40px;height:40px}
+.ph.mkph .mkpt{display:flex;flex-direction:column;gap:3px;min-width:0}
+.ph.mkph .mkpt b{font:800 21px/1.1 var(--display,inherit)}
+.ph.mkph .mkpt small{font-size:13px;opacity:.85;line-height:1.25}
+.ph.mkph .mkpc{position:absolute;right:10px;top:-11px;font-style:normal;font-size:11px;font-weight:800;padding:3px 8px;border-radius:999px;background:#1b1433;color:#fff6dc;border:1.5px solid var(--ac)}
+.ph.mkph .mkprow{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.ph.mkph .mkpch{display:flex;align-items:center;gap:6px;padding:5px 10px 5px 5px;border-radius:999px;background:color-mix(in srgb,var(--ac) 25%,#211a40);border:2px solid var(--ac);font-size:13px;transition:opacity .3s,transform .3s}
+.ph.mkph .mkpch i{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--ac)}
+.ph.mkph .mkpch i svg{width:18px;height:18px}
+.ph.mkph .mkpch.on{transform:scale(1.12);background:var(--ac);color:#1b1433}
+.ph.mkph .mkpch.off{opacity:.35}
+/* Moduser-knappen: fem brikker får ikke plass på én linje – de som er på kommer først, resten toner ut */
+#modBtn .mchips{overflow:hidden;max-width:100%;-webkit-mask-image:linear-gradient(90deg,#000 82%,transparent);mask-image:linear-gradient(90deg,#000 82%,transparent)}
+#modBtn .mchip{flex:0 0 auto}
+#modBtn .mchip.on{order:-1}
+
+</style>
+<script id="miksJs">
+/* mobilen: kalles fra render0 (miks_patch.py legger inn krokene) */
+window.miksSig = function (ps, S) { var x = ps.mx; return 'mx' + ps.ph + x.id + (x.ch == null ? '' : 'c' + x.ch) + (S.voted[x.id] != null ? 'v' : '') + (x.by || ''); };
+window.miksPhone = function (ph, ps, m, X) {
+  var x = ps.mx, S = X.S, mine = x.by === S.key, h = X.h, GICON = X.GI || {};
+  function gameById(id) { for (var i = 0; i < GAMES.length; i++) { if (GAMES[i].id === id) { return GAMES[i]; } } return GAMES[0]; }
+  var CATN = { tegn: '✏️ Tegne', auk: '✏️ Tegne', slag: '✏️ Tegne', staf: '✏️ Tegne', svar: '✍️ Skrive', bloff: '✍️ Bløffe', skrev: '✍️ Skrive', spion: '🕵️ Bløffe', quiz: '⚡ Kjapt', tid: '⚡ Kjapt', est: '⚡ Kjapt', refleks: '⚡ Kjapt', hvem: '👥 Sosialt', dilem: '👥 Sosialt', raad: '👥 Sosialt', chug: '🍺 Drikkelek' };
+  ph.classList.add('mkph');
+  var tag = h('div', 'mkptag', x.fin ? '🎰 ELGMIKS · FINALE' : '🎰 ELGMIKS · ' + x.n + ' AV ' + x.of); ph.appendChild(tag);
+  if (ps.ph === 'mixvalg' && mine && x.ch == null && S.voted[x.id] == null) {
+    ph.appendChild(h('div', 'step', x.n === 1 ? 'Du velger første spill!' : 'Du ligger sist. Du velger!'));
+    var g = h('div', 'mkpg');
+    x.o.forEach(function (id, i) {
+      var gm = gameById(id), b = h('button', 'mkpb'); b.type = 'button'; b.style.setProperty('--ac', gm.acc); b.style.animationDelay = (i * 0.08) + 's';
+      var ic = h('span', 'mkpi'); ic.innerHTML = GICON[id] || ''; b.appendChild(ic);
+      var tx = h('span', 'mkpt'); tx.appendChild(h('b', null, gm.name)); tx.appendChild(h('small', null, gm.tag)); b.appendChild(tx); b.appendChild(h('i', 'mkpc', CATN[id] || ''));
+      b.addEventListener('click', function () { if (S.voted[x.id] != null) { return; } S.voted[x.id] = i; b.classList.add('pick'); X.send({ mx: { id: x.id, c: i } }); if (navigator.vibrate) { try { navigator.vibrate(25); } catch (e) {} } setTimeout(function () { X.render(true); }, 380); });
+      g.appendChild(b);
+    });
+    ph.appendChild(g); X.timeline(ph); return true;
+  }
+  var t, sub;
+  if (ps.ph === 'mixslot') { t = 'Miksmaskinen snurrer'; sub = 'Se på TV-en. Hva blir det?'; }
+  else if (x.ch != null) { var cg = gameById(x.o[x.ch]); t = cg.name + '!'; sub = mine ? 'Du valgte. Lykke til!' : (x.byN || 'Sistemann') + ' valgte. Gjør deg klar.'; }
+  else if (mine || S.voted[x.id] != null) { t = 'Valgt!'; sub = 'Se på TV-en.'; }
+  else { t = (x.byN || 'Sistemann') + ' velger'; sub = 'Neste spill er ett av disse:'; }
+  var c = X.centerMsg(ph, null, t, sub); var av = figEl(m.a, ps.ph === 'mixslot' ? 'wow' : 'happy', 150, m.c); av.classList.add('pava'); c.insertBefore(av, c.firstChild);
+  if (ps.ph === 'mixvalg' && x.o && x.o.length) { var row = h('div', 'mkprow'); x.o.forEach(function (id, i) { var gm = gameById(id), ch = h('span', 'mkpch' + (x.ch === i ? ' on' : x.ch != null ? ' off' : '')); ch.style.setProperty('--ac', gm.acc); var ic = h('i'); ic.innerHTML = GICON[id] || ''; ch.appendChild(ic); ch.appendChild(h('b', null, gm.sh || gm.name)); row.appendChild(ch); }); c.appendChild(row); if (x.ch == null) { X.timeline(ph); } }
+  return true;
+};
 </script>
