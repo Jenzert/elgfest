@@ -25241,6 +25241,16 @@ html .kqpc-j{background-image:radial-gradient(ellipse 80% 60% at 50% 45%,#3a2a10
 @keyframes dgSeat{0%,100%{opacity:.45;transform:scale(.92)}50%{opacity:1;transform:scale(1.06)}}
 @keyframes dgSeatL{from{opacity:.5}to{opacity:1}}
 @media (prefers-reduced-motion:reduce){#lobbyPlayers .pf.ghost .gsil::before,#lobbyPlayers .pf.ghost::after{animation:none}}
+/* løft 68: Gjettometeret – hver spiller står på sin egen kasinosjetong med kontaktskygge (før svevde de, og fjerdemann sto utenfor bordet); sjetongen lyser blått når svaret er låst */
+#s-who.est .efig .fa{position:relative;isolation:isolate}
+#s-who.est .efig .fa::before{content:"";position:absolute;left:50%;bottom:-5px;width:62px;height:16px;margin-left:-31px;border-radius:50%;z-index:-1;pointer-events:none;
+  background:radial-gradient(ellipse 34% 30% at 50% 42%,#f3e6c6 0 60%,transparent 64%),radial-gradient(ellipse 50% 50% at 50% 42%,#a51d2d 0 62%,transparent 64%),repeating-conic-gradient(from 0deg at 50% 42%,#f6efe2 0 15deg,#b41f30 15deg 45deg);
+  box-shadow:0 3px 0 #5e0f18,0 5px 0 #2a0a0e,0 8px 10px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.4);transition:box-shadow .4s}
+#s-who.est .efig .fa::after{content:"";position:absolute;left:50%;bottom:-12px;width:84px;height:22px;margin-left:-42px;border-radius:50%;z-index:-2;pointer-events:none;background:radial-gradient(ellipse 50% 50% at 50% 50%,rgba(124,200,255,.55),transparent 70%);opacity:0;transform:scale(.6);transition:opacity .4s,transform .5s cubic-bezier(.3,1.6,.5,1)}
+#s-who.est .efig.lock .fa::after,#s-who.est .efig.done .fa::after{opacity:1;transform:scale(1)}
+#s-who.est .efig.lock .fa::before,#s-who.est .efig.done .fa::before{box-shadow:0 3px 0 #5e0f18,0 5px 0 #2a0a0e,0 8px 10px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.4),0 0 0 2px rgba(124,200,255,.8),0 0 16px rgba(124,200,255,.6)}
+#s-who.est .efig .fn{position:relative;z-index:2;margin-top:10px}
+#s-who.est .efig.onl .fa::before,#s-who.est .efig.onl .fa::after{opacity:0}
 
 </style>
 <script id="studioJs">/* STUDIO: legger studio-lagene inn i #stage .bg og slår dem på utenfor lobbyen */
