@@ -25355,6 +25355,17 @@ html .kqpc-j{background-image:radial-gradient(ellipse 80% 60% at 50% 45%,#3a2a10
 @keyframes dgTlNew{0%{opacity:0;transform:translateY(-26px) scale(1.15) rotate(-3deg)}}
 @media (max-height:620px){.dgTl{max-height:150px;margin-top:6px}}
 @media (prefers-reduced-motion:reduce){.dgTlR{animation:none}}
+/* løft 72: dragkamp-søyle i Svarduell på mobilen */
+.dgTug{width:min(280px,84%);margin:14px auto 2px}
+.dgTugB{position:relative;height:22px;border-radius:12px;overflow:hidden;background:linear-gradient(180deg,#ff8a6a,#c0442a);box-shadow:inset 0 2px 4px rgba(0,0,0,.35),0 0 0 2px rgba(255,255,255,.12),0 6px 14px rgba(0,0,0,.4)}
+.dgTugB i{position:absolute;left:0;top:0;bottom:0;width:var(--p);background:linear-gradient(180deg,rgba(255,255,255,.35),transparent 55%),var(--c,#3FD6C0);box-shadow:4px 0 10px rgba(0,0,0,.35);transform-origin:left;animation:dgTugGrow 1.1s cubic-bezier(.2,.9,.25,1.05) .3s both}
+.dgTugB em{position:absolute;top:-4px;bottom:-4px;left:var(--p);width:4px;margin-left:-2px;border-radius:2px;background:#fff;box-shadow:0 0 10px #fff;animation:dgTugKnot 1.1s cubic-bezier(.2,.9,.25,1.05) .3s both}
+.dgTug.win .dgTugB{box-shadow:inset 0 2px 4px rgba(0,0,0,.35),0 0 0 2px rgba(255,214,140,.6),0 0 22px rgba(255,200,90,.45),0 6px 14px rgba(0,0,0,.4)}
+.dgTugL{display:flex;justify-content:space-between;margin-top:7px;font-size:12px;color:#cfc8ea}
+.dgTugL b{font-weight:800;color:#fff}
+@keyframes dgTugGrow{from{transform:scaleX(.5)}}
+@keyframes dgTugKnot{from{left:50%}}
+@media (prefers-reduced-motion:reduce){.dgTugB i,.dgTugB em{animation:none}}
 
 </style>
 <script id="studioJs">/* STUDIO: legger studio-lagene inn i #stage .bg og slår dem på utenfor lobbyen */
@@ -28397,6 +28408,21 @@ window.__myResX = function (c, myr, ps, key) {
     var p0 = c.querySelector('p'); if (p0 && p0.nextSibling) { c.insertBefore(w, p0.nextSibling); } else { c.appendChild(w); }
   }
 };
+/* løft 72: Svarduell på mobilen – duellantene får et dragkamp-søyle-diagram med sin andel av stemmene mot motstanderen */
+(function () {
+  var prev = window.__myResX;
+  window.__myResX = function (c, myr, ps, key) {
+    if (prev) { try { prev(c, myr, ps, key); } catch (e) {} }
+    if (!ps || ps.ph !== 'reveal' || ps.g === 'tid') { return; }
+    var t = String(myr[2] || ''), m = t.match(/^(\d+) % av stemmene/), pc = /^Alle stemte på deg/.test(t) ? 100 : m ? +m[1] : null;
+    if (pc == null) { return; }
+    var me = ((ps.pl || []).filter(function (p) { return p.k === key; })[0]) || {};
+    var w = document.createElement('div'); w.className = 'dgTug' + (pc > 50 ? ' win' : pc < 50 ? ' lose' : ' tie'); w.style.setProperty('--p', pc + '%'); if (me.c) { w.style.setProperty('--c', me.c); }
+    w.innerHTML = '<div class="dgTugB"><i></i><em></em></div><div class="dgTugL"><b></b><span></span></div>';
+    w.querySelector('.dgTugL b').textContent = 'Du ' + pc + ' %'; w.querySelector('.dgTugL span').textContent = (100 - pc) + ' % motstanderen';
+    var p0 = c.querySelector('p'); if (p0 && p0.nextSibling) { c.insertBefore(w, p0.nextSibling); } else { c.appendChild(w); }
+  };
+})();
 
 </script>
 <style id="slikCss">/* Slik spiller du: forklaringsvideo før hvert spill (slik.js) */
