@@ -13436,7 +13436,7 @@ for (var i = 0; i < ks.length; i++) { var side = M.votes[ks[i]], tg = voterTag(k
 await wait(500);
 var win = va === vb ? (Math.random() < 0.5 ? 'a' : 'b') : va > vb ? 'a' : 'b', W = win === 'a' ? A : B, L = win === 'a' ? B : A, ws = win === 'a' ? sa : sb, ls = win === 'a' ? sb : sa;
 [[A, va], [B, vb]].forEach(function (x) { var g = 200 * x[1]; [x[0].d.k, x[0].w].forEach(function (k, j) { var p = P(k); if (p && g) { if (j === 1 && k === x[0].d.k) { return; } p.s += g; p.gain += g; } }); });
-ws.classList.add('win'); ls.classList.add('lose'); kinoSpot(ws); var q = stagePos(ws); burst(q.x + q.w / 2, q.y + q.h / 3, 36, [W.c, '#F6F1E7', '#FFB547'], 240); shake(s, 10);
+try { var shm = {}, wi = win === 'a' ? 0 : 1, vc = [va, vb]; H.players.forEach(function (p) { var mineS = [A, B].map(function (x) { return x.d.k === p.k || x.w === p.k; }); var v = M.votes[p.k]; if (mineS[0] || mineS[1]) { var j = mineS[wi] ? wi : 1 - wi, g = 200 * vc[j]; shm[p.k] = j === wi ? ['👕', 'Skjorta di vant!', vc[j] + (vc[j] === 1 ? ' stemme' : ' stemmer') + '. +' + g + ' poeng.', 1] : ['🧵', 'Skjorta di tapte', vc[j] + (vc[j] === 1 ? ' stemme' : ' stemmer') + (g ? '. +' + g + ' poeng.' : '.'), 0]; } else if (v != null) { shm[p.k] = (v === 'a' ? 0 : 1) === wi ? ['👍', 'Du stemte på vinneren', 'Godt øye for mote.', 1] : ['🙃', 'Du stemte på taperen', 'Moten er brutal.', 0]; } }); var shp = {}; Object.keys(M.votes).forEach(function (k) { shp[k] = M.votes[k] === 'a' ? 0 : 1; }); myRes(shm, { dm: { cnt: [va, vb], q: [A.t, B.t], pick: shp, guess: {}, maj: wi } }); } catch (e) {} ws.classList.add('win'); ls.classList.add('lose'); kinoSpot(ws); var q = stagePos(ws); burst(q.x + q.w / 2, q.y + q.h / 3, 36, [W.c, '#F6F1E7', '#FFB547'], 240); shake(s, 10);
 say(va === vb ? 'Helt likt. Jeg kaster mynt. Elgmynt.' : SHIRT_LINES.win, 'ler');
 await wait(3200); mood('chill');
 return W;
@@ -28600,9 +28600,9 @@ window.__duelMine = function (cd, du, key) {
     var bar = document.createElement('div'); bar.className = 'dgDlBar'; bar.innerHTML = '<i class="a"></i><i class="b"></i>'; w.appendChild(bar);
     [0, 1].forEach(function (j) {
       var s = document.createElement('div'); s.className = 'dgDlS s' + j + (d.maj === j ? ' win' : '');
-      var pc = document.createElement('b'); pc.textContent = (j ? 100 - pa : pa) + ' %'; var t = document.createElement('span'); t.textContent = String(d.q[j] || (j ? 'B' : 'A'));
+      var pc = document.createElement('b'); pc.textContent = ps.ph === 'shreveal' ? (d.cnt[j] + (d.cnt[j] === 1 ? ' stemme' : ' stemmer')) : (j ? 100 - pa : pa) + ' %'; var t = document.createElement('span'); t.textContent = ps.ph === 'shreveal' ? '«' + String(d.q[j] || '') + '»' : String(d.q[j] || (j ? 'B' : 'A'));
       s.appendChild(pc); s.appendChild(t);
-      var tags = []; if (mine === j) { tags.push('ditt valg'); } if (gs === j) { tags.push('🎯 ditt tips'); }
+      var tags = []; if (mine === j) { tags.push(ps.ph === 'shreveal' ? 'din stemme' : 'ditt valg'); } if (gs === j) { tags.push('🎯 ditt tips'); }
       tags.forEach(function (x) { var tg = document.createElement('em'); tg.textContent = x; s.appendChild(tg); });
       w.appendChild(s);
     });
