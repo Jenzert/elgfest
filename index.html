@@ -11913,7 +11913,7 @@ var lone = maj >= 0 && cnt[1 - maj] === 1 ? Object.keys(D.pick).filter(function 
 if (lone && P(lone)) { say(fill(pick(DM_LINES.alone), { n: P(lone).n }), 'ler'); await wait(2200); }
 var right = Object.keys(D.guess).filter(function (k) { return P(k) && (maj < 0 || D.guess[k] === maj); }), pts = (maj < 0 ? 500 : 1000) * mult;
 $('wSub').textContent = right.length ? 'Riktig gjettet: +' + pts : 'Ingen gjettet riktig';
-var hm = {}; H.players.forEach(function (p) { var ok = right.indexOf(p.k) >= 0, mine = D.pick[p.k], side = mine == null ? 'Du valgte ingen side.' : maj < 0 ? 'Helt delt.' : mine === maj ? 'Du var med flertallet.' : 'Du var i mindretallet.'; hm[p.k] = ok ? ['🎯', 'Riktig gjettet!', '+' + pts + ' poeng. ' + side, 1] : ['🙈', 'Feil gjetning', side, 0]; }); myRes(hm);
+var hm = {}; H.players.forEach(function (p) { var ok = right.indexOf(p.k) >= 0, mine = D.pick[p.k], side = mine == null ? 'Du valgte ingen side.' : maj < 0 ? 'Helt delt.' : mine === maj ? 'Du var med flertallet.' : 'Du var i mindretallet.'; hm[p.k] = ok ? ['🎯', 'Riktig gjettet!', '+' + pts + ' poeng. ' + side, 1] : ['🙈', 'Feil gjetning', side, 0]; }); myRes(hm, { dm: { cnt: cnt, q: [q[0], q[1]], pick: D.pick, guess: D.guess, maj: maj } });
 right.forEach(function (k) { var p = P(k); p.s += pts; p.gain += pts; }); dots.classList.remove('gone'); dots.classList.add('res'); Array.prototype.forEach.call(dots.children, function (d, i) { var ok = right.indexOf(d.dataset.k) >= 0; d.classList.toggle('on', ok); d.classList.toggle('ok', ok); if (ok) { d.appendChild(h('em', null, '+' + pts)); } d.style.transitionDelay = (i * 0.08) + 's'; });
 var rn = right.map(function (k) { return P(k).n; });
 say(right.length ? fill(pick(DM_LINES.right), { c: rn.length > 2 ? rn.length + ' stykker' : rn.join(' og ') }) : DM_LINES.none, 'chill');
@@ -25428,6 +25428,26 @@ html .kqpc-j{background-image:radial-gradient(ellipse 80% 60% at 50% 45%,#3a2a10
 @media (max-height:620px){.dgHv{margin-top:6px;padding:7px 10px}.dgHvR{margin:4px 0}}
 @media (prefers-reduced-motion:reduce){.dgHvR,.dgHvB i{animation:none}}
 .dgHv::after{content:"🎯 = ditt tips";display:block;margin-top:6px;font-size:10px;color:#9c94c0;text-align:right}
+/* løft 76: Elgdilemma-fordeling på mobilen */
+.dgDl{width:min(300px,90%);margin:12px auto 14px;display:grid;grid-template-columns:1fr 1fr;gap:8px;text-align:left}
+.dgDlBar{grid-column:1/-1;position:relative;height:16px;border-radius:9px;overflow:hidden;display:flex;box-shadow:inset 0 2px 4px rgba(0,0,0,.35),0 0 0 2px rgba(255,255,255,.1)}
+.dgDlBar i{display:block;height:100%;transform-origin:left;animation:dgDlGrow .9s cubic-bezier(.2,.9,.25,1) .25s both}
+.dgDlBar i.a{width:var(--a);background:linear-gradient(180deg,rgba(255,255,255,.4),transparent 60%),#3FD6C0}
+.dgDlBar i.b{flex:1;background:linear-gradient(180deg,rgba(255,255,255,.4),transparent 60%),#FF9F6B;transform-origin:right}
+.dgDlS{position:relative;padding:8px 10px;border-radius:12px;background:rgba(40,32,80,.9);box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 4px 10px rgba(0,0,0,.35);animation:dgDlIn .45s cubic-bezier(.2,.9,.3,1.2) .4s both}
+.dgDlS.s1{text-align:right;animation-delay:.5s}
+.dgDlS b{display:block;font:800 18px/1 var(--display,system-ui)}
+.dgDlS.s0 b{color:#3FD6C0}.dgDlS.s1 b{color:#FF9F6B}
+.dgDlS span{display:block;margin-top:3px;font-size:12px;line-height:1.2;color:#e9e4f7;overflow:hidden;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical}
+.dgDlS em{display:inline-block;margin-top:5px;font:800 10px/1 system-ui;font-style:normal;padding:3px 7px;border-radius:999px;background:#1a1430;color:#ffd68c}
+.dgDlS.win{box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 0 0 2px #ffd68c,0 0 16px rgba(255,200,90,.45)}
+.dgDlS.win::after{content:"👑";position:absolute;top:-10px;font-size:16px}
+.dgDlS.s0.win::after{right:8px}.dgDlS.s1.win::after{left:8px}
+@keyframes dgDlGrow{from{transform:scaleX(0)}}
+@keyframes dgDlIn{from{opacity:0;transform:translateY(8px)}}
+@media (max-height:620px){.dgDl{margin-top:6px;gap:6px}.dgDlS{padding:6px 8px}.dgDlS span{-webkit-line-clamp:2}}
+@media (prefers-reduced-motion:reduce){.dgDlBar i,.dgDlS{animation:none}}
+.dgDlS em{margin-right:3px;white-space:nowrap}.dgDlS.s1 em{margin:5px 0 0 3px}
 
 </style>
 <script id="studioJs">/* STUDIO: legger studio-lagene inn i #stage .bg og slår dem på utenfor lobbyen */
@@ -28528,6 +28548,26 @@ window.__duelMine = function (cd, du, key) {
       var p = pl[k], r = document.createElement('div'); r.className = 'dgHvR' + ((hv.top || []).indexOf(k) >= 0 ? ' dgTop' : '') + (k === key ? ' dgMe' : '') + (k === tip ? ' dgTip' : ''); r.style.setProperty('--c', p.c || '#7FD1FF'); r.style.setProperty('--w', Math.max(12, hv.cnt[k] / mx * 100) + '%'); r.style.animationDelay = (0.2 + i * 0.1) + 's';
       var n = document.createElement('b'); n.textContent = (k === key ? 'Du' : p.n); var bar = document.createElement('div'); bar.className = 'dgHvB'; var v = document.createElement('i'); v.textContent = String(hv.cnt[k]); bar.appendChild(v);
       r.appendChild(n); r.appendChild(bar); if (k === tip) { n.textContent += ' 🎯'; } w.appendChild(r);
+    });
+    var p0 = c.querySelector('p'); if (p0 && p0.nextSibling) { c.insertBefore(w, p0.nextSibling); } else { c.appendChild(w); }
+  };
+})();
+/* løft 76: Elgdilemma på mobilen – vektskål etter avsløringen: begge sidene med andel, hvilken side du valgte og hva du tippet */
+(function () {
+  var prev = window.__myResX;
+  window.__myResX = function (c, myr, ps, key) {
+    if (prev) { try { prev(c, myr, ps, key); } catch (e) {} }
+    var d = ps && ps.my && ps.my.x && ps.my.x.dm; if (!d || !d.cnt) { return; }
+    var tot = (d.cnt[0] + d.cnt[1]) || 1, pa = Math.round(d.cnt[0] / tot * 100), mine = d.pick ? d.pick[key] : null, gs = d.guess ? d.guess[key] : null;
+    var w = document.createElement('div'); w.className = 'dgDl' + (d.maj < 0 ? ' tie' : ' w' + d.maj); w.style.setProperty('--a', pa + '%');
+    var bar = document.createElement('div'); bar.className = 'dgDlBar'; bar.innerHTML = '<i class="a"></i><i class="b"></i>'; w.appendChild(bar);
+    [0, 1].forEach(function (j) {
+      var s = document.createElement('div'); s.className = 'dgDlS s' + j + (d.maj === j ? ' win' : '');
+      var pc = document.createElement('b'); pc.textContent = (j ? 100 - pa : pa) + ' %'; var t = document.createElement('span'); t.textContent = String(d.q[j] || (j ? 'B' : 'A'));
+      s.appendChild(pc); s.appendChild(t);
+      var tags = []; if (mine === j) { tags.push('ditt valg'); } if (gs === j) { tags.push('🎯 ditt tips'); }
+      tags.forEach(function (x) { var tg = document.createElement('em'); tg.textContent = x; s.appendChild(tg); });
+      w.appendChild(s);
     });
     var p0 = c.querySelector('p'); if (p0 && p0.nextSibling) { c.insertBefore(w, p0.nextSibling); } else { c.appendChild(w); }
   };
