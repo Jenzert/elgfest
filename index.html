@@ -8288,7 +8288,7 @@ if (ps.ph === 'scores' && rk) { if (!S.scCur || S.scCur.s !== rk[1]) { S.scPrev 
  reactBar(ph); return; }
 var WT = { dmrev: ['Sidene fylles …', 'Hvem tenkte likt?', 'Var du med flertallet?'], rres: ['Hvem var raskest?', 'Se tidene på TV-en.', 'Lynraskt. Eller?'], hreveal: ['Hvem var det?', 'Avsløringen kommer …', 'Var du lur nok?'], duel: ['Elgen leser opp svarene.', 'Duell! Hvem er morsomst?', 'Lytt godt. Stem lurt.'], reveal: ['Stemmene telles …', 'Hvem vant duellen?', 'Spenning. Nesten for mye.'], freveal: ['Hvem tok siste stikk?', 'Stemmene faller …'], show: ['Følg med på skjermen.', 'Elgen viser fram noe.', 'Hold øynene på TV-en.'], dreveal: ['Hvem lurte hvem?', 'Avsløringen kommer nå.', 'Var du lur eller lurt?'], wreveal: ['Stemmene faller …', 'Hvem ble valgt?', 'Nå blir det pinlig for noen.'], sreveal: ['Se hvor galt stafettene gikk.', 'Send gjerne en reaksjon.', 'Hviskeleken, men verre.'], sstep: ['Sendt videre. Neste kommer straks.', 'Bra! Vent på de andre.'], qrev: ['Og svaret er …', 'Krysser fingrene?'], shreveal: ['Hvilken t-skjorte vant?', 'Mote avgjøres nå.'], shshow: ['Se t-skjortene på TV-en.', 'Elgen viser kolleksjonen.'], asold: ['Solgt! Hvem kjøpte?', 'Hammeren har falt.'], intro: ['Elgen snakker. Hør etter.', 'Spillet starter straks.', 'Gjør deg klar.'], title: ['Ny runde!', 'Gjør deg klar.'], podium: ['Pallen avsløres nå …', 'Hvem står øverst?', 'Trommevirvel …'], treveal: ['Og året var …', 'Traff du på tidslinja?'], ereveal: ['Fasiten kommer …', 'Hvor nærme var du?'], writeEnd: ['Alle svar er inne. Elgen leser.', 'Svarene blandes nå.'], fwriteEnd: ['Alle svar er inne. Elgen leser.', 'Finalen nærmer seg.'], wvote: ['De andre stemmer nå.', 'Stemmene telles.'], qsab: ['Noen planlegger sabotasje …', 'Hold øye med mobilen.'], scores: ['Poengtavla er oppe. Hvem leder?', 'Se hvem som ligger an.'] };
 S.wtx = S.wtx || {}; var wkey = ps.ph + '|' + ps.r; if (!S.wtx[wkey]) { S.wtx[wkey] = pick(WT[ps.ph] || ['Elgen snakker. Hør etter.', 'Følg med. Elgen ser deg.', 'Straks din tur igjen.', 'Pust ut. Ta en slurk.', 'Djevelelgen følger med. Det burde du også.']); }
-var wc = centerMsg(ph, null, 'Se på TV-en', S.wtx[wkey]); if (ps.ph === 'podium') { wc.classList.add('dgPod'); var pdb = h('div', 'dgPodB'); wc.insertBefore(pdb, wc.firstChild); var pdx = h('div', 'dgPodX', '🥁 🏆 🥁'); var wp = wc.querySelector('p'); if (wp && wp.nextSibling) { wc.insertBefore(pdx, wp.nextSibling); } else { wc.appendChild(pdx); } } var wav = figEl(m.a, /reveal|dreveal|wreveal|freveal/.test(ps.ph) ? 'wow' : 'idle', 162, m.c); wav.classList.add('pava'); wc.insertBefore(wav, wc.firstChild); if (window.__waitX) { window.__figEl = figEl; try { window.__waitX(wc, ps, S.key); } catch (e) {} } reactBar(ph); if (ps.pl && ps.pl.some(function (o) { return o.s > 0; })) { var myS = m.s || 0, rk = 1 + ps.pl.filter(function (o) { return o.s > myS; }).length, rc = h('div', 'prank', (rk === 1 ? '👑 Du leder' : rk + '. plass') + ' · ' + myS + ' poeng'); wc.appendChild(rc); }
+var wc = centerMsg(ph, null, 'Se på TV-en', S.wtx[wkey]); if (ps.ph === 'podium') { wc.classList.add('dgPod'); var pdb = h('div', 'dgPodB'); wc.insertBefore(pdb, wc.firstChild); var pdx = h('div', 'dgPodX', '🥁 🏆 🥁'); var wp = wc.querySelector('p'); if (wp && wp.nextSibling) { wc.insertBefore(pdx, wp.nextSibling); } else { wc.appendChild(pdx); } } var wav = figEl(m.a, /reveal|dreveal|wreveal|freveal/.test(ps.ph) ? 'wow' : 'idle', 162, m.c); wav.classList.add('pava'); wc.insertBefore(wav, wc.firstChild); if (window.__waitX) { window.__figEl = figEl; try { window.__waitX(wc, ps, S.key, S); } catch (e) {} } reactBar(ph); if (ps.pl && ps.pl.some(function (o) { return o.s > 0; })) { var myS = m.s || 0, rk = 1 + ps.pl.filter(function (o) { return o.s > myS; }).length, rc = h('div', 'prank', (rk === 1 ? '👑 Du leder' : rk + '. plass') + ' · ' + myS + ' poeng'); wc.appendChild(rc); }
 }
 function renderJoin() {
 var ph = shell('Bli med i Elgfest');
@@ -8661,7 +8661,7 @@ if (H.game === 'refleks' && H.rf && H.phase === 'rplay') { ps.rf = { id: H.rf.id
 chugState(ps);
 if (H.game === 'skrev' && H.hs) { if (H.phase === 'hwrite') { ps.hw = { id: H.hs.id, q: H.hs.q }; } if (H.phase === 'hguess' && H.hs.cur) { ps.hg = { id: H.hs.cur.id, rid: H.hs.id, x: H.hs.cur.x, q: H.hs.q }; } }
 if (H.myr && H.myr.ph === H.phase) { ps.my = { id: H.myr.id, m: H.myr.m, x: H.myr.x || null }; }
-if (H.es && H.phase === 'eguess') { ps.es = { id: H.es.id, q: H.es.q[1], lo: H.es.q[2], hi: H.es.q[3], u: H.es.q[4] }; }
+if (H.es && (H.phase === 'eguess' || H.phase === 'ereveal')) { ps.es = { id: H.es.id, q: H.es.q[1], lo: H.es.q[2], hi: H.es.q[3], u: H.es.q[4] }; }
 if (H.es && H.phase === 'ereveal' && H.es.res) { ps.er = { id: H.es.id, a: H.es.q[0], u: H.es.q[4], res: H.es.res, n: Object.keys(H.es.res).length }; }
 if (H.tl && (H.phase === 'tplace' || H.phase === 'treveal')) { ps.tl = { id: H.tl.id, ev: H.tl.ev[1], mine: H.tl.tls, y: H.phase === 'treveal' ? H.tl.ev[0] : null }; }
 if (H.rd && /^r(role|night|day|vote|show)$/.test(H.phase)) { var RD2 = H.rd; ps.rd = { id: RD2.vid, st: RD2.st, n: RD2.n, order: RD2.order, roles: RD2.roles, peek: RD2.peek, rc: Object.keys(RD2.ready).length, al: srAlive(RD2), lt: RD2.lemTurned || null }; }
@@ -25585,6 +25585,13 @@ html .kqpc-j{background-image:radial-gradient(ellipse 80% 60% at 50% 45%,#3a2a10
 .dgSfN b{font:700 12px/1.2 system-ui;color:#cfc8ea}
 .dgSfN span{font:900 14px/1 system-ui;color:#fff}
 .dgSfN.fin{font:800 13px/1.3 system-ui;color:#fff;padding:8px 14px}
+/* løft 90: Gjettometer – ditt låste svar mens fasiten kommer */
+.dgEw{width:min(290px,90%);margin:10px auto 4px;animation:dgHvIn .45s cubic-bezier(.2,.9,.3,1.2) both}
+.dgEwQ{font:700 13px/1.35 system-ui;color:#cfc8ea;margin-bottom:10px}
+.dgEwA{display:inline-flex;flex-direction:column;align-items:center;gap:2px;padding:10px 22px 12px;border-radius:14px;background:linear-gradient(180deg,#2d3f6e,#18213f);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),inset 0 0 0 1.5px rgba(127,209,255,.5),0 0 22px rgba(90,170,255,.3),0 8px 16px rgba(0,0,0,.45)}
+.dgEwA small{font:800 10px/1 system-ui;letter-spacing:.1em;text-transform:uppercase;color:#9fd2ff}
+.dgEwA b{font:900 34px/1.05 system-ui;color:#fff;text-shadow:0 0 14px rgba(127,209,255,.7)}
+.dgEwD{margin-top:12px;font:800 13px/1 system-ui;color:#ffd68c;animation:dgSfP 1.1s ease-in-out infinite}
 
 </style>
 <script id="studioJs">/* STUDIO: legger studio-lagene inn i #stage .bg og slår dem på utenfor lobbyen */
@@ -28824,8 +28831,8 @@ window.__dgGhost = function (c) {
 /* løft 89: Tegnestafett på mobilen – stafettløypa mellom stegene: hvor langt dere er kommet, og hvem som får arket ditt */
 (function () {
   var prev = window.__waitX;
-  window.__waitX = function (wc, ps, key) {
-    if (prev) { try { prev(wc, ps, key); } catch (e) {} }
+  window.__waitX = function (wc, ps, key, S) {
+    if (prev) { try { prev(wc, ps, key, S); } catch (e) {} }
     var x = ps && ps.sx; if (!x || ps.ph !== 'sstep' || !x.n) { return; }
     var w = document.createElement('div'); w.className = 'dgSf';
     var tr = document.createElement('div'); tr.className = 'dgSfT';
@@ -28841,6 +28848,24 @@ window.__dgGhost = function (c) {
       w.appendChild(nx);
     } else if (x.r >= x.n - 1) { var fin = document.createElement('div'); fin.className = 'dgSfN fin'; fin.textContent = '🏁 Målgang! Se hvor galt det gikk på TV-en.'; w.appendChild(fin); }
     var p = wc.querySelector('p'); if (p && p.nextSibling) { wc.insertBefore(w, p.nextSibling); } else { wc.appendChild(w); }
+  };
+})();
+/* løft 90: Gjettometer på mobilen – mens fasiten kommer: spørsmålet og ditt låste svar på en lapp */
+(function () {
+  var prev = window.__waitX;
+  window.__waitX = function (wc, ps, key, S) {
+    if (prev) { try { prev(wc, ps, key, S); } catch (e) {} }
+    if (!ps || ps.ph !== 'ereveal' || !ps.es || !S || !S.voted) { return; }
+    var v = S.voted[ps.es.id]; if (v == null) { return; }
+    var w = document.createElement('div'); w.className = 'dgEw';
+    var q = document.createElement('div'); q.className = 'dgEwQ'; q.textContent = ps.es.q || ''; w.appendChild(q);
+    var a = document.createElement('div'); a.className = 'dgEwA';
+    var l = document.createElement('small'); l.textContent = 'Ditt svar 🔒'; a.appendChild(l);
+    var b = document.createElement('b'); b.textContent = String(v).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + (ps.es.u ? ' ' + ps.es.u : ''); a.appendChild(b); if (b.textContent.length > 9) { b.style.fontSize = b.textContent.length > 14 ? '22px' : '27px'; }
+    w.appendChild(a);
+    var d = document.createElement('div'); d.className = 'dgEwD'; d.textContent = '🥁 Fasiten kommer …'; w.appendChild(d);
+    var p = wc.querySelector('p'); if (p) { p.style.display = 'none'; }
+    if (p && p.nextSibling) { wc.insertBefore(w, p.nextSibling); } else { wc.appendChild(w); }
   };
 })();
 
