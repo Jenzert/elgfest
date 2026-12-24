@@ -16853,6 +16853,10 @@ function bake(K, H) {
 }
 var oAvis = kw3Avis;
 kw3Avis = function (d) { var K = KW3; try { if (K && d && d.ims && !window.__uten3dHelt) { d.ims = d.ims.map(function (im, i) { var f = K.figs[i], H = f && get(K, f.p); return H && H.bk ? H.bk : im; }); } } catch (e) {} return oAvis(d); };
+// følgespot-overgangen (Hvem i rommet): 3D-portrettene i stedet for flate figurer i rekka
+function porUrl(p) { var K = KW3, H = K && get(K, p); if (!H || !H.bk) { return null; } if (!H.bkUrl) { H.bkUrl = H.bk.toDataURL('image/png'); } return H.bkUrl; }
+var oSpot = spotWipe;
+spotWipe = function () { var r = oSpot.apply(this, arguments); try { if (!window.__uten3dHelt) { var ps = kqPlayers(), row = document.querySelector('#spotw .srow'); Array.prototype.slice.call(row ? row.children : []).forEach(function (el) { var p = ps.filter(function (q) { return String(q.a) === el.dataset.a && (q.c || '') === el.dataset.c; })[0], u = p && porUrl(p); if (!u) { return; } var ht = parseFloat(el.style.height) || 120, im = new Image(); im.src = u; im.className = 'f3por'; im.style.height = Math.round(ht * 1.25) + 'px'; im.style.width = Math.round(ht * 1.25 * 400 / 560) + 'px'; im.style.marginBottom = Math.round(-ht * 0.06) + 'px'; im.alt = el.getAttribute('aria-label') || ''; row.replaceChild(im, el); }); } } catch (e) {} return r; };
 var oReady = kw3Ready;
 kw3Ready = function (shown, wins, mode) { release(); return oReady(shown, wins, mode); };
 var oStop = kw3Stop;
@@ -16864,6 +16868,7 @@ window.__kw3TrlTest = function (id, ts) { var K = kw3Ready(kqPlayers().slice(0, 
 window.__kw3MCTest = function (mode, n) { var ps = kqPlayers().slice(0, n), K = kw3Ready(ps, [], mode); if (!K) { return null; } K.t0 = performance.now(); var out = [], snap = function (t) { kw3Frame(t, 0.016); out.push(K.cv.toDataURL('image/jpeg', 0.8)); }; snap(0.5); if (mode === 'chain') { kw3ChainPass(1); snap(0.8); kw3ChainPass(2); snap(1.4); } else { kw3F1Lamp(2); snap(1.0); kw3F1Lamp(4); snap(1.6); } return out; };
 window.__kw3AvisTest = function (n, off) { window.__uten3dHelt = !!off; var ps = kqPlayers().slice(0, n), K = kw3Ready(ps, [], 'avis'); if (!K) { return null; } kw3Avis({ date: 'Torsdag 24. desember · Nr. 124 · Kr 0,–', kick: 'Avslørt', head: 'Elgen sto bak alt', fs: 44, cap: 'Bildet: Elgen etter avstemningen.', ims: ps.map(function (p) { var t = K.tex[kw3Key(p, 'happy')]; return t && t.image; }), sp: 2.2 }); K.t0 = performance.now(); var out = []; [2.8].forEach(function (t) { kw3Frame(t, 0.016); out.push(K.cv.toDataURL('image/jpeg', 0.85)); }); var H0 = get(K, ps[0]); if (H0 && H0.bk) { out.push(H0.bk.toDataURL('image/png')); } window.__uten3dHelt = false; return out; };
 window.__kw3BakeDbg = function () { var K = KW3, ps = kqPlayers(), r = []; ps.forEach(function (p) { var H = get(K, p); if (!H) { r.push('nocache'); return; } var had = H.bk ? 'had' : String(H.bk); delete H.bk; var c = bake(K, H); var sum = 0; if (c) { var d = c.getContext('2d').getImageData(0, 0, 400, 560).data; for (var i = 3; i < d.length; i += 4) { sum += d[i] > 0 ? 1 : 0; } } r.push(had + ':' + sum); }); return r; };
+window.__spotTest = function (off) { window.__uten3dHelt = !!off; spotWipe('Runde 2', 'Hvem i rommet'); window.__uten3dHelt = false; };
 window.__kw3HeroCache = function () { return Object.keys(CACHE).length; };
 window.__kw3HeroTest = function (idx, ts) { var ps = kqPlayers(), p = ps[idx || 0], K = kw3Ready([p], [p.k], 'win'); if (!K) { return null; } K.t0 = performance.now(); kw3Won(); K.won = 0.8; kw3Hero(0, p.c); K.heroT = 1.5; var out = []; ts.forEach(function (t) { kw3Frame(t, 0.016); out.push(K.cv.toDataURL('image/jpeg', 0.8)); }); return out; };
 })();
