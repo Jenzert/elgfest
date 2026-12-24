@@ -8198,7 +8198,7 @@ var g = h('div', 'pgrid'); list.forEach(function (k, n) { var pl = PL(k); if (!p
 }
 ph = shell(); ph.classList.add('srph');
 var AL = rd.al || rd.order;
-if (AL.indexOf(S.key) < 0 && ps.ph !== 'rshow') { centerMsg(ph, '💫', 'Du er ute av skogen', 'Ikke si noe om rollen din! Se på TV-en.'); return; } if (ps.ph === 'rnight') { ph.classList.add('srnph'); }
+if (AL.indexOf(S.key) < 0 && ps.ph !== 'rshow') { var gc = centerMsg(ph, '👻', 'Du er ute av skogen', 'Ikke si noe om rollen din! Se på TV-en.'); if (gc && window.__dgGhost) { try { window.__dgGhost(gc); } catch (e) {} } return; } if (ps.ph === 'rnight') { ph.classList.add('srnph'); }
 if (ps.ph === 'rrole') { ph.appendChild(h('div', 'step', 'Din hemmelige rolle')); ph.appendChild(card(!!S.rdShow, true)); ph.appendChild(h('p', 'srhint', 'Hold mobilen inntil deg. Trykk på kortet for å snu det.')); timeline(ph); return; }
 if (ps.ph === 'rnight') {
 var done = S.voted[rd.id];
@@ -25555,6 +25555,19 @@ html .kqpc-j{background-image:radial-gradient(ellipse 80% 60% at 50% 45%,#3a2a10
 .dgPekN{font:800 13px/1.1 system-ui;color:#fff;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .dgPekB{position:absolute;top:-8px;right:-8px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:15px;background:#ffd68c;box-shadow:0 2px 6px rgba(0,0,0,.45)}
 .dgPek.chug .dgPekT{box-shadow:inset 0 0 0 1.5px var(--c),0 0 18px rgba(255,180,60,.35),0 6px 14px rgba(0,0,0,.4)}
+/* løft 88: skogsspøkelse på mobilen */
+.center.dgGhost .pstage{position:relative}
+.center.dgGhost .pava{filter:grayscale(.9) brightness(1.25) contrast(.9) drop-shadow(0 0 16px rgba(150,215,255,.8))!important;opacity:.68!important;animation:dgGhFl 3.2s ease-in-out infinite}
+@keyframes dgGhFl{0%,100%{translate:0 0}50%{translate:0 -10px}}
+.center.dgGhost .pzk,.center.dgGhost .pzs{display:none!important}
+.center.dgGhost h3{color:#cfe9ff!important;text-shadow:0 0 18px rgba(140,210,255,.55)}
+.center.dgGhost .pbadge{filter:drop-shadow(0 0 8px rgba(160,220,255,.8))}
+.dgHalo{position:absolute;left:50%;top:2%;width:64px;height:16px;margin-left:-32px;border-radius:50%;border:3px solid rgba(230,245,255,.9);box-shadow:0 0 14px rgba(160,220,255,.9),inset 0 0 8px rgba(160,220,255,.7);animation:dgGhFl 3.2s ease-in-out infinite;pointer-events:none;z-index:3}
+.dgMist{position:absolute;left:-10%;right:-10%;bottom:4%;height:42%;background:radial-gradient(60% 60% at 50% 70%,rgba(170,210,255,.28),transparent 70%);filter:blur(6px);animation:dgMistA 5s ease-in-out infinite alternate;pointer-events:none;z-index:2}
+@keyframes dgMistA{from{transform:translateX(-6%) scaleY(.9)}to{transform:translateX(6%) scaleY(1.08)}}
+.dgWisp{position:absolute;bottom:18%;width:6px;height:6px;border-radius:50%;background:#d8f0ff;box-shadow:0 0 10px 3px rgba(150,215,255,.7);opacity:0;animation:dgWispA 4s ease-in infinite;pointer-events:none;z-index:3}
+@keyframes dgWispA{0%{opacity:0;transform:translateY(0) scale(.6)}25%{opacity:.9}100%{opacity:0;transform:translateY(-120px) scale(1.1)}}
+.dgGhostT{margin:10px auto 0;max-width:270px;font:700 13px/1.35 system-ui;color:#a9d6ff;letter-spacing:.01em;opacity:.9}
 
 </style>
 <script id="studioJs">/* STUDIO: legger studio-lagene inn i #stage .bg og slår dem på utenfor lobbyen */
@@ -28783,6 +28796,14 @@ window.__pekMal = function (ph, ks, ps, figEl, kind) {
     window.__pekMal(c, x.ck, ps, window.__figEl, 'chug');
   };
 })();
+/* løft 88: Skogsrådet på mobilen – ute av skogen = du er et skogsspøkelse (blek figur som svever, glorie, tåke) */
+window.__dgGhost = function (c) {
+  c.classList.add('dgGhost'); var st = c.querySelector('.pstage'); if (!st || st.querySelector('.dgHalo')) { return; }
+  var hl = document.createElement('i'); hl.className = 'dgHalo'; st.appendChild(hl);
+  var mi = document.createElement('i'); mi.className = 'dgMist'; st.appendChild(mi);
+  for (var i = 0; i < 7; i++) { var w = document.createElement('i'); w.className = 'dgWisp'; w.style.left = (14 + i * 12) + '%'; w.style.animationDelay = (i * 0.55) + 's'; w.style.animationDuration = (3.4 + (i % 3) * 0.7) + 's'; st.appendChild(w); }
+  var p = c.querySelector('p'); if (p && !c.querySelector('.dgGhostT')) { var t = document.createElement('div'); t.className = 'dgGhostT'; t.textContent = 'Du ser alt nå. Men spøkelser sier ingenting.'; p.parentNode.insertBefore(t, p.nextSibling); }
+};
 
 </script>
 <style id="miksCss">
