@@ -12406,7 +12406,7 @@ Object.keys(figs).forEach(function (k) { if (k !== spy) { figs[k].classList.add(
 $('wSub').textContent = 'Ordet var: ' + word; shake(s, 8); SFX.play(caught ? 'fanfare' : 'boing');
 var right = Object.keys(X.votes).filter(function (k) { return k !== spy && X.votes[k] === spy && P(k); });
 right.forEach(function (k) { var p = P(k); p.s += 500; p.gain += 500; var g = figs[k].querySelector('.fg'); g.appendChild(h('div', 'ok', '+500')); });
-var xm = {}; H.players.forEach(function (p) { if (p.k === spy) { xm[p.k] = caught ? ['😬', 'Du ble avslørt!', 'Gjett ordet på mobilen for å redde deg.', 0] : ['🕵️', 'Du slapp unna!', 'Ingen fant deg. +1500 poeng.', 1]; } else { var hit = right.indexOf(p.k) >= 0; xm[p.k] = hit ? ['🔍', 'Du fant spionen!', 'Det var ' + (sp ? sp.n : '?') + '. +500 poeng.', 1] : ['🙈', 'Bom', 'Spionen var ' + (sp ? sp.n : '?') + '. Ordet var «' + word + '».', 0]; } }); if (!caught) { myRes(xm); }
+var xm = {}; H.players.forEach(function (p) { if (p.k === spy) { xm[p.k] = caught ? ['😬', 'Du ble avslørt!', 'Gjett ordet på mobilen for å redde deg.', 0] : ['🕵️', 'Du slapp unna!', 'Ingen fant deg. +1500 poeng.', 1]; } else { var hit = right.indexOf(p.k) >= 0; xm[p.k] = hit ? ['🔍', 'Du fant spionen!', 'Det var ' + (sp ? sp.n : '?') + '. +500 poeng.', 1] : ['🙈', 'Bom', 'Spionen var ' + (sp ? sp.n : '?') + '. Ordet var «' + word + '».', 0]; } }); if (!caught) { myRes(xm, { hv: { cnt: (function () { var c = {}; Object.keys(X.votes).forEach(function (k) { var v = X.votes[k]; if (v != null) { c[v] = (c[v] || 0) + 1; } }); return c; })(), top: [spy], g: X.votes, lab: 'spion' } }); }
 if (!sp) { await wait(2000); s.classList.remove('on-w'); return; }
 if (!caught) {
 sp.s += 1500; sp.gain += 1500; figs[spy].querySelector('.fg').appendChild(h('div', 'ok', '+1500'));
@@ -25465,6 +25465,10 @@ html .kqpc-j{background-image:radial-gradient(ellipse 80% 60% at 50% 45%,#3a2a10
 /* løft 78: Hvem skrev? bruker samme tavle – forfatteren får ✍️ i stedet for krone, søylene viser hvem folk tippet */
 .dgHv.dgSkrev .dgHvR.dgTop b::before{content:"✍️ "}
 .dgHv.dgSkrev::before{content:"Hvem folk tippet";display:block;margin-bottom:4px;font:800 10px/1 system-ui;letter-spacing:.08em;text-transform:uppercase;color:#9c94c0;text-align:left}
+/* løft 79: Elgposter – samme tavle: spionen merket 🕵️, søylene viser hvem folk mistenkte */
+.dgHv.dgSpion .dgHvR.dgTop b::before{content:"🕵️ "}
+.dgHv.dgSpion::before{content:"Hvem folk mistenkte";display:block;margin-bottom:4px;font:800 10px/1 system-ui;letter-spacing:.08em;text-transform:uppercase;color:#9c94c0;text-align:left}
+.dgHv.dgSpion::after{content:"🎯 = din mistanke"}
 
 </style>
 <script id="studioJs">/* STUDIO: legger studio-lagene inn i #stage .bg og slår dem på utenfor lobbyen */
@@ -28561,7 +28565,7 @@ window.__duelMine = function (cd, du, key) {
     (hv.top || []).forEach(function (k) { if (pl[k] && ks.indexOf(k) < 0) { ks.push(k); } }); ks = ks.slice(0, 5);
     if (!ks.length) { return; }
     var mx = Math.max(1, hv.cnt[ks[0]] || 0), tip = hv.g && hv.g[key];
-    var w = document.createElement('div'); w.className = 'dgHv' + (hv.lab === 'skrev' ? ' dgSkrev' : '');
+    var w = document.createElement('div'); w.className = 'dgHv' + (hv.lab === 'skrev' ? ' dgSkrev' : hv.lab === 'spion' ? ' dgSpion' : '');
     ks.forEach(function (k, i) {
       var p = pl[k], r = document.createElement('div'); r.className = 'dgHvR' + ((hv.top || []).indexOf(k) >= 0 ? ' dgTop' : '') + (k === key ? ' dgMe' : '') + (k === tip ? ' dgTip' : ''); r.style.setProperty('--c', p.c || '#7FD1FF'); r.style.setProperty('--w', Math.max(12, (hv.cnt[k] || 0) / mx * 100) + '%'); r.style.animationDelay = (0.2 + i * 0.1) + 's';
       var n = document.createElement('b'); n.textContent = (k === key ? 'Du' : p.n); var bar = document.createElement('div'); bar.className = 'dgHvB'; var v = document.createElement('i'); v.textContent = String(hv.cnt[k] || 0); bar.appendChild(v);
