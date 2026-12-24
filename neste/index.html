@@ -8002,7 +8002,7 @@ return;
 }
 if (ps.ph === 'vote' && ps.du) {
 var du = ps.du; ph = shell();
-if (du.au.indexOf(S.key) >= 0) { var cd = centerMsg(ph, null, 'Dette er din duell', 'Du kan ikke stemme. Krysser fingrene.'); var da = figEl(m.a, 'wow', 175, m.c); da.classList.add('pava', 'pduel'); cd.insertBefore(da, cd.firstChild); cd.classList.add('pduelc'); var dfx = h('span', 'pdfing', '🤞'); da.appendChild(dfx); timeline(ph); return; }
+if (du.au.indexOf(S.key) >= 0) { var cd = centerMsg(ph, null, 'Dette er din duell', 'Du kan ikke stemme. Krysser fingrene.'); var da = figEl(m.a, 'wow', 175, m.c); da.classList.add('pava', 'pduel'); cd.insertBefore(da, cd.firstChild); cd.classList.add('pduelc'); var dfx = h('span', 'pdfing', '🤞'); da.appendChild(dfx); if (window.__duelMine) { try { window.__duelMine(cd, du, S.key); } catch (e) {} } timeline(ph); return; }
 if (S.voted[du.id]) { centerMsg(ph, '🗳️', 'Stemme sendt', 'Se på TV-en.'); timeline(ph); return; }
 ph.appendChild(h('div', 'step', 'Hvilket svar er morsomst?')); ph.appendChild(h('div', 'pq', du.t));
 [['a', du.a], ['b', du.b]].forEach(function (o) { var b = h('button', 'opt', o[1] || '(ingen svar)'); b.type = 'button'; b.addEventListener('click', function () { S.voted[du.id] = o[0]; b.classList.add('pick'); send({ v: { d: du.id, c: o[0] } }); setTimeout(function () { render(true); }, 300); }); ph.appendChild(b); });
@@ -25376,6 +25376,21 @@ html .kqpc-j{background-image:radial-gradient(ellipse 80% 60% at 50% 45%,#3a2a10
 @keyframes dgTugGrow{from{transform:scaleX(.5)}}
 @keyframes dgTugKnot{from{left:50%}}
 @media (prefers-reduced-motion:reduce){.dgTugB i,.dgTugB em{animation:none}}
+/* løft 73: ditt svar mot motstanderens på mobilen under avstemningen */
+.dgDm{width:min(300px,90%);margin:12px auto 0;display:flex;flex-direction:column;align-items:center}
+.dgDmC{width:100%;box-sizing:border-box;padding:9px 12px;border-radius:12px;text-align:left;background:linear-gradient(180deg,#fbf6ea,#efe5cf);color:#1a1430;box-shadow:0 4px 0 #c9b98f,0 8px 14px rgba(0,0,0,.4);animation:dgDmIn .45s cubic-bezier(.2,.9,.3,1.2) .2s both}
+.dgDmC small{display:block;font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#7a6a8a;margin-bottom:2px}
+.dgDmC b{display:block;font-size:14px;line-height:1.25;font-weight:800;overflow:hidden;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical}
+.dgDmC.me{box-shadow:0 4px 0 #c9b98f,0 8px 14px rgba(0,0,0,.4),0 0 0 3px #3FD6C0,0 0 18px rgba(63,214,192,.5)}
+.dgDmC:not(.me){opacity:.88;transform:scale(.95);animation-delay:.35s}
+.dgDmV{position:relative;z-index:2;margin:-6px 0;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font:900 13px/1 var(--display,system-ui);font-style:normal;color:#fff;background:radial-gradient(circle at 35% 30%,#ff7a7a,#c0203a 60%,#6a0a18);box-shadow:0 0 0 2px #ffd68c,0 3px 8px rgba(0,0,0,.5);animation:dgDmPop .5s cubic-bezier(.3,1.7,.5,1) .3s both}
+@keyframes dgDmIn{from{opacity:0;transform:translateY(10px)}}
+@keyframes dgDmPop{from{transform:scale(0) rotate(-40deg)}}
+@media (max-height:620px){.dgDm{margin-top:6px}.dgDmC{padding:6px 10px}.dgDmC b{font-size:13px;-webkit-line-clamp:2}}
+@media (prefers-reduced-motion:reduce){.dgDmC,.dgDmV{animation:none}}
+.dgDmC,.dgDmC.me{display:flex!important;flex-direction:column;align-items:flex-start!important;text-align:left!important;gap:2px}
+.dgDmC b,.dgDmC small{text-align:left!important;align-self:flex-start!important}
+.dgDm .dgDmC{padding:9px 12px!important;margin:0!important}
 
 </style>
 <script id="studioJs">/* STUDIO: legger studio-lagene inn i #stage .bg og slår dem på utenfor lobbyen */
@@ -28433,6 +28448,16 @@ window.__myResX = function (c, myr, ps, key) {
     var p0 = c.querySelector('p'); if (p0 && p0.nextSibling) { c.insertBefore(w, p0.nextSibling); } else { c.appendChild(w); }
   };
 })();
+/* løft 73: Svarduell på mobilen – mens de andre stemmer, ser duellantene sitt eget svar mot motstanderens, slik de står på TV-en */
+window.__duelMine = function (cd, du, key) {
+  var mineA = du.au[0] === key, my = mineA ? du.a : du.b, th = mineA ? du.b : du.a;
+  var w = document.createElement('div'); w.className = 'dgDm';
+  var a = document.createElement('div'); a.className = 'dgDmC me'; a.innerHTML = '<small>Ditt svar</small><b></b>'; a.querySelector('b').textContent = my || '(tomt)';
+  var v = document.createElement('i'); v.className = 'dgDmV'; v.textContent = 'VS';
+  var o = document.createElement('div'); o.className = 'dgDmC'; o.innerHTML = '<small>Motstanderen</small><b></b>'; o.querySelector('b').textContent = th || '(tomt)';
+  w.appendChild(a); w.appendChild(v); w.appendChild(o);
+  var p0 = cd.querySelector('p'); if (p0 && p0.nextSibling) { cd.insertBefore(w, p0.nextSibling); } else { cd.appendChild(w); }
+};
 
 </script>
 <style id="miksCss">
