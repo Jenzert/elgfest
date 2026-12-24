@@ -8288,7 +8288,7 @@ if (ps.ph === 'scores' && rk) { if (!S.scCur || S.scCur.s !== rk[1]) { S.scPrev 
  reactBar(ph); return; }
 var WT = { dmrev: ['Sidene fylles …', 'Hvem tenkte likt?', 'Var du med flertallet?'], rres: ['Hvem var raskest?', 'Se tidene på TV-en.', 'Lynraskt. Eller?'], hreveal: ['Hvem var det?', 'Avsløringen kommer …', 'Var du lur nok?'], duel: ['Elgen leser opp svarene.', 'Duell! Hvem er morsomst?', 'Lytt godt. Stem lurt.'], reveal: ['Stemmene telles …', 'Hvem vant duellen?', 'Spenning. Nesten for mye.'], freveal: ['Hvem tok siste stikk?', 'Stemmene faller …'], show: ['Følg med på skjermen.', 'Elgen viser fram noe.', 'Hold øynene på TV-en.'], dreveal: ['Hvem lurte hvem?', 'Avsløringen kommer nå.', 'Var du lur eller lurt?'], wreveal: ['Stemmene faller …', 'Hvem ble valgt?', 'Nå blir det pinlig for noen.'], sreveal: ['Se hvor galt stafettene gikk.', 'Send gjerne en reaksjon.', 'Hviskeleken, men verre.'], sstep: ['Sendt videre. Neste kommer straks.', 'Bra! Vent på de andre.'], qrev: ['Og svaret er …', 'Krysser fingrene?'], shreveal: ['Hvilken t-skjorte vant?', 'Mote avgjøres nå.'], shshow: ['Se t-skjortene på TV-en.', 'Elgen viser kolleksjonen.'], asold: ['Solgt! Hvem kjøpte?', 'Hammeren har falt.'], intro: ['Elgen snakker. Hør etter.', 'Spillet starter straks.', 'Gjør deg klar.'], title: ['Ny runde!', 'Gjør deg klar.'], podium: ['Pallen avsløres nå …', 'Hvem står øverst?', 'Trommevirvel …'], scores: ['Poengtavla er oppe. Hvem leder?', 'Se hvem som ligger an.'] };
 S.wtx = S.wtx || {}; var wkey = ps.ph + '|' + ps.r; if (!S.wtx[wkey]) { S.wtx[wkey] = pick(WT[ps.ph] || ['Elgen snakker. Hør etter.', 'Følg med. Elgen ser deg.', 'Straks din tur igjen.', 'Pust ut. Ta en slurk.', 'Djevelelgen følger med. Det burde du også.']); }
-var wc = centerMsg(ph, null, 'Se på TV-en', S.wtx[wkey]); if (ps.ph === 'podium') { wc.classList.add('dgPod'); } var wav = figEl(m.a, /reveal|dreveal|wreveal|freveal/.test(ps.ph) ? 'wow' : 'idle', 162, m.c); wav.classList.add('pava'); wc.insertBefore(wav, wc.firstChild); reactBar(ph); if (ps.pl && ps.pl.some(function (o) { return o.s > 0; })) { var myS = m.s || 0, rk = 1 + ps.pl.filter(function (o) { return o.s > myS; }).length, rc = h('div', 'prank', (rk === 1 ? '👑 Du leder' : rk + '. plass') + ' · ' + myS + ' poeng'); wc.appendChild(rc); }
+var wc = centerMsg(ph, null, 'Se på TV-en', S.wtx[wkey]); if (ps.ph === 'podium') { wc.classList.add('dgPod'); var pdb = h('div', 'dgPodB'); wc.insertBefore(pdb, wc.firstChild); var pdx = h('div', 'dgPodX', '🥁 🏆 🥁'); var wp = wc.querySelector('p'); if (wp && wp.nextSibling) { wc.insertBefore(pdx, wp.nextSibling); } else { wc.appendChild(pdx); } } var wav = figEl(m.a, /reveal|dreveal|wreveal|freveal/.test(ps.ph) ? 'wow' : 'idle', 162, m.c); wav.classList.add('pava'); wc.insertBefore(wav, wc.firstChild); reactBar(ph); if (ps.pl && ps.pl.some(function (o) { return o.s > 0; })) { var myS = m.s || 0, rk = 1 + ps.pl.filter(function (o) { return o.s > myS; }).length, rc = h('div', 'prank', (rk === 1 ? '👑 Du leder' : rk + '. plass') + ' · ' + myS + ' poeng'); wc.appendChild(rc); }
 }
 function renderJoin() {
 var ph = shell('Bli med i Elgfest');
@@ -25530,14 +25530,14 @@ html .kqpc-j{background-image:radial-gradient(ellipse 80% 60% at 50% 45%,#3a2a10
 .dgAu .dgAuS{top:44px;bottom:auto;left:38%;right:auto;font-size:15px;opacity:.6}
 /* løft 84: mobilen mens pallen avsløres på TV-en – gullglød, trommevirvel og to lyskastere som sveiper (uten å røpe noe) */
 .center.dgPod{position:relative;isolation:isolate}
-.center.dgPod::before{content:"";position:absolute;left:50%;top:-30px;width:340px;height:420px;margin-left:-170px;z-index:-1;pointer-events:none;
+.center.dgPod > .dgPodB{position:absolute;left:50%;top:-30px;width:340px;height:420px;margin-left:-170px;z-index:-1;pointer-events:none;
   background:conic-gradient(from 160deg at 30% 0%,transparent 0 10deg,rgba(255,214,120,.22) 14deg,transparent 22deg),conic-gradient(from 178deg at 70% 0%,transparent 0 10deg,rgba(255,214,120,.22) 14deg,transparent 22deg);animation:dgPodSweep 2.8s ease-in-out infinite alternate}
-.center.dgPod::after{content:"🥁  🏆  🥁";display:block;margin-top:14px;font-size:30px;letter-spacing:4px;animation:dgPodDrum .18s steps(2) infinite}
+.center.dgPod > .dgPodX{display:block;margin:12px 0 4px;font-size:30px;letter-spacing:6px;animation:dgPodDrum .18s steps(2) infinite}
 .center.dgPod h3{color:#ffd68c;text-shadow:0 0 18px rgba(255,200,90,.55)}
 .center.dgPod .pava{filter:drop-shadow(0 0 18px rgba(255,200,90,.45))}
 @keyframes dgPodSweep{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}
 @keyframes dgPodDrum{0%{transform:translateY(0)}100%{transform:translateY(-2px)}}
-@media (prefers-reduced-motion:reduce){.center.dgPod::before,.center.dgPod::after{animation:none}}
+@media (prefers-reduced-motion:reduce){.center.dgPod > .dgPodB,.center.dgPod > .dgPodX{animation:none}}
 
 </style>
 <script id="studioJs">/* STUDIO: legger studio-lagene inn i #stage .bg og slår dem på utenfor lobbyen */
