@@ -25594,6 +25594,10 @@ html .kqpc-j{background-image:radial-gradient(ellipse 80% 60% at 50% 45%,#3a2a10
 /* løft 91: Skogsrådet på TV om natta – filmstripene kuttet beina og navnene; raden løftes over stripa (og glir ned igjen om dagen) */
 #s-raad #rRow{transition:transform .9s cubic-bezier(.3,.8,.3,1)}
 #s-raad.srnight #rRow{transform:translateY(-64px) scale(.95);transform-origin:50% 100%}
+/* løft 92: Tidslinja på TV – kortbunken til hver spiller blir ekte små årstallskort (krem papir, rød kalenderkant, ringer, «årstall») */
+#s-who.tid .tstack i{background:linear-gradient(180deg,#d8463b 0 26%,#fff8ea 26% 100%)!important;border-radius:4px;box-shadow:0 2px 0 #cdbfa3,0 3px 0 #a99b80,0 6px 7px rgba(0,0,0,.5),inset 0 0 0 1px rgba(120,80,40,.35)!important}
+#s-who.tid .tstack i::before{content:'';position:absolute;left:5px;right:5px;top:2px;height:3px;background:radial-gradient(circle,#6b6b6b 0 1.2px,transparent 1.6px) 0 50%/7px 3px repeat-x}
+#s-who.tid .tstack i::after{content:'';position:absolute;left:8px;right:8px;top:44%;height:38%;border-radius:2px;background:repeating-linear-gradient(90deg,#3a2f2a 0 3px,transparent 3px 5px);opacity:.75}
 
 </style>
 <script id="studioJs">/* STUDIO: legger studio-lagene inn i #stage .bg og slår dem på utenfor lobbyen */
