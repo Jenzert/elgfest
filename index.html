@@ -27804,6 +27804,10 @@ html[data-kul=bar] #phone::before{background-image:url(/elgfest/studio/m-bar.jpg
 .kq.kqb3.hvend,.kq.kqb3.hvend.out{opacity:0;transition:opacity .55s ease}
 .kqb3 .kqb3lab{transition:opacity .4s}
 .kqb3.hvfall .kqb3lab{opacity:0}
+/* Slik spiller du → spillet: ikke tone over lobbyen (grå blanding); innholdet zoomer ut i mørket og tittelkortet kutter inn */
+#slikw.out{opacity:1!important;transition:none!important}
+#slikw.out>*{opacity:0!important;transition:opacity .36s ease!important}
+#slikw.out .sk-end{transform:scale(1.3)!important;letter-spacing:.04em;transition:opacity .36s ease,transform .42s cubic-bezier(.5,0,.75,0)!important}
 
 </style>
 <script id="filmJs">
