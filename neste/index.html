@@ -16822,7 +16822,7 @@ kw3HeroFrame = function (t, dt) {
   var K = KW3; if (!K) { return; }
   var want = [];
   var hi = K.heroI != null && K.heroI >= 0 && K.figs[K.heroI] ? K.heroI : -1;
-  if (/^(ko|sab|lead|win|gavel)$/.test(K.mode) && K.figs.length && K.figs.length <= 2) { K.figs.forEach(function (f, n) { want.push([f, n === hi]); }); }
+  if (K.figs.length && (K.figs.length <= 2 ? /^(ko|sab|lead|win|gavel|spy|lin)$/.test(K.mode) : K.figs.length <= 6 && /^(spy|lin)$/.test(K.mode))) { K.figs.forEach(function (f, n) { want.push([f, n === hi]); }); }
   else if (hi >= 0) { want.push([K.figs[hi], true]); }
   var Hs = want.map(function (w) { return get(K, w[0].p); });
   if (window.__uten3dHelt || Hs.some(function (H) { return !H; })) { release(); return; }
@@ -16836,6 +16836,7 @@ var oStop = kw3Stop;
 kw3Stop = function () { release(); return oStop(); };
 window.__kw3KoTest = function (ts) { var ps = kqPlayers(), K = kw3Ready([ps[0], ps[1]], [ps[0].k], 'ko'); if (!K) { return null; } K.t0 = performance.now(); K.koDash = 0.4; K.koHit = 0.75; var out = []; ts.forEach(function (t) { if (t > 1.2 && K.won < 0) { kw3Won(); K.won = 1.2; } kw3Frame(t, 0.016); out.push(K.cv.toDataURL('image/jpeg', 0.8)); }); return out; };
 window.__kw3LeadTest = function (ts) { var ps = kqPlayers(), K = kw3Ready([ps[0], ps[1]], [ps[1].k], 'lead'); if (!K) { return null; } K.t0 = performance.now(); kw3Aim(0); kw3CrownOn(0); var out = [], st = 0; ts.forEach(function (t) { if (t > 0.7 && st < 1) { st = 1; kw3Aim(1); kw3CrownFly(0, 1); } if (t > 1.45 && st < 2) { st = 2; kw3Won(); } if (t > 1.9 && st < 3) { st = 3; kw3Hero(1, ps[1].c); } kw3Frame(t, 0.016); out.push(K.cv.toDataURL('image/jpeg', 0.8)); }); return out; };
+window.__kw3ModeTest = function (mode, n, ts) { var ps = kqPlayers().slice(0, n), K = kw3Ready(ps, [ps[0].k], mode); if (!K) { return null; } K.t0 = performance.now(); kw3Aim(0); var out = []; ts.forEach(function (t) { if (t > 1.2 && K.won < 0) { kw3Won(); } kw3Frame(t, 0.016); out.push(K.cv.toDataURL('image/jpeg', 0.8)); }); return out; };
 window.__kw3HeroCache = function () { return Object.keys(CACHE).length; };
 window.__kw3HeroTest = function (idx, ts) { var ps = kqPlayers(), p = ps[idx || 0], K = kw3Ready([p], [p.k], 'win'); if (!K) { return null; } K.t0 = performance.now(); kw3Won(); K.won = 0.8; kw3Hero(0, p.c); K.heroT = 1.5; var out = []; ts.forEach(function (t) { kw3Frame(t, 0.016); out.push(K.cv.toDataURL('image/jpeg', 0.8)); }); return out; };
 })();
