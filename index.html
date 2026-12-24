@@ -7637,7 +7637,7 @@ var tl = root.querySelector('.tl'); if (!tl || !S.ps || !S.ps.dur) { return; }
 var l = left(), fb = tl.firstChild; if (!fb._i) { fb._i = 1; fb.style.transition = 'none'; fb.style.width = (100 * l / S.ps.dur).toFixed(1) + '%'; void fb.offsetWidth; fb.style.transition = ''; } fb.style.width = (100 * l / S.ps.dur).toFixed(1) + '%';
 tl.classList.toggle('low', l < T(10000));
 }
-var WAIT_TIPS = ['Mens du venter: øv på seiersdansen.', 'Elgen ser deg. Smil.', 'Kongla kan dukke opp når som helst. Følg med.', 'Ikke kikk på mobilen til naboen. Elgen ser alt.', 'Det er lov å dømme de andre. Stille.', 'Visste du? En ekte elg løper 55 km/t. Vår elg gjør ikke det.', 'Strekk deg litt. Neste runde blir tøff.', 'Elgdamene følger med på hvem som er morsomst.', 'Tips: Frekt er ofte morsomt. Elgen er enig.', 'Pust ut. Du har gjort ditt beste. Kanskje.'];
+var WAIT_TIPS = ['Mens du venter: øv på seiersdansen.', 'Elgen ser deg. Smil.', 'Djevelelgen kan dukke opp når som helst. Følg med.', 'Ikke kikk på mobilen til naboen. Elgen ser alt.', 'Det er lov å dømme de andre. Stille.', 'Visste du? En ekte elg løper 55 km/t. Vår elg gjør ikke det.', 'Strekk deg litt. Neste runde blir tøff.', 'Elgdamene følger med på hvem som er morsomst.', 'Tips: Frekt er ofte morsomt. Elgen er enig.', 'Pust ut. Du har gjort ditt beste. Kanskje.'];
 WAIT_TIPS.push('Elgen øver på stemmen sin. Ikke si noe.', 'Visste du? En ekte elg feller geviret hver vinter. Vår elg nekter.', 'Drikk vann. Eller brus. Elgen dømmer ikke.', 'Kongla har aldri tapt. Den har heller aldri spilt.', 'Visste du? Elgen kan dykke flere meter for å spise planter.', 'Det beste svaret er ofte det første du tenker på. Eller det andre.', 'Se rundt deg. Hvem ser skyldig ut?', 'Visste du? En elgokse kan veie over 600 kilo. Vår elg veier mest i stil.', 'Elgen sier: et godt svar varer evig. Et dårlig svar varer lenger.', 'Tips: Bruk navnet til noen i rommet. Det funker nesten alltid.');
 function tipLine(c) { var t = h('p', 'ptip'); var i = Math.floor(Math.random() * WAIT_TIPS.length); function nx() { if (!t.isConnected && t._st) { clearInterval(t._iv); return; } t._st = 1; i = (i + 1) % WAIT_TIPS.length; t.classList.remove('in'); void t.offsetWidth; t.textContent = WAIT_TIPS[i]; t.classList.add('in'); } nx(); t._iv = setInterval(nx, 5200); c.appendChild(t); return t; }
 function centerMsg(ph, big, title, txt) {
@@ -8147,6 +8147,7 @@ if (!mr) { centerMsg(ph, '🙈', 'Du gjettet ikke', 'Svaret var ' + estFmt(er.a)
 var em = mr[2] ? (mr[3] ? '🎯' : mr[0] === 1 ? '🏆' : '👍') : '🙃';
 var c0 = centerMsg(ph, em, mr[3] ? 'Blink!' : mr[0] + '. plass av ' + er.n, 'Du sa ' + estFmt(mr[1]) + '. Svaret var ' + estFmt(er.a) + (er.u ? ' ' + er.u : '') + '.' + (mr[2] ? ' +' + mr[2] + ' poeng.' : ''));
 if (c0) { c0.classList.add(mr[2] ? 'pgood' : 'pbad'); if (!mr[2]) { figMood(c0.querySelector('.pava'), 'sad'); } }
+if (c0 && window.__estRuler) { try { window.__estRuler(c0, er, S.key, S.ps, estFmt); } catch (e) {} }
 return;
 }
 if (ps.es && ps.ph === 'eguess') {
@@ -25260,6 +25261,22 @@ html .kqpc-j{background-image:radial-gradient(ellipse 80% 60% at 50% 45%,#3a2a10
 #s-auk .awho .aw::after{content:"";position:absolute;left:50%;top:-14px;width:96px;height:124px;margin-left:-48px;z-index:-2;pointer-events:none;background:radial-gradient(ellipse 45% 50% at 50% 85%,rgba(255,214,140,.16),transparent 70%)}
 #s-auk .aw.up::after{background:radial-gradient(ellipse 45% 50% at 50% 85%,rgba(155,227,106,.32),transparent 70%)}
 #s-auk .awho .aw > span{position:relative;z-index:2;margin-top:9px}
+/* løft 70: målebåndet på mobilen etter Gjettometeret */
+.dgEr{width:min(290px,86%);margin:14px auto 4px;padding:30px 14px 12px;border-radius:16px;background:linear-gradient(180deg,rgba(40,32,80,.85),rgba(20,15,42,.9));box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 0 0 1px rgba(255,214,140,.25),0 8px 18px rgba(0,0,0,.45);animation:dgErIn .5s cubic-bezier(.2,.9,.3,1.2) .15s both}
+.dgErT{position:relative;height:10px;border-radius:6px;background:linear-gradient(180deg,#e8e4f4,#9c97b8 60%,#6e6990);box-shadow:inset 0 1px 0 #fff,0 2px 4px rgba(0,0,0,.5);
+  background-image:repeating-linear-gradient(90deg,rgba(40,30,70,.55) 0 1px,transparent 1px 10%),linear-gradient(180deg,#e8e4f4,#9c97b8 60%,#6e6990)}
+.dgErD{position:absolute;top:50%;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--c,#7FD1FF);box-shadow:0 0 0 2px #1a1430,0 2px 4px rgba(0,0,0,.5);opacity:.75;animation:dgErPop .4s cubic-bezier(.3,1.7,.5,1) both}
+.dgErD.me{width:18px;height:18px;margin:-9px 0 0 -9px;opacity:1;z-index:2;box-shadow:0 0 0 3px #fff,0 0 14px var(--c,#7FD1FF),0 2px 5px rgba(0,0,0,.5)}
+.dgErD.me b{position:absolute;top:22px;left:50%;transform:translateX(-50%);font:800 12px/1 var(--display,system-ui);color:#fff;background:#1a1430;padding:3px 7px;border-radius:999px;white-space:nowrap}
+.dgErF{position:absolute;bottom:50%;width:2px;height:26px;margin-left:-1px;background:linear-gradient(#ffe7a8,#c8902a);z-index:3;transform-origin:bottom;animation:dgErFlag .5s cubic-bezier(.3,1.6,.5,1) .2s both}
+.dgErF::after{content:"";position:absolute;left:2px;top:0;width:14px;height:10px;background:linear-gradient(135deg,#fff2c8,#f3c766 50%,#b9822a);clip-path:polygon(0 0,100% 50%,0 100%)}
+.dgErF b{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);font:800 12px/1 var(--display,system-ui);color:#3a2606;background:linear-gradient(#fff2c8,#f3c766);padding:3px 7px;border-radius:7px;white-space:nowrap;box-shadow:0 2px 5px rgba(0,0,0,.4)}
+.dgErX{margin-top:28px;font-weight:800;font-size:14px;color:#ffd68c;text-align:center}
+@keyframes dgErIn{from{opacity:0;transform:translateY(12px) scale(.96)}}
+@keyframes dgErPop{from{opacity:0;transform:scale(0)}}
+@keyframes dgErFlag{from{transform:scaleY(0)}}
+@media (prefers-reduced-motion:reduce){.dgEr,.dgErD,.dgErF{animation:none}}
+@media (max-height:620px){.dgEr{margin:8px auto 0;padding:24px 12px 8px}.dgErX{margin-top:22px;font-size:13px}}
 
 </style>
 <script id="studioJs">/* STUDIO: legger studio-lagene inn i #stage .bg og slår dem på utenfor lobbyen */
@@ -28267,6 +28284,25 @@ html[data-kul=bar] #phone::before{background-image:url(/elgfest/studio/m-bar.jpg
     } catch (e) {}
   }, 400);
 })();
+/* løft 70: Gjettometeret på mobilen – etter avsløringen ser du et lite målebånd med fasiten som et gullflagg, din gjetning og alle de andres, og hvor langt du bommet */
+window.__estRuler = function (c0, er, key, ps, fmt) {
+  var res = er.res || {}, ks = Object.keys(res), a = +er.a; if (!ks.length || !isFinite(a)) { return; }
+  var vals = ks.map(function (k) { return +res[k][1]; }).concat([a]).filter(isFinite);
+  var lo = Math.min.apply(null, vals), hi = Math.max.apply(null, vals); if (hi === lo) { hi = lo + 1; } var pad = (hi - lo) * .1; lo -= pad; hi += pad;
+  var pos = function (v) { return ((v - lo) / (hi - lo) * 100).toFixed(2) + '%'; };
+  var pl = {}; ((ps && ps.pl) || []).forEach(function (p) { pl[p.k] = p; });
+  var w = document.createElement('div'); w.className = 'dgEr';
+  var tr = document.createElement('div'); tr.className = 'dgErT'; w.appendChild(tr);
+  ks.sort(function (x, y) { return (x === key) - (y === key); }).forEach(function (k, i) {
+    var d = document.createElement('i'); d.className = 'dgErD' + (k === key ? ' me' : ''); d.style.left = pos(+res[k][1]); d.style.animationDelay = (0.35 + i * 0.08) + 's';
+    var p = pl[k]; if (p && p.c) { d.style.setProperty('--c', p.c); }
+    if (k === key) { var lb = document.createElement('b'); lb.textContent = 'Du'; d.appendChild(lb); } else if (p) { d.title = p.n; }
+    tr.appendChild(d);
+  });
+  var f = document.createElement('i'); f.className = 'dgErF'; f.style.left = pos(a); var fb = document.createElement('b'); fb.textContent = fmt ? fmt(a) : String(a); f.appendChild(fb); tr.appendChild(f);
+  var mine = res[key]; if (mine) { var gap = Math.abs(+mine[1] - a); var t = document.createElement('div'); t.className = 'dgErX'; t.textContent = gap === 0 ? 'Rett i blinken!' : 'Du bommet med ' + (fmt ? fmt(gap) : gap) + (er.u ? ' ' + er.u : ''); w.appendChild(t); }
+  var p0 = c0.querySelector('p'); if (p0 && p0.nextSibling) { c0.insertBefore(w, p0.nextSibling); } else { c0.appendChild(w); }
+};
 
 </script>
 <style id="slikCss">/* Slik spiller du: forklaringsvideo før hvert spill (slik.js) */
