@@ -11768,7 +11768,7 @@ var au = tb.querySelector('.au'); au.textContent = ''; au.appendChild(document.c
 tb.querySelector('.lb').textContent = 'SANT!'; tb.classList.add('truth'); kinoSpot(tb); SFX.play('ding');
 var bl = $('bQ').querySelector('.blank'); bl.textContent = it.t; bl.classList.add('fill');
 var tq = stagePos(tb); burst(tq.x + BW / 2, tq.y + BW / 2, 44, ['#3DD9C1', '#F6F1E7', '#FFB547'], 260); shake(s, 8);
-var bm = {}; H.players.forEach(function (p) { var fooled = 0; D.opts.forEach(function (o, oi) { if (!o.truth && o.by.indexOf(p.k) >= 0) { fooled += pickers[oi].length; } }); var pk = D.picks[p.k], ok = pk === ti, txt = (fooled ? 'Løgnen din lurte ' + fooled + (fooled > 1 ? ' stykker. ' : ' person. ') : 'Ingen gikk på løgnen din. ') + 'Sannheten var «' + it.t + '».'; bm[p.k] = ok ? ['🎯', 'Du fant sannheten!', txt, 1] : fooled ? ['😈', 'Du lurte noen!', txt, 1] : pk == null ? ['⏰', 'Du valgte ikke', txt, 0] : ['🙈', 'Du ble lurt', txt, 0]; }); myRes(bm);
+var bm = {}; H.players.forEach(function (p) { var fooled = 0; D.opts.forEach(function (o, oi) { if (!o.truth && o.by.indexOf(p.k) >= 0) { fooled += pickers[oi].length; } }); var pk = D.picks[p.k], ok = pk === ti, txt = (fooled ? 'Løgnen din lurte ' + fooled + (fooled > 1 ? ' stykker. ' : ' person. ') : 'Ingen gikk på løgnen din. ') + 'Sannheten var «' + it.t + '».'; bm[p.k] = ok ? ['🎯', 'Du fant sannheten!', txt, 1] : fooled ? ['😈', 'Du lurte noen!', txt, 1] : pk == null ? ['⏰', 'Du valgte ikke', txt, 0] : ['🙈', 'Du ble lurt', txt, 0]; }); myRes(bm, { bl: { o: D.opts.map(function (o, oi) { return { t: o.x, tr: !!o.truth, by: o.by || [], n: pickers[oi].length }; }), pk: D.picks } });
 var rn = right.map(function (k) { return P(k) ? P(k).n : '?'; });
 say(right.length ? fill(BINGO_LINES.truth, { t: it.t, c: rn.length > 2 ? rn.length + ' stykker' : rn.join(' og ') }) : fill(BINGO_LINES.truthNone, { t: it.t }), right.length ? 'chill' : 'sjokk');
 await wait(3800); mood('chill'); s.classList.remove('on-f'); await wait(300);
@@ -25448,6 +25448,21 @@ html .kqpc-j{background-image:radial-gradient(ellipse 80% 60% at 50% 45%,#3a2a10
 @media (max-height:620px){.dgDl{margin-top:6px;gap:6px}.dgDlS{padding:6px 8px}.dgDlS span{-webkit-line-clamp:2}}
 @media (prefers-reduced-motion:reduce){.dgDlBar i,.dgDlS{animation:none}}
 .dgDlS em{margin-right:3px;white-space:nowrap}.dgDlS.s1 em{margin:5px 0 0 3px}
+/* løft 77: kuleoversikt i Bløffbingo på mobilen */
+.dgBl{width:min(300px,90%);margin:12px auto 14px;max-height:230px;overflow:hidden}
+.dgBlR{position:relative;display:grid;grid-template-columns:26px 1fr auto;align-items:center;gap:8px;margin:6px 0;padding:7px 10px 7px 7px;border-radius:12px;text-align:left;background:rgba(40,32,80,.88);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 3px 8px rgba(0,0,0,.35);animation:dgBlIn .4s cubic-bezier(.2,.9,.3,1.2) both}
+.dgBlR i{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font:900 11px/1 system-ui;font-style:normal;color:#3a2a10;background:radial-gradient(circle at 35% 30%,#fffaf0,#f1e2c0 60%,#c8b07a);box-shadow:0 2px 3px rgba(0,0,0,.45)}
+.dgBlR span{font-size:12px;line-height:1.2;color:#e9e4f7;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.dgBlR > b{font:800 12px/1 system-ui;color:#cfc8ea}
+.dgBlR em{position:absolute;right:8px;top:-7px;font:800 9px/1 system-ui;font-style:normal;padding:2px 6px;border-radius:999px;background:#1a1430;color:#ffd68c;box-shadow:0 0 0 1px rgba(255,214,140,.4)}
+.dgBlR.tr{background:linear-gradient(180deg,rgba(61,217,193,.32),rgba(30,110,100,.35));box-shadow:0 0 0 2px #3DD9C1,0 0 16px rgba(61,217,193,.45)}
+.dgBlR.tr i{background:radial-gradient(circle at 35% 30%,#d8fff6,#3DD9C1 60%,#1a8a7a);color:#06302a}
+.dgBlR.tr em{background:#3DD9C1;color:#06302a}
+.dgBlR.ml:not(.tr){box-shadow:inset 0 0 0 1.5px rgba(255,140,90,.7)}
+.dgBlR.mp:not(.tr){box-shadow:inset 0 0 0 1.5px rgba(255,110,110,.7)}
+@keyframes dgBlIn{from{opacity:0;transform:translateX(-8px)}}
+@media (max-height:620px){.dgBl{max-height:170px;margin-top:6px}.dgBlR{margin:4px 0;padding:5px 8px 5px 6px}}
+@media (prefers-reduced-motion:reduce){.dgBlR{animation:none}}
 
 </style>
 <script id="studioJs">/* STUDIO: legger studio-lagene inn i #stage .bg og slår dem på utenfor lobbyen */
@@ -28568,6 +28583,28 @@ window.__duelMine = function (cd, du, key) {
       var tags = []; if (mine === j) { tags.push('ditt valg'); } if (gs === j) { tags.push('🎯 ditt tips'); }
       tags.forEach(function (x) { var tg = document.createElement('em'); tg.textContent = x; s.appendChild(tg); });
       w.appendChild(s);
+    });
+    var p0 = c.querySelector('p'); if (p0 && p0.nextSibling) { c.insertBefore(w, p0.nextSibling); } else { c.appendChild(w); }
+  };
+})();
+/* løft 77: Bløffbingo på mobilen – alle kulene etter avsløringen: sannheten i grønt, din løgn merket med hvor mange den lurte, og hvilken kule du valgte */
+(function () {
+  var prev = window.__myResX;
+  window.__myResX = function (c, myr, ps, key) {
+    if (prev) { try { prev(c, myr, ps, key); } catch (e) {} }
+    var b = ps && ps.my && ps.my.x && ps.my.x.bl; if (!b || !b.o) { return; }
+    var mp = b.pk ? b.pk[key] : null;
+    var w = document.createElement('div'); w.className = 'dgBl';
+    b.o.forEach(function (o, i) {
+      var r = document.createElement('div'); var mine = (o.by || []).indexOf(key) >= 0;
+      r.className = 'dgBlR' + (o.tr ? ' tr' : '') + (mine ? ' ml' : '') + (mp === i ? ' mp' : ''); r.style.animationDelay = (0.2 + i * 0.07) + 's';
+      var ball = document.createElement('i'); ball.textContent = o.tr ? '✓' : String(i + 1);
+      var t = document.createElement('span'); t.textContent = o.t || '';
+      var n = document.createElement('b'); n.textContent = o.n ? '×' + o.n : '';
+      r.appendChild(ball); r.appendChild(t); r.appendChild(n);
+      var tag = o.tr ? 'SANT' : mine ? 'din løgn' : ''; if (mp === i) { tag = tag ? tag + ' · ditt valg' : 'ditt valg'; }
+      if (tag) { var e = document.createElement('em'); e.textContent = tag; r.appendChild(e); }
+      w.appendChild(r);
     });
     var p0 = c.querySelector('p'); if (p0 && p0.nextSibling) { c.insertBefore(w, p0.nextSibling); } else { c.appendChild(w); }
   };
