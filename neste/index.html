@@ -16792,7 +16792,7 @@ function warmFigs() {
   (window.requestIdleCallback || function (f) { return setTimeout(f, 200); })(function () {
     busy = false; var K2 = KW3; if (!K2) { return; }
     if (K2.live || K2.busy) { setTimeout(warmFigs, 2000); return; }
-    try { var H = build(K2, todo[0]); CACHE[key(todo[0])] = H; H.root.visible = true; H.hap.visible = true; K2.R.compile(K2.sc, K2.cam); H.root.visible = false; H.hap.visible = false; } catch (e) { if (window.console) { console.warn('kw3hero', e); } return; }
+    try { var H = build(K2, todo[0]); CACHE[key(todo[0])] = H; H.root.visible = true; H.hap.visible = true; K2.R.compile(K2.sc, K2.cam); H.root.visible = false; H.hap.visible = false; try { bake(K2, H); } catch (e2) { H.bk = null; } } catch (e) { if (window.console) { console.warn('kw3hero', e); } return; }
     setTimeout(warmFigs, 800);
   }, { timeout: 5000 });
 }
@@ -16834,6 +16834,25 @@ kw3HeroFrame = function (t, dt) {
   cur = Hs; want.forEach(function (w, n) { sync(K, w[0], Hs[n], t, w[1]); });
 };
 // når nærbildet er over: pappfiguren tilbake
+// avisforsiden (Skogsposten): portrettfoto av 3D-figuren i stedet for pappfiguren, rendret én gang i ledig tid
+var BK = null;
+function bake(K, H) {
+  if (H.bk !== undefined) { return H.bk; } var R = K.R; if (!R || !R.capabilities.isWebGL2) { H.bk = null; return null; }
+  if (!BK) { var sc = new THREE.Scene(); sc.add(new THREE.HemisphereLight(0xfff2dc, 0x2a2030, 0.9)); var d1 = new THREE.DirectionalLight(0xfff0d8, 1.9); d1.position.set(-3, 5, 6); sc.add(d1); var d2 = new THREE.DirectionalLight(0xbfd8ff, 2.2); d2.position.set(4, 3, -4); sc.add(d2);
+    var rt = new THREE.WebGLRenderTarget(800, 1120); rt.texture.encoding = THREE.sRGBEncoding; BK = { sc: sc, rt: rt, cam: new THREE.PerspectiveCamera(26, 400 / 560, 0.1, 200), px: new Uint8Array(800 * 1120 * 4), big: document.createElement('canvas') }; BK.big.width = 800; BK.big.height = 1120; }
+  var r = H.root, par = r.parent, P0 = r.position.clone(), R0 = r.rotation.clone(), S0 = r.scale.clone(), v0 = r.visible, hv = H.hap.visible, fv = H.f.h.visible;
+  BK.sc.add(r); r.position.set(0, 0, 0); r.rotation.set(0, 0.28, 0); r.scale.setScalar(1); r.visible = true; H.hap.visible = true; H.f.h.visible = false; H.f.armR.rotation.z = 0.9; H.f.armL.rotation.z = -0.2;
+  var hg = H.hgt, cam = BK.cam, dist = hg * 0.56 / Math.tan(13 * Math.PI / 180); cam.near = dist * 0.2; cam.far = dist * 4; cam.updateProjectionMatrix(); cam.position.set(hg * 0.08, hg * 0.55, dist); cam.lookAt(0, hg * 0.5, 0); cam.updateMatrixWorld();
+  var oc = new THREE.Color(); R.getClearColor(oc); var oa = R.getClearAlpha(), ot = R.getRenderTarget();
+  R.setRenderTarget(BK.rt); R.setClearColor(0x000000, 0); R.clear(); R.render(BK.sc, cam); R.readRenderTargetPixels(BK.rt, 0, 0, 800, 1120, BK.px);
+  R.setRenderTarget(ot); R.setClearColor(oc, oa);
+  par.add(r); r.position.copy(P0); r.rotation.copy(R0); r.scale.copy(S0); r.visible = v0; H.hap.visible = hv; H.f.h.visible = fv;
+  var bx = BK.big.getContext('2d'), id = bx.createImageData(800, 1120), px = BK.px;
+  for (var y = 0; y < 1120; y++) { var so = (1119 - y) * 3200, dd = y * 3200; for (var i = 0; i < 3200; i += 4) { var a = px[so + i + 3]; if (a > 0 && a < 255) { var k = 255 / a; id.data[dd + i] = Math.min(255, px[so + i] * k); id.data[dd + i + 1] = Math.min(255, px[so + i + 1] * k); id.data[dd + i + 2] = Math.min(255, px[so + i + 2] * k); } else { id.data[dd + i] = px[so + i]; id.data[dd + i + 1] = px[so + i + 1]; id.data[dd + i + 2] = px[so + i + 2]; } id.data[dd + i + 3] = a; } }
+  bx.putImageData(id, 0, 0); var cv = document.createElement('canvas'); cv.width = 400; cv.height = 560; var x = cv.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(BK.big, 0, 0, 400, 560); H.bk = cv; return cv;
+}
+var oAvis = kw3Avis;
+kw3Avis = function (d) { var K = KW3; try { if (K && d && d.ims && !window.__uten3dHelt) { d.ims = d.ims.map(function (im, i) { var f = K.figs[i], H = f && get(K, f.p); return H && H.bk ? H.bk : im; }); } } catch (e) {} return oAvis(d); };
 var oReady = kw3Ready;
 kw3Ready = function (shown, wins, mode) { release(); return oReady(shown, wins, mode); };
 var oStop = kw3Stop;
@@ -16843,6 +16862,8 @@ window.__kw3LeadTest = function (ts) { var ps = kqPlayers(), K = kw3Ready([ps[0]
 window.__kw3ModeTest = function (mode, n, ts) { var ps = kqPlayers().slice(0, n), K = kw3Ready(ps, [ps[0].k], mode); if (!K) { return null; } K.t0 = performance.now(); kw3Aim(0); var out = []; ts.forEach(function (t) { if (t > 1.2 && K.won < 0) { kw3Won(); } kw3Frame(t, 0.016); out.push(K.cv.toDataURL('image/jpeg', 0.8)); }); return out; };
 window.__kw3TrlTest = function (id, ts) { var K = kw3Ready(kqPlayers().slice(0, id === 'hvem' ? 6 : 2), [], 'trl'); if (!K) { return null; } kw3TrlSet(id, '#FFD166', 'sans-serif'); K.t0 = performance.now(); var out = []; ts.forEach(function (t) { kw3Frame(t, 0.016); out.push(K.cv.toDataURL('image/jpeg', 0.8)); }); return out; };
 window.__kw3MCTest = function (mode, n) { var ps = kqPlayers().slice(0, n), K = kw3Ready(ps, [], mode); if (!K) { return null; } K.t0 = performance.now(); var out = [], snap = function (t) { kw3Frame(t, 0.016); out.push(K.cv.toDataURL('image/jpeg', 0.8)); }; snap(0.5); if (mode === 'chain') { kw3ChainPass(1); snap(0.8); kw3ChainPass(2); snap(1.4); } else { kw3F1Lamp(2); snap(1.0); kw3F1Lamp(4); snap(1.6); } return out; };
+window.__kw3AvisTest = function (n, off) { window.__uten3dHelt = !!off; var ps = kqPlayers().slice(0, n), K = kw3Ready(ps, [], 'avis'); if (!K) { return null; } kw3Avis({ date: 'Torsdag 24. desember · Nr. 124 · Kr 0,–', kick: 'Avslørt', head: 'Elgen sto bak alt', fs: 44, cap: 'Bildet: Elgen etter avstemningen.', ims: ps.map(function (p) { var t = K.tex[kw3Key(p, 'happy')]; return t && t.image; }), sp: 2.2 }); K.t0 = performance.now(); var out = []; [2.8].forEach(function (t) { kw3Frame(t, 0.016); out.push(K.cv.toDataURL('image/jpeg', 0.85)); }); var H0 = get(K, ps[0]); if (H0 && H0.bk) { out.push(H0.bk.toDataURL('image/png')); } window.__uten3dHelt = false; return out; };
+window.__kw3BakeDbg = function () { var K = KW3, ps = kqPlayers(), r = []; ps.forEach(function (p) { var H = get(K, p); if (!H) { r.push('nocache'); return; } var had = H.bk ? 'had' : String(H.bk); delete H.bk; var c = bake(K, H); var sum = 0; if (c) { var d = c.getContext('2d').getImageData(0, 0, 400, 560).data; for (var i = 3; i < d.length; i += 4) { sum += d[i] > 0 ? 1 : 0; } } r.push(had + ':' + sum); }); return r; };
 window.__kw3HeroCache = function () { return Object.keys(CACHE).length; };
 window.__kw3HeroTest = function (idx, ts) { var ps = kqPlayers(), p = ps[idx || 0], K = kw3Ready([p], [p.k], 'win'); if (!K) { return null; } K.t0 = performance.now(); kw3Won(); K.won = 0.8; kw3Hero(0, p.c); K.heroT = 1.5; var out = []; ts.forEach(function (t) { kw3Frame(t, 0.016); out.push(K.cv.toDataURL('image/jpeg', 0.8)); }); return out; };
 })();
