@@ -8669,6 +8669,7 @@ if (H.sp && (H.phase === 'sphint' || H.phase === 'spvote' || H.phase === 'spgues
 if (H.wr && (H.phase === 'wvote' || H.phase === 'wguess')) { ps.wq = { id: H.wr.id, q: H.wr.q, st: H.wr.st }; }
 if (H.ak && H.ak.cur && H.phase === 'abid') { var L = H.ak.cur; ps.ab = { id: L.id, t: L.it.t, a: L.it.k, hi: L.hi, by: L.by, c: H.ak.cash }; }
 if (H.qz && H.phase === 'qsab') { ps.qs = { id: H.qz.id, by: H.qz.by, o: SABOT.filter(function (x) { return H.qz.so.indexOf(x.id) >= 0; }) }; }
+if (H.qz && H.phase === 'qrev' && H.qz.ans) { ps.qr = { id: H.qz.id, o: H.qz.o, ci: H.qz.ci, a: {} }; Object.keys(H.qz.ans).forEach(function (k) { var qa = H.qz.ans[k]; if (qa && qa.o != null) { ps.qr.a[k] = qa.o; } }); }
 if (H.qz && H.phase === 'qask') { ps.qq = { id: H.qz.id, q: H.qz.q, o: H.qz.o, sab: H.qz.sab ? { k: H.qz.sab.k, e: H.qz.sab.e } : null }; }
 var SF = H.game === 'staf' ? H.sf : null;
 if (SF && SF.act && H.phase === 'swrite') { ps.sw = {}; SF.act.forEach(function (it) { ps.sw[it.k] = { id: it.id }; }); }
@@ -25394,6 +25395,23 @@ html .kqpc-j{background-image:radial-gradient(ellipse 80% 60% at 50% 45%,#3a2a10
 .dgDmC,.dgDmC.me{display:flex!important;flex-direction:column;align-items:flex-start!important;text-align:left!important;gap:2px}
 .dgDmC b,.dgDmC small{text-align:left!important;align-self:flex-start!important}
 .dgDm .dgDmC{padding:9px 12px!important;margin:0!important}
+/* løft 74: svarfordeling på mobilen etter hvert quizspørsmål */
+.dgQr{width:min(300px,90%);margin:12px auto 0;display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.dgQrT{position:relative;min-height:46px;padding:7px 8px 14px;border-radius:12px;text-align:left;color:#1a1430;opacity:.5;filter:saturate(.6);box-shadow:0 3px 0 rgba(0,0,0,.35);animation:dgQrIn .4s cubic-bezier(.2,.9,.3,1.2) both}
+.dgQrT.c0{background:linear-gradient(180deg,#6ff0d8,#2fc4a8)}.dgQrT.c1{background:linear-gradient(180deg,#ffab7a,#f0743a)}.dgQrT.c2{background:linear-gradient(180deg,#ffb0c8,#f07898)}.dgQrT.c3{background:linear-gradient(180deg,#ffe48a,#f5c24a)}
+.dgQrT b{display:block;font-size:12px;line-height:1.2;font-weight:800;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.dgQrT.ok{opacity:1;filter:none;box-shadow:0 3px 0 rgba(0,0,0,.35),0 0 0 3px #fff,0 0 18px rgba(120,255,200,.8);animation:dgQrOk .6s cubic-bezier(.3,1.6,.5,1) .5s both}
+.dgQrT.ok::after{content:"✓";position:absolute;right:6px;top:4px;width:18px;height:18px;border-radius:50%;display:grid;place-items:center;font:900 12px/1 system-ui;background:#fff;color:#1a8a5a}
+.dgQrT.me:not(.ok){opacity:.85;box-shadow:0 3px 0 rgba(0,0,0,.35),0 0 0 2px #ff6a6a}
+.dgQrT em{position:absolute;right:6px;bottom:4px;font:800 10px/1 system-ui;font-style:normal;background:#1a1430;color:#fff;padding:2px 6px;border-radius:999px}
+.dgQrN{position:absolute;left:8px;bottom:5px;display:flex;gap:3px}
+.dgQrN i{width:7px;height:7px;border-radius:50%;background:#1a1430;opacity:.65}
+@keyframes dgQrIn{from{opacity:0;transform:scale(.85)}}
+@keyframes dgQrOk{0%{transform:scale(.9)}60%{transform:scale(1.06)}}
+@media (max-height:620px){.dgQr{margin-top:6px;gap:5px}.dgQrT{min-height:38px;padding:5px 7px 12px}}
+@media (prefers-reduced-motion:reduce){.dgQrT{animation:none}}
+.dgQr{margin-bottom:16px}.dgQrT{opacity:.62;filter:saturate(.75) brightness(.9)}
+.dgQr .dgQrT{padding-right:24px;display:block!important;text-align:left!important}
 
 </style>
 <script id="studioJs">/* STUDIO: legger studio-lagene inn i #stage .bg og slår dem på utenfor lobbyen */
@@ -28461,6 +28479,24 @@ window.__duelMine = function (cd, du, key) {
   w.appendChild(a); w.appendChild(v); w.appendChild(o);
   var p0 = cd.querySelector('p'); if (p0 && p0.nextSibling) { cd.insertBefore(w, p0.nextSibling); } else { cd.appendChild(w); }
 };
+/* løft 74: Sabotasjequiz på mobilen – etter hvert spørsmål ser du alle fire svarene i miniatyr: det riktige lyser grønt, ditt eget er merket, og prikker viser hvor mange som valgte hva */
+(function () {
+  var prev = window.__myResX, IC = ['🌲', '🍄', '🫐', '🌙'];
+  window.__myResX = function (c, myr, ps, key) {
+    if (prev) { try { prev(c, myr, ps, key); } catch (e) {} }
+    if (!ps || ps.ph !== 'qrev' || !ps.qr || !ps.qr.o) { return; }
+    var q = ps.qr, cnt = q.o.map(function () { return 0; }); Object.keys(q.a).forEach(function (k) { if (cnt[q.a[k]] != null) { cnt[q.a[k]]++; } });
+    var w = document.createElement('div'); w.className = 'dgQr';
+    q.o.forEach(function (o, i) {
+      var t = document.createElement('div'); t.className = 'dgQrT c' + i + (i === q.ci ? ' ok' : '') + (q.a[key] === i ? ' me' : ''); t.style.animationDelay = (0.2 + i * 0.07) + 's';
+      var b = document.createElement('b'); b.textContent = IC[i] + ' ' + o; t.appendChild(b);
+      var d = document.createElement('span'); d.className = 'dgQrN'; for (var j = 0; j < cnt[i]; j++) { d.appendChild(document.createElement('i')); } t.appendChild(d);
+      if (q.a[key] === i) { var m = document.createElement('em'); m.textContent = 'Du'; t.appendChild(m); }
+      w.appendChild(t);
+    });
+    var p0 = c.querySelector('p'); if (p0 && p0.nextSibling) { c.insertBefore(w, p0.nextSibling); } else { c.appendChild(w); }
+  };
+})();
 
 </script>
 <style id="slikCss">/* Slik spiller du: forklaringsvideo før hvert spill (slik.js) */
