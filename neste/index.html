@@ -8660,7 +8660,7 @@ if (H.game === 'dilem' && H.dm && (H.phase === 'dpick' || H.phase === 'dguess'))
 if (H.game === 'refleks' && H.rf && H.phase === 'rplay') { ps.rf = { id: H.rf.id, go: H.rf.go ? 1 : 0 }; }
 chugState(ps);
 if (H.game === 'skrev' && H.hs) { if (H.phase === 'hwrite') { ps.hw = { id: H.hs.id, q: H.hs.q }; } if (H.phase === 'hguess' && H.hs.cur) { ps.hg = { id: H.hs.cur.id, rid: H.hs.id, x: H.hs.cur.x, q: H.hs.q }; } }
-if (H.myr && H.myr.ph === H.phase) { ps.my = { id: H.myr.id, m: H.myr.m }; }
+if (H.myr && H.myr.ph === H.phase) { ps.my = { id: H.myr.id, m: H.myr.m, x: H.myr.x || null }; }
 if (H.es && H.phase === 'eguess') { ps.es = { id: H.es.id, q: H.es.q[1], lo: H.es.q[2], hi: H.es.q[3], u: H.es.q[4] }; }
 if (H.es && H.phase === 'ereveal' && H.es.res) { ps.er = { id: H.es.id, a: H.es.q[0], u: H.es.q[4], res: H.es.res, n: Object.keys(H.es.res).length }; }
 if (H.tl && (H.phase === 'tplace' || H.phase === 'treveal')) { ps.tl = { id: H.tl.id, ev: H.tl.ev[1], mine: H.tl.tls, y: H.phase === 'treveal' ? H.tl.ev[0] : null }; }
@@ -8736,7 +8736,7 @@ function cdown(n) { var el = $('cdown'); if (!el || el.dataset.n === String(n)) 
 function dvSwing(id) { var cur = document.querySelector('#stage .scr.on'), nx = document.getElementById(id); if (nx) { nx.classList.remove('dvOut'); } if (!cur || cur.id === id) { return; } cur.classList.add('dvOut'); clearTimeout(cur.dvT); cur.dvT = setTimeout(function () { cur.classList.remove('dvOut'); }, 900); }
 function show(id) { dvSwing(id); if (typeof stage !== 'undefined' && stage) { stage.classList.toggle('endfx', id === 's-end'); } ['s-lobby', 's-title', 's-write', 's-duel', 's-scores', 's-fvote', 's-end', 's-draw', 's-bingo', 's-who', 's-gal', 's-shirt', 's-pod', 's-quiz', 's-auk', 's-staf', 's-raad'].forEach(function (s) { $(s).classList.toggle('on', s === id); }); }
 var INPUT_PH = ['cplay', 'cbomb', 'cvote', 'dpick', 'dguess', 'write', 'vote', 'fwrite', 'fvote', 'draw', 'lie', 'guess', 'wvote', 'wguess', 'sphint', 'spvote', 'spguess', 'tplace', 'eguess', 'rnight', 'rday', 'rvote', 'slog', 'svote', 'qsab', 'qask', 'abid', 'swrite', 'sguess', 'sfvote', 'hwrite', 'hguess', 'rplay'];
-function myRes(m) { H.myr = { id: 'm' + Math.random().toString(36).slice(2, 7), ph: H.phase, m: m }; pushState(); }
+function myRes(m, x) { H.myr = { id: 'm' + Math.random().toString(36).slice(2, 7), ph: H.phase, m: m, x: x || null }; pushState(); }
 function phase(p) { H.phase = p; H.myr = null; /* KINOAVSLOR */ try { var kst = document.getElementById('stage'); kst.classList.remove('kWin'); kst.classList.toggle('kRev', /reveal$|^r?show$|^(qrev|rres|sfvres|shchamp|asold)$/.test(p)); kst.classList.toggle('kInp', typeof INPUT_PH !== 'undefined' && INPUT_PH.indexOf(p) >= 0); } catch (e) {} /* ELGBLIKK */ try { if (/reveal$|^r?show$/.test(p) && typeof elgReact === 'function' && document.getElementById('stage').classList.contains('corner')) { setTimeout(function () { if (H.phase === p) { elgReact('look', 0.55); } }, 350); } } catch (e) {} $('ctrl').classList.toggle('hide', INPUT_PH.indexOf(p) < 0); if (INPUT_PH.indexOf(p) < 0) { cdown(0); } pushState(); }
 function info(t) { $('info').textContent = t || ''; }
 function later(ms, f) { var id = H.run; setTimeout(function () { if (id === H.run) { f(); } }, T(ms)); }
@@ -11841,7 +11841,7 @@ if (kinoOk()) { await kinoAvis(top, q, best); await wait(300); } else { await wa
 // who guessed right
 var right = Object.keys(W.guesses).filter(function (k) { return P(k) && top.indexOf(W.guesses[k]) >= 0; });
 $('wSub').textContent = right.length ? 'Riktig gjettet: +1000' : 'Ingen gjettet riktig';
-var hm = {}; H.players.forEach(function (p) { var c = cnt[p.k] || 0, ok = right.indexOf(p.k) >= 0, vt = c + (c === 1 ? ' stemme' : ' stemmer') + ' på deg.'; hm[p.k] = top.indexOf(p.k) >= 0 ? ['👑', 'Det er deg!', 'Flest stemmer: ' + vt + (ok ? ' Og du gjettet riktig, +1000.' : ''), 1] : ok ? ['🎯', 'Riktig gjettet!', '+1000 poeng. ' + vt, 1] : ['🙈', 'Feil gjetning', vt, 0]; }); myRes(hm);
+var hm = {}; H.players.forEach(function (p) { var c = cnt[p.k] || 0, ok = right.indexOf(p.k) >= 0, vt = c + (c === 1 ? ' stemme' : ' stemmer') + ' på deg.'; hm[p.k] = top.indexOf(p.k) >= 0 ? ['👑', 'Det er deg!', 'Flest stemmer: ' + vt + (ok ? ' Og du gjettet riktig, +1000.' : ''), 1] : ok ? ['🎯', 'Riktig gjettet!', '+1000 poeng. ' + vt, 1] : ['🙈', 'Feil gjetning', vt, 0]; }); myRes(hm, { hv: { cnt: cnt, top: top, g: W.guesses } });
 right.forEach(function (k, i) { var p = P(k); p.s += 1000; p.gain += 1000; later(i * 180, function () { var g = figs[k].querySelector('.fg'); var b = h('div', 'ok', '+1000'); g.appendChild(b); var q3 = stagePos(figs[k].querySelector('.fa')); burst(q3.x + q3.w / 2, q3.y + q3.h, 12, ['#3DD9C1', '#F6F1E7'], 80); }); });
 var rn = right.map(function (k) { return P(k).n; });
 say(right.length ? fill(WHO_LINES.right, { c: rn.length > 2 ? rn.length + ' stykker' : rn.join(' og ') }) : WHO_LINES.none, 'chill');
@@ -25412,6 +25412,21 @@ html .kqpc-j{background-image:radial-gradient(ellipse 80% 60% at 50% 45%,#3a2a10
 @media (prefers-reduced-motion:reduce){.dgQrT{animation:none}}
 .dgQr{margin-bottom:16px}.dgQrT{opacity:.62;filter:saturate(.75) brightness(.9)}
 .dgQr .dgQrT{padding-right:24px;display:block!important;text-align:left!important}
+/* løft 75: stemmetavle i Hvem i rommet på mobilen */
+.dgHv{width:min(300px,90%);margin:12px auto 14px;padding:10px 12px;border-radius:14px;background:linear-gradient(180deg,rgba(40,32,80,.9),rgba(20,15,42,.92));box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 0 0 1px rgba(255,214,140,.22),0 8px 16px rgba(0,0,0,.4)}
+.dgHvR{position:relative;display:grid;grid-template-columns:78px 1fr;align-items:center;gap:8px;margin:6px 0;text-align:left;animation:dgHvIn .45s cubic-bezier(.2,.9,.3,1.2) both}
+.dgHvR b{font-size:13px;font-weight:800;color:#e9e4f7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dgHvR.dgMe b{color:#fff}
+.dgHvR.dgTop b::before{content:"👑 ";}
+.dgHvB{position:relative;height:18px;border-radius:9px;background:rgba(255,255,255,.07)}
+.dgHvB i{position:absolute;left:0;top:0;bottom:0;width:var(--w);min-width:24px;border-radius:9px;box-sizing:border-box;padding-right:7px;display:flex;align-items:center;justify-content:flex-end;font:800 11px/1 system-ui;font-style:normal;color:#1a1430;background:linear-gradient(180deg,rgba(255,255,255,.45),transparent 60%),var(--c);transform-origin:left;animation:dgHvGrow .8s cubic-bezier(.2,.9,.25,1) both;animation-delay:inherit}
+.dgHvR.dgTop .dgHvB i{box-shadow:0 0 0 2px #ffd68c,0 0 14px rgba(255,200,90,.6)}
+.dgHvR em{position:absolute;right:-4px;top:-9px;font:800 9px/1 system-ui;font-style:normal;padding:2px 6px;border-radius:999px;background:#3FD6C0;color:#0d2a24}
+@keyframes dgHvIn{from{opacity:0;transform:translateX(-8px)}}
+@keyframes dgHvGrow{from{transform:scaleX(0)}}
+@media (max-height:620px){.dgHv{margin-top:6px;padding:7px 10px}.dgHvR{margin:4px 0}}
+@media (prefers-reduced-motion:reduce){.dgHvR,.dgHvB i{animation:none}}
+.dgHv::after{content:"🎯 = ditt tips";display:block;margin-top:6px;font-size:10px;color:#9c94c0;text-align:right}
 
 </style>
 <script id="studioJs">/* STUDIO: legger studio-lagene inn i #stage .bg og slår dem på utenfor lobbyen */
@@ -28493,6 +28508,25 @@ window.__duelMine = function (cd, du, key) {
       var d = document.createElement('span'); d.className = 'dgQrN'; for (var j = 0; j < cnt[i]; j++) { d.appendChild(document.createElement('i')); } t.appendChild(d);
       if (q.a[key] === i) { var m = document.createElement('em'); m.textContent = 'Du'; t.appendChild(m); }
       w.appendChild(t);
+    });
+    var p0 = c.querySelector('p'); if (p0 && p0.nextSibling) { c.insertBefore(w, p0.nextSibling); } else { c.appendChild(w); }
+  };
+})();
+/* løft 75: Hvem i rommet på mobilen – stemmetavle etter avsløringen: de med flest stemmer øverst med søyler, 👑 på vinneren og merke på den du tippet */
+(function () {
+  var prev = window.__myResX;
+  window.__myResX = function (c, myr, ps, key) {
+    if (prev) { try { prev(c, myr, ps, key); } catch (e) {} }
+    var hv = ps && ps.my && ps.my.x && ps.my.x.hv; if (!hv || !hv.cnt) { return; }
+    var pl = {}; (ps.pl || []).forEach(function (p) { pl[p.k] = p; });
+    var ks0 = 0; var ks = Object.keys(hv.cnt).filter(function (k) { return hv.cnt[k] > 0 && pl[k]; }).sort(function (a, b) { return hv.cnt[b] - hv.cnt[a]; }).slice(0, 4);
+    if (!ks.length) { return; }
+    var mx = hv.cnt[ks[0]], tip = hv.g && hv.g[key];
+    var w = document.createElement('div'); w.className = 'dgHv';
+    ks.forEach(function (k, i) {
+      var p = pl[k], r = document.createElement('div'); r.className = 'dgHvR' + ((hv.top || []).indexOf(k) >= 0 ? ' dgTop' : '') + (k === key ? ' dgMe' : '') + (k === tip ? ' dgTip' : ''); r.style.setProperty('--c', p.c || '#7FD1FF'); r.style.setProperty('--w', Math.max(12, hv.cnt[k] / mx * 100) + '%'); r.style.animationDelay = (0.2 + i * 0.1) + 's';
+      var n = document.createElement('b'); n.textContent = (k === key ? 'Du' : p.n); var bar = document.createElement('div'); bar.className = 'dgHvB'; var v = document.createElement('i'); v.textContent = String(hv.cnt[k]); bar.appendChild(v);
+      r.appendChild(n); r.appendChild(bar); if (k === tip) { n.textContent += ' 🎯'; } w.appendChild(r);
     });
     var p0 = c.querySelector('p'); if (p0 && p0.nextSibling) { c.insertBefore(w, p0.nextSibling); } else { c.appendChild(w); }
   };
