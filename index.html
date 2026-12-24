@@ -13310,7 +13310,7 @@ if (kinoOk()) { await kinoGavel(P(L.by), L.hi); } else { var ham = $('aHam'); ha
 var st = $('aStamp'); st.textContent = 'Solgt'; st.classList.remove('go'); void st.offsetWidth; st.classList.add('go'); SFX.play('stamp'); kinoSpot($('aCv')); shake(s, 9);
 var q = stagePos($('aCv')); burst(q.x + q.w / 2, q.y + q.h / 2, 30, ['#B6F07A', '#F6F1E7', '#FFD166'], 200);
 var abY = $('aBy'), abS = abY.lastChild, abF = abY.firstChild; if (abS) { abS.textContent = P(L.by).n + ' kjøpte den!'; } abY.classList.add('sold'); if (abF && abF.classList) { figMood(abF, 'happy'); abF.classList.remove('act-hop'); void abF.offsetWidth; abF.classList.add('act-spin'); } later(2600, function () { abY.classList.remove('sold'); });
-aukCash(L.by, -L.hi); aukCash(it.k, L.hi); it.own = L.by; it.paid = L.hi;
+aukCash(L.by, -L.hi); aukCash(it.k, L.hi); it.own = L.by; it.paid = L.hi; try { var aum = {}, bn = P(L.by) ? P(L.by).n : '?', an = P(it.k) ? P(it.k).n : '?'; H.players.forEach(function (p) { aum[p.k] = p.k === L.by ? ['🔨', 'Du kjøpte den!', 'For ' + L.hi + ' 🌰. Den er din nå.', 1] : p.k === it.k ? ['💰', 'Skatten din ble solgt!', bn + ' betalte ' + L.hi + ' 🌰.', 1] : ['👀', bn + ' kjøpte den', 'For ' + L.hi + ' 🌰. Laget av ' + an + '.', 1]; }); myRes(aum, { au: { t: it.t, hi: L.hi, by: L.by, art: it.k, cash: A.cash } }); } catch (e) {}
 say(fill(AUK_LINES.sold, { n: P(L.by).n, v: L.hi }), 'ler'); mood('ler');
 } else {
 var st2 = $('aStamp'); st2.textContent = 'Usolgt'; st2.classList.remove('go'); void st2.offsetWidth; st2.classList.add('go', 'none');
@@ -25486,6 +25486,22 @@ html .kqpc-j{background-image:radial-gradient(ellipse 80% 60% at 50% 45%,#3a2a10
 .dgRfR.dgTop .dgRfB i{box-shadow:0 0 0 2px #fff,0 0 14px rgba(79,224,160,.7)}
 .dgRfR.dgMe .dgRfB i{box-shadow:0 0 0 2px #ffd68c}
 @media (max-height:620px){.dgRf{margin-top:6px;padding:7px 10px}.dgRfR{margin:4px 0}}
+/* løft 83: kvittering etter salg i Auksjon på mobilen */
+.dgAu{position:relative;width:min(270px,82%);margin:12px auto 16px;padding:12px 14px 14px;text-align:left;color:#2a2418;background:linear-gradient(180deg,#fffdf6,#f3ecd9);box-shadow:0 8px 18px rgba(0,0,0,.45);transform:rotate(-1.2deg);animation:dgAuIn .55s cubic-bezier(.2,.9,.3,1.2) .2s both;
+  -webkit-mask:radial-gradient(circle 5px at 50% 100%,transparent 98%,#000) 0 0/12px 100% repeat-x;mask:radial-gradient(circle 5px at 50% 100%,transparent 98%,#000) 0 0/12px 100% repeat-x}
+.dgAuH{font:800 10px/1 ui-monospace,Menlo,monospace;letter-spacing:.08em;text-transform:uppercase;color:#8a7c5a;padding-bottom:6px;margin-bottom:4px;border-bottom:1px dashed #c9bb94}
+.dgAuR{display:flex;justify-content:space-between;gap:10px;padding:3px 0;font:600 12px/1.25 ui-monospace,Menlo,monospace}
+.dgAuR span{color:#6a5e44;white-space:nowrap}
+.dgAuR b{font-weight:800;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:62%}
+.dgAuR.sum{margin-top:4px;padding-top:6px;border-top:1px dashed #c9bb94;font-size:14px}
+.dgAuR.cash b{color:#2f7a3a}
+.dgAuS{position:absolute;right:10px;top:26px;font:900 18px/1 var(--display,system-ui);font-style:normal;color:#c0203a;border:3px solid #c0203a;border-radius:6px;padding:3px 8px;opacity:.82;transform:rotate(-14deg);mix-blend-mode:multiply;animation:dgAuStamp .45s cubic-bezier(.3,1.6,.5,1) .7s both}
+@keyframes dgAuIn{from{opacity:0;transform:translateY(-14px) rotate(-1.2deg)}}
+@keyframes dgAuStamp{from{opacity:0;transform:rotate(-14deg) scale(2.2)}}
+@media (max-height:620px){.dgAu{margin-top:6px;padding:9px 12px 11px}.dgAuR{padding:2px 0}}
+@media (prefers-reduced-motion:reduce){.dgAu,.dgAuS{animation:none}}
+.dgAu .dgAuS{top:auto;bottom:40px;right:auto;left:14px;font-size:15px;opacity:.55}
+.dgAu .dgAuS{top:44px;bottom:auto;left:38%;right:auto;font-size:15px;opacity:.6}
 
 </style>
 <script id="studioJs">/* STUDIO: legger studio-lagene inn i #stage .bg og slår dem på utenfor lobbyen */
@@ -28648,6 +28664,25 @@ window.__duelMine = function (cd, du, key) {
       var bar = document.createElement('div'); bar.className = 'dgRfB'; var v = document.createElement('i'); v.textContent = (x[1] / 1000).toFixed(2) + ' s'; bar.appendChild(v);
       r.appendChild(n); r.appendChild(bar); w.appendChild(r);
     });
+    var p0 = c.querySelector('p'); if (p0 && p0.nextSibling) { c.insertBefore(w, p0.nextSibling); } else { c.appendChild(w); }
+  };
+})();
+/* løft 83: Auksjon på mobilen – kvittering etter hvert salg: skatten, kjøper, pris og hva du har igjen i lommeboka */
+(function () {
+  var prev = window.__myResX;
+  window.__myResX = function (c, myr, ps, key) {
+    if (prev) { try { prev(c, myr, ps, key); } catch (e) {} }
+    var au = ps && ps.my && ps.my.x && ps.my.x.au; if (!au) { return; }
+    var pl = {}; (ps.pl || []).forEach(function (p) { pl[p.k] = p; });
+    var w = document.createElement('div'); w.className = 'dgAu';
+    var row = function (l, v, cls) { var r = document.createElement('div'); r.className = 'dgAuR' + (cls ? ' ' + cls : ''); var a = document.createElement('span'); a.textContent = l; var b = document.createElement('b'); b.textContent = v; r.appendChild(a); r.appendChild(b); w.appendChild(r); };
+    var hd = document.createElement('div'); hd.className = 'dgAuH'; hd.textContent = 'Kvittering · Auksjon i skogen'; w.appendChild(hd);
+    row('Skatt', '«' + (au.t || '?') + '»');
+    row('Kunstner', au.art === key ? 'Deg' : (pl[au.art] ? pl[au.art].n : '?'));
+    row('Kjøper', au.by === key ? 'Deg' : (pl[au.by] ? pl[au.by].n : '?'));
+    row('Pris', au.hi + ' 🌰', 'sum');
+    if (au.cash && au.cash[key] != null) { row('I lommeboka di', au.cash[key] + ' 🌰', 'cash'); }
+    var st = document.createElement('i'); st.className = 'dgAuS'; st.textContent = 'SOLGT'; w.appendChild(st);
     var p0 = c.querySelector('p'); if (p0 && p0.nextSibling) { c.insertBefore(w, p0.nextSibling); } else { c.appendChild(w); }
   };
 })();
