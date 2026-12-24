@@ -7859,12 +7859,12 @@ if (ps.ph === 'cbomb') {
 }
 if (ps.ph === 'cvote' && C.cat) {
  ph = shell(); var vk = C.id + 'cvote';
- if (S.voted[vk] != null) { centerMsg(ph, '👉', 'Pekt!', 'Du pekte på ' + nm(S.voted[vk]) + '. Se på TV-en.'); timeline(ph); return true; }
+ if (S.voted[vk] != null) { centerMsg(ph, '👉', 'Pekt!', 'Du pekte på ' + nm(S.voted[vk]) + '. Se på TV-en.'); if (window.__pekMal) { try { window.__pekMal(ph, [S.voted[vk]], ps, figEl, 'pek'); } catch (e) {} } timeline(ph); return true; }
  ph.appendChild(h('div', 'step', C.cat[0])); ph.appendChild(h('div', 'pq', C.cat[1]));
  var gg = h('div', 'pgrid'); (ps.pl || []).forEach(function (pl, n) { var b = h('button', 'pbtn'); b.type = 'button'; b.style.animationDelay = (n * 0.05) + 's'; b.appendChild(figEl(pl.a, 'idle', 80, pl.c)); b.appendChild(h('span', null, pl.k === me0 ? pl.n + ' (deg)' : pl.n)); b.addEventListener('click', function () { if (S.voted[vk] != null) { return; } S.voted[vk] = pl.k; send({ chv: { id: C.id, k: pl.k } }); vib(20); setTimeout(function () { render(true); }, 250); }); gg.appendChild(b); });
  ph.appendChild(gg); timeline(ph); return true;
 }
-if (ps.ph === 'creveal') { ph = shell(); var lo = (C.chug || []).indexOf(me0) >= 0; if (!C.chug || !C.chug.length) { centerMsg(ph, '🥁', 'Og det blir …', 'Se på TV-en.'); } else { centerMsg(ph, lo ? '🍺' : '😅', lo ? 'Du chugger!' : 'Du slapp unna!', lo ? 'Ta fram glasset. Elgen teller ned på TV-en.' : (C.chug || []).map(nm).join(' og ') + ' chugger.'); if (lo && !S.voted[C.id + 'rv']) { S.voted[C.id + 'rv'] = 1; vib([300, 100, 300]); } } return true; }
+if (ps.ph === 'creveal') { ph = shell(); var lo = (C.chug || []).indexOf(me0) >= 0; if (!C.chug || !C.chug.length) { centerMsg(ph, '🥁', 'Og det blir …', 'Se på TV-en.'); } else { centerMsg(ph, lo ? '🍺' : '😅', lo ? 'Du chugger!' : 'Du slapp unna!', lo ? 'Ta fram glasset. Elgen teller ned på TV-en.' : (C.chug || []).map(nm).join(' og ') + ' chugger.'); if (!lo && window.__pekMal) { try { window.__pekMal(ph, C.chug, ps, figEl, 'chug'); } catch (e) {} } if (lo && !S.voted[C.id + 'rv']) { S.voted[C.id + 'rv'] = 1; vib([300, 100, 300]); } } return true; }
 return false;
 }
 function render(force) { render0(force); try { fmAfter(); } catch (e) {} try { julAfter(); } catch (e) {} try { paskAfter(); } catch (e) {} try { venAfter(); } catch (e) {} try { if (window.__kulPh) { window.__kulPh(S.ps); } } catch (e) {} }
@@ -7967,7 +7967,7 @@ if ((R.st === 'give' || R.st === 'gave') && R.giver) { var gv = ps.pl.filter(fun
 if ((R.st === 'card' || R.st === 'pointed') && R.card) { var cc = h('div', 'fmpc'); cc.appendChild(h('span', null, R.card.e)); cc.appendChild(h('b', null, R.card.t)); cc.appendChild(h('p', null, R.card.d)); cc.appendChild(fmTagEl(R.card.d)); ph.appendChild(h('div', 'step', 'Elgen trakk et kort')); ph.appendChild(cc); return; }
 centerMsg(ph, '🍺', 'Slurkerunde!', 'Se på TV-en. Elgen gjør opp regnskapet.'); return;
 }
-if (sig.indexOf('my') === 0 && ps.my) { var myr = ps.my.m[S.key]; ph = shell(); var myc = myr[4] && typeof srkEnd === 'function' ? srkEnd(ph, myr) : centerMsg(ph, myr[0], myr[1], myr[2]); if (myc) { myc.classList.add(myr[3] ? 'pgood' : 'pbad'); if (!myr[3]) { figMood(myc.querySelector('.pava'), 'sad'); } } if (myc && window.__myResX) { try { window.__myResX(myc, myr, ps, S.key); } catch (e) {} } if (navigator.vibrate && myr[3]) { try { navigator.vibrate(30); } catch (e) {} } return; }
+if (sig.indexOf('my') === 0 && ps.my) { var myr = ps.my.m[S.key]; ph = shell(); var myc = myr[4] && typeof srkEnd === 'function' ? srkEnd(ph, myr) : centerMsg(ph, myr[0], myr[1], myr[2]); if (myc) { myc.classList.add(myr[3] ? 'pgood' : 'pbad'); if (!myr[3]) { figMood(myc.querySelector('.pava'), 'sad'); } } if (myc && window.__myResX) { window.__figEl = figEl; try { window.__myResX(myc, myr, ps, S.key); } catch (e) {} } if (navigator.vibrate && myr[3]) { try { navigator.vibrate(30); } catch (e) {} } return; }
 if (sig.indexOf('vc') === 0 && ps.vc) { var vc = ps.vc, vid = vc.id, mine = S.vcPick && S.vcPick[vid], res = vc.r && vc.r[S.key]; ph = shell(); ph.classList.add('vcp2'); root.classList.add('vcdark');
 if (vc.st === 'dark' || !vc.st) { var dk = h('div', 'vcp-dark'); dk.appendChild(h('b', null, '👀')); dk.appendChild(h('h2', null, 'Pssst.')); dk.appendChild(h('p', null, 'Noe skjer på TV-en. Se opp!')); ph.appendChild(dk); return; }
 if (vc.st === 'pick' && !mine) { var pb = h('div', 'vcp-pick'); var kk = devImg(120, 'vcp-k'); pb.appendChild(kk); pb.appendChild(h('h2', null, 'VIBE CHECK')); pb.appendChild(h('p', null, 'Djevelelgen vil vite: hvilken vibe har du nå?')); var gr = h('div', 'vcp-grid');
@@ -12208,7 +12208,7 @@ if (C.chug.length === 1 && H.chFigs[C.chug[0]]) { kinoSpot(H.chFigs[C.chug[0]]);
 var key = C.t === 'pek' ? (C.none ? null : C.tie ? 'pekTie' : 'pek') : C.t === 'sist' && C.chug.length > 1 ? 'sist2' : C.t;
 say(key ? fill(pick(CH_LINES[key]), { n: nm }) : fill(CH_LINES.pekNone, { n: nm }), 'ler');
 $('wSub').textContent = nm + (C.chug.length > 1 ? ' chugger!' : ' chugger!');
-var hm = {}; H.players.forEach(function (p) { hm[p.k] = C.chug.indexOf(p.k) >= 0 ? ['🍺', 'Du chugger!', 'Glasset opp. Se på TV-en.', 0] : C.imm.indexOf(p.k) >= 0 ? ['🛡️', 'Fri denne gangen', nm + ' chugger.', 1] : ['😅', 'Du slapp unna!', nm + ' chugger.', 1]; }); myRes(hm);
+var hm = {}; H.players.forEach(function (p) { hm[p.k] = C.chug.indexOf(p.k) >= 0 ? ['🍺', 'Du chugger!', 'Glasset opp. Se på TV-en.', 0] : C.imm.indexOf(p.k) >= 0 ? ['🛡️', 'Fri denne gangen', nm + ' chugger.', 1] : ['😅', 'Du slapp unna!', nm + ' chugger.', 1]; }); myRes(hm, { ck: C.chug.slice(0, 4) });
 SFX.play('stamp'); await wait(2600);
 }
 // ---- filmøyeblikket: CHUG! ----
@@ -25549,6 +25549,13 @@ html .kqpc-j{background-image:radial-gradient(ellipse 80% 60% at 50% 45%,#3a2a10
 .dgEndR.dgMe{box-shadow:0 0 0 2px #fff6;background-color:rgba(255,255,255,.1)}
 .dgEndR.dgMe b{color:#fff}
 @media (max-height:620px){.dgEnd{margin-top:6px;padding:7px 10px}.dgEndR{padding:4px 7px;margin:3px 0}}
+/* løft 87: figurkort i Chug på mobilen */
+.dgPek{display:flex;justify-content:center;gap:10px;margin:12px auto 4px;flex-wrap:wrap}
+.dgPekT{position:relative;width:104px;padding:4px 4px 8px;border-radius:14px;background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(0,0,0,.25));box-shadow:inset 0 0 0 1.5px var(--c),0 6px 14px rgba(0,0,0,.4);animation:dgHvIn .5s cubic-bezier(.2,.9,.3,1.3) both}
+.dgPekT svg,.dgPekT canvas,.dgPekT img{display:block;margin:0 auto}
+.dgPekN{font:800 13px/1.1 system-ui;color:#fff;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dgPekB{position:absolute;top:-8px;right:-8px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:15px;background:#ffd68c;box-shadow:0 2px 6px rgba(0,0,0,.45)}
+.dgPek.chug .dgPekT{box-shadow:inset 0 0 0 1.5px var(--c),0 0 18px rgba(255,180,60,.35),0 6px 14px rgba(0,0,0,.4)}
 
 </style>
 <script id="studioJs">/* STUDIO: legger studio-lagene inn i #stage .bg og slår dem på utenfor lobbyen */
@@ -28754,6 +28761,29 @@ window.__endBoard = function (ce, ps, key) {
   });
   setTimeout(function () { if (ce.isConnected) { ce.appendChild(w); } }, 0);
 };
+/* løft 87: Chug på mobilen – figurene til den du pekte på / de som chugger */
+window.__pekMal = function (ph, ks, ps, figEl, kind) {
+  var c = ph.classList.contains('center') ? ph : ph.querySelector('.center'); if (!c || !ks || !ks.length || !figEl) { return; }
+  var w = document.createElement('div'); w.className = 'dgPek ' + kind;
+  ks.slice(0, 4).forEach(function (k, i) {
+    var p = (ps.pl || []).filter(function (x) { return x.k === k; })[0]; if (!p) { return; }
+    var t = document.createElement('div'); t.className = 'dgPekT'; t.style.setProperty('--c', p.c || '#7FD1FF'); t.style.animationDelay = (0.35 + i * 0.12) + 's';
+    var f = figEl(p.a, kind === 'chug' ? 'sad' : 'idle', 92, p.c); t.appendChild(f);
+    var n = document.createElement('div'); n.className = 'dgPekN'; n.textContent = p.n; t.appendChild(n);
+    var b = document.createElement('div'); b.className = 'dgPekB'; b.textContent = kind === 'chug' ? '🍺' : '👉'; t.appendChild(b);
+    w.appendChild(t);
+  });
+  if (!w.children.length) { return; }
+  var p0 = c.querySelector('p'); if (p0 && p0.nextSibling) { c.insertBefore(w, p0.nextSibling); } else { c.appendChild(w); }
+};
+(function () {
+  var prev = window.__myResX;
+  window.__myResX = function (c, myr, ps, key) {
+    if (prev) { try { prev(c, myr, ps, key); } catch (e) {} }
+    var x = ps && ps.my && ps.my.x; if (!x || !x.ck || !myr[3] || !window.__figEl) { return; }
+    window.__pekMal(c, x.ck, ps, window.__figEl, 'chug');
+  };
+})();
 
 </script>
 <style id="slikCss">/* Slik spiller du: forklaringsvideo før hvert spill (slik.js) */
