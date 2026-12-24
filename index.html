@@ -12329,7 +12329,7 @@ var fb = 200 * wrong.length;
 $('wSub').textContent = (ap ? ap.n : '?') + ' skrev det' + (right.length ? ' · riktig gjettet: +500' : '') + (fb ? ' · ' + (ap ? ap.n : '') + ' lurte ' + wrong.length + ': +' + fb : '');
 right.forEach(function (k, i) { var p = P(k); p.s += 500; p.gain += 500; later(i * 160, function () { var g = figs[k].querySelector('.fg'); g.appendChild(h('div', 'ok', '+500')); }); });
 if (ap && fb) { ap.s += fb; ap.gain += fb; later(400, function () { af.querySelector('.fg').appendChild(h('div', 'ok', '+' + fb)); }); }
-var hm = {}; H.players.forEach(function (p) { if (p.k === ak) { hm[p.k] = wrong.length ? ['🤫', 'Du lurte ' + wrong.length + '!', '+' + fb + ' poeng for pokerfjeset.', 1] : ['📖', 'Alle visste det', 'Du er en åpen bok.', 0]; } else if (cur.g[p.k] == null) { return; } else { hm[p.k] = cur.g[p.k] === ak ? ['🔍', 'Riktig!', 'Det var ' + (ap ? ap.n : '?') + '. +500 poeng.', 1] : ['🙈', 'Feil', 'Det var ' + (ap ? ap.n : '?') + '.', 0]; } }); myRes(hm);
+var hm = {}; H.players.forEach(function (p) { if (p.k === ak) { hm[p.k] = wrong.length ? ['🤫', 'Du lurte ' + wrong.length + '!', '+' + fb + ' poeng for pokerfjeset.', 1] : ['📖', 'Alle visste det', 'Du er en åpen bok.', 0]; } else if (cur.g[p.k] == null) { return; } else { hm[p.k] = cur.g[p.k] === ak ? ['🔍', 'Riktig!', 'Det var ' + (ap ? ap.n : '?') + '. +500 poeng.', 1] : ['🙈', 'Feil', 'Det var ' + (ap ? ap.n : '?') + '.', 0]; } }); myRes(hm, { hv: { cnt: (function () { var c = {}; Object.keys(cur.g).forEach(function (k) { var v = cur.g[k]; if (v != null) { c[v] = (c[v] || 0) + 1; } }); return c; })(), top: [ak], g: cur.g, lab: 'skrev' } });
 mood('ler'); say(!ap ? '' : !right.length && wrong.length ? fill(pick(SKREV_LINES.fooled), { n: ap.n }) : right.length && !wrong.length ? fill(pick(SKREV_LINES.easy), { n: ap.n }) : fill(pick(SKREV_LINES.who), { n: ap.n }), 'ler');
 await wait(3300); mood('chill');
 }
@@ -25463,6 +25463,9 @@ html .kqpc-j{background-image:radial-gradient(ellipse 80% 60% at 50% 45%,#3a2a10
 @keyframes dgBlIn{from{opacity:0;transform:translateX(-8px)}}
 @media (max-height:620px){.dgBl{max-height:170px;margin-top:6px}.dgBlR{margin:4px 0;padding:5px 8px 5px 6px}}
 @media (prefers-reduced-motion:reduce){.dgBlR{animation:none}}
+/* løft 78: Hvem skrev? bruker samme tavle – forfatteren får ✍️ i stedet for krone, søylene viser hvem folk tippet */
+.dgHv.dgSkrev .dgHvR.dgTop b::before{content:"✍️ "}
+.dgHv.dgSkrev::before{content:"Hvem folk tippet";display:block;margin-bottom:4px;font:800 10px/1 system-ui;letter-spacing:.08em;text-transform:uppercase;color:#9c94c0;text-align:left}
 
 </style>
 <script id="studioJs">/* STUDIO: legger studio-lagene inn i #stage .bg og slår dem på utenfor lobbyen */
@@ -28556,12 +28559,13 @@ window.__duelMine = function (cd, du, key) {
     var hv = ps && ps.my && ps.my.x && ps.my.x.hv; if (!hv || !hv.cnt) { return; }
     var pl = {}; (ps.pl || []).forEach(function (p) { pl[p.k] = p; });
     var ks0 = 0; var ks = Object.keys(hv.cnt).filter(function (k) { return hv.cnt[k] > 0 && pl[k]; }).sort(function (a, b) { return hv.cnt[b] - hv.cnt[a]; }).slice(0, 4);
+    (hv.top || []).forEach(function (k) { if (pl[k] && ks.indexOf(k) < 0) { ks.push(k); } }); ks = ks.slice(0, 5);
     if (!ks.length) { return; }
-    var mx = hv.cnt[ks[0]], tip = hv.g && hv.g[key];
-    var w = document.createElement('div'); w.className = 'dgHv';
+    var mx = Math.max(1, hv.cnt[ks[0]] || 0), tip = hv.g && hv.g[key];
+    var w = document.createElement('div'); w.className = 'dgHv' + (hv.lab === 'skrev' ? ' dgSkrev' : '');
     ks.forEach(function (k, i) {
-      var p = pl[k], r = document.createElement('div'); r.className = 'dgHvR' + ((hv.top || []).indexOf(k) >= 0 ? ' dgTop' : '') + (k === key ? ' dgMe' : '') + (k === tip ? ' dgTip' : ''); r.style.setProperty('--c', p.c || '#7FD1FF'); r.style.setProperty('--w', Math.max(12, hv.cnt[k] / mx * 100) + '%'); r.style.animationDelay = (0.2 + i * 0.1) + 's';
-      var n = document.createElement('b'); n.textContent = (k === key ? 'Du' : p.n); var bar = document.createElement('div'); bar.className = 'dgHvB'; var v = document.createElement('i'); v.textContent = String(hv.cnt[k]); bar.appendChild(v);
+      var p = pl[k], r = document.createElement('div'); r.className = 'dgHvR' + ((hv.top || []).indexOf(k) >= 0 ? ' dgTop' : '') + (k === key ? ' dgMe' : '') + (k === tip ? ' dgTip' : ''); r.style.setProperty('--c', p.c || '#7FD1FF'); r.style.setProperty('--w', Math.max(12, (hv.cnt[k] || 0) / mx * 100) + '%'); r.style.animationDelay = (0.2 + i * 0.1) + 's';
+      var n = document.createElement('b'); n.textContent = (k === key ? 'Du' : p.n); var bar = document.createElement('div'); bar.className = 'dgHvB'; var v = document.createElement('i'); v.textContent = String(hv.cnt[k] || 0); bar.appendChild(v);
       r.appendChild(n); r.appendChild(bar); if (k === tip) { n.textContent += ' 🎯'; } w.appendChild(r);
     });
     var p0 = c.querySelector('p'); if (p0 && p0.nextSibling) { c.insertBefore(w, p0.nextSibling); } else { c.appendChild(w); }
