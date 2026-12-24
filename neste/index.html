@@ -8288,7 +8288,7 @@ if (ps.ph === 'scores' && rk) { if (!S.scCur || S.scCur.s !== rk[1]) { S.scPrev 
  reactBar(ph); return; }
 var WT = { dmrev: ['Sidene fylles …', 'Hvem tenkte likt?', 'Var du med flertallet?'], rres: ['Hvem var raskest?', 'Se tidene på TV-en.', 'Lynraskt. Eller?'], hreveal: ['Hvem var det?', 'Avsløringen kommer …', 'Var du lur nok?'], duel: ['Elgen leser opp svarene.', 'Duell! Hvem er morsomst?', 'Lytt godt. Stem lurt.'], reveal: ['Stemmene telles …', 'Hvem vant duellen?', 'Spenning. Nesten for mye.'], freveal: ['Hvem tok siste stikk?', 'Stemmene faller …'], show: ['Følg med på skjermen.', 'Elgen viser fram noe.', 'Hold øynene på TV-en.'], dreveal: ['Hvem lurte hvem?', 'Avsløringen kommer nå.', 'Var du lur eller lurt?'], wreveal: ['Stemmene faller …', 'Hvem ble valgt?', 'Nå blir det pinlig for noen.'], sreveal: ['Se hvor galt stafettene gikk.', 'Send gjerne en reaksjon.', 'Hviskeleken, men verre.'], sstep: ['Sendt videre. Neste kommer straks.', 'Bra! Vent på de andre.'], qrev: ['Og svaret er …', 'Krysser fingrene?'], shreveal: ['Hvilken t-skjorte vant?', 'Mote avgjøres nå.'], shshow: ['Se t-skjortene på TV-en.', 'Elgen viser kolleksjonen.'], asold: ['Solgt! Hvem kjøpte?', 'Hammeren har falt.'], intro: ['Elgen snakker. Hør etter.', 'Spillet starter straks.', 'Gjør deg klar.'], title: ['Ny runde!', 'Gjør deg klar.'], podium: ['Pallen avsløres nå …', 'Hvem står øverst?', 'Trommevirvel …'], treveal: ['Og året var …', 'Traff du på tidslinja?'], ereveal: ['Fasiten kommer …', 'Hvor nærme var du?'], writeEnd: ['Alle svar er inne. Elgen leser.', 'Svarene blandes nå.'], fwriteEnd: ['Alle svar er inne. Elgen leser.', 'Finalen nærmer seg.'], wvote: ['De andre stemmer nå.', 'Stemmene telles.'], qsab: ['Noen planlegger sabotasje …', 'Hold øye med mobilen.'], scores: ['Poengtavla er oppe. Hvem leder?', 'Se hvem som ligger an.'] };
 S.wtx = S.wtx || {}; var wkey = ps.ph + '|' + ps.r; if (!S.wtx[wkey]) { S.wtx[wkey] = pick(WT[ps.ph] || ['Elgen snakker. Hør etter.', 'Følg med. Elgen ser deg.', 'Straks din tur igjen.', 'Pust ut. Ta en slurk.', 'Djevelelgen følger med. Det burde du også.']); }
-var wc = centerMsg(ph, null, 'Se på TV-en', S.wtx[wkey]); if (ps.ph === 'podium') { wc.classList.add('dgPod'); var pdb = h('div', 'dgPodB'); wc.insertBefore(pdb, wc.firstChild); var pdx = h('div', 'dgPodX', '🥁 🏆 🥁'); var wp = wc.querySelector('p'); if (wp && wp.nextSibling) { wc.insertBefore(pdx, wp.nextSibling); } else { wc.appendChild(pdx); } } var wav = figEl(m.a, /reveal|dreveal|wreveal|freveal/.test(ps.ph) ? 'wow' : 'idle', 162, m.c); wav.classList.add('pava'); wc.insertBefore(wav, wc.firstChild); reactBar(ph); if (ps.pl && ps.pl.some(function (o) { return o.s > 0; })) { var myS = m.s || 0, rk = 1 + ps.pl.filter(function (o) { return o.s > myS; }).length, rc = h('div', 'prank', (rk === 1 ? '👑 Du leder' : rk + '. plass') + ' · ' + myS + ' poeng'); wc.appendChild(rc); }
+var wc = centerMsg(ph, null, 'Se på TV-en', S.wtx[wkey]); if (ps.ph === 'podium') { wc.classList.add('dgPod'); var pdb = h('div', 'dgPodB'); wc.insertBefore(pdb, wc.firstChild); var pdx = h('div', 'dgPodX', '🥁 🏆 🥁'); var wp = wc.querySelector('p'); if (wp && wp.nextSibling) { wc.insertBefore(pdx, wp.nextSibling); } else { wc.appendChild(pdx); } } var wav = figEl(m.a, /reveal|dreveal|wreveal|freveal/.test(ps.ph) ? 'wow' : 'idle', 162, m.c); wav.classList.add('pava'); wc.insertBefore(wav, wc.firstChild); if (window.__waitX) { window.__figEl = figEl; try { window.__waitX(wc, ps, S.key); } catch (e) {} } reactBar(ph); if (ps.pl && ps.pl.some(function (o) { return o.s > 0; })) { var myS = m.s || 0, rk = 1 + ps.pl.filter(function (o) { return o.s > myS; }).length, rc = h('div', 'prank', (rk === 1 ? '👑 Du leder' : rk + '. plass') + ' · ' + myS + ' poeng'); wc.appendChild(rc); }
 }
 function renderJoin() {
 var ph = shell('Bli med i Elgfest');
@@ -8669,7 +8669,7 @@ if (H.sp && (H.phase === 'sphint' || H.phase === 'spvote' || H.phase === 'spgues
 if (H.wr && (H.phase === 'wvote' || H.phase === 'wguess')) { ps.wq = { id: H.wr.id, q: H.wr.q, st: H.wr.st }; }
 if (H.ak && H.ak.cur && H.phase === 'abid') { var L = H.ak.cur; ps.ab = { id: L.id, t: L.it.t, a: L.it.k, hi: L.hi, by: L.by, c: H.ak.cash }; }
 if (H.qz && H.phase === 'qsab') { ps.qs = { id: H.qz.id, by: H.qz.by, o: SABOT.filter(function (x) { return H.qz.so.indexOf(x.id) >= 0; }) }; }
-if (H.qz && H.phase === 'qrev' && H.qz.ans) { ps.qr = { id: H.qz.id, o: H.qz.o, ci: H.qz.ci, a: {} }; Object.keys(H.qz.ans).forEach(function (k) { var qa = H.qz.ans[k]; if (qa && qa.o != null) { ps.qr.a[k] = qa.o; } }); }
+if (H.sf && H.phase === 'sstep' && H.sf.chains && H.sf.chains[0] && H.sf.order) { var sfr = H.sf.chains[0].it.length - 1, sfN = H.sf.order.length; ps.sx = { r: sfr, n: H.sf.steps, nx: {} }; H.sf.chains.forEach(function (ch) { ps.sx.nx[H.sf.order[(ch.c + sfr) % sfN]] = H.sf.order[(ch.c + sfr + 1) % sfN]; }); } if (H.qz && H.phase === 'qrev' && H.qz.ans) { ps.qr = { id: H.qz.id, o: H.qz.o, ci: H.qz.ci, a: {} }; Object.keys(H.qz.ans).forEach(function (k) { var qa = H.qz.ans[k]; if (qa && qa.o != null) { ps.qr.a[k] = qa.o; } }); }
 if (H.qz && H.phase === 'qask') { ps.qq = { id: H.qz.id, q: H.qz.q, o: H.qz.o, sab: H.qz.sab ? { k: H.qz.sab.k, e: H.qz.sab.e } : null }; }
 var SF = H.game === 'staf' ? H.sf : null;
 if (SF && SF.act && H.phase === 'swrite') { ps.sw = {}; SF.act.forEach(function (it) { ps.sw[it.k] = { id: it.id }; }); }
@@ -25568,6 +25568,22 @@ html .kqpc-j{background-image:radial-gradient(ellipse 80% 60% at 50% 45%,#3a2a10
 .dgWisp{position:absolute;bottom:18%;width:6px;height:6px;border-radius:50%;background:#d8f0ff;box-shadow:0 0 10px 3px rgba(150,215,255,.7);opacity:0;animation:dgWispA 4s ease-in infinite;pointer-events:none;z-index:3}
 @keyframes dgWispA{0%{opacity:0;transform:translateY(0) scale(.6)}25%{opacity:.9}100%{opacity:0;transform:translateY(-120px) scale(1.1)}}
 .dgGhostT{margin:10px auto 0;max-width:270px;font:700 13px/1.35 system-ui;color:#a9d6ff;letter-spacing:.01em;opacity:.9}
+/* løft 89: stafettløype på mobilen */
+.dgSf{margin:14px auto 6px;width:min(300px,92%)}
+.dgSfT{display:flex;align-items:center;justify-content:center;gap:0;position:relative}
+.dgSfS{position:relative;flex:1;display:flex;justify-content:center;animation:dgHvIn .4s cubic-bezier(.2,.9,.3,1.3) both}
+.dgSfS i{position:absolute;left:-50%;right:50%;top:50%;height:4px;margin-top:-2px;background:rgba(255,255,255,.14);border-radius:2px}
+.dgSfS:first-child i{display:none}
+.dgSfS.done i,.dgSfS.now i{background:linear-gradient(90deg,#ffd68c,#ff9f43)}
+.dgSfS span{position:relative;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:16px;background:#2a2150;box-shadow:inset 0 0 0 2px rgba(255,255,255,.18);filter:grayscale(.8);opacity:.6}
+.dgSfS.done span{background:#4a3b1e;box-shadow:inset 0 0 0 2px #ffd68c;filter:none;opacity:1}
+.dgSfS.now span{background:radial-gradient(circle at 40% 35%,#ffe2a8,#ff9f43);box-shadow:0 0 0 3px rgba(255,214,140,.35),0 0 16px rgba(255,170,60,.7);filter:none;opacity:1;animation:dgSfP 1.2s ease-in-out infinite}
+@keyframes dgSfP{50%{transform:scale(1.12)}}
+.dgSfL{margin-top:8px;font:800 11px/1 system-ui;letter-spacing:.08em;text-transform:uppercase;color:#ffd68c}
+.dgSfN{display:flex;align-items:center;justify-content:center;gap:8px;margin:12px auto 0;padding:6px 14px 6px 12px;border-radius:999px;width:max-content;max-width:100%;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1.5px var(--c,#ffd68c);animation:dgHvIn .5s .5s cubic-bezier(.2,.9,.3,1.3) both}
+.dgSfN b{font:700 12px/1.2 system-ui;color:#cfc8ea}
+.dgSfN span{font:900 14px/1 system-ui;color:#fff}
+.dgSfN.fin{font:800 13px/1.3 system-ui;color:#fff;padding:8px 14px}
 
 </style>
 <script id="studioJs">/* STUDIO: legger studio-lagene inn i #stage .bg og slår dem på utenfor lobbyen */
@@ -28804,6 +28820,28 @@ window.__dgGhost = function (c) {
   for (var i = 0; i < 7; i++) { var w = document.createElement('i'); w.className = 'dgWisp'; w.style.left = (14 + i * 12) + '%'; w.style.animationDelay = (i * 0.55) + 's'; w.style.animationDuration = (3.4 + (i % 3) * 0.7) + 's'; st.appendChild(w); }
   var p = c.querySelector('p'); if (p && !c.querySelector('.dgGhostT')) { var t = document.createElement('div'); t.className = 'dgGhostT'; t.textContent = 'Du ser alt nå. Men spøkelser sier ingenting.'; p.parentNode.insertBefore(t, p.nextSibling); }
 };
+/* løft 89: Tegnestafett på mobilen – stafettløypa mellom stegene: hvor langt dere er kommet, og hvem som får arket ditt */
+(function () {
+  var prev = window.__waitX;
+  window.__waitX = function (wc, ps, key) {
+    if (prev) { try { prev(wc, ps, key); } catch (e) {} }
+    var x = ps && ps.sx; if (!x || ps.ph !== 'sstep' || !x.n) { return; }
+    var w = document.createElement('div'); w.className = 'dgSf';
+    var tr = document.createElement('div'); tr.className = 'dgSfT';
+    for (var i = 0; i < x.n; i++) { var d = document.createElement('div'); d.className = 'dgSfS' + (i < x.r ? ' done' : i === x.r ? ' now' : ''); var ty = i === 0 ? '✏️' : i % 2 ? '🎨' : '🤔'; d.innerHTML = '<i></i><span></span>'; d.querySelector('span').textContent = ty; d.style.animationDelay = (0.2 + i * 0.07) + 's'; tr.appendChild(d); }
+    w.appendChild(tr);
+    var lb = document.createElement('div'); lb.className = 'dgSfL'; lb.textContent = 'Steg ' + (x.r + 1) + ' av ' + x.n + ' ferdig'; w.appendChild(lb);
+    var nk = x.nx && x.nx[key], np = nk && (ps.pl || []).filter(function (p) { return p.k === nk; })[0];
+    if (np && x.r < x.n - 1) {
+      var nx = document.createElement('div'); nx.className = 'dgSfN'; nx.style.setProperty('--c', np.c || '#7FD1FF');
+      var ar = document.createElement('b'); ar.textContent = 'Arket ditt går til'; nx.appendChild(ar);
+      if (window.__figEl) { var f = window.__figEl(np.a, 'happy', 54, np.c); nx.appendChild(f); }
+      var nn = document.createElement('span'); nn.textContent = np.k === key ? 'deg selv' : np.n; nx.appendChild(nn);
+      w.appendChild(nx);
+    } else if (x.r >= x.n - 1) { var fin = document.createElement('div'); fin.className = 'dgSfN fin'; fin.textContent = '🏁 Målgang! Se hvor galt det gikk på TV-en.'; w.appendChild(fin); }
+    var p = wc.querySelector('p'); if (p && p.nextSibling) { wc.insertBefore(w, p.nextSibling); } else { wc.appendChild(w); }
+  };
+})();
 
 </script>
 <style id="miksCss">
