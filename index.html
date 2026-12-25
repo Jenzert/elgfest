@@ -25734,6 +25734,11 @@ html .kqpc-j{background-image:radial-gradient(ellipse 80% 60% at 50% 45%,#3a2a10
 /* 113: Auksjon TV – lange navn i budraden ble kuttet («Bartholo…»); nå brytes de over to linjer */
 #s-auk .awho .aw > span:not(.figw){white-space:normal;overflow-wrap:break-word;text-overflow:clip;line-height:1.05;text-align:center;max-width:100%}
 #s-auk .awho:has(> .aw:nth-child(7)) .aw > span:not(.figw){font-size:12px;letter-spacing:-.02em;padding-left:4px;padding-right:4px}
+/* 114: lange navn under figurene på TV (Sabotasjequiz, og #wStage-spillene: Tidslinja, Gjettometer, Hvem?, Reflekser, Chug …) ble kuttet («Marie-…»); nå brytes de, og skriften krymper litt med 7–8 spillere */
+#s-quiz .qwho .qw > span:not(.figw),#wStage .fig .fn{white-space:normal;overflow-wrap:break-word;text-overflow:clip;line-height:1.05;text-align:center}
+#s-quiz .qwho:has(.qw ~ .qw ~ .qw ~ .qw ~ .qw ~ .qw ~ .qw) .qw > span:not(.figw){font-size:12px;letter-spacing:-.02em;padding-left:4px;padding-right:4px}
+#wStage:has(> .fig:nth-child(7)) .fig .fn{font-size:15px;letter-spacing:-.02em}
+#s-quiz .qwho:has(.qw ~ .qw ~ .qw ~ .qw ~ .qw ~ .qw ~ .qw) .qw > span:not(.figw){max-width:none;margin-left:-9px;margin-right:-9px}
 
 </style>
 <script id="studioJs">/* STUDIO: legger studio-lagene inn i #stage .bg og slår dem på utenfor lobbyen */
