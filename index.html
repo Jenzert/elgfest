@@ -25714,6 +25714,10 @@ html .kqpc-j{background-image:radial-gradient(ellipse 80% 60% at 50% 45%,#3a2a10
 .dgRfB i{white-space:nowrap;min-width:52px}
 /* 110: Svarduell TV (arena) – med 6+ spillere havnet sistemann på en egen rad nede foran ringen med navnet kuttet; nå står alle på én rad */
 #stage[data-kulisse] #s-write .tiles:has(> .tile:nth-child(6)){left:290px;right:40px}
+/* 111: Bløffbingo TV med 7–8 spillere – sistemann havnet på egen rad under bordet, og lange navn ble kuttet («Marie-…»); nå én rad, og navnet brytes over to linjer */
+#s-bingo .bwho:has(.wh:nth-child(7)){gap:10px 8px;left:180px;right:170px}
+#s-bingo .bwho:has(.wh:nth-child(7)) .wh{zoom:.92;width:106px}
+#s-bingo .bwho .wh > span:not(.figw){white-space:normal;overflow-wrap:break-word;text-overflow:clip;line-height:1.05;text-align:center;max-width:100%}
 
 </style>
 <script id="studioJs">/* STUDIO: legger studio-lagene inn i #stage .bg og slår dem på utenfor lobbyen */
