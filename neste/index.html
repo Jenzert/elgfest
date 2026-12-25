@@ -28854,7 +28854,7 @@ window.__endBoard = function (ce, ps, key) {
   var w = document.createElement('div'); w.className = 'dgEnd';
   var hd = document.createElement('div'); hd.className = 'dgEndH'; hd.textContent = 'Kveldens resultat'; w.appendChild(hd);
   rows.forEach(function (p, i) {
-    var rk = pl.indexOf(p) + 1, r = document.createElement('div'); r.className = 'dgEndR r' + Math.min(rk, 4) + (p.k === key ? ' dgMe' : ''); r.style.setProperty('--c', p.c || '#7FD1FF'); r.style.animationDelay = (0.5 + i * 0.08) + 's';
+    var rk = 1 + pl.filter(function (q) { return q.s > p.s; }).length, r = document.createElement('div'); r.className = 'dgEndR r' + Math.min(rk, 4) + (p.k === key ? ' dgMe' : ''); r.style.setProperty('--c', p.c || '#7FD1FF'); r.style.animationDelay = (0.5 + i * 0.08) + 's';
     var m = document.createElement('i'); m.textContent = rk <= 3 ? ['🥇', '🥈', '🥉'][rk - 1] : rk + '.';
     var n = document.createElement('b'); n.textContent = p.k === key ? p.n + ' (deg)' : p.n;
     var s = document.createElement('span'); s.textContent = p.s + ' p';
