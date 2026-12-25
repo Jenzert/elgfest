@@ -16824,6 +16824,7 @@ function sync(K, f, H, t, hero) {
 kw3HeroFrame = function (t, dt) {
   oHF(t, dt);
   var K = KW3; if (!K) { return; }
+  if (!K.__coneFix && K.sc) { K.__coneFix = 1; K.sc.traverse(function (o) { var m = o.material, g = o.geometry; if (o.isMesh && m && g && g.type === 'CylinderGeometry' && m.blending === THREE.AdditiveBlending && m.side === THREE.DoubleSide && !window.__kw3ConeOld) { m.side = THREE.BackSide; m.color.multiplyScalar(1.6); m.needsUpdate = true; } }); }
   var want = [];
   var hi = K.heroI != null && K.heroI >= 0 && K.figs[K.heroI] ? K.heroI : -1;
   if (K.figs.length && (K.figs.length <= 2 ? /^(ko|sab|lead|win|gavel|spy|lin|trl|cat|meas|pho|scale)$/.test(K.mode) : K.figs.length <= (window.__kw3Max || 6) && /^(spy|lin|trl|f1|chain|pho|scale|win)$/.test(K.mode))) { K.figs.forEach(function (f, n) { want.push([f, n === hi]); }); }
