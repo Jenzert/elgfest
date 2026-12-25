@@ -25710,6 +25710,8 @@ html .kqpc-j{background-image:radial-gradient(ellipse 80% 60% at 50% 45%,#3a2a10
 #sideFrame .ph > .sgpaper{max-width:min(340px,calc(100cqh - 380px));min-width:160px;margin:0 auto}
 :is(#phone,#sideFrame) .ph:has(> .sgpaper) > .pq{font-size:17px;line-height:1.15;padding:9px 40px 9px 14px;margin-bottom:0}
 :is(#phone,#sideFrame) .ph:has(> .sgpaper) > textarea{min-height:64px;height:64px}
+/* 109: Reflekser mobil – tidene på de tregeste stolpene ble kuttet («.25») på små telefoner */
+.dgRfB i{white-space:nowrap;min-width:52px}
 
 </style>
 <script id="studioJs">/* STUDIO: legger studio-lagene inn i #stage .bg og slår dem på utenfor lobbyen */
@@ -28880,7 +28882,7 @@ window.__duelMine = function (cd, du, key) {
     var rows = rf.ok.slice(0, 4), meIn = rf.ok.some(function (x) { return x[0] === key; }); if (meIn && !rows.some(function (x) { return x[0] === key; })) { rows[3] = rf.ok.filter(function (x) { return x[0] === key; })[0]; }
     var slow = Math.max.apply(null, rows.map(function (x) { return x[1]; })), w = document.createElement('div'); w.className = 'dgRf';
     rows.forEach(function (x, i) {
-      var p = pl[x[0]] || {}, r = document.createElement('div'); r.className = 'dgRfR' + (x[0] === key ? ' dgMe' : '') + (i === 0 ? ' dgTop' : ''); r.style.setProperty('--c', p.c || '#4FE0A0'); r.style.setProperty('--w', Math.max(18, 100 - (x[1] / Math.max(slow, 1)) * 70) + '%'); r.style.animationDelay = (0.2 + i * 0.1) + 's';
+      var p = pl[x[0]] || {}, r = document.createElement('div'); r.className = 'dgRfR' + (x[0] === key ? ' dgMe' : '') + (i === 0 ? ' dgTop' : ''); r.style.setProperty('--c', p.c || '#4FE0A0'); r.style.setProperty('--w', Math.max(42, 100 - (x[1] / Math.max(slow, 1)) * 58) + '%'); r.style.animationDelay = (0.2 + i * 0.1) + 's';
       var n = document.createElement('b'); n.textContent = (i === 0 ? '⚡ ' : (rf.ok.indexOf(x) + 1) + '. ') + (x[0] === key ? 'Du' : (p.n || '?'));
       var bar = document.createElement('div'); bar.className = 'dgRfB'; var v = document.createElement('i'); v.textContent = (x[1] / 1000).toFixed(2) + ' s'; bar.appendChild(v);
       r.appendChild(n); r.appendChild(bar); w.appendChild(r);
