@@ -25663,6 +25663,17 @@ html .kqpc-j{background-image:radial-gradient(ellipse 80% 60% at 50% 45%,#3a2a10
 .dgPick:not(.ball){border-radius:16px;padding-left:16px}.dgPick:not(.ball)::before{display:none}
 .dgPick small{font:800 10px/1 system-ui;letter-spacing:.08em;text-transform:uppercase;color:#8a6a3a}
 .dgPick b{font:900 18px/1.2 system-ui;color:#1a1430}
+/* 101: Elgtegning TV – svarene som papirlapper ved siden av tegningen */
+#s-draw .dopt{background:linear-gradient(180deg,#fffaf0,#f3e7cf);border:0;border-radius:6px 10px 8px 12px;color:#1f1838;box-shadow:0 6px 14px rgba(0,0,0,.35),inset 0 -3px 0 rgba(120,90,40,.12);padding:11px 16px}
+#s-draw .dopt:nth-child(odd){rotate:-.8deg}#s-draw .dopt:nth-child(even){rotate:.7deg}
+#s-draw .dopt::before{content:"";position:absolute;left:-7px;top:50%;width:14px;height:26px;margin-top:-13px;background:rgba(255,214,120,.75);border-radius:2px;rotate:-6deg;box-shadow:0 1px 2px rgba(0,0,0,.15)}
+#s-draw .dopt .tx{color:#1f1838;font-size:21px}
+#s-draw .dopt .au{color:#6b5a3e}
+#s-draw .dopt.focus{background:linear-gradient(180deg,#fff,#fff3d6);outline:4px solid var(--amber);outline-offset:2px;box-shadow:0 16px 36px rgba(0,0,0,.5)}
+#s-draw .dopt.truth{background:linear-gradient(180deg,#f2fffb,#d4f3ea)!important;outline:4px solid var(--teal);outline-offset:2px}
+#s-draw .dopt.dim{opacity:.6}
+#s-draw.on-f .dopt{opacity:1;filter:brightness(.7) sepia(.25)}
+#s-draw.on-f .dopt.focus,#s-draw.on-f .dopt.truth{opacity:1;filter:none}
 
 </style>
 <script id="studioJs">/* STUDIO: legger studio-lagene inn i #stage .bg og slår dem på utenfor lobbyen */
