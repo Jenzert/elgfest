@@ -8266,7 +8266,7 @@ if (S.voted[dq.id] != null) { centerMsg(ph, '🔍', 'Valgt!', 'Se på TV-en.'); 
 var allMine = dq.o.every(function (x) { return S.sent[dq.id] && normT(x) === normT(S.sent[dq.id]); }); if (allMine) { centerMsg(ph, '🤷', 'Ingenting å velge', 'Se på TV-en.'); timeline(ph); return; }
 ph.appendChild(h('div', 'step', dq.q ? 'Hvilken er sann?' : 'Hvilken tittel er ekte?')); if (dq.q) { ph.appendChild(h('div', 'pq small', dq.q.replace('___', '_____'))); }
 var mine3 = normT(S.sent[dq.id] || '');
-dq.o.forEach(function (x, n) { if (mine3 && normT(x) === mine3) { return; } var b = h('button', 'opt' + (dq.q ? ' ballopt' : ''), x); b.type = 'button'; b.addEventListener('click', function () { S.voted[dq.id] = n; b.classList.add('pick'); send({ gu: { id: dq.id, o: n } }); setTimeout(function () { render(true); }, 300); }); ph.appendChild(b); });
+dq.o.forEach(function (x, n) { if (mine3 && normT(x) === mine3) { return; } var b = h('button', 'opt' + (dq.q ? ' ballopt' : ''), x); b.type = 'button'; if (dq.q) { b.style.setProperty('--bc', ['#FF8FA3', '#7FD1FF', '#FFD166', '#B6F07A', '#C9A7FF', '#FFB547', '#3DD9C1', '#F6F1E7', '#FF7A3D'][n % 9]); } b.addEventListener('click', function () { S.voted[dq.id] = n; b.classList.add('pick'); send({ gu: { id: dq.id, o: n } }); setTimeout(function () { render(true); }, 300); }); ph.appendChild(b); });
 timeline(ph); return;
 }
 ph = shell(); var rk = rank();
@@ -25632,6 +25632,10 @@ html .kqpc-j{background-image:radial-gradient(ellipse 80% 60% at 50% 45%,#3a2a10
 #s-who .dmpile:has(.dmtok:nth-of-type(4)) .dmtok{width:46px!important;height:46px!important}
 #s-who .dmpile:has(.dmtok:nth-of-type(4)) .dmtok::after{font-size:11px;max-width:60px}
 #s-who .dmpile:has(.dmtok:nth-of-type(4)){gap:16px 6px;padding-right:96px}
+/* løft 94: Bløffbingo på mobilen – svarknappene blir bingokuler i samme farge som kula på TV-en */
+.opt.ballopt{position:relative;text-align:left!important;padding-left:62px!important;border:0!important;background:linear-gradient(180deg,#fffaf0,#f1e6d2)!important;box-shadow:inset 0 0 0 2.5px var(--bc,#ffd68c),0 4px 0 color-mix(in srgb,var(--bc,#ffd68c) 55%,#6b4a2a),0 8px 14px rgba(0,0,0,.35)!important}
+.opt.ballopt::before{content:'';position:absolute;left:10px;top:50%;width:38px;height:38px;margin-top:-19px;border-radius:50%;background:radial-gradient(circle at 50% 50%,#fffdf6 0 34%,transparent 36%),radial-gradient(circle at 35% 28%,rgba(255,255,255,.85),transparent 42%),var(--bc,#ffd68c);box-shadow:inset 0 -4px 6px rgba(0,0,0,.25),0 2px 4px rgba(0,0,0,.3)}
+.opt.ballopt.pick{box-shadow:inset 0 0 0 4px var(--bc,#ffd68c),0 0 0 4px rgba(255,255,255,.5),0 0 22px var(--bc,#ffd68c)!important}
 
 </style>
 <script id="studioJs">/* STUDIO: legger studio-lagene inn i #stage .bg og slår dem på utenfor lobbyen */
