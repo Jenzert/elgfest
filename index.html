@@ -25748,6 +25748,12 @@ html .kqpc-j{background-image:radial-gradient(ellipse 80% 60% at 50% 45%,#3a2a10
 .dmdots .dmn{max-width:110px}
 .dmdots:has(> span ~ span ~ span ~ span ~ span ~ span ~ span) .dmn{font-size:12.5px;letter-spacing:-.02em}
 /* 118: Skogsrådet (#rRow.wstage) – samme navnebryting som de andre scenene */
+/* 119: Svarduell/Slagord stemmelapper (.tag.vf) og Elgtegning løgnpanel (.dwho .wh) – lange navn ble kuttet */
+#s-duel .tags .tag.vf > span:not(.figw),.shirt .stags .tag.vf > span:not(.figw),.dwho .wh > span:not(.figw){white-space:normal;overflow:visible;overflow-wrap:break-word;text-overflow:clip;line-height:1.05;text-align:center;max-width:84px}
+#s-duel .tags .tag.vf > span:not(.figw),.shirt .stags .tag.vf > span:not(.figw){font-size:12px;letter-spacing:-.02em}
+.dwho .wh > span:not(.figw){font-size:12px;letter-spacing:-.02em;max-width:80px}
+#s-duel .tags .tag.vf > span:not(.figw),.shirt .stags .tag.vf > span:not(.figw),.dwho .wh > span:not(.figw){font-size:11.5px;max-width:96px;margin-left:-10px;margin-right:-10px;overflow-wrap:normal;word-break:normal}
+.shirt .stags .tag.vf > span:not(.figw){max-width:84px;margin-left:-6px;margin-right:-6px;font-size:11px}
 
 </style>
 <script id="studioJs">/* STUDIO: legger studio-lagene inn i #stage .bg og slår dem på utenfor lobbyen */
