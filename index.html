@@ -25643,6 +25643,8 @@ html .kqpc-j{background-image:radial-gradient(ellipse 80% 60% at 50% 45%,#3a2a10
 .opt.ballopt.pick{box-shadow:inset 0 0 0 4px var(--bc,#ffd68c),0 0 0 4px rgba(255,255,255,.5),0 0 22px var(--bc,#ffd68c)!important}
 /* løft 95: Slagord på TV – kronen på vinnerskjorta lå oppå tittelen «Kveldens t-skjorte»; skjorta flyttes litt ned */
 #s-shirt .shirt.champ{margin-top:56px}
+/* løft 96: tips-forklaringen vises bare når tipset ditt står i lista (tipset tas nå alltid med, også med null stemmer) */
+.dgHv:not(.hasTip)::after{display:none}
 
 </style>
 <script id="studioJs">/* STUDIO: legger studio-lagene inn i #stage .bg og slår dem på utenfor lobbyen */
@@ -28743,9 +28745,10 @@ window.__duelMine = function (cd, du, key) {
     var pl = {}; (ps.pl || []).forEach(function (p) { pl[p.k] = p; });
     var ks0 = 0; var ks = Object.keys(hv.cnt).filter(function (k) { return hv.cnt[k] > 0 && pl[k]; }).sort(function (a, b) { return hv.cnt[b] - hv.cnt[a]; }).slice(0, 4);
     (hv.top || []).forEach(function (k) { if (pl[k] && ks.indexOf(k) < 0) { ks.push(k); } }); ks = ks.slice(0, 5);
+    var tip = hv.g && hv.g[key]; if (tip && pl[tip] && ks.indexOf(tip) < 0) { if (ks.length >= 5) { ks[4] = tip; } else { ks.push(tip); } }
     if (!ks.length) { return; }
-    var mx = Math.max(1, hv.cnt[ks[0]] || 0), tip = hv.g && hv.g[key];
-    var w = document.createElement('div'); w.className = 'dgHv' + (hv.lab === 'skrev' ? ' dgSkrev' : hv.lab === 'spion' ? ' dgSpion' : '');
+    var mx = Math.max(1, hv.cnt[ks[0]] || 0);
+    var w = document.createElement('div'); w.className = 'dgHv' + (hv.lab === 'skrev' ? ' dgSkrev' : hv.lab === 'spion' ? ' dgSpion' : '') + (tip && pl[tip] ? ' hasTip' : '');
     ks.forEach(function (k, i) {
       var p = pl[k], r = document.createElement('div'); r.className = 'dgHvR' + ((hv.top || []).indexOf(k) >= 0 ? ' dgTop' : '') + (k === key ? ' dgMe' : '') + (k === tip ? ' dgTip' : ''); r.style.setProperty('--c', p.c || '#7FD1FF'); r.style.setProperty('--w', Math.max(12, (hv.cnt[k] || 0) / mx * 100) + '%'); r.style.animationDelay = (0.2 + i * 0.1) + 's';
       var n = document.createElement('b'); n.textContent = (k === key ? 'Du' : p.n); var bar = document.createElement('div'); bar.className = 'dgHvB'; var v = document.createElement('i'); v.textContent = String(hv.cnt[k] || 0); bar.appendChild(v);
