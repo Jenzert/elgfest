@@ -25677,6 +25677,9 @@ html .kqpc-j{background-image:radial-gradient(ellipse 80% 60% at 50% 45%,#3a2a10
 /* 102: Sabotasjequiz TV – feil svar dempes uten å bli gjennomsiktige, så man ser hvem som bommet */
 #s-quiz .qt.no{opacity:1;filter:none;background:linear-gradient(180deg,rgba(40,32,60,.92),rgba(18,13,32,.94))!important;border-color:rgba(255,255,255,.12)!important}
 #s-quiz .qt.no>i,#s-quiz .qt.no>.qx{filter:grayscale(.85) brightness(.55)}
+/* 103: Bløffbingo TV – ved avsløringen dempes bare kula, så man ser hvem som ble lurt og hvem som skrev løgnen */
+#s-bingo.on-f .ball:not(.focus):not(.truth){opacity:1;filter:none}
+#s-bingo.on-f .ball:not(.focus):not(.truth)>.bi{filter:grayscale(.6) brightness(.5);opacity:.85}
 
 </style>
 <script id="studioJs">/* STUDIO: legger studio-lagene inn i #stage .bg og slår dem på utenfor lobbyen */
