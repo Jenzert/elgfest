@@ -25646,10 +25646,15 @@ html .kqpc-j{background-image:radial-gradient(ellipse 80% 60% at 50% 45%,#3a2a10
 .dgHv:not(.hasTip)::after{display:none}
 /* løft 97: små telefoner (iPhone SE o.l.) – når en ekstra boks (stafettløype, ditt svar, figurkort, resultatliste, stemmeliste) vises, krymper figuren øverst så reaksjonsknappene fortsatt synes */
 @media (max-height:640px){
- .center:has(.dgSf,.dgEw,.dgPek,.dgEnd,.dgHv,.dgDl,.dgBl,.dgAu,.dgTug,.dgDm,.dgQr,.dgRf,.dgTl,.dgEr) > .pava,
- .center:has(.dgSf,.dgEw,.dgPek,.dgEnd,.dgHv,.dgDl,.dgBl,.dgAu,.dgTug,.dgDm,.dgQr,.dgRf,.dgTl,.dgEr) > .pstage{zoom:.7}
+ .center:has(.dgGm,.dgSf,.dgEw,.dgPek,.dgEnd,.dgHv,.dgDl,.dgBl,.dgAu,.dgTug,.dgDm,.dgQr,.dgRf,.dgTl,.dgEr) > .pava,
+ .center:has(.dgGm,.dgSf,.dgEw,.dgPek,.dgEnd,.dgHv,.dgDl,.dgBl,.dgAu,.dgTug,.dgDm,.dgQr,.dgRf,.dgTl,.dgEr) > .pstage{zoom:.7}
  .dgSf{margin-top:8px}.dgSfN{margin-top:8px}.dgEw{margin-top:6px}.dgEwA b{font-size:28px}
 }
+/* løft 99: «Neste spill»-kort på mobilen under tittelen */
+.dgGm{display:flex;flex-direction:column;align-items:center;gap:4px;width:min(290px,90%);margin:14px auto 4px;padding:12px 14px 14px;border-radius:16px;background:linear-gradient(180deg,rgba(255,214,140,.16),rgba(255,214,140,.05));box-shadow:inset 0 0 0 1.5px rgba(255,214,140,.45),0 8px 18px rgba(0,0,0,.35);animation:dgHvIn .5s .2s cubic-bezier(.2,.9,.3,1.3) both}
+.dgGm small{font:800 10px/1 system-ui;letter-spacing:.12em;text-transform:uppercase;color:#ffd68c}
+.dgGm b{font:900 22px/1.15 system-ui;color:#fff}
+.dgGm span{font:600 13px/1.35 system-ui;color:#cfc8ea}
 
 </style>
 <script id="studioJs">/* STUDIO: legger studio-lagene inn i #stage .bg og slår dem på utenfor lobbyen */
@@ -28931,6 +28936,20 @@ window.__dgGhost = function (c) {
     var d = document.createElement('div'); d.className = 'dgEwD'; d.textContent = '🥁 Fasiten kommer …'; w.appendChild(d);
     var p = wc.querySelector('p'); if (p) { p.style.display = 'none'; }
     if (p && p.nextSibling) { wc.insertBefore(w, p.nextSibling); } else { wc.appendChild(w); }
+  };
+})();
+/* løft 99: mobilen viser hvilket spill som starter (navn og kort forklaring) mens TV-en viser tittelen */
+(function () {
+  var G = {"svar": ["Svarduell", "Det morsomste svaret vinner", "💬"], "tegn": ["Elgtegning", "Tegn det rare. Bløff resten.", "🎨"], "bloff": ["Bløffbingo", "Finn sannheten blant løgnene", "🎱"], "hvem": ["Hvem i rommet", "Stem på hvem som passer best", "👉"], "slag": ["Slagordfabrikken", "Tegn, skriv, og la elgen blande", "👕"], "quiz": ["Sabotasjequiz", "Svar raskt. Sabotér de andre.", "❓"], "auk": ["Auksjon i skogen", "Tegn en skatt. By på de andres.", "🔨"], "staf": ["Tegnestafett", "Skriv, tegn, gjett. Se hva som skjer.", "✏️"], "spion": ["Elgposter", "Alle vet ordet. Nesten alle.", "🕵️"], "raad": ["Skogsrådet", "Hemmelige roller. Finn ulvene før de tar skogen.", "🌲"], "tid": ["Tidslinja", "Plasser historien i riktig rekkefølge", "⏳"], "est": ["Gjettometeret", "Gjett tallet. Nærmest vinner.", "📏"], "skrev": ["Hvem skrev?", "Skriv om deg selv. Gjett hvem som skrev hva.", "✍️"], "refleks": ["Elgreflekser", "Se på TV-en. Trykk riktig, og først.", "⚡"], "dilem": ["Elgdilemma", "Velg side. Gjett hva flertallet valgte.", "⚖️"], "chug": ["Chug", "Drikkelek. Noen må chugge hver runde.", "🍺"]};
+  var prev = window.__waitX;
+  window.__waitX = function (wc, ps, key, S) {
+    if (prev) { try { prev(wc, ps, key, S); } catch (e) {} }
+    if (!ps || (ps.ph !== 'title' && ps.ph !== 'intro') || !G[ps.g] || wc.querySelector('.dgGm')) { return; }
+    var g = G[ps.g], w = document.createElement('div'); w.className = 'dgGm';
+    var k = document.createElement('small'); k.textContent = 'Neste spill'; w.appendChild(k);
+    var t = document.createElement('b'); t.textContent = g[2] + ' ' + g[0]; w.appendChild(t);
+    var d = document.createElement('span'); d.textContent = g[1]; w.appendChild(d);
+    var p = wc.querySelector('p'); if (p && p.nextSibling) { wc.insertBefore(w, p.nextSibling); } else { wc.appendChild(w); }
   };
 })();
 
