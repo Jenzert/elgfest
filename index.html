@@ -25645,6 +25645,12 @@ html .kqpc-j{background-image:radial-gradient(ellipse 80% 60% at 50% 45%,#3a2a10
 #s-shirt .shirt.champ{margin-top:56px}
 /* løft 96: tips-forklaringen vises bare når tipset ditt står i lista (tipset tas nå alltid med, også med null stemmer) */
 .dgHv:not(.hasTip)::after{display:none}
+/* løft 97: små telefoner (iPhone SE o.l.) – når en ekstra boks (stafettløype, ditt svar, figurkort, resultatliste, stemmeliste) vises, krymper figuren øverst så reaksjonsknappene fortsatt synes */
+@media (max-height:640px){
+ .center:has(.dgSf,.dgEw,.dgPek,.dgEnd,.dgHv,.dgDl,.dgBl,.dgAu,.dgTug,.dgDm,.dgQr,.dgRf,.dgTl,.dgEr) > .pava,
+ .center:has(.dgSf,.dgEw,.dgPek,.dgEnd,.dgHv,.dgDl,.dgBl,.dgAu,.dgTug,.dgDm,.dgQr,.dgRf,.dgTl,.dgEr) > .pstage{zoom:.7}
+ .dgSf{margin-top:8px}.dgSfN{margin-top:8px}.dgEw{margin-top:6px}.dgEwA b{font-size:28px}
+}
 
 </style>
 <script id="studioJs">/* STUDIO: legger studio-lagene inn i #stage .bg og slår dem på utenfor lobbyen */
