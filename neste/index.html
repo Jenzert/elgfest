@@ -25782,6 +25782,11 @@ html .kqpc-j{background-image:radial-gradient(ellipse 80% 60% at 50% 45%,#3a2a10
 #stage:has(.srclock.on) #rSecs{display:none}
 /* 130: lobbyen – «3 spillere klare. Trykk start …»/«Dere må være minst 3» var bitteliten grå tekst; nå 15 px og lys */
 #s-lobby #startHint{font-size:15px;font-weight:600;color:#E9E4F7;opacity:.92;letter-spacing:.005em}
+/* 131: mobil Tidslinja-resultatet (.dgTl) – hendelsene var 12 px; nå 14 px og årstallet 16 px */
+.dgTl{max-height:240px}
+.dgTlR span{font-size:14px;font-weight:600;-webkit-line-clamp:3}
+.dgTlR b{font-size:16px;min-width:44px}
+@media (max-height:620px){.dgTl{max-height:180px}.dgTlR span{font-size:13px}}
 
 </style>
 <script id="studioJs">/* STUDIO: legger studio-lagene inn i #stage .bg og slår dem på utenfor lobbyen */
