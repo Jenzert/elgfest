@@ -25818,6 +25818,8 @@ body .acard.lose .txt{color:#1d1726}
 /* 139: Gjettometer TV – med 2–4 spillere sto figurene midt over målestaven, men kasinobordet i kulissen ligger lenger til venstre, så den siste sto utenfor bordet ved spilleautomatene. Nå står de på bordet til avsløringen flytter dem ut på staven */
 #s-who.est .wstage:not(:has(> .efig ~ .efig ~ .efig ~ .efig ~ .efig)) > .efig{transition:translate .7s cubic-bezier(.3,1.2,.5,1),left .7s cubic-bezier(.3,1.2,.5,1)}
 #s-who.est .wstage:not(:has(> .efig ~ .efig ~ .efig ~ .efig ~ .efig)) > .efig:not(.onl){translate:-128px 0}
+/* 141: samme som 139 for de andre spillene med figurrad (Reflekser, Elgposter, Chug, Hvem skrev?, Hvem i rommet): med 2–3 spillere sto raden forskjøvet mot høyre, så den siste sto utenfor scenesirkelen. Nå sentrert på sirkelen */
+#wStage.wstage:not(:has(> .fig ~ .fig ~ .fig ~ .fig)) > .fig{translate:-104px 0}
 
 </style>
 <script id="studioJs">/* STUDIO: legger studio-lagene inn i #stage .bg og slår dem på utenfor lobbyen */
