@@ -12119,7 +12119,7 @@ s.classList.remove('on-w'); mood('chill');
 async function chSist(C) {
 var sg = chSignEl(); sg.classList.add('wait'); sg.appendChild(h('b', null, pick(CH_LINES.ready)));
 var el = chElig(C);
-phase('cplay'); pushState(); $('wSub').textContent = 'Gjør det elgen sier, og trykk på mobilen. Sistemann chugger.';
+phase('cplay'); pushState(); $('wSub').textContent = 'Vent på kommandoen. Gjør den, og trykk på mobilen.';
 await wait(1800 + Math.random() * 2400);
 C.cmd = pick(CH_CMD); C.go = 1; C.goAt = Date.now();
 sg.className = 'chsign go'; sg.textContent = ''; sg.appendChild(h('b', 'chcmd' + (C.cmd.length > 16 ? ' long' : ''), C.cmd)); sg.appendChild(h('small', null, 'og trykk!'));
