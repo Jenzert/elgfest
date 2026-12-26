@@ -25826,6 +25826,10 @@ body .acard.lose .txt{color:#1d1726}
 /* 143: Gjettometer med 5 spillere – den femte sto ved spilleautomatene */
 #s-who.est .wstage:has(> .efig ~ .efig ~ .efig ~ .efig ~ .efig):not(:has(> .efig ~ .efig ~ .efig ~ .efig ~ .efig ~ .efig)) > .efig{transition:translate .7s cubic-bezier(.3,1.2,.5,1),left .7s cubic-bezier(.3,1.2,.5,1)}
 #s-who.est .wstage:has(> .efig ~ .efig ~ .efig ~ .efig ~ .efig):not(:has(> .efig ~ .efig ~ .efig ~ .efig ~ .efig ~ .efig)) > .efig:not(.onl){translate:-96px 0}
+/* 144: Skogsrådet – samme forskyvning som 141/142: med 2–5 spillere sto den siste utenfor sirkelen rundt bålet */
+#rRow.wstage:not(:has(> .fig ~ .fig ~ .fig ~ .fig)) > .fig{translate:-104px 0}
+#rRow.wstage:has(> .fig ~ .fig ~ .fig ~ .fig):not(:has(> .fig ~ .fig ~ .fig ~ .fig ~ .fig)) > .fig{translate:-124px 0}
+#rRow.wstage:has(> .fig ~ .fig ~ .fig ~ .fig ~ .fig):not(:has(> .fig ~ .fig ~ .fig ~ .fig ~ .fig ~ .fig)) > .fig{translate:-72px 0}
 
 </style>
 <script id="studioJs">/* STUDIO: legger studio-lagene inn i #stage .bg og slår dem på utenfor lobbyen */
