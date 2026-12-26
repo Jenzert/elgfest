@@ -25867,6 +25867,8 @@ body .fig.lose > .fn,body .on-w .fig:not(.win) > .fn{opacity:.8}
 #codeIn::placeholder{color:rgba(233,228,247,.22);letter-spacing:inherit}
 /* 157: mobilens sluttskjerm – sokkelen under figuren dekket toppen av plasseringstallet («4.») ; nå litt luft mellom */
 :is(#phone,#sideFrame) .ph .pend > .pava + .pmed{margin-top:34px!important}
+/* løft 159: tellingen i Elgtegning-panelet brytes ikke midt i «1 av 2 har valgt» */
+#s-draw #dSub{text-wrap:balance}
 
 </style>
 <script id="studioJs">/* STUDIO: legger studio-lagene inn i #stage .bg og slår dem på utenfor lobbyen */
@@ -29188,6 +29190,21 @@ window.__dgQ = function (t) { t = String(t == null ? '' : t).trim(); if (/^«[^�
       var m = who.children.length; if (!m) { return; }
       var n = who.querySelectorAll(':scope > .wh.ok').length;
       var t = 'Fyll inn hullet med en løgn på mobilen · ' + n + ' av ' + m + ' klare';
+      if (sub.textContent !== t) { sub.textContent = t; }
+    } catch (e) {}
+  }, 400);
+})();
+/* løft 159: Elgtegning – falsk tittel og valg viste ingen telling; nå «· n av m klare» / «har valgt» som resten av spillene */
+(function () {
+  var base = { lie: 'Skriv en falsk tittel på mobilen. Lur de andre!', guess: 'Velg på mobilen. Ikke din egen løgn.' };
+  setInterval(function () {
+    try {
+      var E = window.__elg, H = E && E.H, sub = document.getElementById('dSub'), scr = document.getElementById('s-draw'), who = document.getElementById('dWho');
+      if (!H || !sub || !scr || !who || !scr.classList.contains('on') || !base[H.phase]) { return; }
+      if (sub.textContent.indexOf(base[H.phase]) !== 0) { return; }
+      var m = who.querySelectorAll(':scope > .wh').length; if (!m) { return; }
+      var n = who.querySelectorAll(':scope > .wh.ok').length;
+      var t = base[H.phase] + ' · ' + (n + ' av ' + m + (H.phase === 'lie' ? ' klare' : ' har valgt')).replace(/ /g, '\u00a0');
       if (sub.textContent !== t) { sub.textContent = t; }
     } catch (e) {}
   }, 400);
