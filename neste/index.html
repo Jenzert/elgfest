@@ -25797,6 +25797,10 @@ html .kqpc-j{background-image:radial-gradient(ellipse 80% 60% at 50% 45%,#3a2a10
 /* 133: mobil – brødtekst fikk enslige ord på siste linje («Se på TV- / en.»); nå jevnere linjeskift */
 :is(#phone,#sideFrame) :is(.ph,.center) p{text-wrap:pretty}
 :is(#phone,#sideFrame) .center > p,:is(#phone,#sideFrame) .ph > p{text-wrap:balance}
+/* 134: mobil stemmerutenett – siste ufullstendige rad sentreres (5 valg: 3+2 lå skjevt til venstre) */
+.ph .pgrid:has(> .pbtn:nth-child(5)) > .pbtn:nth-child(3n+1):nth-last-child(2),.ph .pgrid:has(> .pbtn:nth-child(5)) > .pbtn:nth-child(3n+1):nth-last-child(2) + .pbtn{position:relative;left:calc(50% + 4px)}
+.ph .pgrid:has(> .pbtn:nth-child(5)) > .pbtn:nth-child(3n+1):last-child{grid-column:2}
+.ph .pgrid:not(:has(> .pbtn:nth-child(5))) > .pbtn:nth-child(odd):last-child:not(:first-child){grid-column:1 / -1;justify-self:center;width:calc(50% - 5px)}
 
 </style>
 <script id="studioJs">/* STUDIO: legger studio-lagene inn i #stage .bg og slår dem på utenfor lobbyen */
