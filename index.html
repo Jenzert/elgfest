@@ -25840,6 +25840,8 @@ body .figw.dim{opacity:1;filter:grayscale(.7) brightness(.5)}
 body .qw.wrong .figw{opacity:1!important;filter:grayscale(.75) brightness(.5)}
 body .on-w .fig:not(.win){opacity:1;filter:saturate(.6) brightness(.68)}
 body .on-w .fig.lose:not(.win){filter:grayscale(.8) brightness(.5)}
+/* 148: Tegnestafett «Beste stafett?» – med et oddetall stafetter sto det siste kortet alene nede til venstre med et tomt hull ved siden av; nå midt under */
+.sfvg:not(.many) > .sfvc:nth-child(odd):last-child:not(:first-child){grid-column:1 / -1;justify-self:center;width:calc(50% - 11px)}
 
 </style>
 <script id="studioJs">/* STUDIO: legger studio-lagene inn i #stage .bg og slår dem på utenfor lobbyen */
