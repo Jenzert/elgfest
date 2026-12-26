@@ -25774,6 +25774,10 @@ html .kqpc-j{background-image:radial-gradient(ellipse 80% 60% at 50% 45%,#3a2a10
 .dgBlR > b{font-size:13px}
 .dgBlR em{font-size:10px}
 @media (max-height:620px){.dgBl{max-height:190px}.dgBlR span{font-size:13px}}
+/* 127: skrivetiden (#s-write, alle spill med skrivetid) – med 5 spillere havnet den 5. på egen rad og ble kuttet nederst; nå én rad. Med 4 og 6 spillere står figurene litt større og lenger ned på scenen */
+#stage[data-kulisse] #s-write .tiles:has(> .tile:nth-child(5)):not(:has(> .tile:nth-child(6))){left:280px;right:50px}
+#s-write .tiles:not(:has(> .tile:nth-child(5))){transform:translate(40px,46px) scale(1.1);transform-origin:50% 100%}
+#s-write .tiles:has(> .tile:nth-child(6)):not(:has(> .tile:nth-child(7))){transform:translate(-22px,46px) scale(1.1);transform-origin:50% 100%}
 
 </style>
 <script id="studioJs">/* STUDIO: legger studio-lagene inn i #stage .bg og slår dem på utenfor lobbyen */
