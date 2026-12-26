@@ -25853,6 +25853,9 @@ body .fig.lose,body .on-w .fig:not(.win),body .on-w .fig.lose:not(.win){filter:n
 body .fig.lose > .fa,body .on-w .fig.lose:not(.win) > .fa{filter:grayscale(.8) brightness(.5);transition:filter .5s}
 body .on-w .fig:not(.win):not(.lose) > .fa{filter:saturate(.6) brightness(.68);transition:filter .5s}
 body .fig.lose > .fn,body .on-w .fig:not(.win) > .fn{opacity:.8}
+/* 153: Poengtavla med 2–3 spillere – tavla var laget for fire rader, så en tredel sto tom nederst; nå like høy som radene */
+#s-scores .board.n4:not(:has(> .brow:nth-child(4))){height:272px}
+#s-scores .board.n4:not(:has(> .brow:nth-child(3))){height:186px}
 
 </style>
 <script id="studioJs">/* STUDIO: legger studio-lagene inn i #stage .bg og slår dem på utenfor lobbyen */
