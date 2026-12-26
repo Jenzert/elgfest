@@ -8042,7 +8042,7 @@ if (ps.ph === 'hwrite' && ps.hw) { var hw0 = ps.hw; ph = shell();
 if (ps.ph === 'hguess' && ps.hg) { var hg0 = ps.hg; ph = shell();
  if (S.sent[hg0.rid] && S.sent[hg0.rid] === hg0.x) { var cmine = centerMsg(ph, '🤫', 'Det er ditt svar!', 'Pokerfjes nå. Se hvem du lurer.'); timeline(ph); return; }
  if (S.voted[hg0.id]) { centerMsg(ph, '🔍', 'Gjetning sendt', 'Se på TV-en.'); timeline(ph); return; }
- ph.appendChild(h('div', 'step', 'Hvem skrev dette?')); ph.appendChild(h('div', 'pq small hgx', '«' + hg0.x + '»'));
+ ph.appendChild(h('div', 'step', 'Hvem skrev dette?')); ph.appendChild(h('div', 'pq small hgx', (window.__dgQ ? __dgQ(hg0.x) : '«' + hg0.x + '»')));
  var hgr = h('div', 'pgrid'); ps.pl.forEach(function (pl, n) { if (pl.k === S.key) { return; } var b = h('button', 'pbtn'); b.type = 'button'; b.style.animationDelay = (n * 0.05) + 's'; b.appendChild(figEl(pl.a, 'idle', 86, pl.c)); b.appendChild(h('span', null, pl.n)); b.addEventListener('click', function () { S.voted[hg0.id] = pl.k; b.classList.add('pick'); send({ hg: { id: hg0.id, k: pl.k } }); setTimeout(function () { render(true); }, 300); }); hgr.appendChild(b); }); ph.appendChild(hgr); timeline(ph); return; }
 if (ps.ph === 'swrite' && ps.sw && ps.sw[S.key]) {
 var sw0 = ps.sw[S.key]; ph = shell();
@@ -12310,7 +12310,7 @@ if (authors.length < 1 || H.players.length < 2) { say('Ingen skrev noe. Dere er 
 for (var a = 0; a < authors.length; a++) {
 var ak = authors[a], cur = HS.cur = { id: HS.id + 'c' + a, k: ak, x: HS.ans[ak], g: {} };
 Array.prototype.forEach.call(st.children, function (f) { f.classList.remove('done', 'win', 'lose'); f.querySelector('.col').textContent = ''; f.querySelector('.fc').textContent = ''; f.querySelector('.fg').textContent = ''; figMood(f.querySelector('.fa').firstChild, 'idle'); f.querySelector('.fa').firstChild.classList.remove('cheer'); });
-s.classList.remove('on-w'); skrevQ(a + 1 + '/' + authors.length, '«' + cur.x + '»', HS.q); SFX.play('pluck');
+s.classList.remove('on-w'); skrevQ(a + 1 + '/' + authors.length, (window.__dgQ ? __dgQ(cur.x) : '«' + cur.x + '»'), HS.q); SFX.play('pluck');
 phase('hguess'); s.classList.add('on-v'); skrevProgress(); timer('wTimer', 'wSecs', HGUESS_MS); say(pick(SKREV_LINES.guess));
 H.players.forEach(function (p) { if (p.bot && p.k !== ak) { later(1000 + Math.random() * 5000, function () { if (H.phase === 'hguess' && HS.cur === cur && cur.g[p.k] == null) { var opts = H.players.filter(function (o) { return o.k !== p.k; }); cur.g[p.k] = (Math.random() < 0.35 ? P(ak) : pick(opts)).k; skrevProgress(); pushState(); } }); } });
 await until(function () { return H.players.every(function (p) { return p.k === ak || cur.g[p.k] != null; }); }, HGUESS_MS);
@@ -29128,6 +29128,8 @@ window.__dgGhost = function (c) {
   };
   setInterval(function () { try { window.__dgQ3(); } catch (e) {} }, 300);
 })();
+/* 140: Hvem skrev? – svar som selv inneholdt anførselstegn ble «««Du også» da hen …». Nå: et svar som allerede er ett helt sitat vises som det er; ellers blir indre «» til ‘’ */
+window.__dgQ = function (t) { t = String(t == null ? '' : t).trim(); if (/^«[^«»]*»$/.test(t)) { return t; } return '«' + t.replace(/«/g, '‘').replace(/»/g, '’') + '»'; };
 
 </script>
 <style id="miksCss">
