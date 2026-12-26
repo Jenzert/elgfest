@@ -25805,6 +25805,11 @@ html .kqpc-j{background-image:radial-gradient(ellipse 80% 60% at 50% 45%,#3a2a10
 /* 135: mobil «X av Y ferdige» – KLAR!-skiltet på andre rad traff navnet over; mer luft mellom radene */
 .ph .pven .pvr{row-gap:14px}
 .ph .pven .pvi small{position:relative;z-index:8}
+/* 136: Svarduell – taperkortet var halvgjennomsiktig (ringtau og bakgrunn skinte gjennom teksten); nå helt, men mørkere og avfarget */
+body .acard.lose{opacity:1!important;filter:saturate(.3) brightness(.62) contrast(1.05);box-shadow:0 14px 30px rgba(0,0,0,.45)}
+body .acard.lose .txt{color:#1d1726}
+/* 137: «Ingen stemmer» under kortet – liten grå tekst ble borte; nå en tydelig pille */
+.tags .none{display:inline-block;justify-self:center;align-self:start;font-size:15px;font-weight:700;color:#d9d3ea;background:rgba(20,14,36,.72);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:5px 14px;margin-top:10px;backdrop-filter:blur(4px)}
 
 </style>
 <script id="studioJs">/* STUDIO: legger studio-lagene inn i #stage .bg og slår dem på utenfor lobbyen */
