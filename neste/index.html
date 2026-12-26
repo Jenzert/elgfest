@@ -25841,6 +25841,8 @@ body .on-w .fig:not(.win){opacity:1;filter:saturate(.6) brightness(.68)}
 body .on-w .fig.lose:not(.win){filter:grayscale(.8) brightness(.5)}
 /* 148: Tegnestafett «Beste stafett?» – med et oddetall stafetter sto det siste kortet alene nede til venstre med et tomt hull ved siden av; nå midt under */
 .sfvg:not(.many) > .sfvc:nth-child(odd):last-child:not(:first-child){grid-column:1 / -1;justify-self:center;width:calc(50% - 11px)}
+/* 149: flygende poeng («+1250») – turkis tekst rett på gul tape/kremkort forsvant; nå mørk kontur og skygge som leses på alle bakgrunner */
+#stage .pts{-webkit-text-stroke:.16em #1A1430;paint-order:stroke fill;text-shadow:0 4px 14px rgba(0,0,0,.55),0 0 22px rgba(61,217,193,.45);letter-spacing:.01em}
 
 </style>
 <script id="studioJs">/* STUDIO: legger studio-lagene inn i #stage .bg og slår dem på utenfor lobbyen */
