@@ -25832,6 +25832,13 @@ body .acard.lose .txt{color:#1d1726}
 #rRow.wstage:has(> .fig ~ .fig ~ .fig ~ .fig ~ .fig):not(:has(> .fig ~ .fig ~ .fig ~ .fig ~ .fig ~ .fig)) > .fig{translate:-72px 0}
 /* 145: Slagord – taperskjorta var halvgjennomsiktig (kulissen skinte gjennom motivet og «Tegnet av …»); nå hel, men mørk og avfarget, som Svarduell i 136 */
 body #s-shirt .shirt.lose{opacity:1;filter:grayscale(.75) brightness(.55)}
+/* 146: figurer som taper (.fig.lose – Elgposter, Hvem i rommet m.fl.) ble halvgjennomsiktige spøkelser med kulissen synlig gjennom kroppen; nå hele, men mørke og avfargede */
+body .fig.lose{opacity:1;filter:grayscale(.8) brightness(.5);transition:filter .5s,transform .5s}
+/* 147: samme for dempede figurer i rader og quiz (.figw.dim, .qw.wrong) */
+body .figw.dim{opacity:1;filter:grayscale(.7) brightness(.5)}
+body .qw.wrong .figw{opacity:1!important;filter:grayscale(.75) brightness(.5)}
+body .on-w .fig:not(.win){opacity:1;filter:saturate(.6) brightness(.68)}
+body .on-w .fig.lose:not(.win){filter:grayscale(.8) brightness(.5)}
 
 </style>
 <script id="studioJs">/* STUDIO: legger studio-lagene inn i #stage .bg og slår dem på utenfor lobbyen */
