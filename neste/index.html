@@ -25755,6 +25755,8 @@ html .kqpc-j{background-image:radial-gradient(ellipse 80% 60% at 50% 45%,#3a2a10
 .shirt .stags .tag.vf > span:not(.figw){max-width:84px;margin-left:-6px;margin-right:-6px;font-size:11px}
 /* 120: Lobbyen – «Bartholomeus» ble delt midt i ordet («Bartholomeu / s»); lappen får litt mer plass og ord deles ikke */
 #s-lobby .pf .ptag{max-width:94px;font-size:12px;letter-spacing:-.03em;overflow-wrap:normal;word-break:normal;padding:2px 6px}
+/* 121: lange spørsmål (3+ linjer) krymper så spørsmålskortet ikke vokser ned i undertittelen */
+#wQ.dgQ3 .bq{font-size:.78em;line-height:1.12}
 
 </style>
 <script id="studioJs">/* STUDIO: legger studio-lagene inn i #stage .bg og slår dem på utenfor lobbyen */
@@ -29055,6 +29057,15 @@ window.__dgGhost = function (c) {
     var d = document.createElement('span'); d.textContent = g[1]; w.appendChild(d);
     var p = wc.querySelector('p'); if (p && p.nextSibling) { wc.insertBefore(w, p.nextSibling); } else { wc.appendChild(w); }
   };
+})();
+/* løft 121: spørsmålskortet (#wQ) – spørsmål over tre linjer vokste ned i «Og svaret er …»/«Gjett på mobilen»-lista; nå krymper teksten så kortet holder to linjer */
+(function () {
+  window.__dgQ3 = function () {
+    var q = document.getElementById('wQ'); if (!q) { return; } var b = q.querySelector('.bq'); if (!b) { return; }
+    if (q.classList.contains('dgQ3')) { if (b.textContent !== q.__dgT) { q.classList.remove('dgQ3'); } else { return; } }
+    var lh = parseFloat(getComputedStyle(b).lineHeight) || 40; if (b.offsetHeight > lh * 2.4) { q.classList.add('dgQ3'); q.__dgT = b.textContent; }
+  };
+  setInterval(function () { try { window.__dgQ3(); } catch (e) {} }, 300);
 })();
 
 </script>
