@@ -29209,6 +29209,19 @@ window.__dgQ = function (t) { t = String(t == null ? '' : t).trim(); if (/^«[^�
     } catch (e) {}
   }, 400);
 })();
+/* løft 160: Svarduell – «Stem på mobilen nå» fikk telling «· n av m har stemt» */
+(function () {
+  setInterval(function () {
+    try {
+      var E = window.__elg, H = E && E.H, scr = document.getElementById('s-duel'), lb = scr && scr.querySelector('.vote .lbl > span:first-child');
+      if (!H || !lb || !scr.classList.contains('on-v') || H.phase !== 'vote' || !H.cur || !H.cur.p || !H.cur.votes) { return; }
+      var vs = H.players.filter(function (p) { return H.cur.p.indexOf(p.k) < 0; }), m = vs.length; if (!m) { return; }
+      var n = vs.filter(function (p) { return H.cur.votes[p.k] != null; }).length;
+      var t = 'Stem på mobilen nå · ' + n + ' av ' + m + ' har stemt';
+      if (lb.textContent !== t) { lb.textContent = t; }
+    } catch (e) {}
+  }, 400);
+})();
 
 </script>
 <style id="miksCss">
