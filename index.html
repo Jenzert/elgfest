@@ -8295,7 +8295,7 @@ var ph = shell('Bli med i Elgfest');
 var jh = h('div', 'jhero'); var jc = ['#FF8FA3', '#3DD9C1', '#FFD166', '#B69CFF', '#FF7A3D'], ja = shuffle([0, 1, 2, 3, 4, 5, 6, 7]); [0, 1, 2].forEach(function (q) { setTimeout(function () { if (!jh.isConnected) { return; } var f = figEl(ja[q], q === 1 ? 'happy' : 'idle', q === 1 ? 118 : 92, jc[(ja[q] + q) % jc.length]); if (q === 0) { jh.insertBefore(f, jh.firstChild); } else { jh.appendChild(f); } }, 120 + q * 160); }); ph.insertBefore(jh, ph.querySelector('h3'));
 ph.appendChild(h('p', null, opt.local ? 'Skriv navnet ditt, så er du med på TV-en ved siden av.' : (/kode=[A-Za-z]{4}/.test(location.hash) ? 'Koden er fylt inn. Skriv navnet ditt, så er du med!' : 'Skriv koden fra TV-en og navnet ditt.')));
 var code = null;
-if (!opt.local) { var lc = h('label', null, 'Romkode'); lc.htmlFor = 'codeIn'; ph.appendChild(lc); code = h('input', 'codeIn'); code.id = 'codeIn'; code.maxLength = 4; code.autocomplete = 'off'; code.autocapitalize = 'characters'; code.value = S.code; ph.appendChild(code); }
+if (!opt.local) { var lc = h('label', null, 'Romkode'); lc.htmlFor = 'codeIn'; ph.appendChild(lc); code = h('input', 'codeIn'); code.id = 'codeIn'; code.maxLength = 4; code.autocomplete = 'off'; code.autocapitalize = 'characters'; code.placeholder = '····'; code.setAttribute('aria-label', 'Romkode, fire bokstaver fra TV-en'); code.value = S.code; ph.appendChild(code); }
 var ln = h('label', null, 'Navn'); ln.htmlFor = 'nameIn'; ph.appendChild(ln);
 var nm = h('input'); nm.id = 'nameIn'; nm.maxLength = 14; nm.autocomplete = 'nickname'; nm.placeholder = 'F.eks. Jens'; ph.appendChild(nm);
 var err = h('p', 'err', S.err); ph.appendChild(err);
@@ -25864,6 +25864,8 @@ body .fig.lose > .fn,body .on-w .fig:not(.win) > .fn{opacity:.8}
 #s-who .fig:has(> .col > :nth-child(5)) .spb{margin-bottom:174px}
 #s-who .fig:has(> .col > :nth-child(6)) .spb{margin-bottom:200px}
 #s-who .fig:has(> .col > :nth-child(7)) .spb{margin-bottom:226px}
+/* 155: «Bli med» – romkodefeltet var en tom boks uten hint; nå viser det fire bleke plassholderbokstaver */
+#codeIn::placeholder{color:rgba(233,228,247,.22);letter-spacing:inherit}
 
 </style>
 <script id="studioJs">/* STUDIO: legger studio-lagene inn i #stage .bg og slår dem på utenfor lobbyen */
