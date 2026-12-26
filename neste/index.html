@@ -29179,6 +29179,19 @@ window.__dgGhost = function (c) {
 })();
 /* 140: Hvem skrev? – svar som selv inneholdt anførselstegn ble «««Du også» da hen …». Nå: et svar som allerede er ett helt sitat vises som det er; ellers blir indre «» til ‘’ */
 window.__dgQ = function (t) { t = String(t == null ? '' : t).trim(); if (/^«[^«»]*»$/.test(t)) { return t; } return '«' + t.replace(/«/g, '‘').replace(/»/g, '’') + '»'; };
+/* løft 158: Bløffbingo – mens alle skriver løgn sto det bare «Fyll inn hullet med en løgn på mobilen» uten telling (alle andre skrivefaser viser «n av m klare») */
+(function () {
+  setInterval(function () {
+    try {
+      var E = window.__elg, H = E && E.H, sub = document.getElementById('bSub'), scr = document.getElementById('s-bingo'), who = document.getElementById('bWho');
+      if (!H || !sub || !scr || !who || !scr.classList.contains('on') || H.game !== 'bloff' || H.phase !== 'lie') { return; }
+      var m = who.children.length; if (!m) { return; }
+      var n = who.querySelectorAll(':scope > .wh.ok').length;
+      var t = 'Fyll inn hullet med en løgn på mobilen · ' + n + ' av ' + m + ' klare';
+      if (sub.textContent !== t) { sub.textContent = t; }
+    } catch (e) {}
+  }, 400);
+})();
 
 </script>
 <style id="miksCss">
