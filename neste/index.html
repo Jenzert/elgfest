@@ -25847,6 +25847,11 @@ body .on-w .fig.lose:not(.win){filter:grayscale(.8) brightness(.5)}
 #podStage > .pcol{translate:-116px 0}
 /* 151: Chug-lykkehjulet – navnene var små og mørke på mørke felt; nå større, hvite med mørk kontur */
 #stage .chwh .chwt{font-size:22px;fill:#fff;stroke:#1A1430;stroke-width:5px;stroke-linejoin:round;paint-order:stroke fill;letter-spacing:.01em}
+/* 152: …men navneskiltet og stemmetallet ble også mørke og uleselige. Nå er det bare selve figuren som dempes */
+body .fig.lose,body .on-w .fig:not(.win),body .on-w .fig.lose:not(.win){filter:none}
+body .fig.lose > .fa,body .on-w .fig.lose:not(.win) > .fa{filter:grayscale(.8) brightness(.5);transition:filter .5s}
+body .on-w .fig:not(.win):not(.lose) > .fa{filter:saturate(.6) brightness(.68);transition:filter .5s}
+body .fig.lose > .fn,body .on-w .fig:not(.win) > .fn{opacity:.8}
 
 </style>
 <script id="studioJs">/* STUDIO: legger studio-lagene inn i #stage .bg og slår dem på utenfor lobbyen */
