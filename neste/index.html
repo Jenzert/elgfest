@@ -25879,6 +25879,8 @@ body .fig.lose > .fn,body .on-w .fig:not(.win) > .fn{opacity:.8}
 #dgShCnt.on{opacity:1}
 /* løft 164: elgens snakkeboble – jevne linjer i stedet for ett ord alene på siste linje («Gjett / nå.»). Resten av teksten ligger skjult i .brest mens den skrives, så linjene hopper ikke */
 #bubble.bubble{text-wrap:balance}
+/* løft 166: mobilens spørsmålskort (.pq) – ingen korte enslige siste linjer («av _____.» alene) */
+:is(#phone,#sideFrame) .ph .pq{text-wrap:pretty}
 
 </style>
 <script id="studioJs">/* STUDIO: legger studio-lagene inn i #stage .bg og slår dem på utenfor lobbyen */
