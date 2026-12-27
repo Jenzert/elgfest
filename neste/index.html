@@ -26000,6 +26000,15 @@ html:is(.jul,.pask) #stage #info.info{top:29px;z-index:9}
 #phone .ph .qbtn{flex-direction:row;justify-content:flex-start;gap:12px;min-height:72px;padding:8px 14px;text-align:left}
 #phone .ph .qbtn > span{flex:1;min-width:0}
 }
+/* løft 195: mobil liggende – Stafettens terningknapp over skrivekompisen, og Auksjonens budknapper får plass */
+@media (orientation:landscape) and (max-height:520px){
+#phone .ph:has(> textarea) > .tb{grid-column:1;grid-row:4;justify-self:start;margin:2px 0 0}
+#phone .ph:has(> textarea):has(> .tb) > .kpbud{grid-row:5 / span 4}
+#phone .ph .ahib{padding:6px 14px 6px}
+#phone .ph .ahib b{font-size:34px}
+#phone .ph .bidb{min-height:58px;padding:8px 4px}
+#phone .ph:has(> .ahib) > .pq{margin:0}
+}
 
 </style>
 <script id="studioJs">/* STUDIO: legger studio-lagene inn i #stage .bg og slår dem på utenfor lobbyen */
