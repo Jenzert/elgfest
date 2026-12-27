@@ -26157,6 +26157,18 @@ html:is(.jul,.pask) #stage #info.info{top:29px;z-index:9}
 #phone .ph:has(> .bidg) > .bidg{grid-column:2;grid-row:4 / span 3;align-self:start}
 #phone .ph:has(> .bidg) > .bidg > .bidb{min-height:0;padding:8px 4px;transform:none}
 }
+/* løft 208: skriveskjermen på veldig lave mobiler liggende (Elgposter-hint m.m.) – tettere etikett og tekstfelt, tipsboblen skjules */
+@media (orientation:landscape) and (max-height:330px){
+#phone .ph:has(> textarea){row-gap:4px}
+#phone .ph:has(> textarea) > label{font-size:14px;line-height:1.25}
+#phone .ph:has(> textarea) > textarea{min-height:56px;height:60px}
+#phone .ph:has(> textarea) > .send{min-height:0;height:42px}
+#phone .ph:has(> textarea) > .kpbud{display:none}
+}
+@media (orientation:landscape) and (max-height:520px){
+#phone .ph:has(> textarea) > .spcard{grid-column:1;grid-row:2 / span 2;margin:0;align-self:start}
+#phone .ph:has(> textarea):has(> .spcard) > .pq{grid-row:4 / span 4;align-self:start}
+}
 
 </style>
 <script id="studioJs">/* STUDIO: legger studio-lagene inn i #stage .bg og slår dem på utenfor lobbyen */
