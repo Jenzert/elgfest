@@ -9383,7 +9383,7 @@ if (!FM.seg) { pl.filter(function (p) { return (p.gain || 0) === lo; }).forEach(
 var best = pl.filter(function (p) { return (p.gain || 0) === hi; }); if (best.length === 1) { fmGiveLater(best[0].k, 2, 'Beste runde'); }
 }
 }
-await slurk(title === 'Sluttstilling' ? 'Siste runde' : title, { card: !fin });
+await slurk(title === 'Sluttstilling' ? 'Siste runde' : title === 'Stillingen' ? 'Halvveis' : String(title || '').replace(/^Stillingen etter runde/, 'Etter runde'), { card: !fin });
 }
 // Kongla: dårligst vibe drikker, best vibe deler ut
 async function fmKongla() {
@@ -25914,6 +25914,8 @@ html:is(.jul,.pask) #stage #info.info{top:29px;z-index:9}
 :is(#phone,#sideFrame) .vipm em.vipsp{display:block;margin-top:4px;font:800 11px/1 Inter,system-ui,sans-serif;font-style:normal;letter-spacing:.3px;color:#3DD9C1}
 :is(#phone,#sideFrame) .vipm:has(> em.vipsp){flex-wrap:wrap;justify-content:center;row-gap:2px}
 :is(#phone,#sideFrame) .vipm > em.vipsp{flex:0 0 100%;text-align:center;margin-top:0}
+/* løft 181: skummet i slurkerunden får boblete underkant mot ølet (var en flat stripe) */
+.fmfoam::after{content:'';position:absolute;left:0;right:0;top:calc(100% - 2px);height:26px;background:radial-gradient(circle at 50% 0,#FCEBC0 15px,rgba(252,235,192,0) 16px) 0 0/44px 24px repeat-x,radial-gradient(circle at 50% 0,#FAE3AE 10px,rgba(250,227,174,0) 11px) 22px 3px/44px 22px repeat-x,radial-gradient(circle at 50% 0,rgba(255,252,240,.9) 4px,transparent 5px) 9px 14px/31px 16px repeat-x;filter:drop-shadow(0 3px 2px rgba(140,70,0,.22))}
 
 </style>
 <script id="studioJs">/* STUDIO: legger studio-lagene inn i #stage .bg og slår dem på utenfor lobbyen */
