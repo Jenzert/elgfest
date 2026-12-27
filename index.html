@@ -26097,6 +26097,28 @@ html:is(.jul,.pask) #stage #info.info{top:29px;z-index:9}
 #phone .ph:has(> button.opt ~ button.opt ~ button.opt ~ button.opt ~ button.opt){grid-template-columns:minmax(0,.7fr) minmax(0,.65fr) minmax(0,.65fr)}
 #phone .ph:has(> button.opt ~ button.opt ~ button.opt ~ button.opt ~ button.opt) > button.opt{grid-column:auto;font-size:14px}
 }
+/* løft 203: festmodus «DRIKK NÅ» på mobil liggende – ølglasset til venstre, beskjed og «Drukket!» til høyre */
+@media (orientation:landscape) and (max-height:520px){
+#phone .ph.fmph:has(> .fmme){display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);column-gap:18px;row-gap:6px;align-content:start}
+#phone .ph.fmph:has(> .fmme) > *{grid-column:2;min-width:0}
+#phone .ph.fmph:has(> .fmme) > .top{grid-column:1 / -1}
+#phone .ph.fmph > .fmme{display:contents}
+#phone .ph.fmph > .fmme > *{grid-column:2;margin:0}
+#phone .ph.fmph > .fmme > .fmpint{grid-column:1;grid-row:2 / span 6;align-self:center;justify-self:center;margin:0}
+#phone .ph.fmph > .fmme > h3{font-size:26px;line-height:1.1}
+#phone .ph.fmph > .fmok{min-height:0;height:58px;margin:4px 0 0}
+}
+/* løft 203b: festmodus «DEL UT» på mobil liggende – beskjeden til venstre, hvem du gir slurker til + Ferdig til høyre */
+@media (orientation:landscape) and (max-height:520px){
+#phone .ph.fmph:has(> .fmgh){display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);column-gap:18px;row-gap:8px;align-content:start}
+#phone .ph.fmph:has(> .fmgh) > *{grid-column:2;min-width:0;margin-top:0;margin-bottom:0}
+#phone .ph.fmph:has(> .fmgh) > .top{grid-column:1 / -1}
+#phone .ph.fmph:has(> .fmgh) > .fmgh{grid-column:1;grid-row:2 / span 4;align-self:start}
+#phone .ph.fmph > .fmgh > .fmmode{width:auto;margin-left:0;margin-right:0}
+#phone .ph.fmph:has(> .fmgh) > .pgrid{grid-row:2}
+#phone .ph.fmph:has(> .fmgh) > .btn2{grid-row:3}
+#phone .ph.fmph:has(> .fmgh) > .tl{grid-row:4}
+}
 
 </style>
 <script id="studioJs">/* STUDIO: legger studio-lagene inn i #stage .bg og slår dem på utenfor lobbyen */
