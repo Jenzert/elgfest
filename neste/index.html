@@ -25923,6 +25923,15 @@ html:is(.jul,.pask) #stage #info.info{top:29px;z-index:9}
 #fmw .fmtime.dgDone{opacity:0;transition:opacity .5s ease .25s}
 /* løft 185: sjefens «Neste: <spill> →» på sluttskjermen brytes pent i stedet for å kuttes */
 :is(#phone,#sideFrame) .vipe .viper .vipgo{flex:1.9;white-space:normal;text-wrap:balance;line-height:1.12;font-size:17px;padding:8px 6px}
+/* løft 188: tegneskjermen på mobil liggende – tegneflaten til høyre i full høyde, verktøy og «Send» til venstre (før: flaten og knappen havnet under kanten) */
+@media (orientation:landscape) and (max-height:520px){
+#phone .ph.drawing{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:18px;row-gap:6px;align-content:start}
+#phone .ph.drawing > *{grid-column:1;min-width:0}
+#phone .ph.drawing > .pad{grid-column:2;grid-row:1 / span 12;width:calc(100svh - 26px);max-width:none;align-self:start;justify-self:end;margin:0}
+#phone .ph.drawing > .tools,#phone .ph.drawing > .tools2{flex-wrap:wrap;row-gap:6px;margin:0}
+#phone .ph.drawing > .send{min-height:0;height:46px;margin-top:4px}
+#phone .ph.drawing > .pq{margin:0}
+}
 
 </style>
 <script id="studioJs">/* STUDIO: legger studio-lagene inn i #stage .bg og slår dem på utenfor lobbyen */
