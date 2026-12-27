@@ -16911,13 +16911,29 @@ function sync(K, f, H, t, hero) {
   V.copy(K.cam.position); var yaw = Math.atan2(V.x - p.x, V.z - p.z) * (hero ? 0.85 : 0.6);
   if (!hero && K.figs.length === 2) { yaw += side < 0 ? -0.55 : 0.55; }
   H.root.rotation.set(0, yaw - (hero ? 0.12 * side : 0), rz);
-  var won = f.win && K.won >= 0, cheer = hero || won ? Math.exp(-Math.max(0, u - 0.2) * 1.4) * Math.min(1, Math.max(0, u) * 4) : 0;
-  H.body.position.y = 0.025 * H.hgt * Math.abs(Math.sin(u * 5.5)) * cheer + 0.004 * H.hgt * Math.sin(u * 2.2 + f.x);
-  H.body.rotation.z = 0.03 * Math.sin(u * 1.6 + f.x);
-  H.f.head.rotation.set(0.05 * Math.sin(u * 2.1), 0.12 * Math.sin(u * 0.9 + f.x), 0.06 * Math.sin(u * 1.3));
-  if (hero || won) { H.f.armR.rotation.z = 2.3 * Math.min(1, Math.max(0, u) * 3) - 0.25 * Math.sin(u * 7) * (0.4 + 0.6 * cheer); H.f.armL.rotation.z = -0.25 - 0.15 * Math.sin(u * 2); }
-  else if (K.mode === 'ko' || K.mode === 'sab') { var gd = 0.9 + 0.15 * Math.sin(u * 6 + f.x); H.f.armR.rotation.z = gd; H.f.armL.rotation.z = -gd; }
-  else { H.f.armR.rotation.z = 0.1 * Math.sin(u * 1.7); H.f.armL.rotation.z = -0.1 * Math.sin(u * 1.5); }
+  var won = f.win && K.won >= 0, ph = (f.x || 0) * 1.7, C = Math.max(0, Math.min(1, 1)), hg = H.hgt;
+  function cl(x) { return x < 0 ? 0 : x > 1 ? 1 : x; } function smt(a, b, x) { x = cl((x - a) / (b - a)); return x * x * (3 - 2 * x); }
+  var sx = 1, sy = 1, by = 0, bz = 0, byaw = 0, hx = 0, hy = 0, hz = 0, rz = 0.1 * Math.sin(u * 1.7), lz = -0.1 * Math.sin(u * 1.5), rx = 0, lx = 0;
+  var br = Math.sin(u * 2.3 + ph); sy = 1 + 0.012 * br; sx = 1 - 0.006 * br; by = 0.003 * hg * Math.sin(u * 2.2 + ph); bz = 0.035 * Math.sin(u * 0.8 + ph); hx = 0.05 * Math.sin(u * 2.1 + ph); hy = 0.16 * Math.sin(u * 0.55 + ph) * Math.sin(u * 0.23 + 1); hz = 0.05 * Math.sin(u * 1.3 + ph);
+  if (window.__kw3MotionOld) { /* gammel bevegelse */ var cheer = hero || won ? Math.exp(-Math.max(0, u - 0.2) * 1.4) * Math.min(1, Math.max(0, u) * 4) : 0; by = 0.025 * hg * Math.abs(Math.sin(u * 5.5)) * cheer + 0.004 * hg * Math.sin(u * 2.2 + f.x); sx = sy = 1; bz = 0.03 * Math.sin(u * 1.6 + f.x); hx = 0.05 * Math.sin(u * 2.1); hy = 0.12 * Math.sin(u * 0.9 + f.x); hz = 0.06 * Math.sin(u * 1.3); if (hero || won) { rz = 2.3 * Math.min(1, Math.max(0, u) * 3) - 0.25 * Math.sin(u * 7) * (0.4 + 0.6 * cheer); lz = -0.25 - 0.15 * Math.sin(u * 2); } else if (K.mode === 'ko' || K.mode === 'sab') { var gd = 0.9 + 0.15 * Math.sin(u * 6 + f.x); rz = gd; lz = -gd; } }
+  else if (hero || won) {
+    // jubel: sett seg ned (forventning) – hopp med begge armer i været – land med fjæring – dans i takt (1,9 slag/s)
+    var cr = smt(0, 0.16, u) * (1 - smt(0.16, 0.24, u)), jp = u > 0.2 && u < 0.62 ? Math.sin(Math.PI * (u - 0.2) / 0.42) : 0, ld = u > 0.6 && u < 0.86 ? Math.sin(Math.PI * (u - 0.6) / 0.26) : 0, on = smt(0.7, 1.1, u), bt = (u - 0.7) * Math.PI * 2 * 1.9 + ph;
+    var bo = on * Math.abs(Math.sin(bt / 2)), up = smt(0.12, 0.3, u);
+    sy = 1 - 0.07 * cr - 0.08 * ld + 0.05 * jp - 0.03 * on * (1 - Math.abs(Math.sin(bt / 2))); sx = 1 + 0.55 * (1 - sy);
+    by = hg * (0.1 * jp + 0.022 * bo);
+    bz = (0.07 * Math.sin(bt / 2)) * on; byaw = 0.12 * Math.sin(bt / 4) * on;
+    rz = (2.65 * up) * (1 - on) + on * (2.25 + 0.32 * Math.sin(bt)); rx = on * 0.3 * Math.sin(bt);
+    var pm = Math.max(0, Math.sin(bt / 2 + 1.2)); pm *= pm; lz = (-2.65 * up) * (1 - on) + on * (-0.4 - 2.15 * pm); lx = on * -0.3 * pm;
+    hx = -0.12 * cr + 0.1 * ld + on * 0.09 * Math.sin(bt); hz = on * 0.09 * Math.sin(bt / 2); hy = on * 0.1 * Math.sin(bt / 4);
+  } else if (K.mode === 'ko' || K.mode === 'sab') {
+    // boksestilling: knyttnevene foran, vugger og dukker
+    var bb = u * Math.PI * 2 * 1.6 + ph; rz = 0.75 + 0.12 * Math.sin(bb * 2); lz = -0.75 - 0.12 * Math.sin(bb * 2 + 1); rx = -0.9 - 0.35 * Math.max(0, Math.sin(bb)); lx = -0.9 - 0.35 * Math.max(0, Math.sin(bb + Math.PI));
+    bz = 0.09 * Math.sin(bb / 2); by = 0.012 * hg * Math.abs(Math.sin(bb)); sy = 1 - 0.02 * Math.abs(Math.cos(bb)); sx = 1 + 0.01 * Math.abs(Math.cos(bb)); hx = 0.12; hz = -0.6 * bz;
+  }
+  H.body.position.y = by; H.body.scale.set(sx, sy, sx); H.body.rotation.set(0, byaw, bz);
+  H.f.head.rotation.set(hx, hy, hz);
+  H.f.armR.rotation.x = rx; H.f.armR.rotation.z = rz; H.f.armL.rotation.x = lx; H.f.armL.rotation.z = lz;
   var happy = K.tex && (s.material.map === K.tex[kw3Key(f.p, 'happy')] || (H.spT && s.material.map === H.spT[1])); H.hap.visible = !!happy || !!won; H.f.h.visible = !H.hap.visible;
   // pappfigurer som dempes (de som ikke har ordet) dempes likt i 3D
   var dm = Math.round(Math.max(0, Math.min(1, s.material.color.r)) * (K.mode === 'f1' ? 0.45 : 1) * 50) / 50; if (dm !== H.dim) { H.dim = dm; H.mats.forEach(function (o) { if (o.c) { o.m.color.copy(o.c).multiplyScalar(dm); } if (o.e) { o.m.emissive.copy(o.e).multiplyScalar(dm); } }); }
@@ -16947,7 +16963,7 @@ function bake(K, H) {
   if (!BK) { var sc = new THREE.Scene(); sc.add(new THREE.HemisphereLight(0xfff2dc, 0x2a2030, 0.9)); var d1 = new THREE.DirectionalLight(0xfff0d8, 1.9); d1.position.set(-3, 5, 6); sc.add(d1); var d2 = new THREE.DirectionalLight(0xbfd8ff, 2.2); d2.position.set(4, 3, -4); sc.add(d2);
     var rt = new THREE.WebGLRenderTarget(800, 1120); rt.texture.encoding = THREE.sRGBEncoding; BK = { sc: sc, rt: rt, cam: new THREE.PerspectiveCamera(26, 400 / 560, 0.1, 200), px: new Uint8Array(800 * 1120 * 4), big: document.createElement('canvas') }; BK.big.width = 800; BK.big.height = 1120; }
   var r = H.root, par = r.parent, P0 = r.position.clone(), R0 = r.rotation.clone(), S0 = r.scale.clone(), v0 = r.visible, hv = H.hap.visible, fv = H.f.h.visible;
-  BK.sc.add(r); r.position.set(0, 0, 0); r.rotation.set(0, -0.3, 0); r.scale.setScalar(1); r.visible = true; H.hap.visible = true; H.f.h.visible = false; H.f.armR.rotation.z = 0.9; H.f.armL.rotation.z = -0.2;
+  BK.sc.add(r); r.position.set(0, 0, 0); r.rotation.set(0, -0.3, 0); r.scale.setScalar(1); r.visible = true; H.hap.visible = true; H.f.h.visible = false; H.f.armR.rotation.z = 0.9; H.f.armL.rotation.z = -0.2; H.body.position.set(0, 0, 0); H.body.scale.set(1, 1, 1); H.body.rotation.set(0, 0, 0); H.f.armR.rotation.x = 0; H.f.armL.rotation.x = 0;
   var hg = H.hgt, cam = BK.cam, dist = hg * 0.7 / Math.tan(13 * Math.PI / 180); cam.near = dist * 0.2; cam.far = dist * 4; cam.updateProjectionMatrix(); cam.position.set(hg * 0.08, hg * 0.6, dist); cam.lookAt(0, hg * 0.58, 0); cam.updateMatrixWorld();
   var oc = new THREE.Color(); R.getClearColor(oc); var oa = R.getClearAlpha(), ot = R.getRenderTarget();
   R.setRenderTarget(BK.rt); R.setClearColor(0x000000, 0); R.clear(); R.render(BK.sc, cam); R.readRenderTargetPixels(BK.rt, 0, 0, 800, 1120, BK.px);
@@ -16963,7 +16979,7 @@ function bakeSpr(K, H, happy) {
   var R = K.R; if (!BK || !R) { return null; }
   if (!SPR) { SPR = { rt: new THREE.WebGLRenderTarget(800, 1320), cam: new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 100), px: new Uint8Array(800 * 1320 * 4), big: document.createElement('canvas') }; SPR.rt.texture.encoding = THREE.sRGBEncoding; SPR.big.width = 800; SPR.big.height = 1320; }
   var r = H.root, par = r.parent, P0 = r.position.clone(), R0 = r.rotation.clone(), S0 = r.scale.clone(), v0 = r.visible, hv = H.hap.visible, fv = H.f.h.visible, aR = H.f.armR.rotation.z, aL = H.f.armL.rotation.z;
-  BK.sc.add(r); r.position.set(0, 0, 0); r.rotation.set(0, 0.32, 0); r.scale.setScalar(1); r.visible = true; H.hap.visible = !!happy; H.f.h.visible = !happy; H.f.armR.rotation.z = happy ? 1.1 : 0.12; H.f.armL.rotation.z = happy ? -0.35 : -0.12;
+  BK.sc.add(r); r.position.set(0, 0, 0); r.rotation.set(0, 0.32, 0); r.scale.setScalar(1); r.visible = true; H.hap.visible = !!happy; H.f.h.visible = !happy; H.f.armR.rotation.z = happy ? 1.1 : 0.12; H.f.armL.rotation.z = happy ? -0.35 : -0.12; H.body.position.set(0, 0, 0); H.body.scale.set(1, 1, 1); H.body.rotation.set(0, 0, 0); H.f.armR.rotation.x = 0; H.f.armL.rotation.x = 0;
   // samme ramme som pappfiguren: 400:660, føttene 15 % opp, figuren 80 % av høyden
   var hs = H.hgt / 0.80, ws = hs * 400 / 660, c = SPR.cam; c.left = -ws / 2; c.right = ws / 2; c.bottom = -0.15 * hs; c.top = 0.85 * hs; c.near = 0.1; c.far = H.hgt * 20; c.position.set(0, 0, H.hgt * 6); c.lookAt(0, 0, 0); c.position.y = 0; c.updateProjectionMatrix(); c.updateMatrixWorld();
   var oc = new THREE.Color(); R.getClearColor(oc); var oa = R.getClearAlpha(), ot = R.getRenderTarget();
