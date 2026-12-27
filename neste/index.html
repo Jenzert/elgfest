@@ -26009,6 +26009,20 @@ html:is(.jul,.pask) #stage #info.info{top:29px;z-index:9}
 #phone .ph .bidb{min-height:58px;padding:8px 4px}
 #phone .ph:has(> .ahib) > .pq{margin:0}
 }
+/* løft 196: Gjettometer på mobil liggende – spørsmål og «Send» til venstre, tallvelgeren til høyre */
+@media (orientation:landscape) and (max-height:520px){
+#phone .ph:has(> .ebox){display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);column-gap:18px;row-gap:6px;align-content:start}
+#phone .ph:has(> .ebox) > *{grid-column:1;min-width:0}
+#phone .ph:has(> .ebox) > .top{grid-column:1 / -1}
+#phone .ph:has(> .ebox) > .ebox{grid-column:2;grid-row:2 / span 4;margin:0;padding:10px 14px;align-self:start}
+#phone .ph:has(> .ebox) > .step{grid-row:2}
+#phone .ph:has(> .ebox) > .pq{grid-row:3;margin:0}
+#phone .ph:has(> .ebox) > .send{grid-row:4;min-height:0;height:50px;align-self:start}
+#phone .ph:has(> .ebox) > .tl{grid-row:5}
+#phone .ph .ebox .ebig{font-size:44px}
+#phone .ph .ebox .ebtns{gap:6px}
+#phone .ph .ebox .ebtns > .estp{min-height:0;height:38px;padding:0 4px}
+}
 
 </style>
 <script id="studioJs">/* STUDIO: legger studio-lagene inn i #stage .bg og slår dem på utenfor lobbyen */
