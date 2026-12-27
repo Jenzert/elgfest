@@ -26168,6 +26168,11 @@ html:is(.jul,.pask) #stage #info.info{top:29px;z-index:9}
 #phone .ph:has(> textarea) > .spcard{grid-column:1;grid-row:2 / span 2;margin:0;align-self:start}
 #phone .ph:has(> textarea):has(> .spcard) > .pq{grid-row:4 / span 4;align-self:start}
 }
+/* løft 209: Tegnestafett «Hva er dette?» på mobil liggende – tegningen stor til venstre, svaret og Send til høyre */
+@media (orientation:landscape) and (max-height:520px){
+#phone .ph:has(> .sgpaper) > .sgpaper{grid-column:1;grid-row:3 / span 6;width:auto;height:calc(100svh - 120px);max-width:none;min-width:0;justify-self:center;align-self:start;margin:0;aspect-ratio:1}
+#phone .ph:has(> .sgpaper) > .pq,#phone .ph:has(> .sgpaper) > .kpbud{display:none}
+}
 
 </style>
 <script id="studioJs">/* STUDIO: legger studio-lagene inn i #stage .bg og slår dem på utenfor lobbyen */
