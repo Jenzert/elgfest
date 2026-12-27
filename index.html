@@ -30030,6 +30030,84 @@ window.__dgQ = function (t) { t = String(t == null ? '' : t).trim(); if (/^«[^�
     Object.keys(MORE).forEach(function (k) { var c = SPY_CATS[k]; if (!c || !c.w) { return; } Object.keys(MORE[k]).forEach(function (w) { if (!c.w[w]) { c.w[w] = MORE[k][w]; } }); });
   } catch (e) {}
 })();
+/* løft 265–279: elgen får nye replikker i 15 spill (samme plassholdere som før, bare lagt til i lister som allerede blir trukket tilfeldig). Ta ut: slett denne blokken */
+(function () {
+  function more(o, key, xs) { if (!o || !Array.isArray(o[key])) { return; } xs.forEach(function (x) { if (o[key].indexOf(x) < 0) { o[key].push(x); } }); }
+  try {
+    /* 265 Svarduell */
+    more(LINES, 'write', ['Skriv noe du ikke tør si høyt.', 'Halvveis. Noen har ikke begynt. Jeg ser deg.']);
+    more(LINES, 'vote', ['Stem med hjertet. Eller magen. Ikke hjernen.', 'Velg den som fikk deg til å fnise.']);
+    more(LINES, 'win', ['{n} vant. Skriv det i dagboka.', '{n} tar duellen. Mamma blir stolt.']);
+    more(LINES, 'tie', ['Uavgjort. Dere får dele æren. Og skammen.']);
+    more(LINES, 'scores', ['{n} på topp. Ikke slapp av.']);
+    /* 266 Elgtegning */
+    more(DRAW_LINES, 'draw', ['Tegn som om ingen ser på. For det gjør alle.', 'Det trenger ikke være pent. Det er ikke pent.']);
+    more(DRAW_LINES, 'look', ['Dette skal visst henge på et museum. I kjelleren.', 'Jeg ser … noe. Jeg vet ikke hva.']);
+    more(DRAW_LINES, 'lie', ['Lyv, men lyv troverdig.']);
+    more(DRAW_LINES, 'guess', ['Bare én er ekte. Velg med omhu.']);
+    /* 267 Bløffbingo */
+    more(BINGO_LINES, 'q', ['Fakta, eller fake? {q}', 'Denne er rar, men sann. {q}']);
+    more(BINGO_LINES, 'lie', ['Lyv så godt at du nesten tror på det selv.']);
+    more(BINGO_LINES, 'pick', ['Én er sann. Resten er kreative.']);
+    more(BINGO_LINES, 'truth', ['Riktig svar: «{t}». {c} har lest seg opp.']);
+    /* 268 Hvem i rommet */
+    more(WHO_LINES, 'vote', ['Pek ut noen. Det er det vennskap handler om.']);
+    more(WHO_LINES, 'win', ['{n}. Ingen protester? Nei. Greit.', 'Rommet valgte {n}. Rommet er brutalt.']);
+    more(WHO_LINES, 'right', ['{c} leser rommet som en bok.']);
+    more(WHO_LINES, 'none', ['Ingen traff. Dere er fremmede for hverandre.']);
+    /* 269 Slagordfabrikken */
+    more(SHIRT_LINES, 'draw', ['Tegn noe du ville hatt på brystet. Offentlig.']);
+    more(SHIRT_LINES, 'slog', ['Skriv noe som får folk til å snu seg på gata.']);
+    more(SHIRT_LINES, 'vote', ['Hvilken skjorte tar du på deg på første date?']);
+    /* 270 Sabotasjequiz */
+    more(QUIZ_LINES, 'ask', ['Klokka tikker. Det gjør også hjernen din. Håper jeg.', 'Ikke google. Jeg ser deg.']);
+    more(QUIZ_LINES, 'all', ['Alle visste det. Neste blir verre.']);
+    more(QUIZ_LINES, 'none', ['Ingen visste det. Jeg skal skrive det på tavla.']);
+    more(QUIZ_LINES, 'fast', ['{n} svarte før jeg var ferdig med spørsmålet.']);
+    /* 271 Auksjon i skogen */
+    more(AUK_LINES, 'open', ['Et ekte mesterverk. Eller en kaffeflekk. Hvem byr?', 'Startbud? Ingen? Kom igjen, det er kunst!']);
+    more(AUK_LINES, 'sold', ['{n} kjøper for {v} nøtter. Modig investering.']);
+    more(AUK_LINES, 'war', ['Nå blir det dyrt.', 'Lommebøkene er fremme!']);
+    more(AUK_LINES, 'hi', ['{n} handlet smart. Denne stiger i verdi.']);
+    more(AUK_LINES, 'lo', ['{n} betalte for mye. Den var verdt {v}. Jeg ler litt.']);
+    /* 272 Tegnestafett */
+    more(STAF_LINES, 'write', ['Skriv noe som er umulig å tegne. Ondskap er lov.']);
+    more(STAF_LINES, 'draw', ['Tegn det du ser for deg. Ikke det du kan.']);
+    more(STAF_LINES, 'guess', ['Hva i all verden har de tegnet? Gjett.']);
+    more(STAF_LINES, 'miss', ['Det der er ikke engang samme planet.']);
+    more(STAF_LINES, 'hit', ['{n} så det med en gang. Imponerende.']);
+    /* 273 Elgposter */
+    more(SPY_LINES, 'hint', ['Ett ord. Ikke avslør deg. Ikke vær for vag.']);
+    more(SPY_LINES, 'vote', ['Noen her har ingen anelse. Hvem?']);
+    more(SPY_LINES, 'caught', ['Haha! {n} er tatt med buksene nede.']);
+    more(SPY_LINES, 'free', ['{n} lurte alle. Gi den spionen en medalje.']);
+    /* 274 Skogsrådet */
+    more(RAAD_LINES, 'morning', ['God morgen. Noen sov godt. Noen sov med ett øye åpent.']);
+    more(RAAD_LINES, 'day', ['Snakk sammen. Noen lyver. Kanskje alle.']);
+    more(RAAD_LINES, 'nudge', ['Noen er veldig stille. Det er mistenkelig.']);
+    more(RAAD_LINES, 'notSafe', ['Ulvene er fortsatt blant oss. Hold øynene åpne.']);
+    /* 275 Tidslinja */
+    more(TID_LINES, 'place', ['Hvor på tidslinja hører dette hjemme?', 'Tenk tilbake. Langt tilbake. Eller ikke.']);
+    /* 276 Gjettometer */
+    more(EST_LINES, 'ask', ['Gjett hva du vil. Fasiten bryr seg ikke.']);
+    more(EST_LINES, 'drum', ['Det riktige svaret er …']);
+    more(EST_LINES, 'win', ['{n} var nærmest. Har du jukset?']);
+    more(EST_LINES, 'far', ['{n} bommet med {d}. Det er ikke engang samme fylke.']);
+    /* 277 Hvem skrev? */
+    more(SKREV_LINES, 'write', ['Skriv noe sant. Eller noe som høres sant ut.']);
+    more(SKREV_LINES, 'guess', ['Se dere rundt. Noen rødmer.']);
+    more(SKREV_LINES, 'who', ['Det var {n}. Jeg sier ingenting.']);
+    more(SKREV_LINES, 'fooled', ['{n} har pokerfjes i verdensklasse.']);
+    /* 278 Elgreflekser */
+    more(RF_LINES, 'ready', ['Følg med …', 'Snart …']);
+    more(RF_LINES, 'win', ['{n} har reflekser som en elg på glattis. Altså raske.']);
+    more(RF_LINES, 'early', ['{n}, vent på det!']);
+    /* 279 Elgdilemma */
+    more(DM_LINES, 'ask', ['Ingen riktige svar. Bare morsomme.', 'Velg det du ville valgt klokka tre om natta.']);
+    more(DM_LINES, 'win', ['Folket valgte {x}. Folket er rart.']);
+    more(DM_LINES, 'alone', ['{n} står alene. Det krever mot. Eller dårlig smak.']);
+  } catch (e) {}
+})();
 
 </script>
 <style id="slikCss">/* Slik spiller du: forklaringsvideo før hvert spill (slik.js) */
