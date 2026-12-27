@@ -26199,6 +26199,16 @@ html:is(.jul,.pask) #stage #info.info{top:29px;z-index:9}
 #phone .ph .vcp-dark::after{grid-column:1;grid-row:1 / span 3;margin:0}
 #phone .ph .vcp-dark b{font-size:60px}
 }
+/* løft 213: «Endre figur» på mobil liggende – figuren og Lagre til venstre, valgene til høyre (ruller i egen boks) */
+@media (orientation:landscape) and (max-height:520px){
+#phone .ph .lked{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);grid-template-rows:1fr auto;column-gap:18px;row-gap:8px;align-items:start;height:calc(100svh - 82px)}
+#phone .ph .lked > *{grid-column:2;width:auto;margin:0}
+#phone .ph .lked > .lkprev{grid-column:1;grid-row:1;justify-self:center;align-self:center;zoom:.64}
+#phone .ph .lked > .lkrows{grid-row:1;max-height:100%;overflow:auto;overscroll-behavior:contain;padding-right:4px;align-self:stretch}
+#phone .ph .lked > .lksf{grid-row:2}
+#phone .ph .lked > .lksf > .lknote{display:none}
+#phone .ph .lked > .lkbar{grid-column:1;grid-row:2;position:static}
+}
 
 </style>
 <script id="studioJs">/* STUDIO: legger studio-lagene inn i #stage .bg og slår dem på utenfor lobbyen */
