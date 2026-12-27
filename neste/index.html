@@ -26191,6 +26191,13 @@ html:is(.jul,.pask) #stage #info.info{top:29px;z-index:9}
 #phone .ph .vcp-wait h2{font-size:28px;margin-top:0}
 #phone .ph .vcp-wait.now .vcp-eye{font-size:60px}
 }
+/* løft 212: «Pssst. Noe skjer på TV-en» på mobil liggende – de røde øynene i mørket ved siden av teksten, ikke under kanten */
+@media (orientation:landscape) and (max-height:520px){
+#phone .ph .vcp-dark{padding:14px 10px 0;display:grid;grid-template-columns:auto auto;justify-content:center;align-items:center;column-gap:34px}
+#phone .ph .vcp-dark > *{grid-column:2}
+#phone .ph .vcp-dark::after{grid-column:1;grid-row:1 / span 3;margin:0}
+#phone .ph .vcp-dark b{font-size:60px}
+}
 
 </style>
 <script id="studioJs">/* STUDIO: legger studio-lagene inn i #stage .bg og slår dem på utenfor lobbyen */
