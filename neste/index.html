@@ -26217,6 +26217,11 @@ html:is(.jul,.pask) #stage #info.info{top:29px;z-index:9}
 #phone .ph:has(> .jhero) > h2,#phone .ph:has(> .jhero) > h1{margin-top:0}
 #phone .ph:has(> .jhero) > p{margin-top:0;margin-bottom:4px;font-size:14px}
 }
+/* løft 215: quiz på små mobiler liggende (iPhone SE) – litt lavere svarknapper så alle fire får plass, også med sabotasje */
+@media (orientation:landscape) and (max-height:360px){
+#phone .ph .qbtn{min-height:58px;padding-top:6px;padding-bottom:6px}
+#phone .ph:has(.qbtn) > .pq{padding-top:8px;padding-bottom:8px}
+}
 
 </style>
 <script id="studioJs">/* STUDIO: legger studio-lagene inn i #stage .bg og slår dem på utenfor lobbyen */
