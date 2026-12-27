@@ -29987,6 +29987,27 @@ window.__dgQ = function (t) { t = String(t == null ? '' : t).trim(); if (/^«[^�
   }
   var t = setInterval(function () { if (build()) { clearInterval(t); } }, 1200);
 })();
+/* løft 250–257: Elgposter – seks nye kategorier (Musikk, Kjøkken, Vinter, TV og film, Kjøretøy, Kroppen) og flere ord i Jobb og Fest. Ta ut: slett denne blokken */
+(function () {
+  try {
+    if (typeof SPY_CATS !== 'object') { return; }
+    var NEW = {
+      'Musikk': { g: ['lyd', 'sang', 'konsert', 'rytme', 'høyt'], w: { 'Gitar': ['strenger', 'leirbål', 'plekter'], 'Trommer': ['takt', 'stikker', 'bråk'], 'Piano': ['tangenter', 'svart-hvitt', 'konsert'], 'Karaoke': ['mikrofon', 'falskt', 'tekst'], 'Korps': ['17. mai', 'uniform', 'marsj'], 'Festival': ['telt', 'gjørme', 'scene'], 'Opera': ['høye toner', 'kjole', 'drama'], 'DJ': ['miks', 'høretelefoner', 'dansegulv'], 'Kor': ['stemmer', 'kirke', 'jul'], 'Rap': ['rim', 'takt', 'raskt'] } },
+      'Kjøkken': { g: ['mat', 'hjemme', 'varmt', 'lage', 'oppvask'], w: { 'Kjøleskap': ['kaldt', 'lys', 'melk'], 'Stekepanne': ['egg', 'olje', 'sprut'], 'Brødrister': ['brød', 'pling', 'smuler'], 'Oppvaskmaskin': ['tallerkener', 'skum', 'tømme'], 'Vaffeljern': ['hjerter', 'røre', 'søndag'], 'Ostehøvel': ['brunost', 'norsk', 'skive'], 'Mikrobølgeovn': ['pling', 'rester', 'snurrer'], 'Kaffetrakter': ['morgen', 'filter', 'kopp'], 'Kjøkkenkniv': ['skarp', 'løk', 'skjærefjøl'], 'Kjele': ['koke', 'pasta', 'lokk'] } },
+      'Vinter': { g: ['kaldt', 'hvitt', 'ute', 'jul', 'mørkt'], w: { 'Snømann': ['gulrot', 'knapper', 'smelter'], 'Ski': ['smøring', 'løype', 'staver'], 'Akebrett': ['bakke', 'fort', 'plast'], 'Brøytebil': ['natt', 'brøytekant', 'gul'], 'Votter': ['hender', 'strikket', 'våte'], 'Skøyter': ['is', 'piruett', 'skarpe'], 'Nordlys': ['grønt', 'himmel', 'turister'], 'Snøball': ['kaste', 'kaldt', 'krig'], 'Peis': ['varmt', 'ved', 'flammer'], 'Ullundertøy': ['klør', 'varmt', 'lag'] } },
+      'TV og film': { g: ['skjerm', 'sofa', 'serie', 'kjent', 'kveld'], w: { 'Skam': ['NRK', 'russ', 'Oslo'], 'Farmen': ['gård', 'tvekamp', 'høner'], 'Grevinnen og hovmesteren': ['nyttårsaften', 'tiger', 'samme prosedyre'], 'Flåklypa': ['sykkel', 'Solan', 'Ludvig'], 'Star Wars': ['lyssverd', 'romskip', 'Jedi'], 'Harry Potter': ['trollstav', 'ugle', 'Galtvort'], 'Ringenes herre': ['ring', 'hobbit', 'Mordor'], 'Titanic': ['isfjell', 'skip', 'Rose'], 'Frost': ['snø', 'Elsa', 'slipp det løs'], 'Paradise Hotel': ['basseng', 'drama', 'utkastelse'] } },
+      'Kjøretøy': { g: ['fort', 'reise', 'hjul', 'kjøre', 'stort'], w: { 'Traktor': ['gård', 'sakte', 'grønn'], 'Ferje': ['bilkø', 'vaffel', 'fjord'], 'Trikk': ['skinner', 'Oslo', 'ring-ring'], 'Moped': ['16 år', 'hjelm', 'bråk'], 'Helikopter': ['propell', 'lander', 'høyt'], 'Sparkesykkel': ['el', 'fortau', 'leie'], 'Campingbil': ['ferie', 'seng', 'sakte'], 'Tog': ['skinner', 'forsinket', 'konduktør'], 'Seilbåt': ['vind', 'mast', 'sommer'], 'Taxi': ['natt', 'dyr', 'kø'] } },
+      'Kroppen': { g: ['meg', 'alle har', 'lege', 'bevege', 'vondt'], w: { 'Nese': ['snørr', 'lukte', 'nys'], 'Albue': ['knoke', 'bøye', 'vondt å slå'], 'Navle': ['lo', 'magen', 'innie'], 'Tunge': ['smake', 'rød', 'rekke'], 'Knær': ['bøye', 'skrubbsår', 'knirk'], 'Øyenbryn': ['hår', 'heve', 'over øynene'], 'Tær': ['ti', 'sokker', 'lilletå'], 'Hjerte': ['banke', 'kjærlighet', 'pumpe'], 'Ører': ['høre', 'øredobber', 'voks'], 'Hår': ['frisør', 'krøller', 'gel'] } }
+    };
+    Object.keys(NEW).forEach(function (k) { if (!SPY_CATS[k]) { SPY_CATS[k] = NEW[k]; } });
+    var MORE = {
+      'Jobb': { 'Tannlege': ['bor', 'gape', 'hull'], 'Politi': ['blålys', 'uniform', 'bot'] },
+      'Sport': { 'Curling': ['kost', 'stein', 'is'], 'Skihopp': ['bakke', 'svev', 'telemark'] },
+      'Fest': { 'Ølpong': ['kopper', 'ball', 'bord'], 'Nachspiel': ['natt', 'sofa', 'etterpå'] }
+    };
+    Object.keys(MORE).forEach(function (k) { var c = SPY_CATS[k]; if (!c || !c.w) { return; } Object.keys(MORE[k]).forEach(function (w) { if (!c.w[w]) { c.w[w] = MORE[k][w]; } }); });
+  } catch (e) {}
+})();
 
 </script>
 <style id="slikCss">/* Slik spiller du: forklaringsvideo før hvert spill (slik.js) */
