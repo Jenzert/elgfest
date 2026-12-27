@@ -26268,6 +26268,13 @@ html:is(.jul,.pask) #stage #info.info{top:29px;z-index:9}
 #phone .ph.drawing > .send{min-height:0;height:68px;margin-top:6px}
 #phone .ph.drawing > .pq{margin:0}
 }
+/* løft 221: Elgtegning TV «Hvem lurte hvem?» med 6 lapper – lista gikk ut over kanten, så det riktige svaret nederst ble kuttet. Samme kompakte lapper som ved 7+ */
+#s-draw .dopts:has(> .dopt:nth-child(6)){gap:6px}
+#s-draw .dopts:has(> .dopt:nth-child(6)) > .dopt{padding:6px 14px;gap:2px}
+#s-draw .dopts:has(> .dopt:nth-child(6)) > .dopt .tx{font-size:19px;line-height:1.12}
+#s-draw .dopts:has(> .dopt:nth-child(6)) > .dopt .au,#s-draw .dopts:has(> .dopt:nth-child(6)) > .dopt .au small{font-size:13.5px;line-height:1}
+#s-draw .dopts:has(> .dopt:nth-child(6)) > .dopt .vt{position:absolute;right:14px;bottom:3px}
+#s-draw .dopts:has(> .dopt:nth-child(6)) > .dopt .vt .figw{zoom:.8}
 
 </style>
 <script id="studioJs">/* STUDIO: legger studio-lagene inn i #stage .bg og slår dem på utenfor lobbyen */
