@@ -25884,6 +25884,19 @@ html:is(.jul,.pask) #stage #info.info{top:29px;z-index:9}
 #s-scores .board.n4:not(:has(> .brow:nth-child(4))){height:286px}
 #s-scores .board.n4:not(:has(> .brow:nth-child(4))) > .brow{translate:0 13px}
 #s-scores .board.n4:not(:has(> .brow:nth-child(3))){height:200px}
+/* løft 173: mobil på tvers (landskap) – «Bli med»-skjermen var én lang kolonne der romkoden og knappen lå under kanten; nå figurene til venstre og skjemaet til høyre, alt synlig uten å rulle */
+@media (orientation:landscape) and (max-height:520px){
+#phone .ph:has(> .jhero){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:28px;row-gap:4px;align-content:start}
+#phone .ph:has(> .jhero) > *{grid-column:2}
+#phone .ph:has(> .jhero) > .top{grid-column:1;grid-row:1}
+#phone .ph:has(> .jhero) > .jhero{grid-column:1;grid-row:2/span 8;align-self:start;position:sticky;top:12px;margin:0}
+#phone .ph:has(> .jhero) > h3{margin-top:2px;font-size:24px}
+#phone .ph:has(> .jhero) > h3 + p{margin:0 0 4px}
+#phone .ph:has(> .jhero) > label{margin:4px 0 2px}
+#phone .ph:has(> .jhero) > #codeIn{height:54px;font-size:30px}
+#phone .ph:has(> .jhero) > #nameIn{height:46px}
+#phone .ph:has(> .jhero) > .send{min-height:0;height:48px;margin-top:8px}
+}
 
 </style>
 <script id="studioJs">/* STUDIO: legger studio-lagene inn i #stage .bg og slår dem på utenfor lobbyen */
