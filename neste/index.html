@@ -16931,6 +16931,10 @@ function sync(K, f, H, t, hero) {
     var bb = u * Math.PI * 2 * 1.6 + ph; rz = 0.75 + 0.12 * Math.sin(bb * 2); lz = -0.75 - 0.12 * Math.sin(bb * 2 + 1); rx = -0.9 - 0.35 * Math.max(0, Math.sin(bb)); lx = -0.9 - 0.35 * Math.max(0, Math.sin(bb + Math.PI));
     bz = 0.09 * Math.sin(bb / 2); by = 0.012 * hg * Math.abs(Math.sin(bb)); sy = 1 - 0.02 * Math.abs(Math.cos(bb)); sx = 1 + 0.01 * Math.abs(Math.cos(bb)); hx = 0.12; hz = -0.6 * bz;
   }
+  else if (K.figs.length === 2 && /^(lead|meas|cat)$/.test(K.mode) && K.won >= 0) {
+    // den som taper i en tomannsscene: senker hodet, armene henger, sukker
+    var sd = smt(0, 0.6, t - K.won); hx = hx * (1 - sd) + 0.32 * sd; hz = hz * (1 - sd) + 0.08 * sd; rz = rz * (1 - sd) + 0.04; lz = lz * (1 - sd) - 0.04; sy = sy - 0.03 * sd + 0.01 * sd * Math.sin((t - K.won) * 1.4); sx = 1 + 0.5 * (1 - sy); bz = bz * (1 - sd) + 0.05 * sd;
+  }
   H.body.position.y = by; H.body.scale.set(sx, sy, sx); H.body.rotation.set(0, byaw, bz);
   H.f.head.rotation.set(hx, hy, hz);
   H.f.armR.rotation.x = rx; H.f.armR.rotation.z = rz; H.f.armL.rotation.x = lx; H.f.armL.rotation.z = lz;
