@@ -29829,6 +29829,15 @@ window.__dgQ = function (t) { t = String(t == null ? '' : t).trim(); if (/^«[^�
     ]);
   } catch (e) {}
 })();
+/* løft 226: flere oppgaver i Slagordfabrikken (tegn + slagord) og Auksjon i skogen (skatter). Hopper over duplikater. Ta ut: slett denne blokken */
+(function () {
+  function addS(arr, items) { if (!Array.isArray(arr)) { return; } var seen = {}; arr.forEach(function (x) { seen[String(x).toLowerCase()] = 1; }); items.forEach(function (x) { if (!seen[x.toLowerCase()]) { seen[x.toLowerCase()] = 1; arr.push(x); } }); }
+  try {
+    addS(SHIRT_DRAW, ['Tegn en elg som går på ski', 'Tegn en snømann i badetøy', 'Tegn en blåbærtue med solbriller', 'Tegn en rein som kjører taxi', 'Tegn en troll-influencer', 'Tegn en tannbørste på ferie', 'Tegn en sjørøver-elg', 'Tegn en lykkelig mandag', 'Tegn en ugle som er sliten', 'Tegn en kaktus som vil ha en klem', 'Tegn en tomat som er flau', 'Tegn en elg i badekaret', 'Tegn en hamster med jetpack', 'Tegn juleribba som superhelt', 'Tegn en kanelbolle med krone']);
+    addS(SHIRT_SLOG, ['Et slagord for en elg på dating-app', 'Det du sier når noen tar den siste kanelbollen', 'Et motto for den som alltid glemmer navn', 'Det snømannen sier i april', 'Et slagord for brunost på pizza', 'Det du skriver på lappen til naboen om vaskerommet', 'Et motto for den som alltid er sulten', 'Det trollet sier når sola står opp', 'Et slagord for en sokk uten makker', 'Det du sier når du våkner på feil buss', 'Et motto for den som alltid vinner Monopol', 'En reklame for verdens tregeste internett']);
+    addS(AUK_DRAW, ['En pose med morgenhumør', 'En gyllen kanelbolle', 'Elgens reservegevir', 'En paraply som bare virker inne', 'Et glass med syttende mai', 'En lommelykt som lyser mørke', 'Vikingenes glemte grillspyd', 'En ostehøvel med to blad', 'En sko som alltid går hjem', 'Et kompass som peker mot pizza', 'Nordlys på boks', 'En hjelm som gir deg gode ideer']);
+  } catch (e) {}
+})();
 
 </script>
 <style id="slikCss">/* Slik spiller du: forklaringsvideo før hvert spill (slik.js) */
