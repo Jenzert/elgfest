@@ -26222,6 +26222,17 @@ html:is(.jul,.pask) #stage #info.info{top:29px;z-index:9}
 #phone .ph .qbtn{min-height:58px;padding-top:6px;padding-bottom:6px}
 #phone .ph:has(.qbtn) > .pq{padding-top:8px;padding-bottom:8px}
 }
+/* løft 216: nettbrett som kontroller (iPad o.l.) – større tekst og ikoner, så det ikke blir bitteliten skrift på kjempestore knapper */
+@media (min-width:880px) and (min-height:600px){
+#phone .ph{max-width:1000px;margin-left:auto;margin-right:auto}
+#phone .ph > .pq{font-size:26px;line-height:1.25;padding-top:16px;padding-bottom:16px}
+#phone .ph > .step{font-size:17px}
+#phone .ph .qbtn > span{font-size:32px}
+#phone .ph .qbtn > i{width:70px;height:70px;font-size:36px}
+#phone .ph > button.opt{font-size:22px;min-height:74px}
+#phone .ph > .send{font-size:24px;min-height:68px}
+#phone .ph > textarea{font-size:22px}
+}
 
 </style>
 <script id="studioJs">/* STUDIO: legger studio-lagene inn i #stage .bg og slår dem på utenfor lobbyen */
