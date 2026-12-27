@@ -26184,6 +26184,14 @@ html:is(.jul,.pask) #stage #info.info{top:29px;z-index:9}
 #phone .ph:has(> .center > .pstage) > .center > .pstage{grid-column:1;grid-row:2 / span 12;align-self:start;justify-self:center;margin-top:18px}
 #phone .ph:has(> .center > .pstage) > .center > h3{font-size:24px;line-height:1.1}
 }
+/* løft 211: vibe check-ventingen og Djevelelgens dom på mobil liggende – Djevelelgen ved siden av kortet i stedet for under kanten */
+@media (orientation:landscape) and (max-height:520px){
+#phone .ph .vcp-wait:has(> .vcp-k){display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:22px;align-items:center;justify-items:center;padding-top:4px}
+#phone .ph .vcp-wait:has(> .vcp-k) > *{grid-column:2;margin-left:auto;margin-right:auto}
+#phone .ph .vcp-wait:has(> .vcp-k) > .vcp-k{grid-column:1;grid-row:1 / span 6;margin:0;max-height:calc(100svh - 110px);width:auto!important}
+#phone .ph .vcp-wait h2{font-size:28px;margin-top:0}
+#phone .ph .vcp-wait.now .vcp-eye{font-size:60px}
+}
 
 </style>
 <script id="studioJs">/* STUDIO: legger studio-lagene inn i #stage .bg og slår dem på utenfor lobbyen */
