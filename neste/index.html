@@ -11304,7 +11304,7 @@ await podium();
 phase('end'); H.awd = null; $('awBox').textContent = ''; if ($('fmBoard')) { $('fmBoard').remove(); } if (kinoOk()) { await kinoWinner(); } else { await curtain('Og vinneren er …', 'Elgfest'); } show('s-end'); info('');
 var now = H.players.slice().sort(function (a, b) { return b.s - a.s; }); var w = now[0];
 stage.classList.add('mhide'); await wait(220); setLayout('wide'); withLadies(true); later(700, function () { stage.classList.remove('mhide'); });
-var ids2 = GAMES.filter(function (g) { return g.open; }).map(function (g) { return g.id; }); $('nextBtn').textContent = 'Neste: ' + gameById(ids2[(ids2.indexOf(H.game) + 1) % ids2.length]).name + ' →';
+$('nextBtn').textContent = 'Neste: ' + gameById(nextGameId()).name + ' →';
 var wt = $('winTxt'); wt.textContent = ''; if (w) { var wa = figEl(w.a, 'happy', 250, w.c); wa.classList.add('wava', 'cheer'); wt.appendChild(wa); } var wtop = w ? now.filter(function (q) { return q.s === w.s; }) : []; if (wtop.length > 1) { var w2 = wtop[1], wb = figEl(w2.a, 'happy', 250, w2.c); wb.classList.add('wava', 'wava2', 'cheer'); wt.appendChild(wb); } wt.appendChild(document.createTextNode(wtop.length > 1 ? (window.elgNavn ? elgNavn(wtop.map(function (q) { return q.n; }), H.players.length).replace(/^Alle sammen$/, 'Alle') : wtop.map(function (q) { return q.n; }).join(' og ')) + ' vinner!' : (w ? w.n : 'Ingen') + ' vinner!')); wt.appendChild(h('small', null, w ? w.s + (H.game === 'chug' ? (w.s === 1 ? ' chug' : ' chugger') : ' poeng') : '')); var se = $('s-end'); se.classList.remove('go'); void se.offsetWidth;
 await wait(900); curtainOpen(); await wait(600); se.classList.add('go'); confetti(); later(900, function () { hearts(16, ['👏', '🎉', '✨', '👏']); }); later(1300, function () { confetti(); }); SFX.play('fanfare'); mood('ler'); say(fill(LINES.end, { n: wtop.length > 1 ? wtop.map(function (q) { return q.n; }).join(' og ') : (w ? w.n : 'Ingen') }), 'ler', 4000);
 await wait(4500); mood('chill'); if (H.phase === 'end') { awards().then(fmEndBoard).catch(function () {}); }
@@ -17135,7 +17135,8 @@ function toLobby(nx) { if (H.toL) { return; } if (H.phase !== 'end') { backToLob
 $('againBtn').addEventListener('click', function () { toLobby(); });
 // living figures: now and then someone does a little something
 setInterval(function () { var all = Array.prototype.filter.call(document.querySelectorAll('#stage .figw'), function (f) { return f.offsetParent && !/typing|cheer|act-/.test(f.className); }); if (!all.length) { return; } var f = all[Math.floor(Math.random() * all.length)], a = pick(['hop', 'wave', 'spin', 'look', 'wiggle', 'look', 'wave']); f.classList.add('act-' + a); setTimeout(function () { f.classList.remove('act-' + a); }, 1300); }, 1400);
-$('nextBtn').addEventListener('click', function () { var ids = GAMES.filter(function (g) { return g.open; }).map(function (g) { return g.id; }); var nx = ids[(ids.indexOf(H.game) + 1) % ids.length]; toLobby(nx); });
+function nextGameId() { var ids = GAMES.filter(function (g) { return g.open; }).map(function (g) { return g.id; }), i0 = ids.indexOf(H.game), pd = window.__dgPlayed || {}; for (var j = 1; j < ids.length; j++) { var c = ids[(i0 + j) % ids.length]; if (!pd[c]) { return c; } } return ids[(i0 + 1) % ids.length]; }
+$('nextBtn').addEventListener('click', function () { toLobby(nextGameId()); });
 $('asPlayer').addEventListener('click', function () { switchMode('phone'); });
 (function () { var ab = $('animBtn'); if (!ab) { return; }
 var A = [
