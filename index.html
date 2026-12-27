@@ -26283,6 +26283,37 @@ html:is(.jul,.pask) #stage #info.info{top:29px;z-index:9}
 #qSab .sabt b{font-size:31px;line-height:1.06;text-wrap:balance}
 /* løft 223: Sabotasjequiz, Gjettometer og Bløffbingo TV – ved spørsmål på én linje stakk ELGFEST-neonskiltet ut under spørsmålskortet (halve bokstaver). Kortet er nå alltid like høyt som to linjer og dekker skiltet */
 #s-quiz #qQ,#s-who.est #wQ,#s-bingo #bQ{min-height:130px;box-sizing:border-box}
+/* løft 224: levende kulisser (se daglig.js). Bare transform/opacity, få elementer */
+.dgAmb{position:absolute;inset:0;pointer-events:none;overflow:hidden;opacity:0;transition:opacity .8s ease;container-type:size}
+#stage.studioOn .dgAmb{opacity:1}
+.dgAmbG{position:absolute;inset:0;display:none}
+#stage[data-kulisse=arena] .dgAmb-arena,#stage[data-kulisse=kasino] .dgAmb-kasino,#stage[data-kulisse=skog] .dgAmb-skog,#stage[data-kulisse=bar] .dgAmb-bar,#stage[data-kulisse=detektiv] .dgAmb-detektiv,#stage[data-kulisse=galleri] .dgAmb-galleri,#stage[data-kulisse=arkade] .dgAmb-arkade{display:block}
+.dgAmb i{position:absolute;display:block;will-change:transform,opacity}
+/* arena: blits fra mobiler i publikum */
+.dgAfl{width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;background:radial-gradient(circle,#fff 0 12%,rgba(220,235,255,.85) 22%,rgba(160,200,255,0) 70%);opacity:0;animation:dgAfl var(--d,7s) linear infinite}
+@keyframes dgAfl{0%,93%,100%{opacity:0;transform:scale(.4)}94%{opacity:1;transform:scale(1.15)}96.5%{opacity:.25;transform:scale(.8)}}
+/* kasino: spilleautomatene blinker */
+.dgAsl{width:46px;height:30px;margin:-15px 0 0 -23px;border-radius:50%;background:radial-gradient(ellipse,rgba(255,230,160,.75),rgba(255,190,90,0) 70%);mix-blend-mode:screen;opacity:0;animation:dgAsl var(--d,7s) ease-in-out infinite}
+@keyframes dgAsl{0%,70%,100%{opacity:0}74%{opacity:.9}78%{opacity:.2}82%{opacity:.85}88%{opacity:0}}
+/* skog: snø */
+.dgAsn{width:5px;height:5px;margin-left:-2px;border-radius:50%;background:rgba(255,255,255,.85);box-shadow:0 0 6px rgba(255,255,255,.6);opacity:0;animation:dgAsn calc(var(--d,7s) * 1.9) linear infinite}
+.dgAsn:nth-child(3n){width:3px;height:3px}.dgAsn:nth-child(4n){width:7px;height:7px;filter:blur(1px)}
+@keyframes dgAsn{0%{opacity:0;transform:translate(0,-10px)}8%{opacity:.9}50%{transform:translate(22px,52cqh)}92%{opacity:.8}100%{opacity:0;transform:translate(-6px,104cqh)}}
+/* bar: lysglimt som glir over flaskehylla */
+.dgAgl{width:28%;height:26%;margin:-13% 0 0 -14%;background:linear-gradient(100deg,rgba(255,255,255,0) 35%,rgba(255,240,210,.32) 50%,rgba(255,255,255,0) 65%);mix-blend-mode:screen;opacity:0;animation:dgAgl 9s ease-in-out infinite}
+@keyframes dgAgl{0%,55%{opacity:0;transform:translateX(-110%)}60%{opacity:1}85%{opacity:1}92%,100%{opacity:0;transform:translateX(110%)}}
+/* detektiv: skrivebordslampa flakker */
+.dgAlm{width:340px;height:240px;margin:-120px 0 0 -170px;border-radius:50%;background:radial-gradient(ellipse,rgba(255,214,140,.5),rgba(255,190,100,0) 65%);mix-blend-mode:screen;animation:dgAlm 11s steps(1) infinite}
+@keyframes dgAlm{0%,100%{opacity:1}61%{opacity:.35}62%{opacity:1}64%{opacity:.5}65%{opacity:1}88%{opacity:.7}89%{opacity:1}}
+/* galleri: lysekronene glitrer */
+.dgAch{width:14px;height:14px;margin:-7px 0 0 -7px;background:radial-gradient(circle,#fff 0 10%,rgba(255,240,200,.7) 22%,rgba(255,230,180,0) 60%);opacity:0;animation:dgAch var(--d,7s) ease-in-out infinite}
+.dgAch::before,.dgAch::after{content:"";position:absolute;left:50%;top:50%;width:18px;height:1.5px;margin:-.75px 0 0 -9px;background:linear-gradient(90deg,transparent,#fff,transparent)}
+.dgAch::after{transform:rotate(90deg)}
+@keyframes dgAch{0%,80%,100%{opacity:0;transform:scale(.3) rotate(0)}88%{opacity:1;transform:scale(1) rotate(45deg)}}
+/* arkade: automatskjermene flimrer */
+.dgAar{width:5%;height:7%;margin:-3.5% 0 0 -2.5%;background:linear-gradient(180deg,rgba(120,255,240,.22),rgba(255,120,220,.18));mix-blend-mode:screen;opacity:0;animation:dgAar var(--d,7s) steps(1) infinite}
+@keyframes dgAar{0%,100%{opacity:0}40%{opacity:.8}43%{opacity:.2}46%{opacity:.7}70%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.dgAmb{display:none}}
 
 </style>
 <script id="studioJs">/* STUDIO: legger studio-lagene inn i #stage .bg og slår dem på utenfor lobbyen */
@@ -29682,6 +29713,37 @@ window.__dgQ = function (t) { t = String(t == null ? '' : t).trim(); if (/^«[^�
       Array.prototype.forEach.call(bars, function (bar) { var b = bar.firstChild; if (b) { var w = getComputedStyle(b).width; b.style.transition = 'none'; b.style.width = w; } bar.classList.add('dgDone'); });
     } catch (e) {}
   }, 250);
+})();
+/* løft 224: levende kulisser – små, rolige bevegelser i bakgrunnen (blits i publikum, snø i skogen, glimt i flaskehylla, lampe som flakker, glitrende lysekroner, spilleautomater som blinker). Ta ut: slett denne blokken + .dgAmb i CSS */
+(function () {
+  var SPEC = {
+    arena: ['fl', [[9,38],[18,33],[27,44],[36,31],[47,40],[58,34],[66,45],[77,32],[88,40],[14,48],[83,49]]],
+    kasino: ['sl', [[6.6,49.5],[74.2,49.5],[79.8,49.5],[86.1,49.5],[92.7,49.5]]],
+    skog: ['sn', [[4,0],[11,0],[19,0],[26,0],[34,0],[41,0],[49,0],[57,0],[63,0],[70,0],[78,0],[85,0],[91,0],[97,0]]],
+    bar: ['gl', [[50,37]]],
+    detektiv: ['lm', [[93,47]]],
+    galleri: ['ch', [[29,11],[33,13],[48,11],[52,13],[67,11],[71,13],[31,15],[50,15],[69,15]]],
+    arkade: ['ar', [[4,76],[9,76],[90,76],[95,76]]]
+  };
+  function build() {
+    var st = document.getElementById('stage'), bg = st && st.querySelector('.bg');
+    if (!bg || bg.querySelector('.dgAmb')) { return !!bg; }
+    var w = document.createElement('div'); w.className = 'dgAmb'; w.setAttribute('aria-hidden', 'true');
+    Object.keys(SPEC).forEach(function (k) {
+      var g = document.createElement('div'); g.className = 'dgAmbG dgAmb-' + k;
+      SPEC[k][1].forEach(function (p, i) {
+        var s = document.createElement('i'); s.className = 'dgA' + SPEC[k][0];
+        s.style.left = p[0] + '%'; s.style.top = p[1] + '%';
+        s.style.animationDelay = (-(i * 1.37 + (i % 3) * 0.61) % 9).toFixed(2) + 's';
+        s.style.setProperty('--d', (6 + (i * 2.3) % 5).toFixed(2) + 's');
+        g.appendChild(s);
+      });
+      w.appendChild(g);
+    });
+    var anchor = bg.querySelector('.studioKorn'); bg.insertBefore(w, anchor ? anchor.nextSibling : null);
+    return true;
+  }
+  var t = setInterval(function () { if (build()) { clearInterval(t); } }, 1000);
 })();
 
 </script>
