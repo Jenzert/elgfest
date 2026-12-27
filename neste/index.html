@@ -25994,6 +25994,12 @@ html:is(.jul,.pask) #stage #info.info{top:29px;z-index:9}
 #phone .ph .pgrid > .pbtn > .figw{zoom:.72}
 #phone .ph .pgrid > .pbtn :is(span,b){max-width:100%;white-space:normal;overflow-wrap:anywhere;line-height:1.1;text-align:center}
 }
+/* løft 194: quizknappene på mobil liggende – ikon og svar på én linje, lavere knapper så alle fire får plass */
+@media (orientation:landscape) and (max-height:520px){
+#phone .ph .qgrid{gap:8px}
+#phone .ph .qbtn{flex-direction:row;justify-content:flex-start;gap:12px;min-height:72px;padding:8px 14px;text-align:left}
+#phone .ph .qbtn > span{flex:1;min-width:0}
+}
 
 </style>
 <script id="studioJs">/* STUDIO: legger studio-lagene inn i #stage .bg og slår dem på utenfor lobbyen */
