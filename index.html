@@ -7635,7 +7635,7 @@ var tl = root.querySelector('.tl'); if (!tl || !S.ps || !S.ps.dur) { return; }
 var l = left(), fb = tl.firstChild; if (!fb._i) { fb._i = 1; fb.style.transition = 'none'; fb.style.width = (100 * l / S.ps.dur).toFixed(1) + '%'; void fb.offsetWidth; fb.style.transition = ''; } fb.style.width = (100 * l / S.ps.dur).toFixed(1) + '%';
 tl.classList.toggle('low', l < T(10000));
 }
-var WAIT_TIPS = ['Mens du venter: øv på seiersdansen.', 'Elgen ser deg. Smil.', 'Djevelelgen kan dukke opp når som helst. Følg med.', 'Ikke kikk på mobilen til naboen. Elgen ser alt.', 'Det er lov å dømme de andre. Stille.', 'Visste du? En ekte elg løper 55 km/t. Vår elg gjør ikke det.', 'Strekk deg litt. Neste runde blir tøff.', 'Elgdamene følger med på hvem som er morsomst.', 'Tips: Frekt er ofte morsomt. Elgen er enig.', 'Pust ut. Du har gjort ditt beste. Kanskje.'];
+var WAIT_TIPS = ['Mens du venter: øv på seiersdansen.', 'Elgen ser deg. Smil.', 'Djevelelgen kan dukke opp når som helst. Følg med.', 'Ikke kikk på mobilen til naboen. Elgen ser alt.', 'Det er lov å dømme de andre. Stille.', 'Visste du? En ekte elg løper 55 km/t. Vår elg gjør ikke det.', 'Strekk deg litt. Neste runde blir tøff.', 'Elgdamene følger med på hvem som er morsomst.', 'Tips: Frekt er ofte morsomt. Elgen er enig.', 'Pust ut. Du har gjort ditt beste. Kanskje.', 'Tips: Det første svaret er ofte det morsomste.', 'Elgen har glemt navnet ditt. Han later som ikke.', 'Mens du venter: finn ut hvem som jukser.', 'Hold mobilen fast. Elgen har sett ting.', 'Visste du? Elger kan svømme langt. Vår elg flyter mest.', 'Tips: Pek på den som ler mest. Det er alltid noen.', 'Drikk vann innimellom. Elgen sier det, ikke mamma.', 'Mens du venter: øv på pokerfjeset.', 'Elgdamene har allerede valgt en favoritt. Det er kanskje deg.', 'Ikke se på svarene til de andre. Elgen ser deg.'];
 WAIT_TIPS.push('Elgen øver på stemmen sin. Ikke si noe.', 'Visste du? En ekte elg feller geviret hver vinter. Vår elg nekter.', 'Drikk vann. Eller brus. Elgen dømmer ikke.', 'Kongla har aldri tapt. Den har heller aldri spilt.', 'Visste du? Elgen kan dykke flere meter for å spise planter.', 'Det beste svaret er ofte det første du tenker på. Eller det andre.', 'Se rundt deg. Hvem ser skyldig ut?', 'Visste du? En elgokse kan veie over 600 kilo. Vår elg veier mest i stil.', 'Elgen sier: et godt svar varer evig. Et dårlig svar varer lenger.', 'Tips: Bruk navnet til noen i rommet. Det funker nesten alltid.');
 function tipLine(c) { var t = h('p', 'ptip'); var i = Math.floor(Math.random() * WAIT_TIPS.length); function nx() { if (!t.isConnected && t._st) { clearInterval(t._iv); return; } t._st = 1; i = (i + 1) % WAIT_TIPS.length; t.classList.remove('in'); void t.offsetWidth; t.textContent = WAIT_TIPS[i]; t.classList.add('in'); } nx(); t._iv = setInterval(nx, 5200); c.appendChild(t); return t; }
 function centerMsg(ph, big, title, txt) {
@@ -9209,7 +9209,13 @@ var FM_RULES = [
 'Ingen får peke på noen. Pek, og du drikker 1.',
 'Den som ler høyest neste runde, tar 1. Elgen hører alt.',
 'Alle må si «skål, elg» før de drikker. Glemmer du det, tar du 1 til.',
-'Ingen får si navn. Bruk kallenavn. Den som sier et navn, tar 1.'
+'Ingen får si navn. Bruk kallenavn. Den som sier et navn, tar 1.',
+'Ingen får si «ja» eller «nei» før neste slurkerunde. Feil koster 1.',
+'Alle må holde glasset med to hender. Én hånd koster 1.',
+'Den som sjekker mobilen, tar 1. Elgen ser deg.',
+'Ingen får banne. Hvert bannord koster 1.',
+'Alle må snakke med dialekt til neste slurkerunde. Glemmer du det, tar du 1.',
+'Den som sier «jeg», tar 1. Si «elgen» i stedet.'
 ];
 function fmMax() { return FM.on ? FM_MAX[FM.mi] : 0; }
 function fmTxt() { return !FM.on ? 'Av · vanlig spill' : fmMax() ? 'Maks ' + fmMax() + ' slurker per runde' : 'Ingen grense'; }
@@ -10517,7 +10523,11 @@ var JUL_FM_RULES = [
 'Ingen får si «sjefen». Kall sjefen «Store nisse». Feil koster 1.',
 'Den som nynner på en julesang, tar 1. Elgen hører alt.',
 'Alle skåler med venstre hånd til neste slurkerunde. Som en ekte nisse. Feil hånd koster 1.',
-'Ingen får snakke om ribbe eller pinnekjøtt. Ja, det er vanskelig. Det koster 1.'
+'Ingen får snakke om ribbe eller pinnekjøtt. Ja, det er vanskelig. Det koster 1.',
+'Ingen får si «nissen». Den som sier det, tar 1.',
+'Alle må ha et juletema i alt de sier. Glemmer du det, tar du 1.',
+'Den som nevner gaver, tar 1. Ja, også gaven fra sjefen.',
+'Alle må holde lillefingeren ute når de drikker, som på et fint julebord. Glemmer du det, tar du 1.'
 ];
 var JUL_FM_LINES = {
 on: ['Julebord og festmodus. Nå blir det tale.', 'Festmodus på julebord. Jeg tar ikke ansvar. Jeg er en elg i lue.'],
@@ -10808,7 +10818,11 @@ var PASK_FM_RULES = [
 'Ingen får peke. Det er påskekrim, og pekefingre er bevis. Feil koster 1.',
 'Den som sier «Kvikk Lunsj», må knekke en usynlig sjokolade og ta 1.',
 'Alle skåler med hånda over øynene, som mot sola. Feil koster 1.',
-'Ingen får si «ski» eller «hytte». Ja, det er vanskelig. Det koster 1.'
+'Ingen får si «ski» eller «hytte». Ja, det er vanskelig. Det koster 1.',
+'Ingen får si «egg». Den som sier det, tar 1.',
+'Alle må snakke som en påskekylling før de drikker. Glemmer du det, tar du 1.',
+'Den som nevner været, tar 1. Det er påske, alle snakker om været.',
+'Den som sier «appelsin», må skrelle en usynlig en og ta 1.'
 ];
 var PASK_FM_LINES = {
 on: ['Påske og festmodus. Nå blir det påskekrim.', 'Festmodus i påsken. Jeg tar ikke ansvar. Jeg er en elg med kylling på hodet.'],
@@ -11992,7 +12006,7 @@ hjul: { e: '🎡', name: 'Lykkehjulet', sub: 'Ingen ferdigheter. Bare flaks.', s
 bombe: { e: '💣', name: 'Tidsbomba', sub: 'Send den videre. Den som holder den når den smeller, chugger.', say: ['Tidsbomba! Den hopper rundt på mobilene. Trykk «send videre» så fort du kan. Den som sitter med den når den smeller, chugger.', 'Tidsbomba er tilbake. Den er sur. Send den videre før den smeller.'] },
 pek: { e: '👉', name: 'Elgen bestemmer', sub: 'Pek ut hvem det gjelder på mobilen.', say: ['Elgen bestemmer! Jeg sier hvem som skal chugge. Dere peker ut hvem det er. Ingen protester.', 'Elgen bestemmer igjen. Og nå gjelder det ingen fritak. Fakta er fakta.'] }
 };
-var CH_CMD = ['Reis deg!', 'Ta deg på nesa!', 'Hånda i været!', 'Rop «skål»!', 'Klapp tre ganger!', 'Pek på elgen!', 'Ta på gulvet!', 'Hånda på hodet!', 'Lag gevir med hendene!', 'Gi naboen en high five!', 'Si «elg» med dyp stemme!', 'Ta på skulderen til naboen!', 'Stå på ett bein!', 'Hold glasset i været!', 'Trykk med albuen!', 'Trykk med nesa!', 'Hyl som en ulv!', 'Lag gevir og brøl!', 'Vis biceps!', 'Snu deg rundt!', 'Blunk til noen!', 'Ta på noe grønt!', 'Kyss glasset ditt!', 'Bytt plass med naboen!', 'Sett deg på gulvet!', 'Si «skål» på dansk!', 'Hånda på hjertet!', 'Hopp!', 'Rop navnet ditt!', 'Ta av deg en sko!', 'Lukk øynene og trykk!', 'Klapp naboen på hodet!', 'Gjør verdens dårligste dansemove!', 'Si «jeg elsker elgen»!'];
+var CH_CMD = ['Reis deg!', 'Ta deg på nesa!', 'Hånda i været!', 'Rop «skål»!', 'Klapp tre ganger!', 'Pek på elgen!', 'Ta på gulvet!', 'Hånda på hodet!', 'Lag gevir med hendene!', 'Gi naboen en high five!', 'Si «elg» med dyp stemme!', 'Ta på skulderen til naboen!', 'Stå på ett bein!', 'Hold glasset i været!', 'Trykk med albuen!', 'Trykk med nesa!', 'Hyl som en ulv!', 'Lag gevir og brøl!', 'Vis biceps!', 'Snu deg rundt!', 'Blunk til noen!', 'Ta på noe grønt!', 'Kyss glasset ditt!', 'Bytt plass med naboen!', 'Sett deg på gulvet!', 'Si «skål» på dansk!', 'Hånda på hjertet!', 'Hopp!', 'Rop navnet ditt!', 'Ta av deg en sko!', 'Lukk øynene og trykk!', 'Klapp naboen på hodet!', 'Gjør verdens dårligste dansemove!', 'Si «jeg elsker elgen»!', 'Ta på noe rødt!', 'Si «hei» til elgen!', 'Kryss armene!', 'Lag en hjerteform med hendene!', 'Gni deg på magen!', 'Ta deg i øret!', 'Lag en grimase!', 'Vink til TV-en!', 'Klapp deg på kneet!', 'Si «Elgfest» baklengs!'];
 var CH_CAT = [
 ['Yngstemann chugger!', 'Hvem er yngst her?'],
 ['Eldstemann chugger!', 'Hvem er eldst her?'],
@@ -12018,7 +12032,15 @@ var CH_CAT = [
 ['Den som ble full sist, chugger!', 'Hvem var sist skikkelig full?'],
 ['Den som synger høyest i dusjen, chugger!', 'Hvem synger høyest i dusjen?'],
 ['Den som skylder noen her penger, chugger!', 'Hvem skylder noen her penger?'],
-['Den som ville overlevd kortest i skogen, chugger!', 'Hvem ville klart seg dårligst alene i skogen?']
+['Den som ville overlevd kortest i skogen, chugger!', 'Hvem ville klart seg dårligst alene i skogen?'],
+['Den som har vært lengst på jobb i dag, chugger!', 'Hvem har jobbet lengst i dag?'],
+['Den med flest søsken chugger!', 'Hvem har flest søsken?'],
+['Den som sist var på ferie, chugger!', 'Hvem var sist på ferie?'],
+['Den med størst sko chugger!', 'Hvem har størst sko?'],
+['Den som har flest apper på mobilen, chugger!', 'Hvem har flest apper? Tell!'],
+['Den som ler høyest, chugger!', 'Hvem ler høyest?'],
+['Den som tar flest selfies, chugger!', 'Hvem tar flest selfies?'],
+['Den som tåler dårligst å tape, chugger!', 'Hvem tåler dårligst å tape?']
 ];
 var CH_LINES = {
 lady: ['Damer, se på glassene deres. Nesten ikke rørt. Det fikser vi nå.', 'Damer, det har vært litt stille her. Nå skal gutta i gang.'],
@@ -12441,7 +12463,7 @@ if (!n) { return stageXY(r.left + r.width * 0.7, r.top + r.height * 0.72); }
 return stageXY(r.left + (n.x + 1) / 2 * r.width, r.top + (1 - n.y) / 2 * r.height);
 }
 async function elgShoot(f, tp) {
-var AIM = ['Ikke ta det personlig.', 'Rådet har talt.', 'Stå stille. Dette går fort.', 'Skogen husker deg. Litt.'];
+var AIM = ['Ikke ta det personlig.', 'Rådet har talt.', 'Stå stille. Dette går fort.', 'Skogen husker deg. Litt.', 'Det var hyggelig så lenge det varte.', 'Skogen sier takk for innsatsen.', 'Ingen sure miner. Bare stemmer.', 'Hils til kongla.', 'Vi lover å savne deg. Litt.', 'Det var nesten rettferdig.'];
 mood('lur'); M(function (e) { e.set('gun', 1); e.set('gunKick', 0); });
 say((tp ? tp.n + '. ' : '') + pick(AIM), 'lur');
 if (f) { f.classList.add('aimed'); }
