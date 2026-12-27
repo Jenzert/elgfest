@@ -25875,6 +25875,9 @@ body .fig.lose > .fn,body .on-w .fig:not(.win) > .fn{opacity:.8}
 #s-write .timer{right:236px}
 #s-write:not(:has(.tile:nth-child(6))) .timer{left:330px;right:330px}
 #s-write:not(:has(.tile:nth-child(6))) .secs{right:252px}
+/* løft 163: telling under Slagord-tidslinja */
+#dgShCnt{position:absolute;z-index:6;text-align:right;font-weight:800;font-size:15px;color:rgba(240,234,255,.82);text-shadow:0 2px 6px rgba(0,0,0,.7);opacity:0;transition:opacity .3s;pointer-events:none}
+#dgShCnt.on{opacity:1}
 
 </style>
 <script id="studioJs">/* STUDIO: legger studio-lagene inn i #stage .bg og slår dem på utenfor lobbyen */
@@ -29225,6 +29228,23 @@ window.__dgQ = function (t) { t = String(t == null ? '' : t).trim(); if (/^«[^�
       var n = vs.filter(function (p) { return H.cur.votes[p.k] != null; }).length;
       var t = 'Stem på mobilen nå · ' + n + ' av ' + m + ' har stemt';
       if (lb.textContent !== t) { lb.textContent = t; }
+    } catch (e) {}
+  }, 400);
+})();
+/* løft 163: Slagordfabrikken – «Hvilken vil du ha?» viste ikke hvor mange som har stemt; liten telling over tidslinja (under henger kroken) */
+(function () {
+  setInterval(function () {
+    try {
+      var E = window.__elg, H = E && E.H, scr = document.getElementById('s-shirt'), tm = document.getElementById('shTimer');
+      var el = document.getElementById('dgShCnt');
+      var on = H && scr && tm && scr.classList.contains('on-v') && H.phase === 'svote' && H.sm && H.sm.votes;
+      if (!on) { if (el) { el.classList.remove('on'); } return; }
+      if (!el || el.parentNode !== tm.parentNode) { if (el) { el.remove(); } el = document.createElement('div'); el.id = 'dgShCnt'; tm.parentNode.appendChild(el); }
+      el.style.top = (tm.offsetTop - 27) + 'px'; el.style.left = tm.offsetLeft + 'px'; el.style.width = tm.offsetWidth + 'px';
+      var m = H.players.length, n = H.players.filter(function (p) { return H.sm.votes[p.k] != null; }).length;
+      var t = 'Stem på mobilen · ' + n + ' av ' + m + ' har stemt';
+      if (el.textContent !== t) { el.textContent = t; }
+      el.classList.add('on');
     } catch (e) {}
   }, 400);
 })();
