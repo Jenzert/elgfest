@@ -25945,6 +25945,27 @@ html:is(.jul,.pask) #stage #info.info{top:29px;z-index:9}
 #phone .ph:has(> .center > .pava) > .center > h3{margin-top:6px}
 #phone .ph:has(> .center > .pava) > .reacts{margin-top:8px}
 }
+/* løft 190: skriveskjermen på mobil liggende – spørsmålet til venstre, svarfelt og «Send» til høyre (før havnet Send under kanten) */
+@media (orientation:landscape) and (max-height:520px){
+#phone .ph:has(> textarea){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-auto-flow:row dense;column-gap:20px;row-gap:4px;align-content:start}
+#phone .ph:has(> textarea) > *{grid-column:1;min-width:0}
+#phone .ph:has(> textarea) > .top{grid-column:1 / -1}
+#phone .ph:has(> textarea) > :is(label,textarea,.cnt,.send,.tl){grid-column:2}
+#phone .ph:has(> textarea) > label{margin-top:2px}
+#phone .ph:has(> textarea) > textarea{min-height:0;height:96px}
+#phone .ph:has(> textarea) > .send{min-height:0;height:48px;margin-top:4px}
+#phone .ph:has(> textarea) > .pq{margin-top:0}
+}
+@media (orientation:landscape) and (max-height:520px){
+#phone .ph:has(> textarea) > .step{grid-row:2}
+#phone .ph:has(> textarea) > label{grid-row:2}
+#phone .ph:has(> textarea) > .pq{grid-row:3}
+#phone .ph:has(> textarea) > textarea{grid-row:3;align-self:stretch;height:auto;min-height:84px}
+#phone .ph:has(> textarea) > .cnt{grid-row:4}
+#phone .ph:has(> textarea) > .send{grid-row:5}
+#phone .ph:has(> textarea) > .tl{grid-row:6}
+#phone .ph:has(> textarea) > .kpbud{grid-row:4 / span 4;align-self:start;margin-top:0}
+}
 
 </style>
 <script id="studioJs">/* STUDIO: legger studio-lagene inn i #stage .bg og slår dem på utenfor lobbyen */
