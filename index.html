@@ -26036,6 +26036,14 @@ html:is(.jul,.pask) #stage #info.info{top:29px;z-index:9}
 #phone .ph .tlist > .tslot{min-height:0;height:36px}
 #phone .ph .tlist > .tcard{min-height:0;padding-top:6px;padding-bottom:6px}
 }
+/* løft 198: resultatskjermen på mobil liggende – reaksjonsknappene får plass også når det står «▼ 1 plass ned» og KLAR-stjerner */
+@media (orientation:landscape) and (max-height:520px){
+#phone .ph:has(> .center > .pava) > .reacts .rrow{gap:6px}
+#phone .ph:has(> .center > .pava) > .reacts .rb{width:46px;height:46px;min-height:0;font-size:22px}
+#phone .ph:has(> .center > .pava) > .center > .prk{margin-top:0}
+#phone .ph:has(> .center > .pava) > .center > :is(.ptot,.pnext){margin-top:0;margin-bottom:0;line-height:1.25}
+#phone .ph:has(> .center > .pava) > .center > .pgain{margin-top:2px;margin-bottom:2px}
+}
 
 </style>
 <script id="studioJs">/* STUDIO: legger studio-lagene inn i #stage .bg og slår dem på utenfor lobbyen */
