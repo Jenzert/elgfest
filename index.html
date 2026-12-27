@@ -26249,6 +26249,16 @@ html:is(.jul,.pask) #stage #info.info{top:29px;z-index:9}
 #phone .ph > .kpbud{zoom:1.3}
 #phone .ph > .step{font-size:20px}
 }
+/* løft 219: sjefens lobby på nettbrett liggende – kontrollpanelet til venstre, figur og velkomst til høyre, alt uten å rulle */
+@media (orientation:landscape) and (min-width:880px) and (min-height:600px){
+#phone .ph:has(> .center > .vipb){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:28px;row-gap:8px;align-content:start}
+#phone .ph:has(> .center > .vipb) > *{grid-column:1 / -1}
+#phone .ph:has(> .center > .vipb) > .center{display:contents}
+#phone .ph:has(> .center > .vipb) > .center > *{grid-column:2;margin-left:auto;margin-right:auto}
+#phone .ph:has(> .center > .vipb) > .center > .vipb{grid-column:1;grid-row:2 / span 12;align-self:start;width:100%;max-width:440px;margin:6px auto 0;zoom:1.12}
+#phone .ph:has(> .center > .vipb) > .center > .pava{zoom:.85}
+#phone .ph:has(> .center > .vipb) > .center > .lkbtn{width:100%;max-width:420px}
+}
 
 </style>
 <script id="studioJs">/* STUDIO: legger studio-lagene inn i #stage .bg og slår dem på utenfor lobbyen */
