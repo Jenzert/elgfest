@@ -25870,6 +25870,11 @@ body .fig.lose > .fn,body .on-w .fig:not(.win) > .fn{opacity:.8}
 :is(#phone,#sideFrame) .ph .pend > .pava + .pmed{margin-top:34px!important}
 /* løft 159: tellingen i Elgtegning-panelet brytes ikke midt i «1 av 2 har valgt» */
 #s-draw #dSub{text-wrap:balance}
+/* løft 162: skrivetid – sekundene sto oppå enden av tidslinja, klemt inn under overskriften; nå står de til høyre for linja, midt på den, som i de andre spillene */
+#s-write .secs{top:219px;line-height:34px}
+#s-write .timer{right:236px}
+#s-write:not(:has(.tile:nth-child(6))) .timer{left:330px;right:330px}
+#s-write:not(:has(.tile:nth-child(6))) .secs{right:252px}
 
 </style>
 <script id="studioJs">/* STUDIO: legger studio-lagene inn i #stage .bg og slår dem på utenfor lobbyen */
