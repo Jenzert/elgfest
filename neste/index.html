@@ -12860,7 +12860,7 @@ if (kinoOk() && !bear && typeof kinoBullet3DPrep === 'function') { try { kinoBul
 srCine(true); $('rSub').textContent = '';
 // a) spotlys og zoom på brettet
 var f = R.figs[k]; f.classList.add('srspot'); $('s-raad').classList.add('srfocus'); SFX.play('drum', 2.2);
-var cap = srBig(p.n, R.cnt && R.cnt[k] ? R.cnt[k] + ' stemmer · jaget ut av Skogsrådet' : 'jaget ut av Skogsrådet', 'name'); say(fill(pick(RAAD_LINES.outSay), { n: p.n }), 'lur');
+var cap = srBig(p.n, R.cnt && R.cnt[k] ? R.cnt[k] + (R.cnt[k] === 1 ? ' stemme' : ' stemmer') + ' · jaget ut av Skogsrådet' : 'jaget ut av Skogsrådet', 'name'); say(fill(pick(RAAD_LINES.outSay), { n: p.n }), 'lur');
 await srW(2600); cap.out();
 // b) klipp til skogsscenen
 var x = h('div', 'srx'); x.innerHTML = '<div class="srxbg"><div class="srxmoon"></div><div class="srxrays"></div><div class="srxtrees far"></div><div class="srxtrees near"></div><div class="srxfog a"></div><div class="srxfog b"></div></div><div class="srxcut"></div>';
