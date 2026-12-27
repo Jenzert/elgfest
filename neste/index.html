@@ -26067,6 +26067,23 @@ html:is(.jul,.pask) #stage #info.info{top:29px;z-index:9}
 .elgIntro .eiSteps small{font-size:12.5px}
 .elgIntro .eiCard > .eiOk{grid-column:1 / -1;grid-row:4;min-height:0;height:44px;margin:0}
 }
+/* løft 201: sjefens lobby på mobil liggende – kontrollpanelet til venstre, velkomst og figur til høyre, «Alle er med!» uten å rulle */
+@media (orientation:landscape) and (max-height:520px){
+#phone .ph:has(> .center > .vipb){row-gap:4px}
+#phone .ph:has(> .center > .vipb) > .center > .vipb{grid-column:1;grid-row:2 / span 12;width:auto;max-width:none;margin:0;padding:8px 12px;align-self:start;display:flex;flex-wrap:wrap;gap:5px;justify-content:center}
+#phone .ph:has(> .center > .vipb) > .center > .vipb > :not(.fmvip){flex:0 0 100%;margin:0}
+#phone .ph:has(> .center > .vipb) > .center > .vipb > .vipgo{min-height:0;height:44px}
+#phone .ph:has(> .center > .vipb) > .center > .vipb > .vipd{font-size:12px;line-height:1.25}
+#phone .ph:has(> .center > .vipb) > .center > .vipb > .fmvip{flex:1 1 0;min-width:0;margin:0;padding:4px 4px;min-height:0;flex-direction:column;gap:1px;text-align:center;justify-content:center}
+#phone .ph:has(> .center > .vipb) > .center > .vipb > .fmvip > span:first-child{font-size:20px;line-height:1}
+#phone .ph:has(> .center > .vipb) > .center > .vipb > .fmvip .fmvt b{font-size:11.5px;line-height:1.15;text-wrap:balance}
+#phone .ph:has(> .center > .vipb) > .center > .vipb > .fmvip .fmvt small{display:none}
+#phone .ph:has(> .center > .vipb) > .center > .pava{grid-column:2;grid-row:auto;zoom:.5;justify-self:center;margin:0}
+#phone .ph:has(> .center > .vipb) > .center > .tiph{display:none}
+#phone .ph:has(> .center > .vipb) > .center > :is(.eiHelp,.lkbtn){grid-row:6;width:auto;justify-self:start;margin:0}
+#phone .ph:has(> .center > .vipb) > .center > .lkbtn{justify-self:end;min-height:0;height:38px;padding:0 16px}
+#phone .ph:has(> .center > .vipb) > .center > .eiHelp{align-self:center}
+}
 
 </style>
 <script id="studioJs">/* STUDIO: legger studio-lagene inn i #stage .bg og slår dem på utenfor lobbyen */
