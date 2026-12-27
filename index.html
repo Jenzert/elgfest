@@ -8795,10 +8795,10 @@ return (cache[k] = shot(sc, b[0], b[1], b[2], b[3]));
 reseed(i + 40); tail(g, i, pal, L); torso(g, L[2], c, i, pal, L); if (!o.sit) { lower(g, L[3], c, i, pal); shoes(g, c); }
 g.add(cyl(8, 9.5, 8, furLimb(pal.h), 0, TY + 17, -1, 24)); if (i === 6) { var sp = new THREE.Group(); sp.position.set(0, TY + 2, -3); sp.scale.set(0.8, 0.92, 0.75); spines(sp, pal, 18, true); g.add(sp); } neckwear(g, L[4], i, c, pal);
 var arms = [-1, 1].map(function (sd) { var a = armGroup(sd, L[2], c, i, pal, sd > 0 ? L[5] : 0), sx = (sd < 0 ? SH.l[0] : SH.r[0]) - 50, sy = 70 - SH.l[1], pv = new THREE.Group(); pv.position.set(sx, sy, 0); a.position.set(-sx, -sy, 0); pv.add(a); pv.rotation.y = -0.08; root.add(pv); return pv; });
-var hp = new THREE.Group(); hp.position.set(0, TY + 20, 0); root.add(hp); var hh = head(i, mood, L, c); hh.position.set(0, 8 - (TY + 20), 0); hh.rotation.set(0.05, -0.1, 0); hp.add(hh);
+var hp = new THREE.Group(); hp.position.set(0, TY + 20, 0); root.add(hp); var hh = (typeof dyrHead === 'function' && dyrHead(i, mood, L, c, true)) || head(i, mood, L, c); hh.position.set(0, 8 - (TY + 20), 0); hh.rotation.set(0.05, -0.1, 0); hp.add(hh);
 root.traverse(function (m) { if (m.isMesh) { m.castShadow = true; } });
 return { g: root, head: hp, h: hh, armL: arms[0], armR: arms[1] }; }
-function head3d(i, mood, c, L) { L = lookPad(L); var hh = head(i, mood, L, c); hh.position.set(0, 8 - (TY + 20), 0); hh.rotation.set(0.05, -0.1, 0); hh.traverse(function (m) { if (m.isMesh) { m.castShadow = true; } }); return hh; } /*HENR-FIG-END*/
+function head3d(i, mood, c, L) { L = lookPad(L); var hh = (typeof dyrHead === 'function' && dyrHead(i, mood, L, c, true)) || head(i, mood, L, c); hh.position.set(0, 8 - (TY + 20), 0); hh.rotation.set(0.05, -0.1, 0); hh.traverse(function (m) { if (m.isMesh) { m.castShadow = true; } }); return hh; } /*HENR-FIG-END*/
 return { full3d: full3d, head3d: head3d, head: headURL, body: bodyURL, arm: armURL, HB: HEAD_BOX, AB: ARM_BOX, ok: function () { return !!renderer(); } };
 })();
 // ---------- hook the SVG builders up to the 3D renders ----------
@@ -18272,7 +18272,7 @@ function build(K, p) {
   // føttene på y = 0 og høyden målt, så figuren kan skaleres til pappfigurens størrelse
   f.g.updateMatrixWorld(true); var bx = new THREE.Box3().setFromObject(f.g); f.g.position.y = -bx.min.y; var hgt = bx.max.y - bx.min.y;
   // KW3-lyskasterne er stilt for flate pappfigurer som ikke tar lys; demp fargene så pelsen ikke brenner ut
-  var map = new Map(), k = window.__kw3HeroK || 0.42; root.traverse(function (o) { if (!o.isMesh) { return; } var cl = function (m) { if (!map.has(m)) { var c = m.clone(); if (c.color) { c.color.multiplyScalar(k); } if (c.emissive && m.color && !m.emissiveMap && (!m.emissive || m.emissive.getHex() === 0)) { c.emissive.copy(m.color).multiplyScalar(window.__kw3HeroE || 0.16); if (m.map) { c.emissiveMap = m.map; } } else if (c.emissive) { c.emissive.multiplyScalar(k); } if (c.sheenColor) { c.sheenColor.multiplyScalar(k); } map.set(m, c); } return map.get(m); }; o.material = Array.isArray(o.material) ? o.material.map(cl) : cl(o.material); });
+  var map = new Map(), k = window.__kw3HeroK || 0.42; root.traverse(function (o) { if (!o.isMesh) { return; } var cl = function (m) { if (!map.has(m)) { var c = m.clone(); if (c.color) { c.color.multiplyScalar(m.vertexColors ? Math.min(1, k * (window.__kw3VcK || 1.5)) : k); } if (c.emissive && m.color && !m.vertexColors && !m.emissiveMap && (!m.emissive || m.emissive.getHex() === 0)) { c.emissive.copy(m.color).multiplyScalar(window.__kw3HeroE || 0.16); if (m.map) { c.emissiveMap = m.map; } } else if (c.emissive) { c.emissive.multiplyScalar(k); } if (c.sheenColor) { c.sheenColor.multiplyScalar(k); } map.set(m, c); } return map.get(m); }; o.material = Array.isArray(o.material) ? o.material.map(cl) : cl(o.material); });
   var mats = []; map.forEach(function (c) { mats.push({ m: c, c: c.color ? c.color.clone() : null, e: c.emissive ? c.emissive.clone() : null }); });
   root.visible = false; K.sc.add(root);
   return { root: root, body: body, f: f, hap: hap, hgt: hgt, K: K, mats: mats, dim: 1 };
