@@ -26129,6 +26129,34 @@ html:is(.jul,.pask) #stage #info.info{top:29px;z-index:9}
 #phone .ph.fmph:has(> .fmmode.wait) > .center > *{grid-column:2;margin:0}
 #phone .ph.fmph:has(> .fmmode.wait) > .center > .pstage{grid-column:1;grid-row:2 / span 5;align-self:start;justify-self:center;zoom:.85;margin-top:22px}
 }
+/* løft 205: veldig lave mobiler på tvers (Pixel 5 o.l., ≤330 px høy) – tettere topp og reaksjonsrad, så alt får plass uten å rulle */
+@media (orientation:landscape) and (max-height:330px){
+#phone .ph{padding-top:10px}
+#phone .ph > .reacts{margin-top:2px}
+#phone .ph > .reacts > small{display:none}
+#phone .ph > .reacts .rb{width:42px;height:42px;min-height:0;font-size:20px}
+#phone .ph .dgGm{padding-top:6px;padding-bottom:6px}
+#phone .ph > .center > .pava{zoom:.85}
+}
+@media (orientation:landscape) and (max-height:330px){
+#phone .ph:has(> .center > .pava) > .center > .pava{grid-row:2 / span 3;align-self:start}
+#phone .ph:has(> .center > .pava) > .reacts{grid-column:1;grid-row:5 / span 8;align-self:start;margin:0}
+#phone .ph:has(> .center > .pava) > .reacts .rrow{gap:4px;justify-content:center}
+#phone .ph .ahib{padding-top:4px;padding-bottom:4px}
+#phone .ph .bidb{min-height:0;padding-top:6px;padding-bottom:6px}
+}
+/* løft 205b: Auksjon på mobil liggende – maleriet og pengene til venstre, høyeste bud og budknappene til høyre */
+@media (orientation:landscape) and (max-height:520px){
+#phone .ph:has(> .bidg){display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);column-gap:16px;row-gap:6px;align-content:start}
+#phone .ph:has(> .bidg) > *{grid-column:1;min-width:0;margin-top:0;margin-bottom:0}
+#phone .ph:has(> .bidg) > .top{grid-column:1 / -1}
+#phone .ph:has(> .bidg) > .step{grid-row:2}
+#phone .ph:has(> .bidg) > .pq{grid-row:3}
+#phone .ph:has(> .bidg) > .acash{grid-row:4;justify-self:start}
+#phone .ph:has(> .bidg) > .ahib{grid-column:2;grid-row:2 / span 2;align-self:start}
+#phone .ph:has(> .bidg) > .bidg{grid-column:2;grid-row:4 / span 3;align-self:start}
+#phone .ph:has(> .bidg) > .bidg > .bidb{min-height:0;padding:8px 4px;transform:none}
+}
 
 </style>
 <script id="studioJs">/* STUDIO: legger studio-lagene inn i #stage .bg og slår dem på utenfor lobbyen */
