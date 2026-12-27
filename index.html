@@ -26024,6 +26024,18 @@ html:is(.jul,.pask) #stage #info.info{top:29px;z-index:9}
 #phone .ph .ebox .ebtns{gap:6px}
 #phone .ph .ebox .ebtns > .estp{min-height:0;height:38px;padding:0 4px}
 }
+/* løft 197: Tidslinja på mobil liggende – hendelsen til venstre, tidslinja til høyre med lavere «plasser her»-knapper */
+@media (orientation:landscape) and (max-height:520px){
+#phone .ph:has(> .tlist){display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);column-gap:18px;row-gap:6px;align-content:start}
+#phone .ph:has(> .tlist) > *{grid-column:1;min-width:0}
+#phone .ph:has(> .tlist) > .top{grid-column:1 / -1}
+#phone .ph:has(> .tlist) > .step{grid-row:2}
+#phone .ph:has(> .tlist) > .pq{grid-row:3;margin:0}
+#phone .ph:has(> .tlist) > .tlist{grid-column:2;grid-row:2 / span 3;margin:0;gap:4px}
+#phone .ph:has(> .tlist) > .tl{grid-row:4;align-self:start}
+#phone .ph .tlist > .tslot{min-height:0;height:36px}
+#phone .ph .tlist > .tcard{min-height:0;padding-top:6px;padding-bottom:6px}
+}
 
 </style>
 <script id="studioJs">/* STUDIO: legger studio-lagene inn i #stage .bg og slår dem på utenfor lobbyen */
