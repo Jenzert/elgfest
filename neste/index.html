@@ -25965,6 +25965,13 @@ html:is(.jul,.pask) #stage #info.info{top:29px;z-index:9}
 #phone .ph:has(> textarea) > .tl{grid-row:6}
 #phone .ph:has(> textarea) > .kpbud{grid-row:4 / span 4;align-self:start;margin-top:0}
 }
+/* løft 191: duell-stemmingen på mobil liggende – de to svarene side om side med VS i midten (før lå det andre svaret under kanten) */
+@media (orientation:landscape) and (max-height:520px){
+#phone .ph:has(> button.opt:first-of-type:nth-last-of-type(2)){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:26px;row-gap:6px;align-content:start}
+#phone .ph:has(> button.opt:first-of-type:nth-last-of-type(2)) > *{grid-column:1 / -1;min-width:0}
+#phone .ph:has(> button.opt:first-of-type:nth-last-of-type(2)) > button.opt{grid-column:auto;margin:4px 0 0!important;min-height:110px;align-self:stretch}
+#phone .ph > button.opt:first-of-type:nth-last-of-type(2):before{left:auto;right:-39px;bottom:auto;top:50%;margin:-26px 0 0}
+}
 
 </style>
 <script id="studioJs">/* STUDIO: legger studio-lagene inn i #stage .bg og slår dem på utenfor lobbyen */
