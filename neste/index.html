@@ -9291,7 +9291,10 @@ var FM_CARDS = [
 { id: 'tort', e: '🏜️', t: 'Tørkesommer', d: 'Den som har drukket minst i kveld, tar 2.', w: 2, ok: function () { return Object.keys(FM.tot).length > 0; }, run: function () { var mn = Math.min.apply(null, H.players.map(function (p) { return FM.tot[p.k] || 0; })); var c = H.players.filter(function (p) { return (FM.tot[p.k] || 0) === mn; }); sip(pick(c).k, 2, 'Tørrest i kveld'); } },
 { id: 'venn', e: '🤝', t: 'Drikkevenner', d: '', w: 2, ok: function () { return !FM.buddy && H.players.length >= 3; }, run: function (c) { var two = shuffle(H.players).slice(0, 2); FM.buddy = [two[0].k, two[1].k]; c.d = two[0].n + ' og ' + two[1].n + ' er drikkevenner resten av spillet. Når én drikker, drikker begge.'; } },
 { id: 'regel', e: '📜', t: 'Ny regel', d: '', w: 2, run: function (c) { FM.rule = pick(FM_RULES.filter(function (r) { return r !== FM.rule; })); c.d = FM.rule; } },
-{ id: 'peke', e: '👉', t: 'Pekeleken', d: 'Pek på den som tåler minst. Flest pek tar 2.', w: 3, point: 1 }
+{ id: 'peke', e: '👉', t: 'Pekeleken', d: 'Pek på den som tåler minst. Flest pek tar 2.', w: 3, point: 1 },
+{ id: 'dgskaal3', e: '🥂', t: 'Trekantskål', d: '', w: 2, ok: function () { return H.players.length >= 3; }, run: function (c) { var s = shuffle(H.players.slice()).slice(0, 3); c.d = s[0].n + ', ' + s[1].n + ' og ' + s[2].n + ' skåler sammen. Alle tre tar 1.'; s.forEach(function (p) { sip(p.k, 1, 'Trekantskål'); }); } },
+{ id: 'dgskilpadde', e: '🐢', t: 'Skilpadda', d: '', w: 2, ok: function () { return fmBottom().length === 1 && H.players.length >= 3; }, run: function (c) { var b = fmBottom()[0]; c.d = b.n + ' ligger sist og får en trøstegave: 2 slurker å dele ut. Og en klem.'; fmGiveLater(b.k, 2, 'Skilpadda'); } },
+{ id: 'dgvann', e: '💧', t: 'Vannpausen', d: 'Alle tar en slurk vann. Ja, vann. Elgen bryr seg om dere.', w: 1, run: function () {} }
 ];
 function fmLook(n, vals) { return H.players.filter(function (p) { var l = lookOk(p.lk) ? p.lk : lookOf(p.c); return vals.indexOf(l[n]) >= 0; }); }
 function fmTop() { var mx = Math.max.apply(null, H.players.map(function (p) { return p.s; })); return mx > 0 ? H.players.filter(function (p) { return p.s === mx; }) : []; }
@@ -10320,7 +10323,16 @@ if (skipped) { bubble.classList.remove('on'); }
 return true;
 }
 // ---- lekne kommentarer av og til, når klokka går og elgen er stille ----
-var STEMME_QUIPS = ['Jeg sier ikke at dette går tregt. Men geviret mitt har vokst.', 'Husk å drikke vann. Eller noe annet. Jeg dømmer ikke.', 'Noen her jukser. Jeg vet ikke hvem ennå. Men jeg finner det ut.', 'Ikke se på meg. Se på mobilen.', 'Jeg er bare en elg i genser. Men en kul elg i genser.', 'Kongla følger med. Kongla følger alltid med.', 'Tenk raskt. Eller tenk sakte. Bare tenk.', 'Hører dere den lyden? Det er hjernene deres. Det knirker.', 'Jeg har satset penger på dere. Ikke skuff meg.', 'Pust med magen. Det gjør jeg. Jeg har stor mage.', 'Hvem har tatt brusen min? Jeg ser dere.', 'Klokka går. Den gjør alltid det. Irriterende.', 'Jeg liker energien her. Den er lav, men den er ekte.', 'Noen av dere er gode til dette. Jeg sier ikke hvem. For det er ingen.', 'Mamma sa jeg kunne bli hva som helst. Jeg ble programleder for dere.', 'Hvis noen trenger pause, så er svaret nei.', 'Jeg hører fingre som taster. Og en som bare stirrer.', 'Dette blir bra. Jeg lover ingenting, men det blir bra.', 'Rolig nå. Det er bare ære som står på spill. Og litt skam.', 'Jeg har sett bedre. Men ikke i dette rommet.', 'Elger kan ikke skrive på mobil. Hovene er for store. Dere har ingen unnskyldning.', 'Skriv noe smart. Eller noe dumt. Dumt er ofte morsommere.'];
+var STEMME_QUIPS = ['Jeg sier ikke at dette går tregt. Men geviret mitt har vokst.', 'Husk å drikke vann. Eller noe annet. Jeg dømmer ikke.', 'Noen her jukser. Jeg vet ikke hvem ennå. Men jeg finner det ut.', 'Ikke se på meg. Se på mobilen.', 'Jeg er bare en elg i genser. Men en kul elg i genser.', 'Kongla følger med. Kongla følger alltid med.', 'Tenk raskt. Eller tenk sakte. Bare tenk.', 'Hører dere den lyden? Det er hjernene deres. Det knirker.', 'Jeg har satset penger på dere. Ikke skuff meg.', 'Pust med magen. Det gjør jeg. Jeg har stor mage.', 'Hvem har tatt brusen min? Jeg ser dere.', 'Klokka går. Den gjør alltid det. Irriterende.', 'Jeg liker energien her. Den er lav, men den er ekte.', 'Noen av dere er gode til dette. Jeg sier ikke hvem. For det er ingen.', 'Mamma sa jeg kunne bli hva som helst. Jeg ble programleder for dere.', 'Hvis noen trenger pause, så er svaret nei.', 'Jeg hører fingre som taster. Og en som bare stirrer.', 'Dette blir bra. Jeg lover ingenting, men det blir bra.', 'Rolig nå. Det er bare ære som står på spill. Og litt skam.', 'Jeg har sett bedre. Men ikke i dette rommet.', 'Elger kan ikke skrive på mobil. Hovene er for store. Dere har ingen unnskyldning.', 'Skriv noe smart. Eller noe dumt. Dumt er ofte morsommere.',
+"Jeg har sett mange fester. Denne er en av dem.",
+"Ta det rolig. Jeg teller ikke slurker. Det gjør telefonen.",
+"Hvis noen lurer: ja, geviret er ekte.",
+"Jeg hører alt dere sier. Jeg later bare som jeg ikke gjør det.",
+"Det beste med å være elg? Ingen ber meg rydde etterpå.",
+"En dag skal jeg også spille. Men ikke i dag.",
+"Noen her har ikke ledd på ti minutter. Jeg noterer.",
+"Pust inn. Pust ut. Skriv noe morsomt."
+];
 var stQ = { last: 0, q: [] };
 setInterval(function () {
 try {
@@ -10496,10 +10508,30 @@ DILEM: [
 ['Hemmelig nisse med kollegaer', 'Ingen gaver i det hele tatt'],
 ["Lutefisk", "Rakfisk"], ["Julesanger hele desember", "Ingen julemusikk i det hele tatt"], ["Gaver i avispapir", "Gaver uten innpakning"], ["Hvit jul i minus 15", "Grønn jul i pøsregn"], ["Nissedrakt hele julebordet", "Holde tale i bare sokker"], ["Kalkun", "Ribbe"]
 ],
-SHIRT_DRAW: ['Tegn årets julenisse', 'Tegn sjefen som juledekorasjon', 'Tegn favorittjulematen din', 'Tegn elgen på julebord', 'Tegn en julegave du ikke vil ha', 'Tegn et reinsdyr med attitude', 'Tegn juletreet ditt etter festen', 'Tegn en ny julefigur'],
-SHIRT_SLOG: ['Et slagord for julebordet', 'Noe nissen ville sagt', 'Et julekort til sjefen', 'Det første du sier dagen etter julebordet', 'Et motto for julestria', 'Noe du aldri sier høyt på jobben', 'En overskrift om årets julebord', 'Det bestemor sier hver jul'],
-BOT_SLOGANS: ['Ribbe i blodet', 'Jeg kom for akevitten', 'Nissen vet ingenting', 'Snill nok i år', 'Ho ho hold kjeft', 'Julebord-veteran', 'Jeg holder ikke tale', 'Ingen gaver, bare stemning', 'Mer svor, mindre stress', 'Pinnekjøtt er en livsstil', 'Det var ikke meg i garderoben', 'Julestria er min kardio', 'Jeg danser for sjefen', 'Lue på, hjerne av', 'Skål for meg selv', 'Sjefen har ikke sett dette'],
-AUK_DRAW: ['Nissens gamle sekk', 'En magisk pepperkake', 'Rudolfs reservenese', 'Elgens nisselue', 'Sjefens hemmelige akevitt', 'Verdens fineste julekule', 'En forhekset julekalender', 'Bestemors oppskriftsbok', 'Et snøfnugg som aldri smelter', 'Den forsvunne mandelen', 'Julestjerna fra kontoret', 'En pakke med ukjent innhold'],
+SHIRT_DRAW: ['Tegn årets julenisse', 'Tegn sjefen som juledekorasjon', 'Tegn favorittjulematen din', 'Tegn elgen på julebord', 'Tegn en julegave du ikke vil ha', 'Tegn et reinsdyr med attitude', 'Tegn juletreet ditt etter festen', 'Tegn en ny julefigur',
+"Tegn nissen etter julebordet",
+"Tegn den verste julegaven",
+"Tegn Rudolf på fest",
+"Tegn kollegaen i julegenser"
+],
+SHIRT_SLOG: ['Et slagord for julebordet', 'Noe nissen ville sagt', 'Et julekort til sjefen', 'Det første du sier dagen etter julebordet', 'Et motto for julestria', 'Noe du aldri sier høyt på jobben', 'En overskrift om årets julebord', 'Det bestemor sier hver jul',
+"Det nissen skriver på lønnslippen",
+"Et slagord for ribba",
+"Det du roper når taxien kommer",
+"En unnskyldning til sjefen"
+],
+BOT_SLOGANS: ['Ribbe i blodet', 'Jeg kom for akevitten', 'Nissen vet ingenting', 'Snill nok i år', 'Ho ho hold kjeft', 'Julebord-veteran', 'Jeg holder ikke tale', 'Ingen gaver, bare stemning', 'Mer svor, mindre stress', 'Pinnekjøtt er en livsstil', 'Det var ikke meg i garderoben', 'Julestria er min kardio', 'Jeg danser for sjefen', 'Lue på, hjerne av', 'Skål for meg selv', 'Sjefen har ikke sett dette',
+"Ribbe først, spørsmål etterpå",
+"Nissen er min sjef",
+"Bare her for riskremen",
+"Julegenser på, hjernen av"
+],
+AUK_DRAW: ['Nissens gamle sekk', 'En magisk pepperkake', 'Rudolfs reservenese', 'Elgens nisselue', 'Sjefens hemmelige akevitt', 'Verdens fineste julekule', 'En forhekset julekalender', 'Bestemors oppskriftsbok', 'Et snøfnugg som aldri smelter', 'Den forsvunne mandelen', 'Julestjerna fra kontoret', 'En pakke med ukjent innhold',
+"Den siste marsipangrisen",
+"Nissens fartsbot",
+"Sjefens hemmelige julegenser",
+"Et julekort fra 1987"
+],
 TID_EV: [
 [1818, '«Glade jul» (Stille natt) blir framført for første gang'], [1843, 'Charles Dickens gir ut «Et juleeventyr»'], [1857, '«Jingle Bells» blir utgitt'], [1892, '«Nøtteknekkeren» har premiere i St. Petersburg'],
 [1904, 'Det første julemerket blir solgt i Danmark'], [1931, 'Coca-Cola-nissen i rød drakt dukker opp i reklame'], [1939, 'Rudolf med rød nese blir funnet på'], [1947, 'Oslo sender det første juletreet til London'],
@@ -10516,7 +10548,11 @@ var JUL_SPY = {
 'Kontoret': { g: ['jobb', 'kollega', 'mandag', 'kaffe', 'stress'], w: { 'Kopimaskinen': ['papir', 'stopp', 'toner'], 'Kaffemaskinen': ['kopp', 'kø', 'bønner'], 'Møterommet': ['tavle', 'agenda', 'stoler'], 'Kantina': ['brett', 'lunsj', 'kø'], 'Sjefens kontor': ['dør', 'samtale', 'stol'], 'Heisen': ['knapp', 'trangt', 'etasje'], 'Resepsjonen': ['skranke', 'gjester', 'smil'], 'Hjemmekontoret': ['sofa', 'pysj', 'mute'] } }
 };
 var JUL_LINES = {
-lobby: ['God jul, folkens. Koden står der borte. Nissen venter ikke. Det gjør jeg.', 'Julebord. Endelig får jeg se dere uten Teams-filter.', 'Den som kommer sist inn, holder tale. Bare så det er sagt.', 'Jeg har på meg lue. Det er det nærmeste dere kommer en julenisse i kveld.', 'Ingen stress. Ribba blir ikke kaldere enn den allerede er.', 'Hvis noen sovner nå, legger jeg dem under treet.', 'Noen leter fortsatt etter mobilen. Den ligger ved siden av akevitten.', 'Nei, jeg er ikke et reinsdyr. Spør én gang til.'],
+lobby: ['God jul, folkens. Koden står der borte. Nissen venter ikke. Det gjør jeg.', 'Julebord. Endelig får jeg se dere uten Teams-filter.', 'Den som kommer sist inn, holder tale. Bare så det er sagt.', 'Jeg har på meg lue. Det er det nærmeste dere kommer en julenisse i kveld.', 'Ingen stress. Ribba blir ikke kaldere enn den allerede er.', 'Hvis noen sovner nå, legger jeg dem under treet.', 'Noen leter fortsatt etter mobilen. Den ligger ved siden av akevitten.', 'Nei, jeg er ikke et reinsdyr. Spør én gang til.',
+"Julebord uten tale er bare middag. Hvem tar ordet?",
+"Kjell er ikke invitert. Ingen vet hvorfor. Ingen spør.",
+"Skriv inn koden før akevitten tar overhånd."
+],
 lobbyFew: ['Vi trenger minst tre. Ring en kollega. Har du kollegaer?', 'To spillere. Det er ikke et julebord. Det er en medarbeidersamtale.', 'Tomt her. Som kantina i fellesferien.'],
 lobbyFull: ['Nok folk. Trykk på start før sjefen kommer.', '{k} spillere. Nå ligner det et julebord.', 'Start spillet. Ribba blir ikke sprøere.'],
 lobbyFour: 'Fire spillere. Koselig. Like mange som var på fjorårets julebord etter klokka elleve.',
@@ -10548,7 +10584,10 @@ var JUL_CARDS = [
 { id: 'jnisse', e: '🎁', t: 'Hemmelig nisse', d: '', w: 2, run: function (c) { var p = pick(H.players); c.d = p.n + ' er hemmelig nisse og deler ut 3 slurker i gave.'; fmGiveLater(p.k, 3, 'Hemmelig nisse'); } },
 { id: 'jmandel', e: '🌰', t: 'Mandelen', d: '', w: 2, run: function (c) { var p = pick(H.players); c.d = p.n + ' fant mandelen i riskremen! Premien er 4 slurker å dele ut.'; fmGiveLater(p.k, 4, 'Fant mandelen'); } },
 { id: 'jlue', e: '🎅', t: 'Nisselue-kortet', d: 'Alle med noe på hodet tar 1. Elgen har lue, men han har brus.', w: 2, ok: function () { return fmLook(0, [2, 3, 4, 5, 6]).length > 0; }, run: function () { fmLook(0, [2, 3, 4, 5, 6]).forEach(function (p) { sip(p.k, 1, 'Har lue'); }); } },
-{ id: 'jsvor', e: '🥩', t: 'Sprø svor', d: 'Den med flest poeng og den med færrest tar 1 hver. Ingen slipper unna jula.', w: 2, ok: function () { return fmTop().length === 1 && fmBottom().length === 1; }, run: function () { sip(fmTop()[0].k, 1, 'Sprø svor'); sip(fmBottom()[0].k, 1, 'Sprø svor'); } }
+{ id: 'jsvor', e: '🥩', t: 'Sprø svor', d: 'Den med flest poeng og den med færrest tar 1 hver. Ingen slipper unna jula.', w: 2, ok: function () { return fmTop().length === 1 && fmBottom().length === 1; }, run: function () { sip(fmTop()[0].k, 1, 'Sprø svor'); sip(fmBottom()[0].k, 1, 'Sprø svor'); } },
+{ id: 'dgjtre', e: '🎄', t: 'Juletreet', d: '', w: 2, ok: function () { return H.players.length >= 2; }, run: function (c) { var t = pick(H.players); c.d = t.n + ' er kveldens juletre og står med armene ut i ti sekunder. Alle andre tar 1.'; H.players.forEach(function (p) { if (p.k !== t.k) { sip(p.k, 1, 'Pyntet treet', true); } }); } },
+{ id: 'dgjpakke', e: '🎁', t: 'Pakkelek', d: '', w: 2, ok: function () { return H.players.length >= 2; }, run: function (c) { var s = shuffle(H.players.slice()); c.d = s[0].n + ' gir en pakke til ' + s[1].n + '. Inni ligger det 2 slurker.'; sip(s[1].k, 2, 'Fikk en pakke'); } },
+{ id: 'dgjsang', e: '🎶', t: 'Allsang', d: 'Alle synger første linje av «Musevisa». Den som kan minst, tar 1.', w: 2, run: function () {} }
 ];
 // ---------- Julebord-pakken: av/på, innholdsbytte, snø og julelys ----------
 var JUL = { on: false, save: null, snow: null, raf: 0 };
@@ -10800,10 +10839,30 @@ DILEM: [
 ['Hytte uten strøm', 'Hytte uten vann'],
 ["Yatzy", "Kortspill"], ["Langrenn", "Slalåm"], ["Påskekrim på TV", "Påskekrim i bok"], ["Hytte på fjellet", "Hytte ved sjøen"], ["Solbriller hele påsken", "Skibriller hele påsken"], ["Gå opp bakken", "Ta stolheisen med svigers"]
 ],
-SHIRT_DRAW: ['Tegn årets påskehare', 'Tegn svigerfar som påskeegg', 'Tegn favorittsjokoladen din på fjellet', 'Tegn elgen på påskefjellet', 'Tegn morderen i årets påskekrim', 'Tegn en kylling med attitude', 'Tegn hytta etter påskeaften', 'Tegn en ny påskefigur'],
-SHIRT_SLOG: ['Et slagord for påsken', 'Noe påskeharen ville sagt', 'Et kort til svigers', 'Det første du sier etter boblebadet', 'Et motto for solveggen', 'Noe du aldri skriver i hytteboka', 'En overskrift om årets påskekrim', 'Det bestefar sier hver påske'],
-BOT_SLOGANS: ['Sol i blikket, sprit i sekken', 'Jeg kom for Kvikk Lunsj', 'Påskeharen er uskyldig', 'Snill nok i år', 'Ut på tur, aldri sur', 'Solveggen er min kardio', 'Morderen er alltid svigerfar', 'Ingen egg, ingen nåde', 'Fjellvett? Aldri hørt om det', 'Utedo-veteran', 'Det var ikke meg i badstua', 'Appelsin er frukt nok', 'Kyllinger før gutter', 'Skiene er bare pynt', 'Skål for sola', 'Påske, ikke måske'],
-AUK_DRAW: ['Påskeharens magiske kurv', 'Et gullegg fra tsaren', 'Svigerfars hemmelige termos', 'Elgens solbriller', 'Den siste Kvikk Lunsj-en på fjellet', 'Verdens fineste påskeegg', 'En forhekset hyttebok', 'Bestemors påskelam-oppskrift', 'En appelsin som aldri råtner', 'Det forsvunne beviset i påskekrimmen', 'Påskelilja fra hytta', 'Et egg med ukjent innhold'],
+SHIRT_DRAW: ['Tegn årets påskehare', 'Tegn svigerfar som påskeegg', 'Tegn favorittsjokoladen din på fjellet', 'Tegn elgen på påskefjellet', 'Tegn morderen i årets påskekrim', 'Tegn en kylling med attitude', 'Tegn hytta etter påskeaften', 'Tegn en ny påskefigur',
+"Tegn påskeharen på flukt",
+"Tegn svigers på skitur",
+"Tegn den perfekte solveggen",
+"Tegn elgen i boblebadet"
+],
+SHIRT_SLOG: ['Et slagord for påsken', 'Noe påskeharen ville sagt', 'Et kort til svigers', 'Det første du sier etter boblebadet', 'Et motto for solveggen', 'Noe du aldri skriver i hytteboka', 'En overskrift om årets påskekrim', 'Det bestefar sier hver påske',
+"Det påskeharen skriver i hytteboka",
+"Et slagord for utedoen",
+"Det du sier når skiene stikker av",
+"En hilsen til nabohytta"
+],
+BOT_SLOGANS: ['Sol i blikket, sprit i sekken', 'Jeg kom for Kvikk Lunsj', 'Påskeharen er uskyldig', 'Snill nok i år', 'Ut på tur, aldri sur', 'Solveggen er min kardio', 'Morderen er alltid svigerfar', 'Ingen egg, ingen nåde', 'Fjellvett? Aldri hørt om det', 'Utedo-veteran', 'Det var ikke meg i badstua', 'Appelsin er frukt nok', 'Kyllinger før gutter', 'Skiene er bare pynt', 'Skål for sola', 'Påske, ikke måske',
+"Solveggen er min",
+"Kvikk Lunsj i blodet",
+"Påskeharen har alibi",
+"Ut på tur, inn i badstua"
+],
+AUK_DRAW: ['Påskeharens magiske kurv', 'Et gullegg fra tsaren', 'Svigerfars hemmelige termos', 'Elgens solbriller', 'Den siste Kvikk Lunsj-en på fjellet', 'Verdens fineste påskeegg', 'En forhekset hyttebok', 'Bestemors påskelam-oppskrift', 'En appelsin som aldri råtner', 'Det forsvunne beviset i påskekrimmen', 'Påskelilja fra hytta', 'Et egg med ukjent innhold',
+"Den siste appelsinen",
+"Svigerfars smørekoffert",
+"Et Kvikk Lunsj-papir fra 1937",
+"Påskeharens solbriller"
+],
 TID_EV: [
 [1722, 'Europeere kommer til Påskeøya på første påskedag'], [1868, 'Den Norske Turistforening blir stiftet'], [1873, 'Det første sjokoladeegget blir solgt i Storbritannia'], [1878, 'Det første eggrulle-løpet holdes ved Det hvite hus'],
 [1885, 'Fabergé lager sitt første keiserlige påskeegg'], [1887, 'Sherlock Holmes dukker opp i sin første bok'], [1892, 'Det første Holmenkollrennet blir arrangert'], [1902, 'Boka om Petter Kanin kommer ut'],
@@ -10820,7 +10879,11 @@ var PASK_SPY = {
 'Påskekrim': { g: ['mord', 'spor', 'mistenkt', 'gåte', 'bok'], w: { 'Åstedet': ['sperrebånd', 'blod', 'bevis'], 'Avhørsrommet': ['lampe', 'speil', 'stol'], 'Biblioteket': ['bøker', 'stige', 'stille'], 'Togkupeen': ['skinner', 'billett', 'konduktør'], 'Vinkjelleren': ['flasker', 'mørkt', 'kaldt'], 'Butlerens rom': ['dress', 'sølvtøy', 'hemmelig'], 'Lensmannskontoret': ['kaffe', 'skrivebord', 'kart'], 'Hytteloftet': ['støv', 'kister', 'knirk'] } }
 };
 var PASK_LINES = {
-lobby: ['God påske, folkens. Koden står der borte. Sola venter ikke. Det gjør jeg.', 'Påskefjellet. Endelig får jeg se dere uten skibriller-skille.', 'Den som kommer sist inn, tømmer utedoen. Bare så det er sagt.', 'Jeg har en kylling på hodet. Det er det nærmeste dere kommer naturen i kveld.', 'Ingen stress. Snøen smelter ikke raskere om dere maser.', 'Hvis noen sovner nå, gjemmer jeg dem som påskeegg.', 'Noen leter fortsatt etter mobilen. Den ligger ved siden av appelsinene.', 'Nei, jeg er ikke påskeharen. Spør én gang til.'],
+lobby: ['God påske, folkens. Koden står der borte. Sola venter ikke. Det gjør jeg.', 'Påskefjellet. Endelig får jeg se dere uten skibriller-skille.', 'Den som kommer sist inn, tømmer utedoen. Bare så det er sagt.', 'Jeg har en kylling på hodet. Det er det nærmeste dere kommer naturen i kveld.', 'Ingen stress. Snøen smelter ikke raskere om dere maser.', 'Hvis noen sovner nå, gjemmer jeg dem som påskeegg.', 'Noen leter fortsatt etter mobilen. Den ligger ved siden av appelsinene.', 'Nei, jeg er ikke påskeharen. Spør én gang til.',
+"Skibriller av, mobilen fram. Koden står der borte.",
+"Utedoen kan vente. Det kan ikke jeg.",
+"Påsken er kort. Bli med nå."
+],
 lobbyFew: ['Vi trenger minst tre. Ring nabohytta.', 'To spillere. Det er ikke påske. Det er en skitur med svigers.', 'Tomt her. Som skiløypa klokka åtte om morran.'],
 lobbyFull: ['Nok folk. Trykk på start før sola går ned.', '{k} spillere. Nå ligner det en hyttetur.', 'Start spillet. Kvikk Lunsj-en blir ikke ferskere.'],
 lobbyFour: 'Fire spillere. Koselig. Like mange som det er plass til på utedoen.',
@@ -10852,7 +10915,10 @@ var PASK_CARDS = [
 { id: 'pkrim', e: '🔪', t: 'Påskekrim', d: '', w: 2, ok: function () { return H.players.length >= 3; }, run: function (c) { var p = pick(H.players); c.d = 'Liket ble funnet på utedoen. ' + p.n + ' er hovedmistenkt og tar 2. Alle andre: tell til tre og pek på den dere tror egentlig gjorde det. Den med flest fingre tar 1.'; sip(p.k, 2, 'Hovedmistenkt'); } },
 { id: 'pkyll', e: '🐣', t: 'Påskekyllingen', d: '', w: 2, ok: function () { return fmBottom().length === 1 && H.players.length >= 3; }, run: function (c) { var b = fmBottom()[0]; c.d = b.n + ' har færrest poeng og er kveldens påskekylling. Kyllingen piper og deler ut 2 slurker.'; fmGiveLater(b.k, 2, 'Påskekyllingen'); } },
 { id: 'pvend', e: '🏔️', t: 'Vend i tide', d: '', w: 2, ok: function () { return fmTop().length === 1; }, run: function (c) { var t = fmTop()[0]; c.d = 'Fjellvettregel: det er ingen skam å snu. ' + t.n + ' leder og må gå ned fra toppen med 2 slurker.'; sip(t.k, 2, 'Vend i tide'); } },
-{ id: 'plunsj', e: '🍫', t: 'Kvikk Lunsj-pausen', d: 'Alle knekker en usynlig Kvikk Lunsj i takt. Den siste som knekker, tar 2.', w: 2, run: function () {} }
+{ id: 'plunsj', e: '🍫', t: 'Kvikk Lunsj-pausen', d: 'Alle knekker en usynlig Kvikk Lunsj i takt. Den siste som knekker, tar 2.', w: 2, run: function () {} },
+{ id: 'dgpappels', e: '🍊', t: 'Appelsinen', d: '', w: 2, run: function (c) { var p = pick(H.players); c.d = p.n + ' fikk den siste appelsinen i sekken. Del ut 2 slurker.'; fmGiveLater(p.k, 2, 'Fikk appelsinen'); } },
+{ id: 'dgpheis', e: '🚡', t: 'Stolheisen', d: '', w: 2, ok: function () { return H.players.length >= 2; }, run: function (c) { var s = shuffle(H.players.slice()); c.d = s[0].n + ' og ' + s[1].n + ' sitter fast i stolheisen sammen. Begge tar 1 for å holde varmen.'; sip(s[0].k, 1, 'Fast i stolheisen'); sip(s[1].k, 1, 'Fast i stolheisen'); } },
+{ id: 'dgpyatzy', e: '🎲', t: 'Yatzy-skriftemål', d: 'Alle som noen gang har jukset i Yatzy, tar 1. Vi stoler på dere.', w: 2, run: function () {} }
 ];
 // ---------- Påskepakken: av/på, innholdsbytte, påskefjell, eggegirlander og dun ----------
 var PASK = { on: false, save: null, fl: null, raf: 0, n: 0 };
