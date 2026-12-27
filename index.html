@@ -25919,6 +25919,7 @@ html:is(.jul,.pask) #stage #info.info{top:29px;z-index:9}
 .fmfoam::after{content:'';position:absolute;left:0;right:0;top:calc(100% - 2px);height:26px;background:radial-gradient(circle at 50% 0,#FCEBC0 15px,rgba(252,235,192,0) 16px) 0 0/44px 24px repeat-x,radial-gradient(circle at 50% 0,#FAE3AE 10px,rgba(250,227,174,0) 11px) 22px 3px/44px 22px repeat-x,radial-gradient(circle at 50% 0,rgba(255,252,240,.9) 4px,transparent 5px) 9px 14px/31px 16px repeat-x;filter:drop-shadow(0 3px 2px rgba(140,70,0,.22))}
 /* løft 182: figurene på slurkekortene var små (66 px) i store kort – større når det er én rad */
 #fmw .fmgrid:not(.two) .fmt > .figw.fmfig{width:84px!important;height:118px!important;margin:-14px 0 -4px}
+#fmw .fmtime.dgDone{opacity:0;transition:opacity .5s ease .25s}
 
 </style>
 <script id="studioJs">/* STUDIO: legger studio-lagene inn i #stage .bg og slår dem på utenfor lobbyen */
@@ -29308,6 +29309,16 @@ window.__dgQ = function (t) { t = String(t == null ? '' : t).trim(); if (/^«[^�
       });
     } catch (e) {}
   }, 800);
+})();
+// løft 183: tidslinja i slurkerunden fryser og tones ut når runden er avgjort (før løp den videre etter «Ferdig!»)
+(function () {
+  setInterval(function () {
+    try {
+      var E = window.__elg, H = E && E.H; if (!H || H.phase !== 'slurk') { return; }
+      var bars = document.querySelectorAll('#fmw .fmtime:not(.dgDone)'); if (!bars.length || H.endsAt) { return; }
+      Array.prototype.forEach.call(bars, function (bar) { var b = bar.firstChild; if (b) { var w = getComputedStyle(b).width; b.style.transition = 'none'; b.style.width = w; } bar.classList.add('dgDone'); });
+    } catch (e) {}
+  }, 250);
 })();
 
 </script>
