@@ -25877,6 +25877,8 @@ body .fig.lose > .fn,body .on-w .fig:not(.win) > .fn{opacity:.8}
 /* løft 163: telling under Slagord-tidslinja */
 #dgShCnt{position:absolute;z-index:6;text-align:right;font-weight:800;font-size:15px;color:rgba(240,234,255,.82);text-shadow:0 2px 6px rgba(0,0,0,.7);opacity:0;transition:opacity .3s;pointer-events:none}
 #dgShCnt.on{opacity:1}
+/* løft 164: elgens snakkeboble – jevne linjer i stedet for ett ord alene på siste linje («Gjett / nå.»). Resten av teksten ligger skjult i .brest mens den skrives, så linjene hopper ikke */
+#bubble.bubble{text-wrap:balance}
 
 </style>
 <script id="studioJs">/* STUDIO: legger studio-lagene inn i #stage .bg og slår dem på utenfor lobbyen */
