@@ -6929,6 +6929,18 @@ else if (hsl.l > 0.72 && !m.map && !m.metalness) { m.color.setHSL(0.11, 0.35, 0.
 // gevir: mørkt, matt bein med svak glans i kantene
 var bone = g('boneMat'); if (bone) { bone.color.setHex(0x221a17); bone.roughness = 0.62; bone.metalness = 0; if (bone.clearcoat != null) { bone.clearcoat = 0.25; bone.clearcoatRoughness = 0.5; } if (bone.emissive) { bone.emissive.setHex(0); } }
 if (fur) { fur.roughness = 0.9; }
+/*DVHODE*/ try {
+// pelsen fanger rødt lys i kantene, så formen på hodet leses i mørket
+if (fur) { if (fur.sheenColor) { fur.sheen = 1; fur.sheenRoughness = 0.5; fur.sheenColor.setHex(0x3c0d0a); } }
+// øyelokkene var lysegrå kuler; nå mørke som pelsen med rødlig kant
+var lidDone = []; (head || rig).traverse(function (o) { if (o.isMesh && o.geometry && o.geometry.type === 'SphereGeometry' && o.geometry.parameters && Math.abs(o.geometry.parameters.radius - 0.258) < 0.003 && o.material && !Array.isArray(o.material)) { var m0 = o.material, k = lidDone.indexOf(m0); var m = k >= 0 ? lidDone[k + 1] : null; if (!m) { m = m0.clone(); m.color.setHex(0x1a0b09); if (m.sheenColor) { m.sheenColor.setHex(0x4a1410); m.sheen = 0.8; } m.roughness = 0.85; lidDone.push(m0, m); } o.material = m; } });
+var ns = g('nostrils'); if (ns && ns.length) { ns.forEach(function (n) { var m = n.material.clone(); m.color.setHex(0x120303); m.emissive = new THREE.Color(0xff3a08); m.emissiveIntensity = 0.38; n.material = m;
+  var gl = new THREE.Mesh(new THREE.SphereGeometry(0.62, 16, 12), new THREE.MeshBasicMaterial({ color: 0xff5010, transparent: true, opacity: 0.18, blending: THREE.AdditiveBlending, depthWrite: false })); gl.position.z = 0.4; n.add(gl); });
+  (head || rig).traverse(function (o) { if (o.isMesh && o.geometry && o.geometry.type === 'TorusGeometry' && o.material && o.material.sheenColor && Math.abs(o.scale.x - 0.115) < 0.01) { var m = o.material.clone(); m.color.setHex(0x1c0b0a); m.sheenColor.setHex(0x8a2418); m.clearcoat = 0.5; o.material = m; } }); }
+var ir = g('irisMat'); if (ir && ir.emissive) { ir.emissiveIntensity = Math.max(ir.emissiveIntensity || 0, 3.4); }
+var ew = g('eyeWhite'); if (ew) { ew.color.setHex(0xd9b49a); }
+} catch (er) { if (window.console) { console.warn('dvhode', er && er.message); } }
+/*DVHODE-END*/
 }
 
 function makeDevilStar(THREE, scene, R) {
