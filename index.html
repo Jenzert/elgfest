@@ -9193,7 +9193,7 @@ var FM_LINES = {
 on: ['Festmodus. Endelig snakker vi samme språk.', 'Festmodus er på. Jeg tar ikke ansvar. Jeg er en elg.', 'Glassene fram. Brus teller også, jeg er ikke et monster.'],
 off: ['Festmodus av. Vanlig spill. Kjedelig, men lovlig.', 'Greit. Bare poeng. Som en quiz på biblioteket.'],
 intro: ['Slurkerunde. Elgen har regnet. Elgen har dømt.', 'Tid for å betale. Ikke med penger. Med slurker.', 'Glassene opp. Noen av dere har en jobb å gjøre.', 'Elgen har ført regnskap. Det ser ikke bra ut for noen av dere.'],
-drink: ['{n} tar {s}. Skål, taper.', '{n}, {s} slurker. Jeg sier ikke at du fortjener det. Men du fortjener det.', '{n} drikker {s}. Elgen ser deg.', '{s} til {n}. Ingen sutring.'],
+drink: ['{n} tar {s}. Skål, taper.', '{n} må ta {s}. Jeg sier ikke at du fortjener det. Men du fortjener det.', '{n} drikker {s}. Elgen ser deg.', '{s} til {n}. Ingen sutring.'],
 many: ['Mye tørste folk i kveld. Skål, alle sammen.', 'Det her er et regnskap jeg er stolt av.', 'Jeg har sett bedre spill. Men sjelden bedre slurking.'],
 none: ['Ingen slurker? Dere er for flinke. Det er mistenkelig.', 'Tørt regnskap denne gangen. Neste gang, kanskje.'],
 give: ['{n} deler ut {s}. Bruk makta klokt. Eller ondskapsfullt.', '{n} får {s} slurker å dele ut. Velg ofrene på mobilen.', 'Makt korrumperer, {n}. Del ut {s}.'],
@@ -9402,9 +9402,9 @@ var pl = H.players.slice().sort(function (a, b) { return (FM.tot[b.k] || 0) - (F
 var bx = h('div', 'fmboard'); bx.id = 'fmBoard'; var hd = h('div', 'fmbh'); hd.appendChild(h('span', null, '🍺')); hd.appendChild(h('b', null, 'Slurketelleren')); bx.appendChild(hd);
 var mx = Math.max(1, FM.tot[pl[0].k] || 0), sum = 0;
 pl.forEach(function (p, i) { var n = FM.tot[p.k] || 0; sum += n; var r = h('div', 'fmbr' + (i === 0 && n ? ' top' : '')); r.style.setProperty('--pc', p.c); r.style.animationDelay = (0.2 + i * 0.12) + 's'; var f = figEl(p.a, i === 0 && n ? 'sad' : 'happy', 44, p.c); r.appendChild(f); r.appendChild(h('span', 'fmbn', p.n)); var bar = h('i', 'fmbb'); var bi = h('b'); bi.style.width = (100 * n / mx) + '%'; bar.appendChild(bi); r.appendChild(bar); r.appendChild(h('b', 'fmbv', String(n))); bx.appendChild(r); });
-bx.appendChild(h('small', 'fmbs', sum + ' slurker til sammen i kveld'));
+bx.appendChild(h('small', 'fmbs', sum + (sum === 1 ? ' slurk' : ' slurker') + ' til sammen i kveld'));
 $('s-end').appendChild(bx); SFX.play('fmclink');
-var t = pl[0]; if (t && FM.tot[t.k]) { await wait(1500 + pl.length * 120); if (H.phase === 'end') { say('Kveldens tørsteste elg: ' + t.n + ' med ' + FM.tot[t.k] + ' slurker. Drikk vann nå.', 'ler', 3500); } }
+var t = pl[0]; if (t && FM.tot[t.k]) { await wait(1500 + pl.length * 120); if (H.phase === 'end') { say('Kveldens tørsteste elg: ' + t.n + ' med ' + FM.tot[t.k] + (FM.tot[t.k] === 1 ? ' slurk' : ' slurker') + '. Drikk vann nå.', 'ler', 3500); } }
 }
 // ================= Festspørsmål: drøyere spørsmål i festmodus =================
 // Ekstra spørsmål til julebord/drikkelek. Med festmodus PÅ kommer disse først (de som ikke er sett ennå).
@@ -9510,7 +9510,7 @@ if (Array.isArray(FM_RULES)) { FM_RULES.push(
 'Alle må si «unnskyld, sjef» før de drikker. Glemmer du det, tar du 1 til.',
 'Bare tommel og lillefinger på glasset. Feil grep koster 1.'
 ); }
-if (FM_LINES && Array.isArray(FM_LINES.drink)) { FM_LINES.drink.push('{n} tar {s}. Sånn får man forfremmelse her.', '{n}, {s} slurker. HR har godkjent det. Nesten.', '{s} til {n}. Dette havner ikke i medarbeidersamtalen. Kanskje.'); }
+if (FM_LINES && Array.isArray(FM_LINES.drink)) { FM_LINES.drink.push('{n} tar {s}. Sånn får man forfremmelse her.', '{n} må ta {s}. HR har godkjent det. Nesten.', '{s} til {n}. Dette havner ikke i medarbeidersamtalen. Kanskje.'); }
 if (FM_LINES && Array.isArray(FM_LINES.intro)) { FM_LINES.intro.push('Slurkerunde. Sjefen ser bort. Nå.', 'Det som skjer i slurkerunden, blir i slurkerunden.'); }
 // rekkefølge: festmodus PÅ = usette festspørsmål først, AV = festspørsmål bakerst
 var festBaseOrder = freshOrder;
