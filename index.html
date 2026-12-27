@@ -29745,6 +29745,90 @@ window.__dgQ = function (t) { t = String(t == null ? '' : t).trim(); if (/^«[^�
   }
   var t = setInterval(function () { if (build()) { clearInterval(t); } }, 1000);
 })();
+/* løft 225–227: flere spørsmål der utvalget var tynnest (Tidslinja 93, Gjettometer 99, Hvem skrev? 101, Sabotasjequiz 103). Hopper over alt som finnes fra før. Ta ut: slett denne blokken */
+(function () {
+  function addNew(arr, key, items) {
+    if (!Array.isArray(arr)) { return 0; }
+    var seen = {}; arr.forEach(function (x) { seen[String(x[key]).toLowerCase()] = 1; });
+    var n = 0; items.forEach(function (x) { var k = String(x[key]).toLowerCase(); if (!seen[k]) { seen[k] = 1; arr.push(x); n++; } });
+    return n;
+  }
+  try {
+    addNew(TID_EV, 1, [
+      [1886, 'Coca-Cola blir laget for første gang'], [1901, 'Marconi sender radiosignaler over Atlanterhavet'], [1924, 'Det første vinter-OL arrangeres i Chamonix'],
+      [1931, 'Empire State Building står ferdig'], [1937, 'Golden Gate-brua åpner'], [1938, 'Supermann dukker opp for første gang'],
+      [1949, 'Norge blir med i NATO'], [1950, 'Knøttene (Peanuts) kommer for første gang'], [1953, 'DNA-strukturen blir oppdaget'],
+      [1959, 'Barbie-dukken kommer i butikkene'], [1962, 'Den første James Bond-filmen kommer på kino'], [1963, 'Martin Luther King holder «I have a dream»-talen'],
+      [1968, 'Kronprins Harald gifter seg med Sonja'], [1970, 'The Beatles går hver til sitt'], [1971, 'Disney World åpner i Florida'],
+      [1975, '«Haien» kommer på kino'], [1976, 'Apple blir grunnlagt'], [1978, 'Den første Pusur-stripen (Garfield)'],
+      [1984, '«Last Christmas» kommer ut'], [1985, 'Super Mario Bros. kommer ut'], [1989, 'The Simpsons får sin egen TV-serie'],
+      [1993, 'Jurassic Park kommer på kino'], [1995, 'Windows 95 kommer ut'], [1996, 'Pokémon kommer ut i Japan'],
+      [1997, 'Titanic-filmen kommer på kino'], [2000, 'PlayStation 2 kommer ut'], [2004, 'Gmail blir lansert'],
+      [2006, 'Pluto blir degradert til dvergplanet'], [2010, 'Den første iPaden'], [2012, 'Curiosity lander på Mars'],
+      [2017, 'Fortnite kommer ut'], [2021, 'Squid Game kommer på Netflix']
+    ]);
+    addNew(EST_Q, 1, [
+      [15, 'Hvor mange spillere har et rugbylag på banen samtidig?', 5, 30, 'spillere'],
+      [6, 'Hvor mange spillere har et ishockeylag på isen samtidig, med keeper?', 2, 15, 'spillere'],
+      [1080, 'Hvor mange piksler høyt er et Full HD-bilde?', 100, 5000, 'piksler'],
+      [7, 'Hvor mange farger sier vi at regnbuen har?', 2, 15, 'farger'],
+      [180, 'Hvor mange poeng er det mest du kan få med tre piler i dart?', 30, 500, 'poeng'],
+      [147, 'Hva er det høyeste du kan få i én serie (break) i snooker?', 50, 500, 'poeng'],
+      [4, 'Hvor mange strenger har en vanlig bassgitar?', 1, 12, 'strenger'],
+      [12, 'Hvor mange kanter har en terning?', 4, 30, 'kanter'],
+      [37, 'Hva er vanlig kroppstemperatur hos et menneske?', 20, 50, 'grader'],
+      [22, 'Hvor mange måneder er en elefant drektig, cirka?', 3, 40, 'måneder'],
+      [5, 'Hvor mange ringer er det i det olympiske flagget?', 1, 12, 'ringer'],
+      [10, 'Hvor mange ben har en hummer, med klørne?', 2, 20, 'ben'],
+      [24, 'Hvor mange karat er rent gull?', 5, 50, 'karat'],
+      [9, 'Hvor mange spillere har et baseballag på banen?', 3, 20, 'spillere'],
+      [3, 'Hvor mange poeng gir et vanlig mål i amerikansk fotball, et «field goal»?', 1, 10, 'poeng']
+    ]);
+    addNew(QUIZ, 0, [
+      ['Hvilket land har flest innbyggere i verden?', 'India', ['Kina', 'USA', 'Indonesia']],
+      ['Hva er Norges største innsjø?', 'Mjøsa', ['Femunden', 'Randsfjorden', 'Tyrifjorden']],
+      ['Hva heter Norges lengste fjord?', 'Sognefjorden', ['Hardangerfjorden', 'Oslofjorden', 'Geirangerfjorden']],
+      ['Hvilken gass tar planter opp når de lager næring av sollys?', 'Karbondioksid', ['Oksygen', 'Nitrogen', 'Helium']],
+      ['Hva er det kjemiske symbolet for gull?', 'Au', ['Ag', 'Go', 'Gu']],
+      ['Hva heter verdens største hav?', 'Stillehavet', ['Atlanterhavet', 'Indiahavet', 'Nordishavet']],
+      ['Hvor mange sider har en sekskant?', 'Seks', ['Fem', 'Sju', 'Åtte']],
+      ['Hva er verdens raskeste landdyr?', 'Gepard', ['Løve', 'Antilope', 'Struts']],
+      ['Hva heter dronningen av Norge?', 'Sonja', ['Silvia', 'Mette-Marit', 'Margrethe']],
+      ['Hvilket metall er flytende ved romtemperatur?', 'Kvikksølv', ['Bly', 'Tinn', 'Aluminium']],
+      ['Hva heter den største planeten i solsystemet?', 'Jupiter', ['Saturn', 'Neptun', 'Uranus']],
+      ['Hva er det største dyret som har levd på jorda?', 'Blåhvalen', ['Brachiosaurus', 'Mammuten', 'Spermhvalen']],
+      ['Hva står «www» for i nettadresser?', 'World Wide Web', ['World Wide Wire', 'Web World Wide', 'Wide Web World']],
+      ['Hvilken farge får du hvis du blander blått og gult?', 'Grønn', ['Lilla', 'Oransje', 'Brun']],
+      ['Hvor mange bein har et insekt?', 'Seks', ['Åtte', 'Fire', 'Ti']],
+      ['I hvilken by ligger Bryggen?', 'Bergen', ['Trondheim', 'Stavanger', 'Ålesund']],
+      ['Hvilket land ga Norge til Sverige i 1814?', 'Danmark', ['Russland', 'Tyskland', 'England']],
+      ['Hva heter tegneseriefiguren som bor i Andeby og er verdens rikeste and?', 'Onkel Skrue', ['Donald', 'Fetter Anton', 'Bestemor Duck']],
+      ['Hvilket dyr er symbolet til WWF?', 'Panda', ['Isbjørn', 'Tiger', 'Elefant']],
+      ['Hvor mange spillere har et håndballag på banen, med keeper?', 'Sju', ['Seks', 'Fem', 'Elleve']],
+      ['Hvilket organ pumper blodet rundt i kroppen?', 'Hjertet', ['Lungene', 'Leveren', 'Nyrene']],
+      ['Hva heter den lengste elva i Afrika?', 'Nilen', ['Kongo', 'Niger', 'Zambezi']],
+      ['Hvilken frukt er kjent for å holde doktoren unna, ifølge ordtaket?', 'Eple', ['Banan', 'Appelsin', 'Pære']],
+      ['Hvor mange år er ett tiår?', 'Ti', ['Fem', 'Tolv', 'Hundre']]
+    ]);
+    addNew(SKREV_Q, 0, [
+      ['Hva er det rareste du har googlet klokka tre om natta?', ['«Kan elger svømme»', '«Hvorfor lyser kjøleskapet»', '«Er det lov å spise frokost til middag»', '«Hvor lenge kan man leve av chips»']],
+      ['Hva er ditt mest ubrukelige talent?', ['Kan si alfabetet baklengs', 'Kan rape på kommando', 'Kan alle replikkene i Grease', 'Kan knipse med tærne']],
+      ['Hva er det verste du har sagt på et første date?', ['«Mamma kommer til å elske deg»', '«Jeg har betalt for begge. Du skylder meg 312»', '«Eksen min sa det samme»', '«Er du ferdig med den?»']],
+      ['Hva har du løyet om på CV-en?', ['Flytende i fransk. Jeg kan si «croissant»', 'Liker å jobbe i team', 'Excel-ekspert', 'Fritidsinteresser: lesing']],
+      ['Hva er det dummeste du har kjøpt på nett?', ['En hatt til katten', 'En sombrero på salg', 'Fire liter glitter', 'En pute med mitt eget ansikt']],
+      ['Hva er den verste sangen du kan alle ordene til?', ['Macarena', 'Dansen på Sunnfjord', 'Barbie Girl', 'Den om de fire små grisene']],
+      ['Hva ville du gjort hvis du var usynlig i en dag?', ['Spist gratis på buffet', 'Sittet i møter og ledd', 'Flyttet på ting hjemme hos naboen', 'Sovet på jobben']],
+      ['Hva er det rareste du har funnet i kjøleskapet ditt?', ['En sokk', 'Fjernkontrollen', 'Et julekort fra 2019', 'En potet som har begynt å gro']],
+      ['Hva er din hemmelige guilty pleasure?', ['Ser på Paradise Hotel', 'Spiser majones rett fra tuben', 'Danser foran speilet', 'Leser horoskopet hver dag']],
+      ['Hva er den verste gaven du har fått?', ['En kalender fra banken', 'Mitt eget brev i retur', 'En stekepanne fra eksen', 'Et gavekort på 50 kroner til en butikk som la ned']],
+      ['Hva er det første du gjør når du er alene hjemme?', ['Synger høyt i dusjen', 'Går rundt i bare sokker', 'Spiser middag over vasken', 'Later som jeg er i et intervju']],
+      ['Hva er det mest pinlige kallenavnet du har hatt?', ['Pølsa', 'Turbo', 'Lille Lasse', 'Snuppa']],
+      ['Hva gjorde du som tenåring som foreldrene dine aldri fant ut?', ['Kjørte bilen til butikken', 'Hadde fest da de var på hytta', 'Lagde falsk legeerklæring', 'Spiste opp alt godteriet til jul']],
+      ['Hvilken app ville du slettet for godt hvis du måtte?', ['TikTok. Jeg sverger', 'Kalenderen. Ingen avtaler, ingen stress', 'Familiechatten', 'Vekkerklokka']],
+      ['Hva er det merkeligste stedet du har sovnet?', ['På kino under en actionfilm', 'Stående på bussen', 'I bryllupet til kusina mi', 'I et møte med sjefen']]
+    ]);
+  } catch (e) {}
+})();
 
 </script>
 <style id="slikCss">/* Slik spiller du: forklaringsvideo før hvert spill (slik.js) */
