@@ -7660,11 +7660,11 @@ function gainToast(n) { var t = h('div', 'ptoast'); t.appendChild(h('b', null, '
 function vipBox(ps) {
 var bx = h('div', 'vipb'); bx.appendChild(h('div', 'vipt', '👑 Du er sjefen'));
 var row = h('div', 'vipg'); var pv = h('button', 'vipa', '‹'), nx = h('button', 'vipa', '›'); pv.type = nx.type = 'button'; pv.setAttribute('aria-label', 'Forrige spill'); nx.setAttribute('aria-label', 'Neste spill');
-var mid = h('div', 'vipm'); var ic = h('span', 'vipi'); ic.innerHTML = GICON[ps.g] || ''; mid.appendChild(ic); mid.appendChild(h('b', null, ps.gn || ''));
+var mid = h('div', 'vipm'); var ic = h('span', 'vipi'); ic.innerHTML = GICON[ps.g] || ''; mid.appendChild(ic); mid.appendChild(h('b', null, ps.gn || '')); if (ps.pd && ps.pd.indexOf(ps.g) >= 0) { mid.appendChild(h('em', 'vipsp', '✓ Spilt i kveld')); }
 var pvg = (typeof GAMES !== 'undefined' ? GAMES : []).filter(function (q) { return q.id === ps.g; })[0]; var PVM = { svar: 10, tegn: 12, bloff: 10, hvem: 8, slag: 15, quiz: 8, auk: 15, staf: 12, spion: 10, raad: 15, tid: 8, est: 8, skrev: 10, refleks: 5, chug: 6, dilem: 8, selg: 10, lop: 15 };
 function go(d) { S.gpN = (S.gpN || 0) + 1; send({ gp: { n: S.gpN, d: d } }); mid.classList.remove('flip'); void mid.offsetWidth; mid.classList.add('flip'); if (navigator.vibrate) { try { navigator.vibrate(10); } catch (e) {} } }
 pv.addEventListener('click', function () { go(-1); }); nx.addEventListener('click', function () { go(1); });
-row.appendChild(pv); row.appendChild(mid); row.appendChild(nx); bx.appendChild(row); if (pvg) { bx.appendChild(h('small', 'vipd', pvg.tag + ' · ' + pvg.who + (PVM[pvg.id] ? ' · ca. ' + PVM[pvg.id] + ' min' : ''))); }
+row.appendChild(pv); row.appendChild(mid); row.appendChild(nx); bx.appendChild(row); if (pvg) { bx.appendChild(h('small', 'vipd', pvg.tag + '\u00a0· ' + pvg.who + (PVM[pvg.id] ? '\u00a0· ca.\u00a0' + PVM[pvg.id] + '\u00a0min' : ''))); }
 var n = ps.pl.length, ok = n >= 3; var st = h('button', 'send vipgo', ok ? 'Alle er med!' : 'Venter på ' + (3 - n) + ' til'); st.type = 'button'; st.disabled = !ok;
 st.addEventListener('click', function () { if (st.disabled) { return; } st.disabled = true; S.goN = (S.goN || 0) + 1; send({ go: S.goN }); st.textContent = 'Starter…'; });
 bx.appendChild(st); bx.appendChild(h('small', 'viph', 'Velg spill og start når alle har kommet inn')); bx.appendChild(fmVipBtn(ps)); bx.appendChild(julVipBtn(ps)); bx.appendChild(paskVipBtn(ps)); return bx;
@@ -8643,6 +8643,7 @@ if (changed) { renderTiles(); renderWho(); whoProgress(); spyProgress(); quizPro
 var pushT = 0;
 function publicState() {
 var ps = { ph: H.phase, code: H.code, r: H.round, left: H.endsAt ? Math.max(0, H.endsAt - Date.now()) : 0, dur: H.dur, pl: H.players.map(function (p) { return { k: p.k, n: p.n, c: p.c, s: p.s, a: p.a, lk: p.lk || null }; }) };
+if (H.phase === 'lobby' && window.__dgPlayed) { ps.pd = Object.keys(window.__dgPlayed); }
 if (H.phase === 'write') { ps.asg = {}; H.matchups.forEach(function (m) { m.p.forEach(function (k) { (ps.asg[k] = ps.asg[k] || []).push({ id: m.id, t: m.t }); }); }); }
 if (H.phase === 'vote' && H.cur) { ps.du = { id: H.cur.id, t: H.cur.t, a: H.cur.ans[H.cur.p[0]] || '', b: H.cur.ans[H.cur.p[1]] || '', au: H.cur.p }; }
 if (H.phase === 'fwrite' && H.fin) { ps.fq = { id: H.fin.id, t: H.fin.t }; }
@@ -25909,6 +25910,10 @@ html:is(.jul,.pask) #stage #info.info{top:29px;z-index:9}
 #games .gcard{position:relative}
 #games .gcard > .dgPl{position:absolute;top:4px;right:5px;width:17px;height:17px;border-radius:50%;display:grid;place-items:center;font:900 11px/1 Inter,system-ui,sans-serif;font-style:normal;color:#14102a;background:#3DD9C1;box-shadow:0 0 0 2px rgba(20,16,42,.85),0 2px 6px rgba(0,0,0,.4);pointer-events:none;z-index:3;animation:dgPlIn .5s cubic-bezier(.3,1.6,.5,1) both}
 @keyframes dgPlIn{from{transform:scale(0)}to{transform:none}}
+/* løft 179: sjefens spillvelger på mobilen – «✓ Spilt i kveld» under spillnavnet */
+:is(#phone,#sideFrame) .vipm em.vipsp{display:block;margin-top:4px;font:800 11px/1 Inter,system-ui,sans-serif;font-style:normal;letter-spacing:.3px;color:#3DD9C1}
+:is(#phone,#sideFrame) .vipm:has(> em.vipsp){flex-wrap:wrap;justify-content:center;row-gap:2px}
+:is(#phone,#sideFrame) .vipm > em.vipsp{flex:0 0 100%;text-align:center;margin-top:0}
 
 </style>
 <script id="studioJs">/* STUDIO: legger studio-lagene inn i #stage .bg og slår dem på utenfor lobbyen */
@@ -29283,6 +29288,7 @@ window.__dgQ = function (t) { t = String(t == null ? '' : t).trim(); if (/^«[^�
 (function () {
   var KEY = 'elgPlayed', played = {};
   try { played = JSON.parse(sessionStorage.getItem(KEY) || '{}') || {}; } catch (e) { played = {}; }
+  window.__dgPlayed = played;
   setInterval(function () {
     try {
       var E = window.__elg, H = E && E.H; if (!H) { return; }
