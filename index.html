@@ -10557,10 +10557,10 @@ lobby: ['God jul, folkens. Koden står der borte. Nissen venter ikke. Det gjør 
 lobbyFew: ['Vi trenger minst tre. Ring en kollega. Har du kollegaer?', 'To spillere. Det er ikke et julebord. Det er en medarbeidersamtale.', 'Tomt her. Som kantina i fellesferien.'],
 lobbyFull: ['Nok folk. Trykk på start før sjefen kommer.', '{k} spillere. Nå ligner det et julebord.', 'Start spillet. Ribba blir ikke sprøere.'],
 lobbyFour: 'Fire spillere. Koselig. Like mange som var på fjorårets julebord etter klokka elleve.',
-join: ['{n} er her. God jul, eller noe.', 'Hei, {n}. Jeg hørte om deg på fjorårets julebord.', '{n} kom. Julebordet er reddet. Kanskje.', 'Velkommen, {n}. Ikke rør julebrusen min.', 'Se, {n}. Rett fra kontoret, ser jeg.', '{n} er inne. Prøv å ikke holde tale.', '{n}! Det er plass ved siden av sjefen.'],
+join: ['{n} er her. God jul, eller noe.', 'Hei, {n}. Jeg hørte om deg på fjorårets julebord.', '{n} kom. Julebordet er reddet. Kanskje.', 'Velkommen, {n}. Ikke rør julebrusen min.', 'Se, {n}. Rett fra kontoret, ser jeg.', '{n} er inne. Prøv å ikke holde tale.', '{n}! Det er plass ved siden av sjefen.', "{n} er her. Noen må jo spise den siste ribbebiten.", "{n} kom. Sjefen har allerede spurt etter deg."],
 intro: ['Damer. God jul. Nå kan julebordet starte.', 'Ja, de er med meg. Nei, de jobber ikke i regnskap.'],
-end: ['{n} vinner julebordet! Damer, se hvem som er årets ansatt.', '{n} er kveldens vinner! Det blir ikke lønnsøkning, men det blir ære.', 'Og vinneren er {n}! Nissen har notert. Han ser alt.'],
-scores: ['{n} leder. Ikke bli for jolly.', '{n} er på topp. Foreløpig. Jula er lang.']
+end: ['{n} vinner julebordet! Damer, se hvem som er årets ansatt.', '{n} er kveldens vinner! Det blir ikke lønnsøkning, men det blir ære.', 'Og vinneren er {n}! Nissen har notert. Han ser alt.', "{n} vinner! Neste år holder du talen."],
+scores: ['{n} leder. Ikke bli for jolly.', '{n} er på topp. Foreløpig. Jula er lang.', "{n} leder. Nissen har satt deg på den snille lista. Foreløpig."]
 };
 var JUL_FM_RULES = [
 'Ingen får si «jobb» før neste slurkerunde. Den som sier det, tar 1.',
@@ -10576,8 +10576,8 @@ var JUL_FM_RULES = [
 ];
 var JUL_FM_LINES = {
 on: ['Julebord og festmodus. Nå blir det tale.', 'Festmodus på julebord. Jeg tar ikke ansvar. Jeg er en elg i lue.'],
-intro: ['Slurkerunde. Nissen har ført regnskap. Han har vært streng.', 'Glassene opp. Det er jul, men ingen slipper unna.', 'Elgen har sjekket lista. To ganger. Det ser ikke bra ut.'],
-skal: ['Skål! Og god jul. Trykk på mobilen når du har drukket.', 'Drikk opp. Nissen ser alt. Jeg også.']
+intro: ['Slurkerunde. Nissen har ført regnskap. Han har vært streng.', 'Glassene opp. Det er jul, men ingen slipper unna.', 'Elgen har sjekket lista. To ganger. Det ser ikke bra ut.', "Slurkerunde. Akevitten er kald. Det er ikke dere."],
+skal: ['Skål! Og god jul. Trykk på mobilen når du har drukket.', 'Drikk opp. Nissen ser alt. Jeg også.', "Skål for ribba! Trykk når glasset er tomt."]
 };
 var JUL_CARDS = [
 { id: 'jakev', e: '🥃', t: 'Akevitt-skål', d: 'Alle reiser seg og sier «Skål!». Alle tar 1.', w: 3, run: function () { H.players.forEach(function (p) { sip(p.k, 1, 'Akevitt-skål', true); }); } },
@@ -10888,10 +10888,10 @@ lobby: ['God påske, folkens. Koden står der borte. Sola venter ikke. Det gjør
 lobbyFew: ['Vi trenger minst tre. Ring nabohytta.', 'To spillere. Det er ikke påske. Det er en skitur med svigers.', 'Tomt her. Som skiløypa klokka åtte om morran.'],
 lobbyFull: ['Nok folk. Trykk på start før sola går ned.', '{k} spillere. Nå ligner det en hyttetur.', 'Start spillet. Kvikk Lunsj-en blir ikke ferskere.'],
 lobbyFour: 'Fire spillere. Koselig. Like mange som det er plass til på utedoen.',
-join: ['{n} er her. God påske, eller noe.', 'Hei, {n}. Jeg hørte om deg på hytta i fjor.', '{n} kom. Påsken er reddet. Kanskje.', 'Velkommen, {n}. Ikke rør Kvikk Lunsj-en min.', 'Se, {n}. Rett fra solveggen, ser jeg.', '{n} er inne. Prøv å ikke gå deg vill.', '{n}! Det er plass ved siden av svigerfar.'],
+join: ['{n} er her. God påske, eller noe.', 'Hei, {n}. Jeg hørte om deg på hytta i fjor.', '{n} kom. Påsken er reddet. Kanskje.', 'Velkommen, {n}. Ikke rør Kvikk Lunsj-en min.', 'Se, {n}. Rett fra solveggen, ser jeg.', '{n} er inne. Prøv å ikke gå deg vill.', '{n}! Det er plass ved siden av svigerfar.', "{n} er her. Skiene står igjen i bilen, ser jeg.", "{n} kom. Påskeharen har gjemt et egg til deg. Kanskje."],
 intro: ['Damer. God påske. Nå kan fjellet starte.', 'Ja, de er med meg. Nei, de er ikke påskeharer.'],
-end: ['{n} vinner påsken! Damer, se hvem som er årets påskehare.', '{n} er kveldens vinner! Premien er en Kvikk Lunsj. Halv.', 'Og vinneren er {n}! Påskeharen har notert. Han ser alt.'],
-scores: ['{n} leder. Ikke bli solbrent.', '{n} er på topp. Foreløpig. Påsken er lang.']
+end: ['{n} vinner påsken! Damer, se hvem som er årets påskehare.', '{n} er kveldens vinner! Premien er en Kvikk Lunsj. Halv.', 'Og vinneren er {n}! Påskeharen har notert. Han ser alt.', "{n} vinner! Du får det største påskeegget. Det er tomt."],
+scores: ['{n} leder. Ikke bli solbrent.', '{n} er på topp. Foreløpig. Påsken er lang.', "{n} leder. Hold deg unna solveggen, du blir for varm."]
 };
 var PASK_FM_RULES = [
 'Ingen får si «påske» før neste slurkerunde. Den som sier det, tar 1.',
@@ -10907,8 +10907,8 @@ var PASK_FM_RULES = [
 ];
 var PASK_FM_LINES = {
 on: ['Påske og festmodus. Nå blir det påskekrim.', 'Festmodus i påsken. Jeg tar ikke ansvar. Jeg er en elg med kylling på hodet.'],
-intro: ['Slurkerunde. Påskeharen har ført regnskap. Han har vært streng.', 'Glassene opp. Det er påske, men ingen slipper unna.', 'Elgen har lest siste kapittel. Det ser ikke bra ut.'],
-skal: ['Skål! Og god påske. Trykk på mobilen når du har drukket.', 'Drikk opp. Påskeharen ser alt. Jeg også.']
+intro: ['Slurkerunde. Påskeharen har ført regnskap. Han har vært streng.', 'Glassene opp. Det er påske, men ingen slipper unna.', 'Elgen har lest siste kapittel. Det ser ikke bra ut.', "Slurkerunde. Sola skinner, og glassene er fulle."],
+skal: ['Skål! Og god påske. Trykk på mobilen når du har drukket.', 'Drikk opp. Påskeharen ser alt. Jeg også.', "Skål for påsken! Trykk når du har drukket."]
 };
 var PASK_CARDS = [
 { id: 'psol', e: '☀️', t: 'Solveggen', d: 'Alle lener seg tilbake, lukker øynene mot sola og tar 1.', w: 3, run: function () { H.players.forEach(function (p) { sip(p.k, 1, 'Solveggen', true); }); } },
@@ -26461,6 +26461,23 @@ html:is(.jul,.pask) #stage #info.info{top:29px;z-index:9}
 .dgAsun::after{content:"";position:absolute;left:0;right:0;top:0;height:14%;background:linear-gradient(180deg,rgba(255,255,255,0),rgba(255,235,250,.35),rgba(255,255,255,0));animation:dgAsun 6s linear infinite}
 @keyframes dgAsun{0%{transform:translateY(-100%);opacity:0}10%{opacity:1}80%{opacity:1}100%{transform:translateY(720%);opacity:0}}
 html.lett .dgAmb{display:none}
+/* løft 322–326: julebord- og påskepynt på spillskjermene. Ta ut: slett denne blokken + dgFrost-blokken i daglig.js */
+.dgFrost{display:none}
+html.jul #stage .dgFrost{display:block;position:absolute;inset:0;pointer-events:none;z-index:6;
+background:
+radial-gradient(ellipse 210px 150px at 0 0,rgba(235,248,255,.34),rgba(210,235,255,.12) 55%,transparent 72%),
+radial-gradient(ellipse 210px 150px at 100% 0,rgba(235,248,255,.3),rgba(210,235,255,.1) 55%,transparent 72%),
+radial-gradient(ellipse 240px 170px at 0 100%,rgba(235,248,255,.32),rgba(210,235,255,.12) 55%,transparent 72%),
+radial-gradient(ellipse 240px 170px at 100% 100%,rgba(235,248,255,.32),rgba(210,235,255,.12) 55%,transparent 72%);
+-webkit-mask:radial-gradient(ellipse 62% 66% at 50% 50%,transparent 70%,#000 100%);mask:radial-gradient(ellipse 62% 66% at 50% 50%,transparent 70%,#000 100%)}
+html.jul #stage .dgFrost::before{content:"";position:absolute;inset:0;opacity:.32;
+background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90' viewBox='0 0 90 90'%3E%3Cg stroke='white' stroke-width='1.1' stroke-linecap='round' fill='none' opacity='.7'%3E%3Cpath d='M20 8v24M8 20h24M11 11l18 18M29 11L11 29M20 8l-3 4M20 8l3 4M20 32l-3-4M20 32l3-4'/%3E%3Cpath d='M66 52v16M58 60h16M60 54l12 12M72 54L60 66' opacity='.7'/%3E%3C/g%3E%3C/svg%3E") 0 0/90px 90px}
+html.jul .bqc::before{content:"";position:absolute;left:-16px;right:30px;top:-16px;height:40px;pointer-events:none;z-index:3;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 52 40'%3E%3Cpath d='M25 22C18 12 8 14 2 8c3 6 1 9 4 12 3 0 4 3 8 3 3 3 7 1 11-1z' fill='%231f8a3c' stroke='%230d5a22' stroke-width='1'/%3E%3Cpath d='M27 22c7-10 17-8 23-14-3 6-1 9-4 12-3 0-4 3-8 3-3 3-7 1-11-1z' fill='%2327a148' stroke='%230d5a22' stroke-width='1'/%3E%3Ccircle cx='22' cy='25' r='4.2' fill='%23d8262e'/%3E%3Ccircle cx='30' cy='25' r='4.2' fill='%23e3343b'/%3E%3Ccircle cx='26' cy='31' r='4.2' fill='%23c41d25'/%3E%3Ccircle cx='21' cy='23.6' r='1.2' fill='%23fff' opacity='.8'/%3E%3Ccircle cx='29' cy='23.6' r='1.2' fill='%23fff' opacity='.8'/%3E%3C/svg%3E") 0 0/54px 42px no-repeat,radial-gradient(ellipse 49% 5px at 52% 27px,#fff 90%,transparent 100%),radial-gradient(ellipse 30px 10px at 9% 25px,#fff 60%,transparent 64%),radial-gradient(ellipse 56px 12px at 24% 25px,#fff 60%,transparent 64%),radial-gradient(ellipse 42px 10px at 42% 25px,#fff 60%,transparent 64%),radial-gradient(ellipse 64px 13px at 61% 25px,#fff 60%,transparent 64%),radial-gradient(ellipse 38px 9px at 81% 25px,#fff 60%,transparent 64%),radial-gradient(ellipse 26px 8px at 95% 25px,#fff 60%,transparent 64%);filter:drop-shadow(0 2px 1.5px rgba(40,80,130,.35))}
+html.pask .bqc::before{content:"";position:absolute;right:84px;top:-38px;width:52px;height:47px;pointer-events:none;z-index:3;transform-origin:50% 100%;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 36'%3E%3Cellipse cx='20' cy='22' rx='13' ry='12' fill='%23ffd23c' stroke='%23e0a400' stroke-width='1'/%3E%3Cpath d='M12 14c1-5 4-7 6-8M20 9c0-4 2-6 3-7' stroke='%23e0a400' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='15.5' cy='19' r='1.9' fill='%23241a10'/%3E%3Ccircle cx='24.5' cy='19' r='1.9' fill='%23241a10'/%3E%3Ccircle cx='16' cy='18.4' r='.6' fill='%23fff'/%3E%3Ccircle cx='25' cy='18.4' r='.6' fill='%23fff'/%3E%3Cpath d='M17.5 23l2.5 3 2.5-3z' fill='%23ff8a1f'/%3E%3Cpath d='M4 30l5-4 4 3 4-4 3 3 3-3 4 4 4-3 5 4v6H4z' fill='%23fff8ec' stroke='%23e6d6bb' stroke-width='1'/%3E%3C/svg%3E") center/contain no-repeat;filter:drop-shadow(0 2px 2px rgba(0,0,0,.3));animation:dgChick 4.5s ease-in-out infinite}
+@keyframes dgChick{0%,70%,100%{transform:translateY(0) rotate(0)}76%{transform:translateY(-4px) rotate(-6deg)}82%{transform:translateY(0) rotate(5deg)}88%{transform:translateY(-2px) rotate(0)}}
+html.pask #stage .dgFrost{display:block;position:absolute;inset:0;pointer-events:none;z-index:6;mix-blend-mode:screen;background:radial-gradient(ellipse 560px 400px at 4% 40%,rgba(255,196,90,.17),rgba(255,170,60,.06) 50%,transparent 72%),radial-gradient(ellipse 900px 160px at 50% 0,rgba(255,236,180,.08),transparent 70%)}
+html.lett .bqc::before{animation:none}
+@media (prefers-reduced-motion:reduce){.bqc::before{animation:none!important}}
 
 </style>
 <script id="studioJs">/* STUDIO: legger studio-lagene inn i #stage .bg og slår dem på utenfor lobbyen */
@@ -30191,6 +30208,11 @@ window.__dgQ = function (t) { t = String(t == null ? '' : t).trim(); if (/^«[^�
     more(DM_LINES, 'win', ['Folket valgte {x}. Folket er rart.']);
     more(DM_LINES, 'alone', ['{n} står alene. Det krever mot. Eller dårlig smak.']);
   } catch (e) {}
+})();
+/* løft 322: frost i hjørnene av TV-en på julebord (vises bare med html.jul, se daglig.css). Ta ut: slett denne blokken */
+(function () {
+  function add() { var st = document.getElementById('stage'); if (!st || st.querySelector(':scope > .dgFrost')) { return; } var d = document.createElement('div'); d.className = 'dgFrost'; st.appendChild(d); }
+  if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', add); } else { add(); }
 })();
 
 </script>
