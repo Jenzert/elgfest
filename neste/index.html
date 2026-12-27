@@ -25972,6 +25972,21 @@ html:is(.jul,.pask) #stage #info.info{top:29px;z-index:9}
 #phone .ph:has(> button.opt:first-of-type:nth-last-of-type(2)) > button.opt{grid-column:auto;margin:4px 0 0!important;min-height:110px;align-self:stretch}
 #phone .ph > button.opt:first-of-type:nth-last-of-type(2):before{left:auto;right:-39px;bottom:auto;top:50%;margin:-26px 0 0}
 }
+/* løft 192: mobil liggende – vibe check med alle seks knappene på én rad og Djevelelgen ved siden av overskriften; resultatskjermen strammere så reaksjonene får plass */
+@media (orientation:landscape) and (max-height:520px){
+#phone .vcp-pick{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:14px;align-items:center;text-align:left}
+#phone .vcp-pick .vcp-k{grid-row:1 / span 2;width:64px!important;margin:0}
+#phone .vcp-pick h2{font-size:30px;margin:0}
+#phone .vcp-pick p{margin:0 0 4px;font-size:15px}
+#phone .vcp-pick .vcp-grid{grid-column:1 / -1;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-top:8px}
+#phone .vcp-pick .vcp-b{padding:10px 2px 8px}
+#phone .vcp-pick .vcp-b span{font-size:30px}
+#phone .vcp-pick .vcp-b small{font-size:14px}
+#phone .ph:has(> .center > .pava) > .reacts{margin-top:4px}
+#phone .ph:has(> .center > .pava) > .reacts > small{margin-bottom:2px}
+#phone .ph:has(> .center > .pava) > .center > h3{margin-bottom:2px}
+}
+@media (orientation:landscape) and (max-height:520px){#phone .vcp-pick{width:100%;max-width:none;align-self:stretch}#phone .vcp-pick .vcp-grid{width:100%;max-width:none}}
 
 </style>
 <script id="studioJs">/* STUDIO: legger studio-lagene inn i #stage .bg og slår dem på utenfor lobbyen */
