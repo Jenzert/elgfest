@@ -8074,7 +8074,7 @@ if (ps.ph === 'lie' && ps.dl) {
 ph = shell(); var dl = ps.dl;
 if (dl.a === S.key) { var cda = centerMsg(ph, null, 'Dette er din tegning!', 'De andre finner på falske titler nå. Hold maska.'); var aav = figEl(m.a, 'wow', 175, m.c); aav.classList.add('pava'); cda.insertBefore(aav, cda.firstChild); timeline(ph); return; }
 if (S.sent[dl.id]) { centerMsg(ph, '🤥', 'Løgn levert', 'Se på TV-en. Håper den biter.'); timeline(ph); return; }
-writer(ph, dl.q ? 'Fyll inn med en løgn' : 'Lur de andre', dl.q ? dl.q.replace('___', '_____') : 'Hva er dette? Skriv en falsk tittel som høres ekte ut.', dl.id, function (v) { S.sent[dl.id] = v; send({ li: { id: dl.id, x: v } }); setTimeout(function () { render(true); }, 650); }, dl.q ? 'Noe som høres sant ut …' : 'F.eks. «Elgen på ferie»', 50);
+writer(ph, dl.q ? 'Fyll inn med en løgn' : 'Lur de andre', dl.q ? dl.q.replace(/ ?___/, '\u00a0_____') : 'Hva er dette? Skriv en falsk tittel som høres ekte ut.', dl.id, function (v) { S.sent[dl.id] = v; send({ li: { id: dl.id, x: v } }); setTimeout(function () { render(true); }, 650); }, dl.q ? 'Noe som høres sant ut …' : 'F.eks. «Elgen på ferie»', 50);
 if (S.badN[dl.id]) { var er = h('p', 'err', dl.q ? 'Det er jo sannheten! Lyv litt bedre.' : 'For likt den ekte tittelen! Skriv noe annet.'); ph.insertBefore(er, ph.querySelector('label')); }
 return;
 }
@@ -8264,7 +8264,7 @@ var dq = ps.dq; ph = shell();
 if (dq.a === S.key) { var cdg = centerMsg(ph, null, 'Krysser fingrene', 'Se om noen skjønner tegningen din.'); var gav = figEl(m.a, 'wow', 175, m.c); gav.classList.add('pava'); cdg.insertBefore(gav, cdg.firstChild); timeline(ph); return; }
 if (S.voted[dq.id] != null) { var cvq = centerMsg(ph, '🔍', 'Valgt!', 'Se på TV-en.'); if (cvq && dq.o && dq.o[S.voted[dq.id]] != null) { var vqn = S.voted[dq.id], vqw = h('div', 'dgPick' + (dq.q ? ' ball' : '')); vqw.style.setProperty('--bc', ['#FF8FA3', '#7FD1FF', '#FFD166', '#B6F07A', '#C9A7FF', '#FFB547', '#3DD9C1', '#F6F1E7', '#FF7A3D'][vqn % 9]); vqw.appendChild(h('small', null, dq.q ? 'Du tror dette er sant' : 'Du tror dette er ekte')); vqw.appendChild(h('b', null, dq.o[vqn])); var vqp = cvq.querySelector('p'); if (vqp && vqp.nextSibling) { cvq.insertBefore(vqw, vqp.nextSibling); } else { cvq.appendChild(vqw); } } timeline(ph); return; }
 var allMine = dq.o.every(function (x) { return S.sent[dq.id] && normT(x) === normT(S.sent[dq.id]); }); if (allMine) { centerMsg(ph, '🤷', 'Ingenting å velge', 'Se på TV-en.'); timeline(ph); return; }
-ph.appendChild(h('div', 'step', dq.q ? 'Hvilken er sann?' : 'Hvilken tittel er ekte?')); if (dq.q) { ph.appendChild(h('div', 'pq small', dq.q.replace('___', '_____'))); }
+ph.appendChild(h('div', 'step', dq.q ? 'Hvilken er sann?' : 'Hvilken tittel er ekte?')); if (dq.q) { ph.appendChild(h('div', 'pq small', dq.q.replace(/ ?___/, '\u00a0_____'))); }
 var mine3 = normT(S.sent[dq.id] || '');
 dq.o.forEach(function (x, n) { if (mine3 && normT(x) === mine3) { return; } var b = h('button', 'opt' + (dq.q ? ' ballopt' : ''), x); b.type = 'button'; if (dq.q) { b.style.setProperty('--bc', ['#FF8FA3', '#7FD1FF', '#FFD166', '#B6F07A', '#C9A7FF', '#FFB547', '#3DD9C1', '#F6F1E7', '#FF7A3D'][n % 9]); } b.addEventListener('click', function () { S.voted[dq.id] = n; b.classList.add('pick'); send({ gu: { id: dq.id, o: n } }); setTimeout(function () { render(true); }, 300); }); ph.appendChild(b); });
 timeline(ph); return;
