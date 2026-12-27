@@ -29838,6 +29838,84 @@ window.__dgQ = function (t) { t = String(t == null ? '' : t).trim(); if (/^«[^�
     addS(AUK_DRAW, ['En pose med morgenhumør', 'En gyllen kanelbolle', 'Elgens reservegevir', 'En paraply som bare virker inne', 'Et glass med syttende mai', 'En lommelykt som lyser mørke', 'Vikingenes glemte grillspyd', 'En ostehøvel med to blad', 'En sko som alltid går hjem', 'Et kompass som peker mot pizza', 'Nordlys på boks', 'En hjelm som gir deg gode ideer']);
   } catch (e) {}
 })();
+/* løft 227–238: nytt innhold i tolv spill-lister (Svarduell-finaler, Elgtegning, Bløffbingo, Hvem i rommet, Tegnestafett, Skogsrådet, Elgdilemma, figur-replikker, bot-slagord, Svarduell). Hopper over duplikater. Ta ut: slett denne blokken */
+(function () {
+  function add(arr, key, items) {
+    if (!Array.isArray(arr)) { return; }
+    var k = function (x) { return String(key == null ? x : x[key]).toLowerCase(); }, seen = {};
+    arr.forEach(function (x) { seen[k(x)] = 1; });
+    items.forEach(function (x) { if (!seen[k(x)]) { seen[k(x)] = 1; arr.push(x); } });
+  }
+  try {
+    /* 227 Svarduell: finaleoppgaver */
+    add(FINALS, 0, [
+      ['Elgens beste råd for bakrus', ['Stå på hodet til det går over.', 'Spis en kongle. Hel.', 'Skyld på brusen.', 'Sov i snøen. Funker for meg.', 'Ring mamma. Hun vet.']],
+      ['Det elgen skriver på Tinder-profilen sin', ['Høy, mørk og med gevir.', 'Liker lange turer i myra.', 'Har egen skog. Og bil. Nei, ikke bil.', 'Søker en som tåler brøling.', 'Ingen konglevitser, takk.']],
+      ['Det som egentlig skjedde med den siste pizzabiten', ['Elgen. Det var elgen.', 'Den rømte.', 'Vi snakker ikke om det.', 'Den ble kunst.', 'Den sitter i sofaen ennå.']],
+      ['Navnet på elgens nye realityserie', ['Gevir og glamour', 'Skogens hemmeligheter', 'Elgen tar Paris', 'Farmen, men bare elger', 'Brøl & brus']],
+      ['Det elgen sier i talen sin i bryllupet ditt', ['«Jeg ga dem fem år. Nå gir jeg dem seks.»', '«Jeg var her først.»', '«Hvor er brusen?»', '«Kjærlighet er som mose. Myk og litt fuktig.»', '«Ikke se på meg, se på dem.»']],
+      ['Den verste ideen elgen har hatt', ['Sykkel.', 'Selvbetjent kasse i skogen.', 'Dansekurs på glattisen.', 'Å flytte til byen.', 'Rollerblades.']],
+      ['Det elgen skriver i et klagebrev til kommunen', ['Veien går midt gjennom stua mi.', 'For lite salt på saltsteinen.', 'Naboen hyler om natta. Det er en ulv.', 'Hvorfor er det skilt med bilde av meg?', 'Jeg krever egen fil.']],
+      ['Det elgen sier når han møter julenissen', ['«Reinsdyr? Seriøst?»', '«Jeg trekker sleden for halv pris.»', '«Fin dress. Hvem er skredderen?»', '«Jeg har vært snill. Nesten.»', '«Du skylder meg en gave fra 2009.»']],
+      ['Elgens hemmelige oppskrift', ['Mose, salt og en klype selvtillit.', 'Brunost på alt.', 'Bark à la carte.', 'Kongle-smoothie.', 'Ikke spør. Bare spis.']],
+      ['Det elgen gjør på mandager', ['Ingenting. Med vilje.', 'Brøler mot kalenderen.', 'Sover med solbrillene på.', 'Later som det er fredag.', 'Klager til kongla.']],
+      ['Hvorfor elgen aldri vinner i gjemsel', ['Geviret stikker opp.', 'Han roper «her er jeg».', 'Han gjemmer seg bak et tynt tre.', 'Han sovner.', 'Han tar med høyttaler.']],
+      ['Det elgen sier til GPS-en', ['«Jeg vet en snarvei. Gjennom skogen.»', '«Snu hvor du vil, jeg går rett fram.»', '«Ny rute: til nærmeste saltstein.»', '«Du er ikke sjefen min.»', '«Ta meg hjem. Ikke spør hvor.»']]
+    ]);
+    /* 228 Elgtegning: tegneoppgaver */
+    add(DRAW_PROMPTS, null, ['Elg som prøver å parallellparkere', 'Ekorn på jobbintervju', 'Bestemor som vinner en rap-battle', 'En snømann som har fått solbrenthet', 'Kongla på første date', 'Hund som leser avisa', 'En sjiraff i heis', 'Pingvin på badeferie', 'Elg på yoga', 'Troll som pusser tennene', 'Katt som er sjef i et møte', 'Rev som stjeler en pizza', 'En gris på rulleskøyter', 'Elgen i hemmelig agent-dress', 'Måke som stjeler en is']);
+    /* 229 Elgtegning: botenes falske titler */
+    add(DRAW_LIES, null, ['Mandagsmøte som kunne vært en e-post', 'Elgen på solarium', 'Min indre bjørn', 'Fredagstaco som gikk galt', 'Tante på bryllup', 'Hytta etter påske', 'Det glemte kjøleskapet', 'En sky som er lei', 'Bilen min på vinteren', 'Rektoren i badebukse', 'Vaffel med følelser', 'Den siste bussen hjem']);
+    /* 230 Bløffbingo: nye fakta med hull */
+    add(BINGO, 0, [
+      ['Et strutseøye er større enn strutsens ___.', 'Hjerne', ['Hjerte', 'Nebb', 'Mage']],
+      ['Sjøstjerner har ikke ___.', 'Blod', ['Munn', 'Mage', 'Øyne']],
+      ['Honning blir aldri ___.', 'Dårlig', ['Hard', 'Søt', 'Billig']],
+      ['Bananer er på en måte ___.', 'Bær', ['Grønnsaker', 'Nøtter', 'Frø']],
+      ['Kuer har ofte en beste___.', 'Venn', ['Fot', 'Dag', 'Låt']],
+      ['Snegler kan sove i opptil tre ___.', 'År', ['Uker', 'Dager', 'Måneder']],
+      ['Haier fantes før ___.', 'Trær', ['Fisk', 'Vann', 'Sand']],
+      ['Det er flere trær på jorda enn ___ i Melkeveien.', 'Stjerner', ['Planeter', 'Måner', 'Kometer']],
+      ['Sjiraffens tunge er ___.', 'Blå', ['Rød', 'Grønn', 'Gul']],
+      ['Oter holder hverandre i ___ når de sover.', 'Hånden', ['Halen', 'Øret', 'Nesen']]
+    ]);
+    /* 231 Hvem i rommet: spørsmål */
+    add(WHO_Q, null, ['Hvem ville vunnet Farmen?', 'Hvem sovner først i kveld?', 'Hvem har flest uleste meldinger?', 'Hvem ville blitt med i en sekt ved et uhell?', 'Hvem bruker lengst tid på badet?', 'Hvem ville klart seg best i en zombie-apokalypse?', 'Hvem ringer mamma oftest?', 'Hvem havner i en TikTok-video i kveld?', 'Hvem har et hemmelig talent ingen vet om?', 'Hvem ville gått seg vill på IKEA?', 'Hvem glemmer først hva vi snakket om?', 'Hvem har flest skjermbilder av gruppechatten?', 'Hvem blir en god pensjonist?', 'Hvem tar flest selfies i kveld?', 'Hvem ville vunnet Mesternes mester?']);
+    /* 232 Tegnestafett: botenes gjetninger */
+    add(STAF_GUESS, null, ['En elg på yoga', 'Mormor på rulleskøyter', 'En sjiraff i heis', 'En måke med is', 'Noen som venter på bussen', 'En katt i dress', 'Et troll som pusser tenner', 'En snømann i sola', 'Pizza på jobbintervju', 'En hest med briller', 'Noen som har sovnet på festen', 'En rev med pizza']);
+    /* 233 Skogsrådet: gode lover */
+    add(RAAD_GOOD, null, ['Gratis kakao etter skiturer', 'Skogens egen bokbuss', 'Fredag er alltid fri for alle ekorn', 'Lys i alle tunneler', 'Gratis kanoutleie på tjernet', 'Hver bekk får egen benk', 'Klemmedag hver første mandag', 'Nye skilt: «Smil, du er i skogen»', 'Varm saunastein til alle', 'Gratis bålpanner til pinnebrød']);
+    /* 234 Skogsrådet: dårlige lover (ulvene) */
+    add(RAAD_BAD, null, ['Ulvene får egen nøkkel til saunaen', 'Alle kanoer leies ut av ulvene', 'Pinnebrød blir forbudt', 'Ulvene får bestemme sengetid', 'Alle benker må fjernes fra bekken', 'Klemmer krever søknad', 'Ulvene får egen bokbuss med bare ulvebøker', 'Alle skilt får ulvelogo', 'Kakaoen skal deles med ulvene', 'Ulvene får gå først i alle køer']);
+    /* 235 Elgdilemma: nye valg */
+    add(DILEM, 0, [
+      ['Alltid ha en stein i skoen', 'Alltid ha en mygg i rommet'], ['Kunne snakke med dyr', 'Kunne snakke alle språk'], ['Bare kunne hviske', 'Bare kunne rope'],
+      ['Ha gevir resten av livet', 'Ha hale resten av livet'], ['Aldri kunne bruke emojis', 'Bare kunne skrive med emojis'], ['Alltid være litt for varm', 'Alltid være litt for kald'],
+      ['Leve uten musikk', 'Leve uten film og serier'], ['Kunne fly, men bare to meter over bakken', 'Kunne bli usynlig, men bare når ingen ser'], ['Ha en pause-knapp på livet', 'Ha en spol-tilbake-knapp'],
+      ['Alltid si det du tenker', 'Aldri kunne si nei'], ['Bo på en hytte uten strøm', 'Bo i en by uten trær'], ['Få 1000 kroner hver dag i et år', 'Få 300 000 kroner i dag'],
+      ['Vite når du dør', 'Vite hvordan du dør'], ['Danse hver gang du hører musikk', 'Synge med hver gang du hører musikk'], ['Ha en personlig kokk', 'Ha en personlig sjåfør']
+    ]);
+    /* 236 Lobbyen: nye replikker når noen bytter figur */
+    add(LOOK_LINES, null, ['{n} har fått ny look. Jeg trenger solbriller.', 'Hvem er det? Å, det er {n}. Fin du er.', '{n}, dette er din beste versjon. Ikke si det til de andre.', 'Nytt antrekk på {n}. Juryen er imponert.', '{n} kler seg for jobben de vil ha: elg.', 'Stilpoeng til {n}. Ingen andre poeng, bare stil.']);
+    /* 237 Slagordfabrikken: flere bot-slagord */
+    add(BOT_SLOGANS, null, ['Elgen er min terapeut', 'Har ikke tid, skal på vors', 'Spør meg om brunost', 'Fredag er en følelse', 'Jeg er ikke lat, jeg sparer energi', 'Professjonell sofasitter', 'Laget i Norge, med mose', 'Sjefen er ikke her. Det er meg.', 'Først til baren, sist hjem', 'Kaffe nå, spørsmål senere']);
+    /* 238 Svarduell: nye oppgaver */
+    add(PROMPTS, 0, [
+      ['Det verste du kan si når noen viser deg babybildene sine', ['«Hvem er det?»', '«Den ligner på en potet. En søt potet.»', '«Er det filter?»']],
+      ['Navnet på en dårlig norsk superhelt', ['Kaptein Kjøttkake', 'Fjordmannen', 'Supergrøt']],
+      ['Det du sier når du kommer for sent til ditt eget bursdagsselskap', ['«Jeg ville gjøre en entré.»', '«Kaken var ikke klar. Jeg var kaken.»', '«Overraskelse!»']],
+      ['En dårlig slogan for en tannlege', ['«Det gjør bare litt vondt»', '«Smil, mens du kan»', '«Vi borer for Norge»']],
+      ['Det verste en pilot kan si i høyttaleren', ['«Hvilken knapp var det nå igjen?»', '«Noen som har kart?»', '«Ups.»']],
+      ['Hva katten din egentlig gjør når du er på jobb', ['Ringer dyrlegen for moro skyld', 'Driver en podkast', 'Shopper på nett med kortet ditt']],
+      ['Det verste å skrive i et bryllupskort', ['«Lykke til. Dere trenger det.»', '«Jeg ga det tre år.»', '«Gratulerer med … dette.»']],
+      ['En dårlig ting å si på en begravelse', ['«Hvem får TV-en?»', '«Er det mat etterpå?»', '«Han skyldte meg 200.»']],
+      ['Det verste navnet på en båt', ['MS Lekk', 'Titanic 2', 'Synker Snart']],
+      ['Hva du ville sagt hvis du ble arrestert av en elg', ['«Jeg vil snakke med advokaten min. Han er et ekorn.»', '«Det var kongla!»', '«Er det fordi jeg spiste blåbærene dine?»']],
+      ['Den verste ideen til en ny iskremsmak', ['Leverpostei', 'Brunost og fisk', 'Tannkrem']],
+      ['Det du sier når du møter deg selv om 30 år', ['«Kjøp bitcoin!»', '«Hvorfor har du på deg det der?»', '«Ikke send den meldingen.»']]
+    ]);
+  } catch (e) {}
+})();
 
 </script>
 <style id="slikCss">/* Slik spiller du: forklaringsvideo før hvert spill (slik.js) */
