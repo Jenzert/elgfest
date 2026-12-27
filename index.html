@@ -26234,6 +26234,14 @@ html:is(.jul,.pask) #stage #info.info{top:29px;z-index:9}
 #phone .ph > .send{font-size:24px;min-height:68px}
 #phone .ph > textarea{font-size:22px}
 }
+/* løft 217: nettbrett – større figur og overskrift på vente- og resultatskjermene, så det ikke blir et lite frimerke midt på skjermen */
+@media (min-width:880px) and (min-height:600px){
+#phone .ph > .center > :is(.pstage,.pava){zoom:1.35}
+#phone .ph > .center > h3{font-size:44px}
+#phone .ph > .center > p:not(.ptip){font-size:21px}
+#phone .ph > .center > .ptip{zoom:1.2}
+#phone .ph > .reacts .rb{width:72px;height:72px;font-size:34px}
+}
 
 </style>
 <script id="studioJs">/* STUDIO: legger studio-lagene inn i #stage .bg og slår dem på utenfor lobbyen */
