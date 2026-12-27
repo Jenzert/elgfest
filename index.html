@@ -6326,6 +6326,34 @@ pts.push(new THREE.Vector3(bc.x + Math.cos(an) * rr * 1.05, bc.y + yy + 0.12 * M
 hg2.add(new THREE.Mesh(taperTube(new THREE.CatmullRomCurve3(pts), 40, 0.085 + 0.02 * Math.sin(w * 1.7), 0.7), hm2)); }
 hg2.traverse(function (o) { if (o.isMesh) { o.castShadow = true; } });
 })();
+/*DAMER2*/ (function () { try {
+// ---- pels på armene: korte skall med støy fra posisjonen (rørene har ikke uv) ----
+var furShell = function (mesh, n, len, cBase, cTip) { for (var k = 1; k <= n; k++) { (function (L) {
+  var m = new THREE.MeshStandardMaterial({ color: new THREE.Color(cBase).lerp(new THREE.Color(cTip), L), roughness: 0.85, envMapIntensity: 0.3 });
+  m.onBeforeCompile = function (sh) { sh.uniforms.uL = { value: L }; sh.uniforms.uLen = { value: len };
+    sh.vertexShader = 'uniform float uL; uniform float uLen; varying vec3 vFp;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvFp = position; transformed += normalize(objectNormal) * uL * uLen; transformed.y -= uL * uL * uLen * 0.5;');
+    sh.fragmentShader = 'uniform float uL; varying vec3 vFp;\nfloat h3(vec3 p) { p = fract(p * 0.3183 + 0.1); p *= 17.0; return fract(p.x * p.y * p.z * (p.x + p.y + p.z)); }\n' + sh.fragmentShader.replace('#include <map_fragment>', '#include <map_fragment>\nvec3 q = vFp * vec3(38.0, 9.0, 38.0); float fz = h3(floor(q)); if (fz < uL * 0.9 + 0.06) discard; diffuseColor.rgb *= mix(0.55, 1.08, uL);'); };
+  m.customProgramCacheKey = function () { return 'dmfur'; };
+  var sm = new THREE.Mesh(mesh.geometry, m); sm.renderOrder = k; sm.castShadow = false; sm.frustumCulled = false; mesh.add(sm); })(k / n); } };
+var cB = LADY === 1 ? 0x2a150b : 0x1c0e08, cT = LADY === 1 ? 0x5a3420 : 0x40261a, done = [];
+armG.traverse(function (o) { if (o.isMesh && o.material === ladyFur && done.indexOf(o) < 0 && o.geometry && o.geometry.attributes.position.count < 40000) { done.push(o); } });
+done.forEach(function (o) { furShell(o, 5, 0.028, cB, cT); });
+if (ladyFur.sheenColor) { ladyFur.sheenRoughness = 0.35; }
+// ---- fyldigere hår ----
+var hc = LADY === 1 ? 0x5a3220 : 0x3a2016, hs = LADY === 1 ? 0xd09a6a : 0x9a6a4a;
+var hmX = phys(hc, { roughness: 0.8, sheen: 1, sheenRoughness: 0.35, sheenColor: new THREE.Color(hs), bumpMap: furTex, bumpScale: 0.05, clearcoat: 0.25, clearcoatRoughness: 0.5 });
+var sd = LADY === 1 ? 1 : -1, hgX = new THREE.Group(); head.add(hgX);
+// andre lag i luggen: litt høyere og lenger bak, gir volum over pannen
+for (var q = 0; q < 13; q++) { var f = q / 12, a = (f - 0.5) * 1.9, j = Math.sin(q * 5.1) * 0.07;
+  var c = new THREE.CatmullRomCurve3([new THREE.Vector3(Math.sin(a) * 0.55, 1.5, -0.45 + Math.cos(a) * 0.15), new THREE.Vector3(Math.sin(a) * 0.5 + sd * 0.08, 2.12 + j - 0.12 * Math.abs(a), 0.05), new THREE.Vector3(Math.sin(a) * 0.42 + sd * 0.4, 2.18 + j - 0.14 * Math.abs(a), 0.5), new THREE.Vector3(Math.sin(a) * 0.35 + sd * 0.75, 1.9 - 0.1 * Math.abs(a), 0.72 + j)]);
+  hgX.add(new THREE.Mesh(taperTube(c, 22, 0.17 + 0.06 * Math.sin(f * Math.PI)), hmX)); }
+// to krøller som henger ned ved sidene og rammer inn ansiktet
+[-1, 1].forEach(function (side) { for (var w = 0; w < 3; w++) { var pts = [], x0 = side * (1.18 + 0.06 * w), z0 = 0.3 + 0.12 * w;
+  for (var k = 0; k <= 20; k++) { var u = k / 20, an = u * Math.PI * 3.2 + w; pts.push(new THREE.Vector3(x0 + side * 0.09 * Math.cos(an) * (1 - 0.3 * u), 1.55 - u * 1.25, z0 + 0.09 * Math.sin(an))); }
+  hgX.add(new THREE.Mesh(taperTube(new THREE.CatmullRomCurve3(pts), 40, 0.095 - 0.015 * w, 1), hmX)); } });
+hgX.traverse(function (o) { if (o.isMesh) { o.castShadow = true; } });
+} catch (er) { if (window.console) { console.warn('damer2', er && er.message); } } })();
+/*DAMER2-END*/
 }
 var state = { talking: false, mood: 'chill', intro: 0, x: 0, z: 0, vis: true };
 var t0 = performance.now(), raf = 0, yawNow = 0;
