@@ -25905,6 +25905,10 @@ html:is(.jul,.pask) #stage #info.info{top:29px;z-index:9}
 @keyframes dgMossIn{from{opacity:0;transform:translateY(14px) scale(.9)}to{opacity:1;transform:none}}
 :is(#phone,#sideFrame) .srmoss > .srmb.kmb span{font-size:16px;bottom:-28px;text-shadow:0 2px 6px rgba(0,0,0,.6)}
 :is(#phone,#sideFrame) .srmini.kmini small.kml{text-align:center}
+/* løft 178: hake på spill dere har spilt i kveld */
+#games .gcard{position:relative}
+#games .gcard > .dgPl{position:absolute;top:4px;right:5px;width:17px;height:17px;border-radius:50%;display:grid;place-items:center;font:900 11px/1 Inter,system-ui,sans-serif;font-style:normal;color:#14102a;background:#3DD9C1;box-shadow:0 0 0 2px rgba(20,16,42,.85),0 2px 6px rgba(0,0,0,.4);pointer-events:none;z-index:3;animation:dgPlIn .5s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes dgPlIn{from{transform:scale(0)}to{transform:none}}
 
 </style>
 <script id="studioJs">/* STUDIO: legger studio-lagene inn i #stage .bg og slår dem på utenfor lobbyen */
@@ -29274,6 +29278,25 @@ window.__dgQ = function (t) { t = String(t == null ? '' : t).trim(); if (/^«[^�
       el.classList.add('on');
     } catch (e) {}
   }, 400);
+})();
+/* løft 178: lobbyen husker hvilke spill dere har spilt i kveld – en liten grønn hake på spillkortet, så gjengen lett velger noe nytt (lagres i sessionStorage, nullstilles når fanen lukkes) */
+(function () {
+  var KEY = 'elgPlayed', played = {};
+  try { played = JSON.parse(sessionStorage.getItem(KEY) || '{}') || {}; } catch (e) { played = {}; }
+  setInterval(function () {
+    try {
+      var E = window.__elg, H = E && E.H; if (!H) { return; }
+      var ph = H.phase, g = H.game;
+      if (g && ph && ph !== 'lobby' && ph !== 'intro' && ph !== 'title' && !(window.MIKS && window.MIKS.active) && !played[g]) {
+        played[g] = 1; try { sessionStorage.setItem(KEY, JSON.stringify(played)); } catch (e) {}
+      }
+      var box = document.getElementById('games'); if (!box) { return; }
+      Array.prototype.forEach.call(box.querySelectorAll('.gcard[data-g]'), function (b) {
+        var on = !!played[b.getAttribute('data-g')], has = b.querySelector(':scope > .dgPl');
+        if (on && !has) { var i = document.createElement('i'); i.className = 'dgPl'; i.setAttribute('aria-hidden', 'true'); i.textContent = '✓'; b.appendChild(i); b.classList.add('dgPlayed'); var lab = b.getAttribute('aria-label') || ''; if (lab.indexOf('(spilt)') < 0) { b.setAttribute('aria-label', lab + ' (spilt)'); } }
+      });
+    } catch (e) {}
+  }, 800);
 })();
 
 </script>
