@@ -26118,6 +26118,16 @@ html:is(.jul,.pask) #stage #info.info{top:29px;z-index:9}
 #phone .ph.fmph:has(> .fmgh) > .btn2{grid-row:3}
 #phone .ph.fmph:has(> .fmgh) > .tl{grid-row:4}
 }
+/* løft 204: festmodus «IKKE DRIKK ENNÅ» på mobil liggende – figuren til venstre, skiltet og teksten til høyre */
+@media (orientation:landscape) and (max-height:520px){
+#phone .ph.fmph:has(> .fmmode.wait){display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);column-gap:16px;row-gap:6px;align-content:start}
+#phone .ph.fmph:has(> .fmmode.wait) > *{grid-column:2;min-width:0}
+#phone .ph.fmph:has(> .fmmode.wait) > .top{grid-column:1 / -1}
+#phone .ph.fmph:has(> .fmmode.wait) > .fmmode{width:auto;margin:4px 0 0;grid-row:2}
+#phone .ph.fmph:has(> .fmmode.wait) > .center{display:contents}
+#phone .ph.fmph:has(> .fmmode.wait) > .center > *{grid-column:2;margin:0}
+#phone .ph.fmph:has(> .fmmode.wait) > .center > .pstage{grid-column:1;grid-row:2 / span 5;align-self:start;justify-self:center;zoom:.85;margin-top:22px}
+}
 
 </style>
 <script id="studioJs">/* STUDIO: legger studio-lagene inn i #stage .bg og slår dem på utenfor lobbyen */
