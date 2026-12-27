@@ -25882,6 +25882,10 @@ body .fig.lose > .fn,body .on-w .fig:not(.win) > .fn{opacity:.8}
 #bubble.bubble{text-wrap:balance}
 /* løft 166: mobilens spørsmålskort (.pq) – ingen korte enslige siste linjer («av _____.» alene) */
 :is(#phone,#sideFrame) .ph .pq{text-wrap:pretty}
+/* løft 167: infolinja øverst til høyre på TV-en (spill · runde · rom) – fra løs grå tekst til en rolig glasspille på linje med knappene */
+#stage #info.info{top:29px;height:34px;line-height:34px;padding:0 15px;border-radius:999px;font-size:16px;font-weight:600;letter-spacing:.1px;color:rgba(233,228,247,.78);background:linear-gradient(180deg,rgba(40,32,78,.62),rgba(18,14,38,.62));border:1px solid rgba(255,255,255,.10);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 6px 18px rgba(0,0,0,.28);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);white-space:nowrap}
+#stage #info.info:empty{display:none}
+html:is(.jul,.pask) #stage #info.info{top:51px}
 
 </style>
 <script id="studioJs">/* STUDIO: legger studio-lagene inn i #stage .bg og slår dem på utenfor lobbyen */
