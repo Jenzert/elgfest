@@ -10669,7 +10669,7 @@ if (!label || H.vc || H.phase === 'lobby' || H.phase === 'end' || H.phase === 'p
 if (H.vcRun === H.run) { return false; }
 var m = /^(Runde|Spørsmål|Kule|Kort|Tall|Dilemma|Signal|Skatt nr\.?|Stafett|Tegning) (\d+)/.exec(label); if (!m || +m[2] < 2) { return false; }
 if (H.vcForce) { return true; }
-if (Date.now() - (H.vcAt || 0) < (window.__vcGap || 360000)) { return false; }
+if (Date.now() - (H.vcAt || 0) < (window.__vcGap || 720000)) { return false; }
 return Math.random() < 0.4;
 }
 function vcGl() { if (vcGl.ok != null) { return vcGl.ok; } try { var c = document.createElement('canvas'); vcGl.ok = !!(window.THREE && typeof buildVibeStage === 'function' && typeof makeKongle === 'function' && (c.getContext('webgl2') || c.getContext('webgl'))); } catch (e) { vcGl.ok = false; } return vcGl.ok; }
@@ -13010,7 +13010,7 @@ var bot0 = now[now.length - 1]; if (now.length > 2 && bot0 && bot0.s === 0 && Ma
 if (now[0]) { say(fill(pick(LINES.scores), { n: now[0].n }), 'chill'); }
 await wait(4300);
 await fmScores(title);
-if (H.vcRun !== H.run && Date.now() - (H.vcAt || 0) > (window.__vcGap || 360000) && Math.random() < (title === 'Sluttstilling' ? 0.5 : 0.3)) { await vibeCheck(); }
+if (H.vcRun !== H.run && Date.now() - (H.vcAt || 0) > (window.__vcGap || 720000) && Math.random() < (title === 'Sluttstilling' ? 0.5 : 0.3)) { await vibeCheck(); }
 awTrack(); H.players.forEach(function (p) { p.gain = 0; });
 }
 function awTrack() { H.players.forEach(function (p) { var a = p.aw || (p.aw = { best: 0, hits: 0, zero: 0, worst: 0, n: 0 }), rk = 1 + H.players.filter(function (o) { return o.s > p.s; }).length; a.n++; if (a.n === 1) { a.first = p.gain; } a.lastG = p.gain; if (p.gain > a.best) { a.best = p.gain; } if (p.gain > 0) { a.hits++; } else { a.zero++; } if (a.n > 1 && rk !== a.last) { a.sw = (a.sw || 0) + 1; } a.last = rk; if (rk > a.worst) { a.worst = rk; } }); }
