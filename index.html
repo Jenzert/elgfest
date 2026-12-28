@@ -16458,7 +16458,7 @@ async function kinoScale(q, cnt, pick) {
   for (var di = 0; di < 14; di++) { kqE(w, 'kqscdust', null, 'left:' + kqRnd(470, 810).toFixed(0) + 'px;top:' + kqRnd(120, 560).toFixed(0) + 'px;animation-delay:-' + kqRnd(0, 8).toFixed(1) + 's;--x:' + kqRnd(-40, 40).toFixed(0) + 'px'); }
   var hd = kqE(w, 'kqschd', 'Skogen veier'); 
   var post = kqE(w, 'kqscpost'); kqE(w, 'kqscbase'); var beam = kqE(w, 'kqscbeam'); kqE(beam, 'kqscpin');
-  var pans = [0, 1].map(function (j) { var pn = kqE(w, 'kqscpan p' + j); kqE(pn, 'kqscch'); var bowl = kqE(pn, 'kqscbowl'); var pile = kqE(bowl, 'kqscpile'); var lab = kqE(pn, 'kqsclab', String(q[j] || '').slice(0, 60)); var num = kqE(pn, 'kqscnum', '0'); return { el: pn, pile: pile, num: num, n: 0 }; });
+  var pans = [0, 1].map(function (j) { var pn = kqE(w, 'kqscpan p' + j); kqE(pn, 'kqscch'); var bowl = kqE(pn, 'kqscbowl'); var pile = kqE(bowl, 'kqscpile'); var lab = kqE(pn, 'kqsclab', (function (s) { return s.length > 92 ? s.slice(0, 90).replace(/\s+\S*$/, '') + ' …' : s; })(String(q[j] || ''))); /*DES5: ikke kutt midt i ordet*/ var num = kqE(pn, 'kqscnum', '0'); return { el: pn, pile: pile, num: num, n: 0 }; });
   var res = kqE(w, 'kqscres');
   kqE(w, 'kqvig'); kqE(w, 'kqbar t'); kqE(w, 'kqbar b');
   var tot = ks.length, cx = 640, cy = 250, L = 300, ang = 0, vel = 0, tgt = 0, live = true;
