@@ -8940,7 +8940,28 @@ function lvTick() {
     setTimeout(function () { if (im.getAttribute('href') === h1) { im.setAttribute('href', h0); } if (bk) { bk.style.visibility = ''; } e.classList.remove('lv'); e.__lv = 0; }, 1100 + Math.random() * 1400);
   } catch (er) {}
 }
-if (!PHONE) { setTimeout(lvTick, 4000);
+// LEVENDE på mobilen: gjestens egen figur bytter mellom uttrykk som mobilen allerede har tegnet (JEVN6: happy, wow, sad, laugh, cool),
+// og stemningen følger hvordan det går: riktig/leder = glad og ler, feil/sist = lei og sjokkert. Aldri ny tegning midt i spillet.
+function lvPhone() {
+  setTimeout(lvPhone, 2600 + Math.random() * 2200);
+  if (!PHONE || !DYR_ON || window.__ikkeLevende || document.hidden) { return; }
+  try {
+    var e = document.querySelector('#phone .figw.pava[data-c], #sideFrame .figw.pava[data-c]') || document.querySelector('.figw.pava[data-c]'); if (!e || e.__lv) { return; }
+    var r = e.getBoundingClientRect(); if (r.width < 40 || r.bottom < 0 || r.top > innerHeight) { return; }
+    var i = +e.dataset.a, c = e.dataset.c, L = lookOf(c), S = window.__phS, ps = S && S.ps, me = ps && ps.pl ? ps.pl.filter(function (p) { return p.k === S.key; })[0] : null;
+    var box = e.closest('.pgood, .pbad'), tone = box ? (box.classList.contains('pgood') ? 1 : -1) : 0;
+    if (!tone && me && ps.pl.length >= 3 && ps.ph !== 'lobby') { var hi = 0, lo = 1e9, nHi = 0; ps.pl.forEach(function (p) { hi = Math.max(hi, p.s || 0); lo = Math.min(lo, p.s || 0); }); ps.pl.forEach(function (p) { if ((p.s || 0) === hi) { nHi++; } }); if (hi > lo) { if ((me.s || 0) === hi && nHi === 1) { tone = 1; } else if ((me.s || 0) === lo) { tone = -1; } } }
+    var ms = tone > 0 ? ['laugh', 'happy', 'cool', 'laugh', 'wow'] : tone < 0 ? ['wow', 'sad', 'idle', 'wow'] : ['happy', 'wow', 'cool', 'laugh'];
+    var cur = /\b(idle|happy|sad|wow)\b/.exec(e.className), base = cur ? cur[1] : 'idle', m = ms[Math.floor(Math.random() * ms.length)]; if (m === base) { return; }
+    if (!window.__dyrHas(i, m, L, c)) { return; }
+    var im = e.querySelector('.hd > image'), bk = e.querySelector('.hd .blk'); if (!im) { return; }
+    var h0 = im.getAttribute('href'), h1 = FIG3.head(i, m, L, c); if (!h1 || h1 === h0) { return; }
+    e.__lv = 1; e.dataset.lvm = m; im.setAttribute('href', h1); if (bk) { bk.style.visibility = 'hidden'; } e.classList.add('lv');
+    setTimeout(function () { if (im.getAttribute('href') === h1) { im.setAttribute('href', h0); } if (bk) { bk.style.visibility = ''; } e.classList.remove('lv'); e.__lv = 0; }, 1300 + Math.random() * 1200);
+  } catch (er) {}
+}
+if (PHONE) { setTimeout(lvPhone, 5000); }
+if (true) { if (!PHONE) { setTimeout(lvTick, 4000); }
   // hodet vipper og løfter seg litt mens uttrykket vises (bare på bildet, ikke på .hd som har sin egen gange)
   var lvSt = document.createElement('style'); lvSt.textContent = '.figw.lv .hd > image{transform-box:fill-box;transform-origin:50% 78%;animation:lvTip 1.5s cubic-bezier(.3,1.5,.5,1) both}.figw.lv[data-lvm="laugh"] .hd > image{animation:lvLaugh .32s ease-in-out 4 alternate}@keyframes lvTip{0%{transform:none}30%{transform:rotate(-7deg) translateY(-3%) scale(1.03)}70%{transform:rotate(-5deg) translateY(-2%) scale(1.02)}100%{transform:none}}@keyframes lvLaugh{0%{transform:none}100%{transform:rotate(3deg) translateY(-2.5%)}}@media (prefers-reduced-motion:reduce){.figw.lv .hd > image{animation:none!important}}';
   (document.head || document.documentElement).appendChild(lvSt); }
