@@ -8903,12 +8903,13 @@ return (cache[k] = shot(sc, HEAD_BOX[0], HEAD_BOX[1], HEAD_BOX[2], HEAD_BOX[3]))
 // hver gang et spillerhode vises første gang, legges de vanligste humørene i kø og rendres i ledige øyeblikk
 // bare på TV-en: på mobilen er én render ~1 s lang oppgave, og __warmOk slipper gjennom mens spilleren svarer
 var PHONE = /mobil|phone/.test(location.hash) || (!/tv/.test(location.hash) && window.matchMedia && matchMedia('(max-width: 700px)').matches);
-var hu0 = headURL, seen = {}, q = [], busy = 0, MOODS = ['happy', 'wow', 'sad', 'blink', 'laugh'];
+var hu0 = headURL, seen = {}, q = [], busy = 0, MOODS = ['happy', 'wow', 'sad', 'cool', 'laugh', 'smirk', 'blink', 'wink', 'tongue', 'love'];
 var idle = window.requestIdleCallback || function (f) { return setTimeout(function () { f({ timeRemaining: function () { return 20; } }); }, 250); };
 function pump() { if (busy || !q.length) { return; } busy = 1; idle(function () {
   if (window.__warmOk && !__warmOk()) { busy = 0; setTimeout(pump, 900); return; }
-  var j = q.shift(); try { hu0(j[0], j[1], j[2], j[3]); } catch (er) {}
-  busy = 0; setTimeout(pump, 350); }, { timeout: 5000 }); }
+  // lesingen av bildet skjer asynkront (toBlob), så hovedtråden bare bygger og tegner
+  var j = q.shift(), wa = window.__fig3Async; window.__fig3Async = true; try { hu0(j[0], j[1], j[2], j[3]); } catch (er) {} window.__fig3Async = wa;
+  busy = 0; setTimeout(pump, 250); }, { timeout: 1500 }); }
 headURL = function (i, mood, L, c) { var r = hu0(i, mood, L, c);
   if (DYR_ON && !PHONE && !window.__dyrNoWarm) { var Lp = lookPad(L), pk = i + '|' + Lp.join('.') + '|' + c;
     if (!seen[pk]) { seen[pk] = 1; MOODS.forEach(function (m) { if (m !== mood) { q.push([i, m, Lp, c]); } }); setTimeout(pump, 1500); } }
