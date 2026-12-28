@@ -30171,6 +30171,8 @@ html[data-kul=bar] #phone::before{background-image:url(/elgfest/studio/m-bar.jpg
     u.bulbs.forEach(function (b, i) { var on = t > hit && t < hit + 0.3 ? 1 : ((i + Math.floor(t * 14)) % 3 === 0 ? 1 : 0.18); b.material.emissiveIntensity = on * 1.6 * (1 - o); });
     u.cp.position.set(0, L(7, 0.3, k) - o * 8, L(0, 0.4, k)); u.cp.rotation.set(0, 0, L(-0.14, -0.035, k) + fo * 0.07);
     u.card.rotation.y = fo * Math.PI + ov; u.card.position.z = Math.sin(fo * Math.PI) * 0.8;
+    var qv = window.__flipVar || (live ? (live.qv || (live.qv = (window.__flipN = (window.__flipN || 0) + 1) % 2 ? 'a' : 'b')) : 'a');
+    if (qv === 'b') { /* variant: kortet glir inn fra siden og snurrer halvannen gang før det lander */ u.cp.position.set(L(-10, 0, k) + o * 10, 0.3, L(0, 0.4, k)); u.cp.rotation.set(0, 0, L(0.25, -0.035, k)); u.card.rotation.y = fo * 3 * Math.PI + ov; u.card.position.z = Math.abs(Math.sin(fo * Math.PI)) * 1.1; }
     poseSparks(u.sp, { x: 0, y: 0.3, z: 0.8 }, t - hit, 0.6); u.pl.intensity = t > hit ? 10 * Math.exp(-(t - hit) * 4) + 1 : 1;
     var c = sm(0, 2.2, t), sh = shake(t, hit, 0.05, 0.3); F.cam.position.set(L(0.6, -0.4, c) + sh, L(0.8, 1.1, c) + sh * 0.5, L(10.6, 9.6, c)); F.cam.lookAt(0, 0.6, 0); F.cam.fov = 36; F.cam.updateProjectionMatrix();
     F.sc.fog.color.setHex(0x150c30); F.R.setClearColor(0x150c30, 1);
