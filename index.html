@@ -9235,7 +9235,8 @@ var ph = shell(); S.look = lookPad(S.look || lookOf(m.c));
 var box = h('div', 'lked'); ph.appendChild(box);
 var pv = figEl(m.a, 'happy', 230, m.c); pv.classList.add('pava', 'lkprev'); box.appendChild(pv);
 var rows = h('div', 'lkrows'); box.appendChild(rows);
-function push() { LOOK[m.c] = S.look; try { localStorage.setItem('elgLook', JSON.stringify(S.look)); } catch (e) {} S.lkN = (S.lkN || 0) + 1; send({ lk: { n: S.lkN, v: S.look.slice() } }); figMood(pv, 'happy'); pv.classList.remove('act-hop'); void pv.offsetWidth; pv.classList.add('act-hop'); if (navigator.vibrate) { try { navigator.vibrate(12); } catch (e) {} } }
+function push0() { pv.classList.remove('lkwait'); LOOK[m.c] = S.look; try { localStorage.setItem('elgLook', JSON.stringify(S.look)); } catch (e) {} S.lkN = (S.lkN || 0) + 1; send({ lk: { n: S.lkN, v: S.look.slice() } }); figMood(pv, 'happy'); pv.classList.remove('act-hop'); void pv.offsetWidth; pv.classList.add('act-hop'); }
+var pushT = 0; function push() { /*JEVN8: knappen svarer med en gang, figuren tegnes én gang når man slutter å bla*/ if (navigator.vibrate) { try { navigator.vibrate(12); } catch (e) {} } pv.classList.add('lkwait'); clearTimeout(pushT); pushT = setTimeout(push0, 320); }
 var vals = [];
 (function () { var taken = {}; (S.ps && S.ps.pl || []).forEach(function (q) { if (q.k !== S.key) { taken[q.a] = 1; } }); var cur = (m.a || 0) % 8; var r = h('div', 'lkrow lkdyr'); r.appendChild(h('span', 'lkl', 'Dyr')); var pr = h('button', 'lka', '‹'), nx = h('button', 'lka', '›'), v = h('b', 'lkv', CHARS[cur]); pr.type = nx.type = 'button';
 function step(d) { var a = cur; for (var t = 0; t < 8; t++) { a = (a + d + 8) % 8; if (!taken[a]) { break; } } if (a === cur || taken[a]) { return; } cur = a; v.textContent = CHARS[a]; v.classList.remove('pop'); void v.offsetWidth; v.classList.add('pop'); S.saN = (S.saN || 0) + 1; send({ sa: { n: S.saN, a: a } }); m.a = a; pv.dataset.a = a; pv._pzT = 0; figPose(pv, CHARS[a].toUpperCase() + '!', 'sig'); if (navigator.vibrate) { try { navigator.vibrate(12); } catch (e) {} } }
@@ -28051,6 +28052,8 @@ html.lett .bqc::before{animation:none}
 /* jevnt spill (JEVN4): folien på duellkortene og QR-glansen tegnet om flatene i det uendelige. Nå glinser folien tre ganger, og QR-glansen bruker bare gjennomsiktighet. Ta ut: slett blokken */
 html .shirt.win::after,html .acard.win::after{animation-iteration-count:1,3!important}
 @keyframes realQrGlans{0%,70%{opacity:.85}82%{opacity:1}100%{opacity:.85}}
+/* JEVN8: figurvelgeren – forhåndsvisningen dempes litt mens man blar, til figuren er tegnet */
+html .lked .lkprev.lkwait{opacity:.6;transform:scale(.97);transition:opacity .12s,transform .12s}
 
 </style>
 <script id="studioJs">/* STUDIO: legger studio-lagene inn i #stage .bg og slår dem på utenfor lobbyen */
