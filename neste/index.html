@@ -18334,8 +18334,29 @@ function warmFigs() {
     busy = false; var K2 = KW3; if (!K2) { return; }
     if (K2.live || K2.busy) { setTimeout(warmFigs, 2000); return; }
     try { var H = build(K2, todo[0]); CACHE[key(todo[0])] = H; H.root.visible = true; H.hap.visible = true; K2.R.compile(K2.sc, K2.cam); H.root.visible = false; H.hap.visible = false; try { bake(K2, H); } catch (e2) { H.bk = null; } try { H.sp = [bakeSpr(K2, H, false), bakeSpr(K2, H, true)]; } catch (e3) { H.sp = null; } } catch (e) { if (window.console) { console.warn('kw3hero', e); } return; }
+    FQ.push(H); setTimeout(warmFigModes, 400);
     setTimeout(warmFigs, 800);
   }, { timeout: 5000 });
+}
+// hver filmscene har sitt eget lysoppsett, og three bygger skyggeprogrammene på nytt for hvert oppsett.
+// Varm derfor hver 3D-figur i alle scenene som viser figurer (én scene per ledig øyeblikk), så ingenting bygges midt i en film.
+window.__kw3FQ = function () { return FQ.length + ":" + (FQ[0] ? FQ[0].mi : 0); };
+var FQ = [], FM = ['win', 'lead', 'ko', 'sab', 'gavel', 'spy', 'lin', 'trl', 'f1', 'chain', 'cat', 'meas', 'pho', 'scale', 'aw'], fmBusy = false;
+function warmFigModes() {
+  var K = KW3; if (!K || fmBusy || !FQ.length || window.__kw3NoModeWarm) { return; }
+  fmBusy = true;
+  (window.requestIdleCallback || function (f) { return setTimeout(f, 200); })(function () {
+    fmBusy = false; var K2 = KW3; if (!K2) { return; }
+    if (K2.live || K2.busy) { setTimeout(warmFigModes, 2000); return; }
+    var H = FQ[0]; H.mi = H.mi || 0; var m = FM[H.mi++];
+    if (!m) { FQ.shift(); try { kw3Mode('win'); } catch (e0) {} setTimeout(warmFigModes, 300); return; }
+    try {
+      kw3Mode(m); if (m === 'ko') { if (!K2.fx) { kw3Fx(K2); } K2.fx.g.visible = true; } if (m === 'pho' && K2.pho) { K2.pho.lz.visible = true; } if (m === 'sab') { kw3Orb(K2, '💥'); K2.orb.g.visible = true; }
+      H.root.visible = true; H.hap.visible = true; K2.R.compile(K2.sc, K2.cam); H.root.visible = false; H.hap.visible = false;
+      if (K2.fx) { K2.fx.g.visible = false; } if (K2.orb) { K2.orb.g.visible = false; } if (K2.pho) { K2.pho.lz.visible = false; }
+    } catch (e) { H.root.visible = false; }
+    setTimeout(warmFigModes, 250);
+  }, { timeout: 3000 });
 }
 kw3Warm = function () { oWarm(); var n = 0; (function wt() { if (KW3 && !KW3.busy) { setTimeout(warmFigs, 1500); return; } if (++n < 60) { setTimeout(wt, 1000); } })(); };
 var cur = [], V = new THREE.Vector3();
