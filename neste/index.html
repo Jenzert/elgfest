@@ -29064,6 +29064,13 @@ body:has(> .skm.on) #phone .reacts{visibility:hidden}
 .dgKv .dgKvR b{font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .dgKv .dgKvR .dgKvM{font-size:13px;white-space:nowrap}
 .dgKv .dgKvR.me{background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 1.5px var(--pc,#fff)}
+/*DES10b: mobil liggende – stillingskortet holder seg innenfor kolonnen, reaksjonene legger seg under kortet i stedet for over figuren*/
+@media (orientation:landscape) and (max-height:520px){
+#phone .ph > .center > .dgLive{width:auto;max-width:100%;box-sizing:border-box;margin-left:0;margin-right:0}
+#phone .dgLive .dgLvH{gap:10px;min-width:0}
+#phone .dgLive .dgLvH span{white-space:nowrap}
+#phone .ph:has(> .center > .dgLive) > .reacts{grid-column:2;grid-row:auto;align-self:start;margin-top:8px}
+}
 
 </style>
 <script id="studioJs">/* STUDIO: legger studio-lagene inn i #stage .bg og slår dem på utenfor lobbyen */
