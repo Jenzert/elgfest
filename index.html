@@ -32230,7 +32230,7 @@ window.__dgQ = function (t) { t = String(t == null ? '' : t).trim(); if (/^Â«[^Â
   window.__waitX = function (wc, ps, key, S) {
     if (prev) { try { prev(wc, ps, key, S); } catch (e) {} }
     try {
-      if (!ps || ps.ph !== 'title' || !R[ps.g]) { return; }
+      if (!ps || (ps.ph !== 'title' && ps.ph !== 'intro') || !R[ps.g]) { return; }
       var gm = wc.querySelector('.dgGm'); if (!gm || gm.querySelector('.dgGmR')) { return; }
       var ol = document.createElement('ol'); ol.className = 'dgGmR';
       R[ps.g].forEach(function (t, i) { var li = document.createElement('li'); li.style.setProperty('--i', i); li.textContent = t; ol.appendChild(li); });
