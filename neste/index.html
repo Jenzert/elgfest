@@ -32066,6 +32066,11 @@ window.__dgQ = function (t) { t = String(t == null ? '' : t).trim(); if (/^«[^�
   setInterval(function () { try { fill(); kick(); } catch (e) {} }, 1500);
   window.__phWarmQ = function () { return q.length; };
 })();
+/* JEVN9: «Første gang? Slik spiller du» kommer ikke tilbake i lobbyen etter at gjesten har spilt et spill (før dukket den opp etter hvert spill til man trykket Skjønner!). Ta ut: slett blokken */
+(function () {
+  if (window.__elg && window.__elg.H) { return; }
+  var iv = setInterval(function () { try { var S = window.__phS, ps = S && S.ps; if (ps && ps.ph && ps.ph !== 'lobby') { localStorage.setItem('elgfest-intro', '1'); clearInterval(iv); } } catch (e) {} }, 3000);
+})();
 
 </script>
 <style id="miksCss">
