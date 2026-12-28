@@ -18666,6 +18666,28 @@ if (typeof kinoRound === 'function') {
   };
   window.kinoRound = kinoRound;
 }
+
+// knockout, auksjon og kveldens elg: replikker som ikke gjentas, og stempel for nr. 2 knockout på rad / jevn eller knusende seier
+var KO = { g: '', c: {} };
+var HV_KO_T = ['Mesterbokser', 'Tungvekter', 'Ringens dronning', 'Jernneve', 'Uknuselig', 'Rå i ringen'], HV_KO_Q = ['Alle stemte på meg. Selvfølgelig.', 'Jeg slo ikke hardt. Bare riktig.', 'Ring legen. Ikke til meg.', 'Det var ikke personlig. Bare poeng.', 'Takk for kampen. Jeg vant.', 'Neste!'];
+var HV_AU_T = ['Kunstsamler', 'Storkjøper', 'Mesen', 'Galleriets venn', 'Kjenner av kunst'], HV_AU_Q = ['Det var et kupp. For meg.', 'Den skal henge over sofaen.', 'Jeg hadde råd til mer.', 'Ingen fikk den før meg.', 'Kunst er en investering.', 'Pengene var verdt det. Tror jeg.'];
+var HV_FIN_Q = ['Takk til meg selv. Og elgen.', 'Jeg vil takke mamma. Og flaks.', 'Dette er bare starten.', 'Skål for meg!', 'Jeg sa det hele tiden.', 'Kronen passer meg.'];
+function heroVar(o) {
+  var k = o.kick || '';
+  if (/^Knockout/.test(k)) {
+    var gk = (window.__elg && __elg.H && __elg.H.game) || ''; if (KO.g !== gk) { KO.g = gk; KO.c = {}; }
+    var n = (KO.c[o.name] || 0) + 1; KO.c[o.name] = n;
+    o.tag = n >= 2 ? (n >= 3 ? 'Knockoutkongen' : 'Seriebokser') : rdPick('ko-t', HV_KO_T); o.quote = rdPick('ko-q', HV_KO_Q);
+    return { badge: n >= 2 ? 'K.O. ×' + n : '', cls: 'rad' };
+  }
+  if (/^Solgt/.test(k)) { o.tag = rdPick('au-t', HV_AU_T); o.quote = rdPick('au-q', HV_AU_Q); return { badge: '', cls: '' }; }
+  if (/^Kveldens elg/.test(k)) {
+    o.quote = rdPick('fin-q', HV_FIN_Q); var sc = H.players.map(function (p) { return p.s || 0; }).sort(function (a, b) { return b - a; }), b = '';
+    if (sc.length >= 2 && sc[0] > 0) { if (sc[0] - sc[1] <= Math.max(20, sc[0] * 0.05)) { b = 'På målstreken!'; o.tag = 'Nervevinner'; } else if (sc[1] <= sc[0] * 0.5) { b = 'Overkjøring!'; o.tag = 'Suveren'; } }
+    return { badge: b, cls: b === 'Overkjøring!' ? 'rad' : 'rekord' };
+  }
+  return null;
+}
 if (typeof kqHero === 'function') {
   var oHero = kqHero;
   kqHero = function (w, o) {
@@ -18679,6 +18701,7 @@ if (typeof kqHero === 'function') {
         if (v) { var bd = document.createElement('div'); bd.className = 'kqrbadge k-' + c.kind; bd.textContent = v.badge(c.n); w.appendChild(bd); }
         return el;
       }
+      if (o && !window.__rundeOld) { var hv = heroVar(o); if (hv) { var el2 = oHero(w, o); if (hv.badge) { var bd2 = document.createElement('div'); bd2.className = 'kqrbadge k-' + hv.cls; bd2.textContent = hv.badge; w.appendChild(bd2); } return el2; } }
     } catch (e) {}
     return oHero(w, o);
   };
