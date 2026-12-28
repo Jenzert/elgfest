@@ -28367,6 +28367,12 @@ html .shirt.win::after,html .acard.win::after{animation-iteration-count:1,3!impo
 @keyframes realQrGlans{0%,70%{opacity:.85}82%{opacity:1}100%{opacity:.85}}
 /* JEVN8: figurvelgeren – forhåndsvisningen dempes litt mens man blar, til figuren er tegnet */
 html .lked .lkprev.lkwait{opacity:.6;transform:scale(.97);transition:opacity .12s,transform .12s}
+/* DES1: Skogsrådet – venteskjermen på mobilen: rollekortet ditt skal få plass uten å rulle (før havnet halve kortet under kanten) */
+@media (max-height:900px){
+:is(#phone,#sideFrame) .ph.srph:has(> .srpc) > .center .ptip{display:none}
+:is(#phone,#sideFrame) .ph.srph:has(> .srpc) > .center .pstage{zoom:.7}
+:is(#phone,#sideFrame) .ph.srph:has(> .center) > .srpc.kauto{zoom:.82}
+}
 
 </style>
 <script id="studioJs">/* STUDIO: legger studio-lagene inn i #stage .bg og slår dem på utenfor lobbyen */
