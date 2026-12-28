@@ -8656,7 +8656,7 @@ function rad(d) { var lo = 0, hi = 2.6; for (var n = 0; n < 22; n++) { var m = (
 var ez = H.front && H.front.hz ? H.front.hz(E.x, E.y) : 0.9;
 return { R: DYR_K * DYR_KS[i], scl: [1, 1, 1], rad: rad, eyeDir: new V3(E.x, E.y, ez).normalize(), eyeR: E.r * 1.12 * DYR_K * DYR_KS[i], frog: i === 7, fur: 0 };
 }
-/*DYRHATT*/ var DYR_PERS = [{ happy: 'cheeky', sad: 'angry' }, { happy: 'grin', sad: 'angry' }, {}, { happy: 'laugh' }, {}, { happy: 'cheeky' }, {}, { happy: 'grin' }], DYR_OWNSPEC = { 2: 'shades', 3: 'roundSpecs', 6: 'goggles' }, DYR_OWNHAT = { 2: 'capF', 3: 'beanie', 6: 'cowboy', 9: 'bucket', 10: 'flowers', 11: 'phonesH' }, DYR_HATC = { 2: 1, 3: 1, 9: 1, 11: 1 }, DYR_H2 = ['cowboy', 'bucket', 'capF', 'goggles', 'phonesH', 'flowers'];
+/*DYRHATT*/ var DYR_PERS = [{ happy: 'cheeky', sad: 'angry' }, { happy: 'grin', sad: 'angry' }, {}, { happy: 'laugh' }, {}, { happy: 'cheeky' }, {}, { happy: 'grin' }], DYR_OWNSPEC = { 2: 'shades', 3: 'roundSpecs', 6: 'goggles' }, DYR_OWNHAT = { 2: 'capF', 3: 'beanie', 6: 'cowboy', 7: 'santa', 9: 'bucket', 10: 'flowers', 11: 'phonesH' }, DYR_HATC = { 2: 1, 3: 1, 9: 1, 11: 1 }, DYR_H2 = ['cowboy', 'bucket', 'capF', 'goggles', 'phonesH', 'flowers', 'santa'];
 function dyrHat2(a, K) {
 var HD = K.head, S = HD.S, hg = HD.g, p0 = S.prims[0].e, R0 = p0[3] * 1.05, cy0 = p0[1], cz0 = p0[2], hat = new THREE.Group(); hg.add(hat);
 var V2 = THREE.Vector2;
@@ -8737,6 +8737,18 @@ if (a === 'flowers') {
     if (f % 2 === 0 || nrm.z > 0.3) { var fg = new THREE.Group(), pm = DYR.phys(cols[f % cols.length], { roughness: 0.5, sheen: 0.5 }); for (var q = 0; q < 5; q++) { var pa = q / 5 * Math.PI * 2, pt = new THREE.Mesh(petalG, pm); pt.scale.set(1, 0.45, 1); pt.position.set(Math.cos(pa) * 0.13, 0, Math.sin(pa) * 0.13); fg.add(pt); }
       var ct = new THREE.Mesh(new THREE.SphereGeometry(0.07, 8, 6), ctrM); ct.position.y = 0.04; fg.add(ct); fg.position.copy(p).addScaledVector(nrm, 0.06); fg.position.y += 0.06; fg.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), nrm.clone().multiplyScalar(0.8).add(new THREE.Vector3(0, 0.6, 0)).normalize()); var sc4 = 1 + 0.25 * Math.sin(f * 2.3); fg.scale.setScalar(sc4); hat.add(fg); } }
   return;
+}
+if (a === 'santa') {
+  var red = DYR.phys(0xc8202a, { roughness: 0.8, sheen: 1, sheenRoughness: 0.45, sheenColor: new THREE.Color(0xff6a6a), bumpMap: DYR.tex.knit(), bumpScale: 0.01 }), fur = DYR.fur(0xf4f0e8, 0xffffff, { bumpScale: 0.2 });
+  // luen: en kjegle som bøyer seg og henger ned på siden
+  var sp = new THREE.CatmullRomCurve3([new THREE.Vector3(0, 0, 0), new THREE.Vector3(0.05, R0 * 0.55, -0.05), new THREE.Vector3(R0 * 0.35, R0 * 0.9, -0.1), new THREE.Vector3(R0 * 0.95, R0 * 0.88, -0.05), new THREE.Vector3(R0 * 1.25, R0 * 0.45, 0.05)]);
+  var n = 40, fr = sp.computeFrenetFrames(n, false), P = [], I = [], RS = 32;
+  for (var k = 0; k <= n; k++) { var u = k / n, c0 = sp.getPointAt(u), rr = R0 * 1.02 * Math.pow(1 - u, 1.15) + 0.03; for (var j = 0; j <= RS; j++) { var an = j / RS * Math.PI * 2, nn = fr.normals[k].clone().multiplyScalar(Math.cos(an)).add(fr.binormals[k].clone().multiplyScalar(Math.sin(an))); P.push(c0.x + nn.x * rr, c0.y + nn.y * rr * (k === 0 ? 1 : 1), c0.z + nn.z * rr * 1.04); } }
+  for (var k2 = 0; k2 < n; k2++) { for (var j2 = 0; j2 < RS; j2++) { var A = k2 * (RS + 1) + j2, B = A + RS + 1; I.push(A, B, A + 1, B, B + 1, A + 1); } }
+  var cg = new THREE.BufferGeometry(); cg.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); cg.setIndex(I); cg.computeVertexNormals(); var redD = red.clone(); redD.side = THREE.DoubleSide; hat.add(new THREE.Mesh(cg, redD));
+  var cuff = new THREE.Mesh(new THREE.TorusGeometry(R0 * 1.02, 0.26, 16, 56), fur); cuff.rotation.x = Math.PI / 2; cuff.scale.set(1, 1.04, 1.15); hat.add(cuff);
+  var pom = new THREE.Mesh(new THREE.IcosahedronGeometry(0.3, 3), fur); pom.position.copy(sp.getPointAt(1)).add(new THREE.Vector3(0.05, -0.12, 0)); hat.add(pom);
+  hat.position.set(0, cy0 + R0 * 0.4, cz0 - 0.05); hat.rotation.set(-0.18, 0, 0.12); hat.scale.setScalar(0.9);
 }
 if (a === 'bucket') {
   var bm = DYR.cloth(K.c, 'cotton'), bmD = bm.clone(); bmD.side = THREE.DoubleSide;
