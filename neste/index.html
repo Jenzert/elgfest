@@ -28804,6 +28804,26 @@ body:has(> .skm.on) #phone .center:has(> .dgGm){padding-bottom:150px}
 body:has(> .skm.on > .skm-btn) #phone .center:has(> .dgGm){padding-bottom:205px}
 body:has(> .skm.on) #phone .reacts{visibility:hidden}
 @media (max-height:640px){body:has(> .skm.on) #phone .center:has(> .dgGm){padding-bottom:180px} body:has(> .skm.on) #phone .center:has(> .dgGm) .pava{zoom:.42}}
+/*DES10 stillingskort på «Se på TV-en»*/
+#phone .dgLive{margin:14px auto 0;width:min(330px,88vw);padding:12px 14px 12px;border-radius:20px;background:linear-gradient(180deg,rgba(40,32,64,.78),rgba(20,16,34,.86));box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 0 0 1px rgba(255,255,255,.07),0 12px 26px rgba(0,0,0,.35);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);text-align:left;animation:dgLvIn .45s cubic-bezier(.2,1.3,.4,1) both}
+#phone .dgLive.dgLiveTop{box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 0 0 1.5px rgba(255,209,102,.6),0 0 26px rgba(255,209,102,.22),0 12px 26px rgba(0,0,0,.35)}
+#phone .dgLvH{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+#phone .dgLvH b{font-family:var(--display,system-ui);font-size:22px;font-weight:800;color:#F6F1E7;line-height:1.1}
+#phone .dgLiveTop .dgLvH b{color:#FFD166}
+#phone .dgLiveTop .dgLvH b::before{content:"👑 "}
+#phone .dgLvH span{font-family:var(--display,system-ui);font-weight:800;font-size:17px;color:#3DD9C1;font-variant-numeric:tabular-nums;white-space:nowrap}
+#phone .dgLvG{display:block;margin-top:2px;font-size:13px;opacity:.72}
+#phone .dgLvR{display:flex;align-items:flex-end;gap:5px;margin-top:10px}
+#phone .dgLvP{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end}
+#phone .dgLvP i{display:block;width:100%;max-width:34px;height:var(--h,6px);flex:none;border-radius:8px 8px 3px 3px;background:linear-gradient(180deg,color-mix(in srgb,var(--c) 100%,white 25%),var(--c));box-shadow:inset 0 -3px 0 rgba(0,0,0,.18);transform-origin:50% 100%;animation:dgLvBar .7s cubic-bezier(.2,1.2,.4,1) both}
+#phone .dgLvP.me i{box-shadow:inset 0 -3px 0 rgba(0,0,0,.18),0 0 0 2px #F6F1E7,0 0 14px color-mix(in srgb,var(--c) 70%,transparent)}
+#phone .dgLvP em{display:block;max-width:100%;margin-top:4px;font-style:normal;font-size:11px;font-weight:700;opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#phone .dgLvP.me em{opacity:1;color:#F6F1E7}
+#phone .dgLvP u{text-decoration:none;font-size:10.5px;color:#F6F1E7;opacity:.6;font-variant-numeric:tabular-nums}
+@keyframes dgLvIn{from{opacity:0;transform:translateY(10px) scale(.97)}}
+@keyframes dgLvBar{from{transform:scaleY(0)}}
+@media (max-height:640px){#phone .dgLive{margin-top:8px;padding:9px 12px}#phone .dgLvR{margin-top:6px}#phone .dgLvP i{zoom:.7}#phone .dgLvH b{font-size:19px}}
+@media (orientation:landscape) and (max-height:520px){#phone .dgLvR{display:none}#phone .dgLive{margin-top:6px;padding:8px 12px}}
 
 </style>
 <script id="studioJs">/* STUDIO: legger studio-lagene inn i #stage .bg og slår dem på utenfor lobbyen */
@@ -32672,6 +32692,43 @@ window.__dgQ = function (t) { t = String(t == null ? '' : t).trim(); if (/^«[^�
     new MutationObserver(function () { if (busy) { return; } busy = true; try { fix(); } catch (e) {} busy = false; }).observe(bd, { childList: true, subtree: true, characterData: true });
   }
   hook();
+})();
+/*DES10: «Se på TV-en» på mobilen: plasseringspillen blir et lite stillingskort – din plass, avstand til nærmeste, og alle spillerne på rad*/
+(function () {
+  if (/#tv/.test(location.hash)) { return; }
+  var prev = window.__waitX;
+  window.__waitX = function (wc, ps, key, S) {
+    if (prev) { try { prev(wc, ps, key, S); } catch (e) {} }
+    try {
+      if (!ps || !ps.pl || ps.ph === 'title' || ps.ph === 'intro' || ps.ph === 'podium' || ps.ph === 'end' || ps.ph === 'lobby') { return; }
+      setTimeout(function () {
+        try {
+          if (!wc.isConnected) { return; }
+          var pill = wc.querySelector(':scope > .prank'); if (!pill) { return; }
+          var pl = ps.pl.slice().sort(function (a, b) { return b.s - a.s; }), me = null;
+          pl.forEach(function (p) { if (p.k === key) { me = p; } }); if (!me) { return; }
+          var rk = 1 + pl.filter(function (o) { return o.s > me.s; }).length, tie = pl.filter(function (o) { return o.s === me.s && o.k !== key; }).length;
+          var c = document.createElement('div'); c.className = 'dgLive' + (rk === 1 ? ' dgLiveTop' : '');
+          var hd = document.createElement('div'); hd.className = 'dgLvH';
+          var b = document.createElement('b'); b.textContent = rk === 1 ? (tie ? 'Delt ledelse' : 'Du leder') : rk + '. plass'; hd.appendChild(b);
+          var s = document.createElement('span'); s.textContent = me.s + ' poeng'; hd.appendChild(s); c.appendChild(hd);
+          var up = pl.filter(function (o) { return o.s > me.s; }).pop(), dn = pl.filter(function (o) { return o.s < me.s; })[0], g = document.createElement('small'); g.className = 'dgLvG';
+          if (up) { g.textContent = (up.s - me.s) + ' poeng bak ' + up.n; } else if (dn) { g.textContent = (me.s - dn.s) + ' poeng foran ' + dn.n; } else { g.textContent = 'Alle står likt'; }
+          c.appendChild(g);
+          var row = document.createElement('div'); row.className = 'dgLvR'; var mx = Math.max(1, pl[0].s);
+          pl.slice(0, 8).forEach(function (p, i) {
+            var it = document.createElement('div'); it.className = 'dgLvP' + (p.k === key ? ' me' : ''); it.style.setProperty('--c', p.c || '#888'); it.style.setProperty('--h', Math.max(6, Math.round(54 * Math.max(0, p.s) / mx)) + 'px');
+            var col = document.createElement('i'); it.appendChild(col);
+            var n = document.createElement('em'); n.textContent = p.k === key ? 'Du' : p.n; it.appendChild(n);
+            var v = document.createElement('u'); v.textContent = p.s; it.appendChild(v);
+            row.appendChild(it);
+          });
+          c.appendChild(row);
+          pill.replaceWith(c);
+        } catch (e) {}
+      }, 0);
+    } catch (e) {}
+  };
 })();
 
 </script>
