@@ -6360,6 +6360,19 @@ for (var q = 0; q < 13; q++) { var f = q / 12, a = (f - 0.5) * 1.9, j = Math.sin
 hgX.traverse(function (o) { if (o.isMesh) { o.castShadow = true; } });
 } catch (er) { if (window.console) { console.warn('damer2', er && er.message); } } })();
 /*DAMER2-END*/
+/*DAMER3*/ (function () { try { if (window.__ikkeDamer3) { return; }
+var hc = LADY === 1 ? 0x5a3220 : 0x3a2016, hs = LADY === 1 ? 0xe0aa78 : 0xa8785a, P = window.__dm3 || {};
+var hm = phys(hc, { roughness: 0.55, sheen: 1, sheenRoughness: 0.3, sheenColor: new THREE.Color(hs), bumpMap: furTex, bumpScale: 0.035, clearcoat: 0.45, clearcoatRoughness: 0.35 });
+var g3 = new THREE.Group(); head.add(g3); var sd = LADY === 1 ? 1 : -1;
+var add = function (r, x, y, z, sx, sy, sz, rz) { var m = new THREE.Mesh(new THREE.SphereGeometry(r, 28, 18), hm); m.position.set(x, y, z); m.scale.set(sx, sy, sz); m.rotation.z = rz || 0; m.castShadow = true; g3.add(m); return m; };
+var Y = P.y || 1.95, Z = P.z || -0.6;
+add(0.62, 0, Y, Z, 1.22, 0.62, 1.15);                              // hårmasse over issen
+add(0.4, sd * 0.42, Y + 0.12, Z + 0.32, 1.25, 0.6, 0.95, sd * -0.35); // sveis (lugg som bølger til siden)
+add(0.34, 0, Y + 0.38, Z - 0.42, 1, 0.92, 1);                       // knute
+add(0.3, -0.78, Y - 0.26, Z + 0.22, 0.75, 1.15, 0.85, 0.25);        // volum ved tinningene
+add(0.3, 0.78, Y - 0.26, Z + 0.22, 0.75, 1.15, 0.85, -0.25);
+} catch (er) { if (window.console) { console.warn('damer3', er && er.message); } } })();
+/*DAMER3-END*/
 }
 var state = { talking: false, mood: 'chill', intro: 0, x: 0, z: 0, vis: true };
 var t0 = performance.now(), raf = 0, yawNow = 0;
@@ -9079,7 +9092,7 @@ if (t === 9) { var dk9 = gloss(shade(c, -0.35), { roughness: 0.5 }), wt = std('#
 g.add(mesh(new THREE.BoxGeometry(1.1, 29, 1.3), metal('#d8dde6', { roughness: 0.3 }), 0, y - 0.5, 14.1)); g.add(mesh(new THREE.BoxGeometry(1.8, 3.2, 1.2), metal('#d8dde6', { roughness: 0.3 }), 0, y + 10.5, 14.7));
 [-1, 1].forEach(function (sd) { g.add(curveTube([new V3(sd * 14.5, y + 11.5, 6), new V3(sd * 18.8, y + 2, 5.5), new V3(sd * 19.2, y - 8, 5), new V3(sd * 17.6, y - 14.5, 4.5)], 0.85, wt, 16)); g.add(curveTube([new V3(sd * 13.2, y + 12.2, 7.2), new V3(sd * 17.6, y + 2, 7.2), new V3(sd * 18, y - 8, 6.8), new V3(sd * 16.4, y - 14.5, 6.2)], 0.85, wt, 16)); var pk9 = mesh(new THREE.BoxGeometry(6.5, 0.9, 0.9), dk9, sd * 8.5, y - 7, 13.4); pk9.rotation.set(0, sd * 0.3, sd * 0.25); g.add(pk9); }); }
 if (t === 3) { var cc = torus(8.4, 1.4, phys(shade(c, -0.25), { roughness: 0.8 }), Math.PI * 2, 40); cc.rotation.x = Math.PI / 2 - 0.25; cc.scale.y = 0.72; cc.position.y = y + 15.4; g.add(cc); var pr = mesh(new THREE.CircleGeometry(5.5, 32), std('#F6F1E7'), 0, y + 3, 14.3); g.add(pr); var st = new THREE.Shape(); for (var q = 0; q < 10; q++) { var a = Math.PI / 2 + q * Math.PI / 5, rr = q % 2 ? 1.6 : 3.8; if (q) { st.lineTo(Math.cos(a) * rr, Math.sin(a) * rr); } else { st.moveTo(Math.cos(a) * rr, Math.sin(a) * rr); } } g.add(mesh(new THREE.ShapeGeometry(st), std(shade(c, -0.35)), 0, y + 3, 14.45)); }
-if (t === 4) { var shirt = cyl(16, 18, 30, std('#FAF7F0', { roughness: 0.6 }), 0, y, 1.2, 32, true); shirt.geometry = new THREE.CylinderGeometry(16, 18.6, 30, 32, 1, true, -0.3, 0.6); shirt.scale.z = 0.72; g.add(shirt);
+if (t === 4) { var shirt = cyl(16, 18, 30, std('#FAF7F0', { roughness: 0.6 }), 0, y + (window.__ikkeStil ? 0 : 6.5), 1.2, 32, true); /*STIL-DR*/ shirt.geometry = window.__ikkeStil ? new THREE.CylinderGeometry(16, 18.6, 30, 32, 1, true, -0.3, 0.6) : new THREE.CylinderGeometry(15.6, 17.6, 17, 32, 1, true, -0.3, 0.6); shirt.scale.z = 0.72; g.add(shirt);
 var tie = new THREE.Shape(); tie.moveTo(-1.6, 13); tie.lineTo(1.6, 13); tie.lineTo(2.8, -2); tie.lineTo(0, -6); tie.lineTo(-2.8, -2); tie.lineTo(-1.6, 13); var tg = new THREE.ExtrudeGeometry(tie, { depth: 0.6, bevelEnabled: true, bevelSize: 0.3, bevelThickness: 0.3, bevelSegments: 2 }); g.add(mesh(tg, gloss(c, { roughness: 0.4 }), 0, y, 13.4)); g.add(ball(2.2, gloss(c, { roughness: 0.4 }), 0, y + 13.4, 13.4, 1, 0.8, 0.6));
 [-1, 1].forEach(function (sd) { var lap = cone(7, 20, cm, sd * 7.2, y + 7.5, 12); lap.rotation.set(0.12, 0, sd * 0.42); lap.scale.z = 0.22; g.add(lap); }); g.add(ball(1.3, metal('#c9ced8'), 0, y - 7, 13.6, 1, 1, 0.5)); g.add(mesh(new THREE.BoxGeometry(5, 0.8, 0.6), std('#FAF7F0'), -11, y + 4, 13.4)); }
 if (t === 5) { var hood5 = torus(10.5, 4.4, cm, Math.PI * 2, 40); hood5.rotation.x = Math.PI / 2 - 0.3; hood5.scale.y = 0.8; hood5.position.set(0, y + 15.5, -2); g.add(hood5); g.add(mesh(new THREE.BoxGeometry(1.4, 30, 1.2), gloss(shade(c, -0.35)), 0, y, 14)); [-1, 1].forEach(function (sd) { var pf = mesh(new THREE.BoxGeometry(8, 1.4, 1), gloss(shade(c, -0.2)), sd * 10, y - 6, 13.6); pf.rotation.y = sd * 0.35; g.add(pf); }); [0, 1, 2].forEach(function (q) { g.add(ball(0.9, gloss('#F6F1E7'), 2.2, y + 9 - q * 7, 14.4, 1, 1, 0.5, 10)); }); }
