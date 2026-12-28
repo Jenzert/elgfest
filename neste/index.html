@@ -10228,7 +10228,7 @@ H.lastJoin = Date.now(); SFX.play('join'); say(fill(pick(LINES.join), { n: n }),
 renderLobby(); pushState();
 if (!bot) { var np = H.players[H.players.length - 1], jt = h('div', 'jtoast'); jt.style.setProperty('--c', np.c); jt.appendChild(figEl(np.a, 'happy', 64, np.c)); var jx = h('span'); jx.appendChild(h('b', null, np.n)); jx.appendChild(document.createTextNode(' er med!')); jt.appendChild(jx); stage.appendChild(jt); setTimeout(function () { jt.remove(); }, 3200); }
 }
-function addBot() { var have = H.players.map(function (p) { return p.k; }); for (var i = 0; i < BOTS.length; i++) { if (have.indexOf('bot' + i) < 0) { var c = BOTS[i][1]; if (H.players.some(function (p) { return p.c === c; })) { c = freeColor(); } addPlayer('bot' + i, BOTS[i][0], true, c); return; } } }
+function addBot() { var have = H.players.map(function (p) { return p.k; }), hn = H.players.map(function (p) { return p.n.toLowerCase(); }); /*JEVN13: hopp over bot-navn som en gjest allerede har*/ for (var j = 0; j < 2; j++) { for (var i = 0; i < BOTS.length; i++) { if (have.indexOf('bot' + i) < 0 && (j || hn.indexOf(String(BOTS[i][0]).toLowerCase()) < 0)) { var c = BOTS[i][1]; if (H.players.some(function (p) { return p.c === c; })) { c = freeColor(); } addPlayer('bot' + i, BOTS[i][0], true, c); return; } } } }
 function renderLobby() {
 var box = $('lobbyPlayers'); box.textContent = '';
 H.players.forEach(function (p, i) { var c = h('div', 'pf'); c.dataset.k = p.k; c.appendChild(figEl(p.a, 'happy', 92, p.c)); var tg = h('div', 'ptag', p.n); tg.style.background = p.c; if (p.bot) { tg.appendChild(h('i', null, 'bot')); } c.appendChild(tg); if (p.k === vipKey()) { c.classList.add('vip'); c.appendChild(h('span', 'crown', '👑')); } c.style.animation = p.shown ? 'none' : ''; box.appendChild(c); if (!p.shown) { p.shown = true; setTimeout(function () { var q = stagePos(c); burst(q.x + q.w / 2, q.y + q.h / 2, 18, [p.c, '#F6F1E7'], 90); }, 250); } });
@@ -28493,6 +28493,17 @@ html .dgGm .dgGmR li{font-size:12px;line-height:1.15}
 html .dgGm .dgGmR li::before{width:17px;height:17px;font-size:11px}
 :is(#phone,#sideFrame) .ph:has(.dgGmHasR) .center > p{display:none}
 }
+/*JEVN13 fortsett kvelden etter omlasting*/
+#s-lobby .dgResume{position:absolute;left:470px;right:70px;top:94px;z-index:30;display:flex;align-items:center;gap:14px;padding:12px 16px 12px 14px;border-radius:18px;background:linear-gradient(180deg,rgba(255,246,220,.97),rgba(246,232,196,.97));color:#1d1530;box-shadow:0 0 0 3px #3FD6C0,0 18px 40px rgba(0,0,0,.45);animation:dgRsIn .5s cubic-bezier(.2,1.4,.4,1) both;font-family:inherit}
+#s-lobby .dgResume.out{opacity:0;transform:translateY(-12px);transition:.5s}
+#s-lobby .dgResume b{display:block;font-size:20px;font-weight:800;line-height:1.15}
+#s-lobby .dgResume small{display:block;font-size:14.5px;line-height:1.35;margin-top:3px;opacity:.85;text-wrap:pretty}
+#s-lobby .dgResume .dgRsI{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#3FD6C0;color:#0d2a26;font-size:26px;font-weight:900;animation:dgRsSpin 2.4s linear infinite}
+#s-lobby .dgResume .dgRsX{flex:none;align-self:flex-start;border:0;background:transparent;color:#1d1530;opacity:.55;font-size:18px;cursor:pointer;padding:2px 4px}
+@keyframes dgRsIn{from{opacity:0;transform:translateY(-18px) scale(.96)}}
+@keyframes dgRsSpin{to{transform:rotate(360deg)}}
+/*DES7: QR-koden fra lobbyen legger seg ikke oppå slurkekortet i festmodus*/
+#stage:has(> .fmw.in) #qrJoin{visibility:hidden}
 
 </style>
 <script id="studioJs">/* STUDIO: legger studio-lagene inn i #stage .bg og slår dem på utenfor lobbyen */
@@ -32309,6 +32320,37 @@ window.__dgQ = function (t) { t = String(t == null ? '' : t).trim(); if (/^«[^�
       gm.appendChild(ol); gm.classList.add('dgGmHasR');
     } catch (e) {}
   };
+})();
+/*JEVN13: kvelden fortsetter etter at TV-fanen lastes på nytt midt i et spill (krasj, Cmd+R). Mobilene kobler seg på igjen med samme kode; TV-en husker spillet og botene*/
+(function () {
+  if (!/#tv/.test(location.hash) || /tv-?kino|demo/.test(location.hash)) { return; }
+  var KEY = 'elgfest-pagar', old = null;
+  try { old = JSON.parse(sessionStorage.getItem(KEY) || 'null'); } catch (e) {}
+  function gname(id) { try { var g = (window.GAMES || []).filter(function (x) { return x.id === id; })[0]; if (g && g.name) { return g.name; } } catch (e) {} return id; }
+  function save() {
+    var E = window.__elg, H = E && E.H; if (!H) { return; }
+    try {
+      if (H.phase === 'lobby' || H.phase === 'podium' || H.phase === 'end') { if (H.phase !== 'lobby' || H.run) { sessionStorage.removeItem(KEY); } return; }
+      sessionStorage.setItem(KEY, JSON.stringify({ t: Date.now(), g: H.game, nb: H.players.filter(function (p) { return p.bot; }).length, ns: H.players.filter(function (p) { return !p.bot; }).map(function (p) { return p.n; }) }));
+    } catch (e) {}
+  }
+  setInterval(save, 2000);
+  if (!old || !old.g || Date.now() - old.t > 45 * 60000) { try { sessionStorage.removeItem(KEY); } catch (e) {} return; }
+  var tries = 0;
+  (function go() {
+    var E = window.__elg, H = E && E.H, lb = document.getElementById('s-lobby');
+    if (!H || !lb || !E.pickGame) { if (tries++ < 60) { setTimeout(go, 500); } return; }
+    if (H.phase !== 'lobby') { return; }
+    try { E.pickGame(old.g); } catch (e) {}
+    try { for (var i = 0; i < (old.nb || 0); i++) { E.addBot(); } } catch (e) {}
+    var b = document.createElement('div'); b.className = 'dgResume'; b.setAttribute('role', 'status');
+    var ns = (old.ns || []).slice(0, 6).join(', ');
+    b.innerHTML = '<span class="dgRsI">↻</span><div><b>Dere var midt i ' + gname(old.g).replace(/</g, '') + '</b><small>TV-en ble lastet på nytt. ' + (ns ? 'Mobilene til ' + ns.replace(/</g, '') + ' kobler seg på igjen av seg selv.' : 'Mobilene kobler seg på igjen av seg selv.') + ' Start spillet på nytt når alle er tilbake.</small></div><button type="button" class="dgRsX" aria-label="Lukk">✕</button>';
+    b.querySelector('.dgRsX').onclick = function () { b.remove(); };
+    lb.appendChild(b);
+    var kill = setInterval(function () { var H2 = window.__elg && window.__elg.H; if (!b.isConnected) { clearInterval(kill); return; } if (H2 && H2.phase !== 'lobby') { b.remove(); clearInterval(kill); } }, 1000);
+    setTimeout(function () { if (b.isConnected) { b.classList.add('out'); setTimeout(function () { b.remove(); }, 600); } }, 90000);
+  })();
 })();
 
 </script>
