@@ -8930,11 +8930,14 @@ function lvTick() {
     if (!window.__dyrHas(i, m, L, c)) { return; }
     var im = e.querySelector('.hd > image'), bk = e.querySelector('.hd .blk'); if (!im) { return; }
     var h0 = im.getAttribute('href'), h1 = FIG3.head(i, m, L, c); if (!h1 || h1 === h0) { return; }
-    e.__lv = 1; im.setAttribute('href', h1); if (bk) { bk.style.visibility = 'hidden'; } e.classList.add('lv');
+    e.__lv = 1; e.dataset.lvm = m; im.setAttribute('href', h1); if (bk) { bk.style.visibility = 'hidden'; } e.classList.add('lv');
     setTimeout(function () { if (im.getAttribute('href') === h1) { im.setAttribute('href', h0); } if (bk) { bk.style.visibility = ''; } e.classList.remove('lv'); e.__lv = 0; }, 1100 + Math.random() * 1400);
   } catch (er) {}
 }
-if (!PHONE) { setTimeout(lvTick, 4000); }
+if (!PHONE) { setTimeout(lvTick, 4000);
+  // hodet vipper og løfter seg litt mens uttrykket vises (bare på bildet, ikke på .hd som har sin egen gange)
+  var lvSt = document.createElement('style'); lvSt.textContent = '.figw.lv .hd > image{transform-box:fill-box;transform-origin:50% 78%;animation:lvTip 1.5s cubic-bezier(.3,1.5,.5,1) both}.figw.lv[data-lvm="laugh"] .hd > image{animation:lvLaugh .32s ease-in-out 4 alternate}@keyframes lvTip{0%{transform:none}30%{transform:rotate(-7deg) translateY(-3%) scale(1.03)}70%{transform:rotate(-5deg) translateY(-2%) scale(1.02)}100%{transform:none}}@keyframes lvLaugh{0%{transform:none}100%{transform:rotate(3deg) translateY(-2.5%)}}@media (prefers-reduced-motion:reduce){.figw.lv .hd > image{animation:none!important}}';
+  (document.head || document.documentElement).appendChild(lvSt); }
 })();
 /*DYRVARM-END*/
 // ---------- the body ----------
