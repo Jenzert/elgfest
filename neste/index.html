@@ -30567,6 +30567,11 @@ html[data-kul=bar] #phone::before{background-image:url(/elgfest/studio/m-bar.jpg
     F.cam.position.set(0, 0, 10); F.cam.lookAt(0, 0, 0); F.cam.fov = 36; F.cam.updateProjectionMatrix();
   } };
   MAP.dr = 'kqdrum';
+  // Bløffbingo, Stafett, Auksjon, Elgposter: annenhver gang kommer tingen inn fra motsatt side (speilet bane), bordet står stille (window.__mirVar)
+  [['bb', ['bp']], ['bt', ['bp']], ['sp', ['fg', 'st']]].forEach(function (q) { var P = PROPS[q[0]]; if (!P || !P.pose) { return; } var op = P.pose;
+    P.pose = function (F, g, t, live) { op.apply(this, arguments); var v = window.__mirVar || (live ? (live.mv || (live.mv = (window.__mirN = (window.__mirN || 0) + 1) % 2 ? 'a' : 'b')) : 'a');
+      if (v === 'b') { q[1].forEach(function (k) { var o = g.userData[k]; if (o && o.position) { o.position.x = -o.position.x; o.rotation.y = -o.rotation.y; o.rotation.z = -o.rotation.z; } }); } }; });
+  if (PROPS.ak && PROPS.ak.pose) { var oAk = PROPS.ak.pose; PROPS.ak.pose = function (F, g, t, live) { oAk.apply(this, arguments); var v = window.__mirVar || (live ? (live.mv || (live.mv = (window.__mirN = (window.__mirN || 0) + 1) % 2 ? 'a' : 'b')) : 'a'); if (v === 'b') { var e = sm(0, 0.6, t), tp = g.userData.tp; tp.position.x = L(-9, -0.32, e); tp.rotation.z += (1 - e) * 1.2 + Math.sin(t * 5) * 0.06 * (1 - sm(0.6, 1.4, t)); } }; }
   // spillenes egne rundeoverganger: annenhver gang svinger hele rekvisitten inn fra siden, så de ikke ser like ut hver runde (window.__sideVar = 'a'|'b')
   ['gg', 'cl', 'ev', 'dm'].forEach(function (id) { var P = PROPS[id]; if (!P || !P.pose) { return; } var op = P.pose;
     P.pose = function (F, g, t, live) { op.apply(this, arguments); var v = window.__sideVar || (live ? (live.sv || (live.sv = (window.__sideN = (window.__sideN || 0) + 1) % 2 ? 'a' : 'b')) : 'a');
