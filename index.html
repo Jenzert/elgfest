@@ -18993,6 +18993,10 @@ setInterval(function () { try { var e = window.__elg, n = e && e.H && e.H.player
 window.__kw3JoinQuiet = function () { return !window.__kw3JoinOld && Date.now() - JQ.t < 8000; };
 function quietNow() { return window.__kw3JoinQuiet() || (!window.__kw3JoinOld && ((window.__animNow && window.__animNow()) || (window.__warmOk && !window.__warmOk()))); }
 // kompiler en figur i biter på 8 mesher per ledig øyeblikk (hvert nytt program koster ~46 ms på Mac, en hel figur ga frys på over 1 s)
+// LYS6: skyggepassets dybdeprogram (MeshDepthMaterial) bygges ikke av R.compile, bare når skyggen tegnes. Tegn derfor skyggekartet én gang med figuren synlig, i et ledig øyeblikk.
+function shadowWarm(K, H, done) { if (window.__kw3ChunkOld) { done(); return; } (function w() { if (KW3 !== K) { done(); return; } if (K.live || K.busy || quietNow()) { setTimeout(w, 1200); return; }
+  (window.requestIdleCallback || function (f) { return setTimeout(f, 200); })(function () { if (K.live || K.busy || quietNow()) { setTimeout(w, 1200); return; }
+    var hv = H.hap.visible; try { H.root.visible = true; H.hap.visible = true; var SM = K.R.shadowMap; SM.needsUpdate = true; if (!K.cv.isConnected) { K.R.render(K.sc, K.cam); } } catch (e) {} H.root.visible = false; H.hap.visible = hv; done(); }, { timeout: 2500 }); })(); }
 function chunkCompile(K, H, done) { if (window.__kw3ChunkOld) { H.root.visible = true; H.hap.visible = true; K.R.compile(K.sc, K.cam); H.root.visible = false; H.hap.visible = false; done(); return; }
   var ms = [], vis = []; H.root.traverse(function (o) { if (o.isMesh || o.isPoints || o.isLine || o.isSprite) { ms.push(o); vis.push(o.visible); } }); var hv = H.hap.visible, fv = H.f && H.f.h ? H.f.h.visible : null, i = 0;
   function restore() { ms.forEach(function (o, n) { o.visible = vis[n]; }); }
@@ -19000,7 +19004,7 @@ function chunkCompile(K, H, done) { if (window.__kw3ChunkOld) { H.root.visible =
     (window.requestIdleCallback || function (f) { return setTimeout(f, 200); })(function () {
       if (K.live || K.busy || quietNow()) { setTimeout(step, 1200); return; }
       window.__wfC = i + '/' + ms.length; hv = H.hap.visible; fv = H.f && H.f.h ? H.f.h.visible : null; ms.forEach(function (o, n) { vis[n] = o.visible; }); try { ms.forEach(function (o, n) { o.visible = n >= i && n < i + 8 ? true : false; }); H.root.visible = true; H.hap.visible = true; if (H.f && H.f.h) { H.f.h.visible = true; } K.R.compile(K.sc, K.cam); } catch (e) {}
-      H.root.visible = false; H.hap.visible = hv; if (fv !== null) { H.f.h.visible = fv; } restore(); i += 8; if (i >= ms.length) { done(); return; } setTimeout(step, 120); }, { timeout: 2500 }); })();
+      H.root.visible = false; H.hap.visible = hv; if (fv !== null) { H.f.h.visible = fv; } restore(); i += 8; if (i >= ms.length) { shadowWarm(K, H, done); return; } setTimeout(step, 120); }, { timeout: 2500 }); })();
 }
 
 window.__kw3FQ = function () { return FQ.length + ":" + (FQ[0] ? FQ[0].mi : 0); };
@@ -19160,7 +19164,16 @@ kw3HeroFrame = function (t, dt) {
   if (!window.__kw3ShadowOld) { want.forEach(function (w, n) { var H = Hs[n]; if (!H || !H.shm) { return; } var on = want.length <= 2 || !!w[1] || !!w[0].win; if (on !== H.shOn) { H.shOn = on; H.shm.forEach(function (o) { o.castShadow = on; }); } }); }
   flatSwap(K, want.map(function (w) { return w[0]; }));
   koFx(K, t, want, Hs);
+  elgLiv(K, t);
 };
+// ELG1: elgen i filmscenene følger med: snur hodet mot helten/vinneren, nikker når vinneren avsløres. Små elgdeler kaster ikke skygge.
+function elgLiv(K, t) { var e = K.e, eg = K.eg; if (!e || !eg || window.__elgLivOld) { return; }
+  if (!K.__egSh && !window.__kw3ShadowOld) { K.__egSh = 1; try { eg.updateMatrixWorld(true); var bb = new THREE.Box3().setFromObject(eg), hh = bb.max.y - bb.min.y, ws = new THREE.Vector3(); eg.traverse(function (o) { if (!o.isMesh || !o.castShadow || !o.geometry) { return; } if (!o.geometry.boundingSphere) { o.geometry.computeBoundingSphere(); } o.getWorldScale(ws); if (o.geometry.boundingSphere.radius * Math.max(ws.x, ws.y, ws.z) < hh * 0.08) { o.castShadow = false; } }); } catch (e0) {} }
+  if (!eg.visible) { return; }
+  var tf = null; if (K.heroI != null && K.heroI >= 0 && K.figs[K.heroI]) { tf = K.figs[K.heroI]; } else { K.figs.forEach(function (f) { if (f.win && !tf) { tf = f; } }); if (!tf && K.aimI >= 0) { tf = K.figs[K.aimI]; } }
+  var want = tf ? Math.max(-1, Math.min(1, (tf.x - eg.position.x) / 7)) : 0.25; K.__egL = (K.__egL == null ? want : K.__egL + (want - K.__egL) * 0.08); try { e.set('lookAt', K.__egL); } catch (e1) {}
+  if (K.won >= 0 && K.__egNod !== K.t0) { K.__egNod = K.t0; try { e.set('nodAt', performance.now()); } catch (e2) {} }
+}
 function koFx(K, t, want, Hs) { var KS = K.__ks; if (!KS) { return; }
   var on = (K.mode === 'ko' || (K.mode === 'sab' && !window.__sabLoftOld)) && K.koHit >= 0 && t > K.koHit && !window.__koLoftOld, Hl = null, fl = null;
   if (on) { K.figs.forEach(function (f2) { if (!f2.win) { var H2 = get(K, f2.p); if (H2 && H2.root.visible) { Hl = H2; fl = f2; } } }); }
