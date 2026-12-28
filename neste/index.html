@@ -15618,14 +15618,14 @@ async function kinoWinner() {
   var spot = kqE(mid, 'kqwspot');
   var W3 = null; try { W3 = typeof kw3Ready === 'function' ? kw3Ready(shown, wins) : null; } catch (e) { W3 = null; } if (W3) { w.classList.add('k3'); w.insertBefore(W3.cv, w.firstChild); kw3Start(); }
   kqE(w, 'kqvig'); kqE(w, 'kqbar t'); kqE(w, 'kqbar b');
-  var hd = kqE(w, 'kqwhd'); kqLetters(hd, 'Og vinneren er …', 0.2, 0.05);
+  var hd = kqE(w, 'kqwhd'); kqLetters(hd, (window.__kqWinHead && __kqWinHead()) || 'Og vinneren er …', 0.2, 0.05);
   var nm = kqE(w, 'kqwname'); var nb = kqE(nm, 'kqwnb'); var kqN = wins.length > 1 ? (window.elgNavn ? elgNavn(wins.map(function (k) { var p = P(k); return p ? p.n : ''; }), (window.__elg && __elg.H && __elg.H.players) ? __elg.H.players.length : 0) : wins.map(function (k) { var p = P(k); return p ? p.n : ''; }).join(' og ')) : top.n; if (kqN.length > 14) { nb.style.fontSize = Math.min(108, Math.max(40, Math.round(1450 / kqN.length))) + 'px'; nb.style.lineHeight = '1.05'; } kqLetters(nb, kqN, 0, 0.05); kqE(nm, 'kqwns', wins.length > 1 ? 'Delt seier!' : top.s + ' poeng');
   void w.offsetWidth; w.classList.add('go');
   try { SFX.play('drum', 3.2); } catch (e) {}
   var n = figs.length, tgt = figs.filter(function (c) { return wins.indexOf(c._p.k) >= 0; })[0] || figs[0], ti = figs.indexOf(tgt);
-  var gaps = [], t = 900; [120, 130, 150, 170, 200, 240, 290, 350, 430, 520].forEach(function (d) { t += d; gaps.push(t); });
+  var gaps = [], t = 900; [120, 130, 150, 170, 200, 240, 290, 350, 430, 520].forEach(function (d) { t += d; gaps.push(t); }); var WP = null; try { WP = window.__kqWinPlan ? __kqWinPlan(n, ti, gaps.slice(), t) : null; } catch (e) { WP = null; } if (WP) { gaps = WP.gaps; t = WP.t; }
   function aim(c) { if (!c || !w.isConnected) { return; } if (W3) { kw3Aim(figs.indexOf(c)); } spot.style.transform = 'translateX(' + (row.offsetLeft + c.offsetLeft + c.offsetWidth / 2 - 640) + 'px)'; figs.forEach(function (x) { x.classList.toggle('lit', x === c); }); }
-  gaps.forEach(function (tt, k) { later(tt, function () { var i = k === gaps.length - 1 ? ti : (ti + gaps.length - 1 - k) % n; aim(figs[i]); try { SFX.play('tick', k % 2); } catch (e) {} }); });
+  gaps.forEach(function (tt, k) { later(tt, function () { var i = WP ? WP.ix[k] : k === gaps.length - 1 ? ti : (ti + gaps.length - 1 - k) % n; aim(figs[i]); try { SFX.play('tick', k % 2); } catch (e) {} }); });
   try {
     await wait(t + 350);
     w.classList.add('won'); kqCue('vinner', wins[0]); figs.forEach(function (c) { var win = wins.indexOf(c._p.k) >= 0; c.classList.add(win ? 'win' : 'lose');  });
@@ -18608,7 +18608,9 @@ function sync(K, f, H, t, hero) {
   H.root.visible = s.visible; s.material.visible = false; H.spr = s;
 }
 kw3HeroFrame = function (t, dt) {
-  oHF(t, dt);
+  // kameraet kjørte inn mot helten uten stopp, så i lange scener (Kveldens elg) ble hodet kuttet. Kjøringen bremses mykt etter 2,2 s.
+  var K0 = KW3, sh = 0; if (K0 && K0.heroI != null && K0.heroI >= 0 && !window.__kw3DollyOld) { var ov = t - K0.heroT - 2.2; if (ov > 0) { sh = ov - 0.5 * (1 - Math.exp(-ov / 0.5)); K0.heroT += sh; } }
+  try { oHF(t, dt); } finally { if (sh) { K0.heroT -= sh; } }
   var K = KW3; if (!K) { return; }
   if (!K.__coneFix && K.sc) { K.__coneFix = 1; K.sc.traverse(function (o) { var m = o.material, g = o.geometry; if (o.isMesh && m && g && g.type === 'CylinderGeometry' && m.blending === THREE.AdditiveBlending && m.side === THREE.DoubleSide && !window.__kw3ConeOld) { m.side = THREE.BackSide; m.color.multiplyScalar(1.6); m.needsUpdate = true; } }); }
   var want = [];
@@ -18777,6 +18779,34 @@ window.__rundeTest = function (kind, n) { RD.ctx = null; var ps = H.players; ps.
   else if (kind === 'rekord') { RD.last = ''; RD.n = 0; RD.r = 3; RD.best = 100; b.gain = 600; b.s = 1500; }
   else { RD.last = ''; RD.n = 0; RD.r = 1; RD.best = 9999; b.gain = 200; b.s = 800; }
   return kinoRound(); };
+
+// ---- «Og vinneren er …»: lyskasteren leter på ulike måter (klassisk, falsk stopp, pingpong) og ulike overskrifter, uten gjentak ----
+// window.__vinnerOld = gammel (alltid klassisk).
+var WHEADS = ['Og vinneren er …', 'Kveldens elg er …', 'Kronen går til …', 'Trommevirvel, takk …', 'Og vinneren er …'];
+window.__kqWinHead = function () { if (window.__vinnerOld) { return ''; } return rdPick('w-head', WHEADS); };
+window.__kqWinPlan = function (n, ti, gaps, t) {
+  if (window.__vinnerOld || n < 2) { return null; }
+  var st = window.__kqWinForce || rdPick('w-plan', ['klassisk', 'falsk', 'ping']);
+  window.__kqWinLast = st;
+  var L = gaps.length, ix = [], g = [];
+  if (st === 'falsk') {
+    // stopper på feil elg, holder pusten … og hopper videre til vinneren
+    var dec = (ti + (n > 2 ? 2 : 1)) % n;
+    for (var k = 0; k < L - 1; k++) { g.push(gaps[k]); ix.push((ti + L - 1 - k) % n); }
+    g.push(gaps[L - 1]); ix.push(dec);
+    g.push(gaps[L - 1] + 1250); ix.push(ti);
+    return { gaps: g, ix: ix, t: t + 1250 };
+  }
+  if (st === 'ping') {
+    // raser fram og tilbake langs rekka, bremser hardt og smeller ned på vinneren
+    var tt = 900, i = 0, dir = 1, steps = Math.max(12, n * 3), d;
+    for (var q = 0; q < steps; q++) { d = q < steps - 4 ? 85 : [180, 260, 360, 480][q - (steps - 4)]; tt += d; g.push(tt); ix.push(i); if (n > 1) { if (i + dir >= n || i + dir < 0) { dir = -dir; } i += dir; } }
+    ix[ix.length - 1] = ti; if (ix[ix.length - 2] === ti) { ix[ix.length - 2] = (ti + 1) % n; }
+    return { gaps: g, ix: ix, t: tt };
+  }
+  return null;
+};
+window.__kw3WinHeroTest = function (n, idx, ts) { var ps = kqPlayers().slice(0, n), K = kw3Ready(ps, [ps[idx].k]); if (!K) { return null; } K.t0 = performance.now(); kw3Won(); K.won = 0.8; kw3Hero(idx, ps[idx].c); K.heroT = 1.5; var o = []; ts.forEach(function (t) { kw3Frame(t, 0.016); o.push(K.cv.toDataURL('image/jpeg', 0.8)); }); return o; };
 })();
 
 /*KW3HERO-END*/
