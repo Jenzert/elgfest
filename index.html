@@ -35747,9 +35747,20 @@ window.miksPhone = function (ph, ps, m, X) {
 #s-quiz .qopts .qt.q2::after { content:"C";transform:rotate(4deg) }
 #s-quiz .qopts .qt.q3::after { content:"D";transform:rotate(-5deg) }
 #s-quiz .qopts .qt.no::after { background:linear-gradient(160deg,#6b6278,#3b3348);color:#cfc6dc;box-shadow:0 0 0 2px #1a0f22 }
-#s-quiz .qopts .qt.yes::after { content:"✓ RIKTIG";width:auto;height:30px;padding:0 12px;left:auto;right:10px;top:auto;bottom:-15px;font-size:15px;letter-spacing:.06em;border-radius:8px;
+#s-quiz .qopts .qt.yes::after { background:linear-gradient(160deg,#d8ffe9,#3fe39a 50%,#12a865);color:#062a17;box-shadow:0 0 0 2px #0c2a1b,0 0 18px rgba(63,227,154,.7),inset 0 1px 0 rgba(255,255,255,.8) }
+#s-quiz .qopts .qt.yes .qx::after { content:"✓ RIKTIG";position:absolute;right:10px;bottom:-15px;height:30px;padding:0 12px;z-index:5;pointer-events:none;
+  display:grid;place-items:center;font:900 15px/1 var(--fd,system-ui);letter-spacing:.06em;border-radius:8px;
   color:#062a17;background:linear-gradient(160deg,#d8ffe9,#3fe39a 50%,#12a865);box-shadow:0 0 0 2px #0c2a1b,0 0 22px rgba(63,227,154,.75),0 6px 14px rgba(0,0,0,.45);
   transform:rotate(7deg);animation:s8stamp .5s cubic-bezier(.2,1.7,.4,1) both }
+/* figurene som valgte svaret får egen plass til høyre, så de ikke dekker svarteksten */
+#s-quiz .qopts .qt:has(.qp > :nth-child(1)) .qx { padding-right:52px }
+#s-quiz .qopts .qt:has(.qp > :nth-child(2)) .qx { padding-right:84px }
+#s-quiz .qopts .qt:has(.qp > :nth-child(3)) .qx { padding-right:116px }
+#s-quiz .qopts .qt:has(.qp > :nth-child(4)) .qx { padding-right:148px }
+#s-quiz .qopts .qt:has(.qp > :nth-child(5)) .qx { padding-right:180px }
+#s-quiz .qopts .qt:has(.qp > :nth-child(6)) .qx { padding-right:200px }
+#s-quiz .qopts .qt:has(.qp > :nth-child(6)) .qp .figw, #s-quiz .qopts .qt:has(.qp > :nth-child(6)) .qp .ava { margin-left:-22px }
+#s-quiz .qopts .qt .qx { transition:padding .35s ease }
 @keyframes s8stamp { 0%{transform:rotate(-10deg) scale(2.2);opacity:0} 60%{opacity:1} 100%{transform:rotate(7deg) scale(1)} }
 /* mobilen: samme bokstav på knappen som på TV-en, så man kan rope «B!» */
 :is(#phone,#sideFrame) .ph .qbtn::before, :is(#phone,#sideFrame) .ph .qlock::before { content:"A";position:absolute;left:10px;top:10px;width:34px;height:34px;border-radius:9px;z-index:2;pointer-events:none;
@@ -35760,7 +35771,7 @@ window.miksPhone = function (ph, ps, m, X) {
 :is(#phone,#sideFrame) .ph .qbtn.q3::before, :is(#phone,#sideFrame) .ph .qlock.q3::before { content:"D";transform:rotate(-5deg) }
 :is(#phone,#sideFrame) .ph .qlock { position:relative }
 :is(#phone,#sideFrame) .ph .qlock::before { left:-10px;top:-10px }
-@media (prefers-reduced-motion:reduce){ #s-quiz .qopts::before,#s-quiz .qopts::after{animation:none} #s-quiz .qopts .qt.yes::after{animation:none} }
+@media (prefers-reduced-motion:reduce){ #s-quiz .qopts::before,#s-quiz .qopts::after{animation:none} #s-quiz .qopts .qt.yes .qx::after{animation:none} }
 
 /* ===== Slagordfabrikken: kveldens t-skjorte får strålekrans, lyskjegle og catwalk-sokkel ===== */
 #s-shirt #shStage:has(.shirt.champ)::before { content:"";position:absolute;left:50%;top:205px;width:760px;height:760px;margin:-380px 0 0 -380px;border-radius:50%;pointer-events:none;z-index:0;
@@ -35778,5 +35789,104 @@ window.miksPhone = function (ph, ps, m, X) {
 @media (prefers-reduced-motion:reduce){ #s-shirt #shStage:has(.shirt.champ)::before{animation:none} }
 html.lett #s-shirt #shStage:has(.shirt.champ)::before { animation:none }
 
+/* ===== Gjettometeret: nåla leter langs linja før svaret faller ===== */
+#s-who.est .s8needle { position:absolute;left:0;top:40px;height:306px;width:0;z-index:3;pointer-events:none;will-change:transform;transition:opacity .45s }
+#s-who.est .s8needle i { position:absolute;left:-3px;top:34px;bottom:0;width:6px;border-radius:3px;
+  background:linear-gradient(180deg,rgba(124,200,255,0),#7CC8FF 18%,#e9f7ff 60%,#7CC8FF);box-shadow:0 0 18px #7CC8FF,0 0 46px rgba(124,200,255,.55) }
+#s-who.est .s8needle i::before { content:"";position:absolute;left:50%;top:0;bottom:0;width:90px;margin-left:-45px;background:linear-gradient(90deg,transparent,rgba(124,200,255,.22),transparent);pointer-events:none }
+#s-who.est .s8needle i::after { content:"";position:absolute;left:50%;bottom:-14px;width:70px;height:22px;margin-left:-35px;border-radius:50%;background:radial-gradient(rgba(160,220,255,.9),transparent 70%) }
+#s-who.est .s8needle b { position:absolute;left:0;top:0;transform:translateX(-50%);min-width:84px;text-align:center;padding:3px 12px;border-radius:12px;
+  font:800 26px/1.15 var(--display);font-variant-numeric:tabular-nums;color:#0b1a2e;background:linear-gradient(180deg,#e9f7ff,#7CC8FF);
+  box-shadow:0 0 0 3px #0b1a2e,0 0 24px rgba(124,200,255,.9),0 5px 0 #2f6c9c }
+#s-who.est .s8needle.lock b { background:linear-gradient(180deg,#fff6d6,#FFD166);box-shadow:0 0 0 3px #1a1430,0 0 30px rgba(255,209,102,.95),0 5px 0 #b9761d;animation:s8lock .35s cubic-bezier(.2,1.8,.4,1) }
+#s-who.est .s8needle.out { opacity:0 }
+@keyframes s8lock { 0%{scale:1.6} 100%{scale:1} }
+#s-who.est .efig.s8hit .eval { animation:s8evhit .38s cubic-bezier(.2,1.7,.4,1) }
+#s-who.est .efig.s8hit .fa { animation:s8fahit .38s ease-out }
+@keyframes s8evhit { 40%{scale:1.32;background:#7CC8FF} }
+@keyframes s8fahit { 40%{translate:0 -14px;filter:brightness(1.5) drop-shadow(0 0 12px #7CC8FF)} }
+
+/* ===== Tidslinja: årstallskortet flyr inn i tidslinja til de som traff, tidsparadoks for de som bommet ===== */
+#s-who.tid .tstack { position:relative }
+#s-who.tid .s8card { position:absolute;left:50%;top:0;width:84px;height:50px;margin:-25px 0 0 -42px;z-index:6;pointer-events:none;border-radius:8px;display:grid;place-items:center;
+  font:800 25px/1 var(--display);color:#3a2206;background:linear-gradient(180deg,#fff4d6,#ffcf6a);box-shadow:0 0 0 2px #1a1430,0 0 22px rgba(255,181,71,.9),0 6px 12px rgba(0,0,0,.45);
+  animation:s8fly 1s cubic-bezier(.45,0,.3,1) both }
+@keyframes s8fly { 0%{transform:translate(var(--dx),var(--dy)) scale(1.4) rotate(-12deg);opacity:0} 12%{opacity:1}
+  55%{transform:translate(calc(var(--dx) * .35),calc(var(--dy) * .35 - 70px)) scale(1.15) rotate(8deg)}
+  86%{transform:translate(0,-6px) scale(1.05) rotate(0)} 100%{transform:none scale(.6);opacity:0} }
+#s-who.tid .fig.s8para .fa { animation:s8glitch 1.25s steps(1,end) }
+@keyframes s8glitch { 0%{filter:drop-shadow(-6px 0 #ff3d9a) drop-shadow(6px 0 #3de8ff);translate:4px 0}
+  12%{filter:drop-shadow(5px 0 #ff3d9a) drop-shadow(-5px 0 #3de8ff) hue-rotate(90deg);translate:-6px 2px;clip-path:inset(10% 0 30% 0)}
+  24%{filter:drop-shadow(-3px 0 #ff3d9a) drop-shadow(3px 0 #3de8ff);translate:3px -2px;clip-path:inset(0 0 0 0)}
+  38%{filter:invert(1) drop-shadow(0 0 10px #3de8ff);translate:-2px 0;opacity:.55} 50%{filter:none;opacity:1;translate:0 0}
+  62%{filter:drop-shadow(-4px 0 #ff3d9a) drop-shadow(4px 0 #3de8ff);clip-path:inset(40% 0 20% 0);translate:5px 0} 76%{filter:none;clip-path:inset(0);translate:0} }
+#s-who.tid .s8paraT { position:absolute;left:50%;top:38%;transform:translateX(-50%) rotate(-8deg);z-index:6;pointer-events:none;white-space:nowrap;
+  font:900 15px/1 var(--display);letter-spacing:.08em;color:#fff;padding:4px 8px;border-radius:6px;background:#2a0f3a;
+  box-shadow:0 0 0 2px #ff3d9a,0 0 16px rgba(255,61,154,.8);text-shadow:-2px 0 #ff3d9a,2px 0 #3de8ff;animation:s8paraT 1.4s ease-out both }
+@keyframes s8paraT { 0%{opacity:0;scale:1.8} 12%{opacity:1;scale:1} 80%{opacity:1} 100%{opacity:0;translate:0 -18px} }
+@media (prefers-reduced-motion:reduce){ #s-who.tid .s8card,#s-who.tid .fig.s8para .fa,#s-who.est .efig.s8hit .fa{animation:none} }
+
 </style>
+<script id="spill8Js">
+/* SPILL8 (29.12): egne høydepunkter i Gjettometeret og Tidslinja. Rører ikke spillflyten: lytter på klasser/DOM i spillets egen skjerm. */
+(function () {
+  var scr = document.getElementById('s-who'); if (!scr || !window.MutationObserver) { return; }
+  function fast() { return /fast/.test(location.hash) && !window.__slow; }
+  function HH() { try { return window.__elg && window.__elg.H; } catch (e) { return null; } }
+  function sfx(n) { try { if (window.SFX && SFX.play) { SFX.play(n); } } catch (e) {} }
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- Gjettometeret: nåla leter etter svaret ---------- */
+  var hunted = null;
+  function hunt() {
+    var H = HH(), E = H && H.es, st = document.getElementById('wStage');
+    if (!E || !E.q || !st || hunted === E.id) { return; } hunted = E.id;
+    var q = E.q, lo = q[2], hi = q[3], X0 = 20, W = 820;
+    var px = function (v) { return X0 + (Math.max(lo, Math.min(hi, v)) - lo) / (hi - lo) * W; };
+    var tgt = px(q[0]), start = tgt < X0 + W / 2 ? X0 + W : X0, dur = fast() ? 160 : 1420;
+    var nd = document.createElement('div'); nd.className = 's8needle'; nd.innerHTML = '<i></i><b>?</b>';
+    var rd = nd.querySelector('b'); st.appendChild(nd);
+    var figs = Array.prototype.map.call(st.querySelectorAll('.efig.onl'), function (f) { return { f: f, x: parseFloat(f.style.left) || 0, t: 0 }; });
+    var t0 = performance.now(), last = -1;
+    function step(now) {
+      if (!nd.isConnected) { return; }
+      var u = Math.min(1, (now - t0) / dur), x = reduce ? tgt : tgt + (start - tgt) * Math.exp(-3.4 * u) * Math.cos(2.5 * Math.PI * u);
+      if (u >= 1) { x = tgt; }
+      nd.style.transform = 'translateX(' + x.toFixed(1) + 'px)';
+      var v = lo + (x - X0) / W * (hi - lo); if (u < 1) { rd.textContent = window.estFmt ? estFmt(v) : String(Math.round(v)); }
+      figs.forEach(function (o) { if (Math.abs(o.x - x) < 26 && now - o.t > 380) { o.t = now; o.f.classList.remove('s8hit'); void o.f.offsetWidth; o.f.classList.add('s8hit'); if (now - last > 120) { last = now; sfx('tick'); } } });
+      if (u < 1) { requestAnimationFrame(step); } else { rd.textContent = '!'; nd.classList.add('lock'); setTimeout(function () { nd.classList.add('out'); setTimeout(function () { nd.remove(); }, 500); }, fast() ? 60 : 380); }
+    }
+    requestAnimationFrame(step);
+  }
+
+  /* ---------- Tidslinja: kortet flyr inn i riktig tidslinje, feil plass gir tidsparadoks ---------- */
+  function cardFly(fg) {
+    var f = fg.closest('.fig'), qc = document.getElementById('wQ'), stk = f && f.querySelector('.tstack');
+    var H = HH(), ev = H && H.tl && H.tl.ev; if (!f || !qc || !stk) { return; }
+    var yr = (qc.querySelector('.tyear') || {}).textContent || '';
+    var sc = scr.getBoundingClientRect().width / (scr.offsetWidth || 1) || 1;
+    var a = qc.querySelector('.tyear').getBoundingClientRect(), b = stk.getBoundingClientRect();
+    var c = document.createElement('div'); c.className = 's8card'; c.textContent = yr;
+    c.style.setProperty('--dx', ((a.left + a.width / 2 - (b.left + b.width / 2)) / sc).toFixed(0) + 'px');
+    c.style.setProperty('--dy', ((a.top + a.height / 2 - (b.top + b.height / 2)) / sc).toFixed(0) + 'px');
+    stk.appendChild(c); setTimeout(function () { c.remove(); }, fast() ? 200 : 1100);
+  }
+  function paradox(f) {
+    f.classList.add('s8para'); var t = document.createElement('div'); t.className = 's8paraT'; t.textContent = 'TIDSPARADOKS'; f.appendChild(t);
+    setTimeout(function () { f.classList.remove('s8para'); }, fast() ? 200 : 1300);
+  }
+  new MutationObserver(function (ms) {
+    var H = HH(); if (!H) { return; }
+    if (scr.classList.contains('est') && scr.classList.contains('on-r') && H.phase === 'ereveal' && !scr.querySelector('.epin')) { hunt(); }
+    if (scr.classList.contains('tid') && H.phase === 'treveal') {
+      ms.forEach(function (m) { Array.prototype.forEach.call(m.addedNodes, function (n) {
+        if (n.nodeType !== 1 || !n.parentNode || !n.parentNode.classList || !n.parentNode.classList.contains('fg')) { return; }
+        if (n.classList.contains('ok')) { cardFly(n.parentNode); } else if (n.classList.contains('tno') && n.textContent !== '–') { paradox(n.closest('.fig')); }
+      }); });
+    }
+  }).observe(scr, { attributes: true, attributeFilter: ['class'], childList: true, subtree: true });
+})();
+
+</script>
 <!--/SPILL8-->
