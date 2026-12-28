@@ -9670,9 +9670,9 @@ if (R.st === 'give' && R.giver === S.key) {
 ph = shell(); ph.classList.add('fmph'); var ga = S.fmGa[R.id] || (S.fmGa[R.id] = {});
 var used0 = 0; Object.keys(ga).forEach(function (k) { used0 += ga[k]; }); var left0 = R.gn - used0;
 var hd = h('div', 'fmgh'); hd.appendChild(fmMode('give', 'DEL UT', 'Du drikker ikke selv. Trykk på dem som skal drikke.')); var bigN = h('b', null, '🍺 ' + left0); hd.appendChild(bigN); hd.appendChild(h('p', null, left0 ? 'Trykk på folk. Hvert trykk er én slurk.' : 'Alt er delt ut. Grusomt. Bra.')); ph.appendChild(hd);
-var gg = h('div', 'pgrid fmgg'); ps.pl.forEach(function (pl, n) { if (pl.k === S.key) { return; } var b = h('button', 'pbtn fmgb'); b.type = 'button'; b.style.animationDelay = (n * 0.05) + 's'; b.appendChild(figEl(pl.a, ga[pl.k] ? 'wow' : 'idle', 80, pl.c)); b.appendChild(h('span', null, pl.n)); var c = h('i', 'fmgc', ga[pl.k] ? '×' + ga[pl.k] : ''); b.appendChild(c); if (ga[pl.k]) { b.classList.add('pick'); }
-b.disabled = !left0; b.addEventListener('click', function () { var u = 0; Object.keys(ga).forEach(function (k) { u += ga[k]; }); if (u >= R.gn) { return; } ga[pl.k] = (ga[pl.k] || 0) + 1; u++; send({ srg: { id: R.id, a: ga, done: u >= R.gn ? 1 : 0 } }); if (navigator.vibrate) { try { navigator.vibrate(15); } catch (e) {} } render(true); }); gg.appendChild(b); }); ph.appendChild(gg);
-var un = h('button', 'btn2', '↶ Start på nytt'); un.type = 'button'; un.disabled = !used0; un.addEventListener('click', function () { S.fmGa[R.id] = {}; send({ srg: { id: R.id, a: {}, done: 0 } }); render(true); }); ph.appendChild(un);
+var gg = h('div', 'pgrid fmgg' + (S.fmNoFx ? ' nofx' : '')); S.fmNoFx = 0; /*JEVN14: trykk på samme skjerm bygger den på nytt uten innglidning*/ ps.pl.forEach(function (pl, n) { if (pl.k === S.key) { return; } var b = h('button', 'pbtn fmgb'); b.type = 'button'; b.style.animationDelay = (n * 0.05) + 's'; b.appendChild(figEl(pl.a, ga[pl.k] ? 'wow' : 'idle', 80, pl.c)); b.appendChild(h('span', null, pl.n)); var c = h('i', 'fmgc', ga[pl.k] ? '×' + ga[pl.k] : ''); b.appendChild(c); if (ga[pl.k]) { b.classList.add('pick'); }
+b.disabled = !left0; b.addEventListener('click', function () { var u = 0; Object.keys(ga).forEach(function (k) { u += ga[k]; }); if (u >= R.gn) { return; } ga[pl.k] = (ga[pl.k] || 0) + 1; u++; send({ srg: { id: R.id, a: ga, done: u >= R.gn ? 1 : 0 } }); if (navigator.vibrate) { try { navigator.vibrate(15); } catch (e) {} } S.fmNoFx = 1; render(true); }); gg.appendChild(b); }); ph.appendChild(gg);
+var un = h('button', 'btn2', '↶ Start på nytt'); un.type = 'button'; un.disabled = !used0; un.addEventListener('click', function () { S.fmGa[R.id] = {}; send({ srg: { id: R.id, a: {}, done: 0 } }); S.fmNoFx = 1; render(true); }); ph.appendChild(un);
 timeline(ph); return;
 }
 if (R.st === 'point') {
@@ -28959,6 +28959,9 @@ body:has(> .skm.on) #phone .reacts{visibility:hidden}
 @keyframes dgLvBar{from{transform:scaleY(0)}}
 @media (max-height:640px){#phone .dgLive{margin-top:8px;padding:9px 12px}#phone .dgLvR{margin-top:6px}#phone .dgLvP i{zoom:.7}#phone .dgLvH b{font-size:19px}}
 @media (orientation:landscape) and (max-height:520px){#phone .dgLvR{display:none}#phone .dgLive{margin-top:6px;padding:8px 12px}}
+/*JEVN14: «DEL UT» – knappene blinker ikke ut og inn for hvert trykk*/
+#phone .fmgg.nofx .pbtn,#sideFrame .fmgg.nofx .pbtn{animation:none!important;opacity:1!important;transform:none!important}
+#phone .fmgg.nofx + .btn2,#sideFrame .fmgg.nofx + .btn2{animation:none!important}
 
 </style>
 <script id="studioJs">/* STUDIO: legger studio-lagene inn i #stage .bg og slår dem på utenfor lobbyen */
