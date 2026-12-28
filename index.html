@@ -19104,12 +19104,12 @@ kw3HeroFrame = function (t, dt) {
   try { oHF(t, dt); } finally { if (sh) { K0.heroT -= sh; } }
   var K = KW3; if (!K) { return; } if (!K.__ltOn) { ltInstall(K); }
   // VINNER-LØFT: strålekrans i gull bak vinneren som folder seg ut og roterer sakte, de andre figurene trer tilbake i mørket
-  if (K.__sb) { var sb = K.__sb, hgo = K.hg && K.hg.glow, onW = K.mode === 'win' && K.heroI != null && K.heroI >= 0 && hgo && !window.__vinnerLoftOld;
+  if (K.__sb) { var sb = K.__sb, hgo = K.hg && K.hg.glow, onW = (K.mode === 'win' || (K.mode === 'lead' && !window.__lederLoftOld)) && K.heroI != null && K.heroI >= 0 && hgo && !window.__vinnerLoftOld;
     if (onW) { var uu = t - K.heroT, ee = kb3Sm(0, 0.9, uu), ov = 1 + 0.12 * Math.sin(Math.min(1, uu / 0.9) * Math.PI); sb.position.set(hgo.position.x, hgo.position.y, hgo.position.z + 0.1); var hs = hgo.scale.x / 2.6; sb.scale.setScalar(Math.max(0.001, hs * 3.0 * ee * ov));
-      var dk = 1 - 0.66 * ee; K.figs.forEach(function (f2, n2) { if (n2 !== K.heroI && f2.s && f2.s.material) { f2.s.material.color.setScalar(dk); } }); sb.rotation.z = uu * 0.18; sb.material.opacity = 0.5 * ee; sb.material.color.setHex(0xffd27a); sb.lookAt(K.cam.position); sb.rotateZ(uu * 0.18); }
+      var dk = 1 - 0.66 * ee; K.figs.forEach(function (f2, n2) { if (n2 !== K.heroI && f2.s && f2.s.material) { f2.s.material.color.setScalar(dk); } }); sb.rotation.z = uu * 0.18; sb.material.opacity = (K.mode === 'lead' ? 0.42 : 0.5) * ee; sb.material.color.setHex(K.mode === 'lead' ? 0x9cffd0 : 0xffd27a); if (K.mode === 'lead') { sb.rotateZ(-uu * 0.5); } sb.lookAt(K.cam.position); sb.rotateZ(uu * 0.18); }
     else { sb.material.opacity = 0; sb.position.set(0, -50, -50); } }
   // vinnerscenen: det røde vaskelyset (14) farget 3D-figurene helt røde, så pels og uttrykk forsvant. Dempes til 5,5 som i de andre scenene.
-  if (K.mode === 'win' && K.wash && !window.__kw3WashOld && K.wash.intensity > 5.5) { K.wash.intensity = 5.5; K.wash.color.setHex(0xff8a96); }
+  if ((K.mode === 'win' || K.mode === 'lead') && K.wash && !window.__kw3WashOld && K.wash.intensity > 5.5) { K.wash.intensity = 5.5; K.wash.color.setHex(0xff8a96); }
   if (!K.__coneFix && K.sc) { K.__coneFix = 1; K.sc.traverse(function (o) { var m = o.material, g = o.geometry; if (o.isMesh && m && g && g.type === 'CylinderGeometry' && m.blending === THREE.AdditiveBlending && m.side === THREE.DoubleSide && !window.__kw3ConeOld) { m.side = THREE.BackSide; m.color.multiplyScalar(1.6); m.needsUpdate = true; } }); }
   var want = [];
   var hi = K.heroI != null && K.heroI >= 0 && K.figs[K.heroI] ? K.heroI : -1;
@@ -19427,6 +19427,7 @@ if (typeof kinoFinale === 'function') {
 // ---- Målfoto og Vekta: stempel og overskrift varierer fra runde til runde (window.__tekstOld = gammel) ----
 if (typeof kinoMeasure === 'function') { var oMeas = kinoMeasure; kinoMeasure = function () { var pr = oMeas.apply(this, arguments); try { var st = !window.__tekstOld && document.querySelector('#kqmeas .kqmestamp.win'); if (st) { st.textContent = rdPick('me-w', ['Nærmest!', 'Traff best!', 'Nesten blink!', 'Skarpest!', 'Nærmest!']); } } catch (e) {} return pr; }; window.kinoMeasure = kinoMeasure; }
 if (typeof kinoScale === 'function') { var oScl = kinoScale; kinoScale = function () { var pr = oScl.apply(this, arguments); try { var hd = !window.__tekstOld && document.querySelector('#kqscale .kqschd'); if (hd) { hd.textContent = rdPick('sc-h', ['Skogen veier', 'Hva veier tyngst?', 'Vekta avgjør', 'Skålene svinger', 'Skogen veier']); } } catch (e) {} return pr; }; window.kinoScale = kinoScale; }
+window.__kw3LeadHeroTest = function (ts) { var ps = kqPlayers(), K = kw3Ready([ps[0], ps[1]], [ps[1].k], 'lead'); if (!K) { return null; } K.t0 = performance.now(); kw3Aim(1); kw3Won(); K.won = 0.8; kw3Hero(1, ps[1].c); K.heroT = 1.2; var o = []; ts.forEach(function (t) { kw3Frame(t, 0.016); o.push(K.cv.toDataURL('image/jpeg', 0.8)); }); return o; };
 window.__kw3WinHeroTest = function (n, idx, ts) { var ps = kqPlayers().slice(0, n), K = kw3Ready(ps, [ps[idx].k]); if (!K) { return null; } K.t0 = performance.now(); kw3Won(); K.won = 0.8; kw3Hero(idx, ps[idx].c); K.heroT = 1.5; var o = []; ts.forEach(function (t) { kw3Frame(t, 0.016); o.push(K.cv.toDataURL('image/jpeg', 0.8)); }); return o; };
 })();
 
