@@ -8689,6 +8689,21 @@ var sc = new THREE.Scene(); lights(sc); var g = dyrHead(i, mood, L, c); if (g) {
 if (window.__fig3Async) { SHOT_CB = function (u) { if (u && cache[k] === undefined) { cache[k] = u; } }; var su = shot(sc, HEAD_BOX[0], HEAD_BOX[1], HEAD_BOX[2], HEAD_BOX[3]); if (su) { cache[k] = su; } return su; }
 return (cache[k] = shot(sc, HEAD_BOX[0], HEAD_BOX[1], HEAD_BOX[2], HEAD_BOX[3]));
 }
+/*DYRVARM*/ (function () {
+// hver gang et spillerhode vises første gang, legges de vanligste humørene i kø og rendres i ledige øyeblikk
+var hu0 = headURL, seen = {}, q = [], busy = 0, MOODS = ['happy', 'wow', 'sad', 'blink', 'laugh'];
+var idle = window.requestIdleCallback || function (f) { return setTimeout(function () { f({ timeRemaining: function () { return 20; } }); }, 250); };
+function pump() { if (busy || !q.length) { return; } busy = 1; idle(function () {
+  if (window.__warmOk && !__warmOk()) { busy = 0; setTimeout(pump, 900); return; }
+  var j = q.shift(); try { hu0(j[0], j[1], j[2], j[3]); } catch (er) {}
+  busy = 0; setTimeout(pump, 350); }, { timeout: 5000 }); }
+headURL = function (i, mood, L, c) { var r = hu0(i, mood, L, c);
+  if (DYR_ON && !window.__dyrNoWarm) { var Lp = lookPad(L), pk = i + '|' + Lp.join('.') + '|' + c;
+    if (!seen[pk]) { seen[pk] = 1; MOODS.forEach(function (m) { if (m !== mood) { q.push([i, m, Lp, c]); } }); setTimeout(pump, 1500); } }
+  return r; };
+window.__dyrWarmQ = function () { return q.length; };
+})();
+/*DYRVARM-END*/
 // ---------- the body ----------
 // fig world: torso centre at y -33 (svg 103), hips y -45 (svg 115), feet on y -66 (svg 136)
 var TY = -33;
