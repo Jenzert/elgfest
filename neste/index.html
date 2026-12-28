@@ -28777,6 +28777,12 @@ html .dgGm .dgGmR li::before{width:17px;height:17px;font-size:11px}
 #s-scores .board.dgB.n4 > .brow{height:78px;margin-top:10px}
 #s-scores .board.dgB.n4 .brow .rk{width:54px;height:54px;font-size:27px}
 #s-scores .board.dgB.n4 .brow .bar{height:44px}
+/*DES9: mens elgen forklarer spillet, ligger «Se på TV-en»-panelet nederst på mobilen. Reglene skal ikke gli inn under det, og tittelen sier det samme som panelet*/
+body:has(> .skm.on) #phone .center:has(> .dgGm) > :is(h3, p){display:none}
+body:has(> .skm.on) #phone .center:has(> .dgGm){padding-bottom:150px}
+body:has(> .skm.on > .skm-btn) #phone .center:has(> .dgGm){padding-bottom:205px}
+body:has(> .skm.on) #phone .reacts{visibility:hidden}
+@media (max-height:640px){body:has(> .skm.on) #phone .center:has(> .dgGm){padding-bottom:180px} body:has(> .skm.on) #phone .center:has(> .dgGm) .pava{zoom:.42}}
 
 </style>
 <script id="studioJs">/* STUDIO: legger studio-lagene inn i #stage .bg og slår dem på utenfor lobbyen */
