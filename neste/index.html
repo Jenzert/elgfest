@@ -12293,6 +12293,134 @@ on: ['Julebord-pakken er på. Lua er på. Forventningene er lave.', 'Julebord! N
 off: ['Julebord av. Lua av. Tilbake til hverdagen.', 'Greit. Ingen jul. Nissen er skuffet. Ikke jeg.']
 };
 function julArr(a, b) { a.length = 0; Array.prototype.push.apply(a, b); }
+/* SPM4 (28.12) jul: mer innhold i julebord-pakken. Hopper over det som finnes fra før. */
+(function (D, S) {
+  function add(a, i, xs) { if (!Array.isArray(a)) { return; } var seen = {}; a.forEach(function (x) { seen[String(i == null ? x : x[i]).toLowerCase()] = 1; }); xs.forEach(function (x) { var k = String(i == null ? x : x[i]).toLowerCase(); if (!seen[k]) { seen[k] = 1; a.push(x); } }); }
+  try {
+    add(D.EST_Q, 1, [
+      [1914, 'Hvilket år var julevåpenhvilen ved fronten i første verdenskrig?', 1900, 1950, ''],
+      [1818, 'Hvilket år ble «Glade jul» (Stille natt) sunget for første gang?', 1700, 1950, ''],
+      [1892, 'Hvilket år hadde «Nøtteknekkeren» premiere?', 1800, 1990, ''],
+      [1939, 'Hvilket år ble Rudolf med rød nese funnet på?', 1900, 1990, ''],
+      [1988, 'Hvilket år kom «Die Hard» på kino?', 1970, 2010, ''],
+      [1979, 'Hvilket år gikk «Jul i Skomakergata» på NRK for første gang?', 1960, 2000, ''],
+      [1999, 'Hvilket år gikk «Jul i Blåfjell» på NRK for første gang?', 1980, 2015, ''],
+      [1973, 'Hvilket år kom «Tre nøtter til Askepott»?', 1950, 2000, ''],
+      [1957, 'Hvilket år kom boka om Grinchen som stjal jula?', 1900, 2000, ''],
+      [1931, 'Hvilket år kom Coca-Cola-nissen i rød drakt i reklamene?', 1880, 1980, ''],
+      [1904, 'Hvilket år ble det første julemerket solgt i Danmark?', 1850, 1960, ''],
+      [1857, 'Hvilket år ble «Jingle Bells» utgitt?', 1800, 1950, ''],
+      [13, 'Hvor mange julesvenner kommer til barna på Island?', 1, 30, 'julesvenner'],
+      [6, 'Hvilken dato i januar kommer heksa La Befana med gaver i Italia?', 1, 31, 'januar'],
+      [1991, 'Hvilket år ble Pepperkakebyen i Bergen bygd for første gang?', 1960, 2015, '']
+    ]);
+    add(D.QUIZ, 0, [
+      ['Hvilket land kom Tsjaikovskij, som skrev «Nøtteknekkeren», fra?', 'Russland', ['Tyskland', 'Østerrike', 'Polen']],
+      ['Hva heter julenissen i Finland?', 'Joulupukki', ['Jultomten', 'Sinterklaas', 'Ded Moroz']],
+      ['Hva er gløgg tradisjonelt laget av?', 'Rødvin', ['Øl', 'Eplemost', 'Akevitt']],
+      ['Hvilken julefilm har replikken «Yippee-ki-yay»?', 'Die Hard', ['Alene hjemme', 'Elf', 'Love Actually']],
+      ['Hva heter reinsdyret i «Frost»?', 'Sven', ['Olaf', 'Kristoff', 'Rudolf']],
+      ['Hva er lutefisk vanligvis laget av?', 'Tørket torsk', ['Laks', 'Sild', 'Makrell']],
+      ['Hvilken dato er lille julaften?', '23. desember', ['22. desember', '24. desember', '21. desember']],
+      ['Hvilken dato er trettende dag jul?', '6. januar', ['13. januar', '12. januar', '1. januar']],
+      ['Hvem synger «Driving Home for Christmas»?', 'Chris Rea', ['Elton John', 'Sting', 'Phil Collins']],
+      ['Hvem synger «Fairytale of New York» med Kirsty MacColl?', 'The Pogues', ['U2', 'Oasis', 'The Clash']],
+      ['Hvem spiller nissen Buddy i filmen «Elf»?', 'Will Ferrell', ['Jim Carrey', 'Adam Sandler', 'Jack Black']],
+      ['Sankt Nikolas, opphavet til julenissen, var biskop i dagens ...', 'Tyrkia', ['Hellas', 'Italia', 'Finland']],
+      ['Hvilken julesang er verdens mestselgende singel?', '«White Christmas»', ['«Last Christmas»', '«Jingle Bells»', '«Stille natt»']]
+    ]);
+    add(D.BINGO, 0, [
+      ['Nissens røde drakt ble kjent over hele verden takket være reklamer for ___.', 'Coca-Cola', ['Pepsi', 'Lego', 'Ikea']],
+      ['Under julevåpenhvilen i 1914 spilte soldatene ___ mot hverandre.', 'Fotball', ['Kort', 'Sjakk', 'Rugby']],
+      ['På Island tar julekatten dem som ikke har fått nye ___ til jul.', 'Klær', ['Bøker', 'Leker', 'Venner']],
+      ['«Glade jul» ble sunget for første gang til ___.', 'Gitar', ['Orgel', 'Fiolin', 'Trekkspill']],
+      ['Mistelteinen er egentlig en ___.', 'Snylteplante', ['Kaktus', 'Sopp', 'Bregne']],
+      ['Rudolf med rød nese ble funnet på av et ___.', 'Varehus', ['Bryggeri', 'Leketøysfirma', 'Sykehus']],
+      ['Det første julekortet ble sendt i ___ i 1843.', 'England', ['USA', 'Tyskland', 'Danmark']],
+      ['På Filippinene starter julefeiringen allerede i ___.', 'September', ['Juli', 'Mars', 'Juni']],
+      ['I gammel norsk folketro bodde nissen på ___.', 'Gården', ['Nordpolen', 'Fjellet', 'Månen']],
+      ['På julaften måtte du sette ut ___ til nissen, ellers ble han sint.', 'Grøt', ['Kaker', 'Melk', 'Gulrøtter']],
+      ['I Bergen bygger de hvert år en hel by av ___.', 'Pepperkaker', ['Marsipan', 'Snø', 'Lego']]
+    ]);
+    add(D.TID_EV, 1, [
+      [1914, 'Julevåpenhvilen ved fronten i første verdenskrig'], [1934, '«Santa Claus Is Comin\' to Town» kommer ut'],
+      [1942, 'Bing Crosby synger «White Christmas» i en film'], [1944, '«Have Yourself a Merry Little Christmas» kommer ut'],
+      [1946, '«Livet er herlig» kommer på kino'], [1950, '«Frosty the Snowman» kommer ut'], [1965, '«A Charlie Brown Christmas» vises på TV'],
+      [1982, 'Animasjonsfilmen «Snømannen» vises første gang'], [1993, '«The Nightmare Before Christmas» kommer på kino']
+    ]);
+    add(D.PROMPTS, 0, [
+      ['Det sjefen egentlig skrev i julehilsenen før HR så den', ['«Takk for i år. Ikke ta det personlig.»', '«Bonusen er en klem. Fra meg.»', '«Neste år blir verre.»']],
+      ['Den verste hemmelig nisse-gaven', ['En brukt tannbørste', 'Et bilde av giveren i ramme', 'Gavekort på 20 kroner']],
+      ['Det du sier når du har spist den siste marsipangrisen', ['«Den lå der jo bare.»', '«Den var allerede bitt i.»', '«Hvilken gris?»']],
+      ['Det bestemor sier etter tredje glass gløgg', ['«Jeg har aldri likt bestefar.»', '«Hvem av dere arver ingenting?»', '«Skru opp musikken!»']],
+      ['Det nissen tenker når han ser julebordet ditt', ['Dere er ikke på lista lenger.', 'Jeg har sett verre. I fjor.', 'Noen må vaske den heisen.']],
+      ['En dårlig tekst på et julekort til kollegene', ['«God jul. Jeg har søkt ny jobb.»', '«Fra hun ved printeren.»', '«Takk for at dere holder ut med meg.»']],
+      ['Den egentlige grunnen til at Rudolf har rød nese', ['Julebord hos nissen.', 'Han har prøvd gløgg.', 'Han nøs på feil person.']],
+      ['Det verste å finne i julestrømpa', ['Regningen for strømpa', 'En lapp: «Du var slem»', 'Svigerfars sokk']],
+      ['Det du sier for å slippe å synge på julebordet', ['«Stemmen min ble igjen hjemme.»', '«Jeg synger bare i dusjen.»', '«Jeg er allergisk mot noter.»']],
+      ['Det den nye kollegaen lærer på sitt første julebord', ['Hvem som ikke tåler akevitt', 'At sjefen kan breakdance', 'At ingen går i heisen med Kjell']],
+      ['Det verste du kan si til svigerfar i julemiddagen', ['«Ribba var tørr i år også.»', '«Vi har bestemt oss for vegansk jul.»', '«Jeg har lest dagboka di.»']],
+      ['En dårlig tittel på en ny julesang', ['«Glade jul, slitne meg»', '«Det lyser i stille gløgg»', '«Nissen har sagt opp»']],
+      ['Det du roper når pakkeutdelingen tar for lang tid', ['«Hopp over onkel!»', '«Kan vi åpne alt samtidig?»', '«Jeg vet hva det er, gi meg den!»']],
+      ['Det mest julete du kan gjøre i en heis', ['Synge «Deilig er jorden» alene', 'Dele ut pepperkaker til fremmede', 'Henge opp misteltein over sjefen']],
+      ['Det som egentlig står i e-posten fra HR dagen etter', ['«Hvem tok kopimaskinen med hjem?»', '«Vi må snakke om polonesen.»', '«Noen glemte en sko. Og en kollega.»']]
+    ]);
+    add(D.FINALS, 0, [
+      ['Hva ønsker elgen seg til jul?', ['Nye solbriller. Juleutgave.', 'At kongla blir snill.', 'Et gevir med lysslynge.', 'Fri fra julebord. Nei, vent.', 'Julebrus. Mye julebrus.']],
+      ['Det sjefen sier i talen etter klokka elleve', ['«Dere er familien min. Dessverre.»', '«Bonusen er ... stemningen!»', '«Hvem har sett skoen min?»', '«Jeg elsker dere. Spesielt baren.»', '«Neste år drar vi til Syden. Kanskje.»']],
+      ['Lag en ny juletradisjon for kontoret', ['Julebord hver fredag i desember', 'Sjefen kler seg ut som nisse', 'Alle får fri 23. desember', 'Elgen deler ut gavene', 'Ingen møter etter 1. desember']],
+      ['Det du aldri skal gjøre på julebord', ['Holde tale uten manus', 'Kline med noen fra regnskap', 'Synge solo på «O helga natt»', 'Gå i heisen med sjefen klokka to', 'Lese opp chatten fra i fjor']]
+    ]);
+    add(D.WHO_Q, null, [
+      'Hvem spiser mest pinnekjøtt i jula?', 'Hvem pakker inn gaver med teip og håp?', 'Hvem åpner gavene før julaften?', 'Hvem har den styggeste julegenseren?',
+      'Hvem ville blitt den beste nissen?', 'Hvem sovner først etter julemiddagen?', 'Hvem får mest sannsynlig kull i strømpa?', 'Hvem kjøper alle gavene 23. desember?',
+      'Hvem synger høyest når vi går rundt juletreet?', 'Hvem har drukket mest gløgg i år?', 'Hvem ville stjålet jula, som Grinchen?', 'Hvem gir alltid bort gavekort?'
+    ]);
+    add(D.DILEM, 0, [
+      ['Bare få myke pakker resten av livet', 'Bare få harde pakker resten av livet'],
+      ['Feire jul med sjefen', 'Feire nyttår med svigermor'],
+      ['Spise ribbe hver dag i desember', 'Aldri spise ribbe igjen'],
+      ['Holde tale på julebordet', 'Synge «O helga natt» solo på julebordet'],
+      ['Gå i nissedrakt hele desember', 'Ha julegenser på hele januar'],
+      ['Få kull i strømpa', 'Få sokker fra sjefen'],
+      ['Vaske opp etter julemiddagen alene', 'Pakke inn alle gavene til hele familien'],
+      ['Høre «Last Christmas» hver morgen', 'Høre «Jingle Bells» hver kveld'],
+      ['Ha julebord på jobben', 'Ha julebord med familien'],
+      ['Våkne på julebordet neste morgen', 'Våkne i nissens slede'],
+      ['Ha juletre som lukter fisk', 'Ha julelys som synger'],
+      ['Gi alle i familien den samme gaven', 'Få den samme gaven hvert år']
+    ]);
+    add(D.SKREV_Q, 0, [
+      ['Hva er den verste julegaven du har fått?', ['En brukt bok', 'Et treningskort', 'Et bilde av giveren', 'Sokker. Igjen.']],
+      ['Hva er det dummeste du har gjort på et julebord?', ['Holdt tale ingen ba om', 'Danset med en plante', 'Sendt melding til sjefen', 'Mistet skoene']],
+      ['Hvilken julesang hater du mest?', ['«Last Christmas»', '«Jingle Bells» på femte runde', '«Musevisa»', 'Alt med bjeller']],
+      ['Hva er din hemmelige juletradisjon?', ['Spiser riskrem til frokost', 'Ser «Tre nøtter» alene', 'Gjemmer en gave til meg selv', 'Rister alle pakkene']],
+      ['Hva ville du ønsket deg av nissen hvis alt var mulig?', ['Fri resten av året', 'En ny sjef', 'Gratis taxi hjem', 'Ingen bakrus']],
+      ['Hva er det rareste du har funnet i en julegave?', ['En gammel kvittering', 'Navnet på en annen', 'En gave fra i fjor', 'Ingenting. Den var tom.']],
+      ['Hva er det verste ved jula?', ['Oppvasken', 'Svigerfars taler', 'Kjøpesentrene', 'At den tar slutt']],
+      ['Hva gjør du egentlig mens resten pynter juletreet?', ['Spiser pepperkakene', 'Sjekker mobilen', 'Leter etter forlengelsesledning', 'Sover']]
+    ]);
+    add(D.DRAW_PROMPTS, null, [
+      'Nissen i badstua', 'Rudolf på legevakta', 'Julenissen på Tinder', 'Grinchen på julebord', 'En pepperkake som rømmer', 'Sjefen i nissedrakt',
+      'Snømann med bakrus', 'Juletreet som danser', 'Elgen som nisse', 'En marsipangris på ski'
+    ]);
+    add(D.AUK_DRAW, null, [
+      'En gløggtermos som aldri går tom', 'Nissens reservelue', 'Den hemmelige ribbe-oppskriften', 'En julegenser med lys', 'En snøkule med kontoret i',
+      'Rudolfs solbriller', 'Den perfekte juletrestjerna', 'En pakke som rister', 'Elgens julekort fra 1999', 'Et nissebrev med underskrift'
+    ]);
+    add(D.SHIRT_DRAW, null, ['Tegn en nisse på ferie', 'Tegn Rudolf med bakrus', 'Tegn den perfekte julekula', 'Tegn sjefen som snømann', 'Tegn et pepperkakehus som har brent', 'Tegn elgen i julegenser', 'Tegn en sint marsipangris', 'Tegn julekvelden din']);
+    add(D.SHIRT_SLOG, null, ['Et motto for julemiddagen', 'Det Rudolf sier til de andre reinsdyrene', 'En lapp på pakken til sjefen', 'Noe du sier når gløggen er tom', 'En julehilsen til eksen', 'Det juletreet tenker']);
+    if (S && typeof S === 'object') {
+      var C = {
+        'Julegaver': { g: ['pakke', 'papir', 'ønske', 'gi', 'åpne'], w: { 'Sokker': ['par', 'ull', 'skuffet'], 'Gavekort': ['plast', 'butikk', 'lat'], 'Parfyme': ['lukt', 'flaske', 'dyr'], 'Bok': ['sider', 'lese', 'hylle'], 'Strikkegenser': ['ull', 'mormor', 'klør'], 'Brettspill': ['terning', 'familie', 'krangel'], 'Konfekteske': ['sjokolade', 'lokk', 'tom'], 'Skjerf': ['hals', 'langt', 'varmt'], 'Lommebok': ['penger', 'kort', 'skinn'], 'Kalender': ['dager', 'vegg', 'neste år'] } },
+        'Julefilmer': { g: ['film', 'TV', 'sofa', 'desember', 'klassiker'], w: { 'Alene hjemme': ['Kevin', 'tyver', 'feller'], 'Tre nøtter til Askepott': ['hest', 'prinsesse', 'ugle'], 'Grinchen': ['grønn', 'stjal', 'hund'], 'Elf': ['nisse', 'New York', 'høy'], 'Love Actually': ['kjærlighet', 'London', 'skilt'], 'Die Hard': ['skyskraper', 'skurker', 'ventilasjon'], 'Snømannen': ['fly', 'gutt', 'smelter'], 'Polarekspressen': ['tog', 'billett', 'bjelle'], 'Reisen til julestjernen': ['prinsesse', 'stjerne', 'skog'], 'Hjem til jul': ['Netflix', 'date', 'familie'] } },
+        'Juletrepynt': { g: ['treet', 'henge', 'glitre', 'eske', 'pynt'], w: { 'Stjerne': ['topp', 'gull', 'lys'], 'Julekule': ['glass', 'rund', 'knuse'], 'Lysslynge': ['ledning', 'floker', 'strøm'], 'Glitter': ['sølv', 'overalt', 'støvsuger'], 'Engel': ['vinger', 'hvit', 'topp'], 'Julehjerte': ['flettet', 'papir', 'rødt'], 'Flaggranke': ['norsk', 'rødt', 'tråd'], 'Juletrefot': ['vann', 'skru', 'skjev'], 'Pepperkakefigur': ['kjeks', 'hull', 'tråd'], 'Nisse': ['lue', 'skjegg', 'liten'] } },
+        'Nyttår': { g: ['natt', 'fest', 'tolv', 'nytt', 'feire'], w: { 'Fyrverkeri': ['rakett', 'smell', 'himmel'], 'Champagne': ['bobler', 'kork', 'glass'], 'Nyttårsforsett': ['trening', 'januar', 'bryte'], 'Nedtelling': ['ti', 'null', 'rope'], 'Kransekake': ['ringer', 'mandel', 'høy'], 'Smoking': ['sløyfe', 'svart', 'fin'], 'Bakrus': ['hodepine', 'morgen', 'vann'], 'Kongens tale': ['TV', 'slott', 'hilsen'], 'Konfetti': ['papir', 'farger', 'gulv'], 'Midnatt': ['tolv', 'klem', 'klokke'] } }
+      };
+      Object.keys(C).forEach(function (k) { if (!S[k]) { S[k] = C[k]; } });
+    }
+  } catch (e) {}
+})(JUL_DATA, JUL_SPY);
 function julSwap(on) {
 if (!JUL.save) {
 var sv = JUL.save = { L: {}, F: {}, S: {} };
@@ -12632,6 +12760,112 @@ Object.keys(PASK_FM_LINES).forEach(function (k) { sv.F[k] = FM_LINES[k].slice();
 Object.keys(SPY_CATS).forEach(function (k) { sv.S[k] = SPY_CATS[k]; });
 return sv;
 }
+/* SPM4 (28.12) påske: mer innhold i påskepakken. Hopper over det som finnes fra før. */
+(function (D, S) {
+  function add(a, i, xs) { if (!Array.isArray(a)) { return; } var seen = {}; a.forEach(function (x) { seen[String(i == null ? x : x[i]).toLowerCase()] = 1; }); xs.forEach(function (x) { var k = String(i == null ? x : x[i]).toLowerCase(); if (!seen[k]) { seen[k] = 1; a.push(x); } }); }
+  try {
+    add(D.EST_Q, 1, [
+      [54, 'Hvor langt er Birkebeinerrennet?', 10, 200, 'km'],
+      [1932, 'Hvilket år ble Birkebeinerrennet gått for første gang?', 1880, 1990, ''],
+      [1922, 'Hvilket år ble Vasaloppet gått for første gang?', 1880, 1990, ''],
+      [21, 'Hvor mange dager ruger en høne på eggene før de klekkes?', 5, 60, 'dager'],
+      [39, 'Hvor gammel var Roald Amundsen da han nådde Sydpolen?', 20, 70, 'år'],
+      [4, 'Hvor mange dager er det fra skjærtorsdag til andre påskedag?', 1, 14, 'dager'],
+      [3, 'Hvor mange OL-gull vant Sonja Henie?', 1, 10, 'gull'],
+      [1936, 'Hvilket år vant Sonja Henie sitt siste OL-gull?', 1900, 1970, ''],
+      [8, 'Hvor mange OL-gull vant Bjørn Dæhlie?', 1, 20, 'gull'],
+      [60, 'Omtrent hvor mange gram veier et vanlig hønseegg?', 10, 200, 'gram']
+    ]);
+    add(D.QUIZ, 0, [
+      ['Hvilket land arrangerer Vasaloppet?', 'Sverige', ['Norge', 'Finland', 'Østerrike']],
+      ['Hvor går Birkebeinerrennet fra og til?', 'Rena til Lillehammer', ['Lillehammer til Rena', 'Gjøvik til Hamar', 'Geilo til Gol']],
+      ['Hvilken norsk kvinne har vunnet flest OL-gull i vinter-OL?', 'Marit Bjørgen', ['Therese Johaug', 'Kari Traa', 'Sonja Henie']],
+      ['Hvilken krimforfatter skapte Varg Veum?', 'Gunnar Staalesen', ['Jo Nesbø', 'Anne Holt', 'Karin Fossum']],
+      ['Hvilken krimforfatter skapte Kurt Wallander?', 'Henning Mankell', ['Stieg Larsson', 'Jo Nesbø', 'Camilla Läckberg']],
+      ['Hva heter journalisten i «Menn som hater kvinner»?', 'Mikael Blomkvist', ['Harry Hole', 'Kurt Wallander', 'Martin Beck']],
+      ['Hva heter den eldre damen som løser mord hos Agatha Christie?', 'Miss Marple', ['Miss Moneypenny', 'Mrs. Hudson', 'Miss Lemon']],
+      ['Hvilken sjokolade blir kalt «tursjokoladen»?', 'Kvikk Lunsj', ['Kong Haakon', 'Firkløver', 'Smil']],
+      ['Hvilken frukt hører med på påskefjellet?', 'Appelsin', ['Banan', 'Eple', 'Kiwi']],
+      ['Hvor mange fjellvettregler er det?', 'Ni', ['Sju', 'Ti', 'Tolv']],
+      ['Hva smører du under skiene på våt, gammel snø for å få feste?', 'Klister', ['Blå festevoks', 'Parafin', 'Stearin']],
+      ['Hva er den største nasjonalparken på fastlands-Norge?', 'Hardangervidda', ['Jotunheimen', 'Rondane', 'Dovrefjell']],
+      ['Hvilket fjellområde ligger Galdhøpiggen i?', 'Jotunheimen', ['Rondane', 'Dovrefjell', 'Hardangervidda']]
+    ]);
+    add(D.BINGO, 0, [
+      ['Datoen for påske bestemmes av ___.', 'Månen', ['Kongen', 'Været', 'Paven']],
+      ['Påskeharen kommer opprinnelig fra ___.', 'Tyskland', ['USA', 'Sverige', 'England']],
+      ['Første påskedag kan tidligst falle på 22. ___.', 'Mars', ['Februar', 'April', 'Januar']],
+      ['Kvikk Lunsj ligner mye på sjokoladen ___, som kom to år før.', 'KitKat', ['Twix', 'Toblerone', 'Mars']],
+      ['En høne trenger ikke ___ for å legge egg.', 'Hane', ['Lys', 'Mat', 'Vann']],
+      ['Ordet «påske» kommer fra hebraisk «pesach», som betyr ___.', 'Gå forbi', ['Egg', 'Vår', 'Hare']],
+      ['Påskeliljen heter Narcissus, etter en gutt som ble forelsket i ___.', 'Seg selv', ['En hare', 'En gudinne', 'Et egg']],
+      ['Fabergés keiserlige påskeegg skjulte som regel en ___.', 'Overraskelse', ['Sjokolade', 'Appelsin', 'Kvikk Lunsj']]
+    ]);
+    add(D.TID_EV, 1, [
+      [1888, 'Nansen går på ski over Grønland'], [1922, 'Det første Vasaloppet'], [1926, 'Agatha Christie forsvinner i elleve dager'],
+      [1928, 'Sonja Henie vinner sitt første OL-gull'], [1932, 'Det første Birkebeinerrennet'], [1935, 'KitKat kommer i butikkene i England'],
+      [1976, 'Agatha Christie dør']
+    ]);
+    add(D.PROMPTS, 0, [
+      ['Det verste å skrive i hytteboka', ['«Vi brukte opp veden. Lykke til.»', '«Utedoen er full. Beklager.»', '«Vi fant påskekrimmen sin morder. Det var oss.»']],
+      ['Det svigerfar sier hver gang han smører skiene', ['«Det er ikke dårlig føre. Det er dårlig smøring.»', '«Jeg smurte for 1987.»', '«Ingen rører skrinet mitt.»']],
+      ['Den egentlige grunnen til at påskeharen gjemmer eggene', ['Han har ikke betalt for dem.', 'Han hater barn.', 'Han glemmer hvor han la dem.']],
+      ['Det verste du kan si på toppen av fjellet', ['«Hvem har matpakkene?»', '«Er ikke dette feil fjell?»', '«Jeg må på do.»']],
+      ['Det påskekyllingen egentlig tenker', ['Hvorfor er alt gult?', 'Jeg ba ikke om dette.', 'Hvor er mamma?']],
+      ['Den verste påskekrimmen du kan skrive', ['«Mord på utedoen»', '«Hvem tok siste appelsin?»', '«Svigerfar gjorde det. Slutt.»']],
+      ['Det du sier når du har gått på trynet i slalåmbakken', ['«Jeg sjekket snøen.»', '«Det var med vilje. Teknikk.»', '«Ikke film! IKKE FILM!»']],
+      ['Det verste som kan skje i en hyttepåske', ['Det er bare én dyne.', 'Wifien virker. Alle jobber.', 'Svigerfar har med gitar.']],
+      ['Det du egentlig gjør i solveggen', ['Sover med åpen munn', 'Spiser alle appelsinene', 'Unngår skituren']],
+      ['En dårlig ny påsketradisjon', ['Eggjakt i snøstorm', 'Påskekrim på dialekt', 'Kvikk Lunsj med fisk']],
+      ['Det verste å finne i påskeegget', ['Svigermors adresse', 'Et rått egg', 'En regning']],
+      ['Det du sier når nabohytta har badestamp og ikke du', ['«Det er bare en gryte.»', '«Vi har snø. Det er gratis.»', '«Kan vi bli venner?»']],
+      ['Hva skiløperne egentlig roper til hverandre i sporet', ['«Hold til høyre, Kjell!»', '«Har du sett appelsinen min?»', '«Jeg gir opp. Bær meg.»']],
+      ['Det verste påskeharen kan si', ['«Jeg er allergisk mot sjokolade.»', '«I år gjemte jeg eggene i Sverige.»', '«Jeg er egentlig en kanin.»']],
+      ['Det du skriver i hyttechatten etter fem dager på hytta', ['«Hvem tok med seg alt toalettpapiret?»', '«Vi må snakke om Yatzy-reglene.»', '«Jeg kommer aldri tilbake.»']]
+    ]);
+    add(D.FINALS, 0, [
+      ['Hva gjør elgen i påsken?', ['Ligger i solveggen med solbriller.', 'Spiser alle appelsinene.', 'Løser påskekrimmen. Selv om det var han.', 'Går Birken baklengs.', 'Gjemmer egg for kongla.']],
+      ['Lag en ny fjellvettregel', ['Ta aldri siste Kvikk Lunsj.', 'Vend i tide. Til hytta.', 'Lytt til elgen.', 'Ha alltid med appelsin.', 'Ingen skal gå på tur før kl. 12.']],
+      ['Hvem er morderen i årets påskekrim?', ['Svigerfar. Igjen.', 'Påskeharen.', 'Han som stjal smøringen.', 'Elgen. Han har solbriller.', 'Kyllingen. Ingen mistenker kyllingen.']],
+      ['Det første du gjør når du kommer hjem fra påskefjellet', ['Dusjer i en time', 'Sover i tre dager', 'Kjøper ny smøring', 'Lover aldri å dra igjen', 'Planlegger neste påske']]
+    ]);
+    add(D.WHO_Q, null, [
+      'Hvem bruker lengst tid på å smøre skiene?', 'Hvem ligger mest i solveggen?', 'Hvem finner flest påskeegg?', 'Hvem løser påskekrimmen først?',
+      'Hvem går seg vill på en merket sti?', 'Hvem spiser mest Kvikk Lunsj?', 'Hvem jukser i Yatzy?', 'Hvem nekter å gå ut på tur?',
+      'Hvem har den beste skibrillebrunfargen?', 'Hvem faller mest i slalåmbakken?'
+    ]);
+    add(D.DILEM, 0, [
+      ['Gå Birken med svigerfar', 'Sitte i bilkø til fjellet i ti timer'],
+      ['Ha påske på hytta uten strøm', 'Ha påske i byen uten sol'],
+      ['Aldri få Kvikk Lunsj igjen', 'Aldri få appelsin igjen'],
+      ['Løse påskekrimmen alene', 'Være morderen i påskekrimmen'],
+      ['Ha ski uten feste', 'Ha ski uten gli'],
+      ['Sove på utedoen en natt', 'Bade i isvann hver morgen'],
+      ['Få et påskeegg fullt av rosiner', 'Få et tomt påskeegg'],
+      ['Gå på tur i storm', 'Spille Yatzy med svigers i fem timer']
+    ]);
+    add(D.SKREV_Q, 0, [
+      ['Hva er det verste som har skjedd deg på påskefjellet?', ['Mistet en ski i bakken', 'Gikk feil vei i fire timer', 'Glemte solkremen', 'Ble sittende fast på utedoen']],
+      ['Hva er din påsketradisjon ingen vet om?', ['Leser siste side av påskekrimmen først', 'Spiser påskeegg til frokost', 'Ligger i solveggen hele dagen', 'Jukser i Yatzy']],
+      ['Hva ville du tatt med deg til en øde hytte?', ['Kvikk Lunsj, mange', 'En god krim', 'Svigerfars smøreskrin', 'Wifi']],
+      ['Hva er det rareste du har spist på hytta?', ['Pølse med appelsin', 'Kvikk Lunsj i pannekaker', 'Fiskeboller kald fra boksen', 'Noe fra nabohytta']],
+      ['Hva sier du for å slippe å gå på skitur?', ['«Jeg har vondt i kneet.»', '«Noen må passe hytta.»', '«Jeg venter på bedre føre.»', '«Jeg er på jobbmøte.»']],
+      ['Hva er den største løgnen du har fortalt om en skitur?', ['«Vi gikk tre mil.»', '«Jeg falt ikke én gang.»', '«Bakken var helt flat.»', '«Jeg elsker langrenn.»']]
+    ]);
+    add(D.DRAW_PROMPTS, null, ['Påskeharen på ski', 'Svigerfar i solveggen', 'En kylling på slalåm', 'Morderen i påskekrimmen', 'Elgen i Birken', 'Et egg på flukt', 'Hyttepåske i regnvær', 'Påskeharen i badestampen']);
+    add(D.AUK_DRAW, null, ['Den gyldne smørekofferten', 'Et påskeegg med kart', 'Elgens skibriller', 'En appelsin fra 1952', 'Morderens skispor', 'En utedo med utsikt', 'Påskeharens reserveører', 'Den siste vaffelen på hytta']);
+    add(D.SHIRT_DRAW, null, ['Tegn påskeharen på ferie', 'Tegn en kylling i solbriller', 'Tegn elgen på ski', 'Tegn hytta i påsken', 'Tegn den verste skituren', 'Tegn svigerfar som smører ski']);
+    add(D.SHIRT_SLOG, null, ['Et motto for skituren', 'Noe du skriver i hytteboka', 'Det påskekyllingen roper', 'En plakat for solveggen', 'Et slagord for Kvikk Lunsj', 'Det svigerfar sier i sporet']);
+    if (S && typeof S === 'object') {
+      var C = {
+        'Skiutstyr': { g: ['snø', 'tur', 'vinter', 'utstyr', 'fjell'], w: { 'Ski': ['lange', 'smøring', 'spor'], 'Staver': ['to', 'håndtak', 'trinse'], 'Smøreskrin': ['voks', 'kork', 'klister'], 'Tursekk': ['bære', 'matpakke', 'skuldre'], 'Termos': ['kakao', 'varm', 'kork'], 'Solbriller': ['sol', 'snøblind', 'mørke'], 'Lue': ['ull', 'hode', 'dusk'], 'Hodelykt': ['batteri', 'mørkt', 'panne'], 'Sitteunderlag': ['rumpe', 'kaldt', 'skum'], 'Votter': ['hender', 'ull', 'våte'] } },
+        'På hytta': { g: ['fjell', 'kos', 'helg', 'enkelt', 'ferie'], w: { 'Peis': ['ved', 'varme', 'flamme'], 'Utedo': ['kaldt', 'lukt', 'kø'], 'Hyttebok': ['skrive', 'gjester', 'dato'], 'Yatzy': ['terninger', 'blokk', 'flaks'], 'Vedskjul': ['ved', 'øks', 'stabel'], 'Vannbøtte': ['bekk', 'bære', 'kaldt'], 'Køyeseng': ['stige', 'overkøye', 'trangt'], 'Parafinlampe': ['lys', 'lukt', 'glass'], 'Kortstokk': ['kabal', 'stokke', 'ess'], 'Solvegg': ['sol', 'sitte', 'varme'] } },
+        'Våren': { g: ['lyst', 'grønt', 'varmere', 'nytt', 'ute'], w: { 'Påskelilje': ['gul', 'blomst', 'vase'], 'Hestehov': ['gul', 'grøft', 'første'], 'Snøsmelting': ['vann', 'sørpe', 'bekk'], 'Lam': ['ull', 'ungt', 'mæ'], 'Kylling': ['gul', 'pip', 'egg'], 'Sommerfugl': ['vinger', 'farger', 'larve'], 'Vårrengjøring': ['støv', 'vinduer', 'vask'], 'Sykkel': ['dekk', 'kjede', 'pumpe'], 'Regnbue': ['farger', 'regn', 'sol'], 'Fuglesang': ['morgen', 'kvitter', 'tre'] } }
+      };
+      Object.keys(C).forEach(function (k) { if (!S[k]) { S[k] = C[k]; } });
+    }
+  } catch (e) {}
+})(PASK_DATA, PASK_SPY);
 function paskSwap(on) {
 var S0 = paskSave(); if (!S0) { return; }
 Object.keys(JUL_ARR).forEach(function (k) {
