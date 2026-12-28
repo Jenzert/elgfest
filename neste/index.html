@@ -8961,9 +8961,40 @@ function lvPhone() {
   } catch (er) {}
 }
 if (PHONE) { setTimeout(lvPhone, 5000); }
+// SAMSPILL (TV): når poengene endres, jubler rundens vinnere og vender seg mot en som bommet, de andre snur seg mot vinneren.
+// Går noen forbi en annen på stillingen, gir de to hverandre et blikk. Bare ferdigtegnede hoder (__dyrHas); ellers bare hodevipp.
+var SS_prev = null, SS_rank = null;
+function ssVis(c) { var o = [], all = document.querySelectorAll('.figw[data-c="' + c + '"]'); for (var n = 0; n < all.length; n++) { if (all[n].closest('#sideFrame, #phone')) { continue; } var r = all[n].getBoundingClientRect(); if (r.width > 28 && r.bottom > 0 && r.top < innerHeight && r.right > 0 && r.left < innerWidth) { o.push(all[n]); } } return o; }
+function ssX(e) { var r = e.getBoundingClientRect(); return r.left + r.width / 2; }
+function ssSwap(e, m, dir, dur, jump) {
+  if (!e || e.__lv) { return; }
+  var i = +e.dataset.a, c = e.dataset.c, im = e.querySelector('.hd > image'), bk = e.querySelector('.hd .blk'); if (!im) { return; }
+  var h0 = im.getAttribute('href'), h1 = m && window.__dyrHas(i, m, lookOf(c), c) ? FIG3.head(i, m, lookOf(c), c) : null;
+  e.__lv = 1; if (h1 && h1 !== h0) { im.setAttribute('href', h1); if (bk) { bk.style.visibility = 'hidden'; } e.dataset.lvm = m; } else { e.dataset.lvm = 'look'; }
+  e.classList.add('lvS', dir < 0 ? 'lvL' : 'lvR'); if (jump) { e.classList.add('lvJ'); }
+  setTimeout(function () { if (h1 && im.getAttribute('href') === h1) { im.setAttribute('href', h0); } if (bk) { bk.style.visibility = ''; } e.classList.remove('lvS', 'lvL', 'lvR', 'lvJ'); e.__lv = 0; }, dur);
+}
+function ssTick() {
+  if (PHONE || !DYR_ON || window.__ikkeLevende || window.__ikkeSamspill || document.hidden) { return; }
+  var H = window.__elg && window.__elg.H, pl = H && H.players; if (!pl || pl.length < 2) { SS_prev = null; return; }
+  var now = {}, ch = false; pl.forEach(function (p) { now[p.k] = p.s || 0; if (!SS_prev || SS_prev[p.k] !== now[p.k]) { ch = true; } });
+  var rank = pl.slice().sort(function (a, b) { return (b.s || 0) - (a.s || 0); }).map(function (p) { return p.k; });
+  if (!SS_prev || !ch) { if (!SS_prev) { SS_prev = now; SS_rank = rank; } return; }
+  var prev = SS_prev, prank = SS_rank; SS_prev = now; SS_rank = rank;
+  var up = pl.filter(function (p) { return now[p.k] > (prev[p.k] == null ? now[p.k] : prev[p.k]); }), rest = pl.filter(function (p) { return up.indexOf(p) < 0; });
+  if (!up.length || pl.every(function (p) { return now[p.k] === 0; })) { return; }
+  up.sort(function (a, b) { return (now[b.k] - prev[b.k]) - (now[a.k] - prev[a.k]); });
+  var top = ssVis(up[0].c)[0], loser = rest.length ? ssVis(rest[Math.floor(Math.random() * rest.length)].c)[0] : null;
+  var d0 = 0;
+  up.forEach(function (p) { ssVis(p.c).forEach(function (e) { var tx = loser ? ssX(loser) : innerWidth / 2; setTimeout(function () { ssSwap(e, Math.random() < 0.6 ? 'laugh' : 'happy', tx < ssX(e) ? -1 : 1, 2300, true); }, d0); d0 += 110; }); });
+  if (up.length < pl.length && top) { rest.forEach(function (p) { ssVis(p.c).forEach(function (e) { var r = Math.random(); setTimeout(function () { ssSwap(e, r < 0.45 ? 'wow' : r < 0.75 ? 'sad' : 'smirk', ssX(top) < ssX(e) ? -1 : 1, 2100, false); }, d0); d0 += 110; }); }); }
+  // forbikjøring: A var under B og er nå over
+  if (prank) { for (var n = 0; n < rank.length - 1; n++) { var a = rank[n], ia = prank.indexOf(a); for (var q = n + 1; q < rank.length; q++) { var b = rank[q], ib = prank.indexOf(b); if (ia > ib && ia >= 0 && ib >= 0 && now[a] > now[b]) { var pa = pl.filter(function (p) { return p.k === a; })[0], pb = pl.filter(function (p) { return p.k === b; })[0], ea = ssVis(pa.c)[0], eb = ssVis(pb.c)[0]; if (ea && eb) { setTimeout(function (ea, eb) { return function () { ssSwap(ea, 'smirk', ssX(eb) < ssX(ea) ? -1 : 1, 1800, false); ssSwap(eb, 'wow', ssX(ea) < ssX(eb) ? -1 : 1, 1800, false); }; }(ea, eb), 2600); } n = rank.length; break; } } } }
+}
+if (!PHONE) { setInterval(function () { try { ssTick(); } catch (e) {} }, 450); }
 if (true) { if (!PHONE) { setTimeout(lvTick, 4000); }
   // hodet vipper og løfter seg litt mens uttrykket vises (bare på bildet, ikke på .hd som har sin egen gange)
-  var lvSt = document.createElement('style'); lvSt.textContent = '.figw.lv .hd > image{transform-box:fill-box;transform-origin:50% 78%;animation:lvTip 1.5s cubic-bezier(.3,1.5,.5,1) both}.figw.lv[data-lvm="laugh"] .hd > image{animation:lvLaugh .32s ease-in-out 4 alternate}@keyframes lvTip{0%{transform:none}30%{transform:rotate(-7deg) translateY(-3%) scale(1.03)}70%{transform:rotate(-5deg) translateY(-2%) scale(1.02)}100%{transform:none}}@keyframes lvLaugh{0%{transform:none}100%{transform:rotate(3deg) translateY(-2.5%)}}@media (prefers-reduced-motion:reduce){.figw.lv .hd > image{animation:none!important}}';
+  var lvSt = document.createElement('style'); lvSt.textContent = '.figw.lv .hd > image{transform-box:fill-box;transform-origin:50% 78%;animation:lvTip 1.5s cubic-bezier(.3,1.5,.5,1) both}.figw.lv[data-lvm="laugh"] .hd > image{animation:lvLaugh .32s ease-in-out 4 alternate}@keyframes lvTip{0%{transform:none}30%{transform:rotate(-7deg) translateY(-3%) scale(1.03)}70%{transform:rotate(-5deg) translateY(-2%) scale(1.02)}100%{transform:none}}@keyframes lvLaugh{0%{transform:none}100%{transform:rotate(3deg) translateY(-2.5%)}}.figw.lvS .hd > image{transform-box:fill-box;transform-origin:50% 80%;animation:lvLook 2s cubic-bezier(.3,1.4,.5,1) both}.figw.lvS.lvR .hd > image{animation-name:lvLookR}.figw.lvS[data-lvm="laugh"].lvL .hd > image{animation:lvLook 2s cubic-bezier(.3,1.4,.5,1) both,lvLaugh .3s ease-in-out .3s 5 alternate}.figw.lvJ > svg{animation:lvJump .55s cubic-bezier(.3,.7,.4,1) 2}@keyframes lvLook{0%{transform:none}20%,80%{transform:rotate(-15deg) translateX(-8%) scale(1.05)}100%{transform:none}}@keyframes lvLookR{0%{transform:none}20%,80%{transform:rotate(15deg) translateX(8%) scale(1.05)}100%{transform:none}}@keyframes lvJump{0%,100%{transform:none}40%{transform:translateY(-14%)}}@media (prefers-reduced-motion:reduce){.figw.lv .hd > image,.figw.lvS .hd > image,.figw.lvJ > svg{animation:none!important}}';
   (document.head || document.documentElement).appendChild(lvSt); }
 })();
 /*DYRVARM-END*/
