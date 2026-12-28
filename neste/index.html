@@ -6594,10 +6594,8 @@ kon.pose(t, { mood: km === 'hand' ? 'wave' : 'dance', yaw: 0.1, shadow: false })
 }
 }
 gunFrame();
-if (HOST) { return; }
-renderer.render(scene, camera);
-raf = requestAnimationFrame(frame);
-}
+if (HOST) { return; } /*ELGLIV-SKJULT*/ if (elgCov(now)) { window.__elgSkip = (window.__elgSkip || 0) + 1; raf = requestAnimationFrame(frame); return; } renderer.render(scene, camera); raf = requestAnimationFrame(frame); }
+var covT = 0, covV = false; function elgCov(now) { if (!window.__elgLiv || window.__elgAlltid || !canvas || OPT.noAdapt) { return false; } if (now - covT < 300) { return covV; } covT = now; covV = false; try { var r = canvas.getBoundingClientRect(); if (r.width < 2 || r.height < 2) { covV = true; return covV; } var box = canvas.parentNode, cs = getComputedStyle(canvas); if (cs.pointerEvents === 'none' || (box && getComputedStyle(box).pointerEvents === 'none')) { return covV; } var op = 1, e = box; for (var q = 0; e && q < 4; q++) { op *= +getComputedStyle(e).opacity; e = e.parentElement; } if (op < 0.02) { covV = true; return covV; } var pts = [[0.5, 0.3], [0.35, 0.55], [0.65, 0.55], [0.5, 0.8]], seen = 0, inside = 0; for (var n = 0; n < pts.length; n++) { var x = r.left + r.width * pts[n][0], y = r.top + r.height * pts[n][1]; if (x < 0 || y < 0 || x > innerWidth || y > innerHeight) { continue; } inside++; var el = document.elementFromPoint(x, y); if (!el || el === canvas || (box && box.contains(el)) || (el.closest && el.closest('#bubble, .bubble'))) { seen++; } } covV = inside > 0 && seen === 0; } catch (er) { covV = false; } return covV; }
 var DRESS = null; if (OPT.dress) { try { DRESS = OPT.dress({ T: THREE, get: function (n) { try { return eval(n); } catch (e) { return null; } } }); } catch (e) { if (window.console) { console.warn('dress', e); } } }
 if (!HOST) { raf = requestAnimationFrame(frame); }
 return { dress: DRESS, state: state,
