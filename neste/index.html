@@ -28757,6 +28757,26 @@ html .dgGm .dgGmR li::before{width:17px;height:17px;font-size:11px}
 @keyframes dgRsSpin{to{transform:rotate(360deg)}}
 /*DES7: QR-koden fra lobbyen legger seg ikke oppå slurkekortet i festmodus*/
 #stage:has(> .fmw.in) #qrJoin{visibility:hidden}
+/*DES8 «Stillingen»: tavla fyller plata, rader i spillerens farge, medaljer*/
+#s-scores .board.dgN5{height:404px;top:206px}
+#s-scores .board.dgN6{height:478px}
+#s-scores .board.dgN7{height:452px;top:200px}
+#s-scores .board.dgN8{height:508px;top:184px}
+#s-scores .board.dgB > .brow{margin-top:12px;height:62px;padding:0 16px 0 10px;border-radius:18px;background:linear-gradient(90deg,color-mix(in srgb,var(--pc,#888) 30%,rgba(18,13,32,.9)) 0%,rgba(30,24,50,.72) 38%,rgba(22,17,38,.6) 100%);box-shadow:inset 5px 0 0 var(--pc,#888),inset 0 1px 0 rgba(255,255,255,.08),0 6px 14px rgba(0,0,0,.28)}
+#s-scores .board.dgB.dgN7 > .brow,#s-scores .board.dgB.dgN8 > .brow{height:54px;margin-top:10px}
+#s-scores .board.dgB > .brow.lead{background:linear-gradient(90deg,rgba(255,209,102,.34) 0%,rgba(60,42,20,.78) 40%,rgba(30,22,16,.66) 100%);box-shadow:inset 5px 0 0 #FFD166,0 0 0 2px rgba(255,209,102,.55),0 10px 26px rgba(0,0,0,.4),0 0 30px rgba(255,209,102,.22)}
+#s-scores .board.dgB .brow .rk{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:22px;line-height:1;color:#efeaff;text-align:center;background:radial-gradient(circle at 35% 30%,#4a4466,#231d38 70%);box-shadow:inset 0 0 0 2px rgba(255,255,255,.14),0 3px 0 rgba(0,0,0,.35);text-shadow:0 1px 0 rgba(0,0,0,.4)}
+#s-scores .board.dgB .brow .rk[data-m="1"]{color:#5a3a00;background:radial-gradient(circle at 35% 30%,#fff3c4,#FFD166 45%,#c98a1a 100%);box-shadow:inset 0 0 0 2px rgba(255,255,255,.5),0 3px 0 #8a5a0a,0 0 18px rgba(255,209,102,.55);text-shadow:0 1px 0 rgba(255,255,255,.5)}
+#s-scores .board.dgB .brow .rk[data-m="2"]{color:#2e2c3a;background:radial-gradient(circle at 35% 30%,#ffffff,#d6d3e2 45%,#8f8ba3 100%);box-shadow:inset 0 0 0 2px rgba(255,255,255,.5),0 3px 0 #5c586e;text-shadow:0 1px 0 rgba(255,255,255,.5)}
+#s-scores .board.dgB .brow .rk[data-m="3"]{color:#3a1e08;background:radial-gradient(circle at 35% 30%,#ffd2a6,#e0965a 45%,#9a5a26 100%);box-shadow:inset 0 0 0 2px rgba(255,255,255,.4),0 3px 0 #6a3a14;text-shadow:0 1px 0 rgba(255,255,255,.35)}
+#s-scores .board.dgB:is(.dgN5,.dgN6) .brow .rava{zoom:1.3;margin:-18px 0 0}
+#s-scores .board.dgB .brow .nm{font-size:24px;width:170px;text-shadow:0 2px 0 rgba(0,0,0,.35)}
+#s-scores .board.dgB:is(.dgN7,.dgN8) .brow .nm{font-size:21px;width:160px}
+#s-scores .board.dgB .brow .bar{height:34px}
+#s-scores .board.dgB .brow .sc{font-size:30px}
+#s-scores .board.dgB.n4 > .brow{height:78px;margin-top:10px}
+#s-scores .board.dgB.n4 .brow .rk{width:54px;height:54px;font-size:27px}
+#s-scores .board.dgB.n4 .brow .bar{height:44px}
 
 </style>
 <script id="studioJs">/* STUDIO: legger studio-lagene inn i #stage .bg og slår dem på utenfor lobbyen */
@@ -32604,6 +32624,27 @@ window.__dgQ = function (t) { t = String(t == null ? '' : t).trim(); if (/^«[^�
     var kill = setInterval(function () { var H2 = window.__elg && window.__elg.H; if (!b.isConnected) { clearInterval(kill); return; } if (H2 && H2.phase !== 'lobby') { b.remove(); clearInterval(kill); } }, 1000);
     setTimeout(function () { if (b.isConnected) { b.classList.add('out'); setTimeout(function () { b.remove(); }, 600); } }, 90000);
   })();
+})();
+/*DES8: «Stillingen»-tavla: rad i spillerens farge, medalje-plassering, tavla tilpasset antall spillere*/
+(function () {
+  if (!/#tv/.test(location.hash)) { return; }
+  var busy = false;
+  function fix() {
+    var bd = document.getElementById('board'); if (!bd) { return; }
+    var rs = bd.querySelectorAll(':scope > .brow'), n = rs.length;
+    for (var k = 5; k <= 8; k++) { bd.classList.toggle('dgN' + k, n === k); }
+    bd.classList.add('dgB');
+    for (var i = 0; i < n; i++) {
+      var r = rs[i], b = r.querySelector('.bar b'), rk = r.querySelector('.rk');
+      if (b && b.style.background && !r.style.getPropertyValue('--pc')) { r.style.setProperty('--pc', b.style.background); }
+      if (rk) { var t = rk.textContent, m = /^(\d+)\.$/.exec(t); if (m) { rk.textContent = m[1]; } var v = (/^\d+/.exec(rk.textContent) || [''])[0]; if (rk.getAttribute('data-m') !== v) { rk.setAttribute('data-m', v); } }
+    }
+  }
+  function hook() {
+    var bd = document.getElementById('board'); if (!bd) { setTimeout(hook, 1000); return; }
+    new MutationObserver(function () { if (busy) { return; } busy = true; try { fix(); } catch (e) {} busy = false; }).observe(bd, { childList: true, subtree: true, characterData: true });
+  }
+  hook();
 })();
 
 </script>
