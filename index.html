@@ -28431,6 +28431,14 @@ html .dgGm .dgGmR li::before{content:counter(dgr);width:20px;height:20px;border-
 @media (prefers-reduced-motion:reduce){html .dgGm .dgGmR li{animation:none;opacity:1}}
 @media (max-height:720px){:is(#phone,#sideFrame) .ph:has(.dgGmHasR) .center > .pava, :is(#phone,#sideFrame) .ph:has(.dgGmHasR) .center > .pstage{zoom:.62}}
 @media (max-height:640px){html .dgGm .dgGmR li{font-size:12px} html .dgGm .dgGmR{gap:3px;margin-top:6px;padding-top:6px} html .dgGm.dgGmHasR > span{display:none} html .dgGm .dgGmR li{line-height:1.22} :is(#phone,#sideFrame) .ph:has(.dgGmHasR) .center > .pava, :is(#phone,#sideFrame) .ph:has(.dgGmHasR) .center > .pstage{zoom:.5}}
+/* DES4 liggende mobil: reglene + emoji-knappene skal få plass */
+@media (orientation:landscape) and (max-height:520px){
+html .dgGm.dgGmHasR > span{display:none}
+html .dgGm .dgGmR{gap:2px;margin-top:4px;padding-top:4px}
+html .dgGm .dgGmR li{font-size:12px;line-height:1.15}
+html .dgGm .dgGmR li::before{width:17px;height:17px;font-size:11px}
+:is(#phone,#sideFrame) .ph:has(.dgGmHasR) .center > p{display:none}
+}
 
 </style>
 <script id="studioJs">/* STUDIO: legger studio-lagene inn i #stage .bg og slår dem på utenfor lobbyen */
