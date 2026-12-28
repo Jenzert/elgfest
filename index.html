@@ -29465,7 +29465,7 @@ html[data-kul=bar] #phone::before{background-image:url(/elgfest/studio/m-bar.jpg
     var x = u.fc.getContext('2d'); if (u.lastTxt !== inf.txt + Math.floor(t * 30)) { u.lastTxt = inf.txt + Math.floor(t * 30);
       x.fillStyle = '#f4f1ea'; x.fillRect(0, 0, 512, 512); x.translate(256, 256); for (var i = 0; i < 60; i++) { x.save(); x.rotate(i / 60 * 6.283); x.fillStyle = i % 5 ? '#888' : '#111'; x.fillRect(-2, -236, i % 5 ? 3 : 6, i % 5 ? 16 : 30); x.restore(); }
       x.font = '700 30px ' + FONT; x.fillStyle = '#222'; x.textAlign = 'center'; x.textBaseline = 'middle'; for (var n = 0; n < 12; n++) { var a = n / 12 * 6.283 - Math.PI / 2; x.fillText(String(n * 5 || 60), Math.cos(a) * 180, Math.sin(a) * 180); }
-      var shown = t < 1.15 ? (parseFloat(String(inf.txt).replace(',', '.')) * sm(0.3, 1.15, t)).toFixed(2).replace('.', ',') : inf.txt;
+      var nv = parseFloat(String(inf.txt).replace(',', '.')), shown = t < 1.15 && !isNaN(nv) ? (nv * sm(0.3, 1.15, t)).toFixed(2).replace('.', ',') : (inf.txt || '');
       x.fillStyle = '#0d1520'; x.fillRect(-110, 50, 220, 74); x.font = '800 54px ui-monospace,Menlo,monospace'; x.fillStyle = '#7cffb0'; x.fillText(shown + 's', 0, 88); x.setTransform(1, 0, 0, 1, 0, 0); u.ft.needsUpdate = true; }
     var hk = sm(0.3, 1.15, t), ang = (inf.end || 300) * Math.PI / 180 * hk + (t < 1.15 ? 0 : 0.03 * Math.exp(-(t - 1.15) * 8) * Math.sin((t - 1.15) * 50)); u.hand.rotation.z = -ang;
     u.crown.position.y = 1.95 - (t > 1.1 && t < 1.25 ? 0.12 : 0);
@@ -30339,7 +30339,12 @@ html[data-kul=bar] #phone::before{background-image:url(/elgfest/studio/m-bar.jpg
     var ms = [mat({ color: 0xffb547 }), mat({ map: dotT, color: 0x6a6490 }), mat({ color: 0x9b6bff }), mat({ color: 0xffb547 })], P = [];
     ms.forEach(function (m, i) { var o = new THREE.Mesh(geo, m); g.add(o); P.push(o); });
     var gl = new THREE.PointLight(0xffffff, 0, 9, 1.2); g.add(gl);
-    g.userData = { P: P, acc: ms[3], gl: gl };
+    // gullmedaljong med elgen midt på den siste plata når skjermen er dekket, og lysstreif over platene
+    var gold = { metalness: 1, roughness: 0.22, envMapIntensity: 1.5 }, fa = coinFace('E', 'ELGFEST');
+    var coin = new THREE.Mesh(new THREE.CylinderGeometry(1.0, 1.0, 0.18, 64), [new THREE.MeshStandardMaterial(Object.assign({ map: edgeTex() }, gold)), new THREE.MeshStandardMaterial(Object.assign({ map: fa, bumpMap: fa, bumpScale: 0.05 }, gold)), new THREE.MeshStandardMaterial(Object.assign({ map: fa }, gold))]);
+    coin.rotation.x = Math.PI / 2; coin.rotation.y = Math.PI / 2; var cp = new THREE.Group(); cp.add(coin); P[3].add(cp); cp.visible = false;
+    var ring = new THREE.Mesh(new THREE.RingGeometry(1.05, 1.16, 64), new THREE.MeshBasicMaterial({ color: 0xffe6a0, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false, side: THREE.DoubleSide })); ring.position.z = 0.35; P[3].add(ring); ring.visible = false;
+    g.userData = { P: P, acc: ms[3], gl: gl, cp: cp, ring: ring, sp: sparks(g, 18, 0xffe6a8, 0.11) };
     return g;
   }, pose: function (F, g, t, live) {
     var u = g.userData, inf = live && live.info || {}; if (inf.acc && u.accS !== inf.acc) { u.accS = inf.acc; try { u.acc.color.set(inf.acc); } catch (e) {} }
@@ -30347,7 +30352,12 @@ html[data-kul=bar] #phone::before{background-image:url(/elgfest/studio/m-bar.jpg
     function ein(x) { return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
     u.P.forEach(function (o, i) { var tt = (t - i * 0.05) / 1.05, a = ein(Math.min(1, Math.max(0, tt / 0.42))), b = ein(Math.min(1, Math.max(0, (tt - 0.58) / 0.42)));
       o.visible = tt > 0 && b < 1; o.position.set(L(-17, 0, a) + 17 * b, 0, i * 0.12 - 1.1 * (1 - a) - 1.1 * b); o.rotation.set(0, 0.55 * (1 - a) - 0.55 * b, 0); });
-    u.gl.intensity = 0;
+    // medaljongen snurrer inn når den siste plata dekker skjermen, og følger plata ut
+    var t3 = (t - 0.15) / 1.05, ci = Math.max(0, Math.min(1, (t3 - 0.3) / 0.14)), hitc = 0.15 + 0.44 * 1.05, wob = t > hitc ? Math.exp(-(t - hitc) * 7) * Math.sin((t - hitc) * 26) * 0.22 : 0;
+    if (u.cp && !window.__wpOld) { u.cp.visible = ci > 0; u.cp.position.set(0, 0, L(4, 0.32, ci * ci)); u.cp.rotation.set(wob, (1 - ci) * Math.PI * 3, -0.12 + wob * 0.4); u.cp.scale.setScalar(L(0.5, 1.55, ci));
+      var rq = t - hitc; u.ring.visible = rq > 0 && rq < 0.55; if (u.ring.visible) { u.ring.scale.setScalar(1.55 + rq * 6); u.ring.material.opacity = 1 - rq / 0.55; }
+      poseSparks(u.sp, { x: u.P[3].position.x, y: 0, z: 0.6 }, rq, 0.55); if (ci > 0) { u.gl.position.set(u.P[3].position.x - 0.4, 0.6, 2.6); u.gl.intensity = 7 + (rq > 0 ? 12 * Math.exp(-rq * 4) : 0); } else { poseGlint(u.gl, t - 0.3, 0.5, -7, 7, 1.2, 1.4, 6); }
+    } else if (u.cp) { u.cp.visible = false; u.ring.visible = false; u.gl.intensity = 0; }
     F.cam.position.set(0, 0, 10); F.cam.lookAt(0, 0, 0); F.cam.fov = 34; F.cam.updateProjectionMatrix();
   } };
   MAP.wp = 'wipe';
