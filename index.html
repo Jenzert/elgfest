@@ -19278,7 +19278,7 @@ kw3HeroFrame = function (t, dt) {
   var Hs = want.map(function (w) { return get(K, w[0].p); });
   if (Hs.some(function (H, n) { return H && Hs.indexOf(H) !== n; })) { release(); return; }
   if (window.__uten3dHelt) { release(); unswap(); return; }
-  if (Hs.some(function (H) { return !H; })) { release(); flatSwap(K, []); return; }
+  if (Hs.some(function (H) { return !H; })) { release(); flatSwap(K, []); heroPlate(K, t); koFx(K, t, [], []); elgLiv(K, t); return; }
   cur.forEach(function (H) { if (Hs.indexOf(H) < 0) { H.root.visible = false; if (H.spr) { H.spr.material.visible = true; } H.spr = null; } });
   cur = Hs; want.forEach(function (w, n) { sync(K, w[0], Hs[n], t, w[1]); });
   // LYS5: i gruppescener (3+ figurer) kaster bare helten og vinnerne ekte skygge; de andre har skyggeflekken under seg som før
@@ -19287,6 +19287,11 @@ kw3HeroFrame = function (t, dt) {
   koFx(K, t, want, Hs);
   elgLiv(K, t);
 };
+// LAPP1: når 3D-figuren ikke er klar ennå og pappfiguren står i nærbildet, står navnelappen under føttene i tillegg til det store navnet. Lappen tas bort i nærbildet.
+function heroPlate(K, t) { if (window.__heroPlateOld || K.heroI == null || K.heroI < 0) { return; } var f = K.figs[K.heroI]; if (!f || !f.s || t - K.heroT < 0.15) { return; } var m = f.s.material, mp = m.map; if (!mp || !mp.image || (mp.userData && (mp.userData.f3 || mp.userData.np0))) { return; }
+  var np = mp.userData.np; if (!np) { try { var im = mp.image, W = im.width || 400, Hh = im.height || 660, cv = document.createElement('canvas'); cv.width = W; cv.height = Hh; cv.getContext('2d').drawImage(im, 0, 0, W, Math.round(Hh * 575 / 660), 0, 0, W, Math.round(Hh * 575 / 660)); np = new THREE.CanvasTexture(cv); np.encoding = mp.encoding; np.anisotropy = mp.anisotropy || 1; np.userData.np0 = 1; np.userData.o = mp; mp.userData.np = np; } catch (e) { return; } }
+  m.map = np; }
+window.__kw3PlateDbg = function () { var K = KW3, f = K && K.heroI >= 0 && K.figs[K.heroI]; return f ? { np: !!(f.s.material.map && f.s.material.map.userData.np0), vis: f.s.material.visible } : null; };
 // ELG1: elgen i filmscenene følger med: snur hodet mot helten/vinneren, nikker når vinneren avsløres. Små elgdeler kaster ikke skygge.
 function elgLiv(K, t) { var e = K.e, eg = K.eg; if (!e || !eg || window.__elgLivOld) { return; }
   if (!K.__egSh && !window.__kw3ShadowOld) { K.__egSh = 1; try { eg.updateMatrixWorld(true); var bb = new THREE.Box3().setFromObject(eg), hh = bb.max.y - bb.min.y, ws = new THREE.Vector3(); eg.traverse(function (o) { if (!o.isMesh || !o.castShadow || !o.geometry) { return; } if (!o.geometry.boundingSphere) { o.geometry.computeBoundingSphere(); } o.getWorldScale(ws); if (o.geometry.boundingSphere.radius * Math.max(ws.x, ws.y, ws.z) < hh * 0.08) { o.castShadow = false; } }); } catch (e0) {} }
