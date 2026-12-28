@@ -28392,6 +28392,10 @@ html .lked .lkprev.lkwait{opacity:.6;transform:scale(.97);transition:opacity .12
 :is(#phone,#sideFrame) .ph.srph:has(> .srpc) > .center .pstage{zoom:.7}
 :is(#phone,#sideFrame) .ph.srph:has(> .center) > .srpc.kauto{zoom:.82}
 }
+/* DES2: resultatskjermen på mobil stående – når det står «▼ 1 plass ned/opp» stakk emoji-knappene 25 px under kanten (iPhone 13). Figuren krymper litt da */
+@media (orientation:portrait) and (max-height:780px){
+#phone .ph:has(> .center > .prk) > .center > .pava{zoom:.84}
+}
 
 </style>
 <script id="studioJs">/* STUDIO: legger studio-lagene inn i #stage .bg og slår dem på utenfor lobbyen */
