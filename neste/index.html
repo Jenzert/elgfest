@@ -10996,25 +10996,25 @@ card: ['Elgen trekker et kort.', 'Et kort fra elgens bunke. Uff.', 'Tid for et k
 var FM_RULES = [
 'Ingen får si «elg» før neste slurkerunde. Den som sier det, tar 1.',
 'Alle skåler med venstre hånd til neste slurkerunde. Feil hånd koster 1.',
-'Ingen får peke på noen. Pek, og du drikker 1.',
-'Den som ler høyest neste runde, tar 1. Elgen hører alt.',
+'Ingen får peke på noen før neste slurkerunde. Den som peker, tar 1.',
+'Den som ler høyest før neste slurkerunde, tar 1. Elgen hører alt.',
 'Alle må si «skål, elg» før de drikker. Glemmer du det, tar du 1 til.',
-'Ingen får si navn. Bruk kallenavn. Den som sier et navn, tar 1.',
+'Ingen får si navn før neste slurkerunde. Bruk kallenavn. Den som sier et navn, tar 1.',
 'Ingen får si «ja» eller «nei» før neste slurkerunde. Feil koster 1.',
-'Alle må holde glasset med to hender. Én hånd koster 1.',
-'Den som sjekker mobilen, tar 1. Elgen ser deg.',
-'Ingen får banne. Hvert bannord koster 1.',
+'Alle må holde glasset med to hender til neste slurkerunde. Én hånd koster 1.',
+'Den som sjekker mobilen før neste slurkerunde, tar 1. Elgen ser deg.',
+'Ingen får banne før neste slurkerunde. Hvert bannord koster 1.',
 'Alle må snakke med dialekt til neste slurkerunde. Glemmer du det, tar du 1.',
-'Den som sier «jeg», tar 1. Si «elgen» i stedet.',
+'Ingen får si «jeg» før neste slurkerunde. Si «elgen» i stedet. Feil koster 1.',
 /* SPM3 */ 'Alle må skåle med den til høyre før de drikker. Glemmer du det, tar du 1.',
-'Ingen får si «drikke». Si «elgvann» i stedet. Feil ord koster 1.',
+'Ingen får si «drikke» før neste slurkerunde. Si «elgvann» i stedet. Feil ord koster 1.',
 'Alle må si «takk, elg» etter hver slurk. Glemmer du det, tar du 1 til.',
-'Ingen får si «hva». Den som sier det, tar 1.',
+'Ingen får si «hva» før neste slurkerunde. Den som sier det, tar 1.',
 'Alle må holde lillefingeren ut når de drikker. Feil grep koster 1.',
-'Den som sier et tall høyt, tar 1. Elgen teller selv.',
+'Ingen får si et tall høyt før neste slurkerunde. Den som gjør det, tar 1.',
 'Alle må lage gevir med hendene før de drikker. Glemmer du det, tar du 1.',
-'Ingen får le av sin egen vits. Ler du, tar du 1.',
-'Ingen får stille spørsmål. Den som spør, tar 1.',
+'Ingen får le av sin egen vits før neste slurkerunde. Ler du, tar du 1.',
+'Ingen får stille spørsmål før neste slurkerunde. Den som spør, tar 1.',
 'Alle må hviske til neste slurkerunde. Den som snakker høyt, tar 1.'
 ];
 function fmMax() { return FM.on ? FM_MAX[FM.mi] : 0; }
@@ -12384,13 +12384,13 @@ scores: ['{n} leder. Ikke bli for jolly.', '{n} er på topp. Foreløpig. Jula er
 var JUL_FM_RULES = [
 'Ingen får si «jobb» før neste slurkerunde. Den som sier det, tar 1.',
 'Alle må si «God jul!» før de drikker. Glemmer du det, tar du 1 til.',
-'Ingen får si «sjefen». Kall sjefen «Store nisse». Feil koster 1.',
-'Den som nynner på en julesang, tar 1. Elgen hører alt.',
+'Ingen får si «sjefen» før neste slurkerunde. Kall sjefen «Store nisse». Feil koster 1.',
+'Den som nynner på en julesang før neste slurkerunde, tar 1. Elgen hører alt.',
 'Alle skåler med venstre hånd til neste slurkerunde. Som en ekte nisse. Feil hånd koster 1.',
-'Ingen får snakke om ribbe eller pinnekjøtt. Ja, det er vanskelig. Det koster 1.',
-'Ingen får si «nissen». Den som sier det, tar 1.',
-'Alle må ha et juletema i alt de sier. Glemmer du det, tar du 1.',
-'Den som nevner gaver, tar 1. Ja, også gaven fra sjefen.',
+'Ingen får snakke om ribbe eller pinnekjøtt før neste slurkerunde. Ja, det er vanskelig. Det koster 1.',
+'Ingen får si «nissen» før neste slurkerunde. Den som sier det, tar 1.',
+'Alle må ha et juletema i alt de sier til neste slurkerunde. Glemmer du det, tar du 1.',
+'Den som nevner gaver før neste slurkerunde, tar 1. Ja, også gaven fra sjefen.',
 'Alle må holde lillefingeren ute når de drikker, som på et fint julebord. Glemmer du det, tar du 1.'
 ];
 var JUL_FM_LINES = {
@@ -12545,6 +12545,57 @@ function julArr(a, b) { a.length = 0; Array.prototype.push.apply(a, b); }
     }
   } catch (e) {}
 })(JUL_DATA, JUL_SPY);
+/* SPM5b-kilde (28.12) */
+/* SPM5 (28.12) jul: «500 løft» – doble spørsmål i julebord-pakken ryddet bort, flere nye. */
+(function (D) {
+  function k(x, i) { return String(i == null ? x : x[i]).toLowerCase().trim(); }
+  function drop(a, i, ks) { if (!Array.isArray(a)) { return; } ks = ks.map(function (s) { return s.toLowerCase(); }); for (var j = a.length - 1; j >= 0; j--) { if (ks.indexOf(k(a[j], i)) >= 0) { a.splice(j, 1); } } }
+  function add(a, i, xs) { if (!Array.isArray(a)) { return; } var seen = {}; a.forEach(function (x) { seen[k(x, i)] = 1; }); xs.forEach(function (x) { if (!seen[k(x, i)]) { seen[k(x, i)] = 1; a.push(x); } }); }
+  try {
+    drop(D.WHO_Q, null, ['Hvem sovner først på julaften?', 'Hvem sovner først etter julemiddagen?', 'Hvem åpner gavene før julaften?', 'Hvem spiser marsipangrisen før jul?',
+      'Hvem ville blitt den beste nissen?', 'Hvem pakker inn gaver med teip og håp?', 'Hvem kjøper alle gavene 23. desember?', 'Hvem tar flest bilder som aldri burde vært tatt?']);
+    add(D.WHO_Q, null, ['Hvem sniker seg til en ekstra porsjon riskrem?', 'Hvem har allerede kjøpt julegaver til neste år?', 'Hvem ville glemt hvem de var hemmelig nisse for?',
+      'Hvem synger med på «Last Christmas» før den har begynt?', 'Hvem pynter til jul allerede i oktober?', 'Hvem ville stått i kø i fire timer på Black Friday?']);
+    drop(D.DILEM, 0, ['Vaske opp etter julemiddagen alene', 'Holde tale på julebordet uten å ha forberedt deg']);
+    add(D.DILEM, 0, [['Bare få myke pakker', 'Bare få harde pakker'], ['Feire jul på hytta uten strøm', 'Feire jul i Syden uten familien'],
+      ['Høre «Last Christmas» hver time', 'Aldri høre julemusikk igjen'], ['Være nisse i barnehagen', 'Gå julebukk som voksen']]);
+    drop(D.EST_Q, 1, ['Hvor mange slag julekaker skal du ha, ifølge tradisjonen?', 'Hvor mange gaver får du bare på den tolvte dagen i «The Twelve Days of Christmas»?',
+      'Hvilken dato i januar kommer heksa La Befana med gaver i Italia?']);
+    (D.QUIZ || []).forEach(function (x) { if (x[0] === 'Hvilket år kom filmen «Hjem alene»?') { x[0] = 'Hvilket år kom filmen «Alene hjemme»?'; } });
+    drop(D.SKREV_Q, 0, ['Hva gjør du egentlig når du jobber hjemmefra?']);
+    add(D.PROMPTS, 0, [
+      ['Det verste å finne i en myk pakke', ['Brukte sokker.', 'En lapp: «Jeg har flyttet.»', 'Samme genser som i fjor.']],
+      ['Det nissen sier når han sitter fast i pipa', ['«Ikke tenn peisen!»', '«Det er ribba sin skyld.»', '«Noen som har smør?»']],
+      ['Navnet på en skikkelig dårlig ny julesang', ['«Sokker igjen»', '«Hjelp meg med oppvasken»', '«Svigermor kommer kl. 14»']],
+      ['Det reinsdyrene klager over på pauserommet', ['Rudolf får all oppmerksomheten.', 'Nissen har lagt på seg.', 'Ingen betaling for overtid.']]
+    ]);
+    // del 3
+    add(D.QUIZ, 0, [
+      ['Hva heter julenissens kone i amerikansk tradisjon?', 'Mrs. Claus', ['Lucia', 'Holly', 'Mary Christmas']],
+      ['Hvem skrev fortellingen om Snekker Andersen og julenissen?', 'Alf Prøysen', ['Thorbjørn Egner', 'Astrid Lindgren', 'Anne-Cath. Vestly']],
+      ['Hvilket land kommer «Glade jul» (Stille natt) fra?', 'Østerrike', ['Tyskland', 'Sveits', 'Norge']],
+      ['Hvilken julefilm har replikken «Keep the change, ya filthy animal»?', 'Alene hjemme', ['Elf', 'Die Hard', 'Grinchen']]
+    ]);
+    add(D.BINGO, 0, [
+      ['Joulupukki, det finske ordet for julenissen, betyr ___.', 'Julebukk', ['Julemann', 'Snømann', 'Pepperkake']],
+      ['Den første trykte julekalenderen med luker kom fra ___.', 'Tyskland', ['USA', 'Norge', 'Danmark']],
+      ['Rudolf med rød nese holdt på å hete ___.', 'Reginald', ['Ronny', 'Rambo', 'Ragnar']]
+    ]);
+    drop(D.SKREV_Q, 0, ['Hva er din hemmelige juletradisjon?']);
+    add(D.SKREV_Q, 0, [
+      ['Hva er det verste du har gitt videre som gave?', ['Et duftlys fra mormor. Til mormor.', 'Et gavekort som hadde gått ut.', 'En vin jeg fikk på jobb.', 'Sokker. Brukt én gang.']],
+      ['Hva gjorde du klokka tolv på natta sist julaften?', ['Spiste ribbe stående foran kjøleskapet.', 'Prøvde en gave som ikke passet.', 'Sov på sofaen med nisselua på.', 'Satt på do og så på TikTok.']],
+      ['Hvilken juletradisjon ville du helst avskaffet?', ['Lutefisk.', 'Å gå rundt juletreet med fremmede.', 'Familiebilde i like gensere.', 'Å late som man liker alle gavene.']],
+      ['Hva er det verste nissen kunne funnet ut om deg i år?', ['At jeg brukte opp julebudsjettet i oktober.', 'At jeg spiste adventsgodteriet til ungene.', 'At jeg har vært «syk» tre ganger.', 'Hele nettleserhistorikken min.']]
+    ]);
+    drop(D.DRAW_PROMPTS, null, ['Kopimaskinen på julebordet', 'En pepperkake som rømmer', 'Marsipangris på flukt', 'Julenissen på Tinder', 'Allsang som går galt',
+      'Snømann med bakrus', 'Nissen i badstua', 'Snømann på solarium']);
+    add(D.DRAW_PROMPTS, null, ['Rudolf som har mistet nesa', 'Nissen på hjemmekontor', 'En julekule som sprekker av latter', 'Pepperkakehus i storm',
+      'Elgen som pakker inn seg selv', 'Sjefen som pakker inn kopimaskinen']);
+    drop(D.AUK_DRAW, null, ['Nissens reservelue', 'Elgens julekort fra 1999']);
+    add(D.AUK_DRAW, null, ['Nissens GPS', 'Den aller første pepperkaken', 'Grinchens hjerte, nå tre størrelser større']);
+  } catch (e) {}
+})(JUL_DATA);
 function julSwap(on) {
 if (!JUL.save) {
 var sv = JUL.save = { L: {}, F: {}, S: {} };
@@ -12843,13 +12894,13 @@ scores: ['{n} leder. Ikke bli solbrent.', '{n} er på topp. Foreløpig. Påsken 
 var PASK_FM_RULES = [
 'Ingen får si «påske» før neste slurkerunde. Den som sier det, tar 1.',
 'Alle må si «God påske!» før de drikker. Glemmer du det, tar du 1 til.',
-'Ingen får peke. Det er påskekrim, og pekefingre er bevis. Feil koster 1.',
+'Ingen får peke før neste slurkerunde. Det er påskekrim, og pekefingre er bevis. Feil koster 1.',
 'Den som sier «Kvikk Lunsj», må knekke en usynlig sjokolade og ta 1.',
-'Alle skåler med hånda over øynene, som mot sola. Feil koster 1.',
-'Ingen får si «ski» eller «hytte». Ja, det er vanskelig. Det koster 1.',
-'Ingen får si «egg». Den som sier det, tar 1.',
+'Alle skåler med hånda over øynene, som mot sola, til neste slurkerunde. Feil koster 1.',
+'Ingen får si «ski» eller «hytte» før neste slurkerunde. Ja, det er vanskelig. Det koster 1.',
+'Ingen får si «egg» før neste slurkerunde. Den som sier det, tar 1.',
 'Alle må snakke som en påskekylling før de drikker. Glemmer du det, tar du 1.',
-'Den som nevner været, tar 1. Det er påske, alle snakker om været.',
+'Den som nevner været før neste slurkerunde, tar 1. Det er påske, alle snakker om været.',
 'Den som sier «appelsin», må skrelle en usynlig en og ta 1.'
 ];
 var PASK_FM_LINES = {
@@ -12990,6 +13041,71 @@ return sv;
     }
   } catch (e) {}
 })(PASK_DATA, PASK_SPY);
+/* SPM5b-kilde (28.12) */
+/* SPM5 (28.12) påske: «500 løft» – samme fakta som gikk igjen i tre spill ryddet bort, flere nye. */
+(function (D) {
+  function k(x, i) { return String(i == null ? x : x[i]).toLowerCase().trim(); }
+  function drop(a, i, ks) { if (!Array.isArray(a)) { return; } ks = ks.map(function (s) { return s.toLowerCase(); }); for (var j = a.length - 1; j >= 0; j--) { if (ks.indexOf(k(a[j], i)) >= 0) { a.splice(j, 1); } } }
+  function add(a, i, xs) { if (!Array.isArray(a)) { return; } var seen = {}; a.forEach(function (x) { seen[k(x, i)] = 1; }); xs.forEach(function (x) { if (!seen[k(x, i)]) { seen[k(x, i)] = 1; a.push(x); } }); }
+  try {
+    drop(D.QUIZ, 0, ['Hva heter Norges høyeste fjell?', 'Hvilket år var OL på Lillehammer?', 'Hvilket år kom Kvikk Lunsj på markedet?']);
+    drop(D.EST_Q, 1, ['Hvilket år kom Kvikk Lunsj for første gang?', 'Hvilket år kom den første påskekrimmen, «Bergenstoget plyndret i natt»?',
+      'Hvilket år kom europeerne til Påskeøya, på første påskedag?', 'Hvilket år ble Den Norske Turistforening stiftet?', 'Hvilket år kom Kinderegget?',
+      'Hvilket år ble det første Holmenkollrennet arrangert?', 'Hvilket år kom fjellvettreglene?', 'Hvilket år ble Birkebeinerrennet gått for første gang?',
+      'Hvilket år ble Vasaloppet gått for første gang?', 'Hvor mange dager er det fra skjærtorsdag til andre påskedag?']);
+    add(D.EST_Q, 1, [
+      [5, 'Hvor mange fridager er det fra og med skjærtorsdag til og med andre påskedag?', 1, 14, 'dager'],
+      [90, 'Hvor langt er Vasaloppet?', 10, 300, 'km'],
+      [2, 'Hvor mange ganger har Norge arrangert vinter-OL?', 0, 10, 'ganger'],
+      [16, 'Hvor mange gull tok Norge i vinter-OL i Beijing i 2022?', 1, 40, 'gull'],
+      [25, 'Hvilken dato i april er det seneste første påskedag kan falle på?', 1, 30, 'april']
+    ]);
+    drop(D.BINGO, 0, ['På Påskeøya står det nesten ___ store steinhoder.']);
+    drop(D.TID_EV, 1, ['Agatha Christie dør', 'Ny verdensrekord i fart på ski: nesten 255 km/t']);
+    drop(D.WHO_Q, null, ['Hvem spiser mest Kvikk Lunsj?', 'Hvem går seg vill på en merket sti?', 'Hvem løser påskekrimmen først?', 'Hvem ligger mest i solveggen?',
+      'Hvem bruker lengst tid på å smøre skiene?']);
+    add(D.WHO_Q, null, ['Hvem går tom for batteri først på fjellet?', 'Hvem tar heisen opp og går ned igjen?', 'Hvem melder seg på Birkebeinerrennet og angrer?',
+      'Hvem bærer mest i sekken, men klager minst?', 'Hvem ville rømt fra hytta etter én dag uten wifi?', 'Hvem har appelsinskall i lomma fra i fjor?']);
+    drop(D.PROMPTS, 0, ['Den dummeste grunnen til å bli hentet av Røde Kors']);
+    add(D.PROMPTS, 0, [
+      ['Det påskeharen gjør resten av året', ['Selger brukte egg på Finn.', 'Jobber som dørvakt.', 'Teller ned til påske.']],
+      ['Det verste å finne i påskeegget', ['En regning.', 'Et kokt egg.', 'En lapp: «Beklager. Hilsen haren.»']],
+      ['Grunnen til at du kom sist ned bakken', ['Stoppet for å ta selfie.', 'Sovnet i heisen.', 'Skiene sto feil vei.']],
+      ['Det du sier når det regner hele påsken', ['«Perfekt Yatzy-vær.»', '«Det er bra for føret.»', '«Hvem var det som ikke booket Syden?»']]
+    ]);
+    drop(D.DRAW_PROMPTS, null, ['Svigerfar i boblebadet', 'Kvikk Lunsj i retten']);
+    drop(D.SHIRT_SLOG, null, ['Noe du skriver i hytteboka']);
+    drop(D.SHIRT_DRAW, null, ['Tegn elgen på ski']);
+    drop(D.BOT_SLOGANS, null, ['Kvikk Lunsj i blodet']);
+    drop(D.DILEM, 0, ['Aldri få Kvikk Lunsj igjen']);
+    add(D.DILEM, 0, [['Regn hele påsken', 'Sol, men ingen snø'], ['Påskekrim uten slutt', 'Påskeegg uten godteri'],
+      ['Hytte uten innlagt vann', 'Hytte uten wifi'], ['Gå Birkebeinerrennet', 'Smøre skiene til hele familien']]);
+    // del 3
+    add(D.QUIZ, 0, [
+      ['Hva kalles det når du går på ski og bare skyver med stavene?', 'Staking', ['Diagonalgang', 'Skøyting', 'Telemark']],
+      ['Hvilken farge har de vanskeligste løypene i norske alpinbakker?', 'Svart', ['Rød', 'Blå', 'Grønn']],
+      ['Hvem skrev «Bergenstoget plyndret i natt»?', 'Nordahl Grieg og Nils Lie', ['Henrik Ibsen', 'Jo Nesbø', 'Sigrid Undset']],
+      ['Hvilket land hører Påskeøya til?', 'Chile', ['Peru', 'Australia', 'New Zealand']]
+    ]);
+    add(D.BINGO, 0, [
+      ['Det tar en høne rundt ___ å lage ett egg.', 'Ett døgn', ['Én time', 'En uke', 'Ti minutter']],
+      ['Påskeliljen er giftig for ___.', 'Katter', ['Bier', 'Fisk', 'Snegler']]
+    ]);
+    drop(D.SKREV_Q, 0, ['Hva er det verste som har skjedd deg på påskefjellet?', 'Hva sier du for å slippe å gå på skitur?']);
+    add(D.SKREV_Q, 0, [
+      ['Hvem i familien ville vært morderen i en påskekrim, og hvorfor?', ['Bestemor. Hun er for snill.', 'Onkel. Han har alibi for alt.', 'Lillebror. Han har lest alle bøkene.', 'Meg. Ingen mistenker meg.']],
+      ['Hva er det dummeste du har hatt med i sekken på tur?', ['Seks Kvikk Lunsj og ingen vann.', 'Feil sko.', 'Bare appelsinskall.', 'En laptop, i tilfelle.']],
+      ['Hva gjør du når det er dårlig vær på hytta?', ['Spiller Yatzy til noen gråter.', 'Sover. Hele dagen.', 'Leser hytteboka fra 1987.', 'Later som jeg går tur, men sitter i bilen.']],
+      ['Hva er ditt dårligste påskeminne?', ['Solbrent på bare den ene siden.', 'Mistet skien i heisen.', 'Hele familien fikk omgangssyke.', 'Påskeegget var tomt.']]
+    ]);
+    drop(D.DRAW_PROMPTS, null, ['Et egg på flukt', 'Skiløper som har mistet skiene', 'Svigerfar i solveggen', 'Påskekylling i stolheisen',
+      'Morderen i påskekrimmen', 'Påskeharen på ski']);
+    add(D.DRAW_PROMPTS, null, ['Påskeharen i heiskøen', 'En appelsin på rulleskøyter', 'Hytta som har gått tom for ved', 'Elgen som bygger snøhule',
+      'Kyllingen som vant Birken']);
+    drop(D.AUK_DRAW, null, ['En appelsin fra 1952', 'Den gyldne smørekofferten', 'Påskeharens solbriller']);
+    add(D.AUK_DRAW, null, ['Påskeharens første egg', 'Fjellvettregel nummer ti', 'Et kart over den hemmelige hyttestien']);
+  } catch (e) {}
+})(PASK_DATA);
 function paskSwap(on) {
 var S0 = paskSave(); if (!S0) { return; }
 Object.keys(JUL_ARR).forEach(function (k) {
@@ -14149,7 +14265,7 @@ var CH_CAT = [
 ['Eldstemann chugger!', 'Hvem er eldst her?'],
 ['Den laveste chugger!', 'Hvem er lavest?'],
 ['Den høyeste chugger!', 'Hvem er høyest?'],
-['Fullest glass chugger!', 'Hvem har mest igjen i glasset?'],
+['Den med fullest glass chugger!', 'Hvem har mest igjen i glasset?'],
 ['Den mest edru chugger!', 'Hvem er mest edru akkurat nå?'],
 ['Den som kom sist i kveld, chugger!', 'Hvem kom sist i kveld?'],
 ['Den med finest antrekk chugger!', 'Hvem har finest antrekk i kveld?'],
@@ -14158,8 +14274,8 @@ var CH_CAT = [
 ['Den med lengst skjegg chugger!', 'Hvem har lengst skjegg? Stubber teller.'],
 ['Den som sist sendte melding til eksen, chugger!', 'Hvem sendte sist melding til eksen?'],
 ['Den som drar først hjem i kveld, chugger!', 'Hvem drar garantert først hjem?'],
-['Den som tok minst slurk sist, chugger!', 'Hvem har vært mest forsiktig med glasset?'],
-['Mest batteri igjen chugger!', 'Hvem har mest batteri på mobilen? Sjekk!'],
+['Den som har drukket minst i kveld, chugger!', 'Hvem har drukket minst så langt i kveld?'],
+['Den med mest batteri chugger!', 'Hvem har mest batteri igjen på mobilen? Sjekk!'],
 ['Den dårligste danseren chugger!', 'Hvem danser dårligst?'],
 ['Den som sier «én til» oftest, chugger!', 'Hvem sier alltid «én til»?'],
 ['Den som sist var på Tinder, chugger!', 'Hvem var sist inne på Tinder?'],
@@ -14185,13 +14301,17 @@ var CH_CAT = [
 ['Den som sist var på date, chugger!', 'Hvem var sist på date?'],
 ['Den med lengst hår chugger!', 'Hvem har lengst hår?'],
 ['Den som kom først i kveld, chugger!', 'Hvem kom først i kveld?'],
-['Den som sist var på Syden, chugger!', 'Hvem var sist på Syden?'],
+['Den som sist var på konsert, chugger!', 'Hvem var sist på konsert?'],
 ['Den med flest tatoveringer chugger!', 'Hvem har flest tatoveringer?'],
 ['Den som sover lengst i helgene, chugger!', 'Hvem sover lengst i helgene?'],
 ['Karaokestjerna chugger!', 'Hvem synger best karaoke?'],
 ['Den med mest rot hjemme chugger!', 'Hvem har mest rot hjemme?'],
 ['Den som sist kjøpte noe dumt på nett, chugger!', 'Hvem kjøpte sist noe helt unødvendig på nett?'],
-['Den med lengst forhold chugger!', 'Hvem har vært lengst sammen med noen?']
+['Den med lengst forhold chugger!', 'Hvem har vært lengst sammen med noen?'],
+['Den som har sovet minst i natt, chugger!', 'Hvem har sovet minst i natt?'],
+['Den med eldst mobil chugger!', 'Hvem har den eldste mobilen? Vis fram!'],
+['Den med flest tapte anrop chugger!', 'Hvem har flest tapte anrop? Sjekk!'],
+['Den som kan flest språk, chugger!', 'Hvem kan flest språk?']
 ];
 var CH_LINES = {
 lady: ['Damer, se på glassene deres. Nesten ikke rørt. Det fikser vi nå.', 'Damer, det har vært litt stille her. Nå skal gutta i gang.'],
@@ -33705,4 +33825,443 @@ window.miksPhone = function (ph, ps, m, X) {
   } catch (e) { R.add.SPY_CATS = 'feil'; }
 })();
 </script>
+<script id="spm5Js">
+/* SPM5 (28.12): «500 løft», innhold del 1 (løft 1–25). Rydder bort nesten like spørsmål, retter feil fakta og legger inn skarpere spørsmål. Ta ut: slett denne blokken */
+(function () {
+  function key(x, i) { return String(i == null ? x : x[i]).toLowerCase().trim(); }
+  function add(arr, i, items) {
+    if (!Array.isArray(arr)) { return 0; }
+    var seen = {}; arr.forEach(function (x) { seen[key(x, i)] = 1; });
+    var n = 0; items.forEach(function (x) { var k = key(x, i); if (!seen[k]) { seen[k] = 1; arr.push(x); n++; } });
+    return n;
+  }
+  function drop(arr, i, keys) {
+    if (!Array.isArray(arr)) { return 0; }
+    var ks = keys.map(function (k) { return k.toLowerCase().trim(); }), n = 0;
+    for (var j = arr.length - 1; j >= 0; j--) { if (ks.indexOf(key(arr[j], i)) >= 0) { arr.splice(j, 1); n++; } }
+    return n;
+  }
+  var R = window.__spm5 = { add: {}, drop: {} };
+  function A(name, arr, i, items) { try { R.add[name] = (R.add[name] || 0) + add(arr, i, items); } catch (e) { R.add[name] = 'feil'; } }
+  function D(name, arr, i, keys) { try { R.drop[name] = (R.drop[name] || 0) + drop(arr, i, keys); } catch (e) { R.drop[name] = 'feil'; } }
 
+  // ===== Svarduell (PROMPTS / FINALS) =====
+  D('PROMPTS', PROMPTS, 0, [
+    'En ting du ikke skal si i et bryllup', 'Det verste å skrive i et bryllupskort', 'Det du ikke vil høre fra piloten',
+    'Det verste en pilot kan si i høyttaleren', 'Hva katten din egentlig gjør når du er på jobb', 'Det GPS-en sier etter fem feil svinger',
+    'Den verste ideen til en ny iskremsmak', 'En dårlig idé til en ny OL-gren', 'Det verste du kan si når noen viser deg babybildene sine',
+    'En dårlig ting å si på en begravelse', 'Det verste å si i en begravelse', 'Det verste som kan stå på en lapp i postkassa',
+    'Det dummeste du kan rope i et stille bibliotek', 'Den verste tingen å si til en politimann som stopper deg', 'Det verste du kan høre fra frisøren',
+    'Det verste du kan si på et jobbintervju', 'Det GPS-stemmen sier når den har fått nok', 'Det verste å si når noen viser deg babyen sin',
+    'Det julenissen gjør resten av året', 'Det verste du kan si på et første date'
+  ]);
+  A('PROMPTS', PROMPTS, 0, [
+    ['Navnet på et skikkelig dårlig band', ['Lunken Pils', 'De Fire Nabokjerringene', 'Elgen og Bakrusen']],
+    ['En ny regel som burde gjelde på alle vors', ['Den som tar AUX, må synge med.', 'Ingen får nevne jobb.', 'Den siste som kommer, rydder.']],
+    ['Det du egentlig googler klokka tre om natta', ['«Kan elger svømme?»', '«Er det lov å spise pizza fra i går?»', '«Hvordan slette en melding»']],
+    ['Den verste tingen å finne i matboksen din', ['En lapp: «Vi må snakke.»', 'Gårsdagens fiskeboller.', 'En levende hamster.']],
+    ['En app ingen har bruk for', ['Tinder for kongler', 'Appen som minner deg på at du er sliten', 'Google Maps for sofaen']],
+    ['Det verste å svare når taxisjåføren spør hvordan kvelden var', ['«Hvem er du?»', '«Den er ikke over.»', '«Kjør, før de ser oss.»']],
+    ['Grunnen til at elgen ble kastet ut av IKEA', ['Han sov i utstillingssenga i tre dager.', 'Spiste alle kjøttbollene.', 'Prøvde å montere seg selv.']],
+    ['Det verste du kan skrive i familiens gruppechat', ['«Feil chat, glem det.»', '«Hvem av dere tok kebaben min?»', '«Kjenner noen en god advokat?»']],
+    ['Tittelen på en film ingen vil se', ['Køen på NAV 2', 'Elgen ser på maling', 'Fire timer i heisen']],
+    ['Det naboen tror du driver med', ['Hemmelig elgfarm.', 'Ulovlig karaokeklubb.', 'Spion for Sverige.']],
+    ['Det verste stedet å få nysetokt', ['I et stille bryllup.', 'Midt i et frieri.', 'Med munnen full av lompe.']],
+    ['En ny norsk tradisjon', ['Nasjonal lurdag hver onsdag.', 'Alle må klemme en elg i mai.', 'Brunost-kasting på julaften.']],
+    ['Det dummeste å ha i hånda når du møter kongen', ['En halv kebab.', 'En selfie-stang.', 'En levende hummer.']],
+    ['Et dårlig navn på en hytte', ['Lekkasjen', 'Det Gamle Muggstedet', 'Snart Solgt']],
+    ['Det du sier når du ringer feil nummer og prøver å redde det', ['«Gratulerer, du har vunnet en elg!»', '«Bare sjekker at du lever.»', '«Hei mamma?»']]
+  ]);
+  D('FINALS', FINALS, 0, [
+    'Hva heter elgens nye bok?', 'Overskriften i lokalavisa i morgen', 'Det du aldri skal si til elgen',
+    'Det naboen sier til politiet om denne festen', 'Hva står det i elgens dagbok i kveld?', 'Lag en ny norsk høytid',
+    'Hva er elgens hemmelige talent?', 'Hva er det første elgen kjøper hvis han vinner i Lotto?', 'Hvorfor bruker elgen alltid solbriller?'
+  ]);
+  A('FINALS', FINALS, 0, [
+    ['Hva burde denne festen hete?', ['Elgfest: Ingen ble hjemme', 'Gevir og Gnål', 'Kvelden vi ikke snakker om', 'Den store bråkenatta', 'Mandagen kommer aldri']],
+    ['Hva sier den som taper, i takketalen sin?', ['«Jeg vil takke ingen.»', '«Jeg lot dere vinne.»', '«Elgen jukset.»', '«Neste år, folkens. Neste år.»', '«Kan vi spille på nytt?»']],
+    ['Hvilken låt beskriver denne gjengen best?', ['«Vi skal ikke sove»', '«Hjem til meg» (men ingen vil gå hjem)', '«Elg i natt»', '«Bare bli»', '«Nå har vi det kjekt» (på feil måte)']],
+    ['Hva er gjengens hemmelige kodeord?', ['«Brunost.»', '«Gevir opp.»', '«Kebab er livet.»', '«Ingen sier noe.»', '«Elgen vet.»']],
+    ['Hva heter filmen om denne kvelden?', ['Elgen og de tapte mobilene', 'Ringenes herre: Taxikøen', 'Fem minutter til (to timer)', 'Gevir i natt', 'Den som ler sist']],
+    ['Hva burde elgen finne opp nå?', ['En sofa med innebygd pizza.', 'Gevir med wifi.', 'En knapp som spoler forbi mandagen.', 'Brus som ikke blir flat.', 'Solbriller for natta.']],
+    ['Hva klager naboen på i morgen?', ['Allsangen. Igjen.', 'Elgen som ringte på kl. fire.', 'At de ikke ble invitert.', 'Lukten av taco i oppgangen.', 'At vi vant for mye.']],
+    ['Hva står det på gullplaketten til kveldens vinner?', ['Best i rommet. Akkurat nå.', 'Elgen er stolt (litt).', 'Vant. Sier ikke mer.', 'Neste år blir tøffere.', 'Konge av sofaen.']]
+  ]);
+
+  // ===== Hvem skrev? (SKREV_Q) =====
+  D('SKREV_Q', SKREV_Q, 0, [
+    'Hva ville du gjort hvis du var usynlig i en dag?', 'Hva er det dummeste du har kjøpt på nett?', 'Hva er det verste rådet du har fått?',
+    'Hva var drømmeyrket ditt da du var sju?', 'Hva ville du gjort med en million kroner i morgen?', 'Hva er din hemmelige guilty pleasure?',
+    'Hva var det første du ville gjort som statsminister?', 'Hva ville du døpt en båt til?', 'Hva er det verste du har sagt på et første date?',
+    'Hva har du løyet om på CV-en?', 'Hva gjorde du som tenåring som foreldrene dine aldri fant ut?', 'Hva var kallenavnet ditt da du var liten?',
+    'Hva gjør du når ingen ser deg?', 'Hva er den latterligste grunnen til at du har grått?', 'Hva er den kleineste sangen du kan utenat?',
+    'Hva er den rareste maten du har likt?', 'Hva er din mest unyttige ferdighet?', 'Hva er det merkeligste du har funnet i lomma di dagen etter fest?',
+    'Hva er det merkeligste stedet du har sovnet?'
+  ]);
+  A('SKREV_Q', SKREV_Q, 0, [
+    ['Hva er den rareste meldingen du har fått?', ['«Er du våken? Det er elgen.»', 'Et bilde av en potet. Uten tekst.', '«Vi må snakke om kongla.»', '«Hvem er dette? Du står i telefonen min som Pizza.»']],
+    ['Hva er det dummeste du har gjort for å imponere noen?', ['Lot som jeg kunne fransk i en hel kveld.', 'Bar fire bæreposer i hver hånd. Én revnet.', 'Spiste chili uten å blunke. Gråt i taxien.', 'Hoppet i et vann i april.']],
+    ['Hvilken kjendis ville du helst vært bestevenn med?', ['Elgen. Han er jo kjendis.', 'Kongen. Tenk på julebordet.', 'Han som leser værmeldinga.', 'Noen med båt.']],
+    ['Hva er den verste gaven du har fått?', ['En kalender fra året før.', 'Et bilde av giveren. Innrammet.', 'Sokker med ansiktet til onkel.', 'En bok om å rydde. Fra mamma.']],
+    ['Hva irriterer deg mest hos andre folk?', ['Folk som går sakte foran meg.', 'De som spiser chips på tog.', 'Talemeldinger på fire minutter.', 'Folk som sier «gøy da» uten å mene det.']],
+    ['Hva er det mest barnslige du fortsatt gjør?', ['Hopper over sprekkene i fortauet.', 'Spiser Smash rett fra posen før middag.', 'Lager huler av dyna.', 'Ler av ordet «promp».']],
+    ['Hva er det pinligste som har skjedd deg på jobb eller skole?', ['Kalte læreren «mamma».', 'Sendte en meme til sjefen ved en feil.', 'Sovnet i et møte og snorket.', 'Gikk rundt med prislappen på genseren hele dagen.']],
+    ['Hva er din skjulte superkraft?', ['Jeg finner alltid ledig parkering.', 'Jeg kan sove hvor som helst.', 'Jeg vet når pizzaen kommer.', 'Jeg husker alle bursdager. Unntatt min egen.']],
+    ['Hvem i rommet ville du tatt med på en øde øy, og hvorfor?', ['Den som kan lage mat.', 'Den med båtlappen.', 'Den som snakker minst.', 'Den som har lader.']],
+    ['Hva er din dårligste vane?', ['Lar oppvasken «bløtlegge seg» i tre dager.', 'Sier «fem minutter til» om morgenen. Fire ganger.', 'Åpner kjøleskapet uten å være sulten.', 'Svarer på meldinger i hodet, men ikke på mobilen.']],
+    ['Hvilken app bruker du altfor mye?', ['TikTok. Jeg mister timer.', 'Værappen. Jeg sjekker regn hvert kvarter.', 'Finn.no. Jeg kjøper ingenting.', 'Kalkulatoren. Hver gang jeg skal dele regningen.']],
+    ['Hva er det dyreste du har knust eller ødelagt?', ['Mobilen. Tre ganger.', 'Bestemors vase. Hun vet det ikke.', 'Pappas bil. Bare litt.', 'En TV under et Wii-spill.']],
+    ['Hva er du merkelig redd for?', ['Gjess.', 'Å nyse med munnen full.', 'Sånne dukker med øyne som følger deg.', 'At noen ringer uten å sende melding først.']],
+    ['Hva er det kleineste du har sagt til en du likte?', ['«Du også!» da de sa «god tur».', '«Liker du … luft?»', 'Jeg vinket tilbake til en som vinket til noen andre.', '«Ses i morgen!» Vi skulle ikke ses.']],
+    ['Hva ville du gjort hvis du var konge i en dag?', ['Gjort fredag til en ekstra lørdag.', 'Gitt alle en elg.', 'Forbudt mandager.', 'Spist middag på slottet med alle vennene mine.']]
+  ]);
+
+  // ===== Hvem i rommet? (WHO_Q) =====
+  D('WHO_Q', WHO_Q, null, [
+    'Hvem ville blitt kjent på TikTok for helt feil ting?', 'Hvem ringer mamma oftest?', 'Hvem gråter mest sannsynlig av en reklame?',
+    'Hvem har flest skjermbilder av gruppechatten?', 'Hvem ville startet en sekt for kanelboller?', 'Hvem har mest sannsynlig gått seg vill på et kjøpesenter?'
+  ]);
+  A('WHO_Q', WHO_Q, null, [
+    'Hvem sender talemeldinger som varer over fem minutter?', 'Hvem ler høyest av sine egne vitser?', 'Hvem bestiller alltid det samme på restaurant?', 'Hvem ville kranglet med dommeren i en barnekamp?', 'Hvem klarer ikke å holde på en hemmelighet i en uke?', 'Hvem redder stemningen når festen er i ferd med å dø?', 'Hvem bruker lengst tid på å gjøre seg klar?', 'Hvem ville blitt beste venn med elgen?',
+    'Hvem har en spilleliste med et skikkelig pinlig navn?', 'Hvem svarer «haha» uten å le?',
+    'Hvem ville glemt sin egen bursdag?', 'Hvem ville blitt stoppet i tollen på vei hjem fra Syden?'
+  ]);
+
+  // ===== Elgdilemma (DILEM) =====
+  D('DILEM', DILEM, 0, ['Kunne spole tilbake 10 sekunder']);
+  A('DILEM', DILEM, 0, [
+    ['Bare kunne hviske', 'Bare kunne rope'], ['Ha hikke resten av livet', 'Alltid være litt på nippet til å nyse'],
+    ['Leve uten musikk', 'Leve uten film og serier'], ['Svette brunost', 'Gråte kaffe'],
+    ['Spise pizza hver dag i et år', 'Aldri spise pizza igjen'], ['Ha mobilen på 1 % for alltid', 'Ha en sneglete PC for alltid'],
+    ['Ha sjefen som venn på Snap', 'Ha mamma i gruppechatten til vennene'],
+    ['Alltid ha sand i skoene', 'Alltid ha én våt sokk'], ['Være fem centimeter høy', 'Være fem meter høy'],
+    ['Ha undertekster på alt folk sier', 'Ha latterlyd etter alt du sier'], ['Aldri kunne bruke sko igjen', 'Aldri kunne bruke lue igjen'],
+    ['Ha et kjent ansikt ingen vet navnet på', 'Ha et kjent navn ingen kjenner igjen']
+  ]);
+
+  // ===== Sabotasjequiz (QUIZ) =====
+  D('QUIZ', QUIZ, 0, [
+    'Hva heter verdens minste pattedyr, målt i vekt?', 'Hvor mange sider har en sekskant?', 'Hvilken farge får du hvis du blander blått og gult?',
+    'Hvilken frukt er kjent for å holde doktoren unna, ifølge ordtaket?', 'Hvor mange år er ett tiår?',
+    'Hvilket år kom den første iPhonen?', 'Hvilket år ble unionen med Sverige oppløst?', 'Hvor mange spillere har et håndballag på banen, med keeper?'
+  ]);
+  A('QUIZ', QUIZ, 0, [
+    ['Hvilket av disse dyrene er et av verdens minste pattedyr?', 'Pygméspissmusen', ['Hamsteren', 'Marsvinet', 'Ekornet']],
+    ['Hvilket land har flest innbyggere i Norden?', 'Sverige', ['Danmark', 'Norge', 'Finland']],
+    ['Hvor mange tangenter har et vanlig piano?', '88', ['76', '92', '100']],
+    ['I hvilken by sitter statuen Den lille havfrue?', 'København', ['Oslo', 'Stockholm', 'Helsingfors']]
+  ]);
+
+  // ===== Bløffbingo (BINGO) =====
+  D('BINGO', BINGO, 0, [
+    'Grisen kan nesten ikke se ___.', 'Muldvarpen kan grave ___ meter tunnel på en natt.',
+    'Bananplanten er botanisk sett en kjempestor ___.', 'En vanlig hagesnegl kan ha rundt 14 000 ___.', 'En milliard sekunder er nesten ___ år.'
+  ]);
+  A('BINGO', BINGO, 0, [
+    ['Jordbær har frøene sine på ___.', 'Utsiden', ['Innsiden', 'Stilken', 'Bladene']],
+    ['Voksne katter mjauer nesten bare til ___.', 'Mennesker', ['Andre katter', 'Mus', 'Hunder']],
+    ['Det finnes flere stjerner i universet enn ___ på alle strendene på jorda.', 'Sandkorn', ['Fisker', 'Skjell', 'Mennesker']],
+    ['Lyset fra sola bruker rundt ___ minutter ned til jorda.', 'Åtte', ['Ett', 'Tretti', 'Seksti']],
+    ['Haien har ingen ___ i kroppen.', 'Knokler', ['Tenner', 'Muskler', 'Nerver']]
+  ]);
+
+  // ===== Gjettometer (EST_Q) =====
+  D('EST_Q', EST_Q, 1, [
+    'Hvor mange hjerter har en blekksprut?', 'Hvor mange magerom har en ku?', 'Hvor mange centimeter kan Eiffeltårnet vokse i sommervarmen?'
+  ]);
+  A('EST_Q', EST_Q, 1, [
+        [1349, 'Hvilket år kom svartedauden til Norge?', 1000, 1800, ''],
+    [23, 'Hvor mange par kromosomer har et menneske?', 1, 100, 'par'],
+            [1, 'Hvor mange land grenser Danmark til på land?', 0, 10, 'land'],
+    [116, 'Hvor mange år varte hundreårskrigen?', 50, 300, 'år'],
+    [27, 'Hvor mange knokler er det i én menneskehånd?', 5, 100, 'knokler']
+  ]);
+
+  // ===== Elgtegning (DRAW_PROMPTS) =====
+  D('DRAW_PROMPTS', DRAW_PROMPTS, null, [
+    'En sjiraff i heis', 'Elg på yoga', 'Elgen på jobbintervju', 'En pingvin på Syden', 'Pingvin på badeferie', 'Bestemor på skateboard',
+    'En hai i badekaret', 'Kongla på date', 'Måke som stjeler en is', 'Ekorn på jobbintervju', 'En due som skal på jobbintervju',
+    'En snømann som har fått solbrenthet', 'Troll på tannlegen', 'Nissen på stranda', 'Elgen tar en selfie', 'En hund i dress', 'En gris på rulleskøyter'
+  ]);
+  A('DRAW_PROMPTS', DRAW_PROMPTS, null, [
+    'Elgen som sitter fast i en svingdør', 'Brannmann redd for stearinlys', 'Ku i karusell', 'Vikinger i drive-in',
+    'Kongla som hopper i strikk', 'En sur kaffekopp om morgenen', 'Tannfeen på overtid', 'Elgen i dusjen med badehette',
+    'En sau som har mistet ullgenseren', 'Snømann på solarium', 'En robot som gråter av en film', 'Hytte som har stukket av',
+    'Bestefar på TikTok', 'En hamster som løper maraton', 'Ekorn som har gjemt nøkkelen sin'
+  ]);
+
+  // ===== Kunstauksjon (AUK_DRAW) =====
+  D('AUK_DRAW', AUK_DRAW, null, [
+    'Den aller siste vaffelen', 'Den gyldne ostehøvelen', 'En sokk som aldri forsvinner', 'Et kart til en skjult skatt',
+    'En hemmelig oppskrift på taco', 'En lampe med ånd', 'Elgens dagbok fra 1999', 'En magisk fjernkontroll', 'Nordlys på boks'
+  ]);
+  A('AUK_DRAW', AUK_DRAW, null, [
+    'Kongens glemte badeand', 'En lue som strikker seg selv', 'Elgens første tann', 'Et selvportrett av en kongle',
+    'En paraply med innebygd regn', 'Verdens tyngste pute', 'Hemmelig drikke fra Elgfest 1999', 'En brunostskive i gullramme',
+    'Ringeklokka som spiller trommevirvel'
+  ]);
+
+  // ===== T-skjorte (SHIRT_DRAW / SHIRT_SLOG) =====
+  D('SHIRT_DRAW', SHIRT_DRAW, null, [
+    'Tegn en sur sky med paraply', 'Tegn en sur sky', 'Tegn en katt i dress', 'Tegn en drøm du hadde', 'Tegn en grønnsak med muskler', 'Tegn en pingvin på ferie'
+  ]);
+  A('SHIRT_DRAW', SHIRT_DRAW, null, [
+    'Tegn en kongle som er forelsket', 'Tegn en elg i sommerkjole', 'Tegn en kaffe som trenger kaffe', 'Tegn verdens sterkeste mormor',
+    'Tegn en fisk på sykkel', 'Tegn deg selv som brunost'
+  ]);
+  D('SHIRT_SLOG', SHIRT_SLOG, null, [
+    'Et motto for festen i kveld', 'Noe bestemor alltid sier', 'Det du skriver i gjesteboka', 'Det GPS-en sier når du er lost',
+    'Et motto for den som alltid kommer for sent', 'Et råd fra elgen', 'Noe du skriver til eksen', 'Noe du hører på en hyttetur',
+    'Det som står på uniformen til bjørnen Wojtek'
+  ]);
+  A('SHIRT_SLOG', SHIRT_SLOG, null, [
+    'Det du sier når noen spør om du har sett serien', 'Et slagord for en elg som stiller til valg', 'Det som står på kjøleskapet til elgen',
+    'Et motto for den som alltid vil ha én til', 'Et slagord for et treningssenter for late'
+  ]);
+
+  // ===== Skogsrådet (RAAD_GOOD / RAAD_BAD) =====
+  D('RAAD_GOOD', RAAD_GOOD, null, [
+    'Kongledag med premie til alle', 'Saltstein på hver sti', 'Mer mose på alle stier', 'Hver elg får sin egen hengekøye',
+    'Varmekabler under elgstien', 'Fartsdumper for hogstmaskiner', 'Egen fil for elger som har det travelt', 'Gratis vaffelstasjon ved hver lysning',
+    'Ferskenkurv på hver lysning', 'Hver ku får en bestevenn', 'Bjørnene får egen medalje for mot', 'Vombatene får gratis terninger'
+  ]);
+  A('RAAD_GOOD', RAAD_GOOD, null, [
+    'Gratis solkrem til alle snømenn', 'Fast lurtime etter middag', 'Ny akebakke fra toppen av åsen',
+    'Fri bål-pølse hver lørdag', 'Ekstra blåbærtuer langs bekken'
+  ]);
+  D('RAAD_BAD', RAAD_BAD, null, [
+    'Saltsteinen flyttes inn i ulvehiet', 'Saltsteinen blir flyttet til ulvehiet', 'Nye bompenger på elgstien', 'Hver elg må betale bompenger',
+    'Ulvene velger musikken resten av året', 'Blåbærene skal telles hver morgen', 'Ulvene får bestemme alle reglene',
+    'Ulvene tar alle ferskenkurvene', 'Alle kuer må bytte bestevenn hver uke'
+  ]);
+  A('RAAD_BAD', RAAD_BAD, null, [
+    'Ulvene får egen nøkkel til alle hiene', 'Elgene må stå i kø for å drikke av bekken', 'Mosen skal leveres inn hver kveld',
+    'Bare ulver får sitte nær bålet', 'Alle må hyle når ulven kommer'
+  ]);
+  // ===== Elgtegning: bot-løgner (DRAW_LIES) – de rare ble lette å avsløre =====
+  D('DRAW_LIES', DRAW_LIES, null, [
+    'Hundre små hester', 'En vombat som bæsjer terninger', 'Bjørnen som ble korporal', 'Hakkespett med lang tunge', 'Dovendyr som skriker',
+    'Hund med menneskehender', 'En gribb som tisser på beina', 'Nebbdyr i bursdag'
+  ]);
+  A('DRAW_LIES', DRAW_LIES, null, [
+    'Elgen som har mistet brillene', 'Hytta i tåke', 'Mormor på diskotek', 'Kongla tar bussen', 'En sau i regnet',
+    'Lørdagskos', 'Taxikø i snøvær', 'Kaffen min før jobb'
+  ]);
+
+  // ===== Stafett: bot-gjett uten doble =====
+  D('STAF_GUESS', STAF_GUESS, null, ['Elgen på ski', 'Mandag morgen igjen', 'En snømann i sola', 'Nordlys over hytta']);
+  A('STAF_GUESS', STAF_GUESS, null, ['En elg som vinker', 'Noen som danser i regnet', 'En hytte i snøen', 'En pølse med lue']);
+
+  // ===== T-skjorte: bot-slagord uten gjentakelser =====
+  D('BOT_SLOGANS', BOT_SLOGANS, null, [
+    'Jeg er her for snacksen', 'Ikke spør meg før kaffen', 'Født til å snooze', 'Én til, så går vi', 'Taco er en livsstil',
+    'Kongla er sjefen', 'Sjef i egen sofa', 'Ikke i dag, mandag', 'Født til å chille'
+  ]);
+  A('BOT_SLOGANS', BOT_SLOGANS, null, [
+    'Har lest reglene. Én gang.', 'Elgen sa jeg var kul', 'Hemmelig talent: å tape', 'Sjarmerende, men treig',
+    'Null peiling, full selvtillit', 'Lever for applaus', 'Spør bestemor, hun vet', 'Vinner i hodet mitt', 'Kom for festen, ble for pizzaen'
+  ]);
+
+  // ===== Elgposter: samme ord i to kategorier byttet ut =====
+  try {
+    var SW = [
+      ['Ting', 'Gitar', 'Hodetelefoner', ['ører', 'musikk', 'trådløs']],
+      ['Ting', 'Ski', 'Lader', ['strøm', 'kabel', 'prosent']],
+      ['Ting', 'Kjøleskap', 'Nøkkelknippe', ['lås', 'ringer', 'mister']],
+      ['Musikk', 'Karaoke', 'Allsang', ['alle', 'tekst', 'høyt']],
+      ['Sport', 'Bowling', 'Bordtennis', ['racket', 'ball', 'bord']],
+      ['Sted', 'Ferja', 'Kjøpesenteret', ['butikker', 'rulletrapp', 'parkering']]
+    ], nsw = 0;
+    SW.forEach(function (x) {
+      var c = SPY_CATS[x[0]]; if (!c || !c.w || !c.w[x[1]] || c.w[x[2]]) { return; }
+      delete c.w[x[1]]; c.w[x[2]] = x[3]; nsw++;
+    });
+    R.add.SPY_SWAP = nsw;
+  } catch (e) { R.add.SPY_SWAP = 'feil'; }
+
+  // ===== Tidslinja =====
+  D('TID_EV', TID_EV, 1, ['Simpsons-familien dukker opp på TV for første gang', 'Den første som løper en engelsk mil under fire minutter']);
+  A('TID_EV', TID_EV, 1, [
+    [1975, 'Flåklypa Grand Prix kommer på kino'], [1963, 'Grevinnen og hovmesteren blir spilt inn'],
+    [1928, 'Mikke Mus dukker opp for første gang'], [1981, 'Gro Harlem Brundtland blir statsminister']
+  ]);
+})();
+
+</script>
+<script id="spm5bJs">
+/* SPM5b (28.12): «500 løft», innhold del 2 (løft 42–50). Nye spørsmål i hovedspillet. Ta ut: slett denne blokken */
+(function () {
+  function key(x, i) { return String(i == null ? x : x[i]).toLowerCase().trim(); }
+  function add(arr, i, items) {
+    if (!Array.isArray(arr)) { return 0; }
+    var seen = {}; arr.forEach(function (x) { seen[key(x, i)] = 1; });
+    var n = 0; items.forEach(function (x) { var k = key(x, i); if (!seen[k]) { seen[k] = 1; arr.push(x); n++; } });
+    return n;
+  }
+  var R = window.__spm5b = { add: {} };
+  function A(name, arr, i, items) { try { R.add[name] = add(arr, i, items); } catch (e) { R.add[name] = 'feil'; } }
+
+  A('PROMPTS', PROMPTS, 0, [
+    ['Det første du gjør når du kommer hjem fra fest', ['Spiser ost rett fra kjøleskapet.', 'Sovner med skoene på.', 'Ringer elgen for å si takk.']],
+    ['Den verste låta å spille når alle er på vei hjem', ['Nasjonalsangen.', 'En vuggevise.', 'Lyden av en vekkerklokke.']],
+    ['Det du sier når du har glemt navnet til noen', ['«Hei, du!»', '«Lenge siden, kompis!»', '«Hvordan staver du det igjen?»']],
+    ['En ny regel for gruppechatten', ['Ingen talemeldinger over ett minutt.', 'Den som sender «k», blir kastet ut.', 'Alle må svare på bursdager.']],
+    ['Det dummeste å si til en dørvakt', ['«Vet du hvem jeg er?»', '«Jeg er bare sånn naturlig.»', '«Elgen sa det var greit.»']],
+    ['En dårlig ting å si i et frieri', ['«Jeg har en på vent også.»', '«Er det for tidlig?»', '«Kan du betale ringen?»']],
+    ['Et dårlig tidspunkt å få latterkrampe', ['Under en tale i bryllup.', 'I et jobbintervju.', 'Når politiet stopper deg.']]
+  ]);
+  A('FINALS', FINALS, 0, [
+    ['Hva er elgens neste karrieretrekk?', ['Programleder for Farmen.', 'Statsminister.', 'Influencer med solbriller.', 'Dørvakt i skogen.', 'Pensjonist på Syden.']],
+    ['Hva skal vi gjøre på neste fest?', ['Elgfest igjen.', 'Elgfest, men lenger.', 'Karaoke til sola står opp.', 'Ingenting. Bare snacks.', 'Invitere naboen, for en gangs skyld.']],
+    ['Hva hvisker elgen til vinneren?', ['«Jeg visste det.»', '«Del premien med meg.»', '«Ikke bli høy på pæra.»', '«Neste gang tar jeg deg.»', '«Du har noe i tennene.»']],
+    ['Hva er kveldens største mysterium?', ['Hvem spiste den siste pizzabiten?', 'Hvor ble det av fjernkontrollen?', 'Hvordan vant den personen?', 'Hvem satte på den låta?', 'Hvor kom elgen fra?']]
+  ]);
+  A('QUIZ', QUIZ, 0, [
+    ['Hvilket land har verdens lengste kystlinje?', 'Canada', ['Norge', 'Russland', 'Australia']],
+    ['I hvilket fylke ligger Preikestolen?', 'Rogaland', ['Vestland', 'Agder', 'Telemark']],
+    ['Hvilken norsk by blir kalt «oljehovedstaden»?', 'Stavanger', ['Bergen', 'Haugesund', 'Kristiansund']],
+    ['Hvilken kommune er Norges største i areal?', 'Kautokeino', ['Oslo', 'Bergen', 'Tromsø']],
+    ['Hvilket landdyr er lengst drektig?', 'Elefanten', ['Sjiraffen', 'Neshornet', 'Elgen']],
+    ['Hva heter verdens høyeste fossefall?', 'Angelfallet', ['Niagarafallene', 'Vøringsfossen', 'Victoriafallene']],
+    ['Hvor mange land er det i Norden?', 'Fem', ['Tre', 'Fire', 'Sju']]
+  ]);
+  A('BINGO', BINGO, 0, [
+    ['Elgen kan lukke ___ når den dykker etter planter.', 'Nesa', ['Ørene', 'Øynene', 'Munnen']],
+    ['Kråker kan bruke ___ for å få tak i mat.', 'Verktøy', ['Penger', 'Kart', 'Lommelykt']],
+    ['En snøleopard kan ikke ___.', 'Brøle', ['Klatre', 'Svømme', 'Hoppe']],
+    ['Hester kan ikke ___.', 'Kaste opp', ['Sove', 'Svømme', 'Gå baklengs']],
+    ['Musikk kan få kuer til å gi mer ___.', 'Melk', ['Gjødsel', 'Lyd', 'Ull']]
+  ]);
+  A('EST_Q', EST_Q, 1, [
+    [1150, 'Hvor mange kilometer er det fra Oslo til Tromsø i luftlinje, cirka?', 300, 3000, 'km'],
+    [10, 'Hvor mange kilometer i timen kan en elg svømme, cirka?', 1, 40, 'km/t'],
+    [2, 'Hvor mange ganger har Norge arrangert vinter-OL?', 0, 10, 'ganger'],
+    [3, 'Hvor mange ganger har Norge vunnet Eurovision?', 0, 15, 'ganger']
+  ]);
+  A('SKREV_Q', SKREV_Q, 0, [
+    ['Hva er den siste sangen du hørte på?', ['Barne-TV-sangen. Jeg har barn. Ikke døm.', 'Kygo. Selvfølgelig.', 'Noe jeg ikke kan uttale.', 'Julemusikk. I juli.']],
+    ['Hva er det første du ville gjort hvis du byttet kropp med elgen?', ['Gått rett inn i IKEA.', 'Tatt selfie med geviret.', 'Skremt naboen.', 'Spist en hel busk.']],
+    ['Hva er det verste du har sagt i en tale?', ['Feil navn på bruden.', '«Og så var det den gangen i Syden …»', 'Glemte hva jeg skulle si, sa «skål».', 'Takket meg selv.']],
+    ['Hvilket kjendispar ville du helst vært med på middag?', ['Kongeparet.', 'Ylvis-brødrene.', 'Elgen og kongla.', 'Noen som betaler.']]
+  ]);
+  A('WHO_Q', WHO_Q, null, [
+    'Hvem ville vært den verste til å holde en overraskelsesfest hemmelig?', 'Hvem har mest sannsynlig en hemmelig konto bare for kattebilder?',
+    'Hvem ville ringt politiet for en edderkopp?', 'Hvem ville blitt med på hva som helst klokka tre om natta?',
+    'Hvem har den rareste tingen i vesken eller lomma akkurat nå?', 'Hvem ville flyttet til en øde øy for kjærligheten?',
+    'Hvem ville gitt bort en gave de selv har fått?', 'Hvem ville klart å snakke seg ut av en fartsbot?', 'Hvem ler mest av elgens vitser?'
+  ]);
+  A('DILEM', DILEM, 0, [
+    ['Ha en elg som nabo', 'Ha en ulv som kollega'],
+    ['Kunne fly, men bare i 5 km/t', 'Kunne løpe 100 km/t, men bare baklengs'], ['Ha en egen kokk', 'Ha en egen sjåfør'],
+    ['Bare kunne se serier du har sett før', 'Bare kunne høre sanger du aldri har hørt'], ['Gå med flytevest resten av livet', 'Gå med hjelm resten av livet'],
+    ['Vinne Lotto, men alle vet det', 'Vinne halvparten, og ingen vet det']
+  ]);
+  try {
+    if (!SPY_CATS['Skoletid']) {
+      SPY_CATS['Skoletid'] = { g: ['barn', 'lære', 'klasse', 'lærer', 'sekk'], w: {
+        'Matpakke': ['brødskive', 'smørpapir', 'lunsj'], 'Gymtime': ['svette', 'ball', 'garderobe'], 'Skolebuss': ['morgen', 'sjåfør', 'sete'],
+        'Rektor': ['kontor', 'sjef', 'innkalling'], 'Klassetur': ['overnatting', 'leirskole', 'sovepose'], 'Skolefoto': ['smil', 'fotograf', 'kam'],
+        'Prøve': ['karakter', 'nervøs', 'jukse'], 'Juleavslutning': ['nissegang', 'kirke', 'ferie'], 'Russetid': ['buss', 'rød', 'mai'], 'Bibliotek': ['bøker', 'stille', 'låne'] } };
+      R.add.SPY = 1;
+    }
+  } catch (e) { R.add.SPY = 'feil'; }
+})();
+
+</script>
+<script id="spm5cJs">
+/* SPM5c (28.12): «500 løft», innhold del 3 (løft 53–75). Flere nye runder i hovedspillet. Ta ut: slett denne blokken */
+(function () {
+  function key(x, i) { return String(i == null ? x : x[i]).toLowerCase().trim(); }
+  function add(arr, i, items) {
+    if (!Array.isArray(arr)) { return 0; }
+    var seen = {}; arr.forEach(function (x) { seen[key(x, i)] = 1; });
+    var n = 0; items.forEach(function (x) { var k = key(x, i); if (!seen[k]) { seen[k] = 1; arr.push(x); n++; } });
+    return n;
+  }
+  var R = window.__spm5c = { add: {} };
+  function A(name, arr, i, items) { try { R.add[name] = add(arr, i, items); } catch (e) { R.add[name] = 'feil'; } }
+
+  A('PROMPTS', PROMPTS, 0, [
+    ['Det verste å si når du tar bilde av en gruppe', ['«Si «diaré»!»', '«Ups, det var video.»', '«Kan den bakerste gå ut av bildet?»']],
+    ['Det elgen bestiller på drive-in', ['Tre busker og en milkshake.', 'Hele salatbaren.', 'Det samme som bilen foran.']],
+    ['Det verste bussjåføren kan si i høyttaleren', ['«Noen som kan kjøre buss?»', '«Jeg er ny. Hvor skal vi?»', '«Neste stopp: skogen.»']],
+    ['Det dummeste å si i en full heis', ['«Har noen andre klaustrofobi?»', '«Den stoppet her i går også.»', '«Jeg tror jeg er litt smittsom.»']],
+    ['Det verste å oppdage når du våkner på hytta', ['At du har sovet i badekaret.', 'At alle andre har reist.', 'At det ikke er mer kaffe.']],
+    ['Det kongla sier i sitt første TV-intervju', ['«Jeg er mer enn bare en kongle.»', '«Elgen har aldri vært snill.»', '«Jeg vil bare bli sett.»']],
+    ['Det verste å svare når noen ber deg holde tale', ['«Jeg har allerede skrevet tre.»', '«Kan jeg synge den?»', '«Bare hvis jeg får mikrofonen hele kvelden.»']]
+  ]);
+  A('DRAW_PROMPTS', DRAW_PROMPTS, null, [
+    'Isbjørn på vannski', 'Elgen som baker kake', 'En snegle på ski', 'Elgen som maler et selvportrett', 'En hval som spiller fotball',
+    'En rev på biltur', 'En potet som synger', 'Spøkelse på shopping', 'Bestemor i en rakett', 'Nissen i vannsklia'
+  ]);
+  A('AUK_DRAW', AUK_DRAW, null, [
+    'Elgens første tegning', 'En vekkerklokke som aldri ringer', 'Et brev til kongla som aldri ble sendt', 'En stein som har vært på månen',
+    'Elgens beste solbriller, med riper', 'En gyllen snøskuffe', 'Et maleri av en helt vanlig onsdag', 'En boks med latter fra 1970'
+  ]);
+  A('SHIRT_DRAW', SHIRT_DRAW, null, [
+    'Tegn en elg på rulleskøyter', 'Tegn en kake som har bursdag', 'Tegn deg selv som et dyr', 'Tegn en drage som er sjenert',
+    'Tegn en planet med ansikt', 'Tegn en snøskuffe med superkrefter'
+  ]);
+  A('SHIRT_SLOG', SHIRT_SLOG, null, [
+    'Det du sier når festen er over', 'Et slagord for en kebabsjappe i skogen', 'Det som står på døra til elgens hytte',
+    'Et motto for en dårlig taper', 'Det kongla sier når noen plukker den opp', 'Et slagord for en ny norsk brus'
+  ]);
+  A('RAAD_GOOD', RAAD_GOOD, null, [
+    'Søndagsfrokost i lysningen', 'Ny hoppbakke for ekorn', 'Varm kakao ved alle bruer', 'Egen sykkelsti gjennom skogen',
+    'Quizkveld ved bålet hver måned', 'Egen lekeplass for elgkalver'
+  ]);
+  A('RAAD_BAD', RAAD_BAD, null, [
+    'Ulvene får sin egen radiokanal', 'Kakaoen byttes ut med kaldt vann', 'Ulvene holder alle talene', 'Saltsteinen må deles i tolv biter',
+    'Alle stier blir enveiskjørte', 'Ulvene bestemmer hvem som får mose'
+  ]);
+  A('TID_EV', TID_EV, 1, [
+    [1906, 'Kong Haakon og dronning Maud blir kronet i Trondheim'], [1976, 'Concorde starter å fly med passasjerer'],
+    [1990, 'Hubble-teleskopet blir skutt opp'], [2000, 'Lærdalstunnelen, verdens lengste veitunnel, åpner'],
+    [2001, 'Kronprins Haakon gifter seg med Mette-Marit']
+  ]);
+  A('EST_Q', EST_Q, 1, [
+    [12, 'Hvor mange stjerner er det i EU-flagget?', 1, 50, 'stjerner'],
+    [71, 'Hvor mange prosent av jordas overflate er dekket av vann, cirka?', 10, 100, '%'],
+    [35, 'Hvor gammel var Mozart da han døde?', 10, 90, 'år']
+  ]);
+  A('BINGO', BINGO, 0, [
+    ['Flamingoen står ofte på ___ bein.', 'Ett', ['To', 'Tre', 'Ingen']],
+    ['Noen skilpadder kan puste gjennom ___.', 'Rumpa', ['Ørene', 'Skallet', 'Føttene']],
+    ['Koalaen kan sove rundt ___ timer i døgnet.', '20', ['4', '8', '12']]
+  ]);
+  A('QUIZ', QUIZ, 0, [
+    ['Hvilket organ lager galle?', 'Leveren', ['Nyrene', 'Magen', 'Bukspyttkjertelen']],
+    ['Hvor mange strenger har en vanlig gitar?', 'Seks', ['Fire', 'Fem', 'Åtte']],
+    ['Hva heter hovedstaden i Tyrkia?', 'Ankara', ['Istanbul', 'Izmir', 'Antalya']],
+    ['Hvilket land har flest innbyggere i Afrika?', 'Nigeria', ['Egypt', 'Etiopia', 'Sør-Afrika']],
+    ['Hva er verdens største øy?', 'Grønland', ['Madagaskar', 'Borneo', 'Island']]
+  ]);
+  A('WHO_Q', WHO_Q, null, [
+    'Hvem ville vært den strengeste dommeren i «Skal vi danse»?', 
+    'Hvem ville vunnet en konkurranse i å sove?', 
+    'Hvem ville vært den beste dørvakten?', 'Hvem ville gått på date med hvem som helst for gratis pizza?'
+  ]);
+  A('DILEM', DILEM, 0, [
+    ['Bo på en hytte uten naboer', 'Bo midt i sentrum'],
+    ['Være verdens beste kokk', 'Være verdens beste danser'], ['Gratis taxi hjem for alltid', 'Gratis pizza for alltid'],
+    ['Glemme alt etter hver fest', 'Huske absolutt alt'], ['Bli kjent for et meme', 'Bli kjent for en sang du laget']
+  ]);
+  A('SKREV_Q', SKREV_Q, 0, [
+    ['Hva er det dummeste du trodde på som barn?', ['At TV-en kunne se meg.', 'At ost vokste på trær.', 'At vannmelon vokser i magen hvis du svelger frø.', 'At nissen bodde i kjelleren.']],
+    ['Hva er det beste rådet du har fått?', ['Aldri handle når du er sulten.', 'Ha alltid lader i sekken.', 'Si ja til fest, nei til nachspiel.', 'Ikke svar på meldinger etter kl. 02.']],
+    ['Hva er den rareste jobben du har hatt?', ['Kledd ut som pølse på en bensinstasjon.', 'Telte biler i en uke.', 'Smakte på hundemat. Ordentlig.', 'Julenisse på et kjøpesenter i juli.']],
+    ['Hvilken låt ville spilt hver gang du kom inn i et rom?', ['«Eye of the Tiger».', 'Imperial March fra Star Wars.', '«Gangnam Style».', 'Noe med veldig mye trommer.']],
+    ['Hva er det kleineste du har sagt til en servitør?', ['«I like måte!» da hun sa «velbekomme».', 'Bestilte på engelsk i Norge.', 'Kalte henne «mamma».', 'Sa «takk, du også» til regningen.']]
+  ]);
+  try {
+    if (!SPY_CATS['Sjøen']) {
+      SPY_CATS['Sjøen'] = { g: ['vann', 'sommer', 'salt', 'bølger', 'kyst'], w: {
+        'Fyrtårn': ['lys', 'klippe', 'skip'], 'Måke': ['skrik', 'is', 'pølse'], 'Krabbe': ['klo', 'sidelengs', 'teine'], 'Livbøye': ['rund', 'redning', 'kast'],
+        'Badebrygge': ['stupe', 'planker', 'hopp'], 'Sjøstjerne': ['fem', 'strand', 'armer'], 'Brennmanet': ['svir', 'rød', 'gelé'], 'Snorkel': ['dykke', 'maske', 'pust'],
+        'Kaptein': ['ratt', 'skip', 'lue'], 'Robåt': ['årer', 'fiske', 'tjern'] } };
+      R.add.SPY = 1;
+    }
+  } catch (e) { R.add.SPY = 'feil'; }
+})();
+
+</script>
