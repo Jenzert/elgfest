@@ -10817,7 +10817,7 @@ bo.classList.add('gone'); vcElk(true);
 later(500, function () { say(pick(VC_LINES.dark), 'sjokk'); });
 await wait(REDUCE ? 600 : 1700);
 // ---- ENTRÉ (djevel/entre): lyn i døra, lighteren, BOOM med pyrosøyler, lav følgekamera, navneplakat ----
-var EL = !REDUCE;
+var VCN = window.__vcSeen = (window.__vcSeen || 0) + 1, EL = !REDUCE && VCN < 2; /*DØD1: fra andre vibe check i kveld er entréen kort*/
 function dvBolt() { var b = h('div', 'dvbolt'); hud.appendChild(b); later(800, function () { b.remove(); }); }
 S.cue('cam', { n: 'door', d: 0.01 }); await wait(EL ? 350 : 100);
 dvBolt(); S.cue('bolt', 1); SFX.play('thunder'); await wait(EL ? 1700 : 400);
@@ -10882,7 +10882,7 @@ var picks = players.map(function (p) { return H.vc.v[p.k]; }).filter(Boolean);
 if (!picks.length) { cap(pick(VC_LINES.nobody)); await wait(1200); } else if (n > 2 && picks.length === n && picks.every(function (x) { return x === picks[0]; })) { cap(pick(VC_LINES.same)); S.kon('shrug', { yaw: 0 }); await wait(1500); }
 // the check itself
 H.vc.st = 'check'; pushState(); S.cue('p'); S.cue('flash', 0);
-var order = players.slice(), per = n > 5 ? 2600 : 3300, best = null; H.vcWorst = null;
+var order = players.slice(), per = (n > 5 ? 2600 : 3300) * (VCN > 1 ? 0.7 : 1), best = null; /*DØD1*/ H.vcWorst = null;
 for (var ci = 0; ci < order.length; ci++) {
 var p = order[ci], sl = slots[p.k], v = H.vc.v[p.k] || null, side = sl.left ? -1 : 1, jd = vcJudge(p, v, taste, ctx);
 H.vc.cur = p.k; pushState();
