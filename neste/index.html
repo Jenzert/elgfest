@@ -8656,7 +8656,7 @@ function rad(d) { var lo = 0, hi = 2.6; for (var n = 0; n < 22; n++) { var m = (
 var ez = H.front && H.front.hz ? H.front.hz(E.x, E.y) : 0.9;
 return { R: DYR_K * DYR_KS[i], scl: [1, 1, 1], rad: rad, eyeDir: new V3(E.x, E.y, ez).normalize(), eyeR: E.r * 1.12 * DYR_K * DYR_KS[i], frog: i === 7, fur: 0 };
 }
-/*DYRHATT*/ var DYR_OWNSPEC = { 2: 'shades', 3: 'roundSpecs', 6: 'goggles' }, DYR_OWNHAT = { 2: 'capF', 3: 'beanie', 6: 'cowboy', 9: 'bucket' }, DYR_HATC = { 2: 1, 3: 1, 9: 1 };
+/*DYRHATT*/ var DYR_OWNSPEC = { 2: 'shades', 3: 'roundSpecs', 6: 'goggles' }, DYR_OWNHAT = { 2: 'capF', 3: 'beanie', 6: 'cowboy', 9: 'bucket', 11: 'phonesH' }, DYR_HATC = { 2: 1, 3: 1, 9: 1, 11: 1 }, DYR_H2 = ['cowboy', 'bucket', 'capF', 'goggles', 'phonesH'];
 function dyrHat2(a, K) {
 var HD = K.head, S = HD.S, hg = HD.g, p0 = S.prims[0].e, R0 = p0[3] * 1.05, cy0 = p0[1], cz0 = p0[2], hat = new THREE.Group(); hg.add(hat);
 var V2 = THREE.Vector2;
@@ -8710,6 +8710,20 @@ if (a === 'goggles') {
   hg.userData.slide = { g: g2 };
   return;
 }
+if (a === 'phonesH') {
+  var zc = cz0 - 0.15, yc = cy0 + R0 * 0.05, rad = function (an) { var x0 = Math.sin(an), y0 = Math.cos(an); for (var r3 = 3; r3 > 0.2; r3 -= 0.02) { if (DYR.sdf(S.prims, x0 * r3, yc + y0 * r3, zc) < 0) { return r3; } } return R0; };
+  var shell = DYR.phys(K.c, { roughness: 0.3, clearcoat: 1, clearcoatRoughness: 0.15 }), dark = DYR.phys(0x1c1c22, { roughness: 0.75, sheen: 1, sheenColor: new THREE.Color(0x555566) }), silver = DYR.mats.silver();
+  var bp = []; for (var t = 0; t <= 30; t++) { var an = -1.45 + t / 30 * 2.9, rr = rad(an) + 0.14; bp.push(new THREE.Vector3(Math.sin(an) * rr, yc + Math.cos(an) * rr, zc)); }
+  hat.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(bp), 60, 0.11, 10, false), shell));
+  var cushion = []; for (var t2 = 4; t2 <= 26; t2++) { cushion.push(bp[t2].clone().multiplyScalar(1).sub(new THREE.Vector3(0, yc, 0)).multiplyScalar(0.96).add(new THREE.Vector3(0, yc, 0))); }
+  hat.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(cushion), 40, 0.09, 8, false), dark));
+  [-1, 1].forEach(function (sd) { var an = sd * 1.45, rr = rad(an), cx = Math.sin(an) * rr, cyy = yc + Math.cos(an) * rr, cg = new THREE.Group(); cg.position.set(cx + sd * 0.12, cyy - 0.1, zc + 0.05); cg.rotation.z = -sd * 0.12; hat.add(cg);
+    var cup = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.46, 0.34, 36), shell); cup.rotation.z = Math.PI / 2; cup.scale.set(1, 1, 1.15); cup.position.x = sd * 0.08; cg.add(cup);
+    var pad = new THREE.Mesh(new THREE.TorusGeometry(0.42, 0.13, 10, 30), dark); pad.rotation.y = Math.PI / 2; pad.scale.set(1, 1, 1.15); pad.position.x = -sd * 0.12; cg.add(pad);
+    var ring = new THREE.Mesh(new THREE.TorusGeometry(0.36, 0.035, 8, 30), silver); ring.rotation.y = Math.PI / 2; ring.position.x = sd * 0.26; cg.add(ring);
+    var yoke = new THREE.Mesh(new THREE.TorusGeometry(0.56, 0.04, 6, 24, Math.PI), silver); yoke.rotation.y = Math.PI / 2; yoke.position.x = sd * 0.05; cg.add(yoke); });
+  return;
+}
 if (a === 'bucket') {
   var bm = DYR.cloth(K.c, 'cotton'), bmD = bm.clone(); bmD.side = THREE.DoubleSide;
   var bk = lathe([[R0 * 1.42, -R0 * 0.34], [R0 * 1.3, -R0 * 0.22], [R0 * 1.06, -R0 * 0.04], [R0 * 0.92, R0 * 0.04], [R0 * 0.9, R0 * 0.2], [R0 * 0.86, R0 * 0.5], [R0 * 0.78, R0 * 0.66], [R0 * 0.5, R0 * 0.72], [0.001, R0 * 0.73]], bmD); hat.add(bk);
@@ -8731,7 +8745,7 @@ var H = DYR.buildHead(i, { v: v, segW: live ? 130 : 136, segH: live ? 104 : 108,
 var acc = DYR_FACE[i].slice(); if (L[0] === 0) { acc = acc.concat(DYR_HAT[i]); } if (L[1] === 0) { acc = acc.concat(DYR_SPEC[i]); }
 if (DYR_OWNHAT[L[0]]) { acc.push(DYR_OWNHAT[L[0]]); }
 if (DYR_OWNSPEC[L[1]]) { acc.push(DYR_OWNSPEC[L[1]]); } if (cs_) { acc.push('shades'); }
-acc.forEach(function (a) { var n0 = H.g.children.length; try { if (a === 'cowboy' || a === 'bucket' || a === 'capF' || a === 'goggles') { dyrHat2(a, K); } else { DYR.accessory(a, K); } } catch (er) {} if (a === 'beanie') { for (var q = n0; q < H.g.children.length; q++) { H.g.children[q].scale.multiplyScalar(i === 3 && L[0] === 3 ? 0.93 : 0.86); H.g.children[q].position.y -= (i === 3 && L[0] === 3 ? 0.02 : 0.12); } } });
+acc.forEach(function (a) { var n0 = H.g.children.length; try { if (DYR_H2.indexOf(a) >= 0) { dyrHat2(a, K); } else { DYR.accessory(a, K); } } catch (er) {} if (a === 'beanie') { for (var q = n0; q < H.g.children.length; q++) { H.g.children[q].scale.multiplyScalar(i === 3 && L[0] === 3 ? 0.93 : 0.86); H.g.children[q].position.y -= (i === 3 && L[0] === 3 ? 0.02 : 0.12); } } });
 H.g.scale.setScalar(DYR_K * DYR_KS[i]); H.g.position.set(0, DYR_Y, 0); w.add(H.g);
 var s = dyrSpec(H, i), old = new THREE.Group(); w.add(old);
 e = { w: w, H: H, s: s, old: old, k: k };
