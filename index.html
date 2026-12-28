@@ -28423,6 +28423,14 @@ html .lked .lkprev.lkwait{opacity:.6;transform:scale(.97);transition:opacity .12
 }
 /* DES3: lesbart på TV på avstand – poengene i Bløffbingo-kulene (+500) var 10,8 px */
 html .ball .au small{font-size:1em}
+/* DES4: reglene på mobilen under «Neste spill» mens TV-en forklarer */
+html .dgGm .dgGmR{list-style:none;counter-reset:dgr;margin:8px 0 0;padding:8px 0 0;border-top:1px dashed rgba(255,209,102,.28);display:grid;gap:5px;text-align:left}
+html .dgGm .dgGmR li{counter-increment:dgr;display:grid;grid-template-columns:20px 1fr;gap:8px;align-items:start;font-size:13px;line-height:1.3;font-weight:600;color:#F3EBDD;opacity:0;animation:dgGmR .4s ease-out forwards;animation-delay:calc(.25s + var(--i) * .35s)}
+html .dgGm .dgGmR li::before{content:counter(dgr);width:20px;height:20px;border-radius:50%;background:#FFD166;color:#2a1d05;font-weight:900;font-size:12px;display:grid;place-items:center;line-height:1}
+@keyframes dgGmR{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){html .dgGm .dgGmR li{animation:none;opacity:1}}
+@media (max-height:720px){:is(#phone,#sideFrame) .ph:has(.dgGmHasR) .center > .pava, :is(#phone,#sideFrame) .ph:has(.dgGmHasR) .center > .pstage{zoom:.62}}
+@media (max-height:640px){html .dgGm .dgGmR li{font-size:12px} html .dgGm .dgGmR{gap:3px;margin-top:6px;padding-top:6px} :is(#phone,#sideFrame) .ph:has(.dgGmHasR) .center > .pava, :is(#phone,#sideFrame) .ph:has(.dgGmHasR) .center > .pstage{zoom:.5}}
 
 </style>
 <script id="studioJs">/* STUDIO: legger studio-lagene inn i #stage .bg og slår dem på utenfor lobbyen */
@@ -32214,6 +32222,21 @@ window.__dgQ = function (t) { t = String(t == null ? '' : t).trim(); if (/^«[^�
 (function () {
   if (window.__elg && window.__elg.H) { return; }
   var iv = setInterval(function () { try { var S = window.__phS, ps = S && S.ps; if (ps && ps.ph && ps.ph !== 'lobby') { localStorage.setItem('elgfest-intro', '1'); clearInterval(iv); } } catch (e) {} }, 3000);
+})();
+/* DES4: mens TV-en viser tittelfilmen og «Slik spiller du», står de tre reglene også på mobilen (under «Neste spill»), så man kan lese dem selv om det er bråkete. Ta ut: slett blokken (+ CSS DES4) */
+(function () {
+  var R = {"dilem":["Velg mellom to ting på mobilen","Gjett hva flertallet valgte","Riktig gjetning gir poeng"],"refleks":["Se på TV-en, ikke mobilen","Trykk samme farge og form på mobilen","Raskest får mest. Ikke trykk på Kongla!"],"skrev":["Svar ærlig på et spørsmål om deg selv","Ett og ett svar vises på TV-en","Gjett hvem som skrev det. Lur de andre!"],"svar":["Svar på to spørsmål på mobilen","To svar møtes i duell","Alle stemmer på det morsomste"],"tegn":["Tegn en hemmelig setning","Finn på falske titler","Gjett hvilken som er ekte"],"bloff":["Fyll hullet med en løgn","Finn den sanne kula","Poeng for å lure andre"],"hvem":["Stem på den som passer best","Gjett hvem som fikk flest","Riktig gjetning gir poeng"],"slag":["Tegn noe og skriv slagord","Elgen blander alt","Stem fram beste t-skjorte"],"quiz":["Svar raskt på mobilen","Sistemann får sabotere","Siste spørsmål gir dobbelt"],"auk":["Tegn en skatt","By på de andres skatter","Elgen takserer til slutt"],"staf":["Skriv en rar setning","Neste tegner, neste gjetter","Se hvor galt det gikk"],"tid":["Alle får samme hendelse","Plasser den på tidslinja di","Riktig plass: kortet er ditt"],"est":["Alle får samme tallspørsmål","Dra spaken på mobilen og lås svaret","Nærmest får mest. Blink gir bonus"],"raad":["Alle får en hemmelig rolle på mobilen","Natt, diskusjon på tid, så stemmer alle ut én","Elgene vinner når alle ulvene er ute"],"spion":["Alle får et hemmelig ord, bortsett fra spionen","Gi et hint på ett ord","Stem ut spionen før hen gjetter ordet"]};
+  var prev = window.__waitX;
+  window.__waitX = function (wc, ps, key, S) {
+    if (prev) { try { prev(wc, ps, key, S); } catch (e) {} }
+    try {
+      if (!ps || ps.ph !== 'title' || !R[ps.g]) { return; }
+      var gm = wc.querySelector('.dgGm'); if (!gm || gm.querySelector('.dgGmR')) { return; }
+      var ol = document.createElement('ol'); ol.className = 'dgGmR';
+      R[ps.g].forEach(function (t, i) { var li = document.createElement('li'); li.style.setProperty('--i', i); li.textContent = t; ol.appendChild(li); });
+      gm.appendChild(ol); gm.classList.add('dgGmHasR');
+    } catch (e) {}
+  };
 })();
 
 </script>
