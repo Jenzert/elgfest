@@ -29221,6 +29221,38 @@ body:has(> .skm.on) #phone .reacts{visibility:hidden}
 }
 /*DES12: «FULL PAKKE!» lander over figuren og navnet på vinnerkortet, ikke over «VINNER!»-merket og spørsmålet*/
 #s-duel #stamp{top:392px}
+/*REF1: Elgreflekser – startlys*/
+#s-who.rfscr #dgRfL{position:absolute;left:580px;top:262px;width:300px;height:78px;margin:0;box-sizing:border-box;padding:0 26px;display:flex;align-items:center;justify-content:space-between;border-radius:18px;background:linear-gradient(180deg,#2b2340,#120e1e);box-shadow:inset 0 2px 0 rgba(255,255,255,.12),inset 0 -3px 0 rgba(0,0,0,.5),0 0 0 3px #0b0814,0 14px 26px rgba(0,0,0,.55);z-index:4;pointer-events:none;opacity:0;transform:translateY(-14px) scale(.96);transition:opacity .25s,transform .35s cubic-bezier(.2,1.3,.4,1)}
+#s-who.rfscr #dgRfL.on{opacity:1;transform:none}
+#s-who.rfscr #dgRfL::before{content:"";position:absolute;left:50%;top:-40px;width:8px;height:40px;margin-left:-4px;background:linear-gradient(90deg,#3a3256,#1a1428);border-radius:2px}
+#s-who.rfscr #dgRfL .bolt{position:absolute;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:#5a4f7a;box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}
+#s-who.rfscr #dgRfL .bolt.l{left:9px}#s-who.rfscr #dgRfL .bolt.r{right:9px}
+#s-who.rfscr #dgRfL span{width:40px;height:40px;border-radius:50%;background:radial-gradient(circle at 38% 34%,#5a2430,#2a0d14 70%);box-shadow:inset 0 3px 6px rgba(0,0,0,.7),0 0 0 3px #0b0814;transition:background .08s,box-shadow .08s}
+#s-who.rfscr #dgRfL.lit span{animation:dgRfLamp .01s linear forwards}
+#s-who.rfscr #dgRfL.lit span:nth-of-type(1){animation-delay:.25s}
+#s-who.rfscr #dgRfL.lit span:nth-of-type(2){animation-delay:.6s}
+#s-who.rfscr #dgRfL.lit span:nth-of-type(3){animation-delay:.95s}
+#s-who.rfscr #dgRfL.lit span:nth-of-type(4){animation-delay:1.3s}
+#s-who.rfscr #dgRfL.lit span:nth-of-type(5){animation-delay:1.65s}
+@keyframes dgRfLamp{to{background:radial-gradient(circle at 38% 34%,#ffb3a6,#ff2d3d 45%,#9c0b1c 80%);box-shadow:inset 0 -3px 6px rgba(0,0,0,.35),0 0 0 3px #0b0814,0 0 22px 4px rgba(255,45,61,.75)}}
+#s-who.rfscr #dgRfL.out{opacity:0;transform:translateY(-36px) scale(.9);transition:opacity .35s .12s,transform .45s .05s}
+#s-who.rfscr #dgRfL.out span{background:radial-gradient(circle at 38% 34%,#3a1a22,#1a080c 70%)}
+#s-who.rfscr #dgRfL.kon span{animation:dgRfAmb .32s steps(2) infinite}
+@keyframes dgRfAmb{0%{background:radial-gradient(circle at 38% 34%,#ffe7a6,#ffb020 45%,#8a5200 80%);box-shadow:0 0 0 3px #0b0814,0 0 22px 4px rgba(255,176,32,.7)}100%{background:radial-gradient(circle at 38% 34%,#5a4320,#2a1c08 70%)}}
+#s-who.rfscr #rfSign.wait{padding-top:96px;box-sizing:border-box}
+#s-who.rfscr #rfSign.wait b{font-size:32px}
+#s-who.rfscr::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:2;opacity:0;background:radial-gradient(circle at 57% 52%,var(--rfc,#7CFF9B) 0%,transparent 60%);mix-blend-mode:screen}
+#s-who.rfscr.dgRfGo::after{animation:dgRfFl .7s ease-out}
+@keyframes dgRfFl{0%{opacity:.85}100%{opacity:0}}
+#s-who.rfscr #rfSign .dgRfW{position:absolute;left:50%;top:50%;width:170px;height:170px;margin:-85px 0 0 -85px;border-radius:40px;border:8px solid var(--rfc,#fff);pointer-events:none;animation:dgRfWv .8s cubic-bezier(.1,.7,.3,1) forwards}
+@keyframes dgRfWv{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(2.6);border-width:2px}}
+#s-who.rfscr.dgRfGo #rfSign .rfshape{width:200px;height:200px;font-size:124px}
+#s-who.rfscr #dgRfL{left:530px;top:246px;width:400px;height:92px;padding:0 30px;border-radius:22px}
+#s-who.rfscr #dgRfL span{width:54px;height:54px}
+#s-who.rfscr #rfSign.wait{padding-top:116px}
+#s-who.rfscr #dgRfL{top:270px}
+#s-who.rfscr #dgRfL::before{top:-18px;height:18px}
+#s-who.rfscr #rfSign.wait{padding-top:128px}
 
 </style>
 <script id="studioJs">/* STUDIO: legger studio-lagene inn i #stage .bg og slår dem på utenfor lobbyen */
@@ -33234,6 +33266,29 @@ window.__dgQ = function (t) { t = String(t == null ? '' : t).trim(); if (/^«[^�
     var at = c.querySelector(':scope > .lkbtn'), vb = c.querySelector(':scope > .vipb');
     if (old) { old.replaceWith(k); } else if (at && at.nextSibling) { c.insertBefore(k, at.nextSibling); } else if (vb) { c.insertBefore(k, vb); } else { c.appendChild(k); }
   }, 1200);
+})();
+/*REF1: Elgreflekser – startlys. Mens alle venter tennes fem røde lamper én etter én; på signalet slukkes de, skjermen blinker i signalets farge og en sjokkbølge går ut fra formen*/
+(function () {
+  if (!/#tv/.test(location.hash)) { return; }
+  var last = '';
+  function gantry(s) {
+    var g = document.getElementById('dgRfL');
+    if (!g) { g = document.createElement('div'); g.id = 'dgRfL'; g.innerHTML = '<i class="bolt l"></i><i class="bolt r"></i>' + '<span></span><span></span><span></span><span></span><span></span>'; s.appendChild(g); }
+    return g;
+  }
+  function tick() {
+    var s = document.getElementById('s-who'), sg = document.getElementById('rfSign');
+    if (!s || !sg || !s.classList.contains('rfscr') || !s.classList.contains('on')) { var g0 = document.getElementById('dgRfL'); if (g0) { g0.remove(); } last = ''; return; }
+    var st = /\bwait\b/.test(sg.className) ? 'wait' : /\bkon\b/.test(sg.className) ? 'kon' : /\bshow\b/.test(sg.className) ? 'go' : 'off';
+    if (st === last) { return; } last = st;
+    var g = gantry(s);
+    g.className = '';
+    if (st === 'wait') { void g.offsetWidth; g.className = 'on lit'; s.classList.remove('dgRfGo', 'dgRfKon'); }
+    else if (st === 'go') { g.className = 'on out'; s.classList.remove('dgRfGo'); void s.offsetWidth; s.classList.add('dgRfGo'); var c = sg.style.getPropertyValue('--c'); if (c) { s.style.setProperty('--rfc', c); } var w = document.createElement('i'); w.className = 'dgRfW'; sg.appendChild(w); setTimeout(function () { w.remove(); }, 900); }
+    else if (st === 'kon') { g.className = 'on kon'; s.classList.add('dgRfKon'); }
+    else { g.className = ''; s.classList.remove('dgRfGo', 'dgRfKon'); }
+  }
+  setInterval(tick, 60);
 })();
 
 </script>
