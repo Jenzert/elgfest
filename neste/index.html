@@ -18446,6 +18446,17 @@ function warmFigModes() {
 kw3Warm = function () { oWarm(); var n = 0; (function wt() { if (KW3 && !KW3.busy) { setTimeout(warmFigs, 1500); return; } if (++n < 60) { setTimeout(wt, 1000); } })(); };
 var cur = [], V = new THREE.Vector3();
 function release() { cur.forEach(function (H) { H.root.visible = false; if (H.spr) { H.spr.material.visible = true; } H.spr = null; }); cur = []; }
+// jubelstil per film: dans, takk og bukk, sjefen, piruett, vifting. Byttes for hver film og gjentas ikke to ganger på rad.
+var CEL = ['dans', 'bukk', 'spin', 'sjef', 'vift'], celLast = '', celBag = [];
+function celStyle(K) {
+  if (K.__celK === K.t0 && K.__cel) { return K.__cel; }
+  var c = window.__kw3CelForce || window.__kw3CelNext || '';
+  window.__kw3CelNext = '';
+  if (CEL.indexOf(c) < 0) { if (!celBag.length) { celBag = CEL.slice().sort(function () { return Math.random() - 0.5; }); if (celBag[0] === celLast) { celBag.push(celBag.shift()); } } c = celBag.shift(); }
+  if (window.__kw3MotionOld) { c = 'dans'; }
+  celLast = c; K.__celK = K.t0; K.__cel = c; return c;
+}
+window.__kw3Cel = function () { return KW3 && KW3.__cel; };
 function sync(K, f, H, t, hero) {
   var s = f.s, h = s.scale.y, p = s.position, side = f.flip || 1, u = hero ? t - K.heroT : t;
   // pappfiguren: tegningen fyller 560 av 660 px, føttene står 116 px over bunnen
@@ -18457,7 +18468,7 @@ function sync(K, f, H, t, hero) {
   H.root.rotation.set(0, yaw - (hero ? 0.12 * side : 0), rz);
   var won = f.win && K.won >= 0, ph = (f.x || 0) * 1.7, C = Math.max(0, Math.min(1, 1)), hg = H.hgt;
   function cl(x) { return x < 0 ? 0 : x > 1 ? 1 : x; } function smt(a, b, x) { x = cl((x - a) / (b - a)); return x * x * (3 - 2 * x); }
-  var sx = 1, sy = 1, by = 0, bz = 0, byaw = 0, hx = 0, hy = 0, hz = 0, rz = 0.1 * Math.sin(u * 1.7), lz = -0.1 * Math.sin(u * 1.5), rx = 0, lx = 0;
+  var sx = 1, sy = 1, by = 0, bx = 0, bz = 0, byaw = 0, hx = 0, hy = 0, hz = 0, rz = 0.1 * Math.sin(u * 1.7), lz = -0.1 * Math.sin(u * 1.5), rx = 0, lx = 0;
   var br = Math.sin(u * 2.3 + ph); sy = 1 + 0.012 * br; sx = 1 - 0.006 * br; by = 0.003 * hg * Math.sin(u * 2.2 + ph); bz = 0.035 * Math.sin(u * 0.8 + ph); hx = 0.05 * Math.sin(u * 2.1 + ph); hy = 0.16 * Math.sin(u * 0.55 + ph) * Math.sin(u * 0.23 + 1); hz = 0.05 * Math.sin(u * 1.3 + ph);
   if (window.__kw3MotionOld) { /* gammel bevegelse */ var cheer = hero || won ? Math.exp(-Math.max(0, u - 0.2) * 1.4) * Math.min(1, Math.max(0, u) * 4) : 0; by = 0.025 * hg * Math.abs(Math.sin(u * 5.5)) * cheer + 0.004 * hg * Math.sin(u * 2.2 + f.x); sx = sy = 1; bz = 0.03 * Math.sin(u * 1.6 + f.x); hx = 0.05 * Math.sin(u * 2.1); hy = 0.12 * Math.sin(u * 0.9 + f.x); hz = 0.06 * Math.sin(u * 1.3); if (hero || won) { rz = 2.3 * Math.min(1, Math.max(0, u) * 3) - 0.25 * Math.sin(u * 7) * (0.4 + 0.6 * cheer); lz = -0.25 - 0.15 * Math.sin(u * 2); } else if (K.mode === 'ko' || K.mode === 'sab') { var gd = 0.9 + 0.15 * Math.sin(u * 6 + f.x); rz = gd; lz = -gd; } }
   else if (won && K.mode === 'spy' && (K.__spyW === K.won ? K.__spyGot : (K.__spyW = K.won, K.__spyGot = !!document.querySelector('.kqspstamp.got')))) {
@@ -18467,15 +18478,41 @@ function sync(K, f, H, t, hero) {
     by = hg * 0.05 * (gu < 0.3 ? Math.sin(Math.PI * gu / 0.3) : 0); bz = tr * 0.5; sy = 1 - 0.03 * gp; sx = 1 + 0.015 * gp; hx = 0.18 * gp + tr; hy = 0.25 * Math.sin(gu * 1.6) * gp; hz = 0;
   }
   else if (hero || won) {
+    var cs = celStyle(K), bt0 = (u - 0.7) * Math.PI * 2 * 1.9 + ph;
+    if (cs === 'bukk') {
+      // takk og bukk: dyp bukk med hånda over magen, reiser seg og peker på publikum, så lett dans
+      var bw = smt(0.15, 0.6, u) * (1 - smt(1.15, 1.5, u)), pt = smt(1.45, 1.7, u) * (1 - smt(2.5, 2.8, u)), dn = smt(2.6, 3.0, u), bb2 = u * Math.PI * 2 * 1.9 + ph;
+      bx = 0.42 * bw; hx = 0.3 * bw - 0.08 * pt + dn * 0.08 * Math.sin(bb2); sy = 1 - 0.02 * bw - 0.03 * dn * (1 - Math.abs(Math.sin(bb2 / 2))); sx = 1 + 0.5 * (1 - sy);
+      rx = -1.0 * bw - 1.0 * pt; rz = -0.35 * bw + 0.85 * pt + dn * (2.3 + 0.3 * Math.sin(bb2)); lz = -1.15 * bw - 0.3 * pt + dn * (-2.3 + 0.3 * Math.sin(bb2 + 1)); lx = 0.2 * bw;
+      by = hg * 0.02 * dn * Math.abs(Math.sin(bb2 / 2)); bz = 0.05 * pt + dn * 0.06 * Math.sin(bb2 / 2); hy = -0.15 * pt + dn * 0.1 * Math.sin(bb2 / 4); byaw = 0.15 * pt;
+    } else if (cs === 'sjef') {
+      // sjefen: rolig og selvsikker, hånda i siden, peker opp mot himmelen og holder, nikker i takt
+      var hp = smt(0, 0.35, u), pk = smt(0.35, 0.75, u), nb = u * Math.PI * 2 * 1.05 + ph, hold = Math.max(0, Math.sin(nb));
+      rz = 0.1 * (1 - pk) + pk * (2.0 + 0.08 * Math.sin(nb)); rx = -0.75 * pk; lz = -0.55 * hp; lx = 0.4 * hp;
+      bx = -0.07 * hp; bz = 0.06 * pk; hx = -0.18 * pk + 0.1 * hold * hp; hz = -0.08 * pk; hy = 0.22 * pk + 0.05 * Math.sin(u * 0.7 + ph);
+      byaw = -0.18 * pk + 0.05 * Math.sin(nb / 2); by = hg * 0.006 * hold; sy = 1 + 0.02 * pk - 0.015 * hold; sx = 1 + 0.5 * (1 - sy);
+    } else if (cs === 'spin' || cs === 'vift') {
+      // piruett i hoppet, så «løft taket» (begge armer pumper) eller vifting med armene over hodet
+      var cr3 = smt(0, 0.16, u) * (1 - smt(0.16, 0.24, u)), jp3 = u > 0.2 && u < 0.66 ? Math.sin(Math.PI * (u - 0.2) / 0.46) : 0, ld3 = u > 0.64 && u < 0.9 ? Math.sin(Math.PI * (u - 0.64) / 0.26) : 0, on3 = smt(0.75, 1.15, u), up3 = smt(0.12, 0.3, u);
+      sy = 1 - 0.07 * cr3 - 0.08 * ld3 + 0.05 * jp3; sx = 1 + 0.55 * (1 - sy); by = hg * 0.11 * jp3;
+      if (cs === 'spin') {
+        byaw = Math.PI * 2 * smt(0.22, 0.64, u); var rf = Math.max(0, Math.sin(bt0 * 2)); rz = 2.6 * up3 * (1 - on3) + on3 * (2.05 + 0.55 * rf); lz = -rz; rx = lx = on3 * -0.25 * rf;
+        by += on3 * hg * 0.025 * rf; sy -= on3 * 0.03 * (1 - rf); hx = -0.12 * cr3 + on3 * (0.12 * rf - 0.04);
+      } else {
+        var sw = Math.sin(bt0 / 2); rz = 2.6 * up3 * (1 - on3) + on3 * (2.45 + 0.4 * sw); lz = -2.6 * up3 * (1 - on3) + on3 * (-2.45 + 0.4 * sw);
+        bz = on3 * -0.1 * sw; byaw = on3 * 0.08 * sw; by += on3 * hg * 0.015 * Math.abs(Math.cos(bt0 / 2)); hz = on3 * -0.12 * sw; hy = on3 * 0.12 * sw; hx = -0.12 * cr3 + 0.08 * ld3;
+      }
+    } else {
     // jubel: sett seg ned (forventning) – hopp med begge armer i været – land med fjæring – dans i takt (1,9 slag/s)
-    var cr = smt(0, 0.16, u) * (1 - smt(0.16, 0.24, u)), jp = u > 0.2 && u < 0.62 ? Math.sin(Math.PI * (u - 0.2) / 0.42) : 0, ld = u > 0.6 && u < 0.86 ? Math.sin(Math.PI * (u - 0.6) / 0.26) : 0, on = smt(0.7, 1.1, u), bt = (u - 0.7) * Math.PI * 2 * 1.9 + ph;
-    var bo = on * Math.abs(Math.sin(bt / 2)), up = smt(0.12, 0.3, u);
-    sy = 1 - 0.07 * cr - 0.08 * ld + 0.05 * jp - 0.03 * on * (1 - Math.abs(Math.sin(bt / 2))); sx = 1 + 0.55 * (1 - sy);
-    by = hg * (0.1 * jp + 0.022 * bo);
-    bz = (0.07 * Math.sin(bt / 2)) * on; byaw = 0.12 * Math.sin(bt / 4) * on;
-    rz = (2.65 * up) * (1 - on) + on * (2.25 + 0.32 * Math.sin(bt)); rx = on * 0.3 * Math.sin(bt);
-    var pm = Math.max(0, Math.sin(bt / 2 + 1.2)); pm *= pm; lz = (-2.65 * up) * (1 - on) + on * (-0.4 - 2.15 * pm); lx = on * -0.3 * pm;
-    hx = -0.12 * cr + 0.1 * ld + on * 0.09 * Math.sin(bt); hz = on * 0.09 * Math.sin(bt / 2); hy = on * 0.1 * Math.sin(bt / 4);
+      var cr = smt(0, 0.16, u) * (1 - smt(0.16, 0.24, u)), jp = u > 0.2 && u < 0.62 ? Math.sin(Math.PI * (u - 0.2) / 0.42) : 0, ld = u > 0.6 && u < 0.86 ? Math.sin(Math.PI * (u - 0.6) / 0.26) : 0, on = smt(0.7, 1.1, u), bt = (u - 0.7) * Math.PI * 2 * 1.9 + ph;
+      var bo = on * Math.abs(Math.sin(bt / 2)), up = smt(0.12, 0.3, u);
+      sy = 1 - 0.07 * cr - 0.08 * ld + 0.05 * jp - 0.03 * on * (1 - Math.abs(Math.sin(bt / 2))); sx = 1 + 0.55 * (1 - sy);
+      by = hg * (0.1 * jp + 0.022 * bo);
+      bz = (0.07 * Math.sin(bt / 2)) * on; byaw = 0.12 * Math.sin(bt / 4) * on;
+      rz = (2.65 * up) * (1 - on) + on * (2.25 + 0.32 * Math.sin(bt)); rx = on * 0.3 * Math.sin(bt);
+      var pm = Math.max(0, Math.sin(bt / 2 + 1.2)); pm *= pm; lz = (-2.65 * up) * (1 - on) + on * (-0.4 - 2.15 * pm); lx = on * -0.3 * pm;
+      hx = -0.12 * cr + 0.1 * ld + on * 0.09 * Math.sin(bt); hz = on * 0.09 * Math.sin(bt / 2); hy = on * 0.1 * Math.sin(bt / 4);
+    }
   } else if (K.mode === 'ko' || K.mode === 'sab') {
     // boksestilling: knyttnevene foran, vugger og dukker
     var bb = u * Math.PI * 2 * 1.6 + ph; rz = 0.75 + 0.12 * Math.sin(bb * 2); lz = -0.75 - 0.12 * Math.sin(bb * 2 + 1); rx = -0.9 - 0.35 * Math.max(0, Math.sin(bb)); lx = -0.9 - 0.35 * Math.max(0, Math.sin(bb + Math.PI));
@@ -18485,7 +18522,7 @@ function sync(K, f, H, t, hero) {
     // den som taper i en tomannsscene: senker hodet, armene henger, sukker
     var sd = smt(0, 0.6, t - K.won); hx = hx * (1 - sd) + 0.32 * sd; hz = hz * (1 - sd) + 0.08 * sd; rz = rz * (1 - sd) + 0.04; lz = lz * (1 - sd) - 0.04; sy = sy - 0.03 * sd + 0.01 * sd * Math.sin((t - K.won) * 1.4); sx = 1 + 0.5 * (1 - sy); bz = bz * (1 - sd) + 0.05 * sd;
   }
-  H.body.position.y = by; H.body.scale.set(sx, sy, sx); H.body.rotation.set(0, byaw, bz);
+  H.body.position.y = by; H.body.scale.set(sx, sy, sx); H.body.rotation.set(bx, byaw, bz);
   H.f.head.rotation.set(hx, hy, hz);
   H.f.armR.rotation.x = rx; H.f.armR.rotation.z = rz; H.f.armL.rotation.x = lx; H.f.armL.rotation.z = lz;
   var happy = K.tex && (s.material.map === K.tex[kw3Key(f.p, 'happy')] || (H.spT && s.material.map === H.spT[1])); H.hap.visible = (!!happy || !!won) && !(won && K.mode === 'spy' && K.__spyGot); H.f.h.visible = !H.hap.visible;
@@ -18580,6 +18617,66 @@ window.__kw3BakeDbg = function () { var K = KW3, ps = kqPlayers(), r = []; ps.fo
 window.__spotTest = function (off) { window.__uten3dHelt = !!off; spotWipe('Runde 2', 'Hvem i rommet'); window.__uten3dHelt = false; };
 window.__kw3HeroCache = function () { return Object.keys(CACHE).length; };
 window.__kw3HeroTest = function (idx, ts) { var ps = kqPlayers(), p = ps[idx || 0], K = kw3Ready([p], [p.k], 'win'); if (!K) { return null; } K.t0 = performance.now(); kw3Won(); K.won = 0.8; kw3Hero(0, p.c); K.heroT = 1.5; var out = []; ts.forEach(function (t) { kw3Frame(t, 0.016); out.push(K.cv.toDataURL('image/jpeg', 0.8)); }); return out; };
+
+// ---- Rundens elg i varianter: flere runder på rad, comeback fra sisteplass, kveldens beste runde, og replikker som ikke gjentas ----
+// window.__rundeOld = gammel, lik film hver gang.
+var RD = { last: '', n: 0, best: 0, r: 0, ctx: null }, RDBAG = {};
+function rdPick(key, arr) { var b = RDBAG[key]; if (!b || !b.length) { b = RDBAG[key] = arr.slice().sort(function () { return Math.random() - 0.5; }); } return b.shift(); }
+var RD_TAG = ['Formtopp', 'I siget', 'Glødende', 'Rundens helt', 'Varm i geviret', 'Skogens stolthet', 'Rå i kveld'];
+var RD_Q = ['Den runden var min.', 'Jeg bare varmet opp.', 'Skriv det i Skogsposten.', 'Takk, takk. Jeg vet.', 'Var det noen tvil?', 'Noen må jo være best.', 'Pent spilt. Av meg.', 'Neste runde blir verre. For dere.', 'Det der var bare flaks. Og talent.'];
+var RD_V = {
+  rad: { kick: function (n) { return n + ' runder på rad'; }, tag: function (n) { return n >= 3 ? 'Hattrick!' : 'Ustoppelig'; }, q: ['Er det bare meg som spiller?', 'Si ifra når dere vil være med.', 'Jeg kan ikke slutte å vinne.', 'Noen må stoppe meg.'], cel: 'spin', badge: function (n) { return n + ' på rad'; } },
+  comeback: { kick: function () { return 'Comeback'; }, tag: function () { return 'Fra bunnen og opp'; }, q: ['Avskrevet? Ikke i kveld.', 'Sist i stad. Farlig nå.', 'Dere glemte meg, gjorde dere?'], cel: 'vift', badge: function () { return 'Comeback!'; } },
+  rekord: { kick: function () { return 'Kveldens beste runde'; }, tag: function () { return 'Ny rekord'; }, q: ['Den kommer i historiebøkene.', 'Slå den, om dere tør.', 'Det der var kunst.'], cel: 'bukk', badge: function () { return 'Rekord!'; } }
+};
+if (typeof kinoRound === 'function') {
+  var oRound = kinoRound;
+  kinoRound = function () {
+    RD.ctx = null;
+    try {
+      if (!window.__rundeOld) {
+        var best = null; H.players.forEach(function (p) { if ((p.gain || 0) > 0 && (!best || p.gain > best.gain)) { best = p; } });
+        if (best) {
+          var bef = H.players.map(function (p) { return (p.s || 0) - (p.gain || 0); });
+          if (bef.every(function (v) { return v <= 0; })) { RD.last = ''; RD.n = 0; RD.best = 0; RD.r = 0; }
+          var n = RD.last === best.k ? RD.n + 1 : 1, mine = (best.s || 0) - best.gain, kind = '';
+          var lowest = H.players.length >= 3 && Math.max.apply(null, bef) > 0 && H.players.every(function (p) { return p === best || (p.s || 0) - (p.gain || 0) > mine; });
+          if (n >= 2) { kind = 'rad'; } else if (lowest && RD.r >= 1) { kind = 'comeback'; } else if (RD.r >= 2 && best.gain > RD.best) { kind = 'rekord'; }
+          RD.last = best.k; RD.n = n; RD.best = Math.max(RD.best, best.gain); RD.r++;
+          RD.ctx = { kind: kind, n: n, k: best.k };
+          if (kind) { window.__kw3CelNext = RD_V[kind].cel; }
+        }
+      }
+    } catch (e) { RD.ctx = null; }
+    var pr = oRound.apply(this, arguments);
+    try { var c = RD.ctx, w = document.getElementById('kqrnd'), lb = w && w.querySelector('.kqrk'); if (c && c.kind && lb) { lb.textContent = RD_V[c.kind].kick(c.n); w.classList.add('kqr-' + c.kind); } } catch (e) {}
+    return pr;
+  };
+  window.kinoRound = kinoRound;
+}
+if (typeof kqHero === 'function') {
+  var oHero = kqHero;
+  kqHero = function (w, o) {
+    var c = RD.ctx;
+    try {
+      if (c && o && /^Rundens elg/.test(o.kick || '') && !window.__rundeOld) {
+        var v = c.kind ? RD_V[c.kind] : null; RD.ctx = null;
+        o.tag = v ? v.tag(c.n) : rdPick('tag', RD_TAG); o.quote = v ? rdPick('q-' + c.kind, v.q) : rdPick('q', RD_Q);
+        if (v) { o.kick = o.kick.replace(/^Rundens elg/, v.kick(c.n)); }
+        var el = oHero(w, o);
+        if (v) { var bd = document.createElement('div'); bd.className = 'kqrbadge k-' + c.kind; bd.textContent = v.badge(c.n); w.appendChild(bd); }
+        return el;
+      }
+    } catch (e) {}
+    return oHero(w, o);
+  };
+}
+window.__rundeTest = function (kind, n) { RD.ctx = null; var ps = H.players; ps.forEach(function (p, i) { p.gain = 0; p.s = 300 + i * 100; }); var b = ps[0];
+  if (kind === 'rad') { RD.last = b.k; RD.n = (n || 3) - 1; RD.r = 3; RD.best = 9999; b.gain = 250; b.s = 900; }
+  else if (kind === 'comeback') { RD.last = ''; RD.n = 0; RD.r = 2; RD.best = 9999; b.s = 100 + 400; b.gain = 400; ps.forEach(function (p, i) { if (i) { p.s = 300 + i * 100; } }); }
+  else if (kind === 'rekord') { RD.last = ''; RD.n = 0; RD.r = 3; RD.best = 100; b.gain = 600; b.s = 1500; }
+  else { RD.last = ''; RD.n = 0; RD.r = 1; RD.best = 9999; b.gain = 200; b.s = 800; }
+  return kinoRound(); };
 })();
 
 /*KW3HERO-END*/
@@ -30335,6 +30432,14 @@ html[data-kul=bar] #phone::before{background-image:url(/elgfest/studio/m-bar.jpg
 .kqma.k3 .kqmaL{left:28px!important;top:170px!important;scale:.52!important;height:262px!important;overflow:hidden}
 .kqma.k3 .kqmafp{left:340px!important;top:70px!important}
 .kqma.k3 .kqmalab{top:228px!important}
+/* Rundens elg-varianter (kw3hero.js): stempel for flere runder på rad, comeback og kveldens beste runde */
+.kq .kqrbadge{position:absolute;left:440px;top:74px;z-index:9;padding:12px 26px 10px;font:900 46px/1 'Bricolage Grotesque',system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#FFE9A8;border:6px solid currentColor;border-radius:18px;background:radial-gradient(ellipse at 50% 40%,rgba(255,255,255,.12),rgba(20,4,10,.55));box-shadow:0 0 0 3px rgba(0,0,0,.35),0 0 46px color-mix(in srgb,currentColor 55%,transparent),inset 0 0 26px color-mix(in srgb,currentColor 30%,transparent);text-shadow:0 3px 0 rgba(0,0,0,.45),0 0 24px currentColor;transform:rotate(-9deg) scale(2.4);opacity:0;animation:kqrStamp .42s .25s cubic-bezier(.2,1.6,.4,1) forwards}
+.kq .kqrbadge.k-rad{color:#FF9B3D}
+.kq .kqrbadge.k-comeback{color:#7CFFB2}
+.kq .kqrbadge.k-rekord{color:#FFD166}
+.kq .kqrbadge::after{content:'';position:absolute;inset:-26px;border-radius:30px;border:3px solid currentColor;opacity:0;animation:kqrRing .7s .42s ease-out forwards}
+@keyframes kqrStamp{0%{opacity:0;transform:rotate(-16deg) scale(2.4)}70%{opacity:1;transform:rotate(-8deg) scale(.94)}100%{opacity:1;transform:rotate(-9deg) scale(1)}}
+@keyframes kqrRing{0%{opacity:.9;transform:scale(.8)}100%{opacity:0;transform:scale(1.5)}}
 
 </style>
 <script id="filmJs">
