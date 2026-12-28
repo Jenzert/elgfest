@@ -18912,6 +18912,26 @@ if (typeof kinoLeadChange === 'function') {
   window.kinoLeadChange = kinoLeadChange;
 }
 window.__lederTest = function (kind) { var ps = H.players; ps.forEach(function (p, i) { p.gain = 0; p.s = 100 + i * 10; }); ps[0].s = 500; ps[1].s = 650; ps[1].gain = 200; LC.led = {}; LC.sw = 0; if (kind === 'back') { LC.led[ps[1].k] = 1; } if (kind === 'kaos') { LC.sw = 3; } return kinoLeadChange(); };
+
+// ---- SISTE RUNDE: undertekst som sier hvordan det står (jevnt på toppen, suveren leder), når spillet ikke gir en egen ----
+if (typeof kinoFinale === 'function') {
+  var oFin = kinoFinale;
+  kinoFinale = function (label, sub) {
+    try {
+      if (!sub && !window.__finaleOld && H && H.players && H.players.length >= 2) {
+        var ps = H.players.slice().sort(function (a, b) { return (b.s || 0) - (a.s || 0); }), a = ps[0], b = ps[1], d = (a.s || 0) - (b.s || 0);
+        if ((a.s || 0) > 0) {
+          if (d === 0) { sub = 'Helt likt på toppen'; }
+          else if (d <= Math.max(30, (a.s || 0) * 0.08)) { sub = 'Jevnt på toppen!'; }
+          else if ((b.s || 0) <= (a.s || 0) * 0.5) { sub = 'Kan noen stoppe ' + (a.n.length > 9 ? 'lederen' : a.n) + '?'; }
+          else { sub = rdPick('fin-s', ['Alt avgjøres nå', 'Nå gjelder det', 'Siste sjanse for alle']); }
+        }
+      }
+    } catch (e) {}
+    return oFin.call(this, label, sub);
+  };
+  window.kinoFinale = kinoFinale;
+}
 window.__kw3WinHeroTest = function (n, idx, ts) { var ps = kqPlayers().slice(0, n), K = kw3Ready(ps, [ps[idx].k]); if (!K) { return null; } K.t0 = performance.now(); kw3Won(); K.won = 0.8; kw3Hero(idx, ps[idx].c); K.heroT = 1.5; var o = []; ts.forEach(function (t) { kw3Frame(t, 0.016); o.push(K.cv.toDataURL('image/jpeg', 0.8)); }); return o; };
 })();
 
