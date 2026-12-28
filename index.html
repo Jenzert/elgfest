@@ -18955,8 +18955,11 @@ function build(K, p) {
   // KW3-lyskasterne er stilt for flate pappfigurer som ikke tar lys; demp fargene så pelsen ikke brenner ut
   var map = new Map(), k = window.__kw3HeroK || 0.42; root.traverse(function (o) { if (!o.isMesh) { return; } var cl = function (m) { if (!map.has(m)) { var c = m.clone(), lf = lumFix(m, o); anis(c, K); if (c.color) { c.color.multiplyScalar((m.vertexColors ? Math.min(1, k * (window.__kw3VcK || 1.5)) : k) * lf); } if (c.emissive && m.color && !m.vertexColors && !m.emissiveMap && (!m.emissive || m.emissive.getHex() === 0)) { c.emissive.copy(m.color).multiplyScalar((window.__kw3HeroE || 0.16) * lf); if (m.map) { c.emissiveMap = m.map; } } else if (c.emissive) { c.emissive.multiplyScalar(k); } if (c.sheenColor) { c.sheenColor.multiplyScalar(k); } map.set(m, c); } return map.get(m); }; o.material = Array.isArray(o.material) ? o.material.map(cl) : cl(o.material); });
   var mats = []; map.forEach(function (c) { mats.push({ m: c, c: c.color ? c.color.clone() : null, e: c.emissive ? c.emissive.clone() : null }); });
+  // LYS5: små deler (pels, sømmer, knapper, briller …) kaster ikke skygge. Skyggepassene tegnet alle ~200 delene per figur to ganger til hvert bilde.
+  if (!window.__kw3ShadowOld) { root.updateMatrixWorld(true); var wsv = new THREE.Vector3(); root.traverse(function (o) { if (!o.isMesh || !o.castShadow || !o.geometry) { return; } if (!o.geometry.boundingSphere) { o.geometry.computeBoundingSphere(); } o.getWorldScale(wsv); var rad = o.geometry.boundingSphere.radius * Math.max(wsv.x, wsv.y, wsv.z); if (rad < hgt * (window.__kw3ShK || 0.1)) { o.castShadow = false; } }); }
+  var shm = []; root.traverse(function (o) { if (o.isMesh && o.castShadow) { shm.push(o); } });
   root.visible = false; K.sc.add(root);
-  return { root: root, body: body, f: f, hap: hap, hgt: hgt, K: K, mats: mats, dim: 1 };
+  return { root: root, body: body, f: f, hap: hap, hgt: hgt, K: K, mats: mats, dim: 1, shm: shm, shOn: true };
 }
 function get(K, p) { var c = CACHE[key(p)]; return c && c.K === K ? c : null; }
 function warmFigs() {
@@ -19153,6 +19156,8 @@ kw3HeroFrame = function (t, dt) {
   if (Hs.some(function (H) { return !H; })) { release(); flatSwap(K, []); return; }
   cur.forEach(function (H) { if (Hs.indexOf(H) < 0) { H.root.visible = false; if (H.spr) { H.spr.material.visible = true; } H.spr = null; } });
   cur = Hs; want.forEach(function (w, n) { sync(K, w[0], Hs[n], t, w[1]); });
+  // LYS5: i gruppescener (3+ figurer) kaster bare helten og vinnerne ekte skygge; de andre har skyggeflekken under seg som før
+  if (!window.__kw3ShadowOld) { want.forEach(function (w, n) { var H = Hs[n]; if (!H || !H.shm) { return; } var on = want.length <= 2 || !!w[1] || !!w[0].win; if (on !== H.shOn) { H.shOn = on; H.shm.forEach(function (o) { o.castShadow = on; }); } }); }
   flatSwap(K, want.map(function (w) { return w[0]; }));
   koFx(K, t, want, Hs);
 };
@@ -19234,6 +19239,8 @@ window.__kw3LeadTest = function (ts) { var ps = kqPlayers(), K = kw3Ready([ps[0]
 var LT = { H: 1, S: 4, SS: 3, P: 2, D: 1 };
 function ltCat(o) { return o.isHemisphereLight ? 'H' : o.isSpotLight ? (o.castShadow ? 'SS' : 'S') : o.isPointLight ? (o.castShadow ? 'PS' : 'P') : o.isDirectionalLight ? (o.castShadow ? 'DS' : 'D') : null; }
 function ltNorm(K) {
+  // LYS5: skyggekartene oppdateres annethvert bilde (figurene beveger seg rolig, forskjellen synes ikke, men det sparer to tunge passer)
+  if (K && K.R && !window.__kw3ShadowOld) { var SM = K.R.shadowMap; if (SM.autoUpdate) { SM.autoUpdate = false; SM.needsUpdate = true; K.__shF = 0; } K.__shF = (K.__shF || 0) + 1; if (K.__shF % 2 === 1) { SM.needsUpdate = true; } } else if (K && K.R && window.__kw3ShadowOld) { K.R.shadowMap.autoUpdate = true; }
   if (window.__kw3LysOld || !K || !K.sc) { if (K && K.__lf) { K.__lf.g.visible = false; } return; }
   var L = K.__lf; if (!L) { L = K.__lf = { g: new THREE.Group(), pool: {}, list: [], n: -1, fr: 0 }; L.g.name = 'lysfyll'; K.sc.add(L.g); }
   L.g.visible = true;
