@@ -5065,6 +5065,12 @@ D.accessory = accessory;
 <script>
 function buildElg(THREE, canvas, W, H, OPT) {
 OPT = OPT || {};
+/*ELGLIV-GEST*/ var GS = [[0, 2.9], [2.9, 7.6], [7.6, 11.0], [12.5, 15.2], [15.2, 17.8], [17.8, 19.2], [19.2, 22.65], [22.65, 24.05], [24.05, 27.6], [27.6, 31]], gsQ = [], gsI = -1, gsT0 = 0, gsGap = 0, gsLast = -1;
+function c31v(t) { if (!window.__elgLiv || window.__elgFast31) { return t % 31; } if (t < gsT0 - 1) { gsI = -1; gsGap = 0; }
+  if (gsI >= 0) { var g = GS[gsI], dt = t - gsT0; if (dt < g[1] - g[0]) { return g[0] + dt; } gsLast = gsI; gsI = -1; gsGap = t + 0.8 + Math.random() * 4.2; }
+  if (t < gsGap) { return 11.6; }
+  if (!gsQ.length) { gsQ = GS.map(function (x, k) { return k; }).sort(function () { return Math.random() - 0.5; }); if (gsQ[0] === gsLast) { gsQ.push(gsQ.shift()); } }
+  gsI = gsQ.shift(); gsT0 = t; return GS[gsI][0]; }
 if (THREE.ColorManagement) { THREE.ColorManagement.legacyMode = false; }
 var LADY = OPT.lady || 0, HOST = OPT.host || null; if (HOST) { OPT.noAdapt = true; }
 var renderer = HOST ? HOST.renderer : new THREE.WebGLRenderer({ canvas: canvas, alpha: true, antialias: true });
@@ -6471,7 +6477,7 @@ if (mood === 'tenke') { var th = Math.sin(t * 0.8); opts = { lid: 0.0, squint: 0
 // glance toward something on screen (state.lookAt: -1 left … 1 right), eased in and out
 LA += ((state.lookAt || 0) - LA) * 0.1; if (Math.abs(LA) > 0.002) { head.rotation.y += 0.32 * LA; head.rotation.z -= 0.05 * LA; opts.look += 0.42 * LA; }
 // waiting fidgets on a slow 31 s loop: groove to the music, flick an ear, peek over the glasses
-var c31 = t % 31, idleOk = mood === 'chill' && !state.talking && it < 0 && !LADY && !state.full;
+var c31 = c31v(t), idleOk = mood === 'chill' && !state.talking && it < 0 && !LADY && !state.full;
 var groove = idleOk ? smooth(3, 3.6, c31) * (1 - smooth(6.6, 7.2, c31)) : 0;
 var flick = idleOk && c31 > 18 && c31 < 18.9 ? Math.sin((c31 - 18) / 0.45 * Math.PI) * Math.sin((c31 - 18) / 0.9 * Math.PI) : 0;
 var peek = idleOk ? smooth(24, 24.5, c31) * (1 - smooth(26.4, 27, c31)) : 0;
@@ -11973,7 +11979,7 @@ var s = a.createBufferSource(); s.buffer = b; s.connect(out); s.start(0, c[1], c
 s.onended = function () { if (cur === s) { cur = null; } };
 busyUntil = Date.now() + c[2] * 1000; lastAt = Date.now(); return c[2];
 }
-/*ELGLIV-FN*/ var ENVC = {};
+/*ELGLIV-FN*/ var ENVC = {}; /*ELGLIV-ON*/window.__elgLiv = true; /* bare spillet: traileren trekker ut buildElg uten dette og forblir deterministisk */
 // lydstyrke per 1/60 s for en bit av bufferen, normalisert (0..1), med rask økning og litt saktere slipp
 function stemEnv(b, o, d) { var k = b.length + ':' + o + ':' + d; if (ENVC[k]) { return ENVC[k]; }
   var ch = b.getChannelData(0), sr = b.sampleRate, n = Math.max(1, Math.ceil(d * 60)), e = new Float32Array(n), i0 = Math.floor(o * sr), w = Math.floor(sr / 60), j, q, sum, x;
