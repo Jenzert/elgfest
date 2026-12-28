@@ -18877,14 +18877,42 @@ function warmFigs() {
   (window.requestIdleCallback || function (f) { return setTimeout(f, 200); })(function () {
     busy = false; var K2 = KW3; if (!K2) { return; }
     if (K2.live || K2.busy) { setTimeout(warmFigs, 2000); return; }
+    if (quietNow()) { setTimeout(warmFigs, 1500); return; }
+    if (window.__kw3ChunkOld) {
     try { var H = build(K2, todo[0]); CACHE[key(todo[0])] = H; H.root.visible = true; H.hap.visible = true; K2.R.compile(K2.sc, K2.cam); H.root.visible = false; H.hap.visible = false; try { bake(K2, H); } catch (e2) { H.bk = null; } try { H.sp = [bakeSpr(K2, H, false), bakeSpr(K2, H, true)]; } catch (e3) { H.sp = null; } } catch (e) { if (window.console) { console.warn('kw3hero', e); } return; }
     FQ.push(H); setTimeout(warmFigModes, 400);
-    setTimeout(warmFigs, 800);
+    setTimeout(warmFigs, 800); return; }
+    // LYS3: bygg → kompiler i biter → portrett → pappbilde, hvert steg i sitt eget ledige øyeblikk. Figuren tas i bruk først når alt er klart.
+    window.__wfS = 'build'; var p0 = todo[0], H2; try { H2 = build(K2, p0); } catch (e) { if (window.console) { console.warn('kw3hero', e); } return; }
+    busy = true;
+    function idle(f) { (function w() { if (KW3 !== K2) { busy = false; return; } if (K2.live || K2.busy || quietNow()) { setTimeout(w, 1200); return; } (window.requestIdleCallback || function (g) { return setTimeout(g, 200); })(function () { if (K2.live || K2.busy || quietNow()) { setTimeout(w, 1200); return; } f(); }, { timeout: 2500 }); })(); }
+    window.__wfS = 'chunk'; chunkCompile(K2, H2, function () { window.__wfS = 'bake'; idle(function () { try { bake(K2, H2); } catch (e2) { H2.bk = null; }
+      idle(function () { try { H2.sp = [bakeSpr(K2, H2, false), bakeSpr(K2, H2, true)]; } catch (e3) { H2.sp = null; }
+        CACHE[key(p0)] = H2; busy = false; FQ.push(H2); setTimeout(warmFigModes, 400); setTimeout(warmFigs, 800); }); }); });
   }, { timeout: 5000 });
 }
 // hver filmscene har sitt eget lysoppsett, og three bygger skyggeprogrammene på nytt for hvert oppsett.
 // Varm derfor hver 3D-figur i alle scenene som viser figurer (én scene per ledig øyeblikk), så ingenting bygges midt i en film.
+// LYS2: ro når gjester blir med. Når antall spillere endrer seg, venter all forvarming i 8 s (gjestens figur og mobil får hele maskinen),
+// og figurvarmingen venter også mens en film eller animasjon spiller. window.__kw3JoinOld = gammel oppførsel.
+var JQ = { n: -1, t: 0 };
+setInterval(function () { try { var e = window.__elg, n = e && e.H && e.H.players ? e.H.players.length : -1; if (n !== JQ.n) { if (JQ.n >= 0) { JQ.t = Date.now(); } JQ.n = n; }
+  var w = window.__warmOk; if (w && !w.__jq) { var nw = function () { if (!window.__kw3JoinOld && Date.now() - JQ.t < 8000) { return false; } return w.apply(this, arguments); }; nw.__jq = 1; window.__warmOk = nw; } } catch (e) {} }, 400);
+window.__kw3JoinQuiet = function () { return !window.__kw3JoinOld && Date.now() - JQ.t < 8000; };
+function quietNow() { return window.__kw3JoinQuiet() || (!window.__kw3JoinOld && ((window.__animNow && window.__animNow()) || (window.__warmOk && !window.__warmOk()))); }
+// kompiler en figur i biter på 8 mesher per ledig øyeblikk (hvert nytt program koster ~46 ms på Mac, en hel figur ga frys på over 1 s)
+function chunkCompile(K, H, done) { if (window.__kw3ChunkOld) { H.root.visible = true; H.hap.visible = true; K.R.compile(K.sc, K.cam); H.root.visible = false; H.hap.visible = false; done(); return; }
+  var ms = [], vis = []; H.root.traverse(function (o) { if (o.isMesh || o.isPoints || o.isLine || o.isSprite) { ms.push(o); vis.push(o.visible); } }); var hv = H.hap.visible, fv = H.f && H.f.h ? H.f.h.visible : null, i = 0;
+  function restore() { ms.forEach(function (o, n) { o.visible = vis[n]; }); }
+  (function step() { var K2 = KW3; if (!K2 || K2 !== K) { restore(); done(); return; } if (K2.live || K2.busy || quietNow()) { setTimeout(step, 1200); return; }
+    (window.requestIdleCallback || function (f) { return setTimeout(f, 200); })(function () {
+      if (K.live || K.busy || quietNow()) { setTimeout(step, 1200); return; }
+      window.__wfC = i + '/' + ms.length; try { ms.forEach(function (o, n) { o.visible = n >= i && n < i + 8 ? true : false; }); H.root.visible = true; H.hap.visible = true; if (H.f && H.f.h) { H.f.h.visible = true; } K.R.compile(K.sc, K.cam); } catch (e) {}
+      H.root.visible = false; H.hap.visible = hv; if (fv !== null) { H.f.h.visible = fv; } restore(); i += 8; if (i >= ms.length) { done(); return; } setTimeout(step, 120); }, { timeout: 2500 }); })();
+}
+
 window.__kw3FQ = function () { return FQ.length + ":" + (FQ[0] ? FQ[0].mi : 0); };
+var FM_N = ['win', 'f1']; // med fast lysantall deler alle andre scener program med 'win'
 var FQ = [], FM = ['win', 'lead', 'ko', 'sab', 'gavel', 'spy', 'lin', 'trl', 'f1', 'chain', 'cat', 'meas', 'pho', 'scale', 'aw'], fmBusy = false;
 function warmFigModes() {
   var K = KW3; if (!K || fmBusy || !FQ.length || window.__kw3NoModeWarm) { return; }
@@ -18892,13 +18920,13 @@ function warmFigModes() {
   (window.requestIdleCallback || function (f) { return setTimeout(f, 200); })(function () {
     fmBusy = false; var K2 = KW3; if (!K2) { return; }
     if (K2.live || K2.busy) { setTimeout(warmFigModes, 2000); return; }
-    var H = FQ[0]; H.mi = H.mi || 0; var m = FM[H.mi++];
+    if (quietNow()) { setTimeout(warmFigModes, 1500); return; }
+    var FL = window.__kw3LysOld ? FM : FM_N, H = FQ[0]; H.mi = H.mi || 0; var m = FL[H.mi++];
     if (!m) { FQ.shift(); try { kw3Mode('win'); } catch (e0) {} setTimeout(warmFigModes, 300); return; }
     try {
       kw3Mode(m); if (m === 'ko') { if (!K2.fx) { kw3Fx(K2); } K2.fx.g.visible = true; } if (m === 'pho' && K2.pho) { K2.pho.lz.visible = true; } if (m === 'sab') { kw3Orb(K2, '💥'); K2.orb.g.visible = true; }
-      H.root.visible = true; H.hap.visible = true; K2.R.compile(K2.sc, K2.cam); H.root.visible = false; H.hap.visible = false;
-      if (K2.fx) { K2.fx.g.visible = false; } if (K2.orb) { K2.orb.g.visible = false; } if (K2.pho) { K2.pho.lz.visible = false; }
-    } catch (e) { H.root.visible = false; }
+      fmBusy = true; chunkCompile(K2, H, function () { try { if (K2.fx) { K2.fx.g.visible = false; } if (K2.orb) { K2.orb.g.visible = false; } if (K2.pho) { K2.pho.lz.visible = false; } } catch (e1) {} fmBusy = false; setTimeout(warmFigModes, 250); }); return;
+    } catch (e) { H.root.visible = false; fmBusy = false; }
     setTimeout(warmFigModes, 250);
   }, { timeout: 3000 });
 }
@@ -19010,14 +19038,21 @@ function sync(K, f, H, t, hero) {
   H.f.armR.rotation.x = rx; H.f.armR.rotation.z = rz; H.f.armL.rotation.x = lx; H.f.armL.rotation.z = lz;
   var happy = K.tex && (s.material.map === K.tex[kw3Key(f.p, 'happy')] || (H.spT && s.material.map === H.spT[1])); H.hap.visible = (!!happy || !!won) && !(won && K.mode === 'spy' && K.__spyGot); H.f.h.visible = !H.hap.visible;
   // pappfigurer som dempes (de som ikke har ordet) dempes likt i 3D
-  var dm = Math.round(Math.max(0, Math.min(1, s.material.color.r)) * (K.mode === 'f1' ? 0.45 : 1) * 50) / 50; if (dm !== H.dim) { H.dim = dm; H.mats.forEach(function (o) { if (o.c) { o.m.color.copy(o.c).multiplyScalar(dm); } if (o.e) { o.m.emissive.copy(o.e).multiplyScalar(dm); } }); }
+  var dm0 = Math.max(0, Math.min(1, s.material.color.r)) * (K.mode === 'f1' ? 0.45 : 1); var dm = Math.round(dm0 * 50) / 50; if (dm !== H.dim) { H.dim = dm; H.mats.forEach(function (o) { if (o.c) { o.m.color.copy(o.c).multiplyScalar(dm); } if (o.e) { o.m.emissive.copy(o.e).multiplyScalar(dm); } }); }
   H.root.visible = s.visible; s.material.visible = false; H.spr = s;
 }
 kw3HeroFrame = function (t, dt) {
   // kameraet kjørte inn mot helten uten stopp, så i lange scener (Kveldens elg) ble hodet kuttet. Kjøringen bremses mykt etter 2,2 s.
   var K0 = KW3, sh = 0; if (K0 && K0.heroI != null && K0.heroI >= 0 && !window.__kw3DollyOld) { var ov = t - K0.heroT - 2.2; if (ov > 0) { sh = ov - 0.5 * (1 - Math.exp(-ov / 0.5)); K0.heroT += sh; } }
   try { oHF(t, dt); } finally { if (sh) { K0.heroT -= sh; } }
-  var K = KW3; if (!K) { return; }
+  var K = KW3; if (!K) { return; } if (!K.__ltOn) { ltInstall(K); }
+  // VINNER-LØFT: strålekrans i gull bak vinneren som folder seg ut og roterer sakte, de andre figurene trer tilbake i mørket
+  if (K.__sb) { var sb = K.__sb, hgo = K.hg && K.hg.glow, onW = K.mode === 'win' && K.heroI != null && K.heroI >= 0 && hgo && !window.__vinnerLoftOld && window.__vinnerLoftOn;
+    if (onW) { var uu = t - K.heroT, ee = kb3Sm(0, 0.9, uu), ov = 1 + 0.12 * Math.sin(Math.min(1, uu / 0.9) * Math.PI); sb.position.set(hgo.position.x, hgo.position.y, hgo.position.z + 0.1); var hs = hgo.scale.x / 2.6; sb.scale.setScalar(Math.max(0.001, hs * 3.4 * ee * ov));
+      var dk = 1 - 0.66 * ee; K.figs.forEach(function (f2, n2) { if (n2 !== K.heroI && f2.s && f2.s.material) { f2.s.material.color.setScalar(dk); } }); sb.rotation.z = uu * 0.18; sb.material.opacity = 0.62 * ee; sb.lookAt(K.cam.position); sb.rotateZ(uu * 0.18); }
+    else { sb.material.opacity = 0; sb.position.set(0, -50, -50); } }
+  // vinnerscenen: det røde vaskelyset (14) farget 3D-figurene helt røde, så pels og uttrykk forsvant. Dempes til 5,5 som i de andre scenene.
+  if (K.mode === 'win' && K.wash && !window.__kw3WashOld && K.wash.intensity > 5.5) { K.wash.intensity = 5.5; K.wash.color.setHex(0xff8a96); }
   if (!K.__coneFix && K.sc) { K.__coneFix = 1; K.sc.traverse(function (o) { var m = o.material, g = o.geometry; if (o.isMesh && m && g && g.type === 'CylinderGeometry' && m.blending === THREE.AdditiveBlending && m.side === THREE.DoubleSide && !window.__kw3ConeOld) { m.side = THREE.BackSide; m.color.multiplyScalar(1.6); m.needsUpdate = true; } }); }
   var want = [];
   var hi = K.heroI != null && K.heroI >= 0 && K.figs[K.heroI] ? K.heroI : -1;
@@ -19090,6 +19125,74 @@ var oStop = kw3Stop;
 kw3Stop = function () { release(); unswap(); return oStop(); };
 window.__kw3KoTest = function (ts) { var ps = kqPlayers(), K = kw3Ready([ps[0], ps[1]], [ps[0].k], 'ko'); if (!K) { return null; } K.t0 = performance.now(); K.koDash = 0.4; K.koHit = 0.75; var out = []; ts.forEach(function (t) { if (t > 1.2 && K.won < 0) { kw3Won(); K.won = 1.2; } kw3Frame(t, 0.016); out.push(K.cv.toDataURL('image/jpeg', 0.8)); }); return out; };
 window.__kw3LeadTest = function (ts) { var ps = kqPlayers(), K = kw3Ready([ps[0], ps[1]], [ps[1].k], 'lead'); if (!K) { return null; } K.t0 = performance.now(); kw3Aim(0); kw3CrownOn(0); var out = [], st = 0; ts.forEach(function (t) { if (t > 0.7 && st < 1) { st = 1; kw3Aim(1); kw3CrownFly(0, 1); } if (t > 1.45 && st < 2) { st = 2; kw3Won(); } if (t > 1.9 && st < 3) { st = 3; kw3Hero(1, ps[1].c); } kw3Frame(t, 0.016); out.push(K.cv.toDataURL('image/jpeg', 0.8)); }); return out; };
+// LYS1: hver filmscene slo av og på ulike lys, så antall lys skiftet (24 scenetyper, 15 ulike oppsett). three.js lager da et nytt
+// shaderprogram for hvert materiale per oppsett: ca. 930 i lobbyen og flere hundre midt i spillet (frys på 46 ms per program på Mac).
+// Fiks: usynlige fyll-lys med styrke 0 holder antallet fast (1 himmel, 4 spot, 3 spot med skygge, 2 punkt, 1 retning), så alle scener deler program.
+// Skyggekartene til fyll-lysene tegnes aldri (autoUpdate av). Galleri (8 spot) og f1 (6 punkt) går over taket og beholder egne program.
+var LT = { H: 1, S: 4, SS: 3, P: 2, D: 1 };
+function ltCat(o) { return o.isHemisphereLight ? 'H' : o.isSpotLight ? (o.castShadow ? 'SS' : 'S') : o.isPointLight ? (o.castShadow ? 'PS' : 'P') : o.isDirectionalLight ? (o.castShadow ? 'DS' : 'D') : null; }
+function ltNorm(K) {
+  if (window.__kw3LysOld || !K || !K.sc) { if (K && K.__lf) { K.__lf.g.visible = false; } return; }
+  var L = K.__lf; if (!L) { L = K.__lf = { g: new THREE.Group(), pool: {}, list: [], n: -1, fr: 0 }; L.g.name = 'lysfyll'; K.sc.add(L.g); }
+  L.g.visible = true;
+  if (L.fr-- <= 0 || L.n !== K.sc.children.length) { L.fr = 45; L.n = K.sc.children.length; L.list = []; K.sc.traverse(function (o) { if (o.isLight && o.parent !== L.g) { L.list.push(o); } }); }
+  var c = { H: 0, S: 0, SS: 0, P: 0, D: 0 };
+  for (var i = 0; i < L.list.length; i++) { var o = L.list[i], v = o.visible, q = o.parent; while (v && q && q !== K.sc) { v = q.visible; q = q.parent; } if (v && q === K.sc) { var k = ltCat(o); if (k in c) { c[k]++; } } }
+  Object.keys(LT).forEach(function (k) { var need = Math.max(0, LT[k] - c[k]), p = L.pool[k] || (L.pool[k] = []);
+    while (p.length < need) { var f = k === 'H' ? new THREE.HemisphereLight(0, 0, 0) : k === 'D' ? new THREE.DirectionalLight(0, 0) : k === 'P' ? new THREE.PointLight(0, 0, 1, 2) : new THREE.SpotLight(0, 0, 1, 0.5, 0, 2); f.intensity = 0;
+      if (k === 'SS') { f.castShadow = true; f.shadow.mapSize.set(16, 16); f.shadow.autoUpdate = false; f.shadow.needsUpdate = false; }
+      if (f.target) { L.g.add(f.target); } L.g.add(f); p.push(f); }
+    for (var j = 0; j < p.length; j++) { p[j].visible = j < need; } });
+}
+function ltInstall(K) { if (!K || K.__ltOn || !K.R || !K.sc) { return; } K.__ltOn = 1;
+  // strålekransen lages her og står i scenen hele tiden (usynlig), så den kompileres sammen med resten i lobbyen
+  try { var rc = document.createElement('canvas'); rc.width = rc.height = 512; var x = rc.getContext('2d'), gr = x.createRadialGradient(256, 256, 30, 256, 256, 256); gr.addColorStop(0, 'rgba(255,240,200,1)'); gr.addColorStop(0.35, 'rgba(255,210,120,.55)'); gr.addColorStop(1, 'rgba(255,190,90,0)');
+    x.fillStyle = gr; x.translate(256, 256); for (var r = 0; r < 24; r++) { x.rotate(Math.PI * 2 / 24); x.beginPath(); x.moveTo(0, 0); var w = r % 2 ? 0.05 : 0.09; x.lineTo(256 * Math.cos(-w), 256 * Math.sin(-w)); x.lineTo(256 * Math.cos(w), 256 * Math.sin(w)); x.closePath(); x.fill(); }
+    var tx = new THREE.CanvasTexture(rc); tx.encoding = THREE.sRGBEncoding; var sb = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: tx, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, fog: false, toneMapped: false, opacity: 0 })); sb.position.set(0, -50, -50); sb.renderOrder = -1; K.sc.add(sb); K.__sb = sb; } catch (e) {}
+  var ob = K.sc.onBeforeRender; K.sc.onBeforeRender = function () { ltNorm(K); if (ob) { return ob.apply(this, arguments); } };
+  // den første hele kompileringen rett etter byggingen hoppes over: scenevarmingen (LYS4) tar den samme scenen i biter
+  K.__skip1 = !window.__kw3ChunkOld;
+  var oc = K.R.compile; K.R.compile = function (s) { if (s === K.sc) { if (K.__skip1) { K.__skip1 = false; return; } ltNorm(K); } return oc.apply(this, arguments); };
+}
+// LYS4: scenevarmingen (25 filmscener) kompilerte en hel scene i én R.compile (3–5 s frys på Mac). Nå: én scene om gangen,
+// i biter på 10 synlige deler per ledig øyeblikk, med pause når en gjest blir med eller noe animeres. window.__kw3ChunkOld = gammel.
+var oWM = kw3WarmModes;
+function wmSetup(K, m, tmp, first) {
+  kw3Mode(m); if (m === 'trl') { Object.keys(KW3_TRL).forEach(function (k) { kw3TrlSet(k, null); }); Object.keys(K.trl).forEach(function (k) { K.trl[k].g.visible = true; }); } if (m === 'ko') { if (!K.fx) { kw3Fx(K); } K.fx.g.visible = true; } if (m === 'pho' && K.pho) { K.pho.labs.forEach(function (l) { l.s.visible = true; }); K.pho.lz.visible = true; } if (m === 'chain' && K.ch) { K.ch.sh.visible = true; } if (m === 'sab') { kw3Orb(K, '\ud83d\udca5'); K.orb.g.visible = true; K.orb.g.children[0].visible = K.orb.em.visible = true; K.orb.tr.forEach(function (q) { q.visible = true; }); }
+  if (m === 'avis') { kw3Paper(K, { date: '', kick: '', head: 'Elgfest', fs: 44, cap: '', ims: [] }); }
+  if (K.mode !== 'win' || first) { K.conf.visible = true; K.crown.visible = true; }
+  K.cam.position.set(0, 4, 16); K.cam.lookAt(0, 3, 0); K.cam.fov = 38; K.cam.updateProjectionMatrix(); if (tmp) { tmp.visible = true; }
+}
+function wmClean(K, tmp) { if (tmp) { tmp.visible = false; } if (K.orb) { K.orb.g.visible = false; K.orb.tr.forEach(function (q) { q.visible = false; }); } K.conf.visible = false; K.crown.visible = false; if (K.fx) { K.fx.g.visible = false; } if (K.pho) { K.pho.labs.forEach(function (l) { l.s.visible = false; }); } if (K.ch) { K.ch.sh.visible = false; } }
+kw3WarmModes = function (done) {
+  if (window.__kw3ChunkOld) { return oWM(done); }
+  var K = KW3; if (!K || K.busy || K.live || K.modesWarm) { return false; }
+  K.modesWarm = 1; var ms = ['win', 'lead', 'spy', 'ko', 'gavel', 'sab', 'avis', 'scale', 'time', 'fin', 'slot', 'cat', 'apr', 'lie', 'f1', 'open', 'chain', 'pho', 'gal', 'meas', 'lin', 'proj', 'trl', 'aw', 'win'], i = 0, b = 0, list = null, ric = window.requestIdleCallback || function (f) { return setTimeout(f, 120); };
+  var tk = Object.keys(K.tex)[0], tmp = tk ? new THREE.Sprite(new THREE.SpriteMaterial({ map: K.tex[tk], transparent: true, alphaTest: 0.04 })) : null; if (tmp) { tmp.position.set(0, 0, 0.8); tmp.scale.set(2, 3.3, 1); tmp.visible = false; K.sc.add(tmp); }
+  function later(ms0) { setTimeout(function () { ric(step, { timeout: 2500 }); }, ms0); }
+  function step() {
+    if (KW3 !== K) { return; }
+    if (K.live || K.busy || quietNow()) { list = null; later(1500); return; }
+    var m = ms[i]; if (!m) { if (tmp) { K.sc.remove(tmp); tmp.material.dispose(); } K.modesWarm = 2; if (done) { done(); } return; }
+    try {
+      wmSetup(K, m, tmp, i === 0);
+      if (!list) { list = []; K.sc.traverseVisible(function (o) { if ((o.isMesh || o.isSprite || o.isPoints || o.isLine) && o.material) { list.push(o); } }); b = 0; }
+      var on = new Set(list.slice(b, b + 10)), keep = new Set(), saved = [];
+      on.forEach(function (o) { var q = o.parent; while (q && !keep.has(q)) { keep.add(q); q = q.parent; } });
+      list.forEach(function (o) { if (!on.has(o) && !keep.has(o) && o.visible) { o.visible = false; saved.push(o); } });
+      try { K.R.compile(K.sc, K.cam); } finally { saved.forEach(function (o) { o.visible = true; }); }
+      b += 10;
+    } catch (e) { b = 1e9; }
+    try { wmClean(K, tmp); } catch (e2) {}
+    if (!list || b >= list.length) { list = null; i++; later(250); } else { later(60); }
+  }
+  ric(step, { timeout: 2500 }); return true;
+};
+var oBuild = kw3Build; kw3Build = function () { var r = oBuild.apply(this, arguments); try { ltInstall(KW3); } catch (e) {} return r; };
+window.__kw3WarmDbg = function () { var K = KW3, ps = []; try { ps = kqPlayers(); } catch (e) { return 'kqP ' + e.message; } return JSON.stringify({ K: !!K, kb: K && K.busy, live: K && K.live, busy: busy, fm: fmBusy, n: ps.length, todo: K ? ps.filter(function (p) { return !get(K, p); }).length : -1, q: quietNow() }); };
+window.__kw3SbDbg = function () { var K = KW3; return [JSON.stringify({ sb: !!(K && K.__sb), op: K && K.__sb && K.__sb.material.opacity, sc: K && K.__sb && K.__sb.scale.x, heroI: K && K.heroI, mode: K && K.mode, lt: K && K.__ltOn, hg: !!(K && K.hg), dims: cur.map(function (H) { return H.dim; }) })]; };
+window.__kw3LysCnt = function () { var K = KW3; if (!K) { return null; } ltNorm(K); var c = {}; K.sc.traverseVisible(function (o) { if (o.isLight) { var k = ltCat(o); c[k] = (c[k] || 0) + 1; } }); return c; };
+window.__kw3LightInv = function (ms) { var K = KW3; if (!K) { return ['noK']; } var out = []; (ms || ['win', 'lead', 'spy', 'ko', 'gavel', 'sab', 'avis', 'scale', 'time', 'fin', 'slot', 'cat', 'apr', 'lie', 'f1', 'open', 'chain', 'pho', 'gal', 'meas', 'lin', 'proj', 'trl', 'aw']).forEach(function (m) { try { kw3Mode(m); } catch (e) { out.push(m + ' ERR ' + e.message); return; } ltNorm(K); var c = {}, all = 0; K.sc.traverse(function (o) { if (o.isLight) { all++; } }); K.sc.traverseVisible(function (o) { if (o.isLight) { var k = o.type + (o.castShadow ? '*' : ''); c[k] = (c[k] || 0) + 1; } }); out.push(m + ' all=' + all + ' ' + JSON.stringify(c) + ' sm=' + K.R.shadowMap.enabled + ' fog=' + !!K.sc.fog + ' tm=' + K.R.toneMapping); }); return [out.join('\n')]; };
 window.__kw3ModeTest = function (mode, n, ts) { var ps = kqPlayers().slice(0, n), K = kw3Ready(ps, [ps[0].k], mode); if (!K) { return null; } K.t0 = performance.now(); kw3Aim(0); var out = []; ts.forEach(function (t) { if (t > 1.2 && K.won < 0) { kw3Won(); } kw3Frame(t, 0.016); out.push(K.cv.toDataURL('image/jpeg', 0.8)); }); return out; };
 window.__kw3TrlTest = function (id, ts) { var K = kw3Ready(kqPlayers().slice(0, id === 'hvem' ? 6 : 2), [], 'trl'); if (!K) { return null; } kw3TrlSet(id, '#FFD166', 'sans-serif'); K.t0 = performance.now(); var out = []; ts.forEach(function (t) { kw3Frame(t, 0.016); out.push(K.cv.toDataURL('image/jpeg', 0.8)); }); return out; };
 /* Stafetten: med 5+ figurer løftes og krympes det ferdige arket litt, så det ikke dekker figurene midt i rekka */
@@ -29600,6 +29703,7 @@ html[data-kul=bar] #phone::before{background-image:url(/elgfest/studio/m-bar.jpg
     var cloth = new THREE.Mesh(new THREE.PlaneGeometry(1.2, 0.75, 12, 4), new THREE.MeshStandardMaterial({ map: flT, roughness: 0.8, side: THREE.DoubleSide })); cloth.position.set(0.62, 2.0, 0); fl.add(cloth); g.userData.cloth = cloth; g.userData.cb = cloth.geometry.attributes.position.array.slice();
     var base = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.36, 0.1, 24), blk); base.position.y = 0.05; fl.add(base);
     fl.position.set(7.5, 0, -0.4); g.add(fl); g.userData.fl = fl;
+    g.userData.sp = sparks(g, 16, 0xffe0a0, 0.09); g.userData.gl = glint(g, 0xffd27a);
     return g;
   }, pose: function (F, g, t) {
     var u = g.userData; common(t, 0xffe08a, 0.4);
@@ -29610,7 +29714,10 @@ html[data-kul=bar] #phone::before{background-image:url(/elgfest/studio/m-bar.jpg
     var pa = u.cloth.geometry.attributes.position, cb = u.cb; for (var i = 0; i < pa.count; i++) { var x0 = cb[i * 3]; pa.array[i * 3 + 2] = 0.08 * Math.sin(x0 * 5 - t * 8) * (x0 + 0.6); } pa.needsUpdate = true;
     // kamera: rir langs båndet fra hylsa til flagget, så vidt bilde
     if (t < 1.4) { var c = sm(0.2, 1.4, t), hx = -4.7 + len; F.cam.position.set(L(-7.2, hx - 2.2, c), 1.6, 3.6); F.cam.lookAt(L(-4.8, hx + 0.8, c), 0.3, 0); F.cam.fov = 40; }
-    else { var c2 = sm(1.4, 2.7, t); F.cam.position.set(L(1.0, 0.6, c2), L(1.8, 2.2, c2), L(10, 12, c2)); F.cam.lookAt(L(2.5, 1.3, c2), 0.9, 0); F.cam.fov = 42; }
+    else if (window.__bmOld) { var c2 = sm(1.4, 2.7, t); F.cam.position.set(L(1.0, 0.6, c2), L(1.8, 2.2, c2), L(10, 12, c2)); F.cam.lookAt(L(2.5, 1.3, c2), 0.9, 0); F.cam.fov = 42; }
+    else { // lavt motbilde fra flagget tilbake langs båndet: avstanden blir dyp og tydelig
+      var c3 = sm(1.4, 2.7, t); F.cam.position.set(L(11.4, 12.0, c3), L(1.0, 1.3, c3), L(4.6, 5.2, c3)); F.cam.lookAt(L(3.6, 2.8, c3), L(0.9, 1.0, c3), -0.4); F.cam.fov = L(46, 42, c3); }
+    if (u.sp) { var dl = t - 1.6; poseSparks(u.sp, { x: 7.5, y: 0.2, z: -0.4 }, window.__bmOld ? -1 : dl, 0.6); poseGlint(u.gl, t - 1.55, 0.6, 7.0, 8.2, 2.2, 0.8, window.__bmOld ? 0 : 5); }
     F.cam.updateProjectionMatrix();
   } };
   MAP.bm = 'bmfilm';
