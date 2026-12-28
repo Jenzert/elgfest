@@ -9926,7 +9926,7 @@ if (sz) { var mb = $('mooseBox'); if (mb) { void mb.offsetWidth; } requestAnimat
 }
 function hearts(n, set) { var mb = $('mooseBox'); if (!mb) { return; } var q = stagePos(mb); if (!q.w) { return; } for (var i = 0; i < (n || 12); i++) { (function (i) { setTimeout(function () { var e = h('span', 'lheart', pick(set || ['❤', '💕', '💖'])); e.style.left = (q.x + q.w * (0.3 + Math.random() * 0.4)) + 'px'; e.style.top = (q.y + q.h * 0.3) + 'px'; e.style.setProperty('--dx', (Math.random() * 160 - 80) + 'px'); e.style.fontSize = (26 + Math.random() * 26) + 'px'; stage.appendChild(e); setTimeout(function () { e.remove(); }, 2600); }, i * 120); })(i); } }
 async function loveBeat() { mood('forelsket'); hearts(14); SFX.play('swoon'); await wait(1900); }
-function ladyBuild(e) { if (!ladies) { ladies = true; [[-1, 1, 0.5], [1, 2, -0.5]].forEach(function (g) { e.addGuest(buildElg(THREE, null, 1280, 720, { host: e, lady: g[1], side: g[0], yaw: g[2] })); }); } } /*LAGG6*/
+function ladyBuild(e) { if (!ladies) { ladies = true; [[-1, 1, 0.5], [1, 2, -0.5]].forEach(function (g) { e.addGuest(buildElg(THREE, null, 1280, 720, { host: e, lady: g[1], side: g[0], yaw: g[2] })); }); /*JEVN1: kompiler damenes skyggeprogrammer i lobbyen, så elgens entré ikke fryser*/ try { if (e.renderer && e.scene && e.camera) { e.renderer.compile(e.scene, e.camera); } } catch (x) {} } } /*LAGG6*/
 (function lw() { setTimeout(function () { if (ladies) { return; } if (H.phase === 'lobby' && (!window.__warmOk || __warmOk())) { (window.requestIdleCallback || function (f) { return setTimeout(f, 50); })(function () { if (!ladies && H.phase === 'lobby' && (!window.__animNow || !__animNow())) { try { M(function (e) { ladyBuild(e); }); } catch (x) {} } else { lw(); } }, { timeout: 3000 }); } else { lw(); } }, 12000); })();
 function withLadies(on) {
 M(function (e) {
@@ -9938,8 +9938,9 @@ var sayTok = 0, bubble = $('bubble'), THINK = false;
 function say(txt, mood, hold) {
 if (mood) { THINK = false; } if (mood === 'ler' && Math.random() < 0.2) { mood = 'tunge'; }
 if (Array.isArray(txt)) { txt = pick(txt); }
-var tk = ++sayTok, wasOn = bubble.classList.contains('on'); bubble.textContent = ''; bubble.setAttribute('aria-label', txt); bubble.classList.add('on'); if (wasOn) { bubble.classList.remove('swap'); void bubble.offsetWidth; bubble.classList.add('swap'); }
-var ci = 0; (function type() { if (tk !== sayTok) { return; } ci = Math.min(txt.length, ci + 2); bubble.textContent = txt.slice(0, ci); if (ci < txt.length) { var rs = document.createElement('span'); rs.className = 'brest'; rs.textContent = txt.slice(ci); bubble.appendChild(rs); setTimeout(type, 28); } })();
+var tk = ++sayTok, wasOn = bubble.classList.contains('on'); bubble.textContent = ''; bubble.setAttribute('aria-label', txt); bubble.classList.add('on'); if (wasOn) { bubble.classList.remove('swap'); requestAnimationFrame(function () { requestAnimationFrame(function () { if (tk === sayTok) { bubble.classList.add('swap'); } }); }); } /*JEVN2: ingen tvungen omberegning av hele siden*/
+var ci = 0, bv = document.createTextNode(''), br = document.createElement('span'); br.className = 'brest'; br.textContent = txt; bubble.textContent = ''; bubble.appendChild(bv); bubble.appendChild(br);
+(function type() { if (tk !== sayTok) { return; } ci = Math.min(txt.length, ci + 2); bv.data = txt.slice(0, ci); if (ci < txt.length) { br.firstChild.data = txt.slice(ci); setTimeout(type, 28); } else { bubble.textContent = txt; } })(); /*JEVN3: skriver i eksisterende tekstnoder i stedet for å bygge nye 35 ganger i sekundet*/
 M(function (e) { e.set('talking', true); if (mood) { e.set('mood', mood); } });
 var talk = Math.min(5200, 600 + txt.length * 55);
 var vd = typeof STEMME !== 'undefined' ? STEMME.play(txt) : 0; if (vd) { talk = Math.max(talk * 0.5, vd * 1000 + 120); }
@@ -27924,6 +27925,9 @@ html.pask .bqc::before{content:"";position:absolute;right:84px;top:-38px;width:5
 html.pask #stage .dgFrost{display:block;position:absolute;inset:0;pointer-events:none;z-index:6;mix-blend-mode:screen;background:radial-gradient(ellipse 560px 400px at 4% 40%,rgba(255,196,90,.17),rgba(255,170,60,.06) 50%,transparent 72%),radial-gradient(ellipse 900px 160px at 50% 0,rgba(255,236,180,.08),transparent 70%)}
 html.lett .bqc::before{animation:none}
 @media (prefers-reduced-motion:reduce){.bqc::before{animation:none!important}}
+/* jevnt spill (JEVN4): folien på duellkortene og QR-glansen tegnet om flatene i det uendelige. Nå glinser folien tre ganger, og QR-glansen bruker bare gjennomsiktighet. Ta ut: slett blokken */
+html .shirt.win::after,html .acard.win::after{animation-iteration-count:1,3!important}
+@keyframes realQrGlans{0%,70%{opacity:.85}82%{opacity:1}100%{opacity:.85}}
 
 </style>
 <script id="studioJs">/* STUDIO: legger studio-lagene inn i #stage .bg og slår dem på utenfor lobbyen */
