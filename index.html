@@ -10319,7 +10319,7 @@ if (H.phase === 'sguess' && it.x == null && pr.sg && pr.sg.id === it.id) { var g
 var Q = H.qz;
 if (Q && H.phase === 'qsab' && pr.qs && pr.qs.id === Q.id && k === Q.by && !Q.sab && Q.so.indexOf(pr.qs.e) >= 0 && P(pr.qs.k) && pr.qs.k !== k) { Q.sab = { by: k, k: pr.qs.k, e: pr.qs.e }; changed = true; }
 if (Q && H.phase === 'qask' && pr.qa && pr.qa.id === Q.id && Q.ans[k] == null && typeof pr.qa.o === 'number' && pr.qa.o >= 0 && pr.qa.o < 4) { Q.ans[k] = { o: pr.qa.o, t: Date.now() - Q.t0 }; changed = true; }
-if (changed) { renderTiles(); renderWho(); whoProgress(); spyProgress(); quizProgress(); pushState(); var nowN = performance.now(); if (nowN - (H.nodT || 0) > 900) { H.nodT = nowN; M(function (e) { e.set('nodAt', nowN); }); } }
+if (changed) { renderTiles(); renderWho(); whoProgress(); spyProgress(); quizProgress(); pushState(); var nowN = performance.now(); if (nowN - (H.nodT || 0) > 900) { H.nodT = nowN; M(function (e) { e.set('nodAt', nowN); }); /*ELGLIV-SE*/ try { if (nowN - (H.seT || 0) > 2200 && typeof elgReact === 'function') { var sp_ = H.players.filter(function (q) { return q.k === k; })[0], fe_ = sp_ && document.querySelector('#stage .figw[data-c="' + sp_.c + '"]'); if (fe_) { var rb_ = fe_.getBoundingClientRect(); if (rb_.width > 10) { H.seT = nowN; elgReact('look', Math.max(-1, Math.min(1, ((rb_.left + rb_.width / 2) / innerWidth - 0.5) * 2.2))); } } } } catch (er) {} } }
 }
 
 // ---- state out to phones ----
