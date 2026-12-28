@@ -5066,7 +5066,7 @@ D.accessory = accessory;
 function buildElg(THREE, canvas, W, H, OPT) {
 OPT = OPT || {};
 /*ELGLIV-GEST*/ var GS = [[0, 2.9], [2.9, 7.6], [7.6, 11.0], [12.5, 15.2], [15.2, 17.8], [17.8, 19.2], [19.2, 22.65], [22.65, 24.05], [24.05, 27.6], [27.6, 31]], gsQ = [], gsI = -1, gsT0 = 0, gsGap = 0, gsLast = -1;
-function c31v(t) { if (!window.__elgLiv || window.__elgFast31) { return t % 31; } if (t < gsT0 - 1) { gsI = -1; gsGap = 0; }
+function c31v(t) { if (!window.__elgLiv || window.__elgFast31) { return t % 31; } /*ELGLIV-INTRO*/ if (!LADY && state && state.intro) { gsI = -1; gsGap = t + 1.5; return 11.6; } if (t < gsT0 - 1) { gsI = -1; gsGap = 0; }
   if (gsI >= 0) { var g = GS[gsI], dt = t - gsT0; if (dt < g[1] - g[0]) { return g[0] + dt; } gsLast = gsI; gsI = -1; gsGap = t + 0.8 + Math.random() * 4.2; }
   if (t < gsGap) { return 11.6; }
   if (!gsQ.length) { gsQ = GS.map(function (x, k) { return k; }).sort(function () { return Math.random() - 0.5; }); if (gsQ[0] === gsLast) { gsQ.push(gsQ.shift()); } }
@@ -6387,15 +6387,16 @@ if (perf.low || OPT.noAdapt) { return; }
 if (perf.last) { perf.sum += now - perf.last; perf.n++; }
 perf.last = now;
 if (perf.n === 90) {
-if (perf.sum / perf.n > 34) {
+if (perf.sum / perf.n > 34) { /*ELGLIV-LAV*/ if (window.__elgLiv && !HOST && canvas) { if (skLow > 0.75) { skLow *= 0.85; skT = 0; } perf.n = 0; perf.sum = 0; return; }
 perf.low = true; renderer.setPixelRatio(1); renderer.setSize(W, H, false);
 renderer.shadowMap.enabled = false; scene.traverse(function (o) { if (o.material) { o.material.needsUpdate = true; } });
 }
 perf.n = 0; perf.sum = 0;
 }
 }
+/*ELGLIV-SKARP*/ var skT = 0, skLow = 1, skP = 0; function skarp(now) { if (HOST || !canvas || !window.__elgLiv || now - skT < 1000) { return; } skT = now; var r = canvas.getBoundingClientRect(); if (!r.width) { return; } var dpr = Math.min(window.devicePixelRatio || 1, 2), p = Math.max(0.5, Math.min(2, dpr * r.width / W * 1.1 * skLow)); p = Math.round(p * 8) / 8; if (Math.abs(p - skP) > 0.12) { skP = p; renderer.setPixelRatio(p); renderer.setSize(W, H, false); } }
 function frame(now) {
-adapt(now);
+skarp(now); adapt(now);
 var t = (now - t0) / 1000;
 var mood = state.mood;
 var per = mood === 'ler' ? 0.8 : 3.8;
@@ -6405,7 +6406,7 @@ var yaw = (OPT.yaw != null ? OPT.yaw : 0.28) + (mood === 'ler' ? 0.06 : 0.2) * s
 // game-start intro: camera pulls back, arms open, the two ladies slide in, arms close around them
 var it = (!LADY && state.intro) ? t - state.intro : -1, openA = 0, hugA = 0;
 if (it >= 0) {
-openA = smooth(0, 0.8, it) * (1 - smooth(2.3, 3.1, it)); hugA = smooth(2.3, 3.1, it);
+/*ELGLIV-HUG*/ var hA_ = window.__elgLiv ? 1.0 : 2.3, hB_ = window.__elgLiv ? 1.6 : 3.1; openA = smooth(0, 0.8, it) * (1 - smooth(hA_, hB_, it)); hugA = smooth(hA_, hB_, it);
 var pull = smooth(0, 1.4, it); camera.position.lerpVectors(CAM0, new THREE.Vector3(0, 4.0, 26), pull); camera.lookAt(LOOK0.clone().lerp(new THREE.Vector3(0, 3.2, 0), pull));
 guests.forEach(function (g) { var u = Math.min(1, Math.max(0, (it - 0.7) / 1.9)), back = 1 + 2.7 * Math.pow(u - 1, 3) + 1.7 * Math.pow(u - 1, 2); g.set('x', g.side * lerp(19, 5.3, back)); g.set('z', -1.9); g.set('vis', it > 0.5); g.set('hug', hugA); /*ELGLIV-DAMER*/ g.set('mood', mood === 'forelsket' ? 'himle' : mood === 'ler' || mood === 'jubel' ? 'jubel' : 'chill'); if (!window.__elgLiv && !OPT.livTest) { g.set('lookAt', 0); } else { var gph = t * 0.31 + g.side * 2.1, gk = Math.sin(gph) * Math.sin(gph * 2.3 + 1); g.set('lookAt', state.talking ? -g.side * (0.7 + 0.15 * Math.sin(t * 0.9 + g.side)) : gk > 0.55 ? -g.side * 0.6 : gk < -0.6 ? g.side * 0.35 : 0); } g.tick(now); });
 yaw = 0.06 * s;
@@ -10313,6 +10314,7 @@ var talk = Math.min(5200, 600 + txt.length * 55);
 var vd = typeof STEMME !== 'undefined' ? STEMME.play(txt) : 0; if (vd) { talk = Math.max(talk * 0.5, vd * 1000 + 120); }
 setTimeout(function () { if (tk === sayTok) { M(function (e) { e.set('talking', false); }); } }, talk);
 setTimeout(function () { if (tk === sayTok) { bubble.classList.remove('on'); } }, talk + (hold || 2600));
+/*ELGLIV-SAYT*/ return talk;
 }
 function mood(m) { M(function (e) { e.set('mood', m); }); }
 // the moose reacts to what happens: glance at a side, nod, short quips; other modules can call elgReact too
@@ -10569,7 +10571,7 @@ H.run++; H.used = {}; H.players.forEach(function (p) { p.s = 0; p.gain = 0; p.aw
 var go = (async function () {
 phase('intro'); await lobbyOut(); await crt(); show('s-title'); $('s-title').classList.remove('go');
 setLayout('wide'); withLadies(true); phase('intro'); info(''); await wait(900); await loveBeat();
-say(LINES.intro[0], 'chill', 1800); await wait(3600); say(LINES.intro[1], 'chill', 1500); await wait(3200);
+/*ELGLIV-INTROW*/ var td0 = say(LINES.intro[0], 'chill', 1800); await wait(Math.max(3600, (td0 || 0) + 700)); var td1 = say(LINES.intro[1], 'chill', 1500); await wait(Math.max(3200, (td1 || 0) + 900));
 withLadies(false); setLayout('corner');
 await playRound(1);
 if (!(window.MIKS && MIKS.active)) { await playRound(2); }
@@ -13588,7 +13590,7 @@ say(id === 'tegn' ? 'Elgtegning. Ta fram den indre kunstneren. Eller den ytre. J
 pushState();
 }
 var RULES = { dilem: ['Velg mellom to ting på mobilen', 'Gjett hva flertallet valgte', 'Riktig gjetning gir poeng'], refleks: ['Se på TV-en, ikke mobilen', 'Trykk samme farge og form på mobilen', 'Raskest får mest. Ikke trykk på Kongla!'], skrev: ['Svar ærlig på et spørsmål om deg selv', 'Ett og ett svar vises på TV-en', 'Gjett hvem som skrev det. Lur de andre!'], svar: ['Svar på to spørsmål på mobilen', 'To svar møtes i duell', 'Alle stemmer på det morsomste'], tegn: ['Tegn en hemmelig setning', 'Finn på falske titler', 'Gjett hvilken som er ekte'], bloff: ['Fyll hullet med en løgn', 'Finn den sanne kula', 'Poeng for å lure andre'], hvem: ['Stem på den som passer best', 'Gjett hvem som fikk flest', 'Riktig gjetning gir poeng'], slag: ['Tegn noe og skriv slagord', 'Elgen blander alt', 'Stem fram beste t-skjorte'], quiz: ['Svar raskt på mobilen', 'Sistemann får sabotere', 'Siste spørsmål gir dobbelt'], auk: ['Tegn en skatt', 'By på de andres skatter', 'Elgen takserer til slutt'], staf: ['Skriv en rar setning', 'Neste tegner, neste gjetter', 'Se hvor galt det gikk'], tid: ['Alle får samme hendelse', 'Plasser den på tidslinja di på mobilen', 'Riktig plass: kortet er ditt'], est: ['Alle får samme spørsmål med et tall som svar', 'Dra spaken på mobilen og lås svaret', 'Nærmest får mest. Treffer du blink, får du bonus'], raad: ['De fleste er elger. Noen er hemmelige ulver', 'Diskuter mens klokka går', 'Stem ut én på mobilen. Elgene vinner når alle ulvene er ute'], spion: ['Alle får et hemmelig ord, bortsett fra spionen', 'Gi et hint på ett ord', 'Stem ut spionen. Spionen kan redde seg ved å gjette ordet'] };
-async function ladyIntro(line) { show('s-title'); $('s-title').classList.remove('go'); $('titleBig').textContent = ''; $('titleSub').textContent = ''; $('titleRules').textContent = ''; setLayout('wide'); withLadies(true); await wait(700); await loveBeat(); say(line, 'chill', 2600); await wait(4200); withLadies(false); setLayout('corner'); await wait(500); }
+async function ladyIntro(line) { show('s-title'); $('s-title').classList.remove('go'); $('titleBig').textContent = ''; $('titleSub').textContent = ''; $('titleRules').textContent = ''; setLayout('wide'); withLadies(true); await wait(700); await loveBeat(); /*ELGLIV-LADYW*/ var tdL = say(line, 'chill', 2600); await wait(Math.max(4200, (tdL || 0) + 900)); withLadies(false); setLayout('corner'); await wait(500); }
 function floatReact(p, ei) { SFX.play('pop');
 var e = REACTS[ei] || REACTS[0]; if (!stage.animate) { return; }
 var d = h('div', 'rx'); d.appendChild(h('span', 'em', e)); d.appendChild(avaEl(p.a, 'happy', 30, p.c));
