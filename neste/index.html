@@ -18965,7 +18965,7 @@ function chunkCompile(K, H, done) { if (window.__kw3ChunkOld) { H.root.visible =
   (function step() { var K2 = KW3; if (!K2 || K2 !== K) { restore(); done(); return; } if (K2.live || K2.busy || quietNow()) { setTimeout(step, 1200); return; }
     (window.requestIdleCallback || function (f) { return setTimeout(f, 200); })(function () {
       if (K.live || K.busy || quietNow()) { setTimeout(step, 1200); return; }
-      window.__wfC = i + '/' + ms.length; try { ms.forEach(function (o, n) { o.visible = n >= i && n < i + 8 ? true : false; }); H.root.visible = true; H.hap.visible = true; if (H.f && H.f.h) { H.f.h.visible = true; } K.R.compile(K.sc, K.cam); } catch (e) {}
+      window.__wfC = i + '/' + ms.length; hv = H.hap.visible; fv = H.f && H.f.h ? H.f.h.visible : null; ms.forEach(function (o, n) { vis[n] = o.visible; }); try { ms.forEach(function (o, n) { o.visible = n >= i && n < i + 8 ? true : false; }); H.root.visible = true; H.hap.visible = true; if (H.f && H.f.h) { H.f.h.visible = true; } K.R.compile(K.sc, K.cam); } catch (e) {}
       H.root.visible = false; H.hap.visible = hv; if (fv !== null) { H.f.h.visible = fv; } restore(); i += 8; if (i >= ms.length) { done(); return; } setTimeout(step, 120); }, { timeout: 2500 }); })();
 }
 
@@ -19123,7 +19123,20 @@ kw3HeroFrame = function (t, dt) {
   cur.forEach(function (H) { if (Hs.indexOf(H) < 0) { H.root.visible = false; if (H.spr) { H.spr.material.visible = true; } H.spr = null; } });
   cur = Hs; want.forEach(function (w, n) { sync(K, w[0], Hs[n], t, w[1]); });
   flatSwap(K, want.map(function (w) { return w[0]; }));
+  koFx(K, t, want, Hs);
 };
+function koFx(K, t, want, Hs) { var KS = K.__ks; if (!KS) { return; }
+  var on = (K.mode === 'ko' || (K.mode === 'sab' && !window.__sabLoftOld)) && K.koHit >= 0 && t > K.koHit && !window.__koLoftOld, Hl = null, fl = null;
+  if (on) { K.figs.forEach(function (f2) { if (!f2.win) { var H2 = get(K, f2.p); if (H2 && H2.root.visible) { Hl = H2; fl = f2; } } }); }
+  if (!on || !Hl) { KS.g.position.set(0, -50, -50); KS.st.forEach(function (s) { s.material.opacity = 0; }); KS.ring.material.opacity = 0; return; }
+  var kh = t - K.koHit, hp = new THREE.Vector3(); Hl.f.head.getWorldPosition(hp); var sc = Hl.root.scale.y * (Hl.hgt || 1), r = Math.max(0.5, sc * 0.22);
+  KS.g.position.set(0, 0, 0);
+  // sjokkbølge i treffet
+  var rq = kh; KS.ring.position.copy(hp); KS.ring.lookAt(K.cam.position); KS.ring.scale.setScalar(Math.max(0.01, sc * (0.15 + rq * 1.6))); KS.ring.material.opacity = rq < 0.5 ? 0.9 * (1 - rq / 0.5) : 0;
+  // stjerner i ring over hodet, kommer når taperen har landet
+  var sk = Math.max(0, Math.min(1, (kh - 0.45) / 0.4));
+  KS.st.forEach(function (s, j) { var a = kh * 3.2 + j * Math.PI * 2 / 5; s.position.set(hp.x + Math.cos(a) * r * 1.6, hp.y + r * 0.9 + Math.sin(a * 2) * r * 0.12, hp.z + Math.sin(a) * r * 0.9); s.scale.setScalar(r * (1.5 + 0.3 * Math.sin(kh * 6 + j))); s.material.opacity = sk * (0.75 + 0.25 * Math.sin(kh * 5 + j * 1.3)); s.material.rotation = kh * 2 + j; });
+}
 // når nærbildet er over: pappfiguren tilbake
 // avisforsiden (Skogsposten): portrettfoto av 3D-figuren i stedet for pappfiguren, rendret én gang i ledig tid
 var BK = null;
@@ -19207,6 +19220,12 @@ function ltInstall(K) { if (!K || K.__ltOn || !K.R || !K.sc) { return; } K.__ltO
   try { var rc = document.createElement('canvas'); rc.width = rc.height = 512; var x = rc.getContext('2d'), gr = x.createRadialGradient(0, 0, 30, 0, 0, 256); gr.addColorStop(0, 'rgba(255,236,190,.9)'); gr.addColorStop(0.3, 'rgba(255,205,110,.45)'); gr.addColorStop(0.75, 'rgba(255,180,80,.12)'); gr.addColorStop(1, 'rgba(255,170,70,0)');
     x.filter = 'blur(5px)'; x.fillStyle = gr; x.translate(256, 256); for (var r = 0; r < 32; r++) { x.rotate(Math.PI * 2 / 32); x.beginPath(); x.moveTo(0, 0); var w = r % 2 ? 0.025 : 0.055; x.lineTo(256 * Math.cos(-w), 256 * Math.sin(-w)); x.lineTo(256 * Math.cos(w), 256 * Math.sin(w)); x.closePath(); x.fill(); }
     var tx = new THREE.CanvasTexture(rc); tx.encoding = THREE.sRGBEncoding; var sb = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: tx, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, fog: false, toneMapped: false, opacity: 0 })); sb.position.set(0, -50, -50); sb.renderOrder = -1; K.sc.add(sb); K.__sb = sb; } catch (e) {}
+  // KO: stjerner som går i ring over hodet på taperen + sjokkbølge i treffet (laget her, står usynlige i scenen så de kompileres i lobbyen)
+  try { var scv = document.createElement('canvas'); scv.width = scv.height = 128; var y = scv.getContext('2d'); y.translate(64, 64); y.fillStyle = '#fff3b0'; y.shadowColor = 'rgba(255,220,120,.9)'; y.shadowBlur = 14; y.beginPath(); for (var q = 0; q < 10; q++) { var rr = q % 2 ? 22 : 52, aa = -Math.PI / 2 + q * Math.PI / 5; y.lineTo(rr * Math.cos(aa), rr * Math.sin(aa)); } y.closePath(); y.fill();
+    var stT = new THREE.CanvasTexture(scv); stT.encoding = THREE.sRGBEncoding; var KS = { st: [], g: new THREE.Group() };
+    for (var q2 = 0; q2 < 5; q2++) { var spr = new THREE.Sprite(new THREE.SpriteMaterial({ map: stT, transparent: true, depthWrite: false, opacity: 0, toneMapped: false })); KS.g.add(spr); KS.st.push(spr); }
+    KS.ring = new THREE.Mesh(new THREE.RingGeometry(0.8, 1.0, 64), new THREE.MeshBasicMaterial({ color: 0xfff0c0, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, fog: false, toneMapped: false, side: THREE.DoubleSide, opacity: 0 })); KS.g.add(KS.ring);
+    KS.g.position.set(0, -50, -50); K.sc.add(KS.g); K.__ks = KS; } catch (e) {}
   var ob = K.sc.onBeforeRender; K.sc.onBeforeRender = function () { ltNorm(K); if (ob) { return ob.apply(this, arguments); } };
   // den første hele kompileringen rett etter byggingen hoppes over: scenevarmingen (LYS4) tar den samme scenen i biter
   K.__skip1 = !window.__kw3ChunkOld;
