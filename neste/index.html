@@ -18534,7 +18534,7 @@ function build(K, p) {
   // føttene på y = 0 og høyden målt, så figuren kan skaleres til pappfigurens størrelse
   f.g.updateMatrixWorld(true); var bx = new THREE.Box3().setFromObject(f.g); f.g.position.y = -bx.min.y; var hgt = bx.max.y - bx.min.y;
   // KW3-lyskasterne er stilt for flate pappfigurer som ikke tar lys; demp fargene så pelsen ikke brenner ut
-  var map = new Map(), k = window.__kw3HeroK || 0.42; root.traverse(function (o) { if (!o.isMesh) { return; } var cl = function (m) { if (!map.has(m)) { var c = m.clone(); if (c.color) { c.color.multiplyScalar(m.vertexColors ? Math.min(1, k * (window.__kw3VcK || 1.5)) : k); } if (c.emissive && m.color && !m.vertexColors && !m.emissiveMap && (!m.emissive || m.emissive.getHex() === 0)) { c.emissive.copy(m.color).multiplyScalar(window.__kw3HeroE || 0.16); if (m.map) { c.emissiveMap = m.map; } } else if (c.emissive) { c.emissive.multiplyScalar(k); } if (c.sheenColor) { c.sheenColor.multiplyScalar(k); } map.set(m, c); } return map.get(m); }; o.material = Array.isArray(o.material) ? o.material.map(cl) : cl(o.material); });
+  var map = new Map(), k = window.__kw3HeroK || 0.42; root.traverse(function (o) { if (!o.isMesh) { return; } var cl = function (m) { if (!map.has(m)) { var c = m.clone(), lf = lumFix(m, o); anis(c, K); if (c.color) { c.color.multiplyScalar((m.vertexColors ? Math.min(1, k * (window.__kw3VcK || 1.5)) : k) * lf); } if (c.emissive && m.color && !m.vertexColors && !m.emissiveMap && (!m.emissive || m.emissive.getHex() === 0)) { c.emissive.copy(m.color).multiplyScalar((window.__kw3HeroE || 0.16) * lf); if (m.map) { c.emissiveMap = m.map; } } else if (c.emissive) { c.emissive.multiplyScalar(k); } if (c.sheenColor) { c.sheenColor.multiplyScalar(k); } map.set(m, c); } return map.get(m); }; o.material = Array.isArray(o.material) ? o.material.map(cl) : cl(o.material); });
   var mats = []; map.forEach(function (c) { mats.push({ m: c, c: c.color ? c.color.clone() : null, e: c.emissive ? c.emissive.clone() : null }); });
   root.visible = false; K.sc.add(root);
   return { root: root, body: body, f: f, hap: hap, hgt: hgt, K: K, mats: mats, dim: 1 };
@@ -18575,6 +18575,24 @@ function warmFigModes() {
 kw3Warm = function () { oWarm(); var n = 0; (function wt() { if (KW3 && !KW3.busy) { setTimeout(warmFigs, 1500); return; } if (++n < 60) { setTimeout(wt, 1000); } })(); };
 var cur = [], V = new THREE.Vector3();
 function release() { cur.forEach(function (H) { H.root.visible = false; if (H.spr) { H.spr.material.visible = true; } H.spr = null; }); cur = []; }
+
+// lyse figurer (frosk, ugle, hvit pels) ble nesten hvite i de sterke kino-lysene. Mål hvor lys flaten egentlig er
+// (materialfarge × tekstur, eller hjørnefargene) og demp de lyseste mykt. window.__kw3LumOld = uten.
+var LUMC = typeof WeakMap === 'function' ? new WeakMap() : null, lumCv = null;
+function texLum(t) {
+  var im = t && t.image; if (!im || !(im.width > 0)) { return 1; } if (LUMC && LUMC.has(im)) { return LUMC.get(im); }
+  var v = 1; try { if (!lumCv) { lumCv = document.createElement('canvas'); lumCv.width = lumCv.height = 8; } var x = lumCv.getContext('2d', { willReadFrequently: true }); x.clearRect(0, 0, 8, 8); x.drawImage(im, 0, 0, 8, 8); var d = x.getImageData(0, 0, 8, 8).data, sm = 0, n = 0; for (var i = 0; i < d.length; i += 4) { if (d[i + 3] < 40) { continue; } sm += (0.3 * d[i] + 0.59 * d[i + 1] + 0.11 * d[i + 2]) / 255; n++; } v = n ? sm / n : 1; } catch (e) { v = 1; }
+  if (LUMC) { LUMC.set(im, v); } return v;
+}
+// strikketeksturene flimret (moiré) i nærbildene: skru opp anisotropisk filtrering én gang per tekstur
+function anis(c, K) { if (window.__kw3AnisOld) { return; } var mx = 8; try { mx = Math.min(8, K.R.capabilities.getMaxAnisotropy()); } catch (e) {} ['map', 'normalMap', 'bumpMap', 'roughnessMap'].forEach(function (q) { var t = c[q]; if (t && t.isTexture && t.anisotropy < mx) { t.anisotropy = mx; t.needsUpdate = true; } }); }
+function lumFix(m, o) {
+  if (!window.__kw3LumOn || !m.color || m.isMeshBasicMaterial) { return 1; } // av som standard: målingen traff også øyehvite og glans, og gjorde øynene matte
+  var c = m.color, lum = 0.3 * c.r + 0.59 * c.g + 0.11 * c.b;
+  if (m.vertexColors) { var a = o.geometry && o.geometry.attributes.color; if (!a) { return 1; } var st = Math.max(1, Math.floor(a.count / 400)), sm = 0, n = 0; for (var i = 0; i < a.count; i += st) { sm += 0.3 * a.getX(i) + 0.59 * a.getY(i) + 0.11 * a.getZ(i); n++; } lum *= n ? sm / n : 1; }
+  else if (m.map) { lum *= texLum(m.map); }
+  var th = window.__kw3LumT || 0.55, r = lum > th ? Math.pow(th / lum, 0.85) : 1; if (window.__kw3LumLog) { __kw3LumLog.push([m.name || m.type, m.vertexColors ? 'vc' : m.map ? 'map' : '-', +lum.toFixed(2), +r.toFixed(2)]); } return r;
+}
 // jubelstil per film: dans, takk og bukk, sjefen, piruett, vifting. Byttes for hver film og gjentas ikke to ganger på rad.
 var CEL = ['dans', 'bukk', 'spin', 'sjef', 'vift'], celLast = '', celBag = [];
 function celStyle(K) {
@@ -29765,14 +29783,15 @@ html[data-kul=bar] #phone::before{background-image:url(/elgfest/studio/m-bar.jpg
     var pl = new THREE.PointLight(0xffe0a0, 0, 9, 1.4); pl.position.set(0, 0.4, 2.5); g.add(pl); g.userData.pl = pl;
     g.userData.sp = sparks(g, 26, 0xffe6a8, 0.13); g.userData.gA = glint(g); g.userData.gB = glint(g);
     return g;
-  }, pose: function (F, g, t) {
-    var u = g.userData, hit = 0.52, out = 1.65;
+  }, pose: function (F, g, t, live) {
+    var u = g.userData, hit = 0.52, out = 1.65, vv = window.__vsVar || (live ? (live.vv || (live.vv = (window.__vsN = (window.__vsN || 0) + 1) % 2 ? 'a' : 'b')) : 'a');
     F.spots.forEach(function (s) { s.intensity = 0; }); F.beams.forEach(function (b) { b.material.opacity = 0; }); F.floor.visible = false; F.back.visible = true; F.key.intensity = 0.85; F.key.position.set(-3, 4, 10); F.rim.intensity = 0.3;
     var k = sm(0, 0.45, t), o = sm(out, out + 0.4, t);
-    u.L.position.set(L(-9, 0, k) - o * 9, 0, L(-1.5, -0.4, k)); u.L.rotation.y = L(1.1, 0, k) + o * 0.6; u.R.position.set(L(9, 0, k) + o * 9, 0, L(-1.5, -0.4, k)); u.R.rotation.y = -L(1.1, 0, k) - o * 0.6; var smv = smear(Math.min(1, t / 0.45)) + smear(Math.max(0, (t - out) / 0.4)); u.L.scale.x = u.R.scale.x = 1 + 0.18 * smv;
+    u.L.position.set(L(-9, 0, k) - o * 9, 0, L(-1.5, -0.4, k)); u.L.rotation.y = L(1.1, 0, k) + o * 0.6; u.R.position.set(L(9, 0, k) + o * 9, 0, L(-1.5, -0.4, k)); u.R.rotation.y = -L(1.1, 0, k) - o * 0.6; var smv = smear(Math.min(1, t / 0.45)) + smear(Math.max(0, (t - out) / 0.4)); u.L.scale.x = u.R.scale.x = 1 + 0.18 * smv; u.L.rotation.z = u.R.rotation.z = 0; u.L.scale.y = u.R.scale.y = 1;
+    if (vv === 'b') { /* variant: panelene smeller inn langs skråkanten, nedenfra og ovenfra, med vri */ u.L.position.set(L(-2.2, 0, k) - o * 9, L(-9, 0, k), L(-1.5, -0.4, k)); u.R.position.set(L(2.2, 0, k) + o * 9, L(9, 0, k), L(-1.5, -0.4, k)); u.L.rotation.set(0, o * 0.6, L(-0.5, 0, k)); u.R.rotation.set(0, -o * 0.6, L(-0.5, 0, k)); u.L.scale.x = u.R.scale.x = 1; u.L.scale.y = u.R.scale.y = 1 + 0.18 * smv; }
     poseGlint(u.gA, t - hit - 0.1, 0.9, -6, -0.5, 1.5, 0.95, 8); poseGlint(u.gB, t - hit - 0.1, 0.9, 6, 0.5, -1.5, 0.95, 8);
     var ck = Math.max(0, Math.min(1, (t - (hit - 0.18)) / 0.18)), wob = t > hit ? Math.exp(-(t - hit) * 6) * Math.sin((t - hit) * 26) * 0.25 : 0;
-    u.cp.visible = t > hit - 0.18; u.cp.position.set(0, 0.25, L(5, 0.4, ck * ck)); u.cp.rotation.set(wob, (1 - ck) * 6.283 * 1.5, -0.14 + wob * 0.4); u.cp.scale.setScalar(1 - o * 0.6);
+    u.cp.visible = t > hit - 0.18; u.cp.position.set(0, 0.25, L(5, 0.4, ck * ck)); if (vv === 'b') { var bq = t > hit ? Math.abs(Math.sin((t - hit) * 9)) * Math.exp(-(t - hit) * 5) * 0.6 : 0; u.cp.position.set(0, L(6, 0.25, ck * ck) + bq, 0.4); } u.cp.rotation.set(wob, (1 - ck) * 6.283 * 1.5, -0.14 + wob * 0.4); if (vv === 'b') { u.cp.rotation.set((1 - ck) * 6.283 + wob, 0, -0.14 + wob * 0.4); } u.cp.scale.setScalar(1 - o * 0.6);
     var rq = t - hit; u.ring.visible = rq > 0 && rq < 0.7; if (u.ring.visible) { u.ring.scale.setScalar(1 + rq * 6); u.ring.material.opacity = 1 - rq / 0.7; }
     u.pl.intensity = rq > 0 ? 14 * Math.exp(-rq * 3) + 3 : (t > hit - 0.2 ? 8 : 0); poseSparks(u.sp, { x: 0, y: 0.25, z: 0.8 }, rq, 0.7);
     F.flare.visible = true; F.flare.position.set(-0.35, 0.65, 1.0); F.flare.scale.set(2.4, 2.4, 1); F.flare.material.opacity = rq > 0 && rq < 0.5 ? Math.sin(rq / 0.5 * Math.PI) : 0;
