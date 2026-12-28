@@ -17354,7 +17354,7 @@ function kw3Paper(K, d) {
   var n = d.ims.length; d.ims.forEach(function (im, i) { if (!im) { return; } var h = ph * (n > 1 ? 0.8 : 0.95), w = h * 400 / 560, cx = 30 * s + pw * (i + 0.5) / n; try { x.drawImage(im, 0, 0, 400, 560, cx - w / 2, y0 + ph - h, w, h); } catch (e) {} });
   x.save(); x.globalCompositeOperation = 'saturation'; x.fillStyle = 'rgba(128,128,128,.55)'; x.fillRect(30 * s, y0, pw, ph); x.restore();
   x.fillStyle = 'rgba(29,26,22,.85)'; x.font = 'italic ' + (12 * s | 0) + 'px Georgia, serif'; x.fillText(d.cap.slice(0, 70), 30 * s, y0 + ph + 22 * s);
-  var cx0 = 30 * s + pw + 26 * s, cw = W - cx0 - 30 * s; x.fillStyle = '#1d1a16'; x.font = '700 ' + (17 * s | 0) + 'px Georgia, serif'; x.fillText('Rommet har talt, og ingen', cx0, y0 + 20 * s); x.fillText('ble overrasket.', cx0, y0 + 42 * s);
+  var cx0 = 30 * s + pw + 26 * s, cw = W - cx0 - 30 * s; x.fillStyle = '#1d1a16'; x.font = '700 ' + (17 * s | 0) + 'px Georgia, serif'; x.fillText(d.lead1 || 'Rommet har talt, og ingen', cx0, y0 + 20 * s); x.fillText(d.lead2 || 'ble overrasket.', cx0, y0 + 42 * s);
   for (var i = 0; i < 9; i++) { x.fillStyle = 'rgba(29,26,22,.32)'; x.fillRect(cx0, y0 + 62 * s + i * 22 * s, cw * (i % 4 === 3 ? 0.58 : 0.94), 8 * s); }
   x.fillStyle = '#1d1a16'; x.font = 'italic ' + (13 * s | 0) + 'px Georgia, serif'; x.fillText('– Elgen, ansvarlig redaktør', cx0, y0 + 62 * s + 9 * 22 * s + 8 * s);
   if (d.stamp) { x.save(); x.translate(W - 150 * s, y0 + 40 * s); x.rotate(0.24); x.strokeStyle = 'rgba(200,53,46,.88)'; x.lineWidth = 5 * s; x.font = '900 ' + (40 * s | 0) + 'px Inter, system-ui, sans-serif'; x.textAlign = 'center'; var tw = x.measureText('EKSTRA!').width; x.strokeRect(-tw / 2 - 14 * s, -38 * s, tw + 28 * s, 52 * s); x.fillStyle = 'rgba(200,53,46,.88)'; x.fillText('EKSTRA!', 0, 4 * s); x.restore(); }
@@ -18743,7 +18743,8 @@ function flatSwap(K, keep) {
 }
 function unswap() { SW.forEach(function (s) { var mp = s.material.map; if (mp && mp.userData.f3) { s.material.map = mp.userData.o; } }); SW = []; }
 var oAvis = kw3Avis;
-kw3Avis = function (d) { var K = KW3; try { if (K && d && d.ims && !window.__uten3dHelt) { d.ims = d.ims.map(function (im, i) { var f = K.figs[i], H = f && get(K, f.p); return H && H.bk ? H.bk : im; }); } } catch (e) {} return oAvis(d); };
+var AV_LEAD = [['Rommet har talt, og ingen', 'ble overrasket.'], ['Kilder i stua bekrefter', 'det alle mistenkte.'], ['Avstemningen var klar.', 'Ingen kommentar.'], ['Skogen sladrer, og', 'skogen har rett.'], ['Vitner beskriver', 'en sjokkert elg.'], ['Redaksjonen har', 'ingen flere spørsmål.'], ['Saken er avgjort.', 'Folket har valgt.']];
+kw3Avis = function (d) { var K = KW3; try { if (d && !d.lead1 && !window.__avisOld) { var ld = rdPick('av-lead', AV_LEAD); d.lead1 = ld[0]; d.lead2 = ld[1]; } } catch (e0) {} try { if (K && d && d.ims && !window.__uten3dHelt) { d.ims = d.ims.map(function (im, i) { var f = K.figs[i], H = f && get(K, f.p); return H && H.bk ? H.bk : im; }); } } catch (e) {} return oAvis(d); };
 // følgespot-overgangen (Hvem i rommet): 3D-portrettene i stedet for flate figurer i rekka
 function porUrl(p) { var K = KW3, H = K && get(K, p); if (!H || !H.bk) { return null; } if (!H.bkUrl) { H.bkUrl = H.bk.toDataURL('image/png'); } return H.bkUrl; }
 function porFor(el) { var ps = []; try { ps = kqPlayers(); } catch (e) { return null; } var p = ps.filter(function (q) { return String(q.a) === el.dataset.a && (q.c || '') === el.dataset.c; })[0]; return p ? porUrl(p) : null; }
