@@ -16356,7 +16356,7 @@ async function kinoMatch(txt, ak) {
   var w = kqWrap('kqmatch', 'kqma');
   kqE(w, 'kqmagrid'); kqE(w, 'kqmadesk'); kqE(w, 'kqmapool'); var bl = kqE(w, 'kqmabank'); kqE(bl, 'kqmashade'); kqE(bl, 'kqmastem'); kqE(w, 'kqmabezel'); kqE(w, 'kqmatape a'); kqE(w, 'kqmatape b');
   var hd = kqE(w, 'kqmahd'); kqE(hd, 'kqmalogo', 'Skogspolitiet'); kqE(hd, 'kqmasub', 'Håndskriftanalyse · sak nr. ' + (1000 + Math.floor(Math.random() * 9000)));
-  var L = kqE(w, 'kqmaL'); var note = kqE(L, 'kqmanote'); kqE(note, 'kqmatx', '«' + String(txt || '').slice(0, 90) + '»');
+  var L = kqE(w, 'kqmaL'); var note = kqE(L, 'kqmanote'); kqE(note, 'kqmatx', '«' + (function (s) { return s.length > 92 ? s.slice(0, 90).replace(/\s+\S*$/, '') + ' …' : s; })(String(txt || '')) + '»'); /*DES5*/
   var fp = kqE(L, 'kqmafp'); kqE(L, 'kqmascan'); kqE(L, 'kqmalab', 'Bevis A · fingeravtrykk funnet');
   var R = kqE(w, 'kqmaR'); var box = kqE(R, 'kqmabox'); var nm = kqE(R, 'kqmanm', '…'); var pc = kqE(R, 'kqmapc', 'Søker … 0 %');
   var W3 = null, sh3 = ps.filter(function (p) { return p.k === ak; }).concat(ps.filter(function (p) { return p.k !== ak; }).slice(0, 7)); sh3 = ps.filter(function (p) { return sh3.indexOf(p) >= 0; });
@@ -16385,7 +16385,7 @@ async function kinoTime(year, txt) {
   var tun = kqE(w, 'kqtmtun'); for (var r = 0; r < 9; r++) { kqE(tun, 'kqtmring', null, '--d:' + (-r * 0.22).toFixed(2) + 's'); }
   for (var s = 0; s < 26; s++) { kqE(tun, 'kqtmstreak', null, 'transform:rotate(' + Math.round(s * 360 / 26 + kqRnd(-5, 5)) + 'deg);--d:' + kqRnd(-1, 0).toFixed(2) + 's'); }
   var clk = kqE(w, 'kqtmclk'); kqE(clk, 'kqtmh'); kqE(clk, 'kqtmm'); for (var t = 0; t < 12; t++) { kqE(clk, 'kqtmtk', null, 'transform:rotate(' + (t * 30) + 'deg)'); }
-  kqE(w, 'kqtmev', String(txt || '').slice(0, 70));
+  kqE(w, 'kqtmev', (function (s) { return s.length > 72 ? s.slice(0, 70).replace(/\s+\S*$/, '') + ' …' : s; })(String(txt || ''))); /*DES5*/
   kqE(w, 'kqtmlab', 'Tidsmaskinen stiller inn året');
   var row = kqE(w, 'kqtmrow'), cols = [];
   ys.split('').forEach(function (ch, i) {
