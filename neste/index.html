@@ -8915,6 +8915,26 @@ headURL = function (i, mood, L, c) { var r = hu0(i, mood, L, c);
     if (!seen[pk]) { seen[pk] = 1; MOODS.forEach(function (m) { if (m !== mood) { q.push([i, m, Lp, c]); } }); setTimeout(pump, 1500); } }
   return r; };
 window.__dyrWarmQ = function () { return q.length; };
+window.__dyrHas = function (i, mood, L, c) { L = lookPad(L); return cache['h' + i + mood + L[0] + '.' + L[1] + '.' + L[6] + c] !== undefined; };
+// LEVENDE: på TV-en lever figurene av seg selv – en om gangen smiler lurt, blunker, rekker tunge eller ler en liten stund.
+// Bare hodebildet byttes (ferdig tegnet i lobbyen), så ingenting tegnes på nytt og animasjonene går uforstyrret videre.
+var LV_M = [['smirk', 'wink', 'smirk', 'laugh'], ['smirk', 'cool', 'smirk', 'happy'], ['blink', 'smirk', 'wow', 'happy'], ['laugh', 'happy', 'tongue', 'wink'], ['happy', 'smirk', 'blink', 'laugh'], ['wink', 'tongue', 'smirk', 'laugh'], ['happy', 'wow', 'blink', 'love'], ['smirk', 'tongue', 'wink', 'laugh']];
+function lvTick() {
+  setTimeout(lvTick, 1800 + Math.random() * 2600);
+  if (PHONE || !DYR_ON || window.__ikkeLevende || document.hidden) { return; }
+  try {
+    var all = document.querySelectorAll('.figw.idle[data-c]'), vis = [], W = innerWidth, H = innerHeight;
+    for (var n = 0; n < all.length; n++) { var el = all[n]; if (el.__lv || el.classList.contains('cheer') || el.classList.contains('typing')) { continue; } var r = el.getBoundingClientRect(); if (r.width < 28 || r.bottom < 0 || r.top > H || r.right < 0 || r.left > W) { continue; } vis.push(el); }
+    if (!vis.length) { return; }
+    var e = vis[Math.floor(Math.random() * vis.length)], i = +e.dataset.a, c = e.dataset.c, L = lookOf(c), ms = LV_M[((i % 8) + 8) % 8], m = ms[Math.floor(Math.random() * ms.length)];
+    if (!window.__dyrHas(i, m, L, c)) { return; }
+    var im = e.querySelector('.hd > image'), bk = e.querySelector('.hd .blk'); if (!im) { return; }
+    var h0 = im.getAttribute('href'), h1 = FIG3.head(i, m, L, c); if (!h1 || h1 === h0) { return; }
+    e.__lv = 1; im.setAttribute('href', h1); if (bk) { bk.style.visibility = 'hidden'; } e.classList.add('lv');
+    setTimeout(function () { if (im.getAttribute('href') === h1) { im.setAttribute('href', h0); } if (bk) { bk.style.visibility = ''; } e.classList.remove('lv'); e.__lv = 0; }, 1100 + Math.random() * 1400);
+  } catch (er) {}
+}
+if (!PHONE) { setTimeout(lvTick, 4000); }
 })();
 /*DYRVARM-END*/
 // ---------- the body ----------
