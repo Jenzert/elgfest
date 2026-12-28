@@ -16317,7 +16317,7 @@ window.kinoFelt = kinoFelt;
 async function kinoAvis(top, q, votes) {
   var ps = (top || []).map(function (k) { return P(k); }).filter(Boolean).slice(0, 3); if (!ps.length) { return; }
   var names = ps.map(function (p) { return p.n; }), nm = names.length > 1 ? names.slice(0, -1).join(', ') + ' og ' + names[names.length - 1] : names[0];
-  var rest = String(q || '').replace(/^Hvem\s+/, '').replace(/\?\s*$/, ''), head = /^Hvem\s/.test(q || '') ? nm + ' ' + rest : nm + ': ' + String(q || '');
+  var rest = String(q || '').replace(/^Hvem\s+/, '').replace(/\?\s*$/, ''); if (names.length === 1) { rest = rest.replace(/\bde\b(?!\s+\S+ste\b)/g, 'hen'); } /*DES6: «Ola glemmer hvor hen la nøklene», ikke «de»*/ var head = /^Hvem\s/.test(q || '') ? nm + ' ' + rest : nm + ': ' + String(q || '');
   var dg = ['søndag', 'mandag', 'tirsdag', 'onsdag', 'torsdag', 'fredag', 'lørdag'], mn = ['januar', 'februar', 'mars', 'april', 'mai', 'juni', 'juli', 'august', 'september', 'oktober', 'november', 'desember'], d = new Date();
   var w = kqWrap('kqavis', 'kqav');
   kqE(w, 'kqavdesk'); kqE(w, 'kqavlamp'); kqE(w, 'kqavrays'); kqE(w, 'kqavglow');
