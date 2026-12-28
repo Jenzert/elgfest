@@ -18718,7 +18718,7 @@ if (typeof kinoRound === 'function') {
         var best = null; H.players.forEach(function (p) { if ((p.gain || 0) > 0 && (!best || p.gain > best.gain)) { best = p; } });
         if (best) {
           var bef = H.players.map(function (p) { return (p.s || 0) - (p.gain || 0); });
-          if (bef.every(function (v) { return v <= 0; })) { RD.last = ''; RD.n = 0; RD.best = 0; RD.r = 0; }
+          if (bef.every(function (v) { return v <= 0; })) { RD.last = ''; RD.n = 0; RD.best = 0; RD.r = 0; LC.led = {}; LC.sw = 0; }
           var n = RD.last === best.k ? RD.n + 1 : 1, mine = (best.s || 0) - best.gain, kind = '';
           var lowest = H.players.length >= 3 && Math.max.apply(null, bef) > 0 && H.players.every(function (p) { return p === best || (p.s || 0) - (p.gain || 0) > mine; });
           if (n >= 2) { kind = 'rad'; } else if (lowest && RD.r >= 1) { kind = 'comeback'; } else if (RD.r >= 2 && best.gain > RD.best) { kind = 'rekord'; }
@@ -18807,6 +18807,35 @@ window.__kqWinPlan = function (n, ti, gaps, t) {
   }
   return null;
 };
+
+// ---- Ny leder i varianter: tilbake på toppen, kaos når kronen har byttet hode mange ganger, og ulike undertekster ----
+var LC = { led: {}, sw: 0 };
+if (typeof kinoLeadChange === 'function') {
+  var oLC = kinoLeadChange;
+  kinoLeadChange = function () {
+    var was = null, now = null;
+    try { was = kqTop(function (p) { return (p.s || 0) - (p.gain || 0); }); now = kqTop(function (p) { return p.s || 0; }); } catch (e) {}
+    var pr = oLC.apply(this, arguments);
+    try {
+      if (!window.__lederOld && was && now && was.p !== now.p && was.v > 0) {
+        var o = was.p, n = now.p, back = !!LC.led[n.k]; LC.led[o.k] = 1; LC.sw++;
+        var w = document.getElementById('kqlc'), b = w && w.querySelector('.kqlcb'), sb = w && w.querySelector('.kqlcs');
+        if (b && sb) {
+          var tt, st;
+          if (back) { tt = 'Tilbake på toppen!'; st = n.n + ' tar kronen tilbake fra ' + o.n; }
+          else if (LC.sw >= 3) { tt = 'Kaos på toppen!'; st = 'Kronen har byttet hode ' + LC.sw + ' ganger'; }
+          else { tt = rdPick('lc-t', ['Ny leder!', 'Ny leder!', 'Kronen bytter hode!']); st = rdPick('lc-s', ['{n} tar over toppen', '{n} river kronen fra {o}', '{o} må gi fra seg kronen', 'Ny sjef i skogen: {n}', '{n} klatrer forbi {o}']).replace('{n}', n.n).replace('{o}', o.n); }
+          b.textContent = ''; b.style.fontSize = tt.length > 12 ? '74px' : ''; kqLetters(b, tt, 0, 0.05); sb.textContent = st;
+          if (back || LC.sw >= 3) { w.classList.add(back ? 'kqlc-back' : 'kqlc-kaos'); }
+        }
+        LC.led[n.k] = 1;
+      }
+    } catch (e) {}
+    return pr;
+  };
+  window.kinoLeadChange = kinoLeadChange;
+}
+window.__lederTest = function (kind) { var ps = H.players; ps.forEach(function (p, i) { p.gain = 0; p.s = 100 + i * 10; }); ps[0].s = 500; ps[1].s = 650; ps[1].gain = 200; LC.led = {}; LC.sw = 0; if (kind === 'back') { LC.led[ps[1].k] = 1; } if (kind === 'kaos') { LC.sw = 3; } return kinoLeadChange(); };
 window.__kw3WinHeroTest = function (n, idx, ts) { var ps = kqPlayers().slice(0, n), K = kw3Ready(ps, [ps[idx].k]); if (!K) { return null; } K.t0 = performance.now(); kw3Won(); K.won = 0.8; kw3Hero(idx, ps[idx].c); K.heroT = 1.5; var o = []; ts.forEach(function (t) { kw3Frame(t, 0.016); o.push(K.cv.toDataURL('image/jpeg', 0.8)); }); return o; };
 })();
 
@@ -30571,6 +30600,7 @@ html[data-kul=bar] #phone::before{background-image:url(/elgfest/studio/m-bar.jpg
 .kq .kqrbadge::after{content:'';position:absolute;inset:-26px;border-radius:30px;border:3px solid currentColor;opacity:0;animation:kqrRing .7s .42s ease-out forwards}
 @keyframes kqrStamp{0%{opacity:0;transform:rotate(-16deg) scale(2.4)}70%{opacity:1;transform:rotate(-8deg) scale(.94)}100%{opacity:1;transform:rotate(-9deg) scale(1)}}
 @keyframes kqrRing{0%{opacity:.9;transform:scale(.8)}100%{opacity:0;transform:scale(1.5)}}
+.kq.kqlc-back .kqlcb{color:#7CFFB2}.kq.kqlc-kaos .kqlcb{color:#FF9B3D}
 
 </style>
 <script id="filmJs">
