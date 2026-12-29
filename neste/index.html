@@ -29552,6 +29552,25 @@ html #s-who.spy :has(> .fig:nth-child(7)) > .fig:nth-child(3n) .spb{bottom:calc(
 #stage .bg #dgDmBand b{position:absolute;inset:0;display:flex;align-items:center;justify-content:flex-start;padding-left:18px;background:linear-gradient(180deg,#8a4b45,#6f3936);color:#ffb3c4;font:900 23px/1 var(--display,system-ui);letter-spacing:.06em;white-space:nowrap;box-shadow:0 0 18px rgba(255,120,150,.25);text-shadow:0 0 8px rgba(255,140,170,.6)}
 #stage .bg #dgDmBand b i{font-style:normal;color:#ffd166;margin:0 .35em;font-size:.8em}
 #stage .bg #dgDmBand b.rf{top:36px;transform:scaleY(-1);opacity:.28;background:linear-gradient(0deg,rgba(111,57,54,.7),transparent);filter:blur(1px)}
+/*SRV1*/
+.srclock.vote.dgHot{box-shadow:0 0 0 2px #ff4458,0 0 30px rgba(255,50,70,.6)!important;border-color:#ff4458!important}
+.srclock.vote.dgHot b,.srclock.vote.dgHot{color:#ffd9de}
+.srclock.vote.dgTick{animation:dgSrTick .5s ease-out}
+@keyframes dgSrTick{0%{transform:scale(1.14)}100%{transform:scale(1)}}
+#stage.dgUlvT::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:6;background:radial-gradient(ellipse 75% 70% at 50% 50%,transparent 55%,rgba(160,10,30,.42) 100%);animation:dgUlvV 1s ease-in-out infinite alternate}
+@keyframes dgUlvV{from{opacity:.55}to{opacity:1}}
+#s-raad #dgUlvE{position:absolute;inset:0;pointer-events:none;z-index:2}
+#s-raad #dgUlvE i{position:absolute;width:30px;height:9px;opacity:0;animation:dgUlvEye 2.6s ease-in-out infinite}
+#s-raad #dgUlvE i::before,#s-raad #dgUlvE i::after{content:"";position:absolute;top:0;width:9px;height:6px;border-radius:50% 50% 40% 40%;background:#ff3347;box-shadow:0 0 10px #ff2238,0 0 22px rgba(255,30,50,.7)}
+#s-raad #dgUlvE i::before{left:0}
+#s-raad #dgUlvE i::after{right:0}
+@keyframes dgUlvEye{0%,100%{opacity:0}20%,70%{opacity:.95}44%{opacity:.95;transform:scaleY(1)}47%{transform:scaleY(.1)}50%{transform:scaleY(1)}}
+@media (prefers-reduced-motion:reduce){#stage.dgUlvT::after,#s-raad #dgUlvE i{animation:none;opacity:.8}}
+#stage.dgUlvT::after{background:radial-gradient(ellipse 72% 66% at 50% 52%,transparent 42%,rgba(170,8,28,.62) 100%)}
+#s-raad #dgUlvE i{width:44px;height:13px}
+#s-raad #dgUlvE i::before,#s-raad #dgUlvE i::after{width:14px;height:9px}
+#s-raad #dgUlvE i{animation-duration:2s}
+@keyframes dgUlvEye{0%,100%{opacity:0}12%,82%{opacity:1}44%{opacity:1;transform:scaleY(1)}47%{transform:scaleY(.1)}50%{transform:scaleY(1)}}
 
 </style>
 <script id="studioJs">/* STUDIO: legger studio-lagene inn i #stage .bg og slår dem på utenfor lobbyen */
@@ -33670,6 +33689,20 @@ setInterval(function () {
   if (want && bg && !el) { el = document.createElement('div'); el.id = 'dgDmBand'; el.innerHTML = '<b>ELGFEST <i>✦</i> ELGDILEMMA</b><b class="rf">ELGFEST <i>✦</i> ELGDILEMMA</b>'; bg.appendChild(el); }
   else if (!want && el) { el.remove(); }
 }, 400);
+/*SRV1: Skogsrådet TV – siste 10 s av avstemningen: klokka pulserer rødt, rød kant, ulveøyne i skogkanten*/
+(function () {
+  if (!window.__elg) { return; }
+  var EY = [[4, 52], [9, 40], [93, 46], [88, 58], [14, 63], [83, 36]], last = -1;
+  setInterval(function () {
+    var c = document.querySelector('.srclock.vote.on'), st = document.getElementById('stage'), sr = document.getElementById('s-raad'); if (!st || !sr) { return; }
+    var n = c ? parseInt((c.textContent.match(/(\d+)\s*$/) || [])[1], 10) : NaN, hot = c && sr.classList.contains('on') && n <= 10 && n > 0;
+    st.classList.toggle('dgUlvT', !!hot); if (c) { c.classList.toggle('dgHot', !!hot); }
+    var box = document.getElementById('dgUlvE');
+    if (hot && !box) { box = document.createElement('div'); box.id = 'dgUlvE'; EY.forEach(function (p, i) { var e = document.createElement('i'); e.style.left = p[0] + '%'; e.style.top = p[1] + '%'; e.style.animationDelay = (i * 0.37) + 's'; box.appendChild(e); }); sr.appendChild(box); }
+    else if (!hot && box) { box.remove(); }
+    if (hot && n !== last) { last = n; c.classList.remove('dgTick'); void c.offsetWidth; c.classList.add('dgTick'); }
+  }, 120);
+})();
 
 </script>
 <style id="miksCss">
