@@ -33410,6 +33410,14 @@ window.__dgQ = function (t) { t = String(t == null ? '' : t).trim(); if (/^«[^�
 setInterval(function () { var q = document.querySelectorAll('.ph > .pq.hgx:not(.dgHsk)'); for (var i = 0; i < q.length; i++) { q[i].classList.add('dgHsk'); var t = document.createElement('i'); t.className = 'dgHskT'; var s = document.createElement('b'); s.className = 'dgHskS'; s.textContent = 'BEVIS'; q[i].appendChild(t); q[i].appendChild(s); } }, 200);
 /*SPY1b: Elgposter mobil – ETTERLYST på stemmekortene*/
 setInterval(function () { var b = document.querySelectorAll('.ph:has(> .spcard) .pgrid .pbtn:not(.dgEt)'); for (var i = 0; i < b.length; i++) { b[i].classList.add('dgEt'); var t = document.createElement('i'); t.className = 'dgEtl'; t.textContent = 'ETTERLYST'; b[i].appendChild(t); } }, 200);
+/*TOAST1: mobil – poengmeldingen følger det synlige utsnittet (iOS Safari forskyver visualViewport etter tastatur)*/
+(function () {
+  var vv = window.visualViewport; if (!vv || (window.__elg && window.__elg.H)) { return; }
+  function fix(t) { var off = vv.offsetTop || 0, r = t.getBoundingClientRect(); if (off > 0.5 || r.top < 0) { t.style.top = Math.max(4, off + 4) + 'px'; } }
+  function all() { var q = document.querySelectorAll('body > .ptoast'); for (var i = 0; i < q.length; i++) { fix(q[i]); } }
+  new MutationObserver(function (m) { for (var i = 0; i < m.length; i++) { for (var j = 0; j < m[i].addedNodes.length; j++) { var n = m[i].addedNodes[j]; if (n.classList && n.classList.contains('ptoast')) { fix(n); setTimeout(all, 400); } } } }).observe(document.body, { childList: true });
+  vv.addEventListener('scroll', all); vv.addEventListener('resize', all);
+})();
 
 </script>
 <style id="miksCss">
