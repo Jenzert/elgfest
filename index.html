@@ -6491,6 +6491,7 @@ if (mood === 'tenke') { var th = Math.sin(t * 0.8); opts = { lid: 0.0, squint: 0
 // glance toward something on screen (state.lookAt: -1 left … 1 right), eased in and out
 LA += ((state.lookAt || 0) - LA) * 0.1; if (Math.abs(LA) > 0.002) { head.rotation.y += 0.32 * LA; head.rotation.z -= 0.05 * LA; opts.look += 0.42 * LA; }
 // waiting fidgets on a slow 31 s loop: groove to the music, flick an ear, peek over the glasses
+/*ELGPOP*/ if (!LADY && window.__elgLiv && !window.__ikkeElgPop) { if (head.userData.pm3 !== mood) { head.userData.pm3 = mood; head.userData.popT = t; } var pd = t - (head.userData.popT || -9); if (pd < 0.85) { var pk1 = Math.sin(pd / 0.85 * Math.PI) * (1 - 0.5 * pd / 0.85); if (mood === 'jubel' || mood === 'ler' || mood === 'sjokk' || mood === 'forelsket') { body.position.y += (mood === 'sjokk' ? 0.16 : 0.11) * pk1; head.rotation.x -= (mood === 'sjokk' ? 0.16 : 0.1) * pk1; } else if (mood === 'lei' || mood === 'sur' || mood === 'himle') { body.position.y -= 0.08 * pk1; head.rotation.x += 0.12 * pk1; } else if (mood === 'lur' || mood === 'tunge') { head.rotation.z += 0.1 * pk1; } } }
 var c31 = c31v(t), idleOk = mood === 'chill' && !state.talking && it < 0 && !LADY && !state.full;
 var groove = idleOk ? smooth(3, 3.6, c31) * (1 - smooth(6.6, 7.2, c31)) : 0;
 var flick = idleOk && c31 > 18 && c31 < 18.9 ? Math.sin((c31 - 18) / 0.45 * Math.PI) * Math.sin((c31 - 18) / 0.9 * Math.PI) : 0;
@@ -10369,6 +10370,43 @@ if (kind === 'drukket') { elgReact('nod'); if (quiet && Math.random() < 0.5) { s
 if (kind === 'skuffet') { if (quiet) { mood('lei'); setTimeout(function () { mood('chill'); }, 2200); } return; }
 if (kind === 'wow') { if (quiet) { mood('sjokk'); setTimeout(function () { mood('chill'); }, 1800); } return; }
 }
+
+/*ELGREAK*/ var erPH = /mobil|phone/.test(location.hash) || (!/tv/.test(location.hash) && window.matchMedia && matchMedia('(max-width: 700px)').matches); var ER = { ph: '', sc: null, lead: null, ans: 0, ansT: 0, next: 0, my: null, tok: 0, bored: 0, tru: 0, log: [] };
+function erQuiet() { return !bubble.classList.contains('on') && !window.__ikkeElgReak && !erPH; }
+function erFig(p) { if (!p) { return null; } var e = document.querySelector('#stage .figw[data-c="' + p.c + '"]'); if (!e || e.closest('#sideFrame, #phone, #s-lobby')) { return null; } var r = e.getBoundingClientRect(); return r.width > 10 ? Math.max(-1, Math.min(1, ((r.left + r.width / 2) / innerWidth - 0.5) * 2.2)) : null; }
+function erRun(seq, why, who, wait) { var now = Date.now(); if (now < ER.next || !erQuiet()) { if (wait && !ER.pend) { ER.pend = { seq: seq, why: why, who: who, until: now + wait }; } return false; } ER.pend = null; var tk = ++ER.tok, tot = 0; ER.log.push([Math.round(performance.now() / 100) / 10, why]); if (ER.log.length > 40) { ER.log.shift(); }
+  var lx = erFig(who); if (lx != null) { elgReact('look', lx); }
+  seq.forEach(function (st) { setTimeout(function () { if (tk !== ER.tok || !erQuiet()) { return; } ER.my = st[0]; mood(st[0]); }, tot); tot += st[1]; });
+  setTimeout(function () { if (tk !== ER.tok) { return; } if (erQuiet()) { mood('chill'); } ER.my = null; }, tot); ER.next = now + tot + 3500; return true; }
+window.__erLog = function () { return ER.log.slice(); }; window.__erTest = function (k) { ER.next = 0; ER.pend = null; var p = H.players[1] || H.players[0]; var S = { bom: [[['sjokk', 650], ['ler', 1700]], p], leder: [[['lur', 1100], ['jubel', 1300]], p], stille: [[['lei', 3200]], null], bloff: [[['sjokk', 700], ['ler', 1800]], null], alle: [[['jubel', 1600]], null] }[k]; return S ? erRun(S[0], 'test-' + k, S[1]) : false; };
+function erAnswered() { var n = 0, all = document.querySelectorAll('#stage .figw[data-c]'); for (var q = 0; q < all.length; q++) { var e = all[q]; if (e.closest('#sideFrame, #phone, #s-lobby')) { continue; } if (e.classList.contains('pz') || e.querySelector('.pzk') || (e._pzT && e._pzT > ER.phT)) { n++; } } return n; }
+function erTick() {
+  if (erPH || window.__ikkeElgReak || document.hidden || !H || !H.players || H.players.length < 2) { return; }
+  var now = Date.now(), ph = H.phase, inp = INPUT_PH.indexOf(ph) >= 0;
+  if (ER.pend) { if (now > ER.pend.until) { ER.pend = null; } else if (erQuiet() && now >= ER.next) { var pd = ER.pend; ER.pend = null; erRun(pd.seq, pd.why + '*', pd.who); } }
+  if (ph !== ER.ph) { ER.ph = ph; ER.phT = now; ER.ans = 0; ER.ansT = now; ER.bored = 0; }
+  if (ph === 'lobby' || ph === 'podium' || ph === 'end') { ER.sc = null; ER.lead = null; return; }
+  // poeng: bom, ny leder, alle riktig
+  var sc = {}; H.players.forEach(function (p) { sc[p.k] = p.s || 0; });
+  if (ER.sc) { var up = [], zero = []; H.players.forEach(function (p) { var d = sc[p.k] - (ER.sc[p.k] || 0); if (d > 0) { up.push(p); } else if (d === 0) { zero.push(p); } });
+    if (up.length) {
+      var top = H.players.slice().sort(function (a, b) { return (b.s || 0) - (a.s || 0); }), ld = top[0], two = top[1];
+      var newLead = ld && (!two || (ld.s || 0) > (two.s || 0)) && ER.lead && ER.lead !== ld.k;
+      if (newLead) { erRun([['lur', 1100], ['jubel', 1300]], 'leder', ld, 7000); }
+      else if (zero.length && zero.length <= up.length + 1) { erRun([['sjokk', 650], ['ler', 1700]], 'bom', zero[Math.floor(Math.random() * zero.length)], 7000); }
+      else if (!zero.length && up.length >= 3) { erRun([['jubel', 1600]], 'alle', null, 7000); }
+      if (ld && (!two || (ld.s || 0) > (two.s || 0))) { ER.lead = ld.k; } } }
+  else { var t0 = H.players.slice().sort(function (a, b) { return (b.s || 0) - (a.s || 0); }); if (t0[0] && (!t0[1] || (t0[0].s || 0) > (t0[1].s || 0))) { ER.lead = t0[0].k; } }
+  ER.sc = sc;
+  // stillhet i svarfasen
+  if (inp) { var a = erAnswered(); if (a !== ER.ans) { ER.ans = a; ER.ansT = now; }
+    var left = H.endsAt ? H.endsAt - now : 1e9;
+    if (now - ER.ansT > 8000 && left > 6000 && ER.ans < H.players.length && ER.bored < 2) { if (erRun(ER.bored ? [['himle', 2200]] : [['lei', 3200]], 'stille')) { ER.bored++; ER.ansT = now; } } }
+  // avsløring av bløff / sannhet
+  var tr = document.querySelector('#s-bingo .ball.truth, #s-draw .dopt.truth, #s-draw .dopt.sant, .vt.lurt, .bfool'); if (tr && !ER.tru) { ER.tru = 1; setTimeout(function () { erRun([['sjokk', 700], ['ler', 1800]], 'bloff', null, 6000); }, 400); } else if (!tr) { ER.tru = 0; }
+}
+if (!erPH) { setInterval(function () { try { erTick(); } catch (e) { window.__erErr = String(e && e.message); } }, 500); }
+/*ELGREAK-END*/
 
 // ---- host state ----
 var H = { code: (function () { try { var k = (/[#&]tvk=([A-Z]{4})/.exec(location.hash) || [])[1] || sessionStorage.getItem('elgfest-tvkode'); if (k && /^[A-Z]{4}$/.test(k)) { window.__elgKodeHusket = k; return k; } } catch (e) {} return pick(CODES); })(), players: [], phase: 'lobby', round: 0, matchups: [], cur: null, fin: null, run: 0, skip: false, room: null, local: null, used: {}, endsAt: 0, dur: 0, lastJoin: 0, game: 'svar', dg: null };
