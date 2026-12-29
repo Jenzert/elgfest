@@ -11127,7 +11127,7 @@ stopTimer(); s.classList.remove('on-v');
 phase('reveal');
 var ks = shuffle(Object.keys(m.votes)), va = 0, vb = 0;
 for (var i = 0; i < ks.length; i++) { var side = m.votes[ks[i]]; var tg = voterTag(ks[i], ks.length <= 3 ? 104 : ks.length <= 6 ? 88 : 76); $(side === 'a' ? 'tagsA' : 'tagsB').appendChild(tg); tg.classList.add('in'); if (tg.animate) { var dx = (side === 'a' ? 1 : -1) * (120 + Math.random() * 200); tg.animate([{ transform: 'translate(' + dx + 'px,-260px) rotate(' + (side === 'a' ? 40 : -40) + 'deg) scale(.5)', opacity: 0 }, { transform: 'translate(' + dx * 0.3 + 'px,-70px) rotate(-8deg) scale(1.15)', opacity: 1, offset: 0.65 }, { transform: 'none', opacity: 1 }], { duration: 620, easing: 'cubic-bezier(.3,.8,.4,1)', fill: 'backwards' }); } if (side === 'a') { va++; } else { vb++; } await wait(300); }
-['tagsA', 'tagsB'].forEach(function (id, j) { if (!(j ? vb : va)) { $(id).appendChild(h('div', 'none', 'Ingen stemmer')); } });
+['tagsA', 'tagsB'].forEach(function (id, j) { if (!(j ? vb : va)) { $(id).appendChild(h('div', 'none', 'Ingen stemmer')); /*S8CRI*/ if (window.__s8cri && (va + vb) >= 2) { try { window.__s8cri(id); } catch (e) {} } } });
 await wait(500);
 var tot = va + vb, sa = tot ? va / tot : 0, sb = tot ? vb / tot : 0;
 var ga = Math.round(1000 * r * sa / 10) * 10, gb = Math.round(1000 * r * sb / 10) * 10;
@@ -11136,7 +11136,7 @@ if (full === 0) { ga += 250 * r; } if (full === 1) { gb += 250 * r; }
 if (pa) { pa.s += ga; pa.gain += ga; } if (pb) { pb.s += gb; pb.gain += gb; }
 s.classList.add('on-r');
 var dm = {}, win0 = va === vb ? -1 : (va > vb ? 0 : 1); [[pa, va, ga, 0], [pb, vb, gb, 1]].forEach(function (x) { if (!x[0]) { return; } var pc = tot ? Math.round(x[1] / tot * 100) : 0; dm[x[0].k] = full === x[3] ? ['💥', 'Knusende seier!', 'Alle stemte på deg. +' + x[2] + ' poeng.', 1] : win0 === x[3] ? ['🏆', 'Du vant duellen!', pc + ' % av stemmene. +' + x[2] + ' poeng.', 1] : win0 < 0 ? ['🤝', 'Uavgjort', pc + ' % av stemmene. +' + x[2] + ' poeng.', 1] : ['💔', 'Du tapte duellen', pc + ' % av stemmene' + (x[2] ? '. +' + x[2] + ' poeng.' : '.'), 0]; });
-Object.keys(m.votes).forEach(function (k) { if (dm[k]) { return; } var sd = m.votes[k] === 'a' ? 0 : 1; dm[k] = win0 < 0 ? ['🤝', 'Helt jevnt', 'Duellen endte uavgjort.', 1] : sd === win0 ? ['👍', 'Du stemte med flertallet', 'Godt valg.', 1] : ['🙃', 'Du var i mindretall', 'Elgen respekterer det. Nesten.', 0]; }); if (FM.on && win0 >= 0) { var fmL = win0 ? pa : pb; if (fmL) { var fmk = full >= 0 && Object.keys(m.votes).length >= 3, fmn = fmk ? 3 : 2; sip(fmL.k, fmn, fmk ? 'Knust i duellen' : 'Tapte duellen'); if (dm[fmL.k]) { dm[fmL.k][2] += ' 🍺 ' + fmn + ' slurker venter.'; } } Object.keys(m.votes).forEach(function (k) { if (m.p.indexOf(k) >= 0) { return; } if ((m.votes[k] === 'a' ? 0 : 1) !== win0) { sip(k, 1, 'Stemte på taperen'); if (dm[k]) { dm[k][2] += ' 🍺 1 slurk venter.'; } } }); } myRes(dm);
+Object.keys(m.votes).forEach(function (k) { if (dm[k]) { return; } var sd = m.votes[k] === 'a' ? 0 : 1; dm[k] = win0 < 0 ? ['🤝', 'Helt jevnt', 'Duellen endte uavgjort.', 1] : sd === win0 ? ['👍', 'Du stemte med flertallet', 'Godt valg.', 1] : ['🙃', 'Du var i mindretall', 'Elgen respekterer det. Nesten.', 0]; }); if (FM.on && win0 >= 0) { var fmL = win0 ? pa : pb; if (fmL) { var fmk = full >= 0 && Object.keys(m.votes).length >= 3, fmn = fmk ? 3 : 2; sip(fmL.k, fmn, fmk ? 'Knust i duellen' : 'Tapte duellen'); if (dm[fmL.k]) { dm[fmL.k][2] += ' 🍺 ' + fmn + ' slurker venter.'; } } Object.keys(m.votes).forEach(function (k) { if (m.p.indexOf(k) >= 0) { return; } if ((m.votes[k] === 'a' ? 0 : 1) !== win0) { sip(k, 1, 'Stemte på taperen'); if (dm[k]) { dm[k][2] += ' 🍺 1 slurk venter.'; } } }); } /*S8CRIm*/ if (window.__s8criM) { try { window.__s8criM(dm, va, vb); } catch (e) {} } myRes(dm);
 reveal(m, [Math.round(sa * 100), Math.round(sb * 100)], [ga, gb], va === vb ? -1 : (va > vb ? 0 : 1), full >= 0); if (va !== vb) { elgReact('look', va > vb ? 0.35 : 1); }
 await wait(1300);
 if (!tot) { say(LINES.noVotes, 'sjokk'); }
@@ -14373,7 +14373,7 @@ for (var r = 0; r < right.length; r++) { addVoter(tc, right[r]); await wait(260)
 right.forEach(function (k) { var p = P(k); if (p) { p.s += 1000; p.gain += 1000; } });
 var ag = 500 * right.length; if (A) { A.s += ag; A.gain += ag; }
 var au = tc.querySelector('.au'); au.textContent = ''; if (A) { au.appendChild(avaEl(A.a, right.length ? 'happy' : 'sad', 30, A.c)); } au.appendChild(document.createTextNode('Tegnet av ' + (A ? A.n : '?'))); if (ag) { au.appendChild(h('small', null, '+' + ag)); }
-tc.querySelector('.lb').textContent = 'SANT!'; tc.classList.add('truth'); SFX.play('ding'); try { var tgm = {}; H.players.forEach(function (p) { var fooled = 0; D.opts.forEach(function (o, oi) { if (!o.truth && o.by.indexOf(p.k) >= 0) { fooled += pickers[oi].length; } }); var pk = D.picks[p.k], ok = ti >= 0 && pk === ti; if (A && p.k === A.k) { tgm[p.k] = right.length ? ['🎨', 'Tegningen din traff!', right.length + (right.length === 1 ? ' person' : ' stykker') + ' kjente den igjen. +' + ag + ' poeng.', 1] : ['🎨', 'Ingen kjente den igjen', 'Sannheten var «' + it.t + '». Kunst er vanskelig.', 0]; return; } var txt = (fooled ? 'Løgnen din lurte ' + fooled + (fooled > 1 ? ' stykker. ' : ' person. ') : 'Ingen gikk på løgnen din. ') + 'Sannheten var «' + it.t + '».'; tgm[p.k] = ok ? ['🎯', 'Du fant sannheten!', txt, 1] : fooled ? ['😈', 'Du lurte noen!', txt, 1] : pk == null ? ['⏰', 'Du valgte ikke', txt, 0] : ['🙈', 'Du ble lurt', txt, 0]; }); myRes(tgm, { bl: { o: D.opts.map(function (o, oi) { return { t: o.x, tr: !!o.truth, by: o.by || [], n: pickers[oi].length }; }), pk: D.picks } }); } catch (e) {}
+tc.querySelector('.lb').textContent = 'SANT!'; /*S8UGJ*/ if (window.__s8ugj && A && !right.length && H.players.length >= 3) { try { window.__s8ugj(A, it && it.t); } catch (e) {} } tc.classList.add('truth'); SFX.play('ding'); try { var tgm = {}; H.players.forEach(function (p) { var fooled = 0; D.opts.forEach(function (o, oi) { if (!o.truth && o.by.indexOf(p.k) >= 0) { fooled += pickers[oi].length; } }); var pk = D.picks[p.k], ok = ti >= 0 && pk === ti; if (A && p.k === A.k) { tgm[p.k] = right.length ? ['🎨', 'Tegningen din traff!', right.length + (right.length === 1 ? ' person' : ' stykker') + ' kjente den igjen. +' + ag + ' poeng.', 1] : ['🎨', 'Ingen kjente den igjen', 'Sannheten var «' + it.t + '». Kunst er vanskelig.', 0]; return; } var txt = (fooled ? 'Løgnen din lurte ' + fooled + (fooled > 1 ? ' stykker. ' : ' person. ') : 'Ingen gikk på løgnen din. ') + 'Sannheten var «' + it.t + '».'; tgm[p.k] = ok ? ['🎯', 'Du fant sannheten!', txt, 1] : fooled ? ['😈', 'Du lurte noen!', txt, 1] : pk == null ? ['⏰', 'Du valgte ikke', txt, 0] : ['🙈', 'Du ble lurt', txt, 0]; }); myRes(tgm, { bl: { o: D.opts.map(function (o, oi) { return { t: o.x, tr: !!o.truth, by: o.by || [], n: pickers[oi].length }; }), pk: D.picks } }); } catch (e) {}
 var tq = stagePos(tc); burst(tq.x + tq.w / 2, tq.y + tq.h / 2, 40, ['#3DD9C1', '#F6F1E7', '#FFB547'], 260); shake($('s-draw'), 8);
 var arv = $('artist').querySelector('.ava'); if (arv && A) { arv.innerHTML = avaSVG(A.a, right.length ? 'happy' : 'sad'); }
 var rn = right.map(function (k) { return P(k) ? P(k).n : '?'; });
@@ -38259,6 +38259,18 @@ html.lett #s-shirt #shStage:has(.shirt.champ)::before { animation:none }
 .s8hvP .q { font:700 14px/1.25 var(--display,system-ui);margin-top:3px;color:#fff3dc }
 .s8hvP.me { animation:s8bkPin .45s cubic-bezier(.2,1.5,.4,1) both,s8bkPme 1s .45s ease-in-out 2 }
 @media (prefers-reduced-motion:reduce){ #s-quiz .s8hevn,.fig .s8igj,.s8hvP{animation:none} }
+/* ---- 29.12 kveld: Svarduell sirisser, Elgtegning UGJENKJENNELIG ---- */
+#s-duel .s8cri { position:absolute;height:130px;pointer-events:none;z-index:30 }
+#s-duel .s8cri i { position:absolute;bottom:22px;font-size:58px;filter:drop-shadow(0 4px 6px rgba(0,0,0,.6));font-style:normal;animation:s8cri 1.4s ease-in-out both, s8cri2 .5s ease-in-out 1.4s 3 alternate }
+@keyframes s8cri { 0% { translate:-30px 30px;opacity:0 } 30% { translate:0 -40px;opacity:1 } 60% { translate:12px 0 } 80% { translate:16px -14px } 100% { translate:20px 0;opacity:1 } }
+@keyframes s8cri2 { to { rotate:-12deg } }
+#s-duel .s8cri b { position:absolute;right:10px;bottom:-14px;font:800 italic 30px/1 var(--display);color:#F6F1E7;text-shadow:0 3px 8px rgba(0,0,0,.8);animation:s8crib 1.2s ease-out .6s both }
+@keyframes s8crib { from { opacity:0;translate:0 10px } }
+#paper .s8ugj { position:absolute;left:50%;top:46%;translate:-50% -50%;z-index:20;pointer-events:none;text-align:center;padding:8px 18px 10px;border:6px solid #E8402A;border-radius:14px;
+  background:rgba(255,250,240,.9);rotate:-14deg;box-shadow:0 10px 30px rgba(0,0,0,.35);animation:s8ko .45s cubic-bezier(.3,1.8,.5,1) both }
+#paper .s8ugj b { display:block;font:900 46px/1 var(--display);letter-spacing:.02em;color:#E8402A }
+#paper .s8ugj small { display:block;margin-top:4px;font:700 18px/1.2 var(--display);color:#5a2a1a;max-width:420px }
+@media (prefers-reduced-motion:reduce){ #s-duel .s8cri i,#paper .s8ugj{animation:none} }
 
 </style>
 <script id="spill8Js">
@@ -38849,6 +38861,8 @@ window.__s8hot = function (f, on) {
     ['krig', '⚔️', 'Budkrigeren', 'krig', 2, function (x) { return 'Havnet i budkrig ' + x + ' ganger'; }, ['Du gir deg aldri. Lommeboka gråter.', 'Stolthet koster nøtter.']],
     ['hevn', '😤', 'Hevneren', 'hevn', 1, function (x) { return 'Tok hevn ' + (x === 1 ? 'én gang' : x + ' ganger') + ' i quizen'; }, ['Glemmer aldri. Tilgir aldri.', 'Elgen tar seg i akt.']],
     ['igjen', '😱', 'Du igjen?!', 'igjen', 1, function (x) { return 'Chugget to ganger på rad ' + (x === 1 ? 'én gang' : x + ' ganger'); }, ['Hjulet har noe imot deg.', 'Uflaks eller talent?']],
+    ['sirisser', '🦗', 'Sirissenes venn', 'null', 1, function (x) { return 'Null stemmer i Svarduell ' + (x === 1 ? 'én gang' : x + ' ganger'); }, ['Stille i salen. For deg.', 'Krr … krr …']],
+    ['picasso', '🎨', 'Misforstått kunstner', 'ugj', 1, function (x) { return 'Ingen kjente igjen tegningen ' + (x === 1 ? 'én gang' : x + ' ganger'); }, ['Picasso slet også.', 'Kunst er vanskelig. Å se den også.']],
     ['heia', '📣', 'Heiagjengen', 'rx', 8, function (x) { return 'Sendte ' + x + (x === 1 ? ' reaksjon' : ' reaksjoner'); }, ['Tommelen din trenger hvile.', 'Takk for stemningen. Seriøst.']],
     ['treff', '🎯', 'Treffsikker', 'ok', 4, function (x) { return 'Traff ' + x + (x === 1 ? ' gang' : ' ganger'); }, ['Litt skummelt, egentlig.', 'Har du jukset? Elgen lurer.']],
     ['uflaks', '🌧️', 'Uflaksens mester', 'nok', 4, function (x) { return 'Bommet ' + x + (x === 1 ? ' gang' : ' ganger'); }, ['Det kan bare bli bedre. Kanskje.', 'Du gjorde ditt beste. Antar vi.']]
@@ -39123,6 +39137,36 @@ window.__kveldPriserReset = function () { if (window.__kveldNy) { window.__kveld
     });
   }, 400);
 })();
+// ---- del 21 (29.12 kveld): Svarduell – 🦗 sirisser når et svar får null stemmer, Elgtegning – UGJENKJENNELIG! når ingen kjente igjen tegningen ----
+(function () {
+  function el(t, c, x) { var e = document.createElement(t); if (c) { e.className = c; } if (x != null) { e.textContent = x; } return e; }
+  function fast() { return /fast/.test(location.hash); }
+  function sfx(n, d) { setTimeout(function () { try { window.__elg.SFX.play(n); } catch (e) {} }, d || 0); }
+  window.__s8cri = function (id) {
+    try { var card = document.getElementById(String(id).replace('tags', 'card')); if (!card) { return; }
+      Array.prototype.forEach.call(document.querySelectorAll('#s-duel .s8cri'), function (o) { o.remove(); });
+      var w = el('div', 's8cri'); w.setAttribute('aria-hidden', 'true');
+      for (var i = 0; i < 3; i++) { var c = el('i', null, '🦗'); c.style.animationDelay = (0.2 + i * 0.35) + 's'; c.style.left = (18 + i * 28) + '%'; w.appendChild(c); }
+      w.appendChild(el('b', null, 'krr … krr …'));
+      var sd = document.getElementById('s-duel') || card.parentElement; w.style.left = card.offsetLeft + 'px'; w.style.width = card.offsetWidth + 'px'; w.style.top = (card.offsetTop + card.offsetHeight - 70) + 'px'; sd.appendChild(w); [200, 550, 900, 1250].forEach(function (d) { sfx('tick', d); });
+    } catch (e) {}
+  };
+  window.__s8criM = function (dm, va, vb) {
+    try { if ((va + vb) < 2 || (va && vb)) { return; } Object.keys(dm).forEach(function (k) { var r = dm[k]; if (r && r[0] === '💔' && /^0 %/.test(r[2])) { r[0] = '🦗'; r[1] = 'Null stemmer'; r[2] = 'Bare sirisser. ' + r[2].replace(/^0 % av stemmene\.?/, '').trim(); if (window.__kvAdd) { window.__kvAdd(k, 'null'); } } }); } catch (e) {}
+  };
+  window.__s8ugj = function (A, truth) {
+    // Elgtegning har allerede filmscenen «INGEN SKJØNTE DET» – her bare telling til Kveldens priser
+    try { if (window.__kvAdd && A) { window.__kvAdd(A.k, 'ugj'); } } catch (e) {} return;
+    try { var pp = document.getElementById('paper'); if (!pp) { return; }
+      var o = pp.querySelector('.s8ugj'); if (o) { o.remove(); }
+      var w = el('div', 's8ugj'); w.appendChild(el('b', null, 'UGJENKJENNELIG')); w.appendChild(el('small', null, (A && A.n ? A.n + ', ' : '') + 'det skulle være «' + String(truth || '?').slice(0, 40) + '»?'));
+      setTimeout(function () { if (!pp.isConnected) { return; } pp.appendChild(w); sfx('stamp'); sfx('boing', 350); }, fast() ? 100 : 900);
+      setTimeout(function () { w.remove(); }, fast() ? 1500 : 6500);
+      if (window.__kvAdd && A) { window.__kvAdd(A.k, 'ugj'); }
+    } catch (e) {}
+  };
+})();
+setInterval(function () { try { var H = window.__elg && window.__elg.H; if (H && H.phase !== 'reveal') { Array.prototype.forEach.call(document.querySelectorAll('#s-duel .s8cri'), function (o) { o.remove(); }); } } catch (e) {} }, 500);
 
 </script>
 <!--/SPILL8-->
