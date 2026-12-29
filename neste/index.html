@@ -29996,6 +29996,16 @@ html.nytt #stage .dgFrost::before{content:"";position:absolute;inset:0;opacity:.
 .dgFlk small{font:700 11px/1.2 var(--body,system-ui);color:rgba(246,241,231,.65)}
 .center:has(> .dgFlk) > .ptip{display:none}
 @keyframes dgFlkIn{0%{transform:scale(0) translateY(10px)}100%{transform:none}}
+/*SRN4*/
+.dgAvhP{margin:8px 0 10px;padding:10px 14px 12px;border-radius:12px;background:linear-gradient(170deg,#8a6440,#5e3f24);border:2px solid #3e2a18;color:#fff3dc;box-shadow:inset 0 2px 0 rgba(255,230,190,.3),0 8px 18px rgba(0,0,0,.35);text-align:center;animation:dgAvhPIn .5s cubic-bezier(.2,1.5,.4,1) both}
+.dgAvhP .h{font:900 12px/1 var(--display,system-ui);letter-spacing:.24em;color:#ffcf7a;margin-bottom:6px}
+.dgAvhP .q{font:800 17px/1.25 var(--display,system-ui)}
+.dgAvhP.dgAvhMe{background:linear-gradient(170deg,#c2412f,#7a1f1a);border-color:#4a100c;animation:dgAvhPIn .5s cubic-bezier(.2,1.5,.4,1) both,dgAvhPMe 1.2s .5s ease-in-out 3}
+.dgAvhP.dgAvhMe .h{color:#fff;font-size:15px;letter-spacing:.12em}
+@keyframes dgAvhPIn{0%{opacity:0;transform:translateY(-14px) rotate(-3deg)}100%{opacity:1;transform:none}}
+@keyframes dgAvhPMe{0%,100%{box-shadow:0 0 0 0 rgba(255,90,70,.6),0 8px 18px rgba(0,0,0,.35)}50%{box-shadow:0 0 0 10px rgba(255,90,70,0),0 8px 18px rgba(0,0,0,.35)}}
+.dgAvhP{margin:4px 0 8px;padding:7px 12px 9px}.dgAvhP .q{font-size:15px}.dgAvhP .h{margin-bottom:4px}
+.ph:has(> .dgAvhP) > .srpc{zoom:.84}
 
 </style>
 <script id="studioJs">/* STUDIO: legger studio-lagene inn i #stage .bg og slår dem på utenfor lobbyen */
@@ -34378,6 +34388,8 @@ setInterval(function () {
     var pool = QS.map(function (q, i) { return i; }).filter(function (i) { return used.indexOf(i) < 0; }); if (!pool.length) { used = []; pool = QS.map(function (q, i) { return i; }); }
     var qi = pool[Math.floor(Math.random() * pool.length)]; used.push(qi);
     var html = QS[qi].replace(/\{(a|b)\}/g, function (m, w) { var p = w === 'a' ? a : b; return '<b style="color:' + p.c + '">' + String(p.n).replace(/[<&>]/g, '') + '</b>'; });
+    window.__dgAvhCur = { k: a.k, t: QS[qi].replace(/\{(a|b)\}/g, function (m, w) { return String((w === 'a' ? a : b).n); }), n: (window.__dgAvhCur ? window.__dgAvhCur.n : 0) + 1, vid: R.vid };
+    try { if (window.__pushNow) { window.__pushNow(); } } catch (e) {}
     el.querySelector('.q').innerHTML = html; el.classList.remove('sw'); void el.offsetWidth; el.classList.add('sw');
   }
   setInterval(function () {
@@ -34540,6 +34552,32 @@ setInterval(function () {
     var dl = c.querySelector('.dgDl'); if (dl && dl.nextSibling) { c.insertBefore(w, dl.nextSibling); } else if (dl) { c.appendChild(w); } else { var p0 = c.querySelector('p'); if (p0 && p0.nextSibling) { c.insertBefore(w, p0.nextSibling); } else { c.appendChild(w); } }
   };
   setInterval(function () { var S = window.__phS, ps = S && S.ps; if (ps && ps.ph === 'title' && ps.g === 'dilem') { hist = {}; order = []; } }, 500);
+})();
+/*SRN4: Skogsrådet mobil – AVHØR-skiltet speiles på mobilen: den som blir spurt får «DU ER I AVHØR!» med spørsmålet og en vibrering, de andre ser hvem som må svare*/
+(function () {
+  if (window.__elg) {
+    var prev = window.__psX;
+    window.__psX = function (ps, H) {
+      if (prev) { try { prev(ps, H); } catch (e) {} }
+      var A = window.__dgAvhCur; if (H.game === 'raad' && H.phase === 'rday' && A && H.rd && A.vid === H.rd.vid) { ps.avh = { k: A.k, t: A.t, n: A.n }; }
+    };
+    return;
+  }
+  var lastN = null;
+  setInterval(function () {
+    var S = window.__phS, ps = S && S.ps, ph = document.querySelector('#phone .ph'); if (!ph) { return; }
+    var ex = ph.querySelector('.dgAvhP');
+    if (!ps || ps.ph !== 'rday' || !ps.avh) { if (ex) { ex.remove(); } return; }
+    var me = ps.avh.k === S.key, sig = ps.avh.n + (me ? 'm' : 'o');
+    if (ex && ex.dataset.s === sig) { return; }
+    if (ex) { ex.remove(); }
+    var c = document.createElement('div'); c.className = 'dgAvhP' + (me ? ' dgAvhMe' : ''); c.dataset.s = sig;
+    c.innerHTML = '<div class="h">' + (me ? '🔦 DU ER I AVHØR!' : '🔦 AVHØR') + '</div><div class="q"></div>';
+    c.querySelector('.q').textContent = ps.avh.t;
+    var hd = ph.querySelector(':scope > .step'); if (hd && hd.nextSibling) { ph.insertBefore(c, hd.nextSibling); } else { ph.appendChild(c); }
+    if (me && lastN !== ps.avh.n && navigator.vibrate) { try { navigator.vibrate([60, 60, 120]); } catch (e) {} }
+    lastN = ps.avh.n;
+  }, 400);
 })();
 
 </script>
