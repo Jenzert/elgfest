@@ -17170,15 +17170,15 @@ async function kinoAppraise(lots) {
   var lens = kqE(w, 'kqaplens'); kqE(lens, 'kqaphandle'); var mag = kqE(lens, 'kqapmag'); kqE(lens, 'kqapglass');
   try { mag.style.backgroundImage = 'url(' + cv.toDataURL() + ')'; } catch (e) {}
   kqE(w, 'kqapcert', 'EKTE ELG');
-  var tag = kqE(w, 'kqaptag'); kqE(tag, 'kqaphole'); var num = kqE(tag, 'kqapnum', 'kr 0');
+  var tag = kqE(w, 'kqaptag'); kqE(tag, 'kqaphole'); var num = kqE(tag, 'kqapnum', window.__aukKrOld ? 'kr 0' : '🌰 0');
   var tx = kqE(w, 'kqaptx'); kqE(tx, 'kqapk', 'Elgen tar fram lupa'); var b = kqE(tx, 'kqapb'); kqLetters(b, 'Takseringen', 0, 0.045);
   kqE(w, 'kqvig'); kqE(w, 'kqbar t'); kqE(w, 'kqbar b');
   var W3 = null; try { W3 = typeof kw3Ready === 'function' ? kw3Ready([], [], 'apr') : null; if (W3) { kw3AprArt(cv, (it && it.n) ? it.n : 'Elg i skumring · olje på papp'); } } catch (e) { W3 = null; } if (W3) { w.classList.add('k3'); w.insertBefore(W3.cv, w.firstChild); kw3Start(); }
   void w.offsetWidth; w.classList.add('go'); try { SFX.play('whoosh'); } catch (e) {}
   var path = [[500, 300], [690, 310], [540, 430], [680, 500], [585, 405]];
   if (!window.__mobCueOld && it && it.k) { later(250, function () { try { kqCue('takst', it.k); } catch (e) {} }); } path.forEach(function (q, n) { later(250 + n * 330, function () { if (!w.isConnected) { return; } lens.style.transform = 'translate(' + q[0] + 'px,' + q[1] + 'px)'; mag.style.backgroundPosition = (81 - 2 * (q[0] - 412)) + 'px ' + (81 - 2 * (q[1] - 222)) + 'px'; try { SFX.play('tick', n % 2); } catch (e) {} }); });
-  var vals = [12, 480, 7300, 25000, 199000, 3, 999999]; vals.forEach(function (v, n) { later(500 + n * 170, function () { num.textContent = 'kr ' + v.toLocaleString('nb-NO'); if (W3) { kw3AprTag(num.textContent); } }); });
-  later(1750, function () { if (!w.isConnected) { return; } num.textContent = 'kr ???'; w.classList.add('tit'); if (W3) { kw3AprEv('tit'); } try { SFX.play('gavel'); SFX.play('sting'); } catch (e) {} if (typeof twHit === 'function') { twHit(w, 900, 420, ['#FFD166', '#F6F1E7', '#7BE0A0']); } });
+  var vals = [12, 480, 7300, 25000, 199000, 3, 999999]; vals.forEach(function (v, n) { later(500 + n * 170, function () { num.textContent = (window.__aukKrOld ? 'kr ' : '🌰 ') + v.toLocaleString('nb-NO'); if (W3) { kw3AprTag(num.textContent); } }); });
+  later(1750, function () { if (!w.isConnected) { return; } num.textContent = /*AUKKR1*/ window.__aukKrOld ? 'kr ???' : '🌰 ???'; w.classList.add('tit'); if (W3) { kw3AprEv('tit'); } try { SFX.play('gavel'); SFX.play('sting'); } catch (e) {} if (typeof twHit === 'function') { twHit(w, 900, 420, ['#FFD166', '#F6F1E7', '#7BE0A0']); } });
   try { await wait(W3 ? 3800 : 3300); w.classList.add('out'); await wait(380); } finally { if (W3) { kw3Stop(); } setTimeout(function () { if (w.parentNode) { w.remove(); } }, 600); }
 }
 window.kinoAppraise = kinoAppraise;
@@ -18832,11 +18832,11 @@ function kw3Apr(K) {
   var tagCv = document.createElement('canvas'); tagCv.width = 320; tagCv.height = 160; var tagT = new THREE.CanvasTexture(tagCv); tagT.encoding = THREE.sRGBEncoding;
   var tag = new THREE.Group(); tag.position.set(PW / 2 + 0.55, PY + 0.9, PZ + 0.3); g.add(tag); var str = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.008, 0.9, 4), new THREE.MeshStandardMaterial({ color: 0xe8dcc0 })); str.position.y = -0.45; tag.add(str);
   var card = new THREE.Mesh(new THREE.PlaneGeometry(1.9, 0.95), new THREE.MeshStandardMaterial({ map: tagT, roughness: 0.8, side: THREE.DoubleSide })); card.position.set(0.55, -1.32, 0); tag.add(card);
-  g.visible = false; K.sc.add(g); K.apr = { plD: plD, plT: plT, g: g, pm: pm, magM: magM, lens: lens, tag: tag, tagCv: tagCv, tagT: tagT, PY: PY, PZ: PZ, PW: PW, tit: -1, txt: '' }; kw3AprTag('kr 0');
+  g.visible = false; K.sc.add(g); K.apr = { plD: plD, plT: plT, g: g, pm: pm, magM: magM, lens: lens, tag: tag, tagCv: tagCv, tagT: tagT, PY: PY, PZ: PZ, PW: PW, tit: -1, txt: '' }; kw3AprTag(window.__aukKrOld ? 'kr 0' : '🌰 0');
 }
-function kw3AprArt(cv, name) { var K = KW3; if (!K) { return; } if (!K.apr) { kw3Apr(K); } var A = K.apr, t = new THREE.CanvasTexture(cv); t.encoding = THREE.sRGBEncoding; t.anisotropy = 4; if (A.pm.map && A.pm.map !== K.ph) { A.pm.map.dispose(); } A.pm.map = t; A.pm.needsUpdate = true; var t2 = t.clone(); t2.needsUpdate = true; t2.repeat.set(0.24, 0.24); if (A.magM.map) { A.magM.map.dispose(); } A.magM.map = t2; A.magM.needsUpdate = true; A.tit = -1; A.txt = ''; kw3AprTag('kr 0'); if (name) { A.plD(A.plT.image.getContext('2d'), 512, 96, name); A.plT.needsUpdate = true; } }
+function kw3AprArt(cv, name) { var K = KW3; if (!K) { return; } if (!K.apr) { kw3Apr(K); } var A = K.apr, t = new THREE.CanvasTexture(cv); t.encoding = THREE.sRGBEncoding; t.anisotropy = 4; if (A.pm.map && A.pm.map !== K.ph) { A.pm.map.dispose(); } A.pm.map = t; A.pm.needsUpdate = true; var t2 = t.clone(); t2.needsUpdate = true; t2.repeat.set(0.24, 0.24); if (A.magM.map) { A.magM.map.dispose(); } A.magM.map = t2; A.magM.needsUpdate = true; A.tit = -1; A.txt = ''; kw3AprTag(window.__aukKrOld ? 'kr 0' : '🌰 0'); if (name) { A.plD(A.plT.image.getContext('2d'), 512, 96, name); A.plT.needsUpdate = true; } }
 function kw3AprTag(txt, hot) { var K = KW3; if (!K || !K.apr) { return; } var A = K.apr; if (A.txt === txt) { return; } A.txt = txt; var x = A.tagCv.getContext('2d'), w = 320, hh = 160; x.clearRect(0, 0, w, hh); x.fillStyle = hot ? '#fff2c0' : '#f4ead2'; x.beginPath(); x.moveTo(30, 0); x.lineTo(w, 0); x.lineTo(w, hh); x.lineTo(30, hh); x.lineTo(0, hh / 2); x.closePath(); x.fill(); x.fillStyle = '#1a1208'; x.beginPath(); x.arc(28, hh / 2, 9, 0, 7); x.fill(); x.strokeStyle = 'rgba(120,80,30,.5)'; x.lineWidth = 3; x.strokeRect(50, 12, w - 62, hh - 24); x.fillStyle = hot ? '#b0101e' : '#2a1a08'; x.font = '900 ' + (txt.length > 9 ? 46 : 58) + 'px Georgia, serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(txt, 185, hh / 2 + 4); A.tagT.needsUpdate = true; }
-function kw3AprEv(ev) { var K = KW3; if (!K || !K.apr) { return; } if (ev === 'tit') { K.apr.tit = (performance.now() - K.t0) / 1000; kw3AprTag('kr ???', true); } }
+function kw3AprEv(ev) { var K = KW3; if (!K || !K.apr) { return; } if (ev === 'tit') { K.apr.tit = (performance.now() - K.t0) / 1000; kw3AprTag(window.__aukKrOld ? 'kr ???' : '🌰 ???', true); } }
 function kw3AprFrame(t, dt) {
   var K = KW3, A = K.apr; if (!A) { return; }
   var ti = A.tit >= 0 ? t - A.tit : -1, out = ti >= 0 ? kb3Sm(0, 0.6, ti) : 0, ph = t * 1.25;
@@ -20443,12 +20443,12 @@ if (typeof kinoAppraise === 'function') {
   var oApr = kinoAppraise;
   kinoAppraise = function (lots) {
     var pr = oApr.apply(this, arguments);
-    try { var it = (lots || [])[0], q = it && it.k ? P(it.k) : null, w = document.getElementById('kqapr'); if (q && w && !window.__taks1Old) { var c = kqE(w, 'kqtkart'); c.style.setProperty('--pc', q.c || '#FFD166'); lognFace(q, 'kqtkf', c); var tx = kqE(c, 'kqtktx'); kqE(tx, 'kqtkk', 'Kunstner'); kqE(tx, 'kqtkn', q.n); } } catch (e) {}
+    try { var it = (lots || [])[0], q = it && it.k ? P(it.k) : null, w = document.getElementById('kqapr'); if (q && w && !window.__taks1Old) { var c = kqE(w, 'kqtkart'); c.style.setProperty('--pc', q.c || '#FFD166'); lognFace(q, 'kqtkf', c); var tx = kqE(c, 'kqtktx'); kqE(tx, 'kqtkk', 'Kunstner'); kqE(tx, 'kqtkn', q.n); /*TAKS2: eieren og hva de betalte*/ var ow = it.own ? P(it.own) : null; if (!window.__taks2Old) { kqE(c, 'kqtkow', ow ? (ow === q ? 'Kjøpte sitt eget' : 'Eier: ' + ow.n) + (it.paid ? ' · 🌰 ' + it.paid : '') : 'Usolgt'); } } } catch (e) {}
     return pr;
   };
   window.kinoAppraise = kinoAppraise;
 }
-window.__taksTest = function () { var ps = kqPlayers(); return kinoAppraise([{ k: ps[1].k, n: 'Elg i solnedgang', s: null }]); };
+window.__taksTest = function () { var ps = kqPlayers(); return kinoAppraise([{ k: ps[1].k, own: ps[2].k, paid: 340, n: 'Elg i solnedgang', s: null }]); };
 // PORWARM1: portrettene (H.bk → PNG-dataURL + hodehøyde) lages på forhånd i rolige øyeblikk, én spiller om gangen, så Løgndetektoren, Fotofinish, Takseringen og spotlyset ikke må kode PNG midt i filmen. window.__porWarmOld = av.
 window.__kw3PorN = function () { var K = KW3; return K ? kqPlayers().filter(function (q) { var H = get(K, q); return H && H.bkUrl; }).length + '/' + kqPlayers().length : 'noK'; };
 setInterval(function () { try { if (window.__porWarmOld || document.hidden) { return; } if (window.__warmOk && !window.__warmOk()) { return; } if (document.querySelector('#stage > .kq, #stage .f3')) { return; } var ps = kqPlayers(), K = KW3; if (!K) { return; } for (var i = 0; i < ps.length; i++) { var H = get(K, ps[i]); if (H && H.bk && !H.bkUrl) { porUrl(ps[i]); porTop(ps[i]); return; } } } catch (e) {} }, 2500);
@@ -33257,6 +33257,9 @@ html[data-kul=bar] #phone::before{background-image:url(/elgfest/studio/m-bar.jpg
 /*LGNAME1 lange navn i Løgndetektoren*/
 .kq.lg1 .kqlgnm.lng{font-size:24px;line-height:1.08;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 .kq.lg1 .kqlgmn{max-width:112px;font-size:14px}
+.kq.kqap .kqtkow{position:relative;margin-top:4px;padding:4px 12px;border-radius:12px;background:rgba(20,12,6,.75);color:#f3e2c0;font:800 15px var(--display);white-space:nowrap;max-width:230px;overflow:hidden;text-overflow:ellipsis;box-shadow:0 4px 12px rgba(0,0,0,.5)}
+/*TAKS3: kunstnerkortet høyt oppe til høyre, så 3D-prislappen ikke havner under det når kameraet zoomer inn*/
+.kq.kqap .kqtkart{left:1068px;top:96px;width:180px;transform-origin:50% 0;scale:.86}
 
 </style>
 <script id="filmJs">
