@@ -163,7 +163,7 @@ html.castRecv .castbtn,html.castRecv #castExit,html.castRecv #fsBtn{display:none
   function hostJoin(name) {
     return new Promise(function (res, rej) {
       var ev = Emitter(), peers = {}, conns = [], last = {}, peer, done = false;
-      function list() { return Object.keys(peers).map(function (k) { return { peer: k, presence: peers[k].presence, sameTab: false, kind: 'viewer' }; }); }
+      function live(k) { var q = peers[k]; return !!(q && q.c && q.c.open && !(q.hb && Date.now() - (q.seen || 0) > 30000)); } /*GONE3: bare tilkoblede peers regnes som online (lukket kanal, eller ingen livstegn på 30 s fra en mobil som sender hb)*/ function list() { return Object.keys(peers).filter(live).map(function (k) { return { peer: k, presence: peers[k].presence, sameTab: false, kind: 'viewer' }; }); }
       function send(c, m) { try { if (c.open) { c.send(m); } } catch (e) {} }
       function start() {
         peer = makePeer(PFX + name);
@@ -173,13 +173,15 @@ html.castRecv .castbtn,html.castRecv #castExit,html.castRecv #fsBtn{display:none
           c.on('open', function () { try { window.__warmHold && window.__warmHold(8000); } catch (e) {} conns.push(c); if (last.state) { send(c, last.state); } });
           c.on('data', function (m) {
             if (!m || typeof m !== 'object') { return; }
+            if (who && peers[who] && peers[who].c === c) { peers[who].seen = Date.now(); }
+            if (m.t === 'hb') { if (who && peers[who]) { var wasL = live(who); peers[who].hb = 1; if (!wasL && live(who)) { ev.fire('peers', { peers: list() }); } } return; }
             if (m.t === 'p') {
               who = m.id;
-              peers[who] = peers[who] || {}; peers[who].presence = m.p; peers[who].c = c;
+              peers[who] = peers[who] || {}; peers[who].presence = m.p; peers[who].c = c; peers[who].seen = Date.now();
               ev.fire('peers', { peers: list() });
             }
           });
-          c.on('close', function () { conns = conns.filter(function (x) { return x !== c; }); });
+          c.on('close', function () { conns = conns.filter(function (x) { return x !== c; }); if (who && peers[who] && peers[who].c === c) { peers[who].c = null; ev.fire('peers', { peers: list() }); } });
           c.on('error', function () {});
         });
         peer.on('disconnected', function () { setTimeout(function () { try { if (!peer.destroyed) { peer.reconnect(); } } catch (e) {} }, 1000); });
@@ -236,6 +238,7 @@ html.castRecv .castbtn,html.castRecv #castExit,html.castRecv #fsBtn{display:none
         });
       }
       document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible' && !left && !(conn && conn.open)) { connect(); } });
+      setInterval(function () { if (!left && conn && conn.open) { try { conn.send({ t: 'hb' }); } catch (e) {} } }, 5000); /*GONE3: livstegn til TV-en hvert 5. s*/
       var hbF = 0; setInterval(function () { var sn = window.__elgTvSeen, nw = Date.now(); if (!left && conn && conn.open && sn && nw - sn > 12000 && nw - hbF > 10000) { hbF = nw; window.__elgTvLost = window.__elgTvLost || nw; connect(); } }, 3000);
       var api = {
         name: name,
