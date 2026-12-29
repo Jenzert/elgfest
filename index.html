@@ -29909,6 +29909,32 @@ html.nytt #stage .dgFrost::before{content:"";position:absolute;inset:0;opacity:.
 @media (max-height:700px){.dgBlLie{margin-top:10px}.dgBlLie p{font-size:15px}.dgBlLie small{display:none}}
 .dgBlLie s{top:-18px;right:14px;z-index:2;background:#fffaf0;mix-blend-mode:normal;box-shadow:0 3px 8px rgba(0,0,0,.3)}
 .dgBlLie .hd{padding-right:120px}
+/*STAF4*/
+.dgSfc{margin:2px 0 10px;padding:8px 10px 7px;border-radius:14px;background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.03));box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);animation:dgSfcIn .45s cubic-bezier(.2,1.4,.4,1) both}
+.dgSfc .rw{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:nowrap;min-width:0}
+.dgSfc .w{font:800 13px/1 var(--display,system-ui);padding:6px 10px;border-radius:999px;background:var(--c,#555);color:#fff;text-shadow:0 1px 0 rgba(0,0,0,.35);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:34%;box-shadow:inset 0 -2px 0 rgba(0,0,0,.2)}
+.dgSfc .w.du{background:#FFD23F;color:#2a1f3d;text-shadow:none;font-weight:900;letter-spacing:.06em;transform:scale(1.08);box-shadow:0 0 0 3px rgba(255,210,63,.3),inset 0 -2px 0 rgba(0,0,0,.15)}
+.dgSfc .w.tv{background:#2c2440;box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)}
+.dgSfc .ar{color:#FFB547;font-size:14px;animation:dgSfcAr 1.2s ease-in-out infinite}
+.dgSfc .dt{display:flex;align-items:center;justify-content:center;gap:5px;margin-top:7px}
+.dgSfc .dt i{width:18px;height:5px;border-radius:3px;background:rgba(255,255,255,.18)}
+.dgSfc .dt i.d{background:#3DD9C1}
+.dgSfc .dt i.on{background:#FFD23F;box-shadow:0 0 8px #FFD23F}
+.dgSfc .dt small{margin-left:6px;font:700 11px/1 var(--body,system-ui);color:rgba(246,241,231,.7);letter-spacing:.04em}
+.ph.drawing .dgSfc{margin-bottom:6px;padding:6px 8px 5px}
+.ph.drawing .dgSfc .dt{margin-top:5px}
+@keyframes dgSfcIn{0%{opacity:0;transform:translateY(-10px)}100%{opacity:1;transform:none}}
+@keyframes dgSfcAr{0%,100%{transform:translateX(0)}50%{transform:translateX(3px)}}
+@media (prefers-reduced-motion:reduce){.dgSfc .ar{animation:none}}
+.step.dgSfcH{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.step.dgSfcH .dgSfc{margin:0;padding:4px 6px;border-radius:12px;flex:0 1 auto;min-width:0;display:flex;flex-direction:column;align-items:flex-end;text-transform:none;letter-spacing:0}
+.step.dgSfcH .dgSfc .rw{gap:3px;justify-content:flex-end}
+.step.dgSfcH .dgSfc .w{font-size:11px;padding:4px 7px;max-width:76px}
+.step.dgSfcH .dgSfc .w.du{transform:none}
+.step.dgSfcH .dgSfc .ar{font-size:11px}
+.step.dgSfcH .dgSfc .dt{margin-top:4px;gap:3px}
+.step.dgSfcH .dgSfc .dt i{width:12px;height:4px}
+.step.dgSfcH .dgSfc .dt small{font-size:10px;margin-left:3px}
 
 </style>
 <script id="studioJs">/* STUDIO: legger studio-lagene inn i #stage .bg og slår dem på utenfor lobbyen */
@@ -34311,6 +34337,39 @@ setInterval(function () {
     c.innerHTML = '<div class="hd"><i>B</i><i>I</i><i>N</i><i>G</i><i>O</i></div><p>' + esc(parts[0] || '') + (parts.length > 1 ? ' <mark>' + esc(v) + '</mark>' + esc(parts.slice(1).join(' ')) : ' <mark>' + esc(v) + '</mark>') + '</p><s>DIN LØGN</s><small>Står blant de ekte svarene på TV-en nå</small>';
     var cm = ph.querySelector('.center') || ph; cm.appendChild(c);
   }, 400);
+})();
+/*STAF4: Tegnestafett mobil – stafettpinne øverst: hvem du fikk fra, hvem som får ditt, og hvor langt stafetten har kommet*/
+(function () {
+  if (window.__elg) {
+    var prev = window.__psX;
+    window.__psX = function (ps, H) {
+      if (prev) { try { prev(ps, H); } catch (e) {} }
+      var F = H.sf; if (H.game !== 'staf' || !F || !F.act || !/^(swrite|draw|sguess)$/.test(H.phase)) { return; }
+      var N = F.order.length, m = {};
+      F.chains.forEach(function (ch) { var r = ch.it.length - 1, it = ch.it[r]; if (!it) { return; }
+        var fp = it.prev ? H.players.find(function (p) { return p.k === it.prev.k; }) : null, nk = r + 1 < F.steps ? F.order[(ch.c + r + 1) % N] : null, np = nk ? H.players.find(function (p) { return p.k === nk; }) : null;
+        m[it.k] = { r: r, n: F.steps, f: fp ? [fp.n, fp.c] : null, t: np ? [np.n, np.c] : null };
+      });
+      ps.sfc = m;
+    };
+    return;
+  }
+  function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function who(x, cls) { return x ? '<span class="w ' + cls + '" style="--c:' + esc(x[1]) + '">' + esc(x[0]) + '</span>' : '<span class="w tv ' + cls + '">📺 TV-en</span>'; }
+  setInterval(function () {
+    var S = window.__phS, ps = S && S.ps, ph = document.querySelector('#phone .ph');
+    var me = ps && ps.sfc && S.key && ps.sfc[S.key];
+    if (!ph) { return; }
+    var ex = ph.querySelector('.dgSfc');
+    if (!me || !/^(swrite|draw|sguess)$/.test(ps.ph)) { if (ex) { ex.remove(); } return; }
+    var sig = ps.ph + me.r + me.n + JSON.stringify(me.f) + JSON.stringify(me.t);
+    if (ex && ex.dataset.s === sig) { return; }
+    if (ex) { ex.remove(); }
+    var c = document.createElement('div'); c.className = 'dgSfc'; c.dataset.s = sig;
+    var dots = ''; for (var i = 0; i < me.n; i++) { dots += '<i class="' + (i < me.r ? 'd' : i === me.r ? 'on' : '') + '"></i>'; }
+    c.innerHTML = '<div class="rw">' + (me.f ? who(me.f, 'fr') + '<b class="ar">➜</b>' : '') + '<span class="w du">DU</span><b class="ar">➜</b>' + who(me.t, 'to') + '</div><div class="dt">' + dots + '<small>' + (me.r + 1) + '/' + me.n + '</small></div>';
+    var hd = ph.querySelector(':scope > .step'); if (hd) { hd.classList.add('dgSfcH'); hd.appendChild(c); } else { return; }
+  }, 350);
 })();
 
 </script>
