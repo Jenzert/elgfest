@@ -29789,6 +29789,28 @@ html.nytt #stage .dgFrost::before{content:"";position:absolute;inset:0;opacity:.
 #stage .dgCd b.ny{background:none;color:#fff1c4;-webkit-text-fill-color:#fff1c4;filter:none;text-shadow:0 0 22px rgba(255,190,70,.9),0 0 50px rgba(255,170,40,.55),0 5px 0 #7a4a10,0 8px 14px rgba(0,0,0,.6)}
 #s-lobby > .dgNy{left:192px;top:40px;flex-direction:row;align-items:center;gap:8px;transform:rotate(-2deg)} #s-lobby > .dgNy small{width:46px;line-height:1.15;text-align:right} #s-lobby > .dgNy b{font-size:40px}
 #stage .dgCd{top:120px} #stage .dgCd b{font-size:130px} #stage .dgCd b.ny{font-size:96px} #stage .dgCd::before{height:230px}
+/*REF2*/
+#s-who #dgRfBd{position:absolute;right:34px;top:150px;width:300px;z-index:6;padding:12px 14px 10px;border-radius:16px;background:linear-gradient(180deg,rgba(18,12,40,.88),rgba(10,8,26,.9));border:1px solid rgba(79,224,160,.35);box-shadow:0 14px 34px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.08);font-family:system-ui,sans-serif;animation:dgRfBdIn .45s cubic-bezier(.2,1.3,.4,1) .35s both;transition:opacity .35s,transform .35s}
+#s-who #dgRfBd.out{opacity:0;transform:translateX(30px)}
+@keyframes dgRfBdIn{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:none}}
+#s-who #dgRfBd .hd{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:8px}
+#s-who #dgRfBd .hd b{font-family:var(--display,system-ui);font-weight:800;font-size:20px;letter-spacing:.04em;text-transform:uppercase;color:#4FE0A0}
+#s-who #dgRfBd .hd small{font-size:12px;font-weight:700;color:rgba(255,255,255,.55);text-transform:uppercase;letter-spacing:.1em}
+#s-who #dgRfBd .r{position:relative;display:grid;grid-template-columns:22px 1fr 64px 62px;align-items:center;gap:6px;height:28px;margin:3px 0;padding:0 6px;border-radius:8px;background:rgba(255,255,255,.04);animation:dgRfRw .35s ease-out both}
+@keyframes dgRfRw{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+#s-who #dgRfBd .r.top{background:linear-gradient(90deg,rgba(79,224,160,.22),rgba(79,224,160,.05));box-shadow:inset 0 0 0 1px rgba(79,224,160,.45)}
+#s-who #dgRfBd .r.miss{opacity:.55}
+#s-who #dgRfBd .rk{font-style:normal;font-weight:800;font-size:14px;color:rgba(255,255,255,.7);text-align:center}
+#s-who #dgRfBd .nm{font-weight:800;font-size:15px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#s-who #dgRfBd .nm::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--pc);margin-right:6px;vertical-align:1px}
+#s-who #dgRfBd .bar{height:6px;border-radius:3px;background:rgba(255,255,255,.08);overflow:hidden}
+#s-who #dgRfBd .bar em{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,var(--pc),#4FE0A0);animation:dgRfBar .7s cubic-bezier(.2,.8,.3,1) both}
+@keyframes dgRfBar{from{width:0}}
+#s-who #dgRfBd .tm{font-variant-numeric:tabular-nums;font-size:15px;font-weight:800;color:#e8fff4;text-align:right}
+#s-who #dgRfBd .tag{position:absolute;right:-10px;top:-9px;text-decoration:none;font-size:10px;font-weight:900;letter-spacing:.08em;padding:3px 6px;border-radius:6px;background:#FFD36B;color:#2a1a00;transform:rotate(6deg);box-shadow:0 3px 8px rgba(0,0,0,.4);animation:dgRfTg .5s cubic-bezier(.2,1.8,.4,1) 1.1s both}
+#s-who #dgRfBd .tag.rec{background:#ff4f7a;color:#fff}
+@keyframes dgRfTg{from{transform:rotate(6deg) scale(0)}to{transform:rotate(6deg) scale(1)}}
+#s-who #dgRfBd{top:212px;right:30px}
 
 </style>
 <script id="studioJs">/* STUDIO: legger studio-lagene inn i #stage .bg og slår dem på utenfor lobbyen */
@@ -34002,6 +34024,38 @@ setInterval(function () {
     if (pod && cdRun !== H.run && !(sco && sco.classList.contains('on')) && (!spd || spd.classList.contains('on'))) { cdRun = H.run; countdown(); }
     wasPod = pod;
   }, 400);
+})();
+/*REF2: Elgreflekser TV – «Rundetider»-tavle i resultatet: hver spillers beste reaksjonstid i spillet, sortert, med NY PERS og REKORD når noen slår seg selv eller alle*/
+(function () {
+  if (!window.__elg) { return; }
+  var best = {}, run = -1, lastRf = null, rec = Infinity, el = null;
+  function fmt(ms) { return (ms / 1000).toFixed(2).replace('.', ',') + ' s'; }
+  setInterval(function () {
+    var E = window.__elg, H = E && E.H; if (!H) { return; }
+    var on = H.game === 'refleks' && H.phase === 'rres' && H.rf;
+    if (H.run !== run) { run = H.run; best = {}; rec = Infinity; lastRf = null; }
+    if (!on) { if (el) { el.classList.add('out'); var e0 = el; el = null; setTimeout(function () { e0.remove(); }, 400); } return; }
+    if (H.rf === lastRf) { return; }
+    lastRf = H.rf; var RF = H.rf, pb = {}, newRec = null;
+    H.players.forEach(function (p) { var t = RF.taps && RF.taps[p.k]; if (!t || t.early || t.t == null || t.c !== RF.c) { return; } if (best[p.k] == null || t.t < best[p.k]) { if (best[p.k] != null) { pb[p.k] = 1; } best[p.k] = t.t; if (t.t < rec) { if (rec !== Infinity) { newRec = p.k; } rec = t.t; } } });
+    var rows = H.players.filter(function (p) { return best[p.k] != null; }).sort(function (a, b) { return best[a.k] - best[b.k]; });
+    if (!rows.length) { return; }
+    var sw = document.getElementById('s-who'); if (!sw) { return; }
+    el = document.createElement('div'); el.id = 'dgRfBd';
+    var hd = document.createElement('div'); hd.className = 'hd'; hd.innerHTML = '<b>Rundetider</b><small>beste i spillet</small>'; el.appendChild(hd);
+    var w0 = best[rows[0].k];
+    rows.slice(0, 8).forEach(function (p, i) {
+      var r = document.createElement('div'); r.className = 'r' + (i === 0 ? ' top' : ''); r.style.setProperty('--pc', p.c || '#FFD36B'); r.style.animationDelay = (0.5 + i * 0.09) + 's';
+      var cur = RF.taps[p.k], now = cur && !cur.early && cur.c === RF.c ? cur.t : null;
+      r.innerHTML = '<i class="rk">' + (i + 1) + '</i><span class="nm"></span><span class="bar"><em style="width:' + Math.max(18, Math.round(100 * w0 / best[p.k])) + '%"></em></span><b class="tm">' + fmt(best[p.k]) + '</b>';
+      r.querySelector('.nm').textContent = p.n;
+      if (newRec === p.k) { var t1 = document.createElement('u'); t1.className = 'tag rec'; t1.textContent = 'REKORD'; r.appendChild(t1); }
+      else if (pb[p.k]) { var t2 = document.createElement('u'); t2.className = 'tag'; t2.textContent = 'NY PERS'; r.appendChild(t2); }
+      else if (now == null) { r.classList.add('miss'); }
+      el.appendChild(r);
+    });
+    sw.appendChild(el);
+  }, 200);
 })();
 
 </script>
