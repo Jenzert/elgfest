@@ -10998,7 +10998,7 @@ if (!label || H.vc || H.phase === 'lobby' || H.phase === 'end' || H.phase === 'p
 if (H.vcRun === H.run) { return false; }
 var m = /^(Runde|Spørsmål|Kule|Kort|Tall|Dilemma|Signal|Skatt nr\.?|Tegning) (\d+)/.exec(label); /*DØD6: ikke midt i stafett-avsløringen*/ if (!m || +m[2] < 2) { return false; }
 if (H.vcForce) { return true; }
-if (Date.now() - (H.vcAt || 0) < (window.__vcGap || 720000)) { return false; }
+if (!H.vcAt) { H.vcAt0 = H.vcAt0 || Date.now(); if (Date.now() - H.vcAt0 < (window.__vcFirst || 420000)) { return false; } } /*DØD8: første vibe check tidligst 7 min ut i kvelden, ikke midt i første spill*/ if (Date.now() - (H.vcAt || 0) < (window.__vcGap || 720000)) { return false; }
 return Math.random() < 0.4;
 }
 function vcGl() { if (vcGl.ok != null) { return vcGl.ok; } try { var c = document.createElement('canvas'); vcGl.ok = !!(window.THREE && typeof buildVibeStage === 'function' && typeof makeKongle === 'function' && (c.getContext('webgl2') || c.getContext('webgl'))); } catch (e) { vcGl.ok = false; } return vcGl.ok; }
