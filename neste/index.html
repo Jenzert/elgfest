@@ -16959,7 +16959,7 @@ async function kinoPhoto(list, mult) {
   rows.forEach(function (o, i) { later(t0 + (px(o.t) - X0) / W * SW, function () { if (!w.isConnected) { return; } o.r.classList.add('on'); snap.classList.remove('pop'); void snap.offsetWidth; snap.classList.add('pop'); try { SFX.play('flick'); } catch (e) {} if (i === 0) { o.r.classList.add('best'); try { figMood(o.f.firstChild, 'happy'); } catch (e) {} } try { SFX.play(i === 0 ? 'ding' : 'pop'); } catch (e) {} }); });
   later(t0 + SW + 250, function () {
     if (!w.isConnected) { return; }
-    w.classList.add('hit'); if (W3) { kw3Ko('hit'); kw3Won(); } try { SFX.play('stamp'); } catch (e) {}
+    w.classList.add('hit'); if (W3) { kw3Ko('hit'); kw3Won(); } try { SFX.play('stamp'); } catch (e) {} if (!window.__mobCueOld) { try { kqCue('foto', list[0][0]); } catch (e) {} }
     var q = stagePos(rows[0].f); if (typeof twHit === 'function') { twHit(w, q.x + q.w / 2, q.y + q.h / 2, ['#4FE0A0', '#F6F1E7', '#FFD166']); }
   });
   try { await wait(t0 + SW + 1900); w.classList.add('out'); await wait(380); } finally { if (W3) { kw3Stop(); } setTimeout(function () { if (w.parentNode) { w.remove(); } }, 600); }
@@ -17073,7 +17073,7 @@ async function kinoAvis(top, q, votes) {
   try { SFX.play('whoosh'); } catch (e) {}
   if (!W3) try { an = pp.animate([{ transform: 'translate(-50%,-50%) scale(.04) rotate(-1440deg)', opacity: 0, filter: 'blur(6px)' }, { opacity: 1, offset: 0.25 }, { transform: 'translate(-50%,-50%) scale(1.04) rotate(-2deg)', opacity: 1, filter: 'blur(0px)', offset: 0.86 }, { transform: 'translate(-50%,-50%) scale(1) rotate(-3deg)', opacity: 1, filter: 'blur(0px)' }], { duration: T(SP), easing: 'cubic-bezier(.15,.75,.25,1)', fill: 'forwards' }); } catch (e) { pp.style.transform = 'translate(-50%,-50%) rotate(-3deg)'; pp.style.opacity = 1; }
   later(SP - 60, function () { if (!w.isConnected) { return; } w.classList.add('kqland'); try { SFX.play('thud'); } catch (e) {} });
-  later(SP + 420, function () { if (!w.isConnected) { return; } st.classList.add('on'); if (W3) { kw3AvisStamp(); } try { SFX.play('stamp'); } catch (e) {} });
+  later(SP + 420, function () { if (!w.isConnected) { return; } st.classList.add('on'); if (W3) { kw3AvisStamp(); } if (!window.__mobCueOld) { try { kqCue('avis', ps[0].k, ps[1] ? ps[1].k : '', nm); } catch (e) {} } try { SFX.play('stamp'); } catch (e) {} });
   try { await wait(SP + 2500); w.classList.add('out'); await wait(420); } finally { if (W3) { kw3Stop(); } setTimeout(function () { if (w.parentNode) { w.remove(); } }, 600); }
 }
 window.kinoAvis = kinoAvis;
@@ -23510,6 +23510,8 @@ function kqPhoneCue(root, ps, me) {
     skrev: mine ? ['a', '🔎', 'Avslørt!', 'Håndskriften var din', [300, 100, 300]] : ['a', '🔎', 'Skrevet av', nm, [100]],
     /*MOBCUE3*/ pris: mine ? ['v', '🏆', 'Du fikk en pris!', c.k2 || '', [60, 40, 60, 40, 300]] : ['l', '🏆', 'Kveldens pris', nm + ' · ' + (c.k2 || ''), [70]],
     /*MOBCUE4*/ maal: mine ? ['v', '📏', c.k2 === '1' ? 'SPIKRET!' : 'Nærmest!', c.k2 === '1' ? 'Rett på prikken' : 'Ditt svar var nærmest', [60, 40, 60, 40, 260]] : ['l', '📏', 'Målfoto', nm + (c.k2 === '1' ? ' spikret det' : ' var nærmest'), [80]],
+    /*MOBCUE5*/ foto: mine ? ['v', '📸', 'RASKEST!', 'Fotofinishen er din', [60, 40, 60, 40, 260]] : ['l', '📸', 'Fotofinish', nm + ' var raskest', [80]],
+    avis: mine || hit ? ['a', '📰', 'FORSIDEN!', 'Du er dagens nyhet', [120, 60, 120, 60, 300]] : ['l', '📰', 'Skogsposten', nm + ' er på forsiden', [80]],
     felt: mine ? ['f', '🫎', 'FELT', 'Du er ute av Skogsrådet', [500, 250, 500]] : ['f', '🫎', 'FELT', nm + ' er ute', [140]]
   }[c.t];
   if (!S) { return; }
