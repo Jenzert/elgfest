@@ -29849,6 +29849,14 @@ html.nytt #stage .dgFrost::before{content:"";position:absolute;inset:0;opacity:.
 #s-who #dgSpOpt .o.ok u{background:#2fb98a}
 #s-who #dgSpOpt .lb{flex-basis:100%;text-align:center;margin-top:2px;font:800 12px/1 system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,240,210,.85);text-shadow:0 1px 4px rgba(0,0,0,.8)}
 #s-who #dgSpOpt .lb{display:none} #s-who #dgSpOpt.res .lb{display:block}
+/*HVR3*/
+#wStage > .fig > .dgTit{position:absolute;left:50%;bottom:calc(100% + 2px);transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:3px;z-index:4;pointer-events:none;width:160px}
+#s-who.on-v #wStage > .fig > .dgTit,#s-who.on-w #wStage > .fig > .dgTit{bottom:auto;top:-6px}
+#wStage > .fig > .dgTit span{max-width:156px;padding:3px 8px;border-radius:5px;background:#FFD166;color:#2b1a00;font:900 11px/1.15 system-ui,sans-serif;text-align:center;box-shadow:0 3px 8px rgba(0,0,0,.45),inset 0 -2px 0 rgba(0,0,0,.12);transform:rotate(var(--r));white-space:normal}
+#wStage > .fig > .dgTit span.ny{animation:dgTitIn .55s cubic-bezier(.2,1.8,.4,1) both}
+@keyframes dgTitIn{0%{transform:scale(2.2) rotate(-14deg);opacity:0}100%{transform:rotate(var(--r));opacity:1}}
+#wStage > .fig > .dgTit i{font:900 10px/1 system-ui,sans-serif;font-style:normal;color:#FFD166;text-shadow:0 1px 3px #000}
+#wStage > .fig > .dgTit{width:170px;bottom:auto;top:-34px} #s-who.on-v #wStage > .fig > .dgTit,#s-who.on-w #wStage > .fig > .dgTit{top:-34px} #wStage > .fig > .dgTit span{max-width:166px;font-size:13px;line-height:1.15;padding:4px 9px}
 
 </style>
 <script id="studioJs">/* STUDIO: legger studio-lagene inn i #stage .bg og slår dem på utenfor lobbyen */
@@ -34149,6 +34157,32 @@ setInterval(function () {
       el.querySelector('.lb').textContent = ok ? 'Spionen reddet seg!' : 'Ordet var «' + X.w + '»'; el.classList.add('res');
     }
   }, 200);
+})();
+/*HVR3: Hvem i rommet TV – den rommet valgte får spørsmålet som «stempel» på sokkelen, og stemplene blir stående resten av spillet (alle ser hvem som er hvem)*/
+(function () {
+  if (!window.__elg) { return; }
+  var run = -1, done = {}, tit = {};
+  function short(q) { q = String(q || '').replace(/^hvem\s+(av\s+dere\s+|i\s+rommet\s+)?/i, '').replace(/[?.!]+\s*$/, ''); q = q.charAt(0).toUpperCase() + q.slice(1); if (q.length > 34) { q = q.slice(0, 33).replace(/\s+\S*$/, '') + ' …'; } return q; }
+  setInterval(function () {
+    var E = window.__elg, H = E && E.H; if (!H) { return; }
+    if (H.run !== run) { run = H.run; done = {}; tit = {}; }
+    if (H.game !== 'hvem') { return; }
+    var sw = document.getElementById('s-who'), W = H.wr; if (!sw || !sw.classList.contains('on')) { return; }
+    if (W && H.phase === 'wreveal' && sw.classList.contains('on-w') && !done[W.id]) {
+      done[W.id] = 1; var cnt = {}, best = 0; Object.keys(W.votes || {}).forEach(function (k) { var t = W.votes[k]; if (t != null) { cnt[t] = (cnt[t] || 0) + 1; best = Math.max(best, cnt[t]); } });
+      var qt = short(Array.isArray(W.q) ? W.q[0] : (W.q && W.q.t) || W.q);
+      if (best) { Object.keys(cnt).forEach(function (k) { if (cnt[k] === best) { (tit[k] = tit[k] || []).push({ t: qt, id: W.id }); } }); }
+    }
+    Array.prototype.forEach.call(document.querySelectorAll('#wStage > .fig[data-k]'), function (f) {
+      var L = tit[f.dataset.k] || [], box = f.querySelector(':scope > .dgTit'), want = L.slice(-2).map(function (x) { return x.id; }).join(',');
+      if (!L.length) { if (box) { box.remove(); } return; }
+      if (box && box.dataset.s === want) { return; }
+      if (!box) { box = document.createElement('div'); box.className = 'dgTit'; f.appendChild(box); }
+      var prev = (box.dataset.s || '').split(','); box.dataset.s = want; box.innerHTML = '';
+      L.slice(-2).forEach(function (x, i) { var c = document.createElement('span'); c.textContent = x.t; if (prev.indexOf(x.id) < 0) { c.className = 'ny'; } c.style.setProperty('--r', (i ? 3 : -3) + 'deg'); box.appendChild(c); });
+      if (L.length > 2) { var m = document.createElement('i'); m.textContent = '+' + (L.length - 2); box.appendChild(m); }
+    });
+  }, 300);
 })();
 
 </script>
