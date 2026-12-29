@@ -29571,6 +29571,16 @@ html #s-who.spy :has(> .fig:nth-child(7)) > .fig:nth-child(3n) .spb{bottom:calc(
 #s-raad #dgUlvE i::before,#s-raad #dgUlvE i::after{width:14px;height:9px}
 #s-raad #dgUlvE i{animation-duration:2s}
 @keyframes dgUlvEye{0%,100%{opacity:0}12%,82%{opacity:1}44%{opacity:1;transform:scaleY(1)}47%{transform:scaleY(.1)}50%{transform:scaleY(1)}}
+/*SPY2*/
+#s-who #dgSpyL{position:absolute;inset:0;pointer-events:none;z-index:1;animation:dgSpyIn .6s ease-out both}
+#s-who #dgSpyL.out{animation:dgSpyOut .4s ease-in both}
+@keyframes dgSpyIn{from{opacity:0}}
+@keyframes dgSpyOut{to{opacity:0}}
+#s-who #dgSpyL .cone{position:absolute;left:640px;top:-40px;width:260px;height:760px;margin-left:-130px;transform-origin:50% 0;background:linear-gradient(180deg,rgba(220,255,200,.0),rgba(220,255,200,.16) 55%,rgba(220,255,200,.24));clip-path:polygon(44% 0,56% 0,100% 100%,0 100%);filter:blur(2px);mix-blend-mode:screen;animation:dgSpySw 5.5s ease-in-out infinite alternate}
+#s-who #dgSpyL .spot{position:absolute;left:640px;top:540px;width:230px;height:70px;margin-left:-115px;border-radius:50%;background:radial-gradient(ellipse,rgba(220,255,200,.42),transparent 70%);mix-blend-mode:screen;animation:dgSpySp 5.5s ease-in-out infinite alternate}
+@keyframes dgSpySw{0%{transform:rotate(26deg)}100%{transform:rotate(-26deg)}}
+@keyframes dgSpySp{0%{transform:translateX(-340px)}100%{transform:translateX(340px)}}
+@media (prefers-reduced-motion:reduce){#s-who #dgSpyL .cone,#s-who #dgSpyL .spot{animation:none}}
 
 </style>
 <script id="studioJs">/* STUDIO: legger studio-lagene inn i #stage .bg og slår dem på utenfor lobbyen */
@@ -33703,6 +33713,13 @@ setInterval(function () {
     if (hot && n !== last) { last = n; c.classList.remove('dgTick'); void c.offsetWidth; c.classList.add('dgTick'); }
   }, 120);
 })();
+/*SPY2: Elgposter TV – søkelys som leter langs rekka av mistenkte mens dere stemmer*/
+setInterval(function () {
+  var E = window.__elg, sc = document.getElementById('s-who'); if (!E || !E.H || !sc) { return; }
+  var on = E.H.phase === 'spvote' && sc.classList.contains('spy') && sc.classList.contains('on'), el = document.getElementById('dgSpyL');
+  if (on && !el) { el = document.createElement('div'); el.id = 'dgSpyL'; el.innerHTML = '<i class="cone"></i><i class="spot"></i>'; sc.appendChild(el); }
+  else if (!on && el) { el.classList.add('out'); setTimeout(function () { el.remove(); }, 450); el.id = ''; }
+}, 200);
 
 </script>
 <style id="miksCss">
