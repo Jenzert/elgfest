@@ -17202,7 +17202,7 @@ async function kinoScale(q, cnt, pick) {
     later(t, function () { if (!w.isConnected) { return; } var j = pick[k], p = P(k), pn = pans[j]; if (!p || !pn) { return; } var tk = (typeof avaEl === 'function' ? avaEl(p.a, 'happy', 44, p.c) : h('div', null, '●')); tk.classList.add('kqsctok'); pn.pile.appendChild(tk); if (W3) { kw3ScaleAdd(j, p); } pn.n++; pn.num.textContent = pn.n; tgt = Math.max(-16, Math.min(16, (pans[1].n - pans[0].n) / tot * 26)); vel += (j ? 1 : -1) * 18; try { SFX.play('pop'); } catch (e) {} });
     t += step;
   });
-  later(t + 350, function () { if (!w.isConnected) { return; } var a = pans[0].n, b = pans[1].n; w.classList.add('end'); if (W3) { kw3ScaleEnd(a === b ? -1 : a > b ? 0 : 1); } if (a === b) { res.textContent = 'Helt likt!'; w.classList.add('tie'); vel += 40; try { SFX.play('boing'); } catch (e) {} } else { var m = a > b ? 0 : 1; pans[m].el.classList.add('win'); pans[1 - m].el.classList.add('lose'); res.textContent = 'Skogen har valgt'; try { SFX.play('thud'); SFX.play('sting'); } catch (e) {} } });
+  later(t + 350, function () { if (!w.isConnected) { return; } var a = pans[0].n, b = pans[1].n; w.classList.add('end'); if (W3) { kw3ScaleEnd(a === b ? -1 : a > b ? 0 : 1); } if (!window.__mobCueOld) { try { var mj = a === b ? null : (a > b ? 0 : 1); kqCue('vekt', '', mj == null ? '=' : ks.filter(function (k) { return pick[k] === mj; }).join(','), mj == null ? '-' : ks.filter(function (k) { return pick[k] !== mj; }).join(',') || '-'); } catch (e) {} } if (a === b) { res.textContent = 'Helt likt!'; w.classList.add('tie'); vel += 40; try { SFX.play('boing'); } catch (e) {} } else { var m = a > b ? 0 : 1; pans[m].el.classList.add('win'); pans[1 - m].el.classList.add('lose'); res.textContent = 'Skogen har valgt'; try { SFX.play('thud'); SFX.play('sting'); } catch (e) {} } });
   try { await wait(t + 2100); w.classList.add('out'); await wait(420); } finally { live = false; if (W3) { kw3Stop(); } setTimeout(function () { if (w.parentNode) { w.remove(); } }, 600); }
 }
 window.kinoScale = kinoScale;
@@ -23512,6 +23512,7 @@ function kqPhoneCue(root, ps, me) {
     /*MOBCUE4*/ maal: mine ? ['v', '📏', c.k2 === '1' ? 'SPIKRET!' : 'Nærmest!', c.k2 === '1' ? 'Rett på prikken' : 'Ditt svar var nærmest', [60, 40, 60, 40, 260]] : ['l', '📏', 'Målfoto', nm + (c.k2 === '1' ? ' spikret det' : ' var nærmest'), [80]],
     /*MOBCUE5*/ foto: mine ? ['v', '📸', 'RASKEST!', 'Fotofinishen er din', [60, 40, 60, 40, 260]] : ['l', '📸', 'Fotofinish', nm + ' var raskest', [80]],
     avis: mine || hit ? ['a', '📰', 'FORSIDEN!', 'Du er dagens nyhet', [120, 60, 120, 60, 300]] : ['l', '📰', 'Skogsposten', nm + ' er på forsiden', [80]],
+    /*MOBCUE6*/ vekt: (function () { var inL = function (l) { return !!me && (',' + (l || '') + ',').indexOf(',' + me + ',') >= 0; }; return c.k2 === '=' ? ['l', '⚖️', 'Helt likt!', 'Skogen er splittet', [80, 60, 80]] : inL(c.k2) ? ['v', '⚖️', 'Flertallet!', 'Du stemte som skogen', [60, 40, 60, 40, 200]] : inL(c.n) ? ['k', '⚖️', 'Mindretall', 'Du gikk mot skogen', [300]] : ['l', '⚖️', 'Skogen har valgt', 'Se på TV-en!', [80]]; })(),
     felt: mine ? ['f', '🫎', 'FELT', 'Du er ute av Skogsrådet', [500, 250, 500]] : ['f', '🫎', 'FELT', nm + ' er ute', [140]]
   }[c.t];
   if (!S) { return; }
