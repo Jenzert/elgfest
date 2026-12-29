@@ -10689,7 +10689,7 @@ function freshOrder(list, key) { var sn = SEEN[key] || [], un = [], se = []; lis
 function noteSeen(key, items, total) { var sn = SEEN[key] || (SEEN[key] = []); items.forEach(function (x) { var k = itemKey(x), i = sn.indexOf(k); if (i >= 0) { sn.splice(i, 1); } sn.push(k); }); var cap = Math.max(1, Math.floor((total || 10) * 0.7)); while (sn.length > cap) { sn.shift(); } try { localStorage.setItem('elgfest-seen', JSON.stringify(SEEN)); } catch (e) {} }
 function freshTake(list, n, key, total) { var o = freshOrder(list, key).slice(0, n); noteSeen(key, o, total || list.length); return o; }
 function wait(ms) { var id = H.run; return new Promise(function (res, rej) { setTimeout(function () { if (id === H.run) { res(); } else { rej('stop'); } }, T(ms)); }); }
-function until(cond, ms) { var id = H.run, end = Date.now() + T(ms); H.skip = false; return new Promise(function (res, rej) { (function tk() { if (id !== H.run) { return rej('stop'); } if (cond() || Date.now() >= end || H.skip) { H.skip = false; return res(); } setTimeout(tk, 150); })(); }); }
+function until(cond, ms) { var id = H.run, end = Date.now() + T(ms); H.skip = false; return new Promise(function (res, rej) { (function tk() { if (id !== H.run) { return rej('stop'); } var cOk, fullP = H.players; if (fullP.some(function (p) { return p.gone; })) { H.players = fullP.filter(function (p) { return !p.gone; }); try { cOk = cond(); } finally { H.players = fullP; } } else { cOk = cond(); } /*GONE1: gjest frakoblet > 20 s ventes ikke på*/ if (cOk || Date.now() >= end || H.skip) { H.skip = false; return res(); } setTimeout(tk, 150); })(); }); }
 var timerIv = 0;
 function timer(barId, secsId, ms) {
 clearInterval(timerIv); H.dur = T(ms); H.endsAt = Date.now() + H.dur; var thE = H.endsAt; setTimeout(function () { if (H.endsAt === thE && H.endsAt - Date.now() > 3000 && !bubble.classList.contains('on')) { THINK = true; mood('tenke'); } }, 5200); setTimeout(function () { if (THINK && H.endsAt === thE && H.endsAt - Date.now() > 4000 && !bubble.classList.contains('on')) { mood('lei'); setTimeout(function () { if (THINK && H.endsAt === thE) { mood('tenke'); } }, 2600); } }, 21000);
@@ -11321,7 +11321,7 @@ var grid = h('div', 'fmgrid give'); var others = H.players.filter(function (p) {
 others.forEach(function (p) { var t = fmTile(p, 0, null, { sz: 92 }); t.classList.remove('zero'); t.querySelector('.fmwhy').textContent = ''; grid.appendChild(t); }); st.appendChild(grid);
 fmFoot('🎁 ' + gp.n + ' drikker ikke selv, men velger hvem som skal. Slurkene drikkes etterpå.'); fmGiveDraw(); say(fill(pick(FM_LINES.give), { n: gp.n, s: g.n }), 'lur'); fmTimer(18000);
 if (gp.bot) { var left = g.n, i = 0; (function tap() { if (H.sr !== R || R.st !== 'give' || left <= 0) { R.gsent = true; return; } var t = pick(others).k; R.ga[t] = (R.ga[t] || 0) + 1; left--; fmGiveDraw(); pushState(); i++; later(500 + Math.random() * 700, tap); })(); }
-await until(function () { return R.gsent; }, 18000); stopTimer();
+await until(function () { return R.gsent || !H.players.some(function (q) { return q.k === g.k; }); }, 18000); stopTimer();
 var used = 0; Object.keys(R.ga).forEach(function (k) { used += R.ga[k]; }); for (var j = used; j < g.n; j++) { var tk = pick(others).k; R.ga[tk] = (R.ga[tk] || 0) + 1; } if (used < g.n) { fmGiveDraw(); say(gp.n + ' var for treg. Elgen fordelte resten.', 'lei'); await wait(1800); }
 Object.keys(R.ga).forEach(function (k) { sip(k, R.ga[k], 'Fra ' + gp.n); });
 R.st = 'gave'; pushState(); say(pick(FM_LINES.gave), 'ler'); await wait(2200);
@@ -14882,7 +14882,7 @@ $('wSub').textContent = 'Spionen slapp unna: ' + sp.n; say(fill(pick(SPY_LINES.f
 $('wSub').textContent = 'Avslørt: ' + sp.n + '. Kan spionen gjette ordet?'; say(fill(pick(SPY_LINES.caught), { n: sp.n }) + ' Men spionen kan redde seg: gjett ordet!', 'ler'); mood('ler');
 phase('spguess'); X.st = 'g'; $('wSub').textContent = sp.n + ' gjetter ordet på mobilen …'; timer('wTimer', 'wSecs', SPGUESS_MS); s.classList.add('on-v');
 if (sp.bot) { later(2500 + Math.random() * 3000, function () { if (H.phase === 'spguess' && H.sp === X && X.g == null) { X.g = Math.random() < 0.4 ? word : pick(opts); pushState(); } }); }
-await until(function () { return X.g != null; }, SPGUESS_MS);
+await until(function () { return X.g != null || !H.players.some(function (q) { return q.k === spy; }); }, SPGUESS_MS);
 stopTimer(); s.classList.remove('on-v'); mood('chill');
 var ok = X.g === word; $('wSub').textContent = (X.g ? sp.n + ' gjettet «' + X.g + '». ' : sp.n + ' rakk ikke å gjette. ') + 'Ordet var: ' + word;
 if (ok) { sp.s += 1000; sp.gain += 1000; figs[spy].querySelector('.fg').appendChild(h('div', 'ok', '+1000')); SFX.play('fanfare'); say(fill(SPY_LINES.guessOk, { n: sp.n }), 'ler'); }
@@ -15649,7 +15649,7 @@ SABOT.filter(function (x) { return Q.so.indexOf(x.id) >= 0; }).forEach(function 
 sb.appendChild(cards);
 say(fill(QUIZ_LINES.sab, { n: by.n }), 'ler'); timer('qTimer', 'qSecs', QSAB_MS);
 if (by.bot) { later(2500 + Math.random() * 3000, function () { if (H.phase === 'qsab' && H.qz === Q && !Q.sab) { var tg = H.players.filter(function (p) { return p.k !== by.k; }); Q.sab = { by: by.k, k: pick(tg).k, e: pick(Q.so) }; pushState(); } }); }
-await until(function () { return !!Q.sab; }, QSAB_MS);
+await until(function () { return !!Q.sab || !H.players.some(function (q) { return q.k === Q.by; }); }, QSAB_MS);
 stopTimer();
 if (Q.sab) {
 var tp = P(Q.sab.k), sx = SABOT.filter(function (x) { return x.id === Q.sab.e; })[0], ce = cEl[Q.sab.e];
@@ -20377,7 +20377,7 @@ setTimeout(function () { say(LINES.lobby[li++]); }, 900);
       var cpLow = MIKS.k > 0 && !H.players.some(function (q) { return totOf(q) < totOf(cp); }); say(fill2(MIKS.k === 0 ? LN.first : cpLow ? pk(LN.last) : pk(['{n} har færrest poeng av dem som ikke valgte sist. Din tur!', '{n} får velge. Sistemann hadde forrige valg.']), { n: cp.n }), 'lur', 3000);
       who(cp, cp.n + ' velger', MIKS.k === 0 ? 'Velg første spill på mobilen' : cpLow ? 'Ligger sist · velger på mobilen' : 'Bakerst i feltet · velger på mobilen', ms);
       if (cp.bot) { later(2600 + Math.random() * 2500, function () { if (H.mx && H.mx.ch == null) { H.mx.ch = Math.floor(Math.random() * cand.length); pushState(); } }); }
-      await until(function () { return H.mx && H.mx.ch != null; }, ms);
+      await until(function () { return (H.mx && H.mx.ch != null) || !H.players.some(function (q) { return q.k === cp.k; }); }, ms);
       pick = H.mx.ch;
       if (pick == null) { pick = Math.floor(Math.random() * cand.length); H.mx.ch = pick; H.mx.slow = 1; say(fill2(LN.slow, { g: nm(cand[pick]) }), 'sur'); }
       else { say(fill2(pk(LN.chosen), { n: cp.n, g: nm(cand[pick]) }), 'jubel'); }
@@ -33473,7 +33473,7 @@ window.__dgQ = function (t) { t = String(t == null ? '' : t).trim(); if (/^«[^�
 })();
 /* DES4: mens TV-en viser tittelfilmen og «Slik spiller du», står de tre reglene også på mobilen (under «Neste spill»), så man kan lese dem selv om det er bråkete. Ta ut: slett blokken (+ CSS DES4) */
 (function () {
-  var R = {"dilem":["Velg mellom to ting på mobilen","Gjett hva flertallet valgte","Riktig gjetning gir poeng"],"refleks":["Se på TV-en, ikke mobilen","Trykk samme farge og form på mobilen","Raskest får mest. Ikke trykk på Kongla!"],"skrev":["Svar ærlig på et spørsmål om deg selv","Ett og ett svar vises på TV-en","Gjett hvem som skrev det. Lur de andre!"],"svar":["Svar på to spørsmål på mobilen","To svar møtes i duell","Stem på det morsomste. Flest stemmer vinner"],"tegn":["Tegn en hemmelig setning","Finn på falske titler","Gjett den ekte. Poeng for riktig og for å lure"],"bloff":["Fyll hullet med en løgn","Finn den sanne kula","Poeng for å lure andre"],"hvem":["Stem på den som passer best","Gjett hvem som fikk flest","Riktig gjetning gir poeng"],"slag":["Tegn noe og skriv slagord","Elgen blander alt","Stem fram beste t-skjorte. Stemmer gir poeng"],"quiz":["Svar riktig på mobilen. Raskest får mest","Sistemann får sabotere","Siste spørsmål gir dobbelt"],"auk":["Tegn en skatt","By på de andres skatter","Elgen takserer. Rikest til slutt vinner"],"staf":["Skriv en rar setning","Neste tegner, neste gjetter","Se hvor galt det gikk. Treff og stemmer gir poeng"],"tid":["Alle får samme hendelse","Plasser den på tidslinja di","Riktig plass: kortet er ditt. Flest kort vinner"],"est":["Alle får samme tallspørsmål","Dra spaken på mobilen og lås svaret","Nærmest får mest. Blink gir bonus"],"raad":["Alle får en hemmelig rolle på mobilen","Natt, diskusjon på tid, så stemmer alle ut én","Elgene vinner når alle ulvene er ute"],"spion":["Alle får et hemmelig ord, bortsett fra spionen","Gi et hint på ett ord","Stem ut spionen før hen gjetter ordet"],"chug":["Hver runde er en ny drikkelek","Sistemann, lykkehjul, tidsbombe eller elgen bestemmer","Taperen chugger. De andre roper CHUG på mobilen"]};
+  var R = {"dilem":["Velg mellom to ting på mobilen","Gjett hva flertallet valgte","Riktig gjetning gir poeng"],"refleks":["Se på TV-en, ikke mobilen","Trykk samme farge og form på mobilen","Raskest får mest. Ikke trykk på Kongla!"],"skrev":["Svar ærlig på et spørsmål om deg selv","Ett og ett svar vises på TV-en","Gjett hvem som skrev det. Lur de andre!"],"svar":["Svar på to spørsmål på mobilen","To svar møtes i duell","Alle stemmer på det morsomste"],"tegn":["Tegn en hemmelig setning","Finn på falske titler","Gjett hvilken som er ekte"],"bloff":["Fyll hullet med en løgn","Finn den sanne kula","Poeng for å lure andre"],"hvem":["Stem på den som passer best","Gjett hvem som fikk flest","Riktig gjetning gir poeng"],"slag":["Tegn noe og skriv slagord","Elgen blander alt","Stem fram beste t-skjorte"],"quiz":["Svar raskt på mobilen","Sistemann får sabotere","Siste spørsmål gir dobbelt"],"auk":["Tegn en skatt","By på de andres skatter","Elgen takserer til slutt"],"staf":["Skriv en rar setning","Neste tegner, neste gjetter","Se hvor galt det gikk"],"tid":["Alle får samme hendelse","Plasser den på tidslinja di","Riktig plass: kortet er ditt"],"est":["Alle får samme tallspørsmål","Dra spaken på mobilen og lås svaret","Nærmest får mest. Blink gir bonus"],"raad":["Alle får en hemmelig rolle på mobilen","Natt, diskusjon på tid, så stemmer alle ut én","Elgene vinner når alle ulvene er ute"],"spion":["Alle får et hemmelig ord, bortsett fra spionen","Gi et hint på ett ord","Stem ut spionen før hen gjetter ordet"],"chug":["Hver runde er en ny drikkelek","Sistemann, lykkehjul, tidsbombe eller elgen bestemmer","Taperen chugger. De andre roper CHUG på mobilen"]};
   var prev = window.__waitX;
   window.__waitX = function (wc, ps, key, S) {
     if (prev) { try { prev(wc, ps, key, S); } catch (e) {} }
@@ -33814,6 +33814,21 @@ setInterval(function () {
     if (lay.dataset.k !== key) { lay.dataset.k = key; lay.innerHTML = ''; for (var i = 0; i < P.length - 1; i++) { var a = document.createElement('i'); a.className = 'ar'; a.style.left = (P[i].x + 34) + 'px'; a.style.width = (P[i + 1].x - P[i].x - 68) + 'px'; a.style.top = (P[i].y + 8) + 'px'; lay.appendChild(a); } var w = document.createElement('i'); w.className = 'wrap'; w.style.left = P[0].x + 'px'; w.style.width = (P[P.length - 1].x - P[0].x) + 'px'; w.style.top = (P[0].y + 18) + 'px'; lay.appendChild(w); var lb = document.createElement('b'); lb.className = 'lb'; lb.textContent = 'Arket går videre til høyre'; lb.style.left = ((P[0].x + P[P.length - 1].x) / 2) + 'px'; lb.style.top = (P[0].y + 30) + 'px'; lay.appendChild(lb); }
     lay.classList.toggle('dgOut', H.phase === 'sstep');
   }, 150);
+})();
+/*GONE1: en gjest som har vært frakoblet i over 20 s (låst mobil, tom for strøm) ventes ikke på i fasene; kobler mobilen seg på igjen, er hen med som før. until() i kilden hopper over p.gone*/
+(function () {
+  if (!window.__elg) { return; }
+  setInterval(function () {
+    var H = window.__elg && window.__elg.H; if (!H || !H.players || !H.room || !H.room.peers) { return; }
+    var on = {}; try { H.room.peers().forEach(function (pe) { on[pe.peer] = 1; }); } catch (e) { return; }
+    var now = Date.now();
+    H.players.forEach(function (p) {
+      if (p.bot) { p.gone = false; p.__offAt = 0; return; }
+      if (on[p.k]) { if (p.gone) { console.info('[GONE1] tilbake', p.n); } p.gone = false; p.__offAt = 0; return; }
+      if (!p.__offAt) { p.__offAt = now; }
+      if (!p.gone && now - p.__offAt > 20000 && H.phase !== 'lobby') { p.gone = true; console.info('[GONE1] borte', p.n); }
+    });
+  }, 2000);
 })();
 
 </script>
