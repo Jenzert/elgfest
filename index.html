@@ -16585,7 +16585,7 @@ async function kinoChain() {
   void w.offsetWidth; w.classList.add('go'); try { SFX.play('whistle'); } catch (e) {}
   function pos(c) { return { x: row.offsetLeft + c.offsetLeft + c.offsetWidth / 2 - 50, y: row.offsetTop + c.offsetTop - 70 }; }
   var step = Math.max(260, Math.min(420, 2400 / figs.length));
-  figs.forEach(function (c, i) { later(400 + i * step, function () { if (!w.isConnected) { return; } if (W3) { kw3ChainPass(i); try { SFX.play(i % 2 ? 'paper' : 'flick'); } catch (e) {} return; } var q = pos(c); if (i > 0) { var gh = kqE(w, 'kqcghost', null, 'transform:' + sh.style.transform); setTimeout(function () { gh.remove(); }, 700); } sh.style.transform = 'translate(' + q.x + 'px,' + q.y + 'px) rotate(' + (i % 2 ? 12 : -12) + 'deg)'; scrib(i); figs.forEach(function (x) { x.classList.toggle('has', x === c); }); try { SFX.play(i % 2 ? 'paper' : 'flick'); } catch (e) {} }); });
+  figs.forEach(function (c, i) { later(400 + i * step, function () { if (!w.isConnected) { return; } if (!window.__mobCueOld && ps[i]) { try { kqCue('ark', ps[i].k, String(Math.round(step * 1.6))); } catch (e) {} } if (W3) { kw3ChainPass(i); try { SFX.play(i % 2 ? 'paper' : 'flick'); } catch (e) {} return; } var q = pos(c); if (i > 0) { var gh = kqE(w, 'kqcghost', null, 'transform:' + sh.style.transform); setTimeout(function () { gh.remove(); }, 700); } sh.style.transform = 'translate(' + q.x + 'px,' + q.y + 'px) rotate(' + (i % 2 ? 12 : -12) + 'deg)'; scrib(i); figs.forEach(function (x) { x.classList.toggle('has', x === c); }); try { SFX.play(i % 2 ? 'paper' : 'flick'); } catch (e) {} }); });
   var end = 400 + figs.length * step;
   later(end, function () { if (!w.isConnected) { return; } w.classList.add('tit'); if (W3) { kw3ChainEnd(); } sh.style.transform = 'translate(590px,385px) scale(3.1) rotate(-3deg)'; try { SFX.play('sting'); } catch (e) {} });
   try { await wait(end + 1500); w.classList.add('out'); await wait(380); } finally { if (W3) { kw3Stop(); } setTimeout(function () { if (w.parentNode) { w.remove(); } }, 600); }
@@ -23543,6 +23543,7 @@ function kqPhoneCue(root, ps, me) {
     /*MOBCUE11*/ lys: (function () { var d = Math.max(800, Math.min(5000, +c.k2 || 3080)), u = d / 3080, vb = [0, Math.round(500 * u)]; for (var q = 0; q < 5; q++) { vb.push(40, Math.round((q < 4 ? 380 : 860) * u)); } vb.push(450); return ['s', '🚦', 'Startlys', 'Gjør deg klar …', vb, d]; })(),
     /*MOBCUE12*/ kred: (function () { var L = String(c.k2 || '').split(','), r = me ? L.indexOf(me) : -1; return ['v', '🎬', 'Takk for i kveld!', r >= 0 ? 'Du endte på ' + (r + 1) + '. plass av ' + L.length : 'Se rulleteksten på TV-en', [80, 60, 80, 60, 300], 6000]; })(),
     /*MOBCUE13*/ puls: mine ? ['x', '💓', 'Dunk dunk', 'Alle ser på deg', [70, 190, 70, 490, 70, 190, 70, 410, 70, 130, 70], 1900] : null,
+    /*MOBCUE14*/ ark: mine ? ['t', '✏️', 'Arket!', 'Det er hos deg nå', [55], Math.max(650, +c.k2 || 900)] : null,
     felt: mine ? ['f', '🫎', 'FELT', 'Du er ute av Skogsrådet', [500, 250, 500]] : ['f', '🫎', 'FELT', nm + ' er ute', [140]]
   }[c.t];
   if (!S) { return; }
