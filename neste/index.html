@@ -19469,6 +19469,8 @@ kw3HeroFrame = function (t, dt) {
   var K0 = KW3, sh = 0; if (K0 && K0.heroI != null && K0.heroI >= 0 && !window.__kw3DollyOld) { var ov = t - K0.heroT - 2.2; if (ov > 0) { sh = ov - 0.5 * (1 - Math.exp(-ov / 0.5)); K0.heroT += sh; } }
   try { oHF(t, dt); } finally { if (sh) { K0.heroT -= sh; } }
   var K = KW3; if (!K) { return; } if (!K.__ltOn) { ltInstall(K); }
+  /* ELGKO1: elgen står ringside i Knockout (før: ikke med), får sjokk ved slaget og ler etterpå. window.__elgKoOld = gammel. */
+  if (K.mode === 'ko' && K.eg && !window.__elgKoOld && !(K.heroI != null && K.heroI >= 0)) { K.eg.visible = true; if (K.eKey) { K.eKey.intensity = 3; } }
   /* KRONE1: lederkronen var metall uten noe å speile (nesten svart). Nå gull som lyser av seg selv. window.__kroneOld = gammel. */
   if (K.crown && K.__crG == null) { K.__crG = 1; var gm = null; K.crown.traverse(function (o) { if (o.isMesh && o.material && o.material.metalness === 1) { gm = o.material; } }); if (gm) { K.__crM = gm; K.__crV = [gm.metalness, gm.roughness, gm.emissive.getHex(), gm.emissiveIntensity]; } }
   if (K.__crM) { var crO = !!window.__kroneOld, gm2 = K.__crM; if (K.__crO !== crO) { K.__crO = crO; if (crO) { gm2.metalness = K.__crV[0]; gm2.roughness = K.__crV[1]; gm2.emissive.setHex(K.__crV[2]); gm2.emissiveIntensity = K.__crV[3]; } else { gm2.metalness = 0.55; gm2.roughness = 0.3; gm2.emissive.setHex(0x8a5a10); gm2.emissiveIntensity = 0.75; } } }
