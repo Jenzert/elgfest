@@ -29420,6 +29420,12 @@ body:has(> .skm.on) #phone .reacts{visibility:hidden}
 :is(#phone,#sideFrame) .ph.srnph .pgrid .pbtn > *{position:relative;z-index:1}
 :is(#phone,#sideFrame) .ph.srnph .pgrid .pbtn > span:not(.figw){color:#e8eeff;text-shadow:0 2px 6px rgba(0,0,0,.6)}
 :is(#phone,#sideFrame) .ph.srnph .pgrid .pbtn.pick{border-color:#ff5468;box-shadow:inset 0 0 0 2px #ff5468,0 0 26px rgba(255,84,104,.45)}
+/*BLB1*/
+:is(#phone,#sideFrame) .ph.dgBb .pq .dgBlank{display:inline-block;min-width:3.2em;padding:0 .3em;margin:0 .1em;border-radius:.35em;text-align:center;color:transparent;background:repeating-linear-gradient(90deg,rgba(255,111,160,.22) 0 8px,rgba(255,111,160,.1) 8px 16px);box-shadow:inset 0 -3px 0 #ff6fa0,0 0 14px rgba(255,111,160,.45);animation:dgBlankP 1.6s ease-in-out infinite;line-height:1.1;vertical-align:baseline}
+@keyframes dgBlankP{0%,100%{box-shadow:inset 0 -3px 0 #ff6fa0,0 0 8px rgba(255,111,160,.3)}50%{box-shadow:inset 0 -3px 0 #ff6fa0,0 0 18px rgba(255,111,160,.65)}}
+:is(#phone,#sideFrame) .ph.dgBb .opt.ballopt > .dgBn{position:absolute;top:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:50%;color:#1d1830;font-weight:900;line-height:.9;font-style:normal;pointer-events:none;font-family:system-ui,sans-serif}
+:is(#phone,#sideFrame) .ph.dgBb .opt.ballopt > .dgBn small{font-size:.55em;font-weight:900;opacity:.7;margin-bottom:1px}
+@media (prefers-reduced-motion:reduce){:is(#phone,#sideFrame) .ph.dgBb .pq .dgBlank{animation:none}}
 
 </style>
 <script id="studioJs">/* STUDIO: legger studio-lagene inn i #stage .bg og slår dem på utenfor lobbyen */
@@ -33503,6 +33509,16 @@ setInterval(function () {
   var g = document.querySelector('.ph .dmph:not(.dgDm1)'); if (!g) { return; } g.classList.add('dgDm1'); g.closest('.ph').classList.add('dgDmG');
   var mine = S.voted[ps.dm.id + 'p']; var bs = g.querySelectorAll('.dmpb'); if (mine == null || !bs[mine]) { return; }
   var t = document.createElement('em'); t.className = 'dgDmMine'; t.textContent = 'Du valgte denne'; bs[mine].appendChild(t); bs[mine].classList.add('dgMine');
+}, 150);
+/*BLB1: Bløffbingo mobil – lysende tomrom i setningen + bingonummer på kulene*/
+setInterval(function () {
+  var S = window.__phS, ps = S && S.ps; var dq0 = ps && (ps.ph === 'lie' ? ps.dl : ps.dq || ps.dl); if (!ps || !dq0 || !dq0.q || (ps.ph !== 'lie' && ps.ph !== 'guess')) { return; }
+  var ph = document.querySelector('#phone .ph:not(.dgBb), #sideFrame .ph:not(.dgBb)'); if (!ph) { return; } var q = ph.querySelector('.pq'); if (!q) { return; }
+  ph.classList.add('dgBb');
+  var w = document.createTreeWalker(q, NodeFilter.SHOW_TEXT), n, hit = null; while ((n = w.nextNode())) { if (/_{3,}/.test(n.nodeValue)) { hit = n; break; } }
+  if (hit) { var m = hit.nodeValue.match(/\u00a0?_{3,}/), i = m.index, after = hit.splitText(i); after.nodeValue = after.nodeValue.slice(m[0].length); var sp = document.createElement('span'); sp.className = 'dgBlank'; sp.textContent = '?'; hit.parentNode.insertBefore(document.createTextNode('\u00a0'), after); hit.parentNode.insertBefore(sp, after); }
+  var col = ['B', 'I', 'N', 'G', 'O'];
+  ph.querySelectorAll('.opt.ballopt').forEach(function (o, k) { var t = o.textContent || '', hs = 7; for (var j = 0; j < t.length; j++) { hs = (hs * 31 + t.charCodeAt(j)) % 9973; } var c = hs % 5, num = c * 15 + 1 + (hs % 15); var b = document.createElement('i'); b.className = 'dgBn'; b.innerHTML = '<small>' + col[c] + '</small>' + num; var cs = getComputedStyle(o, '::before'); b.style.left = cs.left; b.style.width = cs.width; b.style.height = cs.height; b.style.marginTop = cs.marginTop; b.style.fontSize = (parseFloat(cs.width) * 0.36) + 'px'; o.appendChild(b); });
 }, 150);
 
 </script>
