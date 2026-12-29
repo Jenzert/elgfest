@@ -30208,7 +30208,7 @@ html[data-kul=bar] #phone::before{background-image:url(/elgfest/studio/m-bar.jpg
     var fest = []; try { if (window.__elg && window.__elg.PASK && window.__elg.PASK.on) { fest.push('eg'); } if (document.documentElement.classList.contains('jul') || /jul/i.test(document.body.className)) { fest.push('gf'); } } catch (e) {}
     var k = (GW[gm] || []).concat(fest, ['sw', 'wp', 'kn', 'dr', 'fp', 'pw', 'nx', 'vs', 'x2', 'bl']).concat(Object.keys(PROPS)).filter(function (q) { return !F.props[q] && !F.fail[q] && !F.warm[q]; })[0]; if (!k) { return; }
     F.warm[k] = 1;
-    try { var g = ensure(k); if (g) { Object.keys(F.props).forEach(function (q) { F.props[q].visible = q === k; }); g.visible = true; F.R.compile(F.sc, F.cam); F.R.render(F.sc, F.cam); g.visible = false; } } catch (e) { F.fail[k] = 1; }
+    try { var g = ensure(k); if (g) { Object.keys(F.props).forEach(function (q) { F.props[q].visible = q === k; }); g.visible = true; F.R.compile(F.sc, F.cam); F.R.render(F.sc, F.cam); /*FMW2: overganger med to utfall (kd: ok/no) har egne lys i hver gren, så hver gren for seg gir andre shaderprogram. Varm begge.*/ var U = g.userData; if (U && U.ok && U.no && !window.__fmw2Old) { var ov = U.ok.visible, nv = U.no.visible; U.ok.visible = true; U.no.visible = false; F.R.compile(F.sc, F.cam); U.ok.visible = false; U.no.visible = true; F.R.compile(F.sc, F.cam); U.ok.visible = ov; U.no.visible = nv; } g.visible = false; } } catch (e) { F.fail[k] = 1; }
     idle(warmOne, 250);
   }
   function warm() {
