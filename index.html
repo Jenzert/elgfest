@@ -16709,7 +16709,7 @@ async function kinoRunway(C) {
   void w.offsetWidth; w.classList.add('go'); try { SFX.play('whoosh'); SFX.play('dvriser'); } catch (e) {}
   later(80, function () { mdl.classList.add('walk'); });
   flashes.forEach(function (x, n) { later(500 + n * 230 + kqRnd(0, 120), function () { if (!w.isConnected) { return; } x.classList.remove('pop'); void x.offsetWidth; x.classList.add('pop'); try { SFX.play('flick'); } catch (e) {} }); });
-  later(2700, function () { if (!w.isConnected) { return; } w.classList.add('tit'); if (W3) { kw3CatEv('pose'); } try { SFX.play('flick'); SFX.play('thud'); SFX.play('sting'); } catch (e) {} if (typeof twHit === 'function') { twHit(w, 640, 150, [C.c || '#FFD166', '#FFD166', '#F6F1E7']); } });
+  later(2700, function () { if (!w.isConnected) { return; } w.classList.add('tit'); if (W3) { kw3CatEv('pose'); } if (!window.__mobCueOld) { try { var cn = [A, B].filter(Boolean).filter(function (q, i, ar) { return ar.indexOf(q) === i; }).map(function (q) { return q.n; }); kqCue('cat', A ? A.k : '', B ? B.k : '', cn.length ? 'Laget av ' + cn.join(' og ') : ''); } catch (e) {} } try { SFX.play('flick'); SFX.play('thud'); SFX.play('sting'); } catch (e) {} if (typeof twHit === 'function') { twHit(w, 640, 150, [C.c || '#FFD166', '#FFD166', '#F6F1E7']); } });
   try { await wait(W3 ? 4700 : 4300); w.classList.add('out'); await wait(380); } finally { if (W3) { kw3Stop(); } setTimeout(function () { if (w.parentNode) { w.remove(); } }, 600); }
 }
 window.kinoRunway = kinoRunway;
@@ -23516,6 +23516,7 @@ function kqPhoneCue(root, ps, me) {
     /*MOBCUE5*/ foto: mine ? ['v', '📸', 'RASKEST!', 'Fotofinishen er din', [60, 40, 60, 40, 260]] : ['l', '📸', 'Fotofinish', nm + ' var raskest', [80]],
     avis: mine || hit ? ['a', '📰', 'FORSIDEN!', 'Du er dagens nyhet', [120, 60, 120, 60, 300]] : ['l', '📰', 'Skogsposten', nm + ' er på forsiden', [80]],
     /*MOBCUE6*/ vekt: (function () { var inL = function (l) { return !!me && (',' + (l || '') + ',').indexOf(',' + me + ',') >= 0; }; return c.k2 === '=' ? ['l', '⚖️', 'Helt likt!', 'Skogen er splittet', [80, 60, 80]] : inL(c.k2) ? ['v', '⚖️', 'Flertallet!', 'Du stemte som skogen', [60, 40, 60, 40, 200]] : inL(c.n) ? ['k', '⚖️', 'Mindretall', 'Du gikk mot skogen', [300]] : ['l', '⚖️', 'Skogen har valgt', 'Se på TV-en!', [80]]; })(),
+    /*MOBCUE7*/ cat: mine || hit ? ['v', '👕', 'Du vant!', 'Kveldens t-skjorte er din', [60, 40, 60, 40, 260]] : ['l', '👕', 'Catwalk', nm || 'Kveldens t-skjorte', [80]],
     felt: mine ? ['f', '🫎', 'FELT', 'Du er ute av Skogsrådet', [500, 250, 500]] : ['f', '🫎', 'FELT', nm + ' er ute', [140]]
   }[c.t];
   if (!S) { return; }
