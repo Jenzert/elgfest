@@ -113,6 +113,26 @@ html.castRecv .castbtn,html.castRecv #castExit,html.castRecv #fsBtn{display:none
 @keyframes lfPeek{30%,70%{transform:translateY(-6px) rotate(-6deg) scale(1.05)}}
 @media (prefers-reduced-motion:reduce){#lobbyPlayers .pf.lfIn > .figw,#lobbyPlayers .pf > .figw.lfL,#lobbyPlayers .pf > .figw.lfR,#lobbyPlayers .pf > .figw.lfPeek{animation:none!important}}
 /*LOBBYFIG-CSS-END*/
+/*PODBENK-CSS*/
+#podStage .pbench{position:absolute;left:6px;bottom:6px;width:272px;height:170px;pointer-events:none;z-index:2}
+#podStage .pbench::before{content:'';position:absolute;left:0;right:0;bottom:22px;height:16px;border-radius:6px;background:linear-gradient(#6b4a2e,#3e2a19);box-shadow:0 6px 12px rgba(0,0,0,.45),inset 0 2px 0 rgba(255,255,255,.18)}
+#podStage .pbench::after{content:'Taperbenken';position:absolute;left:50%;bottom:0;transform:translateX(-50%);font:800 11px/1 system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:rgba(246,241,231,.55);white-space:nowrap}
+#podStage .pbench .pbs{position:absolute;bottom:30px;display:flex;flex-direction:column;align-items:center;opacity:0;transform:translateY(30px);transition:opacity .35s,transform .5s cubic-bezier(.3,1.5,.5,1)}
+#podStage .pbench.in .pbs{opacity:1;transform:none}
+#podStage .pbench .pbs > i{font:800 12px/1.25 system-ui,sans-serif;font-style:normal;color:#1A1430;background:var(--pc,#ddd);border-radius:7px;padding:1px 5px;margin-top:-4px;max-width:70px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;position:relative;z-index:1}
+#podStage .pbench .pbs > i b{opacity:.6;margin-right:2px}
+#podStage .pbench.go .pbs.sur .figw .hd{animation:pbNo 1.1s ease-in-out .2s infinite}
+#podStage .pbench.go .pbs.sur .figw .fb{animation:pbSlump 2.2s ease-in-out infinite}
+#podStage .pbench.go .pbs.klapp .figw .arm.l{animation:rkClapL .55s ease-in-out infinite}
+#podStage .pbench.go .pbs.klapp .figw .arm.r{animation:rkClapR .55s ease-in-out infinite}
+#podStage .pbench.go .pbs.skul .figw{rotate:9deg;transition:rotate .5s}
+#podStage .pbench.go .pbs.skul .figw .fb{animation:pbSlump 3s ease-in-out infinite}
+#podStage .pbench.go .pbs.ler .figw .fb{animation:pbLaugh .5s ease-in-out infinite}
+@keyframes pbNo{0%,100%{transform:rotate(0)}25%{transform:rotate(-9deg)}75%{transform:rotate(9deg)}}
+@keyframes pbSlump{0%,100%{transform:translateY(0)}50%{transform:translateY(3px) scaleY(.96)}}
+@keyframes pbLaugh{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-4px) rotate(3deg)}}
+@media (prefers-reduced-motion:reduce){#podStage .pbench .figw *{animation:none!important}}
+/*PODBENK-CSS-END*/
 </style>
 <script>// CAST2 (cast2_patch.py): husk alle lydkontekster, så vi kan dempe denne fanen når spillet sendes til Chromecast
 (function () {
@@ -14085,7 +14105,19 @@ var spots = [[1, 390, 200], [0, 650, 280], [2, 910, 140]];
 var cols = {}; H.podCols = {}; H.pod = now.map(function (p) { return p.k; });
 spots.forEach(function (sp) { var p = now[sp[0]]; if (!p) { return; } var c = h('div', 'pcol'); c.style.left = sp[1] + 'px'; c.style.setProperty('--ph', sp[2] + 'px'); c.style.setProperty('--pc', p.c);
 var top = h('div', 'ptop'); var av = figEl(p.a, 'idle', 150, p.c); top.appendChild(av); top.appendChild(h('b', null, p.n)); top.appendChild(h('small', null, p.s + ' poeng')); c.appendChild(top);
-var fpRk = 1 + now.filter(function (q) { return q.s > p.s; }).length; c.dataset.rk = fpRk; c.style.setProperty('--ph', ([280, 200, 140][fpRk - 1] || sp[2]) + 'px'); var blk = h('div', 'pblk'); blk.appendChild(h('span', null, String(fpRk))); c.appendChild(blk); st.appendChild(c); cols[sp[0]] = c; H.podCols[p.k] = c; });
+var fpRk = 1 + now.filter(function (q) { return q.s > p.s; }).length; c.dataset.rk = fpRk; c.style.setProperty('--ph', ([280, 200, 140][fpRk - 1] || sp[2]) + 'px'); var blk = h('div', 'pblk'); blk.appendChild(h('span', null, String(fpRk))); c.appendChild(blk); st.appendChild(c); cols[sp[0]] = c; H.podCols[p.k] = c; }); /*PODBENK*/ try { if (!window.__ikkePodBenk) { (function () {
+  var rest = H.players.slice().sort(function (a, b) { return b.s - a.s; }).filter(function (p) { return H.pod.indexOf(p.k) < 0; }).slice(0, 5); if (!rest.length) { return; }
+  var bn = h('div', 'pbench'), n = rest.length, step = n > 1 ? Math.min(64, 196 / (n - 1)) : 0, x0 = (272 - (step * (n - 1) + 72)) / 2;
+  var all = H.players.slice().sort(function (a, b) { return b.s - a.s; });
+  rest.forEach(function (p, j) { var w = h('div', 'pbs'); w.style.left = Math.round(x0 + j * step) + 'px'; w.style.setProperty('--pc', p.c); w.style.transitionDelay = (j * 0.12) + 's'; w.style.zIndex = 10 - j;
+    w.appendChild(figEl(p.a, 'idle', 100, p.c)); var t = h('i'); t.appendChild(h('b', null, (1 + all.filter(function (q) { return q.s > p.s; }).length) + '.')); t.appendChild(document.createTextNode(p.n)); w.appendChild(t); bn.appendChild(w); });
+  st.appendChild(bn); later(900, function () { bn.classList.add('in'); });
+  var tk = setInterval(function () { if (!bn.isConnected) { clearInterval(tk); return; } if (!st.querySelector('.pcol.p1, .pcol.land[data-rk="1"]')) { return; } clearInterval(tk);
+    var ws = [].slice.call(bn.querySelectorAll('.pbs')), mid = ws.slice(1, Math.max(1, ws.length - 1)), sk = mid.length > 1 ? mid[Math.floor(Math.random() * mid.length)] : null;
+    ws.forEach(function (w, j) { var f = w.querySelector('.figw'), last = j === ws.length - 1 && ws.length > 1, cls = j === 0 ? 'sur' : last ? 'ler' : w === sk ? 'skul' : 'klapp';
+      later(300 + j * 260, function () { if (!w.isConnected) { return; } w.classList.add(cls); try { figMood(f, cls === 'sur' || cls === 'skul' ? 'sad' : cls === 'ler' ? 'happy' : 'idle'); } catch (e) {} }); });
+    later(200, function () { bn.classList.add('go'); }); }, 300);
+})(); } } catch (e) {} /*PODBENK-END*/
 // the moose walks in, full body, behind the podium
 var box = $('mooseBox'); stage.classList.add('podwalk'); box.style.transition = 'none'; box.style.left = '-380px'; void box.offsetWidth;
 M(function (e) { e.resize(360, 700); e.set('full', true); e.set('walk', 0); });
