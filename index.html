@@ -30007,6 +30007,35 @@ html.nytt #stage .dgFrost::before{content:"";position:absolute;inset:0;opacity:.
 @keyframes dgAvhPMe{0%,100%{box-shadow:0 0 0 0 rgba(255,90,70,.6),0 8px 18px rgba(0,0,0,.35)}50%{box-shadow:0 0 0 10px rgba(255,90,70,0),0 8px 18px rgba(0,0,0,.35)}}
 .dgAvhP{margin:4px 0 8px;padding:7px 12px 9px}.dgAvhP .q{font-size:15px}.dgAvhP .h{margin-bottom:4px}
 .ph:has(> .dgAvhP) > .srpc{zoom:.84}
+/*BLB3*/
+.dgBbB{margin:12px auto 0;width:86%;max-width:300px;border-radius:14px;background:#fffaf0;padding:0 8px 8px;box-shadow:0 8px 0 rgba(0,0,0,.25),0 14px 26px rgba(0,0,0,.35);animation:dgBbBIn .5s cubic-bezier(.2,1.4,.4,1) both}
+.dgBbB .hd{margin:0 -8px 8px;padding:6px 0;border-radius:14px 14px 0 0;background:linear-gradient(90deg,#ff6b9a,#ffb547);font:900 13px/1 var(--display,system-ui);letter-spacing:.14em;color:#fff;text-align:center}
+.dgBbB.bingo .hd{background:linear-gradient(90deg,#1fa98c,#3dd9c1);font-size:16px;animation:dgBbBPulse 1s ease-in-out 3}
+.dgBbB .gr{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+.dgBbB .c{position:relative;aspect-ratio:1.45;display:grid;place-items:center;padding:3px;border-radius:7px;background:#f0e6d2;font:800 10px/1.1 var(--body,system-ui);color:#6a5a7a;text-align:center;overflow:hidden}
+.dgBbB .c.on{color:#2a1f3d}
+.dgBbB .c.on::after{content:'';position:absolute;inset:12%;border-radius:50%;background:radial-gradient(circle,rgba(255,80,130,.55) 0 58%,rgba(255,80,130,.3) 60%,transparent 64%);mix-blend-mode:multiply}
+.dgBbB .c.nw::after{animation:dgBbBDab .5s .3s cubic-bezier(.2,1.8,.4,1) both}
+.dgBbB .c.fri{background:#ffd23f;font-weight:900;letter-spacing:.1em;color:#2a1f3d}
+.dgBbB .c.fri::after{display:none}
+.dgBbB .c span{position:relative;z-index:1}
+.center:has(> .dgBbB) > .ptip{display:none}
+@keyframes dgBbBIn{0%{opacity:0;transform:translateY(16px)}100%{opacity:1;transform:none}}
+@keyframes dgBbBDab{0%{transform:scale(2.2);opacity:0}100%{transform:none;opacity:1}}
+@keyframes dgBbBPulse{0%,100%{filter:none}50%{filter:brightness(1.3)}}
+@media (max-height:700px){.dgBbB .c{aspect-ratio:1.8;font-size:9.5px}.dgBbB{margin-top:8px}}
+.dgBbB{display:flex;align-items:center;gap:12px;max-width:330px;padding:7px 12px;margin-top:10px;background:rgba(255,250,240,.96);box-shadow:0 5px 0 rgba(0,0,0,.25),0 10px 20px rgba(0,0,0,.3)}
+.dgBbB .gr{flex:0 0 auto;grid-template-columns:repeat(3,13px);gap:3px}
+.dgBbB .c{width:13px;height:13px;aspect-ratio:auto;padding:0;border-radius:3px;background:#e4d8c0}
+.dgBbB .c.on{background:#ff5a8a}
+.dgBbB .c.on::after{display:none}
+.dgBbB .c.fri{background:#ffd23f}
+.dgBbB .c.nw{animation:dgBbBDab .5s .3s cubic-bezier(.2,1.8,.4,1) both}
+.dgBbB .tx{text-align:left;min-width:0}
+.dgBbB .tx b{display:block;font:900 14px/1.1 var(--display,system-ui);color:#2a1f3d}
+.dgBbB .tx small{display:block;font:700 12px/1.2 var(--body,system-ui);color:#7a5a8a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dgBbB.bingo{background:#d8fff5}
+.dgBbB .tx small{white-space:normal}
 
 </style>
 <script id="studioJs">/* STUDIO: legger studio-lagene inn i #stage .bg og slår dem på utenfor lobbyen */
@@ -34579,6 +34608,40 @@ setInterval(function () {
     if (me && lastN !== ps.avh.n && navigator.vibrate) { try { navigator.vibrate([60, 60, 120]); } catch (e) {} }
     lastN = ps.avh.n;
   }, 400);
+})();
+/*BLB3: Bløffbingo mobil – ditt eget bingobrett gjennom spillet: ruter krysses av for det du får til (fant sannheten, lurte noen …), med BINGO! på full rad*/
+(function () {
+  if (window.__elg) { return; }
+  var SQ = ['Fant sannheten', 'Lurte én', 'Gikk på en løgn', 'Ingen gikk på løgnen din', 'FRI', 'Lurte to eller flere', 'Fant og lurte samme runde', 'Fant sannheten to ganger', 'Lurte totalt tre'];
+  var got = {}, seen = {}, st = { found: 0, fooled: 0 };
+  var LINES = [[0, 1, 2], [3, 4, 5], [6, 7, 8], [0, 3, 6], [1, 4, 7], [2, 5, 8], [0, 4, 8], [2, 4, 6]];
+  function reset() { got = { 4: 1 }; seen = {}; st = { found: 0, fooled: 0 }; }
+  reset();
+  var prev = window.__myResX;
+  window.__myResX = function (c, myr, ps, key) {
+    if (prev) { try { prev(c, myr, ps, key); } catch (e) {} }
+    var b = ps && ps.my && ps.my.x && ps.my.x.bl; if (!b || !b.o || ps.g !== 'bloff') { return; }
+    var newly = [];
+    if (!seen[ps.my.id]) {
+      seen[ps.my.id] = 1;
+      var pk = b.pk ? b.pk[key] : null, ti = -1, fooled = 0, mine = false;
+      b.o.forEach(function (o, i) { if (o.tr) { ti = i; } if ((o.by || []).indexOf(key) >= 0 && !o.tr) { mine = true; fooled += o.n || 0; } });
+      var found = pk != null && pk === ti;
+      var mark = function (i) { if (!got[i]) { got[i] = 1; newly.push(i); } };
+      if (found) { st.found++; mark(0); if (st.found >= 2) { mark(7); } }
+      if (fooled >= 1) { mark(1); } if (fooled >= 2) { mark(5); }
+      st.fooled += fooled; if (st.fooled >= 3) { mark(8); }
+      if (pk != null && pk !== ti) { mark(2); }
+      if (mine && !fooled) { mark(3); }
+      if (found && fooled) { mark(6); }
+    }
+    var bingo = LINES.some(function (l) { return l.every(function (i) { return got[i]; }); });
+    var w = document.createElement('div'); w.className = 'dgBbB' + (bingo ? ' bingo' : '');
+    var n = Object.keys(got).length, lab = newly.length ? 'Nytt kryss: ' + SQ[newly[newly.length - 1]] : 'Neste rute: ' + SQ.filter(function (t, i) { return !got[i]; })[0];
+    w.innerHTML = '<div class="gr">' + SQ.map(function (t, i) { return '<i class="c' + (got[i] ? ' on' : '') + (newly.indexOf(i) >= 0 ? ' nw' : '') + (i === 4 ? ' fri' : '') + '"></i>'; }).join('') + '</div><div class="tx"><b>' + (bingo ? '🎉 BINGO!' : 'Bingobrettet ditt · ' + n + '/9') + '</b><small>' + lab + '</small></div>';
+    c.appendChild(w);
+  };
+  setInterval(function () { var S = window.__phS, ps = S && S.ps; if (ps && ps.ph === 'title' && ps.g === 'bloff') { reset(); } }, 500);
 })();
 
 </script>
