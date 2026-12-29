@@ -20329,7 +20329,7 @@ function lognDress(opts) {
       if (ps.length) { nm.textContent = ps.map(function (q) { return q.n; }).join(' og '); ps.slice(0, 2).forEach(function (q) { lognFace(q, 'kqlgf', face); if (liars.indexOf(q) < 0) { liars.push(q); } }); if (ps.length > 1) { cd.classList.add('two'); } }
       else { nm.textContent = 'Elgen'; kqE(face, 'kqlgchk', '?'); }
     }
-    qt.textContent = '«' + o.x + '»'; /*LIEFOOL1*/ fl.textContent = ''; if (!o.truth && o.fool && !window.__lieFoolOld) { fl.textContent = o.fool.length ? 'Lurte ' + (o.fool.length > 2 ? o.fool.length + ' stykker' : o.fool.join(' og ')) : 'Lurte ingen'; fl.className = 'kqlgfool' + (o.fool.length ? ' got' : ''); } /*LGSAY1*/ if (o.truth && !window.__lgSayOld) { var tf = 0, any = false; seq.forEach(function (x) { if (!x.truth && x.fool) { any = true; tf += x.fool.length; } }); if (any) { var LQ = tf === 0 ? ['«Ingen gikk på noe. Dere er for smarte.»', '«Null lurt. Kjedelig ærlige folk.»'] : tf >= 3 ? ['«Halve rommet gikk på det. Skam dere.»', '«Dere stoler på hvem som helst.»'] : ['«Noen ble lurt. Jeg sier ikke hvem.»', '«Litt lurt ble det.»']; fl.textContent = 'Elgen: ' + LQ[Math.floor(Math.random() * LQ.length)]; fl.className = 'kqlgfool say'; } } cd.classList.add('on');
+    /*LGNAME1*/ nm.classList.toggle('lng', !window.__lgNameOld && nm.textContent.length > 13); qt.textContent = '«' + o.x + '»'; /*LIEFOOL1*/ fl.textContent = ''; if (!o.truth && o.fool && !window.__lieFoolOld) { fl.textContent = o.fool.length ? 'Lurte ' + (o.fool.length > 2 ? o.fool.length + ' stykker' : o.fool.join(' og ')) : 'Lurte ingen'; fl.className = 'kqlgfool' + (o.fool.length ? ' got' : ''); } /*LGSAY1*/ if (o.truth && !window.__lgSayOld) { var tf = 0, any = false; seq.forEach(function (x) { if (!x.truth && x.fool) { any = true; tf += x.fool.length; } }); if (any) { var LQ = tf === 0 ? ['«Ingen gikk på noe. Dere er for smarte.»', '«Null lurt. Kjedelig ærlige folk.»'] : tf >= 3 ? ['«Halve rommet gikk på det. Skam dere.»', '«Dere stoler på hvem som helst.»'] : ['«Noen ble lurt. Jeg sier ikke hvem.»', '«Litt lurt ble det.»']; fl.textContent = 'Elgen: ' + LQ[Math.floor(Math.random() * LQ.length)]; fl.className = 'kqlgfool say'; } } cd.classList.add('on');
   }
   var HD = window.__lognHold, dur = seq.length * PER; if (HD != null && HD !== 'row') { setTimeout(function () { show(seq[HD], HD); }, 100); return; }
   if (HD == null) { seq.forEach(function (o, i) { setTimeout(function () { show(o, i); }, T(t0 + (i + 0.5) * PER)); }); }
@@ -33151,6 +33151,9 @@ html[data-kul=bar] #phone::before{background-image:url(/elgfest/studio/m-bar.jpg
 /*LGBIG2: «Sannheten er» leselig over det hvite papiret*/
 .kq.lg1 .kqlibk{text-shadow:0 2px 10px rgba(0,0,0,.95),0 0 3px #000}
 .kq.lg1 .kqlgfool.say{text-transform:none;letter-spacing:0;font:italic 700 15px var(--display);color:#b6f5dc;white-space:normal}
+/*LGNAME1 lange navn i Løgndetektoren*/
+.kq.lg1 .kqlgnm.lng{font-size:24px;line-height:1.08;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.kq.lg1 .kqlgmn{max-width:112px;font-size:14px}
 
 </style>
 <script id="filmJs">
