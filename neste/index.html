@@ -6733,6 +6733,79 @@ kon.pose(t, { mood: km === 'hand' ? 'wave' : 'dance', yaw: 0.1, shadow: false })
 gunFrame();
 if (HOST) { return; } /*ELGLIV-SKJULT*/ if (elgCov(now)) { window.__elgSkip = (window.__elgSkip || 0) + 1; raf = requestAnimationFrame(frame); return; } renderer.render(scene, camera); raf = requestAnimationFrame(frame); }
 var covT = 0, covV = false, covIO = null, covIn = null, covA = 0; /*ELGCOV*/ function elgCov(now) { if (!window.__elgLiv || window.__elgAlltid || !canvas || OPT.noAdapt) { return false; } if (!window.__ikkeElgCov) { if (!covIO && window.IntersectionObserver) { covIO = new IntersectionObserver(function (es) { var en = es[es.length - 1], br = en.boundingClientRect; covIn = en.isIntersecting && br.width >= 2 && br.height >= 2; if (covIn) { covT = 0; } }); covIO.observe(canvas); } if (covIn === false) { covV = true; return covV; } if (now - covT < (covV ? 300 : 700)) { return covV; } if (!covV && now - covT < 1200) { if (now - covA < 250) { return covV; } covA = now; if (window.__animNow && window.__animNow()) { return covV; } } /*ELGCOV4*/ } else if (now - covT < 300) { return covV; } /*ELGCOV2*/ covT = now; covV = false; try { var r = canvas.getBoundingClientRect(); if (r.width < 2 || r.height < 2) { covV = true; return covV; } var box = canvas.parentNode, cs = getComputedStyle(canvas); if (cs.pointerEvents === 'none' || (box && getComputedStyle(box).pointerEvents === 'none')) { return covV; } var op = 1, e = box; for (var q = 0; e && q < 4; q++) { op *= +getComputedStyle(e).opacity; e = e.parentElement; } if (op < 0.02) { covV = true; return covV; } var pts = [[0.5, 0.3], [0.35, 0.55], [0.65, 0.55], [0.5, 0.8]], seen = 0, inside = 0; for (var n = 0; n < pts.length; n++) { var x = r.left + r.width * pts[n][0], y = r.top + r.height * pts[n][1]; if (x < 0 || y < 0 || x > innerWidth || y > innerHeight) { continue; } inside++; var el = document.elementFromPoint(x, y); if (!el || el === canvas || (box && box.contains(el)) || (el.closest && el.closest('#bubble, .bubble'))) { seen++; } } covV = inside > 0 && seen === 0; } catch (er) { covV = false; } return covV; }
+/*ELGROLLE*/ if (!HOST && !LADY) { try { (function () {
+var RL = {}, cur = null, kids = [canBody, canTop, canRim, canBot, tabC], lastPh = '', actT = -9;
+var wood = phys(0x7a3a1c, { roughness: 0.45 }), woodL = phys(0x9a6332, { roughness: 0.55 }), ink = phys(0x15100d, { roughness: 0.45 });
+var glassM = new THREE.MeshPhysicalMaterial({ color: 0xdff4ff, roughness: 0, transparent: true, opacity: 0.32, clearcoat: 1, envMapIntensity: 2 });
+function cyl(r1, r2, h, m, seg) { return new THREE.Mesh(new THREE.CylinderGeometry(r1, r2, h, seg || 24), m); }
+function hatG(sc) { var h = new THREE.Group(); h.position.set(0.02, 1.48, -0.1); h.rotation.set(-0.18, 0.15, 0.1); h.scale.setScalar(1.22 * (sc || 1)); head.add(h); return h; }
+var checkM = (function () { var cv = document.createElement('canvas'); cv.width = cv.height = 256; var x = cv.getContext('2d'); x.fillStyle = '#7b5a36'; x.fillRect(0, 0, 256, 256);
+  for (var i = 0; i < 8; i++) { x.fillStyle = 'rgba(40,24,12,.45)'; x.fillRect(i * 32, 0, 12, 256); x.fillRect(0, i * 32, 256, 12); x.fillStyle = 'rgba(200,160,90,.35)'; x.fillRect(i * 32 + 20, 0, 3, 256); x.fillRect(0, i * 32 + 20, 256, 3); }
+  var t = new THREE.CanvasTexture(cv); t.encoding = THREE.sRGBEncoding; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(3, 2);
+  return new THREE.MeshPhysicalMaterial({ map: t, metalness: 0, roughness: 0.9, clearcoat: 0.05, clearcoatRoughness: 0.9, envMapIntensity: 0.4 }); })();
+var HATS = {
+  auk: function (h) { var brim = cyl(0.78, 0.82, 0.06, ink, 40); brim.scale.z = 0.86; h.add(brim);
+    var dome = new THREE.Mesh(new THREE.SphereGeometry(0.5, 32, 16, 0, Math.PI * 2, 0, Math.PI / 2), ink); dome.scale.set(1, 1.05, 0.9); dome.position.y = 0.2; h.add(dome);
+    var band = cyl(0.505, 0.505, 0.14, gold, 40); band.scale.z = 0.9; band.position.y = 0.24; h.add(band);
+    var wall = cyl(0.5, 0.52, 0.22, ink, 40); wall.scale.z = 0.9; wall.position.y = 0.1; h.add(wall); },
+  skrev: function (h) { var dome = new THREE.Mesh(new THREE.SphereGeometry(0.6, 32, 16, 0, Math.PI * 2, 0, Math.PI / 2), checkM); dome.scale.set(1, 0.85, 1.05); h.add(dome);
+    [1, -1].forEach(function (z) { var bill = new THREE.Mesh(new THREE.SphereGeometry(0.42, 24, 8, 0, Math.PI, 0, Math.PI / 2), checkM); bill.scale.set(1.1, 0.12, 1); bill.rotation.y = z > 0 ? 0 : Math.PI; bill.rotation.x = 0.35 * z; bill.position.set(0, 0.02, 0.4 * z); h.add(bill); });
+    var bow = new THREE.Mesh(new THREE.TorusGeometry(0.08, 0.035, 8, 16), ink); bow.position.set(0, 0.52, 0); h.add(bow);
+    var btn = new THREE.Mesh(new THREE.SphereGeometry(0.07, 12, 8), checkM); btn.position.y = 0.51; h.add(btn); }
+};
+var HT = {};
+var BUILD = {
+  auk: function (g) { // auksjonarius: klubbe
+    var hd = cyl(0.13, 0.11, 2.0, woodL); hd.position.y = 0.25; g.add(hd);
+    var knob = new THREE.Mesh(new THREE.SphereGeometry(0.17, 16, 12), woodL); knob.position.y = -0.82; g.add(knob);
+    var head = new THREE.Group(); head.position.y = 1.36; g.add(head);
+    var hb = cyl(0.36, 0.36, 1.25, wood, 32); hb.rotation.z = Math.PI / 2; head.add(hb);
+    [-0.62, 0.62].forEach(function (x) { var f = cyl(0.4, 0.4, 0.1, wood, 32); f.rotation.z = Math.PI / 2; f.position.x = x; head.add(f);
+      var b = new THREE.Mesh(new THREE.TorusGeometry(0.37, 0.05, 10, 32), gold); b.rotation.y = Math.PI / 2; b.position.x = x * 0.72; head.add(b); });
+    var c = new THREE.Mesh(new THREE.TorusGeometry(0.15, 0.04, 8, 20), gold); c.rotation.x = Math.PI / 2; c.position.y = 1.0; g.add(c);
+    g.userData.tick = function (t, ph) { var a = t - actT, k = a >= 0 && a < 1.3 ? Math.max(0, Math.sin(a * Math.PI * 2 / 0.43)) * (1 - a / 1.3) : 0;
+      g.rotation.x = -0.9 * k + 0.05 * Math.sin(t * 1.7); g.rotation.z = -0.3 + 0.06 * Math.sin(t * 1.1); };
+    g.userData.act = /^(asold|aGo|asell)/;
+  },
+  skrev: function (g) { // etterforsker: lupe
+    var hd = cyl(0.14, 0.12, 1.5, ink); hd.position.y = 0; g.add(hd);
+    var cap = cyl(0.17, 0.17, 0.12, gold); cap.position.y = 0.78; g.add(cap);
+    var lens = new THREE.Group(); lens.position.y = 1.62; g.add(lens);
+    var ring = new THREE.Mesh(new THREE.TorusGeometry(0.72, 0.09, 14, 48), gold); lens.add(ring);
+    var gl = new THREE.Mesh(new THREE.CircleGeometry(0.7, 40), glassM); lens.add(gl);
+    var gl2 = gl.clone(); gl2.rotation.y = Math.PI; lens.add(gl2);
+    var glint = new THREE.Mesh(new THREE.CircleGeometry(0.16, 16), glassM); glint.position.set(-0.3, 0.32, 0.02); glint.scale.set(1, 0.55, 1); lens.add(glint);
+    lens.rotation.y = -0.5;
+    g.userData.tick = function (t, ph) { var a = t - actT, k = a >= 0 && a < 1.6 ? Math.sin(a / 1.6 * Math.PI) : 0;
+      g.rotation.z = -0.3 + 0.1 * Math.sin(t * 1.3) - 0.3 * k; g.rotation.x = 0.06 * Math.sin(t * 0.9); lens.scale.setScalar(1 + 0.25 * k); };
+    g.userData.act = /^(hreveal|hguess)/;
+  }
+};
+function make(id) {
+  if (!RL[id]) { var g = new THREE.Group(); g.position.y = -0.05; BUILD[id](g); g.traverse(function (o) { if (o.isMesh) { o.castShadow = true; } }); g.visible = false; can.add(g); RL[id] = g; }
+  if (HATS[id] && !HT[id]) { HT[id] = hatG(id === 'skrev' ? 1.3 : 1.2); HATS[id](HT[id]); HT[id].visible = false; }
+}
+var warm = null, lobT = 0;
+function setRole(id) {
+  if (id === cur) { return; } cur = id;
+  for (var k in RL) { RL[k].visible = false; }
+  for (var q in HT) { HT[q].visible = false; }
+  var on = !!(id && BUILD[id]);
+  if (on) { make(id); RL[id].visible = true; if (HT[id]) { HT[id].visible = !julHat.visible; } }
+  kids.forEach(function (m) { m.visible = !on; }); fizzMat.visible = !on;
+}
+var PM = can.parent.children[0], ob = PM.onBeforeRender;
+PM.onBeforeRender = function () { if (ob) { try { ob.apply(this, arguments); } catch (e) {} }
+  try { var E = window.__elg, Hh = E && E.H, ph = (Hh && Hh.phase) || ''; var id = window.__ikkeElgRolle ? '' : window.__elgRolleForce || (Hh && Hh.game && !/^(lobby|podium|end|intro)$/.test(ph) ? Hh.game : '');
+    var t = performance.now() / 1000;
+    if (warm) { warm.forEach(function (o) { o.scale.copy(o.userData.s0); o.visible = false; }); warm = null; }
+    if (ph === 'lobby' && !cur) { if (!lobT) { lobT = t; } var gid = Hh && Hh.game; if (gid && BUILD[gid] && !RL[gid] && t - lobT > 4 && window.__warmOk !== false) { make(gid); warm = [RL[gid]]; if (HT[gid]) { warm.push(HT[gid]); } warm.forEach(function (o) { o.userData.s0 = o.scale.clone(); o.scale.multiplyScalar(0.0001); o.visible = true; }); } } else { lobT = 0; }
+    setRole(id); var g = cur && RL[cur]; if (!g) { lastPh = ph; return; }
+    if (ph !== lastPh) { if (g.userData.act && g.userData.act.test(ph)) { actT = t; } lastPh = ph; }
+    if (window.__elgRolleAct) { window.__elgRolleAct = 0; actT = t; }
+    g.userData.tick(t, ph); } catch (e) {} };
+window.__elgRolle = function () { return cur; };
+})(); } catch (e) { if (window.console) { console.warn('elgrolle', e); } } }
 var DRESS = null; if (OPT.dress) { try { DRESS = OPT.dress({ T: THREE, get: function (n) { try { return eval(n); } catch (e) { return null; } } }); } catch (e) { if (window.console) { console.warn('dress', e); } } }
 if (!HOST) { raf = requestAnimationFrame(frame); }
 return { dress: DRESS, state: state,
