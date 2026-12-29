@@ -19761,7 +19761,7 @@ window.__kw3PlateDbg = function () { var K = KW3, f = K && K.heroI >= 0 && K.fig
 // ELG1: elgen i filmscenene følger med: snur hodet mot helten/vinneren, nikker når vinneren avsløres. Små elgdeler kaster ikke skygge.
 function elgLiv(K, t) { var e = K.e, eg = K.eg; if (!e || !eg || window.__elgLivOld) { return; }
   if (!K.__egSh && !window.__kw3ShadowOld) { K.__egSh = 1; try { eg.updateMatrixWorld(true); var bb = new THREE.Box3().setFromObject(eg), hh = bb.max.y - bb.min.y, ws = new THREE.Vector3(); eg.traverse(function (o) { if (!o.isMesh || !o.castShadow || !o.geometry) { return; } if (!o.geometry.boundingSphere) { o.geometry.computeBoundingSphere(); } o.getWorldScale(ws); if (o.geometry.boundingSphere.radius * Math.max(ws.x, ws.y, ws.z) < hh * 0.08) { o.castShadow = false; } }); } catch (e0) {} }
-  if (!eg.visible) { return; }
+  if (!eg.visible) { if (K.__say) { K.__say.el.style.opacity = '0'; } return; }
   elgInn(K, eg); elgVert(K, e, t);
   var tf = null; if (K.heroI != null && K.heroI >= 0 && K.figs[K.heroI]) { tf = K.figs[K.heroI]; } else { K.figs.forEach(function (f) { if (f.win && !tf) { tf = f; } }); if (!tf && K.aimI >= 0) { tf = K.figs[K.aimI]; } }
   /* ELG8: ved vekta grubler elgen mens brikkene faller, ser så på skåla som vant og ler (eller får sjokk ved helt likt) og nikker. window.__elg8Old = gammel. */
@@ -19772,7 +19772,32 @@ function elgLiv(K, t) { var e = K.e, eg = K.eg; if (!e || !eg || window.__elgLiv
   if (!window.__elg6Old && K.mode === 'chain' && K.ch && K.ch.n != null && K.ch.n >= 0 && K.figs[K.ch.n] && !(K.heroI != null && K.heroI >= 0)) { tf = K.figs[K.ch.n]; if (K.__eg6N !== K.ch.n + ':' + K.t0) { K.__eg6N = K.ch.n + ':' + K.t0; try { e.set('nodAt', performance.now() + 120); } catch (e3) {} } }
   var want = tf ? Math.max(-1, Math.min(1, (tf.x - eg.position.x) / 7)) : 0.25; K.__egL = (K.__egL == null ? want : K.__egL + (want - K.__egL) * 0.08); try { e.set('lookAt', K.__egL); } catch (e1) {}
   if (K.won >= 0 && K.__egNod !== K.t0) { K.__egNod = K.t0; try { e.set('nodAt', performance.now()); } catch (e2) {} }
+  try { elgSay(K, eg, t); } catch (e5) {}
 }
+/* ELGSAY1: elgen kommenterer avsløringen med en snakkeboble ved hodet («Rått!», «Tatt på fersken!», «Au!» …), en replikk per film og aldri den samme to ganger på rad. Boblen følger elgens hode i bildet og forsvinner hvis han er utenfor. window.__elgSayOld = gammel. */
+var ELGSAY = { win: ['Rått!', 'Respekt!', 'Fortjent!', 'Klapp for den!', 'Elgsinnsykt!', 'Jaaa!'], lead: ['Ny sjef i skogen!', 'Se der, ja!', 'Spennende nå!', 'Tronen vakler!'], gavel: ['Solgt!', 'For et kupp!', 'Dyrt, men verdt det!'], ko: ['Au!', 'Det kjente jeg i geviret.', 'Ut å telle!', 'Den satt!'], spy: ['Der er du!', 'Aha!', 'Jeg visste det!', 'Tatt deg!'], scale: ['Tungt!', 'Klar vinner!', 'Vekta lyver ikke.'], tie: ['Helt likt?!', 'Hæ?!'], hmm: ['Hmm …', 'Spennende …', 'Hvem blir det?', 'Trommer!'] };
+function elgSay(K, eg, t) {
+  if (window.__elgSayOld || !K.cv || !K.cv.parentNode || !K.cam) { return; }
+  var key = null, at = -1;
+  if (K.mode === 'spy' && K.won >= 0) { at = K.won + 0.15; key = 'spy'; }
+  else if ((K.mode === 'ko' || K.mode === 'sab') && K.koHit >= 0) { at = K.koHit + 0.35; key = 'ko'; }
+  else if (K.mode === 'scale' && K.balEnd != null && K.balEnd >= 0) { at = K.balEnd + 0.3; key = K.balWin >= 0 ? 'scale' : 'tie'; }
+  else if (K.won >= 0 && (K.mode === 'win' || K.mode === 'lead' || K.mode === 'gavel')) { at = K.won; key = K.mode; } else if ((K.mode === 'win' || K.mode === 'lead') && K.won < 0 && t >= 2.1) { at = 2.1; key = 'hmm'; }
+  var B = K.__say; if (B && B.t0 !== K.t0) { if (B.el.parentNode) { B.el.remove(); } B = K.__say = null; }
+  if (!key || t < at || t > at + (key === 'hmm' ? 9 : 1.6) || !eg.visible) { if (B) { B.el.style.opacity = '0'; } return; }
+  if (!B || B.key !== key) {
+    if (B && B.el.parentNode) { B.el.remove(); }
+    var L = ELGSAY[key] || ELGSAY.win, n = (window.__elgSayN = (window.__elgSayN || 0) + 1), tx = L[(n * 3 + Math.floor(Math.random() * L.length)) % L.length]; if (tx === window.__elgSayLast) { tx = L[(L.indexOf(tx) + 1) % L.length]; } window.__elgSayLast = tx; if (window.__elgSayForce) { tx = window.__elgSayForce; }
+    var el = document.createElement('div'); el.className = 'kqelgsay'; el.textContent = tx; K.cv.parentNode.appendChild(el);
+    if (K.__sayHT !== K.t0) { K.__sayHT = K.t0; try { eg.updateMatrixWorld(true); var bb = new THREE.Box3().setFromObject(eg); K.__sayH = bb.max.y - eg.position.y; } catch (e0) { K.__sayH = 3.2; } }
+    B = K.__say = { el: el, key: key, t0: K.t0, v: new THREE.Vector3() };
+  }
+  var v = B.v; eg.getWorldPosition(v); v.y += (K.__sayH || 3.2) * 0.8; v.project(K.cam); var v2 = B.v2 || (B.v2 = new THREE.Vector3()); eg.getWorldPosition(v2); v2.x += 1.1; v2.y += (K.__sayH || 3.2) * 0.8; v2.project(K.cam); var dxp = Math.abs(v2.x - v.x) / 2 * (K.cv.offsetWidth || 1280);
+  var cv = K.cv, pa = cv.parentNode, pr = pa.getBoundingClientRect(), cr = cv.getBoundingClientRect(), sc = pr.width / (pa.offsetWidth || pr.width || 1) || 1, w = cr.width / sc || 1280, h = cr.height / sc || 720, x = (cr.left - pr.left) / sc + (v.x + 1) / 2 * w, y = (cr.top - pr.top) / sc + (1 - v.y) / 2 * h, PW = pa.offsetWidth || 1280, PH = pa.offsetHeight || 720, inF = v.z < 1 && x > 40 && x < PW - 40 && y > PH * 0.08 && y < PH * 0.85; dxp = dxp * w / (cv.offsetWidth || w);
+  var sd = v.x > 0.35 ? -1 : 1; B.el.classList.toggle('l', sd < 0);
+  B.el.style.left = Math.round(x + sd * Math.max(30, dxp)) + 'px'; B.el.style.top = Math.round(Math.max(90, y)) + 'px'; B.el.style.opacity = inF ? '1' : '0'; clearTimeout(B.ht); if (inF) { var el2 = B.el; B.ht = setTimeout(function () { el2.style.opacity = '0'; }, 250); }
+}
+
 // ELG2: programlederelgen står ytterst til venstre, og i totalbildene ble geviret kuttet av bildekanten. Ved starten av hver scene måles hvor langt elgen stikker ut, og han flyttes inn akkurat nok (maks 1,8), en gang per scene, så han ikke glir. window.__elg2Old = gammel.
 function elgInn(K, eg) {
   if (window.__elg2Old) { return; }
@@ -19811,6 +19836,8 @@ function elgVert(K, e, t) {
   } catch (e0) {}
 }
 window.__kw3SpyElgTest = function (n, run, ts) { var ps = kqPlayers().slice(0, n), K = kw3Ready(ps, [ps[1].k], 'spy'); if (!K) { return null; } K.t0 = performance.now(); var o = []; ts.forEach(function (t) { kw3Aim(t < 1.4 ? Math.floor(t * 3) % n : 1); if (t >= 1.75 && K.won < 0) { K.t0 = performance.now() - 1750; kw3Won(); K.won = 1.75; } if (run && t >= 2.35 && !(K.runT >= 0)) { K.runT = 2.35; } kw3Frame(t, 0.016); o.push(K.cv.toDataURL('image/jpeg', 0.8)); }); return o; };
+window.__kw3SayStart = function (mode, n, run) { var ps = kqPlayers().slice(0, n), K = kw3Ready(ps, [ps[1 % n].k], mode); if (!K) { return false; } var box = document.getElementById('sayBox'); if (!box) { box = document.createElement('div'); box.id = 'sayBox'; box.style.cssText = 'position:fixed;left:0;top:0;width:1280px;height:720px;z-index:99999;background:#000'; document.body.appendChild(box); } box.innerHTML = ''; K.cv.style.cssText = 'position:absolute;left:0;top:0;width:1280px;height:720px'; box.appendChild(K.cv); K.t0 = performance.now(); K.__sayRun = run; K.live = true; return true; };
+window.__kw3SayAt = function (t) { var K = KW3; if (!K) { return; } kw3Aim(1 % K.figs.length); var W0 = window.__sayWon || 1.2; if (t >= W0 && K.won < 0) { if (K.mode === 'ko' || K.mode === 'sab') { K.koHit = W0; } kw3Won(); K.won = W0; } if (K.__sayRun && t >= 1.8 && !(K.runT >= 0)) { K.runT = 1.8; } kw3Frame(t, 0.016); };
 window.__kw3ChainElgTest = function (n, shots) { var ps = kqPlayers().slice(0, n), K = kw3Ready(ps, [], 'chain'); if (!K) { return null; } K.t0 = performance.now(); var o = []; for (var i = 0; i < n; i++) { kw3ChainPass(i); for (var j = 0; j < 25; j++) { kw3Frame(0.4 + i * 0.4 + j * 0.016, 0.016); } if (shots.indexOf(i) >= 0) { o.push(K.cv.toDataURL('image/jpeg', 0.8)); } } return o; };
 window.__elg2Dbg = function () { var K = KW3; return K ? { dx: K.__eg2Dx, x0: K.__eg2X0, mode: K.mode } : null; };
 function koFx(K, t, want, Hs) { var KS = K.__ks; if (!KS) { return; }
@@ -32617,6 +32644,13 @@ html[data-kul=bar] #phone::before{background-image:url(/elgfest/studio/m-bar.jpg
 #spotw .srow:has(> :nth-child(6)){scale:1.15}
 #spotw .srow:has(> :nth-child(7)){scale:1}
 #spotw.hit .srow{filter:brightness(.85) saturate(1.1)!important}
+
+/* ELGSAY1: elgens snakkeboble i 3D-filmene */
+.kqelgsay{position:absolute;z-index:8;left:0;top:0;padding:12px 20px 11px;font:900 30px/1.08 'Bricolage Grotesque',system-ui,sans-serif;color:#1b1020;background:#FFF8E8;border:4px solid #1b1020;border-radius:26px;box-shadow:0 8px 0 rgba(0,0,0,.35),0 0 34px rgba(255,214,120,.45);transform:translate(0,-100%) rotate(-3deg);transform-origin:0 100%;white-space:nowrap;pointer-events:none;transition:opacity .18s;animation:kqElgSay .38s cubic-bezier(.2,1.7,.45,1) both}
+.kqelgsay::after{content:'';position:absolute;left:18px;bottom:-22px;border:12px solid transparent;border-top:16px solid #1b1020;border-left-width:4px}
+.kqelgsay.l{transform:translate(-100%,-100%) rotate(3deg);transform-origin:100% 100%}
+.kqelgsay.l::after{left:auto;right:18px;border-left-width:12px;border-right-width:4px}
+@keyframes kqElgSay{0%{scale:.2}100%{scale:1}}
 
 </style>
 <script id="filmJs">
