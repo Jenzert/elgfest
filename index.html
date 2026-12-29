@@ -10947,14 +10947,14 @@ await wait(REDUCE ? 600 : 1700);
 var VCN = window.__vcSeen = (window.__vcSeen || 0) + 1, EL = !REDUCE && VCN < 2; /*DØD1: fra andre vibe check i kveld er entréen kort*/
 function dvBolt() { var b = h('div', 'dvbolt'); hud.appendChild(b); later(800, function () { b.remove(); }); }
 S.cue('cam', { n: 'door', d: 0.01 }); await wait(EL ? 350 : 100);
-dvBolt(); S.cue('bolt', 1); SFX.play('thunder'); await wait(EL ? 1700 : 400);
-S.cue('cam', { n: 'door2', d: 0.01 }); dvBolt(); S.cue('bolt', 1.35); SFX.play('thunder', true); S.cue('shake', 0.18); await wait(EL ? 1400 : 300);
+dvBolt(); S.cue('bolt', 1); SFX.play('thunder'); await wait(EL ? 1100 : 400); /*DØD2*/
+S.cue('cam', { n: 'door2', d: 0.01 }); dvBolt(); S.cue('bolt', 1.35); SFX.play('thunder', true); S.cue('shake', 0.18); await wait(EL ? 900 : 300);
 // i stummende mørke: en lighter klikker, flammen lyser opp et ansikt, gloen tennes og to røde øyne åpner seg
 S.cue('cam', { n: 'face', d: 0.01 }); await wait(150);
 SFX.play('lighter'); S.cue('lighter'); await wait(EL ? 950 : 300);
 S.cue('inhale'); SFX.play('inhale'); await wait(EL ? 900 : 300);
 S.cue('lighter', false); SFX.play('flick'); await wait(EL ? 700 : 200);
-S.cue('blow'); SFX.play('exhale'); later(500, function () { say(pick(VC_LINES.here), 'sjokk'); }); await wait(EL ? 1900 : 500);
+S.cue('blow'); SFX.play('exhale'); later(500, function () { say(pick(VC_LINES.here), 'sjokk'); }); await wait(EL ? 1400 : 500);
 // BOOM: alle lys smeller på, pyrosøylene går av fra døra mot kamera
 S.cue('cam', { n: 'wide', d: 0.01 }); SFX.play('boom'); SFX.play('devhit'); S.cue('pyro', 'seq'); S.cue('shake', 0.55);
 S.cue('l'); S.cue('r'); SFX.play('clunk'); await wait(140); S.cue('d'); SFX.play('thud'); S.cue('amb', 0.05);
@@ -10969,7 +10969,7 @@ SFX.play('sting'); S.cue('f'); S.cue('flash', 1); SFX.play('shutter'); await wai
 // the walk: kameraet ligger lavt foran ham og trekker seg bakover, søylene går av når han passerer
 S.cue('fov', 45); S.cue('follow', { x0: 1.5, x1: -1.1, y: 0.6, z: 8.4, ly: 3.25, lz: 0, in: 0.9 }); S.cue('walk', 2.2); S.cue('pyroFollow', true); SFX.play('devbeat', 6);
 var flashIv = setInterval(function () { if (Math.random() < 0.55) { SFX.play('shutter'); } }, 420);
-await wait(2600); cap(pick(VC_LINES.cap)); await wait(2400);
+await wait(EL ? 1900 : 1500); cap(pick(VC_LINES.cap)); await wait(EL ? 1700 : 1300);
 clearInterval(flashIv); S.cue('pyroFollow', false); S.cue('flash', 0.2);
 // sving opp i ansiktet: fighting-game-plakat
 S.cue('follow', false); S.cue('fov', 36); S.cue('cam', { n: 'take', d: 0.5 }); SFX.play('whoosh'); later(380, function () { S.cue('pyro', 'all'); S.cue('shake', 0.4); SFX.play('boom'); });
@@ -10979,7 +10979,7 @@ var dvs = h('div', 'stats'); [['Stil', 99], ['Røyk', 100], ['Pels', 100], ['Tå
 dv.appendChild(dvn); dv.appendChild(dvs); hud.appendChild(dv);
 await wait(420); dv.classList.add('on'); SFX.play('devhit'); S.kon('pose', { yaw: 0, shades: 1 });
 later(650, function () { Array.prototype.forEach.call(dvs.children, function (d, i) { later(i * 140, function () { d.querySelector('u').style.width = d.dataset.v + '%'; SFX.play('pluck'); }); }); });
-await wait(EL ? 3300 : 1200); dv.classList.add('out'); later(500, function () { dv.remove(); }); await wait(250);
+await wait(EL ? 2500 : 1200); dv.classList.add('out'); later(500, function () { dv.remove(); }); await wait(250);
 S.kon('pose', { yaw: 0, shades: 0 }); S.cue('off', ['l', 'r', 'd', 'f']); S.cue('solo'); S.cue('amb', 0); S.cue('S'); SFX.play('devhit'); S.cue('cam', { n: 'take', d: 1.3 }); later(900, function () { S.cue('inhale'); SFX.play('inhale'); }); later(2600, function () { SFX.play('exhale'); });
 var title = h('div', 'vc2title'); title.appendChild(h('b', null, 'VIBE')); title.appendChild(h('b', null, 'CHECK')); hud.appendChild(title); SFX.play('neon');
 await wait(1500);
@@ -11009,7 +11009,7 @@ var picks = players.map(function (p) { return H.vc.v[p.k]; }).filter(Boolean);
 if (!picks.length) { cap(pick(VC_LINES.nobody)); await wait(1200); } else if (n > 2 && picks.length === n && picks.every(function (x) { return x === picks[0]; })) { cap(pick(VC_LINES.same)); S.kon('shrug', { yaw: 0 }); await wait(1500); }
 // the check itself
 H.vc.st = 'check'; pushState(); S.cue('p'); S.cue('flash', 0);
-var order = players.slice(), per = (n > 5 ? 2600 : 3300) * (VCN > 1 ? 0.7 : 1), best = null; /*DØD1*/ H.vcWorst = null;
+var order = players.slice(), per = (n > 6 ? 1900 : n > 4 ? 2200 : 2700) * (VCN > 1 ? 0.75 : 1), best = null; /*DØD1*/ H.vcWorst = null;
 for (var ci = 0; ci < order.length; ci++) {
 var p = order[ci], sl = slots[p.k], v = H.vc.v[p.k] || null, side = sl.left ? -1 : 1, jd = vcJudge(p, v, taste, ctx);
 H.vc.cur = p.k; pushState();
@@ -11039,11 +11039,11 @@ if (wp) { var ws = slots[wp.k]; S.cue('aim', { x: (ws.x - 640) / 640 * 6.5, z: 4
 if (inGame && P(wp.k)) { var pp = P(wp.k); pp.s += VC_BONUS; pp.gain = (pp.gain || 0) + VC_BONUS; }
 cap(fill(pick(VC_LINES.win), { n: wp.n }), { top: 330 }); var ban = h('div', 'vc2win'); ban.appendChild(h('small', null, 'Kveldens vibe')); ban.appendChild(h('b', null, wp.n)); if (inGame) { ban.appendChild(h('span', 'vc2plus', '+' + VC_BONUS + ' poeng')); } ban.appendChild(h('em', null, 'Djevelelgen var i ' + vibeOf(taste)[1] + '-humør i dag.')); hud.appendChild(ban);
 pushState(); SFX.play('drum', 0.8); await wait(900); SFX.play('fanfare'); S.cue('spark'); S.cue('kick'); S.cue('cam', { n: 'judge', d: 0.9 }); S.cue('pyro', 'all'); S.cue('shake', 0.3); S.kon('jubel', { yaw: 0, mouth: 'grin' }); var wq = stagePos(ws.f); burst(wq.x + wq.w / 2, wq.y + 30, 40, ['#FFD166', '#FF8FA3', '#3DD9C1', '#F6F1E7'], 220); S.cue('flash', 1.2);
-await wait(3600);
+await wait(2700);
 } else { pushState(); await wait(1200); }
 // melding til hele gjengen: slapp stemning, gutta må på
 if (players.length > 1) { S.cue('faceCam', { dist: 3.4, d: 0.5, up: 0.7 }); S.kon('point', { yaw: 0 }); hud.appendChild(h('div', 'dvvig')); SFX.play('heart'); later(800, function () { SFX.play('heart'); }); later(1600, function () { SFX.play('heart'); }); later(2400, function () { SFX.play('heart'); }); hud.querySelectorAll('.vc2win,.vc2cap').forEach(function (c) { c.style.transition = 'opacity .3s'; c.style.opacity = 0; later(320, function () { c.remove(); }); });
-var stw = pick([['SLAPP', 'STEMNING'], ['OPP Å', 'NIKKE!'], ['MER', 'TRØKK!'], ['GUTTA', 'MÅ PÅ!']]), stp = h('div', 'dvstep'); stp.appendChild(h('small', null, 'Djevelelgen melder')); stp.appendChild(h('b', null, stw[0])); stp.appendChild(h('b', null, stw[1])); hud.appendChild(stp); SFX.play('devhit'); await wait(350); cap(pick(VC_LINES.step)); await wait(3300); stp.classList.add('out'); hud.querySelectorAll('.dvvig').forEach(function (v) { v.remove(); }); S.cue('cam', { n: 'judge', d: 1.1 }); later(450, function () { stp.remove(); }); }
+var stw = pick([['SLAPP', 'STEMNING'], ['OPP Å', 'NIKKE!'], ['MER', 'TRØKK!'], ['GUTTA', 'MÅ PÅ!']]), stp = h('div', 'dvstep'); stp.appendChild(h('small', null, 'Djevelelgen melder')); stp.appendChild(h('b', null, stw[0])); stp.appendChild(h('b', null, stw[1])); hud.appendChild(stp); SFX.play('devhit'); await wait(350); cap(pick(VC_LINES.step)); await wait(2500); stp.classList.add('out'); hud.querySelectorAll('.dvvig').forEach(function (v) { v.remove(); }); S.cue('cam', { n: 'judge', d: 1.1 }); later(450, function () { stp.remove(); }); }
 // Festmodus: Djevelelgen tvinger de underkjente til å chugge (stor nedtelling på TV og mobil)
 H.vcChug = null;
 if (FM.on && H.vc && players.length) {
