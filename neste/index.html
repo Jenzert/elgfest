@@ -30524,6 +30524,23 @@ html #s-write #tiles > .tile:has(> .dgSfPk) > .st{opacity:0}
 #wStage > .fig > .dgAvg span{font-size:17px;letter-spacing:0}
 #s-who > #dgLineup{background:radial-gradient(120% 90% at 50% 0%,#5d6878,#3a4350 60%,#2a313b);box-shadow:0 18px 40px rgba(0,0,0,.55),inset 0 0 0 3px rgba(255,255,255,.06),inset 0 -40px 50px rgba(0,0,0,.35)}
 #s-who > #dgLineup .ln i{background:rgba(235,242,250,.35)}
+/*DLM5: grubleklokke over avatarene i Elgdilemma*/
+#dmBox .dmdots > span[data-k]{position:relative}
+#dmBox .dmdots > span > .dgTk{position:absolute;left:50%;bottom:calc(100% + 4px);transform:translateX(-50%);white-space:nowrap;padding:4px 9px 3px;border-radius:999px;font:800 14px/1 system-ui,sans-serif;letter-spacing:.02em;z-index:4;pointer-events:none;box-shadow:0 4px 10px rgba(0,0,0,.4)}
+#dmBox .dmdots > span > .dgTk.th{background:#2a2140;color:#f4ecff;border:2px solid rgba(255,255,255,.22)}
+#dmBox .dmdots > span > .dgTk.ok{background:#3dd9c1;color:#06302a;border:2px solid #a6f3e6;animation:dgKlarIn .35s cubic-bezier(.2,1.8,.4,1) both}
+#dmBox .dmdots > span > .dgTk.last{background:#e2453c;color:#fff;border:2px solid #ffb4ae;font-size:15px;animation:dgTkPulse .8s ease-in-out infinite}
+@keyframes dgTkPulse{50%{transform:translateX(-50%) scale(1.12)}}
+#dmBox .dmdots{z-index:7}
+#dmBox .dmdots > span > .dgTk{font-size:17px;padding:5px 11px 4px}
+#dmBox .dmdots > span > .dgTk.last{font-size:18px}
+#dmBox .dmdots > span > .dgTk{font-size:15px;padding:4px 8px 3px}
+#dmBox .dmdots > span:nth-child(even) > .dgTk{bottom:calc(100% + 32px)}
+#dmBox .dmdots > span > .dgTk.last{z-index:6;font-size:17px}
+#dmBox .dmdots > span:has(> .dgTk.last){opacity:1!important;filter:none!important}
+#dmBox .dmdots > span:has(> .dgTk.last) > .ava{opacity:.55;animation:dgTkShake 1.2s ease-in-out infinite}
+@keyframes dgTkShake{0%,100%{transform:none}20%{transform:rotate(-6deg)}40%{transform:rotate(6deg)}60%{transform:rotate(-3deg)}}
+html #dmBox .dmdots > span > b.dgTk{opacity:1!important}
 
 </style>
 <script id="studioJs">/* STUDIO: legger studio-lagene inn i #stage .bg og slår dem på utenfor lobbyen */
@@ -35430,6 +35447,34 @@ setInterval(function () {
       else if (!done && b) { b.remove(); }
     });
   }, 300);
+})();
+/*DLM5: Elgdilemma TV – mens alle velger side (og gjetter flertallet) teller en grubleklokke over hver spiller: «🤔 9 s». Den som har valgt får lås og
+  tiden sin («🔒 2,4 s»), og den siste som nøler får «⏳ Alle venter»: noe å le av og mase om mens ventebildet står*/
+(function () {
+  if (!window.__elg || !window.__elg.H) { return; }
+  var ph = '', t0 = 0, at = {};
+  function fmt(ms) { var s = ms / 1000; return s < 10 ? s.toFixed(1).replace('.', ',') : Math.round(s) + ''; }
+  setInterval(function () {
+    var H = window.__elg.H, D = H && H.dm, box = document.getElementById('dmBox');
+    var on = H && H.game === 'dilem' && D && D.id && box && (H.phase === 'dpick' || H.phase === 'dguess');
+    if (!on) { if (ph) { ph = ''; [].forEach.call(document.querySelectorAll('#dmBox .dgTk'), function (e) { e.remove(); }); } return; }
+    var key = H.phase + D.id; if (key !== ph) { ph = key; t0 = Date.now(); at = {}; [].forEach.call(box.querySelectorAll('.dgTk'), function (e) { e.remove(); }); }
+    var m = H.phase === 'dpick' ? D.pick : D.guess; if (!m) { return; }
+    var now = Date.now(), sp = box.querySelectorAll('.dmdots > span[data-k]'), left = [];
+    [].forEach.call(sp, function (s) { var k = s.dataset.k; if (m[k] == null && !(window.__elg.H.players.filter(function (p) { return p.k === k && p.gone; })[0])) { left.push(k); } });
+    [].forEach.call(sp, function (s) {
+      var k = s.dataset.k, done = m[k] != null, el = s.querySelector(':scope > .dgTk');
+      if (done && !at[k]) { at[k] = now - t0; }
+      var cls, txt;
+      if (done) { cls = 'ok'; txt = '🔒 ' + fmt(at[k]) + ' s'; }
+      else if (left.length === 1 && sp.length > 2 && now - t0 > 6000) { cls = 'last'; txt = '⏳ Alle venter'; }
+      else if (now - t0 > 2500) { cls = 'th'; txt = '🤔 ' + Math.floor((now - t0) / 1000) + ' s'; }
+      else { if (el) { el.remove(); } return; }
+      if (!el) { el = document.createElement('b'); s.appendChild(el); }
+      if (el.className !== 'dgTk ' + cls) { el.className = 'dgTk ' + cls; }
+      if (el.textContent !== txt) { el.textContent = txt; }
+    });
+  }, 250);
 })();
 
 </script>
