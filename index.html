@@ -15581,7 +15581,8 @@ async function srDeathAlt2(dv, x, hero, fig, p) {
     if (slow) { await kinoFelt(x, p); } else { await srW(900); } say('Ulvene var sultne. Det var ikke meg.', 'lur'); await srW(500);
   }
 }
-async function srExecute(R, k, bear) {
+async function srExecute(R, k, bear) { /*SRKORT1*/ if (window.__srKortOld) { return srExecute0(R, k, bear); } R.__exN = (R.__exN || 0) + 1; var kf = bear || R.__exN >= 2 ? 0.55 : 0.8, prev = window.__srSlow; window.__srSlow = (prev || 1) * kf; window.__srKort = kf; try { return await srExecute0(R, k, bear); } finally { window.__srSlow = prev; window.__srKort = 0; } }
+async function srExecute0(R, k, bear) {
 var p = P(k); if (!p) { return; }
 if (kinoOk() && !bear && typeof kinoBullet3DPrep === 'function') { try { kinoBullet3DPrep(p); } catch (e) {} }
 srCine(true); $('rSub').textContent = '';
@@ -18092,7 +18093,7 @@ kinoBullet3D = async function () {
   var K = KB3; if (!K || !K.ready) { return false; } if (!K.hv) { return oShot(); }
   var w = K.wrap; w.classList.remove('go', 'out', 'hit', 'hvfall', 'hvend'); stage.appendChild(w); void w.offsetWidth;
   K.e.set('gunKick', performance.now());
-  var D = T(2500) / 1000, sp = T(1000) / 1000, t0 = performance.now(), live = true, landed = false, tHit = 0;
+  var KF = window.__srKort || 1, D = T(2500) / 1000, sp = T(1000) / 1000 * KF, t0 = performance.now(), live = true, landed = false, tHit = 0;
   K.cont = true; K.stopLoop = function () { live = false; };
   try { SFX.play('whoosh'); later(150, function () { try { SFX.play('drum', 0.6); } catch (e) {} }); } catch (e) {}
   kb3Pose(0); w.classList.add('go');
@@ -18120,7 +18121,7 @@ kinoFeltFall = async function (x, hero, p) {
   var fw = kqFeltWrap(x, p); fw.classList.add('hv3');
   // 2D-figuren faller under lerretet, så den ligger der når skogen kommer tilbake
   hero.classList.add('kqslow', 'fall'); hero.appendChild(h('div', 'srxstars', '💫'));
-  await wait(2250);
+  await wait(2250 * (window.__srKort || 1));
 };
 kinoFelt = async function (x, p) {
   var K = KB3; if (!K || !K.cont) { return oFelt(x, p); }
@@ -18128,7 +18129,7 @@ kinoFelt = async function (x, p) {
   if (!reuse) { w = kqFeltWrap(x, p); }
   try { later(reuse ? 0 : 250, function () { try { SFX.play('drum', 0.5); } catch (e) {} }); } catch (e) {}
   later(reuse ? 380 : 650, function () { if (w.isConnected) { w.classList.add('txt'); try { SFX.play('stamp'); } catch (e) {} } });
-  try { await wait(reuse ? 2500 : 2700); w.classList.add('out'); K.wrap.classList.add('hvend'); if (x) { x.classList.remove('kqfezoom'); } await wait(550); }
+  try { await wait((reuse ? 2500 : 2700) * Math.max(0.7, window.__srKort || 1)); w.classList.add('out'); K.wrap.classList.add('hvend'); if (x) { x.classList.remove('kqfezoom'); } await wait(550); }
   finally { setTimeout(function () { if (w.parentNode) { w.remove(); } }, 500); if (x) { x.classList.remove('kqfezoom'); } hvEnd(K); }
 };
 window.kinoBullet3D = kinoBullet3D; window.kinoBullet3DPrep = kinoBullet3DPrep; window.kb3Pose = kb3Pose; window.kinoFeltFall = kinoFeltFall; window.kinoFelt = kinoFelt;
