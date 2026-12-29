@@ -17312,7 +17312,7 @@ async function kinoPhoto(list, mult) {
   rows.forEach(function (o, i) { later(t0 + (px(o.t) - X0) / W * SW, function () { if (!w.isConnected) { return; } o.r.classList.add('on'); snap.classList.remove('pop'); void snap.offsetWidth; snap.classList.add('pop'); try { SFX.play('flick'); } catch (e) {} if (i === 0) { o.r.classList.add('best'); try { figMood(o.f.firstChild, 'happy'); } catch (e) {} } try { SFX.play(i === 0 ? 'ding' : 'pop'); } catch (e) {} }); });
   later(t0 + SW + 250, function () {
     if (!w.isConnected) { return; }
-    w.classList.add('hit'); if (W3) { kw3Ko('hit'); kw3Won(); } try { SFX.play('stamp'); } catch (e) {} if (!window.__mobCueOld) { try { kqCue('foto', list[0][0]); } catch (e) {} }
+    w.classList.add('hit'); if (W3) { kw3Ko('hit'); kw3Won(); } try { SFX.play('stamp'); } catch (e) {} if (!window.__mobCueOld) { try { kqCue('foto', list[0][0], /*FOTOMOB1*/ (!window.__fotoMobOld && list[1]) ? list[1][0] + ':' + (list[1][1] - list[0][1]) : ''); } catch (e) {} }
     var q = stagePos(rows[0].f); if (typeof twHit === 'function') { twHit(w, q.x + q.w / 2, q.y + q.h / 2, ['#4FE0A0', '#F6F1E7', '#FFD166']); }
   });
   try { await wait(t0 + SW + 1900); w.classList.add('out'); await wait(380); } finally { if (W3) { kw3Stop(); } setTimeout(function () { if (w.parentNode) { w.remove(); } }, 600); }
@@ -23980,7 +23980,7 @@ function kqPhoneCue(root, ps, me) {
     skrev: mine ? ['a', '🔎', 'Avslørt!', 'Håndskriften var din', [300, 100, 300]] : ['a', '🔎', 'Skrevet av', nm, [100]],
     /*MOBCUE3*/ pris: mine ? ['v', '🏆', 'Du fikk en pris!', c.k2 || '', [60, 40, 60, 40, 300]] : ['l', '🏆', 'Kveldens pris', nm + ' · ' + (c.k2 || ''), [70]],
     /*MOBCUE4*/ maal: mine ? ['v', '📏', c.k2 === '1' ? 'SPIKRET!' : 'Nærmest!', c.k2 === '1' ? 'Rett på prikken' : 'Ditt svar var nærmest', [60, 40, 60, 40, 260]] : ['l', '📏', 'Målfoto', nm + (c.k2 === '1' ? ' spikret det' : ' var nærmest'), [80]],
-    /*MOBCUE5*/ foto: mine ? ['v', '📸', 'RASKEST!', 'Fotofinishen er din', [60, 40, 60, 40, 260]] : ['l', '📸', 'Fotofinish', nm + ' var raskest', [80]],
+    /*MOBCUE5*/ foto: mine ? ['v', '📸', 'RASKEST!', 'Fotofinishen er din', [60, 40, 60, 40, 260]] : (me && String(c.k2 || '').split(':')[0] === me) ? ['x', '📸', 'Så nære!', 'Bare ' + String(c.k2).split(':')[1] + ' ms bak ' + nm, [200, 80, 200]] : ['l', '📸', 'Fotofinish', nm + ' var raskest', [80]],
     avis: mine || hit ? ['a', '📰', 'FORSIDEN!', 'Du er dagens nyhet', [120, 60, 120, 60, 300]] : ['l', '📰', 'Skogsposten', nm + ' er på forsiden', [80]],
     /*MOBCUE6*/ vekt: (function () { var inL = function (l) { return !!me && (',' + (l || '') + ',').indexOf(',' + me + ',') >= 0; }; return c.k2 === '=' ? ['l', '⚖️', 'Helt likt!', 'Skogen er splittet', [80, 60, 80]] : inL(c.k2) ? ['v', '⚖️', 'Flertallet!', 'Du stemte som skogen', [60, 40, 60, 40, 200]] : inL(c.n) ? ['k', '⚖️', 'Mindretall', 'Du gikk mot skogen', [300]] : ['l', '⚖️', 'Skogen har valgt', 'Se på TV-en!', [80]]; })(),
     /*MOBCUE7*/ cat: mine || hit ? ['v', '👕', 'Du vant!', 'Kveldens t-skjorte er din', [60, 40, 60, 40, 260]] : ['l', '👕', 'Catwalk', nm || 'Kveldens t-skjorte', [80]],
