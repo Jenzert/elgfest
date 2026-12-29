@@ -31749,6 +31749,11 @@ html[data-kul=bar] #phone::before{background-image:url(/elgfest/studio/m-bar.jpg
 @keyframes kqrStamp{0%{opacity:0;transform:rotate(-16deg) scale(2.4)}70%{opacity:1;transform:rotate(-8deg) scale(.94)}100%{opacity:1;transform:rotate(-9deg) scale(1)}}
 @keyframes kqrRing{0%{opacity:.9;transform:scale(.8)}100%{opacity:0;transform:scale(1.5)}}
 .kq.kqlc-back .kqlcb{color:#7CFFB2}.kq.kqlc-kaos .kqlcb{color:#FF9B3D}
+/* SPOT1: følgespot-overgangen (Hvem i rommet): figurene i rekka var små og nesten svarte, også når spoten traff. Større rekke og mer lys når spoten treffer */
+#spotw .srow{scale:1.35;transform-origin:50% 100%}
+#spotw .srow:has(> :nth-child(6)){scale:1.15}
+#spotw .srow:has(> :nth-child(7)){scale:1}
+#spotw.hit .srow{filter:brightness(.85) saturate(1.1)!important}
 
 </style>
 <script id="filmJs">
