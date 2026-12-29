@@ -14143,7 +14143,7 @@ var g = 500 * pickers[oi].length; o.by.forEach(function (k) { var p = P(k); if (
 authorLabel(card, o, g); card.classList.add('lie'); shake(card, 10); var qq = stagePos(card); burst(qq.x + qq.w - 60, qq.y + 10, 22, ['#FF7A3D', '#F6F1E7', '#FFB547'], 160);
 var names = o.by.map(function (k) { return P(k) ? P(k).n : '?'; }).join(' og '), vict = pickers[oi].map(function (k) { return P(k) ? P(k).n : '?'; });
 say(fill(vict.length > 1 ? DRAW_LINES.fooled : DRAW_LINES.fooledOne, { n: names, c: vict.length > 2 ? vict.length + ' stykker' : vict.join(' og ') }), 'ler');
-mood('ler'); await wait(2600); card.classList.remove('focus'); card.classList.add('dim'); mood('chill');
+/*S8LIE*/ if (j === order.length - 1 && pickers[oi].length >= 1 && window.__s8lie) { window.__s8lie(card, o.x, names, pickers[oi].length); } mood('ler'); await wait(2600); card.classList.remove('focus'); card.classList.add('dim'); mood('chill');
 }
 // truth
 var ti = D.opts.findIndex(function (o) { return o.truth; }), tc = cards[Math.max(0, ti)], right = ti >= 0 ? pickers[ti] : [];
@@ -36971,6 +36971,25 @@ html.lett #s-shirt #shStage:has(.shirt.champ)::before { animation:none }
 @keyframes s8hotP { from { opacity:.35;scale:.9 } to { opacity:1;scale:1.08 } }
 @media (prefers-reduced-motion:reduce){ #s-who .fig .s8hotg{animation:none} }
 
+/* ===== Elgtegning: rundens beste løgn over tegningen ===== */
+#s-draw .s8lie { position:absolute;left:330px;top:120px;width:480px;z-index:28;pointer-events:none;display:flex;flex-direction:column;align-items:center;gap:8px;
+  padding:20px 18px 16px;border-radius:22px;background:rgba(18,12,34,.84);box-shadow:0 0 0 3px rgba(255,122,61,.65),0 0 50px rgba(255,122,61,.35),0 20px 40px rgba(0,0,0,.55);
+  animation:s8lIn .45s cubic-bezier(.2,1.5,.4,1) both }
+#s-draw .s8lie.out { animation:s8lOut .35s ease-in both }
+@keyframes s8lIn { 0% { scale:.6;rotate:-6deg;opacity:0 } 100% { scale:1;rotate:-2deg;opacity:1 } }
+@keyframes s8lOut { to { scale:.92;opacity:0 } }
+#s-draw .s8ltag { font:800 17px/1 var(--display);letter-spacing:.16em;text-transform:uppercase;color:#FFB547 }
+#s-draw .s8lq { font:800 40px/1.08 var(--display);color:#F6F1E7;text-align:center;text-wrap:balance;text-shadow:0 3px 0 rgba(0,0,0,.4) }
+#s-draw .s8lst { margin-top:4px;padding:4px 16px;border:5px solid #FF7A3D;border-radius:12px;color:#FF7A3D;font:900 46px/1 var(--display);rotate:-8deg;
+  background:rgba(255,122,61,.08);animation:s8lSt .4s cubic-bezier(.3,1.8,.5,1) .6s both }
+@keyframes s8lSt { 0% { scale:2.6;opacity:0 } 100% { scale:1;opacity:1 } }
+#s-draw .s8lvic { display:flex;gap:6px;min-height:40px }
+#s-draw .s8lvic { gap:10px;min-height:64px;align-items:flex-end }
+#s-draw .s8lvic .s8lv { position:relative;zoom:1.5;animation:s8lV .5s cubic-bezier(.3,1.7,.5,1) both }
+@keyframes s8lV { 0% { translate:0 20px;scale:.3;opacity:0 } 100% { translate:0 0;scale:1;opacity:1 } }
+#s-draw .s8lby { font:700 18px/1 var(--display);color:#cfc6ee }
+@media (prefers-reduced-motion:reduce){ #s-draw .s8lie,#s-draw .s8lst,#s-draw .s8lvic .s8lv{animation:none} }
+
 </style>
 <script id="spill8Js">
 /* SPILL8 (29.12): egne høydepunkter i Gjettometeret og Tidslinja. Rører ikke spillflyten: lytter på klasser/DOM i spillets egen skjerm. */
@@ -37461,6 +37480,28 @@ window.__s8hot = function (f, on) {
   if (on && !g) { g = document.createElement('i'); g.className = 's8hotg'; f.insertBefore(g, f.firstChild); f.classList.add('s8hot'); }
   else if (!on && g) { g.remove(); f.classList.remove('s8hot'); }
 };
+
+/* SPILL8 (29.12) del 14: Elgtegning – løgnen som lurte flest, skrives stort over tegningen med «LURTE N!»-stempel og ofrene på rad. */
+(function () {
+  if (!document.getElementById('tv')) { return; }
+  function fast() { return /fast/.test(location.hash) && !window.__slow; }
+  window.__s8lie = function (card, txt, by, n) {
+    try {
+      var sd = document.getElementById('s-draw'); if (!sd) { return; }
+      var old = sd.querySelector('.s8lie'); if (old) { old.remove(); }
+      var w = document.createElement('div'); w.className = 's8lie'; w.setAttribute('aria-hidden', 'true');
+      var tag = document.createElement('div'); tag.className = 's8ltag'; tag.textContent = 'Rundens beste løgn';
+      var q = document.createElement('div'); q.className = 's8lq'; q.textContent = '«' + String(txt || '').slice(0, 60) + '»';
+      var st = document.createElement('b'); st.className = 's8lst'; st.textContent = 'LURTE ' + n + '!';
+      var vic = document.createElement('div'); vic.className = 's8lvic';
+      var vt = card && card.querySelector('.vt'); if (vt) { Array.prototype.forEach.call(vt.querySelectorAll('.vv'), function (a, i) { if (i < 7) { var c = a.cloneNode(true); c.classList.remove('act-hop', 'vv'); c.classList.add('s8lv'); c.style.animationDelay = (0.9 + i * 0.12) + 's'; vic.appendChild(c); } }); }
+      var who = document.createElement('div'); who.className = 's8lby'; who.textContent = 'Løgn av ' + (by || '?');
+      w.appendChild(tag); w.appendChild(q); w.appendChild(st); w.appendChild(vic); w.appendChild(who); sd.appendChild(w);
+      var E = window.__elg; try { if (E && E.SFX) { setTimeout(function () { E.SFX.play('stamp'); }, fast() ? 50 : 700); } } catch (e) {}
+      setTimeout(function () { w.classList.add('out'); setTimeout(function () { w.remove(); }, 380); }, fast() ? 500 : 2300);
+    } catch (e) {}
+  };
+})();
 
 </script>
 <!--/SPILL8-->
