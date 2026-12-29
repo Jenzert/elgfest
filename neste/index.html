@@ -20323,7 +20323,7 @@ function lognDress(opts) {
   setTimeout(function () {
     if (!w.isConnected) { return; } cd.classList.add('gone'); if (HD === 'row') { seq.forEach(function (o) { (o.by || []).forEach(function (k) { var q = P(k); if (q && liars.indexOf(q) < 0) { liars.push(q); } }); }); }
     if (!liars.length) { return; } var row = kqE(w, 'kqlgrow'); kqE(row, 'kqlgrh', liars.length > 1 ? 'Løgnerne' : 'Løgneren');
-    liars.slice(0, 6).forEach(function (q, j) { var c = kqE(row, 'kqlgm', null, '--j:' + j); c.style.setProperty('--pc', q.c || '#FF8FA3'); lognFace(q, 'kqlgmf', c); kqE(c, 'kqlgmn', q.n); var nf = 0; seq.forEach(function (o) { if ((o.by || []).indexOf(q.k) >= 0 && o.fool) { nf += o.fool.length; } }); if (nf && !window.__lieFoolOld) { kqE(c, 'kqlgmb', 'lurte ' + nf); } });
+    liars.slice(0, 6).forEach(function (q, j) { var c = kqE(row, 'kqlgm', null, '--j:' + j); c.style.setProperty('--pc', q.c || '#FF8FA3'); lognFace(q, 'kqlgmf', c); kqE(c, 'kqlgmn', q.n); var nf = 0; seq.forEach(function (o) { if ((o.by || []).indexOf(q.k) >= 0 && o.fool) { nf += o.fool.length; } }); if (nf && !window.__lieFoolOld) { kqE(c, 'kqlgmb', 'lurte ' + nf); } c.__nf = nf; }); /*LGTOP1*/ if (!window.__lgTopOld) { var cs = Array.prototype.slice.call(row.querySelectorAll('.kqlgm')), mx = Math.max.apply(null, cs.map(function (c) { return c.__nf || 0; })); if (mx > 0 && cs.filter(function (c) { return c.__nf === mx; }).length === 1) { cs.forEach(function (c) { if (c.__nf === mx) { c.classList.add('top'); kqE(c, 'kqlgtop', 'Beste løgner'); } }); } }
     void row.offsetWidth; row.classList.add('on');
   }, HD === 'row' ? 100 : T(t0 + dur + 450));
 }
@@ -20347,7 +20347,7 @@ function fotoPrint(L) {
   var w = kqWrap('kqfoto', 'kqfo' + (close ? ' close' : '')); kqE(w, 'kqfobg'); var pp = kqE(w, 'kqfopr'), ph = kqE(pp, 'kqfoph');
   kqE(ph, 'kqfoslit'); if (b && close) { var fb = lognFace(b, 'kqfof two', ph); fb.style.setProperty('--pc', b.c || '#fff'); } var fa = lognFace(a, 'kqfof one', ph); kqE(ph, 'kqfoline');
   kqE(ph, 'kqfotc', 'MÅL · ' + (L[0][1] / 1000).toFixed(3).replace('.', ',') + ' s');
-  var cap = kqE(pp, 'kqfocap'); kqE(cap, 'kqfonm', a.n); kqE(cap, 'kqfosub', close ? 'slo ' + b.n + ' med ' + gap + ' ms' : 'raskest av alle');
+  var cap = kqE(pp, 'kqfocap'); kqE(cap, 'kqfonm', a.n); kqE(cap, 'kqfosub', close ? 'slo ' + b.n + ' med ' + gap + ' ms' : 'raskest av alle'); /*FOTOSAY1*/ if (!window.__fotoSayOld) { var FQ = close ? ['«Avgjort med et nesehår!»', '«Kameraet lyver aldri.»', '«Det der var tett. Altfor tett.»', '«Jeg trengte lupe for den.»'] : ['«Ikke engang i nærheten.»', '«Lynrask. Litt skummelt, ærlig talt.»', '«Den elgen har trent.»', '«Resten kan bare gå hjem.»'], fq = FQ.filter(function (x) { return x !== window.__fotoSayLast; }); fq = fq[Math.floor(Math.random() * fq.length)]; window.__fotoSayLast = fq; kqE(cap, 'kqfosay', 'Elgen: ' + fq); }
   void w.offsetWidth; w.classList.add('go'); return w;
 }
 window.__fotoTest = function (gap) { var ps = kqPlayers(), t = 420, l = ps.slice(0, 5).map(function (p, i) { t += i === 1 ? gap : 110 + i * 40; return [p.k, t]; }); return kinoPhoto(l); };
@@ -33113,6 +33113,15 @@ html[data-kul=bar] #phone::before{background-image:url(/elgfest/studio/m-bar.jpg
 .kq.kqap .kqtktx{position:relative;margin-top:8px;padding:6px 16px 8px;min-width:150px;box-sizing:border-box;text-align:center;border-radius:4px;background:linear-gradient(180deg,#e9c36d,#b8893a 55%,#9a6f28);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 6px 16px rgba(0,0,0,.6)}
 .kq.kqap .kqtkk{position:relative;font:800 11px var(--display);letter-spacing:.2em;text-transform:uppercase;color:#4a3210}
 .kq.kqap .kqtkn{position:relative;font:900 24px/1.1 var(--display);color:#2a1a06;max-width:180px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kq.kqfo .kqfopr:has(.kqfosay){height:500px}
+.kq.kqfo .kqfocap:has(.kqfosay){height:122px}
+.kq.kqfo .kqfosay{position:relative;margin-top:6px;font:italic 700 18px var(--display);color:#4a3f55;opacity:0}
+.kq.kqfo.go .kqfosay{animation:kqFoSay .4s 1.1s ease-out forwards}
+@keyframes kqFoSay{0%{opacity:0;transform:translateY(6px)}100%{opacity:1;transform:none}}
+.kq.lg1 .kqlgm.top .kqlgmf{box-shadow:inset 0 0 0 3px #ffd166,0 0 24px rgba(255,209,102,.7),0 6px 18px rgba(0,0,0,.6)}
+.kq.lg1 .kqlgrow.on .kqlgm.top{animation:kqLgUp .35s calc(var(--j)*90ms + 120ms) cubic-bezier(.2,1.4,.4,1) both,kqLgTop .5s calc(var(--j)*90ms + 700ms) ease-out both}
+@keyframes kqLgTop{0%{scale:1}50%{scale:1.14}100%{scale:1.08}}
+.kq.lg1 .kqlgtop{position:absolute;left:50%;top:-24px;transform:translateX(-50%);padding:2px 8px;border-radius:10px;background:#ffd166;color:#1A1430;font:900 11px/16px var(--display);letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;box-shadow:0 3px 10px rgba(0,0,0,.5)}
 
 </style>
 <script id="filmJs">
