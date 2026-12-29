@@ -29867,6 +29867,24 @@ html.nytt #stage .dgFrost::before{content:"";position:absolute;inset:0;opacity:.
 #dmBox .dmdots > span:nth-child(even) > .dgRy{top:-54px}
 #dmBox .dmdots > span:not(.on){opacity:1}
 #dmBox .dmdots > span:not(.on) > :not(.dgRy){opacity:.35}
+/*SRN3*/
+#dgAvh{position:absolute;right:46px;top:204px;width:250px;z-index:8;pointer-events:none;transform-origin:50% -60px;transform:translateY(-260px) rotate(-6deg);opacity:0;transition:transform .7s cubic-bezier(.3,1.5,.5,1),opacity .3s}
+#dgAvh.on{transform:none;opacity:1;animation:dgAvhSw 5s ease-in-out infinite}
+#dgAvh .rp{position:absolute;top:-200px;width:3px;height:204px;background:linear-gradient(#5b4430,#8a6a48);box-shadow:0 0 0 1px rgba(0,0,0,.25)}
+#dgAvh .rp.l{left:36px}#dgAvh .rp.r{right:36px}
+#dgAvh .bd{position:relative;padding:12px 16px 14px;border-radius:10px;background:repeating-linear-gradient(0deg,rgba(0,0,0,.06) 0 3px,transparent 3px 9px),linear-gradient(170deg,#9b7148,#6f4c2c 70%,#5e3f24);color:#fff3dc;box-shadow:inset 0 2px 0 rgba(255,230,190,.35),inset 0 -3px 0 rgba(0,0,0,.25),0 14px 26px rgba(0,0,0,.5);border:2px solid #3e2a18}
+#dgAvh .bd::before,#dgAvh .bd::after{content:'';position:absolute;top:8px;width:8px;height:8px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#e8d6b8,#6b5640);left:31px}
+#dgAvh .bd::after{left:auto;right:31px}
+#dgAvh .h{text-align:center;font:900 13px/1 var(--display,system-ui);letter-spacing:.32em;color:#ffcf7a;margin:2px 0 8px;text-shadow:0 1px 0 rgba(0,0,0,.4)}
+#dgAvh .q{font:800 19px/1.22 var(--display,system-ui);text-align:center;text-shadow:0 2px 0 rgba(0,0,0,.35)}
+#dgAvh .q b{font-weight:900;filter:brightness(1.25);text-shadow:0 2px 0 rgba(0,0,0,.5)}
+#dgAvh.sw .q{animation:dgAvhQ .55s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes dgAvhSw{0%,100%{transform:rotate(-1.6deg)}50%{transform:rotate(1.6deg)}}
+@keyframes dgAvhQ{0%{opacity:0;transform:scale(.7) rotateX(70deg)}100%{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){#dgAvh.on{animation:none}}
+#dgAvh{top:372px;right:34px;width:228px}
+#dgAvh .rp{top:-34px;height:38px}
+#dgAvh .q{font-size:18px}
 
 </style>
 <script id="studioJs">/* STUDIO: legger studio-lagene inn i #stage .bg og slår dem på utenfor lobbyen */
@@ -34213,6 +34231,31 @@ setInterval(function () {
       ch.className = 'dgRy ' + t[0]; ch.dataset.t = t[1]; ch.textContent = t[1];
     });
   }, 300);
+})();
+/*SRN3: Skogsrådet TV – «Avhør»-treskilt i diskusjonen: elgen stiller en navngitt spiller et spørsmål, nytt hvert 18. s*/
+(function () {
+  if (!window.__elg) { return; }
+  var QS = ['{a}, hva gjorde du i natt? Ærlig svar.', '{a}, hvem stoler du minst på?', '{a}, pek på den du tror er ulv.', '{a}, du er veldig stille. Hvorfor?', '{a}, forsvar {b}. Du har ti sekunder.', '{a}, er {b} ulv? Ja eller nei.', '{a} og {b}: hvem av dere lyver?', '{a}, hva ville du gjort som ulv?', '{a}, hvorfor ser du så skyldig ut?', '{a}, gi oss ett navn. Nå.', '{a}, hvem ville du redde i kveld?', '{b} sier at {a} er ulv. Svar!'];
+  var el = null, rid = null, at = 0, used = [];
+  function names(R) { var E = window.__elg, H = E.H; return H.players.filter(function (p) { return R.alive && R.alive[p.k] !== false && !p.gone; }).map(function (p) { return p; }); }
+  function next(R) {
+    var ps = names(R); if (ps.length < 2) { return; }
+    var a = ps[Math.floor(Math.random() * ps.length)], o = ps.filter(function (p) { return p !== a; }), b = o[Math.floor(Math.random() * o.length)];
+    var pool = QS.map(function (q, i) { return i; }).filter(function (i) { return used.indexOf(i) < 0; }); if (!pool.length) { used = []; pool = QS.map(function (q, i) { return i; }); }
+    var qi = pool[Math.floor(Math.random() * pool.length)]; used.push(qi);
+    var html = QS[qi].replace(/\{(a|b)\}/g, function (m, w) { var p = w === 'a' ? a : b; return '<b style="color:' + p.c + '">' + String(p.n).replace(/[<&>]/g, '') + '</b>'; });
+    el.querySelector('.q').innerHTML = html; el.classList.remove('sw'); void el.offsetWidth; el.classList.add('sw');
+  }
+  setInterval(function () {
+    var E = window.__elg, H = E && E.H, R = H && H.rd;
+    var on = H && H.game === 'raad' && R && R.st === 'day' && H.phase === 'rday';
+    if (!on) { if (el && el.classList.contains('on')) { el.classList.remove('on'); } rid = null; return; }
+    if (!el) { el = document.createElement('div'); el.id = 'dgAvh'; el.innerHTML = '<i class="rp l"></i><i class="rp r"></i><div class="bd"><div class="h">AVHØR</div><div class="q"></div></div>'; }
+    var host = document.getElementById('s-raad'); if (host && el.parentNode !== host) { host.appendChild(el); }
+    var now = Date.now();
+    if (rid !== R.vid) { rid = R.vid; at = now + 3500; el.classList.remove('on'); return; }
+    if (at && now >= at) { if (!el.classList.contains('on')) { el.classList.add('on'); } next(R); at = now + 18000; }
+  }, 400);
 })();
 
 </script>
