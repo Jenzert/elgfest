@@ -29829,6 +29829,23 @@ html.nytt #stage .dgFrost::before{content:"";position:absolute;inset:0;opacity:.
 #s-who #dgHsMap .c.none{background:#ddd2bd;color:#5d4a33}
 #s-who #dgHsMap .c.ok{background:#2fb98a;color:#fff}
 #s-who #dgHsMap{top:300px;right:26px}
+/*SPY3*/
+#s-who #dgSpOpt{position:absolute;left:360px;right:100px;top:184px;z-index:7;display:flex;justify-content:center;gap:10px;flex-wrap:wrap;pointer-events:none;transition:opacity .4s}
+#s-who #dgSpOpt.out{opacity:0}
+#s-who #dgSpOpt .o{position:relative;min-width:104px;height:40px;padding:0 14px;display:flex;align-items:center;justify-content:center;border-radius:6px;background:#f6efdc;box-shadow:0 5px 12px rgba(0,0,0,.4),inset 0 0 0 2px rgba(0,0,0,.08);transform:rotate(calc((var(--i,0) - 2) * 1deg));animation:dgSpIn .4s cubic-bezier(.2,1.5,.4,1) both;transition:transform .35s,opacity .35s,filter .35s,background .35s}
+#s-who #dgSpOpt .o:nth-child(2n){transform:rotate(1.5deg)} #s-who #dgSpOpt .o:nth-child(3n){transform:rotate(-1.5deg)}
+@keyframes dgSpIn{from{opacity:0;transform:translateY(-16px) scale(.9)}}
+#s-who #dgSpOpt .o b{font:900 17px/1 system-ui,sans-serif;color:#2a2116;letter-spacing:.01em}
+#s-who #dgSpOpt .o::after{content:"";position:absolute;left:10px;right:10px;top:50%;height:12px;margin-top:-6px;background:#16131c;border-radius:2px;opacity:.0;transition:opacity .3s}
+#s-who #dgSpOpt .o.dim{opacity:.35;filter:grayscale(1)}
+#s-who #dgSpOpt .o.right{background:#d8ffe9;box-shadow:0 0 0 3px #2fb98a,0 0 24px rgba(47,185,138,.7)}
+#s-who #dgSpOpt .o.pick{transform:scale(1.18) rotate(0);z-index:2}
+#s-who #dgSpOpt .o.pick.ok{background:#d8ffe9;box-shadow:0 0 0 3px #2fb98a,0 0 30px rgba(47,185,138,.8)}
+#s-who #dgSpOpt .o.pick.bad{background:#ffe0e5;box-shadow:0 0 0 3px #ff4f7a,0 0 30px rgba(255,79,122,.7)}
+#s-who #dgSpOpt .o u{position:absolute;top:-11px;right:-8px;text-decoration:none;font:900 10px/1 system-ui,sans-serif;letter-spacing:.1em;padding:3px 6px;border-radius:4px;color:#fff;background:#ff4f7a;transform:rotate(8deg);animation:dgRfTg .45s cubic-bezier(.2,1.8,.4,1) .1s both}
+#s-who #dgSpOpt .o.ok u{background:#2fb98a}
+#s-who #dgSpOpt .lb{flex-basis:100%;text-align:center;margin-top:2px;font:800 12px/1 system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,240,210,.85);text-shadow:0 1px 4px rgba(0,0,0,.8)}
+#s-who #dgSpOpt .lb{display:none} #s-who #dgSpOpt.res .lb{display:block}
 
 </style>
 <script id="studioJs">/* STUDIO: legger studio-lagene inn i #stage .bg og slår dem på utenfor lobbyen */
@@ -34107,6 +34124,28 @@ setInterval(function () {
       r.appendChild(w); el.appendChild(r);
     });
   }, 250);
+})();
+/*SPY3: Elgposter TV – når spionen er avslørt og skal gjette ordet, vises de seks ordene spionen velger mellom som sladdede kort; svaret snus RIKTIG/FEIL og det rette ordet lyser*/
+(function () {
+  if (!window.__elg) { return; }
+  var el = null, id = '', shown = '';
+  setInterval(function () {
+    var E = window.__elg, H = E && E.H, X = H && H.sp, sw = document.getElementById('s-who');
+    var on = H && H.game === 'spion' && X && X.o && (H.phase === 'spguess' || (H.phase !== 'spguess' && el && id === X.id && shown)) && sw && sw.classList.contains('on');
+    if (!on) { if (el) { var e0 = el; el = null; e0.classList.add('out'); setTimeout(function () { e0.remove(); }, 450); } id = ''; shown = ''; return; }
+    if (!el || id !== X.id) {
+      if (el) { el.remove(); } id = X.id; shown = '';
+      el = document.createElement('div'); el.id = 'dgSpOpt';
+      X.o.forEach(function (w, i) { var c = document.createElement('div'); c.className = 'o'; c.dataset.w = w; c.style.animationDelay = (i * 0.08) + 's'; var b = document.createElement('b'); b.textContent = w; c.appendChild(b); el.appendChild(c); });
+      var lb = document.createElement('small'); lb.className = 'lb'; lb.textContent = 'Spionen velger ett av disse'; el.appendChild(lb);
+      sw.appendChild(el);
+    }
+    if (X.g != null && !shown) {
+      shown = String(X.g); var ok = X.g === X.w;
+      Array.prototype.forEach.call(el.querySelectorAll('.o'), function (c) { if (c.dataset.w === X.g) { c.classList.add('pick', ok ? 'ok' : 'bad'); var t = document.createElement('u'); t.textContent = ok ? 'RIKTIG' : 'FEIL'; c.appendChild(t); } else if (c.dataset.w === X.w) { c.classList.add('right'); } else { c.classList.add('dim'); } });
+      el.querySelector('.lb').textContent = ok ? 'Spionen reddet seg!' : 'Ordet var «' + X.w + '»'; el.classList.add('res');
+    }
+  }, 200);
 })();
 
 </script>
