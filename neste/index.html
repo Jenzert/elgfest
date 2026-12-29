@@ -30591,6 +30591,9 @@ html #dmBox .dmdots > span > b.dgTk{opacity:1!important}
 #dgWanted .hd{font-size:25px}
 #dgWanted .sil{width:104px;height:86px}#dgWanted .sil svg{width:98px;height:86px}
 #dgWanted .nm{font-size:17px}
+#dgPris footer{opacity:.85;right:2.2vw;bottom:2.4vh;gap:1vw}
+#dgPris footer button{font-size:1.5vw;padding:.8vw 1.6vw;font-weight:700}
+#dgPris.fast .dgPrIn{transition:none}
 
 </style>
 <script id="studioJs">/* STUDIO: legger studio-lagene inn i #stage .bg og slår dem på utenfor lobbyen */
@@ -35375,9 +35378,9 @@ setInterval(function () {
     var KVN = 0, OPEN = null, T = [];
     function count() { var n = list().length; if (n !== KVN) { KVN = n; if (window.__pushNow) { window.__pushNow(); } } return n; }
     function close() { T.forEach(clearTimeout); T = []; if (OPEN) { var o = OPEN; OPEN = null; o.classList.add('out'); setTimeout(function () { o.remove(); }, 450); if (window.__pushNow) { window.__pushNow(); } } }
-    function show() {
-      var L = list(); if (!L.length) { return; }
-      if (typeof window.__kinoPriser === 'function') { try { window.__kinoPriser(L); return; } catch (e) {} }
+    function show(opt) {
+      var L = list(); if (!L.length) { return; } var ferdig = !!(opt && opt.ferdig) || !!window.__kvpEtterFilm; window.__kvpEtterFilm = false;
+      if (!ferdig && typeof window.__kinoPriser === 'function') { try { window.__kinoPriser(L); return; } catch (e) {} }
       close(); var H = E.H, byK = {}; (H.players || []).forEach(function (p) { byK[p.k] = p; });
       var o = document.createElement('div'); o.id = 'dgPris'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-label', 'Kveldens priser');
       var d = new Date(), dt = ['søndag', 'mandag', 'tirsdag', 'onsdag', 'torsdag', 'fredag', 'lørdag'][d.getDay()] + ' ' + d.getDate() + '.' + (d.getMonth() + 1) + '.';
@@ -35402,6 +35405,7 @@ setInterval(function () {
       o.querySelector('.dgPrNy').addEventListener('click', function () { if (window.__kveldPriserReset) { window.__kveldPriserReset(); } close(); count(); });
       document.body.appendChild(o); OPEN = o; if (window.__pushNow) { window.__pushNow(); }
       var cs = g.children, sy = o.querySelector('.dgPrSay span'), STEP = 3400;
+      if (ferdig) { [].forEach.call(cs, function (x) { x.classList.add('on'); }); o.classList.add('done', 'say', 'fast'); sy.textContent = 'Takk for i kveld. Dere var … en opplevelse.'; return; } /*etter filmscenen: alt snudd med en gang*/
       T.push(setTimeout(function () { sy.textContent = 'Før dere går: noen av dere har fortjent en pris. Andre har fortjent en prat.'; o.classList.add('say'); }, 600));
       L.forEach(function (w, i) {
         T.push(setTimeout(function () {
