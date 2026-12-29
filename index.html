@@ -13698,9 +13698,9 @@ if (now[0] && prev[0] && now[0] !== prev[0] && now[0].s > 0) { say(now[0].n + ' 
 else { var clim = now.filter(function (p, i) { return prev.indexOf(p) - i >= 2; })[0]; if (clim) { say(pick(['Se på {n}! Rett opp.', '{n} klatrer som en geit.', 'Hva skjedde med {n}? Raketten!']).replace('{n}', clim.n), 'sjokk'); await wait(1900); } }
 var bot0 = now[now.length - 1]; if (now.length > 2 && bot0 && bot0.s === 0 && Math.random() < 0.6) { say(pick(['{n} har null poeng. Jeg er skuffa.', 'Null poeng, {n}? Seriøst?', '{n}. Null. Gjør noe.']).replace('{n}', bot0.n), 'sur'); await wait(2600); }
 if (now[0]) { say(fill(pick(LINES.scores), { n: now[0].n }), 'chill'); }
-await wait(4300);
+await wait(title === 'Sluttstilling' ? 4300 : 3200); /*DØD9: mellomstillingen 1,1 s kortere*/
 await fmScores(title);
-if (H.vcRun !== H.run && Date.now() - (H.vcAt || 0) > (window.__vcGap || 720000) && Math.random() < (title === 'Sluttstilling' ? 0.5 : 0.3)) { await vibeCheck(); }
+if (!H.vcAt) { H.vcAt0 = H.vcAt0 || Date.now(); } if (H.vcRun !== H.run && (H.vcAt || Date.now() - H.vcAt0 > (window.__vcFirst || 420000)) && Date.now() - (H.vcAt || 0) > (window.__vcGap || 720000) && Math.random() < (title === 'Sluttstilling' ? 0.5 : 0.3)) { await vibeCheck(); } /*DØD8b: samme 7-minuttersregel på poengtavla*/
 awTrack(); H.players.forEach(function (p) { p.gain = 0; });
 }
 function awTrack() { H.players.forEach(function (p) { var a = p.aw || (p.aw = { best: 0, hits: 0, zero: 0, worst: 0, n: 0 }), rk = 1 + H.players.filter(function (o) { return o.s > p.s; }).length; a.n++; if (a.n === 1) { a.first = p.gain; } a.lastG = p.gain; if (p.gain > a.best) { a.best = p.gain; } if (p.gain > 0) { a.hits++; } else { a.zero++; } if (a.n > 1 && rk !== a.last) { a.sw = (a.sw || 0) + 1; } a.last = rk; if (rk > a.worst) { a.worst = rk; } }); }
