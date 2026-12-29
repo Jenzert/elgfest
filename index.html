@@ -14956,7 +14956,7 @@ if (C.chug.length === 1 && H.chFigs[C.chug[0]]) { kinoSpot(H.chFigs[C.chug[0]]);
 var key = C.t === 'pek' ? (C.none ? null : C.tie ? 'pekTie' : 'pek') : C.t === 'sist' && C.chug.length > 1 ? 'sist2' : C.t;
 say(key ? fill(pick(CH_LINES[key]), { n: nm }) : fill(CH_LINES.pekNone, { n: nm }), 'ler');
 $('wSub').textContent = nm + (C.chug.length > 1 ? ' chugger!' : ' chugger!');
-var hm = {}; H.players.forEach(function (p) { hm[p.k] = C.chug.indexOf(p.k) >= 0 ? ['🍺', 'Du chugger!', 'Glasset opp. Se på TV-en.', 0] : C.imm.indexOf(p.k) >= 0 ? ['🛡️', 'Fri denne gangen', nm + ' chugger.', 1] : ['😅', 'Du slapp unna!', nm + ' chugger.', 1]; }); myRes(hm, { ck: C.chug.slice(0, 4) });
+var hm = {}; H.players.forEach(function (p) { hm[p.k] = C.chug.indexOf(p.k) >= 0 ? ['🍺', 'Du chugger!', 'Glasset opp. Se på TV-en.', 0] : C.imm.indexOf(p.k) >= 0 ? ['🛡️', 'Fri denne gangen', nm + ' chugger.', 1] : ['😅', 'Du slapp unna!', nm + ' chugger.', 1]; }); /*S8IGJEN*/ try { if (window.__s8igjen) { window.__s8igjen(C, hm); } } catch (e) {} myRes(hm, { ck: C.chug.slice(0, 4) });
 SFX.play('stamp'); await wait(2600);
 }
 // ---- filmøyeblikket: CHUG! ----
@@ -15940,11 +15940,12 @@ if (Q.sab) {
 var tp = P(Q.sab.k), sx = SABOT.filter(function (x) { return x.id === Q.sab.e; })[0], ce = cEl[Q.sab.e];
 Object.keys(cEl).forEach(function (id) { cEl[id].classList.add(id === Q.sab.e ? 'chosen' : 'gone'); });
 ht.lastChild.textContent = by.n + ' → ' + tp.n; figMood(ba, 'happy'); ba.classList.add('cheer');
-say(fill(QUIZ_LINES.hit, { a: by.n, b: tp.n }), 'ler'); if (kinoOk()) { await kinoSab(by, tp, sx); } else { await wait(1300); }
+/*S8HEVN*/ try { if (window.__s8hevn) { window.__s8hevn(Q, by, tp); } } catch (e) {} say(fill(QUIZ_LINES.hit, { a: by.n, b: tp.n }), 'ler'); if (kinoOk()) { await kinoSab(by, tp, sx); } else { await wait(1300); }
 var tw = qwEl(tp.k);
 if (tw && ce && ce.animate) { var a1 = stagePos(ce), a2 = stagePos(tw); ce.animate([{ transform: 'none' }, { transform: 'translate(' + (a2.x + a2.w / 2 - a1.x - a1.w / 2) + 'px,' + (a2.y - a1.y - a1.h / 2) + 'px) scale(.25) rotate(540deg)', opacity: 0.2 }], { duration: T(650), easing: 'cubic-bezier(.5,0,.8,.4)', fill: 'forwards' }); }
 await wait(650);
 if (tw) { tw.classList.add('hit'); var twq = stagePos(tw); twHit(stage, twq.x + twq.w / 2, twq.y + 30); tw.querySelector('em').textContent = sx.e; figMood(tw.firstChild, 'sad'); var q2 = stagePos(tw); burst(q2.x + q2.w / 2, q2.y + 30, 18, ['#B69CFF', '#F6F1E7', '#FF7A3D'], 120); shake(tw, 8); }
+/*S8HEVNb*/ try { if (window.__s8hevnShow) { await wait(window.__s8hevnShow() || 0); } } catch (e) {}
 await wait(1200);
 } else { ht.lastChild.textContent = by.n + ' tilga alle. Denne gangen.'; await wait(1500); }
 s.classList.remove('on-s');
@@ -38157,6 +38158,20 @@ html.lett #s-shirt #shStage:has(.shirt.champ)::before { animation:none }
   font:900 50px/1 var(--display);color:#FF5C5C;background:rgba(255,255,255,.88);rotate:-12deg;box-shadow:0 10px 30px rgba(0,0,0,.4);animation:s8ko .45s cubic-bezier(.3,1.8,.5,1) both }
 @keyframes s8ko { 0% { scale:3;opacity:0 } 100% { scale:1;opacity:1 } }
 @media (prefers-reduced-motion:reduce){ #s-shirt .shirt.lose.s8fall,#s-shirt .s8ko{animation:none} }
+/* ---- 29.12 kveld: Sabotasjequiz HEVN!, Chug IGJEN?! ---- */
+#s-quiz .s8hevn { position:absolute;left:50%;top:44%;translate:-50% -50%;z-index:40;pointer-events:none;text-align:center;padding:14px 34px 16px;border-radius:22px;
+  background:rgba(40,10,30,.9);box-shadow:0 0 0 4px #FF5C8A,0 0 70px rgba(255,92,138,.5),0 20px 40px rgba(0,0,0,.55);animation:s8hvIn .5s cubic-bezier(.2,1.7,.4,1) both }
+#s-quiz .s8hevn.out { animation:s8bOut .35s ease-in both }
+@keyframes s8hvIn { 0% { scale:2.4;rotate:10deg;opacity:0 } 100% { scale:1;rotate:-3deg;opacity:1 } }
+#s-quiz .s8hvt { font:900 78px/1 var(--display);color:#FF5C8A;text-shadow:0 4px 0 #6a1030,0 0 30px rgba(255,92,138,.6) }
+#s-quiz .s8hvs { margin-top:6px;font:700 22px/1.2 var(--display);color:#F6F1E7 }
+.fig .s8igj { position:absolute;left:50%;top:-8px;translate:-50% 0;z-index:30;white-space:nowrap;pointer-events:none;padding:4px 14px;border:5px solid #FF5C5C;border-radius:12px;
+  font:900 42px/1 var(--display);color:#FF5C5C;background:rgba(255,255,255,.92);rotate:-8deg;box-shadow:0 8px 20px rgba(0,0,0,.45);animation:s8ko .45s cubic-bezier(.3,1.8,.5,1) both }
+.s8hvP { display:block!important;margin:4px 0 8px;padding:8px 12px 9px;border-radius:12px;background:linear-gradient(170deg,#7a1838,#3a0a1c);border:2px solid #FF5C8A;color:#fff3dc;text-align:center;animation:s8bkPin .45s cubic-bezier(.2,1.5,.4,1) both }
+.s8hvP .h { font:900 16px/1.1 var(--display,system-ui);letter-spacing:.08em;color:#FF9EC0 }
+.s8hvP .q { font:700 14px/1.25 var(--display,system-ui);margin-top:3px;color:#fff3dc }
+.s8hvP.me { animation:s8bkPin .45s cubic-bezier(.2,1.5,.4,1) both,s8bkPme 1s .45s ease-in-out 2 }
+@media (prefers-reduced-motion:reduce){ #s-quiz .s8hevn,.fig .s8igj,.s8hvP{animation:none} }
 
 </style>
 <script id="spill8Js">
@@ -38745,6 +38760,8 @@ window.__s8hot = function (f, on) {
     ['tankbil', '🍻', 'Kveldens tankbil', 'slurk', 6, function (x) { return 'Tok ' + x + ' slurker i kveld'; }, ['Vann i morgen. Mye vann.', 'Respekt. Og litt bekymring.']],
     ['bommert', '🤦', 'Kveldens bommert', 'bom', 2, function (x) { return 'Rundens bom ' + x + ' ganger'; }, ['Konsekvent. Det skal du ha.', 'Elgen har laget en egen tavle for deg.']],
     ['krig', '⚔️', 'Budkrigeren', 'krig', 2, function (x) { return 'Havnet i budkrig ' + x + ' ganger'; }, ['Du gir deg aldri. Lommeboka gråter.', 'Stolthet koster nøtter.']],
+    ['hevn', '😤', 'Hevneren', 'hevn', 1, function (x) { return 'Tok hevn ' + (x === 1 ? 'én gang' : x + ' ganger') + ' i quizen'; }, ['Glemmer aldri. Tilgir aldri.', 'Elgen tar seg i akt.']],
+    ['igjen', '😱', 'Du igjen?!', 'igjen', 1, function (x) { return 'Chugget to ganger på rad ' + (x === 1 ? 'én gang' : x + ' ganger'); }, ['Hjulet har noe imot deg.', 'Uflaks eller talent?']],
     ['heia', '📣', 'Heiagjengen', 'rx', 8, function (x) { return 'Sendte ' + x + (x === 1 ? ' reaksjon' : ' reaksjoner'); }, ['Tommelen din trenger hvile.', 'Takk for stemningen. Seriøst.']],
     ['treff', '🎯', 'Treffsikker', 'ok', 4, function (x) { return 'Traff ' + x + (x === 1 ? ' gang' : ' ganger'); }, ['Litt skummelt, egentlig.', 'Har du jukset? Elgen lurer.']],
     ['uflaks', '🌧️', 'Uflaksens mester', 'nok', 4, function (x) { return 'Bommet ' + x + (x === 1 ? ' gang' : ' ganger'); }, ['Det kan bare bli bedre. Kanskje.', 'Du gjorde ditt beste. Antar vi.']]
@@ -38966,6 +38983,58 @@ window.__kveldPriserReset = function () { if (window.__kveldNy) { window.__kveld
       if (ko && ws) { setTimeout(function () { if (!ws.isConnected) { return; } var b = el('div', 's8ko', 'KNOCKOUT!'); ws.appendChild(b); try { S && S.play('stamp'); } catch (e) {} }, fast() ? 250 : 1500); }
     } catch (e) {}
   };
+})();
+// ---- del 20 (29.12 kveld): Sabotasjequiz – HEVN! (offeret saboterer tilbake) og Chug – «IGJEN?!» (samme person to ganger på rad) ----
+(function () {
+  function el(t, c, x) { var e = document.createElement(t); if (c) { e.className = c; } if (x != null) { e.textContent = x; } return e; }
+  function fast() { return /fast/.test(location.hash); }
+  var E = window.__elg, pend = null;
+  if (E && E.H) {
+    window.__s8hevn = function (Q, by, tp) {
+      try { var H = E.H; var R = H.s8sab && H.s8sab.run === H.run ? H.s8sab : (H.s8sab = { run: H.run, l: [] });
+        var hit = R.l.some(function (x) { return x.by === tp.k && x.k === by.k; });
+        R.l.push({ by: by.k, k: tp.k }); pend = null;
+        if (hit) { Q.s8hv = { by: by.k, k: tp.k, bn: by.n, kn: tp.n }; pend = Q.s8hv; if (window.__kvAdd) { window.__kvAdd(by.k, 'hevn'); } }
+        return hit; } catch (e) { return false; }
+    };
+    window.__s8hevnShow = function () {
+      try { var V = pend; pend = null; if (!V) { return 0; } var s = document.getElementById('s-quiz'); if (!s) { return 0; }
+        var w = el('div', 's8hevn'); w.setAttribute('aria-hidden', 'true');
+        w.appendChild(el('div', 's8hvt', '😤 HEVN!')); w.appendChild(el('div', 's8hvs', V.bn + ' husket hvem som saboterte. ' + V.kn + ', det var deg.'));
+        s.appendChild(w); try { E.SFX.play('stamp'); setTimeout(function () { E.SFX.play('boing'); }, 300); } catch (e) {}
+        var ms = fast() ? 500 : 2400; setTimeout(function () { w.classList.add('out'); setTimeout(function () { w.remove(); }, 350); }, ms);
+        return ms; } catch (e) { return 0; }
+    };
+    window.__s8igjen = function (C, hm) {
+      try { var H = E.H; var R = H.s8ck && H.s8ck.run === H.run ? H.s8ck : (H.s8ck = { run: H.run, last: [], st: {} });
+        var now = (C.chug || []).slice(); var st = {};
+        now.forEach(function (k) { st[k] = R.last.indexOf(k) >= 0 ? (R.st[k] || 1) + 1 : 1; });
+        R.st = st; R.last = now;
+        now.forEach(function (k) { var n = st[k]; if (n < 2) { return; }
+          if (hm[k]) { hm[k] = ['😱', n === 2 ? 'Du igjen?!' : n + ' på rad!', n === 2 ? 'To ganger på rad. Glasset opp.' : 'Elgen begynner å bli bekymret. Glasset opp.', 0]; }
+          var f = H.chFigs && H.chFigs[k]; if (!f) { return; }
+          setTimeout(function () { if (!f.isConnected) { return; } var o = f.querySelector('.s8igj'); if (o) { o.remove(); } f.appendChild(el('div', 's8igj', n === 2 ? 'IGJEN?!' : n + ' PÅ RAD!')); try { E.SFX.play('boing'); } catch (e) {} if (window.__kvAdd) { window.__kvAdd(k, 'igjen'); } }, fast() ? 100 : 700);
+        });
+      } catch (e) {}
+    };
+    var pX = window.__psX;
+    window.__psX = function (ps, H) { if (pX) { try { pX(ps, H); } catch (e) {} } try { if (H.game === 'quiz' && H.qz && H.qz.s8hv && H.phase === 'qask') { ps.s8hv = H.qz.s8hv; } } catch (e) {} };
+    return;
+  }
+  setInterval(function () {
+    var S = window.__phS, ps = S && S.ps;
+    ['#phone .ph', '#sideFrame .ph'].forEach(function (sel) {
+      var ph = document.querySelector(sel); if (!ph) { return; }
+      var ex = ph.querySelector('.s8hvP');
+      if (!ps || ps.ph !== 'qask' || !ps.s8hv) { if (ex) { ex.remove(); } return; }
+      if (ex) { return; }
+      var V = ps.s8hv, me = V.k === S.key, av = V.by === S.key;
+      var c = el('div', 's8hvP' + (me ? ' me' : ''));
+      c.appendChild(el('div', 'h', '😤 HEVN!'));
+      c.appendChild(el('div', 'q', me ? V.bn + ' saboterte deg tilbake.' : av ? 'Hevnen er din. Søt, ikke sant?' : V.bn + ' tok hevn på ' + V.kn + '.'));
+      var st = ph.querySelector(':scope > .step'); if (st && st.nextSibling) { ph.insertBefore(c, st.nextSibling); } else { ph.insertBefore(c, ph.firstChild); }
+    });
+  }, 400);
 })();
 
 </script>
