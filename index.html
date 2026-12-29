@@ -19559,6 +19559,8 @@ function elgLiv(K, t) { var e = K.e, eg = K.eg; if (!e || !eg || window.__elgLiv
   if (!eg.visible) { return; }
   elgInn(K, eg); elgVert(K, e, t);
   var tf = null; if (K.heroI != null && K.heroI >= 0 && K.figs[K.heroI]) { tf = K.figs[K.heroI]; } else { K.figs.forEach(function (f) { if (f.win && !tf) { tf = f; } }); if (!tf && K.aimI >= 0) { tf = K.figs[K.aimI]; } }
+  /* ELG6: i Tegnestafett følger elgen arket med blikket og nikker til hver som får det (før: stirret rett fram). window.__elg6Old = gammel. */
+  if (!window.__elg6Old && K.mode === 'chain' && K.ch && K.ch.n != null && K.ch.n >= 0 && K.figs[K.ch.n] && !(K.heroI != null && K.heroI >= 0)) { tf = K.figs[K.ch.n]; if (K.__eg6N !== K.ch.n + ':' + K.t0) { K.__eg6N = K.ch.n + ':' + K.t0; try { e.set('nodAt', performance.now() + 120); } catch (e3) {} } }
   var want = tf ? Math.max(-1, Math.min(1, (tf.x - eg.position.x) / 7)) : 0.25; K.__egL = (K.__egL == null ? want : K.__egL + (want - K.__egL) * 0.08); try { e.set('lookAt', K.__egL); } catch (e1) {}
   if (K.won >= 0 && K.__egNod !== K.t0) { K.__egNod = K.t0; try { e.set('nodAt', performance.now()); } catch (e2) {} }
 }
@@ -19599,6 +19601,7 @@ function elgVert(K, e, t) {
       K.__egYc = K.__egYc == null ? yw : K.__egYc + (yw - K.__egYc) * 0.08; eg.rotation.y = K.__egYc; eg.position.y = hy; }
   } catch (e0) {}
 }
+window.__kw3ChainElgTest = function (n, shots) { var ps = kqPlayers().slice(0, n), K = kw3Ready(ps, [], 'chain'); if (!K) { return null; } K.t0 = performance.now(); var o = []; for (var i = 0; i < n; i++) { kw3ChainPass(i); for (var j = 0; j < 25; j++) { kw3Frame(0.4 + i * 0.4 + j * 0.016, 0.016); } if (shots.indexOf(i) >= 0) { o.push(K.cv.toDataURL('image/jpeg', 0.8)); } } return o; };
 window.__elg2Dbg = function () { var K = KW3; return K ? { dx: K.__eg2Dx, x0: K.__eg2X0, mode: K.mode } : null; };
 function koFx(K, t, want, Hs) { var KS = K.__ks; if (!KS) { return; }
   var on = (K.mode === 'ko' || (K.mode === 'sab' && !window.__sabLoftOld)) && K.koHit >= 0 && t > K.koHit && !window.__koLoftOld, Hl = null, fl = null;
