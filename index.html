@@ -29979,6 +29979,16 @@ html.nytt #stage .dgFrost::before{content:"";position:absolute;inset:0;opacity:.
 .pbtn .dgSpH::before{border-bottom-color:#2a1f3d}
 .pbtn .dgSpH.none{background:rgba(42,31,61,.25);color:rgba(42,31,61,.65)}
 .pbtn .dgSpH.none::before{border-bottom-color:rgba(42,31,61,.25)}
+/*HVR4*/
+.dgRom{margin:12px auto 0;width:86%;max-width:330px;text-align:center}
+.dgRom small{display:block;font:900 11px/1 var(--body,system-ui);letter-spacing:.16em;color:#FFD23F;margin-bottom:7px}
+.dgRom .s{margin:0 auto 6px;max-width:100%;padding:7px 12px;border-radius:6px;background:#FFD23F;color:#2a1f3d;font:800 14px/1.2 var(--display,system-ui);box-shadow:0 3px 0 rgba(0,0,0,.3),0 8px 18px rgba(0,0,0,.3);transform:rotate(var(--r));animation:dgRomIn .45s cubic-bezier(.2,1.6,.4,1) both;display:block}
+.dgRom .s:not(:first-of-type){opacity:.82;font-size:13px;padding:5px 10px}
+.dgRom em{font:700 12px/1 var(--body,system-ui);font-style:normal;color:rgba(246,241,231,.7)}
+.center:has(> .dgRom) > .ptip{display:none}
+@keyframes dgRomIn{0%{opacity:0;transform:scale(1.8) rotate(-8deg)}100%{opacity:1;transform:rotate(var(--r))}}
+@media (max-height:700px){.dgRom{margin-top:8px}.dgRom .s:nth-of-type(3){display:none}}
+.dgRom .s:first-of-type{font-size:16px;padding:8px 14px}
 
 </style>
 <script id="studioJs">/* STUDIO: legger studio-lagene inn i #stage .bg og slår dem på utenfor lobbyen */
@@ -34478,6 +34488,31 @@ setInterval(function () {
       var hv = ps.sph[pl.k], e = document.createElement('em'); e.className = 'dgSpH' + (hv ? '' : ' none');
       e.textContent = hv ? '«' + hv + '»' : 'ingen hint'; e.style.animationDelay = (0.25 + i * 0.06) + 's'; b.appendChild(e); b.classList.add('dgSpB');
     });
+  }, 300);
+})();
+/*HVR4: Hvem i rommet mobil – «Rommet mener at du …»: stemplene du har fått i spillet samlet på et kort på resultatskjermen*/
+(function () {
+  if (window.__elg) {
+    var prev = window.__psX;
+    window.__psX = function (ps, H) {
+      if (prev) { try { prev(ps, H); } catch (e) {} }
+      if (H.game === 'hvem' && H.wr && H.wr.q && /^w/.test(H.phase)) { ps.wq = H.wr.q; }
+    };
+    return;
+  }
+  var st = [], seen = {};
+  function short(q) { q = String(q).replace(/^Hvem\s+(av dere\s+)?/i, '').replace(/\?\s*$/, ''); return '… ' + q.charAt(0).toLowerCase() + q.slice(1); }
+  setInterval(function () {
+    var S = window.__phS, ps = S && S.ps; if (!ps) { return; }
+    if (ps.ph === 'title' && ps.g === 'hvem') { st = []; seen = {}; }
+    if (ps.g !== 'hvem') { return; }
+    var my = ps.my; if (!my || !my.x || !my.x.hv || my.x.hv.lab || !S.key || !ps.wq) { return; }
+    if (!seen[my.id]) { seen[my.id] = 1; if ((my.x.hv.top || []).indexOf(S.key) >= 0) { st.push(short(ps.wq)); } }
+    var ph = document.querySelector('#phone .ph'); if (!ph || ph.querySelector('.dgRom') || !st.length) { return; }
+    var c = document.createElement('div'); c.className = 'dgRom';
+    var list = st.slice(-3).reverse();
+    c.innerHTML = '<small>ROMMET MENER AT DU …</small>' + list.map(function (q, i) { return '<div class="s" style="animation-delay:' + (0.2 + i * 0.12) + 's;--r:' + (i % 2 ? 1.5 : -1.5) + 'deg">' + q.replace(/[<&>]/g, '') + '</div>'; }).join('') + (st.length > 3 ? '<em>+' + (st.length - 3) + ' til</em>' : '');
+    var cn = ph.querySelector('.center') || ph, tp = cn.querySelector(':scope > .ptip'); if (tp) { cn.insertBefore(c, tp); } else { cn.appendChild(c); }
   }, 300);
 })();
 
