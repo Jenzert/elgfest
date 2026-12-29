@@ -17875,9 +17875,10 @@ function kq3FigImg(p, mood) {
 function kq3FigTex(im, name, col) {
   var c = document.createElement('canvas'); c.width = 400; c.height = 660; var x = c.getContext('2d');
   if (im) { x.drawImage(im, 0, 0, 400, 560); }
-  x.font = '800 54px Inter, system-ui, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle';
-  x.fillStyle = 'rgba(0,0,0,.55)'; var tw = Math.min(390, x.measureText(name).width + 40); x.beginPath(); if (x.roundRect) { x.roundRect(200 - tw / 2, 578, tw, 70, 22); } else { x.rect(200 - tw / 2, 578, tw, 70); } x.fill();
-  x.fillStyle = '#F6F1E7'; x.fillText(name, 200, 614, 370);
+  /*NAVN1*/ var MW = window.__navnOld ? 370 : 250, LN = [String(name || '')], fz = 54, FF = function (z) { x.font = '800 ' + z + 'px Inter, system-ui, sans-serif'; }, WW = function () { return Math.max.apply(null, LN.map(function (l) { return x.measureText(l).width; })); }; FF(54); x.textAlign = 'center'; x.textBaseline = 'middle';
+  if (!window.__navnOld && x.measureText(LN[0]).width > MW) { while (fz > 40 && WW() > MW) { fz -= 2; FF(fz); } if (WW() > MW && /\s/.test(LN[0].trim())) { var ws = LN[0].trim().split(/\s+/), best = null; for (var q = 1; q < ws.length; q++) { var c2 = [ws.slice(0, q).join(' '), ws.slice(q).join(' ')]; FF(36); var w2 = Math.max(x.measureText(c2[0]).width, x.measureText(c2[1]).width); if (!best || w2 < best.w) { best = { l: c2, w: w2 }; } } LN = best.l; fz = 36; FF(36); } while (fz > 28 && WW() > MW) { fz -= 2; FF(fz); } LN = LN.map(function (l) { if (x.measureText(l).width <= MW) { return l; } var m = l; while (m.length > 3 && x.measureText(m + '…').width > MW) { m = m.slice(0, -1); } return m.replace(/\s+$/, '') + '…'; }); }
+  x.fillStyle = 'rgba(0,0,0,.55)'; var tw = Math.min(390, WW() + 40); x.beginPath(); if (x.roundRect) { x.roundRect(200 - tw / 2, 578, tw, 70, 22); } else { x.rect(200 - tw / 2, 578, tw, 70); } x.fill();
+  x.fillStyle = '#F6F1E7'; if (LN.length > 1) { x.fillText(LN[0], 200, 609 - fz * 0.5, MW); x.fillText(LN[1], 200, 609 + fz * 0.5, MW); } else { x.fillText(LN[0], 200, 614, MW); }
   var t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding; t.anisotropy = 4; return t;
 }
 var KW3 = null;
