@@ -19512,7 +19512,9 @@ function elgVert(K, e, t) {
   if (window.__elg3Old) { return; }
   try {
     if (K.__eg3T !== K.t0) { K.__eg3T = K.t0; K.__eg3Tk = false; K.__eg3M = ''; e.set('talking', false); e.set('mood', 'lur'); }
-    var talk = t > 0.15 && t < 1.9 && K.won < 0; if (talk !== K.__eg3Tk) { K.__eg3Tk = talk; e.set('talking', talk); }
+    var talk = t > 0.15 && t < 1.9 && K.won < 0;
+    /* Prisutdeling: elgen leser opp hver pris (snakker 1,3 s) og nikker til vinneren */ if (K.mode === 'aw' && K.awT >= 0) { var da = t - K.awT; if (da > 0.1 && da < 1.4) { talk = true; } if (K.__eg3Aw !== K.awT) { K.__eg3Aw = K.awT; e.set('nodAt', performance.now() + 900); } }
+    if (talk !== K.__eg3Tk) { K.__eg3Tk = talk; e.set('talking', talk); }
     if ((K.mode === 'win' || K.mode === 'lead') && K.won < 0 && t >= 1.9 && K.__eg3M !== 'tenke') { K.__eg3M = 'tenke'; e.set('mood', 'tenke'); }
   } catch (e0) {}
 }
@@ -19855,6 +19857,11 @@ if (typeof kinoMeasure === 'function') { var oMeas = kinoMeasure; kinoMeasure = 
 if (typeof kinoScale === 'function') { var oScl = kinoScale; kinoScale = function () { var pr = oScl.apply(this, arguments); try { var hd = !window.__tekstOld && document.querySelector('#kqscale .kqschd'); if (hd) { hd.textContent = rdPick('sc-h', ['Skogen veier', 'Hva veier tyngst?', 'Vekta avgjør', 'Skålene svinger', 'Skogen veier']); } } catch (e) {} return pr; }; window.kinoScale = kinoScale; }
 window.__kw3LeadHeroTest = function (ts) { var ps = kqPlayers(), K = kw3Ready([ps[0], ps[1]], [ps[1].k], 'lead'); if (!K) { return null; } K.t0 = performance.now(); kw3Aim(1); kw3Won(); K.won = 0.8; kw3Hero(1, ps[1].c); K.heroT = 1.2; var o = []; ts.forEach(function (t) { kw3Frame(t, 0.016); o.push(K.cv.toDataURL('image/jpeg', 0.8)); }); return o; };
 window.__kw3HeroModeTest = function (mode, n, idx, ts) { var ps = kqPlayers().slice(0, n), K = kw3Ready(ps, [ps[idx].k], mode); if (!K) { return null; } K.t0 = performance.now(); kw3Aim(idx); kw3Won(); K.won = 0.8; kw3Hero(idx, ps[idx].c); K.heroT = 1.2; var o = []; ts.forEach(function (t) { kw3Frame(t, 0.016); o.push(K.cv.toDataURL('image/jpeg', 0.8)); }); return o; };
+// TRL1: Skogsrådets spilltrailer var nesten svart, og ulveøynene var små prikker. Øynene blir 1,7× større, månen større, månelyset sterkere og tåka tynnere, så granene trer fram. Ingen nye lys (samme shaderprogram). window.__trlRaadOld = gammel.
+if (typeof KW3_TRL !== 'undefined' && KW3_TRL.raad && !KW3_TRL.raad.__t1) { (function (R) { var ob = R.b, of = R.f; R.__t1 = 1;
+  R.b = function (K, g, font) { var A = ob(K, g, font); try { if (!window.__trlRaadOld) { A.moon.scale.setScalar(1.35); A.eyes.forEach(function (e) { e.g.scale.setScalar(1.7); }); } } catch (e) {} return A; };
+  R.f = function (K, A, t, dt) { of(K, A, t, dt); if (window.__trlRaadOld) { return; } try { A.ml.intensity *= 2.0; K.sc.fog.density = 0.03; } catch (e) {} };
+})(KW3_TRL.raad); }
 window.__kw3ElgTest = function (ts, wonAt) { var ps = kqPlayers().slice(0, 6), K = kw3Ready(ps, [ps[0].k]); if (!K) { return null; } K.t0 = performance.now(); var o = []; ts.forEach(function (t) { if (wonAt != null && t >= wonAt && K.won < 0) { kw3Won(); K.won = wonAt; } kw3Frame(t, 0.016); o.push(K.cv.toDataURL('image/jpeg', 0.85)); }); return o; };
 window.__kw3WinHeroTest = function (n, idx, ts) { var ps = kqPlayers().slice(0, n), K = kw3Ready(ps, [ps[idx].k]); if (!K) { return null; } K.t0 = performance.now(); kw3Won(); K.won = 0.8; kw3Hero(idx, ps[idx].c); K.heroT = 1.5; var o = []; ts.forEach(function (t) { kw3Frame(t, 0.016); o.push(K.cv.toDataURL('image/jpeg', 0.8)); }); return o; };
 })();
