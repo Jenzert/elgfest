@@ -16621,7 +16621,7 @@ async function kinoAwards(list) {
       if (k) { groups[k - 1].classList.add('off'); }
       var g = groups[k]; g.classList.add('on'); try { SFX.play('paper'); } catch (e) {}
       later(420, function () { try { SFX.play('whoosh'); } catch (e) {} });
-      (function (g, k) { later(780, function () { if (W3) { kw3AwShow(k); later(260, function () { if (g.isConnected) { try { var hp = P(list[k].k); kw3Hero(k, hp && hp.c); } catch (e) {} } }); } var f = g.querySelector('.kqafig'); if (f) { f.classList.add('in'); } }); later(820, function () { if (!g.isConnected) { return; } try { SFX.play('ding'); SFX.play('sting'); SFX.play('kqcrowd', 0.7); } catch (e) {} if (typeof twHit === 'function') { twHit(w, 640, 250, [getComputedStyle(g).getPropertyValue('--pc') || '#FFD166', '#FFD166', '#F6F1E7']); } }); })(g, k);
+      (function (g, k) { later(780, function () { if (W3) { kw3AwShow(k); later(260, function () { if (g.isConnected) { try { var hp = P(list[k].k); kw3Hero(k, hp && hp.c); } catch (e) {} } }); } var f = g.querySelector('.kqafig'); if (f) { f.classList.add('in'); } }); later(820, function () { if (!g.isConnected) { return; } try { SFX.play('ding'); SFX.play('sting'); SFX.play('kqcrowd', 0.7); } catch (e) {} if (!window.__mobCueOld) { try { kqCue('pris', list[k].k, String(list[k].t || '')); } catch (e) {} } if (typeof twHit === 'function') { twHit(w, 640, 250, [getComputedStyle(g).getPropertyValue('--pc') || '#FFD166', '#FFD166', '#F6F1E7']); } }); })(g, k);
       await wait(W3 ? 2400 : 1750);
     }
     w.classList.add('out'); await wait(400);
@@ -23508,6 +23508,7 @@ function kqPhoneCue(root, ps, me) {
     sab: mine ? ['k', '😈', 'Truffet!', 'Hevnen var søt', [60, 40, 220]] : hit ? ['x', '🎯', 'PANG!', nm + ' saboterte deg', [400]] : ['k', '🎯', 'Sabotasje!', nm + ' slo til', [80]],
     /*MOBCUE2*/ solgt: mine ? ['l', '🔨', 'SOLGT!', 'Til deg for 🌰 ' + (c.k2 || ''), [60, 40, 60, 40, 260]] : ['k', '🔨', 'Solgt!', nm + ' kjøpte', [90]],
     skrev: mine ? ['a', '🔎', 'Avslørt!', 'Håndskriften var din', [300, 100, 300]] : ['a', '🔎', 'Skrevet av', nm, [100]],
+    /*MOBCUE3*/ pris: mine ? ['v', '🏆', 'Du fikk en pris!', c.k2 || '', [60, 40, 60, 40, 300]] : ['l', '🏆', 'Kveldens pris', nm + ' · ' + (c.k2 || ''), [70]],
     felt: mine ? ['f', '🫎', 'FELT', 'Du er ute av Skogsrådet', [500, 250, 500]] : ['f', '🫎', 'FELT', nm + ' er ute', [140]]
   }[c.t];
   if (!S) { return; }
