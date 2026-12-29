@@ -17186,7 +17186,8 @@ async function kinoSab(by, tp, sx) {
   later(1400, function () { if (!w.isConnected) { return; } w.classList.add('fire'); if (W3) { kw3Ko('fire'); } try { SFX.play('whoosh'); } catch (e) {} });
   later(1850, function () { if (!w.isConnected) { return; } w.classList.add('hit'); if (W3) { kw3Ko('hit'); } if (!window.__mobCueOld) { kqCue('sab', by.k, tp.k); } else { try { figMood(ft, 'sad'); } catch (e) {} } try { SFX.play('bang'); SFX.play('thud'); } catch (e) {} shake(w, 16); });
   later(2150, function () { if (w.isConnected) { try { SFX.play('stamp'); } catch (e) {} } });
-  try { await wait(3600); w.classList.add('out'); await wait(420); } finally { if (W3) { kw3Stop(); } setTimeout(function () { if (w.parentNode) { w.remove(); } }, 600); }
+  /*SABKORT1*/ var SKN = Date.now(); if (SKN - (window.__skLast || 0) > 240000) { window.__skN = 0; } window.__skLast = SKN; window.__skN = (window.__skN || 0) + 1;
+  try { await wait(window.__skN >= 3 && !window.__sabKortOld ? 2700 : 3600); w.classList.add('out'); await wait(420); } finally { if (W3) { kw3Stop(); } setTimeout(function () { if (w.parentNode) { w.remove(); } }, 600); }
 }
 window.kinoSab = kinoSab;
 
