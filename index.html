@@ -35853,6 +35853,36 @@ html.lett #s-shirt #shStage:has(.shirt.champ)::before { animation:none }
 @keyframes s8paraT { 0%{opacity:0;scale:1.8} 12%{opacity:1;scale:1} 80%{opacity:1} 100%{opacity:0;translate:0 -18px} }
 @media (prefers-reduced-motion:reduce){ #s-who.tid .s8card,#s-who.tid .fig.s8para .fa,#s-who.est .efig.s8hit .fa{animation:none} }
 
+/* ===== Auksjon: budskilt med budnummer skytes opp over den som byr ===== */
+#s-auk #aWho .aw { position:relative }
+#s-auk .s8pad { position:absolute;left:50%;bottom:calc(100% - 26px);z-index:4;pointer-events:none;transform-origin:50% 100%;animation:s8padUp .45s cubic-bezier(.2,1.6,.4,1) both }
+#s-auk .s8pad span { display:flex;flex-direction:column;align-items:center;justify-content:center;width:60px;height:60px;margin-left:-30px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#fffdf4,#f1e6c8 60%,#d7c49a);box-shadow:0 0 0 4px #b31f2e,0 0 0 6px #1a0f22,0 8px 16px rgba(0,0,0,.5) }
+#s-auk .s8pad em { font:900 24px/1 var(--display);font-style:normal;color:#b31f2e }
+#s-auk .s8pad b { font:800 11px/1.1 var(--display);color:#1a1430;white-space:nowrap }
+#s-auk .s8pad i { display:block;width:7px;height:24px;margin:-2px auto 0 -3.5px;border-radius:0 0 4px 4px;background:linear-gradient(90deg,#6e420c,#b8803a,#6e420c);box-shadow:0 4px 6px rgba(0,0,0,.4) }
+#s-auk.g1 .s8pad:not(.dn), #s-auk.g2 .s8pad:not(.dn) { animation:s8padShake .5s ease-in-out infinite }
+#s-auk.g2 .s8pad:not(.dn) span { box-shadow:0 0 0 4px #ff5a3d,0 0 0 6px #1a0f22,0 0 26px rgba(255,90,61,.9),0 8px 16px rgba(0,0,0,.5) }
+#s-auk .s8pad.dn { animation:s8padDn .4s ease-in both }
+#s-auk .s8pad.won { animation:s8padWon .6s cubic-bezier(.2,1.6,.4,1) both }
+#s-auk .s8pad.won span { background:radial-gradient(circle at 35% 30%,#fff6d6,#FFD166 60%,#b9761d);box-shadow:0 0 0 4px #1a0f22,0 0 34px rgba(255,209,102,1),0 8px 16px rgba(0,0,0,.5) }
+#s-auk .s8pad.won b { color:#5a2a00;font-size:14px;letter-spacing:.06em }
+@keyframes s8padUp { 0%{transform:translateY(70px) scale(.4);opacity:0} 100%{transform:none;opacity:1} }
+@keyframes s8padDn { to{transform:translateY(60px) scale(.6);opacity:0} }
+@keyframes s8padShake { 0%,100%{transform:rotate(-5deg)} 50%{transform:rotate(5deg)} }
+@keyframes s8padWon { 0%{transform:scale(1)} 40%{transform:translateY(-26px) scale(1.35) rotate(-8deg)} 100%{transform:translateY(-10px) scale(1.18)} }
+
+/* ===== Elgtegning: museumsskilt under tegningen når sannheten kommer ===== */
+#s-draw .s8plq { position:absolute;left:50%;bottom:-30px;z-index:5;pointer-events:none;transform:translateX(-50%);max-width:92%;padding:8px 22px 7px;border-radius:6px;text-align:center;
+  background:linear-gradient(180deg,#f7e3a2,#d9ae52 55%,#a77722);box-shadow:0 0 0 2px #5a3a10,inset 0 1px 0 rgba(255,255,255,.8),0 10px 20px rgba(0,0,0,.5),0 0 30px rgba(255,209,102,.55);
+  animation:s8plq .6s cubic-bezier(.2,1.5,.4,1) .35s both }
+#s-draw .s8plq b { display:block;font:800 24px/1.15 var(--display);color:#2f1c04;white-space:nowrap;overflow:hidden;text-overflow:ellipsis }
+#s-draw .s8plq small { display:block;font:700 13px/1.2 var(--body,system-ui);letter-spacing:.08em;text-transform:uppercase;color:#5a3a10 }
+#s-draw #paper.s8alive { animation:s8paper 2.6s ease-in-out }
+@keyframes s8plq { 0%{transform:translateX(-50%) translateY(30px) scale(.6);opacity:0} 100%{transform:translateX(-50%);opacity:1} }
+@keyframes s8paper { 0%,100%{scale:1} 15%{scale:1.04} 50%{scale:1.025} }
+@media (prefers-reduced-motion:reduce){ #s-auk .s8pad,#s-auk .s8pad.won,#s-draw .s8plq,#s-draw #paper.s8alive{animation:none} }
+
 </style>
 <script id="spill8Js">
 /* SPILL8 (29.12): egne høydepunkter i Gjettometeret og Tidslinja. Rører ikke spillflyten: lytter på klasser/DOM i spillets egen skjerm. */
@@ -35913,6 +35943,59 @@ html.lett #s-shirt #shStage:has(.shirt.champ)::before { animation:none }
       }); });
     }
   }).observe(scr, { attributes: true, attributeFilter: ['class'], childList: true, subtree: true });
+})();
+
+/* SPILL8 (29.12) del 2: Auksjon får budskilt som skytes opp, Elgtegning får tegningen som våkner til liv. */
+(function () {
+  function HH() { try { return window.__elg && window.__elg.H; } catch (e) { return null; } }
+  function fast() { return /fast/.test(location.hash) && !window.__slow; }
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- Auksjon: budskiltet går opp over den som byr ---------- */
+  var auk = document.getElementById('s-auk'), aBy = document.getElementById('aBy'), aWho = document.getElementById('aWho');
+  if (auk && aBy && aWho && window.MutationObserver) {
+    var lastBy = null;
+    function lower(w) { var pd = w && w.querySelector('.s8pad'); if (pd) { pd.classList.add('dn'); setTimeout(function () { pd.remove(); }, 450); } }
+    new MutationObserver(function () {
+      var H = HH(), L = H && H.ak && H.ak.cur; if (!L || H.phase !== 'abid' || !L.by || L.by === lastBy && L.hi === L.s8hi) { return; }
+      var ws = Array.prototype.slice.call(aWho.children), idx = 0, w = null;
+      ws.forEach(function (x, i) { if (x.dataset.k === L.by) { w = x; idx = i; } else { lower(x); } });
+      if (!w) { return; } lastBy = L.by; L.s8hi = L.hi;
+      var old = w.querySelector('.s8pad'); if (old) { old.remove(); }
+      var pd = document.createElement('div'); pd.className = 's8pad'; pd.innerHTML = '<span><em></em><b></b></span><i></i>';
+      pd.querySelector('em').textContent = String(idx + 1); pd.querySelector('b').textContent = '🌰 ' + L.hi; w.appendChild(pd);
+    }).observe(aBy, { childList: true });
+    new MutationObserver(function () {
+      var H = HH(); if (!H) { return; }
+      if (H.phase === 'asold') { var pd = aWho.querySelector('.s8pad:not(.dn)'); if (pd && !pd.classList.contains('won')) { pd.classList.add('won'); pd.querySelector('b').textContent = 'SOLGT'; } }
+      if (!auk.classList.contains('on-p')) { lastBy = null; Array.prototype.forEach.call(aWho.querySelectorAll('.s8pad'), function (p) { p.remove(); }); }
+    }).observe(auk, { attributes: true, attributeFilter: ['class'] });
+  }
+
+  /* ---------- Elgtegning: når sannheten kommer, våkner tegningen til liv og får museumsskilt ---------- */
+  var drw = document.getElementById('s-draw'), paper = document.getElementById('paper');
+  if (drw && paper && window.MutationObserver) {
+    var NS = 'http://www.w3.org/2000/svg', svg = document.createElementNS(NS, 'svg');
+    svg.setAttribute('width', '0'); svg.setAttribute('height', '0'); svg.style.position = 'absolute';
+    svg.innerHTML = '<filter id="s8boil" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves="2" seed="1" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="9" xChannelSelector="R" yChannelSelector="G"/></filter>';
+    document.body.appendChild(svg);
+    var turb = svg.querySelector('feTurbulence'), boilT = 0, done = null;
+    function alive() {
+      var tc = drw.querySelector('.dopt.truth'); if (!tc || done === tc) { return; } done = tc;
+      var old = paper.querySelector('.s8plq'); if (old) { old.remove(); }
+      var pl = document.createElement('div'); pl.className = 's8plq';
+      var t = (tc.querySelector('.tx') || {}).textContent || '', a = (document.querySelector('#artist b') || {}).textContent || '';
+      pl.innerHTML = '<b></b><small></small>'; pl.querySelector('b').textContent = '«' + t + '»'; pl.querySelector('small').textContent = a ? a + ' · Elgfest ' + new Date().getFullYear() : ''; paper.appendChild(pl);
+      paper.classList.add('s8alive');
+      if (reduce || fast()) { setTimeout(function () { paper.classList.remove('s8alive'); }, 300); return; }
+      var cv = document.getElementById('dcv'), s = 1, t0 = performance.now(); if (cv) { cv.style.filter = 'url(#s8boil)'; }
+      clearInterval(boilT); boilT = setInterval(function () { s = s % 7 + 1; turb.setAttribute('seed', String(s)); if (performance.now() - t0 > 2600) { clearInterval(boilT); if (cv) { cv.style.filter = ''; } paper.classList.remove('s8alive'); } }, 120);
+    }
+    new MutationObserver(function () {
+      if (drw.querySelector('.dopt.truth')) { alive(); }
+      else if (done) { done = null; var pl = paper.querySelector('.s8plq'); if (pl) { pl.remove(); } }
+    }).observe(drw, { attributes: true, attributeFilter: ['class'], subtree: true, childList: true });
+  }
 })();
 
 </script>
