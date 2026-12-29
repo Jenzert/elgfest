@@ -36001,6 +36001,41 @@ html.lett #s-shirt #shStage:has(.shirt.champ)::before { animation:none }
 @keyframes s8paper { 0%,100%{scale:1} 15%{scale:1.04} 50%{scale:1.025} }
 @media (prefers-reduced-motion:reduce){ #s-auk .s8pad,#s-auk .s8pad.won,#s-draw .s8plq,#s-draw #paper.s8alive{animation:none} }
 
+/* ===== Svarduell: dragkamp om stemmene ===== */
+#s-duel .s8tug { position:absolute;left:340px;width:850px;top:502px;height:40px;z-index:3;pointer-events:none;opacity:0;transform:translateY(-14px) scale(.96);transition:opacity .3s,transform .4s cubic-bezier(.2,1.5,.4,1) }
+#s-duel .s8tug.on { opacity:1;transform:none }
+#s-duel .s8tug .tr { position:absolute;left:70px;right:70px;top:8px;height:24px;border-radius:12px;overflow:visible;background:#1a1430;box-shadow:0 0 0 3px #1a1430,0 6px 14px rgba(0,0,0,.5) }
+#s-duel .s8tug .a, #s-duel .s8tug .b { position:absolute;top:0;bottom:0;width:50% }
+#s-duel .s8tug .a { left:0;border-radius:12px 0 0 12px;background:linear-gradient(180deg,#9ff5e6,#3DD9C1 50%,#1f9e8a) }
+#s-duel .s8tug .b { right:0;border-radius:0 12px 12px 0;background:linear-gradient(180deg,#ffc2d6,#FF5D8F 50%,#c42d63) }
+#s-duel .s8tug em { position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;z-index:2;
+  background:radial-gradient(circle,#fff 0 18%,#FFD166 30%,rgba(255,150,40,.6) 52%,transparent 70%);animation:s8spark .14s linear infinite alternate }
+#s-duel .s8tug b { position:absolute;top:4px;font:800 26px/32px var(--display);color:#F6F1E7;text-shadow:0 2px 0 #1a1430,0 0 10px rgba(0,0,0,.6);font-variant-numeric:tabular-nums }
+#s-duel .s8tug .la { left:0 } #s-duel .s8tug .lb { right:0 }
+#s-duel .s8tug.lock em { animation:s8sparkEnd .5s ease-out forwards }
+#s-duel .s8tug.lock.wa .la, #s-duel .s8tug.lock.wb .lb { color:#FFD166;animation:s8lock .4s cubic-bezier(.2,1.8,.4,1) }
+@keyframes s8spark { from{scale:.8;opacity:.8} to{scale:1.15;opacity:1} }
+@keyframes s8sparkEnd { 0%{scale:1} 40%{scale:2.4;opacity:1} 100%{scale:3;opacity:0} }
+#s-duel .acard.s8pow { animation:s8pow .45s cubic-bezier(.3,1.6,.4,1) }
+@keyframes s8pow { 0%{translate:0 0} 25%{translate:var(--s8px,0) -6px} 100%{translate:0 0} }
+#s-duel #cardA.s8pow { --s8px:-34px } #s-duel #cardB.s8pow { --s8px:34px }
+
+/* ===== Chug: panikk-puls før bomba smeller, BOOM og sotete figur ===== */
+#s-who.chscr .s8vig { position:absolute;inset:0;z-index:5;pointer-events:none;opacity:0;transition:opacity .4s;
+  background:radial-gradient(ellipse 75% 70% at 50% 55%,transparent 55%,rgba(255,40,30,.5) 100%) }
+#s-who.chscr .s8vig.p1 { opacity:1;animation:s8beat 1s ease-in-out infinite }
+#s-who.chscr .s8vig.p2 { opacity:1;animation:s8beat .42s ease-in-out infinite;background:radial-gradient(ellipse 70% 62% at 50% 55%,transparent 45%,rgba(255,30,20,.7) 100%) }
+@keyframes s8beat { 0%,100%{opacity:.35} 30%{opacity:1} }
+#s-who.chscr .s8boom { position:absolute;left:50%;bottom:calc(var(--av) * 1.25 + 40px);z-index:21;pointer-events:none;transform:translateX(-50%) rotate(-8deg);
+  font:900 64px/1 var(--display);color:#FFD166;-webkit-text-stroke:4px #1a1430;paint-order:stroke fill;text-shadow:0 6px 0 #c4411d,0 0 30px rgba(255,120,30,.9);
+  animation:s8boom 1.5s cubic-bezier(.2,1.6,.4,1) both }
+@keyframes s8boom { 0%{scale:.2;opacity:0} 18%{scale:1.25;opacity:1} 30%{scale:1} 80%{opacity:1} 100%{opacity:0;translate:0 -30px} }
+#s-who.chscr .fig.s8soot .fa { filter:brightness(.3) sepia(.6) contrast(1.25);transition:filter .3s }
+#s-who.chscr .s8smoke { position:absolute;left:calc(50% - 14px + var(--i) * 12px);bottom:calc(var(--av) * 1.1);width:38px;height:38px;border-radius:50%;z-index:4;pointer-events:none;
+  background:radial-gradient(circle,rgba(70,70,80,.95),rgba(50,50,60,0) 70%);animation:s8smoke 2.2s ease-out calc(var(--i) * .5s) infinite }
+@keyframes s8smoke { 0%{translate:0 0;scale:.5;opacity:0} 20%{opacity:.9} 100%{translate:calc(var(--i) * 8px - 8px) -70px;scale:2.2;opacity:0} }
+@media (prefers-reduced-motion:reduce){ #s-who.chscr .s8vig.p1,#s-who.chscr .s8vig.p2,#s-who.chscr .s8smoke,#s-duel .s8tug em,#s-duel .acard.s8pow{animation:none} }
+
 </style>
 <script id="spill8Js">
 /* SPILL8 (29.12): egne høydepunkter i Gjettometeret og Tidslinja. Rører ikke spillflyten: lytter på klasser/DOM i spillets egen skjerm. */
@@ -36113,6 +36148,66 @@ html.lett #s-shirt #shStage:has(.shirt.champ)::before { animation:none }
       if (drw.querySelector('.dopt.truth')) { alive(); }
       else if (done) { done = null; var pl = paper.querySelector('.s8plq'); if (pl) { pl.remove(); } }
     }).observe(drw, { attributes: true, attributeFilter: ['class'], subtree: true, childList: true });
+  }
+})();
+
+/* SPILL8 (29.12) del 3: Svarduell får dragkamp om prosentene, Chug får panikk før bomba og sotete figur etterpå. */
+(function () {
+  function HH() { try { return window.__elg && window.__elg.H; } catch (e) { return null; } }
+  function fast() { return /fast/.test(location.hash) && !window.__slow; }
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- Svarduell: dragkamp mellom de to svarene før prosentene låses ---------- */
+  var duel = document.getElementById('s-duel'), cA = document.getElementById('cardA'), cB = document.getElementById('cardB');
+  if (duel && cA && cB && window.MutationObserver) {
+    var tug = null, ran = false;
+    function mk() {
+      tug = document.createElement('div'); tug.className = 's8tug';
+      tug.innerHTML = '<div class="tr"><i class="a"></i><i class="b"></i><em></em></div><b class="la">50 %</b><b class="lb">50 %</b>'; duel.appendChild(tug);
+    }
+    function go() {
+      if (ran) { return; } var wa = parseFloat(cA.querySelector('.meter b').style.width), wb = parseFloat(cB.querySelector('.meter b').style.width);
+      if (isNaN(wa) || isNaN(wb) || wa + wb <= 0) { return; } ran = true; if (!tug) { mk(); }
+      var A = tug.querySelector('.a'), Bb = tug.querySelector('.b'), K = tug.querySelector('em'), la = tug.querySelector('.la'), lb = tug.querySelector('.lb');
+      tug.className = 's8tug on'; var dur = fast() || reduce ? 60 : 1250, t0 = performance.now(), fin = wa / (wa + wb) * 100;
+      (function f(now) {
+        if (!tug.isConnected) { return; } var u = Math.min(1, (now - t0) / dur);
+        var x = u >= 1 ? fin : 50 + (fin - 50) * u * u + Math.sin(u * 26) * 9 * (1 - u);
+        x = Math.max(0, Math.min(100, x)); A.style.width = x + '%'; Bb.style.width = (100 - x) + '%'; K.style.left = x + '%';
+        la.textContent = Math.round(x) + ' %'; lb.textContent = Math.round(100 - x) + ' %';
+        if (u < 1) { requestAnimationFrame(f); } else {
+          la.textContent = Math.round(wa) + ' %'; lb.textContent = Math.round(wb) + ' %'; tug.classList.add('lock', wa > wb ? 'wa' : wb > wa ? 'wb' : 'tie');
+          var lo = wa > wb ? cB : wb > wa ? cA : null; if (lo && wa && wb) { lo.classList.remove('s8pow'); void lo.offsetWidth; lo.classList.add('s8pow'); }
+        }
+      })(t0);
+    }
+    new MutationObserver(function () {
+      if (duel.classList.contains('on-r')) { go(); }
+      else if (ran) { ran = false; if (cA.classList.contains('s8pow')) { cA.classList.remove('s8pow'); } if (cB.classList.contains('s8pow')) { cB.classList.remove('s8pow'); } if (tug && tug.className !== 's8tug') { tug.className = 's8tug'; } }
+    }).observe(duel, { attributes: true, attributeFilter: ['class', 'style'], subtree: true });
+  }
+
+  /* ---------- Chug: rommet pulserer rødt når bomba er nær, og den som smeller blir sotete ---------- */
+  var who = document.getElementById('s-who');
+  if (who && window.MutationObserver) {
+    var vig = null, iv = 0, boomSeen = null;
+    function stop() { clearInterval(iv); iv = 0; if (vig && vig.className !== 's8vig') { vig.className = 's8vig'; } }
+    function tick() {
+      var H = HH(), C = H && H.ch; if (!H || H.phase !== 'cbomb' || !C || !C.boomAt || !who.classList.contains('chscr')) { stop(); return; }
+      if (!vig || !vig.isConnected) { vig = document.createElement('div'); vig.className = 's8vig'; who.appendChild(vig); }
+      var left = C.boomAt - Date.now(); var cn = 's8vig' + (left < 2600 ? ' p2' : left < 6500 ? ' p1' : ''); if (vig.className !== cn) { vig.className = cn; }
+    }
+    function boom(b) {
+      if (boomSeen === b) { return; } boomSeen = b; stop();
+      var f = b.closest('.fig'); if (!f) { return; }
+      var t = document.createElement('div'); t.className = 's8boom'; t.textContent = 'BOOM!'; f.appendChild(t); setTimeout(function () { t.remove(); }, 1600);
+      f.classList.add('s8soot'); for (var i = 0; i < 3; i++) { var sm = document.createElement('i'); sm.className = 's8smoke'; sm.style.setProperty('--i', i); f.appendChild(sm); }
+    }
+    new MutationObserver(function () {
+      var H = HH(); if (!H) { return; }
+      if (H.phase === 'cbomb' && !iv && who.classList.contains('chscr')) { iv = setInterval(tick, 200); tick(); }
+      var b = who.querySelector('.chbomb.boom'); if (b) { boom(b); }
+    }).observe(who, { attributes: true, attributeFilter: ['class'], subtree: true, childList: true });
   }
 })();
 
