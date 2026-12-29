@@ -17062,14 +17062,15 @@ async function kinoMatch(txt, ak) {
   void w.offsetWidth; w.classList.add('go'); if (W3) { kw3Start(); } try { SFX.play('whoosh'); } catch (e) {}
   var seq = [], others = ps.filter(function (p) { return p.k !== ak; });
   for (var i = 0; i < 16; i++) { seq.push(others[i % others.length].k); if (i % 3 === 2) { seq.push(ak); } }
-  seq = seq.slice(0, 15); seq.push(ak);
-  var t = 700, d = 55, cur = null;
+  /*KMKORT1*/ var KN = Date.now(); if (KN - (window.__kmLast || 0) > 240000) { window.__kmN = 0; } window.__kmLast = KN; window.__kmN = (window.__kmN || 0) + 1; var KS = window.__kmN >= 3 && !window.__kmOld;
+  seq = seq.slice(0, KS ? 7 : 15); seq.push(ak);
+  var t = KS ? 450 : 700, d = KS ? 80 : 55, cur = null;
   seq.forEach(function (k, i) {
     var last = i === seq.length - 1;
     later(t, function () { if (!w.isConnected) { return; } if (cur) { cur.classList.remove('on'); } cur = figs[k]; cur.classList.add('on'); if (W3) { kw3LinOn(k); } var p = P(k); nm.textContent = p ? p.n : '?'; pc.textContent = last ? '99,7 % samsvar' : 'Søker … ' + Math.min(96, Math.round(i / seq.length * 100 + Math.random() * 9)) + ' %'; try { SFX.play('tick'); } catch (e) {} if (last) { w.classList.add('lock'); if (W3) { kw3LinLock(); } try { SFX.play('ding'); } catch (e) {} later(260, function () { if (w.isConnected) { hit.classList.add('on'); try { SFX.play('stamp'); } catch (e) {} } }); } });
     t += d; d = Math.min(260, d * 1.17);
   });
-  try { await wait(t + 1900); w.classList.add('out'); await wait(420); } finally { if (W3) { kw3Stop(); } setTimeout(function () { if (w.parentNode) { w.remove(); } }, 600); }
+  try { await wait(t + (KS ? 1150 : 1900)); w.classList.add('out'); await wait(420); } finally { if (W3) { kw3Stop(); } setTimeout(function () { if (w.parentNode) { w.remove(); } }, 600); }
 }
 window.kinoMatch = kinoMatch;
 
@@ -19618,6 +19619,10 @@ window.__kw3LightInv = function (ms) { var K = KW3; if (!K) { return ['noK']; } 
 // VEKT1: figurene som faller ned i skålene på vekta (Elgdilemma) var små pappfigurer. Nå er de 30 % større og bruker de 3D-bakte bildene av figuren når de finnes.
 var oScaleAdd = kw3ScaleAdd; kw3ScaleAdd = function (j, p) { var r = oScaleAdd.apply(this, arguments); try { var K = KW3; if (K && K.pans && K.pans[j] && !window.__vektOld) { var pn = K.pans[j], tk = pn.toks[pn.toks.length - 1]; if (tk && !tk.__v) { tk.__v = 1; tk.s.scale.set(0.86 * 1.3, 1.42 * 1.3, 1); if (!window.__uten3dHelt) { var H = get(K, p), mp = tk.s.material.map; if (H && H.sp && mp) { var n = mp === K.tex[kw3Key(p, 'happy')] ? 1 : 0, tx = sprTex(K, H, n, mp); if (tx) { tk.s.material.map = tx; } } } } } } catch (e) {} return r; }; window.kw3ScaleAdd = kw3ScaleAdd;
 window.__kw3KoHitTest = function (ts) { var ps = kqPlayers().slice(0, 2), K = kw3Ready(ps, [ps[0].k], 'ko'); if (!K) { return null; } K.t0 = performance.now(); kw3Aim(0); kw3Won(); K.won = 1.0; K.koHit = 1.0; K.figs[1].s.material.rotation = -1.4; var o = []; ts.forEach(function (t) { kw3Frame(t, 0.016); o.push(K.cv.toDataURL('image/jpeg', 0.8)); }); return o; };
+// RAD8: med 7–8 spillere sto rekka forskjøvet 1,6 mot høyre (plass til elgen), så den åttende figuren havnet utenfor bildet (Elgposter-finalen). Tettere og mer midtstilt rekke.
+var oReady8 = kw3Ready; kw3Ready = function (shown, wins, mode) { var K = oReady8.apply(this, arguments); try { if (K && K.figs && K.figs.length >= 7 && !window.__rad8Old) { var n = K.figs.length, gap = Math.min(1.6, 12.4 / n), x0 = -(n - 1) * gap / 2 + 1.0; K.figs.forEach(function (f, i) { var x = x0 + i * gap; f.x = x; f.s.position.x = x; if (f.sh) { f.sh.position.x = x; } }); } } catch (e) {} return K; };
+// LIN1: Skogspolitiet-oppstillingen (Hvem skrev?): nummerskiltene sto på gulvet foran føttene og dekket navnene, og gled utover mot sidene. Nå henger de på veggen over hodene, stilt mot figurene.
+var oLinF = kw3LinFrame; kw3LinFrame = function (t, dt) { oLinF.apply(this, arguments); try { var K = KW3, A = K && K.lin; if (!A || window.__linOld) { return; } var n = K.figs.length, gap = Math.min(2.2, 10 / Math.max(1, n)), x0 = -(n - 1) * gap / 2, kz = (K.cam.position.z + 2.3) / Math.max(1, K.cam.position.z + 0.9); A.nums.forEach(function (pl, i) { if (i < n) { var fx = x0 + i * gap; pl.position.set(K.cam.position.x + (fx - K.cam.position.x) * kz, 3.75, -2.3); pl.rotation.set(0, 0, 0); pl.scale.setScalar(n > 6 ? 0.85 : 1); } }); } catch (e) {} };
 window.__kw3ScaleTest = function (ts) { var ps = kqPlayers().slice(0, 4), K = kw3Ready(ps, [], 'scale'); if (!K) { return null; } K.t0 = performance.now(); kw3Scale(-12); kw3ScaleAdd(0, ps[0]); kw3ScaleAdd(1, ps[1]); kw3ScaleAdd(1, ps[2]); var o = []; ts.forEach(function (t) { kw3Frame(t, 0.016); o.push(K.cv.toDataURL('image/jpeg', 0.8)); }); o.push(JSON.stringify(K.pans.map(function (pn) { return pn.toks.map(function (tk) { return [tk.t0, tk.s.position.y]; }); }))); return o; };
 window.__kw3ModeTest = function (mode, n, ts) { var ps = kqPlayers().slice(0, n), K = kw3Ready(ps, [ps[0].k], mode); if (!K) { return null; } K.t0 = performance.now(); kw3Aim(0); var out = []; ts.forEach(function (t) { if (t > 1.2 && K.won < 0) { kw3Won(); } kw3Frame(t, 0.016); out.push(K.cv.toDataURL('image/jpeg', 0.8)); }); return out; };
 window.__kw3TrlTest = function (id, ts) { var K = kw3Ready(kqPlayers().slice(0, id === 'hvem' ? 6 : 2), [], 'trl'); if (!K) { return null; } kw3TrlSet(id, '#FFD166', 'sans-serif'); K.t0 = performance.now(); var out = []; ts.forEach(function (t) { kw3Frame(t, 0.016); out.push(K.cv.toDataURL('image/jpeg', 0.8)); }); return out; };
