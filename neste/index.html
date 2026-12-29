@@ -13886,7 +13886,7 @@ stage.appendChild(k2); if (Math.random() < 0.3) { say(pick(KON_LINES.peek), 'chi
 }
 setInterval(function () { if (mode !== 'phone' && H.phase && Date.now() - (H.konT || 0) > 25000 && Math.random() < 0.16) { H.konT = Date.now(); konPeek(); } }, 6000);
 async function scores(title) {
-if (/^Stillingen/.test(title || '') && kinoOk()) { await kinoRound(); } phase('scores'); await wipe('Poengtavla', title || '', false); show('s-scores'); info(''); $('scoresHead').textContent = title;
+if (/^Stillingen/.test(title || '') && kinoOk()) { await kinoRound(); /*RNDGAP1*/ if (!window.__rndGapOld) { for (var gq = 0; gq < 14 && document.querySelector('#stage > .kq'); gq++) { await wait(80); } } } phase('scores'); await wipe('Poengtavla', title || '', false); show('s-scores'); info(''); $('scoresHead').textContent = title;
 var board = $('board'), bd = board; bd.classList.remove('show'); bd.textContent = '';
 var prev = H.players.slice().sort(function (a, b) { return (b.s - b.gain) - (a.s - a.gain); });
 var now = H.players.slice().sort(function (a, b) { return b.s - a.s; });
@@ -14668,7 +14668,7 @@ H.players.forEach(function (p) { var t = RF.taps[p.k], f = H.rfFigs[p.k], g = 0,
  if (g < 0) { g = Math.max(g, -p.s); } if (g) { p.s += g; p.gain += g; }
  figMood(f.querySelector('.fa').firstChild, fm); var b = h('div', cls, (g > 0 ? '+' + g + ' · ' : g < 0 ? g + ' · ' : '') + lab); f.querySelector('.fg').appendChild(b);
 });
-myRes(hm, isKon ? null : { rf: { ok: ok.map(function (k) { return [k, RF.taps[k].t]; }) } }); if (kinoOk() && !isKon && ok.length) { await kinoPhoto(ok.map(function (k) { return [k, RF.taps[k].t]; }), mult); }
+myRes(hm, isKon ? null : { rf: { ok: ok.map(function (k) { return [k, RF.taps[k].t]; }) } }); if (kinoOk() && !isKon && ok.length && (window.__rfKortOld || (function () { /*RFKORT1*/ var gk = (H.game || '') + ':' + (H.run || ''); if (window.__rfPhK !== gk) { window.__rfPhK = gk; window.__rfPhN = 0; } var close = ok.length >= 2 && RF.taps[ok[1]].t - RF.taps[ok[0]].t < 30; if (window.__rfPhN === 0 || (close && window.__rfPhN < 3)) { window.__rfPhN++; return true; } return false; })())) { await kinoPhoto(ok.map(function (k) { return [k, RF.taps[k].t]; }), mult); }
 if (isKon) { var fooled = H.players.filter(function (p) { return RF.taps[p.k] && !RF.taps[p.k].early; }); say(fooled.length ? fill(pick(RF_LINES.kfool), { n: fooled.map(function (p) { return p.n; }).join(' og ') }) : pick(RF_LINES.kclean), fooled.length ? 'ler' : 'chill'); $('wSub').textContent = fooled.length ? 'Kongla-felle! −200 for å trykke' : 'Ingen trykket. Kongla er skuffet.'; }
 else if (ok.length) { var w0 = P(ok[0]); say(fill(pick(RF_LINES.win), { n: w0.n }), 'ler'); $('wSub').textContent = 'Raskest: ' + w0.n + ' på ' + (RF.taps[ok[0]].t / 1000).toFixed(2) + ' s' + (mult > 1 ? ' · dobbel poeng' : ''); var q2 = stagePos(H.rfFigs[ok[0]].querySelector('.fa')); burst(q2.x + q2.w / 2, q2.y + 30, 26, ['#4FE0A0', '#F6F1E7', w0.c], 180); }
 else { say('Ingen traff. Var dere i det hele tatt våkne?', 'sur'); $('wSub').textContent = 'Ingen traff riktig'; }
@@ -32813,7 +32813,7 @@ html[data-kul=bar] #phone::before{background-image:url(/elgfest/studio/m-bar.jpg
   function hook() {
     var b = document.getElementById('bubble'); if (!b) { return; }
     new MutationObserver(function () { var t = b.getAttribute('aria-label') || '';
-      for (var i = 0; i < RULES.length; i++) { if (RULES[i][0].test(t)) { play(RULES[i][1], RULES[i][2], RULES[i][3]); break; } } }).observe(b, { attributes: true, attributeFilter: ['aria-label'] });
+      for (var i = 0; i < RULES.length; i++) { if (RULES[i][0].test(t)) { if (!window.__rfKortOld) { var H9 = window.__elg && window.__elg.H, gk9 = H9 ? (H9.game || '') + ':' + (H9.run || '') : ''; if (window.__rkSeenK !== gk9) { window.__rkSeenK = gk9; window.__rkSeen = {}; } if (window.__rkSeen[RULES[i][2]]) { break; } window.__rkSeen[RULES[i][2]] = 1; } play(RULES[i][1], RULES[i][2], RULES[i][3]); break; } } }).observe(b, { attributes: true, attributeFilter: ['aria-label'] });
   }
   if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', hook); } else { hook(); }
 })();
