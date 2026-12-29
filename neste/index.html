@@ -15754,7 +15754,7 @@ await wait(250);
 L.done = true; phase('asold'); kinoDrum(1100, '#B6F07A'); s.classList.remove('on-b', 'g1', 'g2');
 if (L.by) {
 $('aGo').className = 'agoing s1 s2 s3';
-if (kinoOk()) { await kinoGavel(P(L.by), L.hi); } else { var ham = $('aHam'); ham.classList.remove('go'); void ham.offsetWidth; ham.classList.add('go'); await wait(380); }
+if (kinoOk() && (!window.__s8kg || window.__s8kg(L, n, total))) { await kinoGavel(P(L.by), L.hi); } else { var ham = $('aHam'); ham.classList.remove('go'); void ham.offsetWidth; ham.classList.add('go'); await wait(380); }
 var st = $('aStamp'); st.textContent = 'Solgt'; st.classList.remove('go'); void st.offsetWidth; st.classList.add('go'); SFX.play('stamp'); kinoSpot($('aCv')); shake(s, 9);
 var q = stagePos($('aCv')); burst(q.x + q.w / 2, q.y + q.h / 2, 30, ['#B6F07A', '#F6F1E7', '#FFD166'], 200);
 var abY = $('aBy'), abS = abY.lastChild, abF = abY.firstChild; if (abS) { abS.textContent = P(L.by).n + ' kjøpte den!'; } abY.classList.add('sold'); if (abF && abF.classList) { figMood(abF, 'happy'); abF.classList.remove('act-hop'); void abF.offsetWidth; abF.classList.add('act-spin'); } later(2600, function () { abY.classList.remove('sold'); });
@@ -34958,6 +34958,13 @@ html.lett #s-shirt #shStage:has(.shirt.champ)::before { animation:none }
 @keyframes s8mine { 0%{transform:translateY(16px) scale(.9);opacity:0} 100%{transform:none;opacity:1} }
 @media (prefers-reduced-motion:reduce){ :is(#phone,#sideFrame) .s8mine,#s-who.tid #wQ .tyear.s8spin{animation:none} }
 
+/* ===== Sabotasjequiz: lynet over den raskeste ===== */
+#s-quiz #qWho .s8fast { position:absolute;left:50%;bottom:-30px;z-index:6;pointer-events:none;transform:translateX(-50%) rotate(-6deg);white-space:nowrap;padding:3px 10px;border-radius:9px;
+  font:900 14px/1.1 var(--display);letter-spacing:.05em;color:#1a1430;background:linear-gradient(180deg,#fff6a8,#FFD166);box-shadow:0 0 0 2px #1a1430,0 0 20px rgba(255,220,90,.95);
+  animation:s8fastIn .5s cubic-bezier(.2,1.7,.4,1) .2s both }
+@keyframes s8fastIn { 0%{scale:2.2;opacity:0;filter:brightness(3)} 100%{scale:1;opacity:1;filter:none} }
+@media (prefers-reduced-motion:reduce){ #s-quiz #qWho .s8fast{animation:none} }
+
 </style>
 <script id="spill8Js">
 /* SPILL8 (29.12): egne høydepunkter i Gjettometeret og Tidslinja. Rører ikke spillflyten: lytter på klasser/DOM i spillets egen skjerm. */
@@ -35117,7 +35124,7 @@ html.lett #s-shirt #shStage:has(.shirt.champ)::before { animation:none }
     function boom(b) {
       if (boomSeen === b) { return; } boomSeen = b; stop();
       var f = b.closest('.fig'); if (!f) { return; }
-      var t = document.createElement('div'); t.className = 's8boom'; t.textContent = 'BOOM!'; f.appendChild(t); setTimeout(function () { t.remove(); }, 1600);
+      var t = document.createElement('div'); t.className = 's8boom'; t.textContent = ['BOOM!', 'PANG!', 'KABOOM!', 'SMELL!'][Math.floor(Math.random() * 4)]; f.appendChild(t); setTimeout(function () { t.remove(); }, 1600);
       f.classList.add('s8soot'); for (var i = 0; i < 3; i++) { var sm = document.createElement('i'); sm.className = 's8smoke'; sm.style.setProperty('--i', i); f.appendChild(sm); }
     }
     new MutationObserver(function () {
@@ -35194,6 +35201,56 @@ html.lett #s-shirt #shStage:has(.shirt.champ)::before { animation:none }
       else if (ps.ph === 'dreveal' && ps.g === 'tegn' && ps.s8 && ps.s8.o && S.voted[ps.s8.id] != null) { lab = 'Du valgte'; tag = '🖍️'; txt = '«' + (ps.s8.o[S.voted[ps.s8.id]] || '?') + '»'; }
       if (!lab || !txt) { return; }
       var w = document.createElement('div'); w.className = 's8mine' + (ps.ph === 'qrev' ? ' q' + S.voted[ps.qr.id] : '');
+      var t = document.createElement('i'); t.textContent = tag; var l = document.createElement('small'); l.textContent = lab; var b = document.createElement('b'); b.textContent = txt;
+      w.appendChild(t); var c = document.createElement('div'); c.appendChild(l); c.appendChild(b); w.appendChild(c);
+      var p = wc.querySelector('p'); if (p && p.nextSibling) { wc.insertBefore(w, p.nextSibling); } else { wc.appendChild(w); }
+    } catch (e) {}
+  };
+})();
+
+/* SPILL8 (29.12) del 6: Auksjon, Sabotasjequiz og Slagordfabrikken – mindre gjentakelse på TV, eget kort på mobilen. */
+(function () {
+  function HH() { try { return window.__elg && window.__elg.H; } catch (e) { return null; } }
+  /* Auksjon: hammer-filmen kom etter hvert eneste salg. Nå: første og siste skatt, budkrig (4+ bud) eller dyrt salg, ellers av og til. */
+  window.__s8kg = function (L, n, total) {
+    try { return n === 1 || n === total || L.n >= 4 || L.hi >= 450 || Math.random() < 0.3; } catch (e) { return true; }
+  };
+  /* Sabotasjequiz: den raskeste med riktig svar får et lyn over seg */
+  var qw = document.getElementById('qWho');
+  if (qw && window.MutationObserver) {
+    new MutationObserver(function () {
+      var H = HH(); if (!H || H.phase !== 'qrev' || qw.querySelector('.s8fast')) { return; }
+      var r = qw.querySelector('.right'); if (!r || !r.querySelector('.qg')) { return; }
+      var b = document.createElement('div'); b.className = 's8fast'; b.textContent = '⚡ RASKEST'; r.appendChild(b);
+    }).observe(qw, { childList: true, subtree: true });
+  }
+  /* vert: data til mobilen */
+  var pX = window.__psX;
+  window.__psX = function (ps, H) {
+    if (pX) { try { pX(ps, H); } catch (e) {} }
+    try {
+      if (H.sm && (H.phase === 'shreveal' || H.phase === 'shshow')) { var M = H.sm; ps.s8 = { id: M.id, a: M.a.t, b: M.b.t, ao: [M.a.d && M.a.d.k, M.a.w], bo: [M.b.d && M.b.d.k, M.b.w] }; }
+      if (H.ak && H.phase === 'appr' && H.ak.lots) { ps.s8 = { lots: H.ak.lots.map(function (it) { return { t: it.t, own: it.own, paid: it.paid || 0, a: it.k }; }) }; }
+    } catch (e) {}
+  };
+  var pW = window.__waitX;
+  window.__waitX = function (wc, ps, key, S) {
+    if (pW) { try { pW(wc, ps, key, S); } catch (e) {} }
+    try {
+      if (!ps || !ps.s8 || wc.querySelector('.s8mine')) { return; }
+      var lab = null, txt = null, tag = null, x = ps.s8;
+      if ((ps.ph === 'shreveal' || ps.ph === 'shshow') && x.ao) {
+        var mine = x.ao.indexOf(key) >= 0 ? x.a : x.bo.indexOf(key) >= 0 ? x.b : null, v = S && S.voted && S.voted[x.id];
+        if (mine) { lab = 'Din t-skjorte er med'; tag = '👕'; txt = '«' + mine + '»'; }
+        else if (ps.ph === 'shreveal' && v != null) { lab = 'Du stemte på'; tag = '🗳️'; txt = '«' + (v === 'a' ? x.a : x.b) + '»'; }
+      } else if (ps.ph === 'appr' && x.lots) {
+        var my = x.lots.filter(function (l) { return l.own === key && l.paid; }), sold = x.lots.filter(function (l) { return l.a === key && l.paid; });
+        if (my.length) { lab = my.length === 1 ? 'Du kjøpte' : 'Du kjøpte ' + my.length + ' skatter'; tag = '🔨'; txt = my.map(function (l) { return '«' + l.t + '» for ' + l.paid + ' 🌰'; }).join(' · '); }
+        else if (sold.length) { lab = 'Du solgte'; tag = '💰'; txt = sold.map(function (l) { return '«' + l.t + '» for ' + l.paid + ' 🌰'; }).join(' · '); }
+        else { lab = 'Du kjøpte ingenting'; tag = '🌰'; txt = 'Nøttene er trygge. Kanskje lurt?'; }
+      }
+      if (!lab || !txt) { return; }
+      var w = document.createElement('div'); w.className = 's8mine';
       var t = document.createElement('i'); t.textContent = tag; var l = document.createElement('small'); l.textContent = lab; var b = document.createElement('b'); b.textContent = txt;
       w.appendChild(t); var c = document.createElement('div'); c.appendChild(l); c.appendChild(b); w.appendChild(c);
       var p = wc.querySelector('p'); if (p && p.nextSibling) { wc.insertBefore(w, p.nextSibling); } else { wc.appendChild(w); }
