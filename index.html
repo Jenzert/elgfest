@@ -29582,6 +29582,17 @@ html #s-who.spy :has(> .fig:nth-child(7)) > .fig:nth-child(3n) .spb{bottom:calc(
 @keyframes dgSpySw{0%{transform:rotate(26deg)}100%{transform:rotate(-26deg)}}
 @keyframes dgSpySp{0%{transform:translateX(-340px)}100%{transform:translateX(340px)}}
 @media (prefers-reduced-motion:reduce){#s-who #dgSpyL .cone,#s-who #dgSpyL .spot{animation:none}}
+/*STAF2*/
+#s-write #dgSfRel{position:absolute;inset:0;pointer-events:none;z-index:3}
+#s-write #dgSfRel .ar{position:absolute;height:3px;border-radius:2px;background:repeating-linear-gradient(90deg,rgba(255,211,102,.85) 0 8px,transparent 8px 14px);background-size:28px 3px;animation:dgSfAr 1.2s linear infinite}
+#s-write #dgSfRel .ar::after{content:"";position:absolute;right:-4px;top:-5px;border:6.5px solid transparent;border-right:0;border-left:9px solid rgba(255,211,102,.95)}
+@keyframes dgSfAr{to{background-position:28px 0}}
+#s-write #dgSfRel .wrap{position:absolute;height:18px;border:2px dashed rgba(255,211,102,.35);border-top:0;border-radius:0 0 18px 18px}
+#s-write #dgSfRel .lb{position:absolute;transform:translateX(-50%);font:800 13px/1 system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,226,150,.85);white-space:nowrap;text-shadow:0 1px 3px rgba(0,0,0,.8)}
+#s-write #dgSfRel .pp{position:absolute;width:30px;height:38px;margin-left:-15px;border-radius:3px;background:linear-gradient(180deg,#fffdf7,#efe6d2);box-shadow:0 4px 10px rgba(0,0,0,.4),inset 0 -6px 0 rgba(0,0,0,.05);background-image:repeating-linear-gradient(180deg,transparent 0 7px,rgba(60,90,160,.18) 7px 8px);animation:dgSfFly 1.05s cubic-bezier(.45,0,.3,1) both}
+@keyframes dgSfFly{0%{transform:translate(0,0) rotate(0) scale(.6);opacity:0}15%{opacity:1;transform:translate(0,-10px) scale(1)}55%{transform:translate(calc(var(--dx) * .5),var(--up)) rotate(14deg)}100%{transform:translate(var(--dx),0) rotate(0) scale(.7);opacity:0}}
+@media (prefers-reduced-motion:reduce){#s-write #dgSfRel .ar,#s-write #dgSfRel .pp{animation:none}}
+#s-write #dgSfRel{transition:opacity .3s} #s-write #dgSfRel.dgOut{opacity:0}
 
 </style>
 <script id="studioJs">/* STUDIO: legger studio-lagene inn i #stage .bg og slår dem på utenfor lobbyen */
@@ -33721,6 +33732,22 @@ setInterval(function () {
   if (on && !el) { el = document.createElement('div'); el.id = 'dgSpyL'; el.innerHTML = '<i class="cone"></i><i class="spot"></i>'; sc.appendChild(el); }
   else if (!on && el) { el.classList.add('out'); setTimeout(function () { el.remove(); }, 450); el.id = ''; }
 }, 200);
+/*STAF2: Tegnestafett TV – stafettpilene under figurene viser hvem arket går til, og når steget er ferdig flyr arkene videre*/
+(function () {
+  if (!window.__elg) { return; }
+  var lay = null, flown = '';
+  function pos() { var st = document.getElementById('stage'), sc = st.getBoundingClientRect().width / 1280, o = st.getBoundingClientRect(); return [].map.call(document.querySelectorAll('#tiles > .tile'), function (t) { var r = t.getBoundingClientRect(); return { x: (r.left - o.left + r.width / 2) / sc, y: (r.bottom - o.top) / sc }; }); }
+  setInterval(function () {
+    var E = window.__elg, H = E && E.H, sw = document.getElementById('s-write');
+    var on = H && H.game === 'staf' && H.sf && sw && sw.classList.contains('on');
+    if (!on) { if (lay) { lay.remove(); lay = null; } return; }
+    var P = pos(); if (P.length < 2) { return; } var my = Math.max.apply(null, P.map(function (p) { return p.y; })); P.forEach(function (p) { p.y = my; });
+    if (!lay) { lay = document.createElement('div'); lay.id = 'dgSfRel'; sw.appendChild(lay); }
+    var key = P.map(function (p) { return Math.round(p.x); }).join(',');
+    if (lay.dataset.k !== key) { lay.dataset.k = key; lay.innerHTML = ''; for (var i = 0; i < P.length - 1; i++) { var a = document.createElement('i'); a.className = 'ar'; a.style.left = (P[i].x + 34) + 'px'; a.style.width = (P[i + 1].x - P[i].x - 68) + 'px'; a.style.top = (P[i].y + 8) + 'px'; lay.appendChild(a); } var w = document.createElement('i'); w.className = 'wrap'; w.style.left = P[0].x + 'px'; w.style.width = (P[P.length - 1].x - P[0].x) + 'px'; w.style.top = (P[0].y + 18) + 'px'; lay.appendChild(w); var lb = document.createElement('b'); lb.className = 'lb'; lb.textContent = 'Arket går videre til høyre'; lb.style.left = ((P[0].x + P[P.length - 1].x) / 2) + 'px'; lb.style.top = (P[0].y + 30) + 'px'; lay.appendChild(lb); }
+    lay.classList.toggle('dgOut', H.phase === 'sstep');
+  }, 150);
+})();
 
 </script>
 <style id="slikCss">/* Slik spiller du: forklaringsvideo før hvert spill (slik.js) */
