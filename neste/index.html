@@ -29542,6 +29542,11 @@ html #s-who.spy :has(> .fig:nth-child(7)) > .fig:nth-child(3n) .spb{bottom:calc(
 @keyframes dgUrnB{50%{transform:scale(1.06,.94)}}
 #stage #s-who #dgUrne{top:368px;scale:1.55;transform-origin:50% 100%}
 #stage #s-who #dgUrne .pp{top:-34px}
+/*DLM2*/
+#stage .bg #dgDmBand{position:absolute;left:0;top:420px;width:700px;height:30px;pointer-events:none;z-index:1}
+#stage .bg #dgDmBand b{position:absolute;inset:0;display:flex;align-items:center;justify-content:flex-start;padding-left:18px;background:linear-gradient(180deg,#8a4b45,#6f3936);color:#ffb3c4;font:900 23px/1 var(--display,system-ui);letter-spacing:.06em;white-space:nowrap;box-shadow:0 0 18px rgba(255,120,150,.25);text-shadow:0 0 8px rgba(255,140,170,.6)}
+#stage .bg #dgDmBand b i{font-style:normal;color:#ffd166;margin:0 .35em;font-size:.8em}
+#stage .bg #dgDmBand b.rf{top:36px;transform:scaleY(-1);opacity:.28;background:linear-gradient(0deg,rgba(111,57,54,.7),transparent);filter:blur(1px)}
 
 </style>
 <script id="studioJs">/* STUDIO: legger studio-lagene inn i #stage .bg og slår dem på utenfor lobbyen */
@@ -33653,6 +33658,13 @@ setInterval(function () {
     urn.querySelector('.n').textContent = n;
   }, 150);
 })();
+/*DLM2: Elgdilemma TV – arenaens reklamebånd sa «SVARDUELL»; i Elgdilemma står det nå ELGDILEMMA (med speilbilde i gulvet)*/
+setInterval(function () {
+  var E = window.__elg, st = document.getElementById('stage'); if (!E || !E.H || !st) { return; }
+  var want = E.H.game === 'dilem' && st.dataset.kulisse === 'arena' && E.H.phase !== 'lobby', bg = st.querySelector('.bg'), el = document.getElementById('dgDmBand');
+  if (want && bg && !el) { el = document.createElement('div'); el.id = 'dgDmBand'; el.innerHTML = '<b>ELGFEST <i>✦</i> ELGDILEMMA</b><b class="rf">ELGFEST <i>✦</i> ELGDILEMMA</b>'; bg.appendChild(el); }
+  else if (!want && el) { el.remove(); }
+}, 400);
 
 </script>
 <style id="miksCss">
