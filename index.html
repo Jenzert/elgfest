@@ -19490,7 +19490,7 @@ window.__kw3PlateDbg = function () { var K = KW3, f = K && K.heroI >= 0 && K.fig
 function elgLiv(K, t) { var e = K.e, eg = K.eg; if (!e || !eg || window.__elgLivOld) { return; }
   if (!K.__egSh && !window.__kw3ShadowOld) { K.__egSh = 1; try { eg.updateMatrixWorld(true); var bb = new THREE.Box3().setFromObject(eg), hh = bb.max.y - bb.min.y, ws = new THREE.Vector3(); eg.traverse(function (o) { if (!o.isMesh || !o.castShadow || !o.geometry) { return; } if (!o.geometry.boundingSphere) { o.geometry.computeBoundingSphere(); } o.getWorldScale(ws); if (o.geometry.boundingSphere.radius * Math.max(ws.x, ws.y, ws.z) < hh * 0.08) { o.castShadow = false; } }); } catch (e0) {} }
   if (!eg.visible) { return; }
-  elgInn(K, eg);
+  elgInn(K, eg); elgVert(K, e, t);
   var tf = null; if (K.heroI != null && K.heroI >= 0 && K.figs[K.heroI]) { tf = K.figs[K.heroI]; } else { K.figs.forEach(function (f) { if (f.win && !tf) { tf = f; } }); if (!tf && K.aimI >= 0) { tf = K.figs[K.aimI]; } }
   var want = tf ? Math.max(-1, Math.min(1, (tf.x - eg.position.x) / 7)) : 0.25; K.__egL = (K.__egL == null ? want : K.__egL + (want - K.__egL) * 0.08); try { e.set('lookAt', K.__egL); } catch (e1) {}
   if (K.won >= 0 && K.__egNod !== K.t0) { K.__egNod = K.t0; try { e.set('nodAt', performance.now()); } catch (e2) {} }
@@ -19507,6 +19507,15 @@ function elgInn(K, eg) {
     ys.forEach(function (y) { zs.forEach(function (z) { v.set(bb.min.x, y, z).project(K.cam); if (v.z < 1 && v.x < mn) { var x0 = v.x; v.set(bb.min.x + 1, y, z).project(K.cam); mn = x0; sl = Math.max(0.01, v.x - x0); } }); });
     var dx = mn < -0.98 ? Math.min(1.8, (-0.96 - mn) / sl) : 0; eg.position.x = K.__eg2X0 + dx; K.__eg2Dx = dx;
   } catch (e) {}
+}
+// ELG3: elgen er programleder: han sier åpningsreplikken (munnen går de første 1,8 s), tenker under trommevirvelen før vinneren/lederen avsløres, og ler ved avsløringen (fra før). Ny scene starter i «lur» (før ble han stående i «ler» resten av kvelden). window.__elg3Old = gammel.
+function elgVert(K, e, t) {
+  if (window.__elg3Old) { return; }
+  try {
+    if (K.__eg3T !== K.t0) { K.__eg3T = K.t0; K.__eg3Tk = false; K.__eg3M = ''; e.set('talking', false); e.set('mood', 'lur'); }
+    var talk = t > 0.15 && t < 1.9 && K.won < 0; if (talk !== K.__eg3Tk) { K.__eg3Tk = talk; e.set('talking', talk); }
+    if ((K.mode === 'win' || K.mode === 'lead') && K.won < 0 && t >= 1.9 && K.__eg3M !== 'tenke') { K.__eg3M = 'tenke'; e.set('mood', 'tenke'); }
+  } catch (e0) {}
 }
 window.__elg2Dbg = function () { var K = KW3; return K ? { dx: K.__eg2Dx, x0: K.__eg2X0, mode: K.mode } : null; };
 function koFx(K, t, want, Hs) { var KS = K.__ks; if (!KS) { return; }
@@ -19847,6 +19856,7 @@ if (typeof kinoMeasure === 'function') { var oMeas = kinoMeasure; kinoMeasure = 
 if (typeof kinoScale === 'function') { var oScl = kinoScale; kinoScale = function () { var pr = oScl.apply(this, arguments); try { var hd = !window.__tekstOld && document.querySelector('#kqscale .kqschd'); if (hd) { hd.textContent = rdPick('sc-h', ['Skogen veier', 'Hva veier tyngst?', 'Vekta avgjør', 'Skålene svinger', 'Skogen veier']); } } catch (e) {} return pr; }; window.kinoScale = kinoScale; }
 window.__kw3LeadHeroTest = function (ts) { var ps = kqPlayers(), K = kw3Ready([ps[0], ps[1]], [ps[1].k], 'lead'); if (!K) { return null; } K.t0 = performance.now(); kw3Aim(1); kw3Won(); K.won = 0.8; kw3Hero(1, ps[1].c); K.heroT = 1.2; var o = []; ts.forEach(function (t) { kw3Frame(t, 0.016); o.push(K.cv.toDataURL('image/jpeg', 0.8)); }); return o; };
 window.__kw3HeroModeTest = function (mode, n, idx, ts) { var ps = kqPlayers().slice(0, n), K = kw3Ready(ps, [ps[idx].k], mode); if (!K) { return null; } K.t0 = performance.now(); kw3Aim(idx); kw3Won(); K.won = 0.8; kw3Hero(idx, ps[idx].c); K.heroT = 1.2; var o = []; ts.forEach(function (t) { kw3Frame(t, 0.016); o.push(K.cv.toDataURL('image/jpeg', 0.8)); }); return o; };
+window.__kw3ElgTest = function (ts, wonAt) { var ps = kqPlayers().slice(0, 6), K = kw3Ready(ps, [ps[0].k]); if (!K) { return null; } K.t0 = performance.now(); var o = []; ts.forEach(function (t) { if (wonAt != null && t >= wonAt && K.won < 0) { kw3Won(); K.won = wonAt; } kw3Frame(t, 0.016); o.push(K.cv.toDataURL('image/jpeg', 0.85)); }); return o; };
 window.__kw3WinHeroTest = function (n, idx, ts) { var ps = kqPlayers().slice(0, n), K = kw3Ready(ps, [ps[idx].k]); if (!K) { return null; } K.t0 = performance.now(); kw3Won(); K.won = 0.8; kw3Hero(idx, ps[idx].c); K.heroT = 1.5; var o = []; ts.forEach(function (t) { kw3Frame(t, 0.016); o.push(K.cv.toDataURL('image/jpeg', 0.8)); }); return o; };
 })();
 
