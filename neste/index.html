@@ -29509,6 +29509,24 @@ html #s-who.spy :has(> .fig:nth-child(7)) > .fig:nth-child(3n) .spb{bottom:calc(
 /*N8e: Stillingen med 7–8 spillere – tavla krymper litt, så siste rad ikke havner under den svarte filmstripen*/
 #s-scores .board.dgN8{scale:.89;transform-origin:50% 0}
 #s-scores .board.dgN7{scale:.94;transform-origin:50% 0}
+/*HVR2*/
+#stage #s-who #dgUrne{position:absolute;left:584px;top:330px;width:112px;height:120px;z-index:3;pointer-events:none;animation:dgUrnIn .6s cubic-bezier(.3,1.6,.5,1) both}
+#stage #s-who #dgUrne.out{animation:dgUrnOut .45s ease-in both}
+@keyframes dgUrnIn{from{transform:translateY(40px) scale(.4);opacity:0}to{transform:none;opacity:1}}
+@keyframes dgUrnOut{to{transform:translateY(30px) scale(.6);opacity:0}}
+#stage #s-who #dgUrne .bx{position:absolute;left:6px;right:6px;bottom:0;height:86px;border-radius:8px 8px 10px 10px;background:linear-gradient(180deg,rgba(210,230,255,.32),rgba(120,150,220,.18)),linear-gradient(90deg,rgba(255,255,255,.18),transparent 30%,transparent 70%,rgba(255,255,255,.1));border:2px solid rgba(220,235,255,.65);box-shadow:inset 0 0 18px rgba(160,200,255,.35),0 12px 22px rgba(0,0,0,.45);display:flex;flex-direction:column;align-items:center;justify-content:center;-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+#stage #s-who #dgUrne .bx em{font:900 11px/1 ui-monospace,"Courier New",monospace;letter-spacing:.18em;color:#e8f0ff;font-style:normal;opacity:.9}
+#stage #s-who #dgUrne .bx .n{font-family:var(--display);font-weight:900;font-size:40px;line-height:1;color:#fff;text-shadow:0 0 14px rgba(140,190,255,.8)}
+#stage #s-who #dgUrne .sl{position:absolute;left:30px;right:30px;top:28px;height:10px;border-radius:5px;background:#0a0f22;box-shadow:inset 0 2px 3px rgba(0,0,0,.8),0 0 0 2px rgba(220,235,255,.6);z-index:1}
+#stage #s-who #dgUrne .sh{position:absolute;left:-8px;right:-8px;bottom:-10px;height:16px;border-radius:50%;background:radial-gradient(ellipse,rgba(0,0,0,.55),transparent 70%);z-index:-1}
+#stage #s-who #dgUrne .pp{position:absolute;left:50%;top:-70px;width:34px;height:24px;margin-left:-17px;border-radius:3px;background:linear-gradient(180deg,#fff,#e9e2d0);box-shadow:inset 0 0 0 1px rgba(0,0,0,.1),0 3px 6px rgba(0,0,0,.35);z-index:0;animation:dgUrnP 1s cubic-bezier(.5,0,.8,.5) both}
+#stage #s-who #dgUrne .pp::after{content:"✕";position:absolute;inset:0;display:grid;place-items:center;font:900 15px/1 system-ui;color:#1f4fa8}
+#stage #s-who #dgUrne.gs .pp::after{content:"?";color:#6a2fb0}
+@keyframes dgUrnP{0%{transform:translate(var(--x),-40px) rotate(var(--r));opacity:0}20%{opacity:1}75%{transform:translate(0,92px) rotate(0) scaleY(.9);opacity:1}100%{transform:translate(0,104px) scaleY(.2);opacity:0}}
+#stage #s-who #dgUrne.bump .bx{animation:dgUrnB .35s .7s ease-out}
+@keyframes dgUrnB{50%{transform:scale(1.06,.94)}}
+#stage #s-who #dgUrne{top:368px;scale:1.55;transform-origin:50% 100%}
+#stage #s-who #dgUrne .pp{top:-34px}
 
 </style>
 <script id="studioJs">/* STUDIO: legger studio-lagene inn i #stage .bg og slår dem på utenfor lobbyen */
@@ -33603,6 +33621,23 @@ setInterval(function () {
   var col = ['B', 'I', 'N', 'G', 'O'];
   ph.querySelectorAll('.opt.ballopt').forEach(function (o, k) { var t = o.textContent || '', hs = 7; for (var j = 0; j < t.length; j++) { hs = (hs * 31 + t.charCodeAt(j)) % 9973; } var c = hs % 5, num = c * 15 + 1 + (hs % 15); var b = document.createElement('i'); b.className = 'dgBn'; b.innerHTML = '<small>' + col[c] + '</small>' + num; var cs = getComputedStyle(o, '::before'); b.style.left = cs.left; b.style.width = cs.width; b.style.height = cs.height; b.style.marginTop = cs.marginTop; b.style.fontSize = (parseFloat(cs.width) * 0.36) + 'px'; o.appendChild(b); });
 }, 150);
+/*HVR2: Hvem i rommet TV – valgurne på scenen; en stemmeseddel faller ned hver gang noen stemmer/gjetter*/
+(function () {
+  if (!window.__elg) { return; }
+  var urn = null, seen = {}, key = '';
+  function mk(sc) { urn = document.createElement('div'); urn.id = 'dgUrne'; urn.innerHTML = '<i class="sl"></i><b class="bx"><em>STEMMER</em><span class="n">0</span></b><i class="sh"></i>'; sc.appendChild(urn); }
+  setInterval(function () {
+    var H = window.__elg.H, sc = document.getElementById('s-who');
+    var on = H && (H.phase === 'wvote' || H.phase === 'wguess') && sc && sc.classList.contains('on') && !sc.matches('.spy,.hskrev,.est,.tid');
+    if (!on) { if (urn) { urn.classList.add('out'); var u = urn; setTimeout(function () { u.remove(); }, 500); urn = null; } return; }
+    var k = H.phase + (H.wq ? H.wq.id : ''); if (k !== key) { key = k; seen = {}; if (urn) { urn.remove(); urn = null; } }
+    if (!urn) { mk(sc); urn.classList.toggle('gs', H.phase === 'wguess'); urn.querySelector('em').textContent = H.phase === 'wguess' ? 'PROGNOSER' : 'STEMMER'; }
+    var m = /(\d+) av (\d+)/.exec((document.getElementById('wSub') || {}).textContent || ''), n = m ? +m[1] : 0, had = urn.__n || 0;
+    for (var i = had; i < n; i++) { var p = document.createElement('i'); p.className = 'pp'; p.style.setProperty('--r', (Math.random() * 40 - 20).toFixed(0) + 'deg'); p.style.setProperty('--x', (Math.random() * 30 - 15).toFixed(0) + 'px'); p.style.animationDelay = ((i - had) * 0.18) + 's'; urn.appendChild(p); (function (pp) { setTimeout(function () { pp.remove(); }, 1600); })(p); urn.classList.remove('bump'); void urn.offsetWidth; urn.classList.add('bump'); }
+    urn.__n = n;
+    urn.querySelector('.n').textContent = n;
+  }, 150);
+})();
 
 </script>
 <style id="miksCss">
