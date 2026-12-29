@@ -39674,6 +39674,20 @@ setInterval(function () { try { var H = window.__elg && window.__elg.H; if (H &&
     "Hvilket år ble Harald konge av Norge?": [7, "Hvor mange liter luft puster du inn i minuttet når du sitter helt stille?", 1, 50, "liter"],
     'Hvor mange kanter har en terning?': [107000, 'Hvor mange kilometer i timen suser jorda rundt sola, cirka?', 1000, 1000000, 'km/t']
   };
+  var TD = {
+    "Martin Luther slår opp de 95 tesene sine": [1938, "Sjokoladecookien blir oppfunnet ved et uhell"],
+    "Galileo retter et teleskop mot himmelen": [1946, "Bikinien blir vist fram for første gang"],
+    "Newton forklarer tyngdekraften i en bok": [1971, "Starbucks åpner sin første kafé"],
+    "Verdens første jernbane for passasjerer åpner i England": [1948, "Det første Polaroid-kameraet kommer i salg"],
+    "Den første verdensutstillingen åpner i London": [1954, "Burger King åpner sin første restaurant"],
+    "Verdens første T-bane åpner i London": [1958, "Verdens første ferdignudler kommer i Japan"],
+    "Mendelejev lager det periodiske systemet": [1963, "Kassettbåndet blir lansert"],
+    "Trygve Lie blir FNs første generalsekretær": [1935, "Verdens første parkometer blir satt opp"],
+    "DNA-strukturen blir oppdaget": [1955, "Guinness rekordbok kommer ut for første gang"],
+    "Det store jordskjelvet i San Francisco": [1957, "Frisbeen kommer i butikkene"],
+    "Sommer-OL arrangeres i Berlin": [1970, "Jumbojeten tar sine første passasjerer"],
+    "Norges første jernbane åpner": [1960, "Den første laseren blir laget"]
+  };
   function swap(arr, qi, map) {
     if (!Array.isArray(arr)) { return 0; }
     var n = 0;
@@ -39683,7 +39697,8 @@ setInterval(function () { try { var H = window.__elg && window.__elg.H; if (H &&
   try {
     window.__s8bytt = {
       quiz: swap(typeof QUIZ !== 'undefined' ? QUIZ : null, 0, QZ),
-      est: swap(typeof EST_Q !== 'undefined' ? EST_Q : null, 1, ES)
+      est: swap(typeof EST_Q !== 'undefined' ? EST_Q : null, 1, ES),
+      tid: swap(typeof TID_EV !== 'undefined' ? TID_EV : null, 1, TD)
     };
   } catch (e) {}
 })();
