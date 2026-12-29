@@ -30039,6 +30039,16 @@ html.nytt #stage .dgFrost::before{content:"";position:absolute;inset:0;opacity:.
 .dgBbB .tx small{display:block;font:700 12px/1.2 var(--body,system-ui);color:#7a5a8a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .dgBbB.bingo{background:#d8fff5}
 .dgBbB .tx small{white-space:normal}
+/*STAF6*/
+.dgSfHasD{position:relative;padding-right:150px!important}
+.dgSfD{position:absolute;right:12px;top:50%;transform:translateY(-50%);display:flex;gap:6px;pointer-events:none}
+.dgSfD canvas{width:118px;height:118px;border-radius:6px;background:#FFFDF6;box-shadow:0 4px 0 rgba(0,0,0,.25),0 8px 16px rgba(0,0,0,.35);transform:rotate(var(--r));animation:dgSfDIn .45s cubic-bezier(.2,1.5,.4,1) both;border:4px solid #FFFDF6}
+.dgSfD.n2 canvas{width:84px;height:84px}
+.dgSfD.n2 canvas + canvas{margin-top:24px}
+.many .dgSfHasD{padding-right:110px!important}
+.many .dgSfD canvas{width:80px;height:80px}
+.many .dgSfD.n2 canvas{width:58px;height:58px}
+@keyframes dgSfDIn{0%{opacity:0;transform:rotate(var(--r)) scale(.4)}100%{opacity:1;transform:rotate(var(--r))}}
 
 </style>
 <script id="studioJs">/* STUDIO: legger studio-lagene inn i #stage .bg og slår dem på utenfor lobbyen */
@@ -34645,6 +34655,28 @@ setInterval(function () {
     c.appendChild(w);
   };
   setInterval(function () { var S = window.__phS, ps = S && S.ps; if (ps && ps.ph === 'title' && ps.g === 'bloff') { reset(); } }, 500);
+})();
+/*STAF6: Tegnestafett TV – stemmeskjermen «Beste stafett?» viser tegningene fra hver stafett på kortet, ikke bare start- og sluttekst*/
+(function () {
+  if (!window.__elg) { return; }
+  var COL = ['#1A1430', '#E2453C', '#3D7BFF', '#2FA84F', '#FFB547', '#8A5530', '#FF8FA3', '#FFFDF6'];
+  function paint(cv, st) {
+    var size = cv.width, k = size / 90, ctx = cv.getContext('2d'); ctx.fillStyle = '#FFFDF6'; ctx.fillRect(0, 0, size, size); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    st.forEach(function (s) { if (!s || !s.p || !s.p.length) { return; } var n = s.p.length / 2, X = function (j) { return s.p[j * 2] * k + k / 2; }, Y = function (j) { return s.p[j * 2 + 1] * k + k / 2; };
+      ctx.strokeStyle = ctx.fillStyle = COL[s.c] || COL[0]; var lw = (s.c === 7 ? 4.2 : s.w ? 2.6 : 1.15) * k; ctx.lineWidth = lw;
+      if (n === 1) { ctx.beginPath(); ctx.arc(X(0), Y(0), lw / 2, 0, Math.PI * 2); ctx.fill(); return; }
+      ctx.beginPath(); ctx.moveTo(X(0), Y(0)); for (var j = 1; j < n; j++) { ctx.lineTo(X(j), Y(j)); } ctx.stroke(); });
+  }
+  setInterval(function () {
+    var H = window.__elg.H, F = H && H.sf; if (!H || H.game !== 'staf' || !F || !F.chains || !/^sfv/.test(H.phase)) { return; }
+    F.chains.forEach(function (ch) {
+      var card = ch.card; if (!card || !card.isConnected || card.querySelector('.dgSfD')) { return; }
+      var ds = ch.it.filter(function (it) { return it.t === 'd' && it.s && it.s.length; }).slice(0, 2); if (!ds.length) { return; }
+      var w = document.createElement('div'); w.className = 'dgSfD n' + ds.length;
+      ds.forEach(function (it, i) { var cv = document.createElement('canvas'); cv.width = cv.height = 220; paint(cv, it.s); cv.style.setProperty('--r', (i ? 3 : -3) + 'deg'); cv.style.animationDelay = (0.1 + i * 0.12) + 's'; w.appendChild(cv); });
+      card.classList.add('dgSfHasD'); card.appendChild(w);
+    });
+  }, 400);
 })();
 
 </script>
