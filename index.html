@@ -15480,7 +15480,7 @@ await wait(1000); c.out(); srCine(false);
 }
 async function srVoteReveal(R) {
 var cnt = {}, svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); svg.setAttribute('class', 'srarr'); svg.setAttribute('viewBox', '0 0 1280 720'); stage.appendChild(svg);
-$('rSub').textContent = 'Stemmene telles …'; SFX.play('drum', 1.6); kinoDrum(1300, '#FF6B5A'); await wait(1300);
+$('rSub').textContent = 'Stemmene telles …'; SFX.play('drum', 1.6); kinoDrum(900, '#FF6B5A'); await wait(900); /*SRN5*/
 for (var i = 0; i < R.order.length; i++) {
 var k = R.order[i], t = R.votes[k]; if (!t || !R.alive[k] || !R.figs[k] || !R.figs[t]) { continue; }
 cnt[t] = (cnt[t] || 0) + 1;
@@ -15488,12 +15488,12 @@ var a = stagePos(R.figs[k].querySelector('.fa')), b = stagePos(R.figs[t].querySe
 var path = document.createElementNS('http://www.w3.org/2000/svg', 'path'); path.setAttribute('d', 'M' + x1 + ' ' + y1 + ' Q' + mx + ' ' + my + ' ' + x2 + ' ' + (y2 - 6)); path.style.stroke = P(k).c; svg.appendChild(path);
 var L = path.getTotalLength ? path.getTotalLength() : 400; path.style.strokeDasharray = L; path.style.strokeDashoffset = L; path.getBoundingClientRect(); path.style.transition = 'stroke-dashoffset ' + T(420) + 'ms ease-out'; path.style.strokeDashoffset = 0;
 var fg = R.figs[t].querySelector('.fg'); fg.textContent = ''; fg.appendChild(h('div', 'srvc', cnt[t] + (cnt[t] === 1 ? ' stemme' : ' stemmer'))); SFX.play('tick');
-await wait(520);
+await wait(380);
 }
 var max = 0; Object.keys(cnt).forEach(function (k) { max = Math.max(max, cnt[k]); });
 R.out = max >= 2 ? R.order.filter(function (k) { return cnt[k] === max; }) : [];
 R.cnt = cnt;
-await wait(1200); svg.classList.add('out'); later(700, function () { svg.remove(); });
+await wait(800); svg.classList.add('out'); later(700, function () { svg.remove(); });
 Object.keys(R.figs).forEach(function (k) { R.figs[k].querySelector('.fg').textContent = ''; });
 }
 async function srNobody(R) {
@@ -15663,7 +15663,7 @@ if (head === 'elg' || head === 'elg0' || head === 'elglem') { win.elg = 1; } if 
 return { win: win, head: head };
 }
 async function srReveal(R) {
-srCine(true); var t = srBig('Sannheten', 'Alle kort snus', 'truth'); SFX.play('drum', 1.4); await wait(1800); t.out();
+srCine(true); var t = srBig('Sannheten', 'Alle kort snus', 'truth'); SFX.play('drum', 1.4); await wait(1300); t.out();
 await srkTruth(R);
 await wait(400); $('nMoss').classList.add('show'); R.mcards.forEach(function (c, i) { later(i * 300, function () { c.classList.add('flip'); SFX.play('flick'); }); }); await wait(1300);
 var res = srResult(R), w = res.win; R.win = res.head;
@@ -15678,7 +15678,7 @@ var o = SR_ROLES[R.orig[k]] || SR_ROLES.elg; tm[k] = won ? [o.i, 'Du vant!', 'Du
 });
 var hb = srBig(RAAD_LINES.endBig[res.head] || 'Ingen vant', wolves.length ? 'Ulv' + (wolves.length > 1 ? 'ene' : 'en') + ': ' + wolves.join(' og ') : 'Begge ulvene lå under mosen', 'win t-' + (w.ulv ? 'ulv' : w.lemen && !w.elg ? 'lemen' : 'elg'));
 $('s-raad').classList.add('on-w'); SFX.play('fanfare'); shake($('s-raad'), 10); myRes(tm);
-say(fill(line, { w: wolves.join(' og ') || 'ingen' }) + (R.lemWin && res.head === 'ulv' ? ' Og lemenet fikk viljen sin.' : ''), 'ler'); mood('ler'); await wait(5200); hb.out(); mood('chill'); srCine(false);
+say(fill(line, { w: wolves.join(' og ') || 'ingen' }) + (R.lemWin && res.head === 'ulv' ? ' Og lemenet fikk viljen sin.' : ''), 'ler'); mood('ler'); await wait(3400); hb.out(); mood('chill'); srCine(false);
 $('s-raad').classList.remove('on-w');
 }
 // testkrok: spill av én utstemming direkte (brukes bare av testskript)
@@ -34881,6 +34881,16 @@ setInterval(function () {
       card.classList.add('dgSfHasD'); card.appendChild(w);
     });
   }, 400);
+})();
+/*SRN6: rydd Skogsrådet-scenen når spillet er over (testkveld: ~1900 elementer ble liggende på TV-en resten av kvelden)*/
+(function () {
+  if (!window.__elg) { return; }
+  setInterval(function () {
+    var H = window.__elg.H, sr = document.getElementById('s-raad'); if (!H || !sr) { return; }
+    if (H.game === 'raad' && !/^(podium|end|lobby)$/.test(H.phase)) { return; }
+    if (sr.classList.contains('on')) { return; }
+    ['rRow', 'nMoss'].forEach(function (id) { var e = document.getElementById(id); if (e && e.firstChild) { e.textContent = ''; } });
+  }, 3000);
 })();
 
 </script>
