@@ -16443,7 +16443,7 @@ window.kinoTrailer = kinoTrailer; window.kinoWinner = kinoWinner; window.kinoWin
 // ---- Trommevirvel: kinostriper, lyskastere og hjerteslag over skjermen før en avsløring (skjermen under synes) ----
 function kinoDrum(ms, acc) {
   if (!kinoOk()) { return; } ms = ms || 1300;
-  var w = kqWrap('kqdrum', 'kqd'); if (acc) { w.style.setProperty('--acc', acc); }
+  var w = kqWrap('kqdrum', 'kqd'); if (acc) { w.style.setProperty('--acc', acc); } if (!window.__mobCueOld) { try { kqCue('drum', '', String(Math.round(T(ms)))); } catch (e) {} }
   w.style.setProperty('--ms', (ms / 1000).toFixed(2) + 's');
   kqE(w, 'kqvig'); kqE(w, 'kqsearch s1'); kqE(w, 'kqsearch s2');
   for (var i = 0; i < 3; i++) { kqE(w, 'kqbeat', null, '--d:' + (i * ms / 3000).toFixed(2) + 's'); }
@@ -23538,6 +23538,7 @@ function kqPhoneCue(root, ps, me) {
     /*MOBCUE7*/ cat: mine || hit ? ['v', '👕', 'Du vant!', 'Kveldens t-skjorte er din', [60, 40, 60, 40, 260]] : ['l', '👕', 'Catwalk', nm || 'Kveldens t-skjorte', [80]],
     /*MOBCUE8*/ tid: ['l', '⏳', c.k2 || 'Tidsmaskinen', 'Tidsmaskinen har landet', [60, 40, 120]],
     /*MOBCUE9*/ lie: (function () { var inL = function (l) { return !!me && (',' + (l || '') + ',').indexOf(',' + me + ',') >= 0; }; return inL(c.k2) ? ['v', '✅', 'Sannheten!', 'Du så gjennom bløffen', [60, 40, 60, 40, 220]] : inL(c.n) ? ['k', '🤥', 'Lurt!', 'Du gikk på en bløff', [300]] : ['l', '🤥', 'Løgndetektoren', 'Se på TV-en!', [80]]; })(),
+    /*MOBCUE10*/ drum: (function () { var d = Math.max(400, Math.min(4000, +c.k2 || 1200)), vb = []; for (var tq = 0; tq < d; tq += 70) { vb.push(35, 35); } return ['s', '🥁', 'Spenning …', 'Trommevirvel på TV-en', vb, d + 200]; })(),
     felt: mine ? ['f', '🫎', 'FELT', 'Du er ute av Skogsrådet', [500, 250, 500]] : ['f', '🫎', 'FELT', nm + ' er ute', [140]]
   }[c.t];
   if (!S) { return; }
@@ -23548,7 +23549,7 @@ function kqPhoneCue(root, ps, me) {
   if (S[0] === 'j' || S[0] === 'v' || (S[0] === 'l' && mine)) { for (var q = 0; q < 14; q++) { var cn = document.createElement('div'); cn.className = 'kqpccoin'; cn.style.left = (Math.random() * 100).toFixed(1) + '%'; cn.style.setProperty('--d', (Math.random() * 0.8).toFixed(2) + 's'); o.appendChild(cn); } }
   if (host === document.body) { o.style.position = 'fixed'; } host.appendChild(o);
   try { if (navigator.vibrate) { navigator.vibrate(S[4]); } } catch (e) {}
-  setTimeout(function () { o.remove(); }, 3000);
+  setTimeout(function () { o.remove(); }, S[5] || 3000);
 }
 window.kqPhoneCue = kqPhoneCue;
 })();
