@@ -29414,6 +29414,12 @@ body:has(> .skm.on) #phone .reacts{visibility:hidden}
 :is(#phone,#sideFrame) .ph .dmph .dmpb > .dgDmMine{position:absolute;right:14px;top:14px;padding:5px 11px 5px 28px;border-radius:999px;background:#1d1830;color:#fff;font:800 13px/1 system-ui,sans-serif;font-style:normal;letter-spacing:.02em;box-shadow:0 3px 8px rgba(0,0,0,.3);animation:pop .4s .25s both;pointer-events:none}
 :is(#phone,#sideFrame) .ph .dmph .dmpb > .dgDmMine::before{content:"✓";position:absolute;left:9px;top:50%;transform:translateY(-50%);color:#9BE15D;font-weight:900}
 :is(#phone,#sideFrame) .ph.dgDmG > .step::before{content:"👥 "}
+/*SRN1: Skogsrådet mobil – natten: kortene står i måneskinn i skogen*/
+:is(#phone,#sideFrame) .ph.srnph .pgrid .pbtn{background:radial-gradient(120% 70% at 80% 0%,rgba(255,244,200,.16),transparent 60%),linear-gradient(180deg,#16213f,#0c1226 70%);border:1px solid rgba(190,210,255,.18);box-shadow:inset 0 1px 0 rgba(255,250,220,.18),0 10px 20px rgba(0,0,0,.45);overflow:hidden}
+:is(#phone,#sideFrame) .ph.srnph .pgrid .pbtn::after{content:"";position:absolute;left:0;right:0;bottom:0;height:34%;pointer-events:none;opacity:.85;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 60' preserveAspectRatio='none'><path fill='%23050a18' d='M0 60V38l10-14 9 14 7-20 12 22 8-12 10 16 9-26 13 26 9-14 8 12 11-24 12 24 8-16 10 18 9-22 12 22 9-12 6 10 9-20 9 20V60z'/></svg>") bottom/100% 100% no-repeat}
+:is(#phone,#sideFrame) .ph.srnph .pgrid .pbtn > *{position:relative;z-index:1}
+:is(#phone,#sideFrame) .ph.srnph .pgrid .pbtn > span:not(.figw){color:#e8eeff;text-shadow:0 2px 6px rgba(0,0,0,.6)}
+:is(#phone,#sideFrame) .ph.srnph .pgrid .pbtn.pick{border-color:#ff5468;box-shadow:inset 0 0 0 2px #ff5468,0 0 26px rgba(255,84,104,.45)}
 
 </style>
 <script id="studioJs">/* STUDIO: legger studio-lagene inn i #stage .bg og slår dem på utenfor lobbyen */
