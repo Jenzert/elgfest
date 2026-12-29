@@ -13937,8 +13937,8 @@ async function ladyIntro(line) { show('s-title'); $('s-title').classList.remove(
 function floatReact(p, ei) { SFX.play('pop');
 var e = REACTS[ei] || REACTS[0]; if (!stage.animate) { return; }
 var d = h('div', 'rx'); d.appendChild(h('span', 'em', e)); d.appendChild(avaEl(p.a, 'happy', 30, p.c));
-var x = 1000 + Math.random() * 200; d.style.left = x + 'px'; stage.appendChild(d);
-var sw = (Math.random() < 0.5 ? -1 : 1) * (20 + Math.random() * 30);
+var x = 1000 + Math.random() * 200; /*S8RX*/ var s8side = H && ((H.game === 'svar' && $('s-duel') && $('s-duel').classList.contains('on')) || H.game === 'slag'); if (s8side) { x = 1212 + Math.random() * 10; } d.style.left = x + 'px'; stage.appendChild(d);
+var sw = (Math.random() < 0.5 ? -1 : 1) * (20 + Math.random() * 30); if (s8side) { sw = sw * 0.35; }
 var an = d.animate([{ transform: 'translate(0,0) scale(.3)', opacity: 0 }, { transform: 'translate(' + sw + 'px,-120px) scale(1.15)', opacity: 1, offset: 0.2 }, { transform: 'translate(' + (-sw) + 'px,-300px) scale(1)', opacity: 1, offset: 0.65 }, { transform: 'translate(' + sw + 'px,-460px) scale(.9)', opacity: 0 }], { duration: 2300, easing: 'ease-out' });
 an.onfinish = function () { d.remove(); };
 Array.prototype.forEach.call(document.querySelectorAll('#stage [data-k="' + p.k + '"] .figw'), function (f) { var a = ei === 5 ? 'act-wave' : pick(['act-hop', 'act-wiggle', 'act-spin']); f.classList.remove('act-wave', 'act-hop', 'act-wiggle', 'act-spin'); void f.offsetWidth; f.classList.add(a); setTimeout(function () { f.classList.remove(a); }, 1300); });
@@ -35263,6 +35263,11 @@ html.lett #s-shirt #shStage:has(.shirt.champ)::before { animation:none }
 #modBtn .mchip.n.on{background:#1d2a6b;color:#FFD166}
 #modList > button{min-height:76px!important}
 
+/* ===== 29.12 skjermfunn: Slagord-navn overlapper, Tidslinja-nedtelling over 8. spiller ===== */
+#stage .scr .shirt .stags { gap:4px 18px }
+#stage .scr .shirt .stags .tag.vf > span:not(.figw) { font-size:13px;max-width:104px;margin-left:-8px;margin-right:-8px;white-space:normal;overflow:visible;overflow-wrap:anywhere;line-height:1.05;text-align:center }
+#cdown.s8up { bottom:auto;top:206px;right:46px }
+
 </style>
 <script id="spill8Js">
 /* SPILL8 (29.12): egne høydepunkter i Gjettometeret og Tidslinja. Rører ikke spillflyten: lytter på klasser/DOM i spillets egen skjerm. */
@@ -35721,6 +35726,30 @@ html.lett #s-shirt #shStage:has(.shirt.champ)::before { animation:none }
   document.addEventListener('click', function (ev) { var t = ev.target && ev.target.closest && ev.target.closest('#julBtn,#paskBtn'); if (t && ON) { set(false); } }, true);
   var tries = 0; (function poll() { if (build() || ++tries > 80) { return; } setTimeout(poll, 400); })();
   setInterval(function () { var c = document.documentElement.classList; if (ON && (c.contains('jul') || c.contains('pask'))) { set(false); } }, 1500);
+})();
+
+/* SPILL8 (29.12) del 11: Tidslinja – den store nedtellingen flyttes opp ved tidsbalken så den ikke dekker spiller nr. 8. */
+(function () {
+  var cd = document.getElementById('cdown'); if (!cd || !window.MutationObserver) { return; }
+  function upd() { var E = window.__elg, H = E && E.H, want = !!(H && H.game === 'tid'); if (want !== cd.classList.contains('s8up')) { cd.classList.toggle('s8up', want); } }
+  new MutationObserver(upd).observe(cd, { attributes: true, attributeFilter: ['class'] }); upd();
+})();
+
+/* SPILL8 (29.12) del 12: Tidslinja – lange navn under figurene krympes i stedet for å deles midt i ordet («Kristoffers-en»). */
+(function () {
+  if (!document.getElementById('tv')) { return; }
+  setInterval(function () {
+    var E = window.__elg, H = E && E.H; if (!H || H.game !== 'tid' || document.hidden) { return; }
+    var all = document.querySelectorAll('#stage .scr.on .wstage .fig .fn');
+    for (var i = 0; i < all.length; i++) {
+      var f = all[i], t = f.textContent; if (f.dataset.s8f === t) { continue; } f.dataset.s8f = t;
+      f.style.fontSize = ''; f.style.whiteSpace = ''; f.style.overflowWrap = '';
+      if (t.indexOf(' ') >= 0 && t.length > 9) { continue; } /* to ord: får gå på to linjer som før */
+      f.style.whiteSpace = 'nowrap'; f.style.overflowWrap = 'normal';
+      var fs = parseFloat(getComputedStyle(f).fontSize) || 18, w = f.clientWidth || 1;
+      while (f.scrollWidth > w + 1 && fs > 11) { fs -= 1; f.style.fontSize = fs + 'px'; }
+    }
+  }, 600);
 })();
 
 </script>
