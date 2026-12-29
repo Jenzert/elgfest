@@ -11666,7 +11666,7 @@ var FM_CARDS = [
 function fmLook(n, vals) { return H.players.filter(function (p) { var l = lookOk(p.lk) ? p.lk : lookOfRaw(p.c); /*NYFIG-FM*/ return vals.indexOf(l[n]) >= 0; }); }
 function fmTop() { var mx = Math.max.apply(null, H.players.map(function (p) { return p.s; })); return mx > 0 ? H.players.filter(function (p) { return p.s === mx; }) : []; }
 function fmBottom() { var mn = Math.min.apply(null, H.players.map(function (p) { return p.s; })); return H.players.filter(function (p) { return p.s === mn; }); }
-function fmDraw() { var ok = FM_CARDS.filter(function (c) { return !c.ok || c.ok(); }), tot = 0; var rc = window.__s8fmr || (window.__s8fmr = []), ok2 = ok.filter(function (c) { return rc.indexOf(c.id) < 0; }); if (ok2.length) { ok = ok2; } var o0 = fmDraw0(ok); rc.push(o0.id); while (rc.length > Math.min(6, Math.max(0, FM_CARDS.length - 3))) { rc.shift(); } return o0; } function fmDraw0(ok) { var tot = 0; ok.forEach(function (c) { tot += c.w; }); var r = Math.random() * tot; for (var i = 0; i < ok.length; i++) { r -= ok[i].w; if (r <= 0) { return Object.assign({}, ok[i]); } } return Object.assign({}, ok[0]); }
+function fmDraw() { var ok = FM_CARDS.filter(function (c) { return !c.ok || c.ok(); }), tot = 0; var rc = window.__s8fmr || (window.__s8fmr = []), ok2 = ok.filter(function (c) { return rc.indexOf(c.id) < 0; }); if (ok2.length) { ok = ok2; } var o0 = fmDraw0(ok); rc.push(o0.id); while (rc.length > Math.max(0, Math.floor(FM_CARDS.length * 0.65))) { rc.shift(); } /*S8FMR2*/ return o0; } function fmDraw0(ok) { var tot = 0; ok.forEach(function (c) { tot += c.w; }); var r = Math.random() * tot; for (var i = 0; i < ok.length; i++) { r -= ok[i].w; if (r <= 0) { return Object.assign({}, ok[i]); } } return Object.assign({}, ok[0]); }
 async function fmCard(force) {
 var c = force ? Object.assign({}, FM_CARDS.filter(function (x) { return x.id === force; })[0]) : fmDraw();
 if (c.run) { c.run(c); }
@@ -14829,7 +14829,7 @@ hjul: { e: '🎡', name: 'Lykkehjulet', sub: 'Ingen ferdigheter. Bare flaks.', s
 bombe: { e: '💣', name: 'Tidsbomba', sub: 'Send den videre. Den som holder den når den smeller, chugger.', say: ['Tidsbomba! Den hopper rundt på mobilene. Trykk «send videre» så fort du kan. Den som sitter med den når den smeller, chugger.', 'Tidsbomba er tilbake. Den er sur. Send den videre før den smeller.'] },
 pek: { e: '👉', name: 'Elgen bestemmer', sub: 'Pek ut hvem det gjelder på mobilen.', say: ['Elgen bestemmer! Jeg sier hvem som skal chugge. Dere peker ut hvem det er. Ingen protester.', 'Elgen bestemmer igjen. Og nå gjelder det ingen fritak. Fakta er fakta.'] }
 };
-var CH_CMD = ['Reis deg!', 'Ta deg på nesa!', 'Hånda i været!', 'Rop «skål»!', 'Klapp tre ganger!', 'Pek på elgen!', 'Lat som du kjører moped!', 'Hånda på hodet!', 'Lag gevir med hendene!', 'Gi naboen en high five!', 'Si «elg» med dyp stemme!', 'Ta på skulderen til naboen!', 'Stå på ett bein!', 'Hold glasset i været!', 'Trykk med albuen!', 'Trykk med nesa!', 'Hyl som en ulv!', 'Lag gevir og brøl!', 'Vis biceps!', 'Snu deg rundt!', 'Blunk til noen!', 'Ta på noe grønt!', 'Kyss glasset ditt!', 'Bytt plass med naboen!', 'Sett deg på gulvet!', 'Si «skål» på dansk!', 'Hånda på hjertet!', 'Hopp!', 'Rop navnet ditt!', 'Ta av deg en sko!', 'Lukk øynene og trykk!', 'Klapp naboen på hodet!', 'Gjør verdens dårligste dansemove!', 'Si «jeg elsker elgen»!', 'Ta på noe rødt!', 'Si «jeg er ikke full» uten å le!', 'Se ut som en sur sjef!', 'Lag en hjerteform med hendene!', 'Gni magen og si «mmm, brunost»!', 'Lat som du tar en selfie!', 'Lag en grimase!', 'Vink til TV-en!', 'Rop «DET VAR IKKE MEG»!', 'Si «Elgfest» baklengs!', 'Ta på nesa til naboen!', 'Rop «ELGFEST»!', 'Klapp over hodet!', 'Ta på noe blått!', 'Lag en elgelyd!', 'Si navnet til den til venstre!', 'Pek på taket!', 'Stå på tærne!', 'Gjør en robotdans!', 'Gi deg selv en klem!', 'Hold pusten og trykk!', 'Lag kaninører på naboen!', 'Si «skål» på svensk!', 'Lag et hjerte sammen med naboen!', 'Klapp fem ganger!', 'Rop «HEI ELG»!', 'Gjør en superhelt-positur!', 'Gjør duckface til TV-en!', 'Vink med begge hender!', 'Si «brunost» med fransk aksent!'];
+var CH_CMD = window.__s8CC = ['Reis deg!', 'Ta deg på nesa!', 'Hånda i været!', 'Rop «skål»!', 'Klapp tre ganger!', 'Pek på elgen!', 'Lat som du kjører moped!', 'Hånda på hodet!', 'Lag gevir med hendene!', 'Gi naboen en high five!', 'Si «elg» med dyp stemme!', 'Ta på skulderen til naboen!', 'Stå på ett bein!', 'Hold glasset i været!', 'Trykk med albuen!', 'Trykk med nesa!', 'Hyl som en ulv!', 'Lag gevir og brøl!', 'Vis biceps!', 'Snu deg rundt!', 'Blunk til noen!', 'Ta på noe grønt!', 'Kyss glasset ditt!', 'Bytt plass med naboen!', 'Sett deg på gulvet!', 'Si «skål» på dansk!', 'Hånda på hjertet!', 'Hopp!', 'Rop navnet ditt!', 'Ta av deg en sko!', 'Lukk øynene og trykk!', 'Klapp naboen på hodet!', 'Gjør verdens dårligste dansemove!', 'Si «jeg elsker elgen»!', 'Ta på noe rødt!', 'Si «jeg er ikke full» uten å le!', 'Se ut som en sur sjef!', 'Lag en hjerteform med hendene!', 'Gni magen og si «mmm, brunost»!', 'Lat som du tar en selfie!', 'Lag en grimase!', 'Vink til TV-en!', 'Rop «DET VAR IKKE MEG»!', 'Si «Elgfest» baklengs!', 'Ta på nesa til naboen!', 'Rop «ELGFEST»!', 'Klapp over hodet!', 'Ta på noe blått!', 'Lag en elgelyd!', 'Si navnet til den til venstre!', 'Pek på taket!', 'Stå på tærne!', 'Gjør en robotdans!', 'Gi deg selv en klem!', 'Hold pusten og trykk!', 'Lag kaninører på naboen!', 'Si «skål» på svensk!', 'Lag et hjerte sammen med naboen!', 'Klapp fem ganger!', 'Rop «HEI ELG»!', 'Gjør en superhelt-positur!', 'Gjør duckface til TV-en!', 'Vink med begge hender!', 'Si «brunost» med fransk aksent!'];
 var CH_CAT = [
 ['Yngstemann chugger!', 'Hvem er yngst her?'],
 ['Eldstemann chugger!', 'Hvem er eldst her?'],
@@ -38287,6 +38287,94 @@ setInterval(function () { try { var H = window.__elg && window.__elg.H; if (H &&
     document.documentElement.classList.toggle('nytt', on); document.documentElement.classList.toggle('nyttP', on); setTips(on);
     var r = document.getElementById('s8nyR'); if (on && !r) { r = document.createElement('div'); r.id = 's8nyR'; r.setAttribute('aria-hidden', 'true'); r.textContent = '🎆 2027'; document.body.appendChild(r); } else if (!on && r) { r.remove(); }
   }, 700);
+})();
+// ---- del 25 (29.12 kveld): mer innhold der det går fortest tom – 15 nye festmoduskort (20 → 35), 10 nye regler, 20 nye Chug-kommandoer. Festmoduskortene huskes på tvers av kvelder (localStorage), så de samme ikke kommer igjen før de fleste er brukt ----
+(function go25(n) {
+  var E = window.__elg; if (!E || !E.H || !E.S8A) { if (!/mobil/.test(location.hash) && (n || 0) < 120) { setTimeout(function () { go25((n || 0) + 1); }, 500); } return; }
+  function pk(a) { return a[Math.floor(Math.random() * a.length)]; }
+  function pl() { return (E.H && E.H.players) || []; }
+  function two() { var a = pl().slice(); var x = a.splice(Math.floor(Math.random() * a.length), 1)[0]; return [x, pk(a) || x]; }
+  function sip(k, n, w) { try { E.sip(k, n, w); } catch (e) {} }
+  function top() { return pl().slice().sort(function (a, b) { return (b.s || 0) - (a.s || 0); })[0]; }
+  var CARDS = [
+    { id: 'p25le', e: '😐', t: 'Ikke le', d: '', w: 3, run: function (c) { var p = pk(pl()); c.d = p.n + ' forteller sin dårligste vits. Den første som ler, tar 1. Ler ingen, tar ' + p.n + ' 1.'; } },
+    { id: 'p25aldri', e: '🙋', t: 'Jeg har aldri …', d: '', w: 3, run: function (c) { var p = pk(pl()); c.d = p.n + ' sier noe ' + p.n + ' aldri har gjort. Alle som har gjort det, tar 1.'; } },
+    { id: 'p25kat', e: '🗂️', t: 'Kategorien', d: '', w: 3, run: function (c) { var p = pk(pl()); c.d = p.n + ' velger en kategori, for eksempel ostetyper. Ta det rundt bordet. Den som ikke kommer på noe, tar 1.'; } },
+    { id: 'p25robot', e: '🤖', t: 'Robotstemmen', d: '', w: 2, run: function (c) { var p = pk(pl()); c.d = p.n + ' snakker som en robot til neste slurkerunde. Glemmer ' + p.n + ' det, tar ' + p.n + ' 1.'; } },
+    { id: 'p25bytt', e: '🔁', t: 'Stolleken', d: 'Alle reiser seg og bytter plass. Den siste som sitter ned, tar 1.', w: 2 },
+    { id: 'p25skaal', e: '🥂', t: 'Skål for deg', d: '', w: 3, run: function (c) { var t = two(); c.d = t[0].n + ' skåler for ' + t[1].n + ' og sier hvorfor. Begge tar 1.'; sip(t[0].k, 1, 'Skål for ' + t[1].n); if (t[1].k !== t[0].k) { sip(t[1].k, 1, 'Skål fra ' + t[0].n); } } },
+    { id: 'p25rik', e: '💸', t: 'Rikmannsskatten', d: '', w: 2, run: function (c) { var p = top(); if (!p) { return; } c.d = p.n + ' leder og deler ut 2 slurker til hvem ' + p.n + ' vil. Velg med omhu.'; try { E.fmGiveLater(p.k, 2, 'Rikmannsskatten'); } catch (e) {} } },
+    { id: 'p25stille', e: '🤫', t: 'Stille i salen', d: 'Helt stille i ti sekunder. Den som bryter stillheten, tar 1. Elgen teller.', w: 3 },
+    { id: 'p25dialekt', e: '🗣️', t: 'Dialektkortet', d: '', w: 2, run: function (c) { var p = pk(pl()); c.d = p.n + ' sier «skål for elgen» på tre dialekter. Klarer ' + p.n + ' det, deler ' + p.n + ' ut 1. Ellers tar ' + p.n + ' 1.'; } },
+    { id: 'p25tvilling', e: '👯', t: 'Tvillingene', d: '', w: 3, run: function (c) { var t = two(); c.d = t[0].n + ' og ' + t[1].n + ' sier et tall fra 1 til 5 samtidig. Likt: alle andre tar 1. Ulikt: dere to tar 1.'; } },
+    { id: 'p25sist', e: '🏠', t: 'Sist hjem', d: 'Alle peker samtidig: hvem drar sist hjem i kveld? Flest pek tar 1.', w: 3 },
+    { id: 'p25sang', e: '🎶', t: 'Allsang', d: '', w: 2, run: function (c) { var p = pk(pl()); c.d = p.n + ' synger første linje i en sang. Den som synger neste linje først, deler ut 1. Ingen? Alle tar 1.'; } },
+    { id: 'p25ordkjede', e: '🔗', t: 'Ordkjeden', d: '', w: 2, run: function (c) { var p = pk(pl()); c.d = p.n + ' sier et ord. Neste sier et ord som starter på siste bokstav. Den som stopper opp, tar 1.'; } },
+    { id: 'p25kompis', e: '🫂', t: 'Bestevennen', d: '', w: 2, run: function (c) { var p = pk(pl()); c.d = p.n + ' peker på den i rommet ' + p.n + ' kjenner best. Svarer den feil på et spørsmål om ' + p.n + ', tar den 1.'; } },
+    { id: 'p25eksamen', e: '🧠', t: 'Hoderegning', d: '', w: 2, run: function (c) { var a = 6 + Math.floor(Math.random() * 7), b = 6 + Math.floor(Math.random() * 7); c.d = 'Hva er ' + a + ' × ' + b + '? Den siste som roper riktig svar, tar 1.'; } }
+  ];
+  var RULES = ['Den som sier «altså», tar 1. Altså.', 'Ingen får si «jeg». Si «denne elgen» i stedet. Feil koster 1.', 'Hver gang noen sier «skål», må alle si «elg!». Den siste tar 1.', 'Den som går på do, må si «elgen kaller» først. Glemmer du det, tar du 1.', 'Alle må rope «hei hå!» når elgen sier navnet ditt. Glemmer du det, tar du 1.', 'Ingen får krysse armene. Den som gjør det, tar 1.', 'Den som sier «sant», tar 1. Sant.', 'Alle må snakke med lav stemme. Den som roper, tar 1.', 'Den som sier et tall høyt, tar 1. Bruk fingrene.', 'Den som berører ansiktet sitt, tar 1. Det blir vanskeligere enn du tror.'];
+  var CMD = ['Rop «JEG ELSKER BRUNOST»!', 'Lag en sel-lyd!', 'Gjør en robot-dans!', 'Klapp på låret to ganger!', 'Si «elg» baklengs!', 'Vis tunga!', 'Lat som du er en flamingo!', 'Gi deg selv en klem!', 'Lag en hjerteform til elgen!', 'Si «hei hå» som en pirat!', 'Ta deg i øret!', 'Rist på hodet som en hund!', 'Hvisk «skål»!', 'Gjør en armhevning i lufta!', 'Lat som du padler kajakk!', 'Bjeff!', 'Si navnet til den til venstre!', 'Lag en sur grimase!', 'Klapp over hodet!', 'Si «mjau» på dyp stemme!'];
+  function add(list, items, key) { if (!list) { return; } items.forEach(function (x) { var id = key ? x[key] : x; if (!list.some(function (y) { return (key ? y[key] : y) === id; })) { list.push(x); } }); }
+  add(E.S8A.FM_CARDS, CARDS, 'id'); add(E.S8A.FM_RULES, RULES); add(window.__s8CC, CMD);
+  // husk brukte kort på tvers av kvelder
+  try { var L = JSON.parse(localStorage.getItem('elgS8fmr') || '[]'); if (Array.isArray(L)) { window.__s8fmr = L; } } catch (e) {}
+  var lastS = '';
+  setInterval(function () { try { var s = JSON.stringify(window.__s8fmr || []); if (s !== lastS) { lastS = s; localStorage.setItem('elgS8fmr', s); } } catch (e) {} }, 3000);
+})();
+
+/* ===== del 26 (29.12 kveld): de kjedeligste skolespørsmålene i quiz og Gjettometer byttet ut ===== */
+(function () {
+  var QZ = {
+    'Hva heter hovedstaden i Australia?': ['Hva var det første Amazon solgte på nett?', 'En bok', ['En kaffetrakter', 'En gummikylling', 'En DVD']],
+    'Hvilken planet er nærmest sola?': ['Hva kalles en flokk flamingoer på engelsk?', 'A flamboyance', ['A party', 'A blush', 'A pinkie']],
+    'Hva heter verdens lengste elv, ifølge de fleste lister?': ['Hva fant en sveitser på etter å ha plukket borrer av hunden sin?', 'Borrelås', ['Glidelås', 'Teip', 'Trykknapp']],
+    'Hva er det kjemiske tegnet for gull?': ['Hva tror forskere at sild bruker fisene sine til?', 'Å snakke sammen', ['Å svømme fortere', 'Å skremme hval', 'Å holde varmen']],
+    'Hva heter verdens største hav?': ['Hvilket av disse dyrene kan ikke kaste opp?', 'Rotta', ['Hunden', 'Katten', 'Kua']],
+    'Hva er verdens raskeste landdyr?': ['Hva heter lukta av regn på tørr jord?', 'Petrikor', ['Regnose', 'Akvadør', 'Mosling']],
+    'Hva heter den største planeten i solsystemet?': ['Hva var en «computer» før datamaskinene kom?', 'Et menneske som regnet', ['En regnemaskin av tre', 'En robot', 'En kalkulator']],
+    'Hva står «www» for i nettadresser?': ['Hva betydde ordet «vindu» opprinnelig?', 'Vindøye', ['Lysluke', 'Vindvegg', 'Kikkhull']],
+    'Hvor mange bein har et insekt?': ['Hva var den lille lomma i jeans laget for?', 'Lommeur', ['Fyrstikker', 'Bussmynter', 'Tyggis']],
+    'Hvilket organ pumper blodet rundt i kroppen?': ['Hva het den blå Twitter-fuglen?', 'Larry', ['Tweety', 'Birdie', 'Jack']],
+    'Hva heter hovedstaden i Canada?': ['Hva fikk ikke Apollo 11-astronautene, så de signerte autografer i stedet?', 'Livsforsikring', ['Lønn', 'Pass', 'Parkeringsplass']],
+    'Hva heter hovedstaden i New Zealand?': ['Hva heter frykten for å være uten mobilen?', 'Nomofobi', ['Mobifobi', 'Telefobi', 'Wifiskrekk']],
+    'Hva heter hovedstaden på Island?': ['Hva brukte romerne urin til?', 'Å vaske klær', ['Å bake brød', 'Å tenne lamper', 'Å male hus']],
+    'Hvilket land har form som en støvel?': ['Hvilket dyr har firkantede pupiller?', 'Geita', ['Katten', 'Ugla', 'Hunden']],
+    'Hvilken planet kalles «den røde planeten»?': ['Hvilken bokstav finnes ikke i navnet på noen amerikansk delstat?', 'Q', ['X', 'Z', 'J']],
+    'Hvor mange planeter er det i solsystemet vårt?': ['Hva kaller de en elg i Nord-Amerika?', 'Moose', ['Elk', 'Reindeer', 'Caribou']],
+    'Hva er det kjemiske symbolet for natrium?': ['Hva fant nordmannen Erik Rotheim opp i 1926?', 'Sprayboksen', ['Lynlåsen', 'Kulepennen', 'Tannbørsten']],
+    'Hvilket kontinent ligger Egypt i?': ['Hva får du hvis du krysser en hest og et esel?', 'Et muldyr', ['En ponni', 'En sebra', 'En lama']],
+    'Hva er kroppens største organ?': ['Hva betyr navnet «Lego»?', 'Lek godt', ['Bygg stort', 'Små klosser', 'Lim aldri']],
+    'Hvor mange tangenter har et vanlig piano?': ['Hva heter hesten til Pippi Langstrømpe?', 'Lille Gubben', ['Herr Nilsson', 'Brunsi', 'Sleipner']],
+    'Hvor mange strenger har en vanlig gitar?': ['Hvilket bitte lite dyr har overlevd en tur ut i verdensrommet uten drakt?', 'Bjørnedyret', ['Kakerlakken', 'Mauren', 'Meitemarken']],
+    'Hva heter hovedstaden i Tyrkia?': ['Hvilket dyr kan skyte ut tunga lengre enn sin egen kropp?', 'Kameleonen', ['Maursluken', 'Sjiraffen', 'Frosken']]
+  };
+  var ES = {
+    'Hvor mange minutter varer en fotballkamp uten tilleggstid?': [130, 'Hvor mange liter vann kan en tørst kamel drikke på et kvarter, cirka?', 10, 500, 'liter'],
+    'Hvor mange spillere har et håndballag på banen?': [2, 'Hvor få ganger i minuttet kan hjertet til en blåhval slå når den dykker?', 0, 30, 'slag'],
+    'Hvor mange bokstaver har det norske alfabetet?': [30, 'Hvor mange centimeter kan en loppe hoppe i lengde, cirka?', 1, 200, 'cm'],
+    'Hvor mange strenger har en fiolin?': [1882, 'Hvilket år startet byggingen av Sagrada Família, som fortsatt ikke er ferdig?', 1700, 2000, ''],
+    'Hvor mange sekunder er det i et døgn?': [1400, 'Hvor mange gram veier hjernen til et voksent menneske, cirka?', 200, 5000, 'gram'],
+    'Hvor mange minutter er det i et døgn?': [100000, 'Hvor mange kilometer blodårer har du i kroppen, cirka?', 1000, 1000000, 'km'],
+    'Hvor mange strenger har en vanlig gitar?': [4800, 'Hvor mange år gammelt er verdens eldste kjente tre, cirka?', 100, 20000, 'år'],
+    'Hvor mange ringer er det i OL-symbolet?': [390, 'Hvor fort kan en vandrefalk stupe, cirka?', 50, 1000, 'km/t'],
+    'Hvor mange dager har et skuddår?': [200, 'Hvor mange øyne kan et kamskjell ha?', 0, 500, 'øyne'],
+    'Hvor mange farger sier vi at regnbuen har?': [109, 'Hvor mange ganger bredere enn jorda er sola?', 2, 1000, 'ganger'],
+    'Hvor mange strenger har en vanlig bassgitar?': [8000, 'Hvor mange liter melk gir en norsk melkeku i året, cirka?', 500, 30000, 'liter'],
+    'Hvor mange kanter har en terning?': [107000, 'Hvor mange kilometer i timen suser jorda rundt sola, cirka?', 1000, 1000000, 'km/t']
+  };
+  function swap(arr, qi, map) {
+    if (!Array.isArray(arr)) { return 0; }
+    var n = 0;
+    for (var i = 0; i < arr.length; i++) { var x = arr[i], k = x && x[qi]; if (k && map[k]) { arr[i] = map[k]; n++; } }
+    return n;
+  }
+  try {
+    window.__s8bytt = {
+      quiz: swap(typeof QUIZ !== 'undefined' ? QUIZ : null, 0, QZ),
+      est: swap(typeof EST_Q !== 'undefined' ? EST_Q : null, 1, ES)
+    };
+  } catch (e) {}
 })();
 
 </script>
