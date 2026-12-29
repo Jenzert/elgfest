@@ -30690,6 +30690,11 @@ html.dgLbFew #s-lobby #qrJoin::after{content:"";position:absolute;inset:-6px;bor
 #dgLbSteps .st:first-child{flex:1.55}
 #dgLbSteps .st:nth-child(2),#dgLbSteps .st:nth-child(3){flex:1}
 #dgLbSteps .st b{font-size:14.5px}
+/*LOB2: fast sjefslinje nederst på mobilen*/
+#dgVipBar{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:9000;display:flex;align-items:center;gap:10px;padding:12px 16px;border:0;border-radius:18px;background:linear-gradient(180deg,#ffd36b,#f0a92b);color:#2a1a02;box-shadow:0 10px 28px rgba(0,0,0,.5),0 0 0 3px rgba(255,211,107,.35);font:inherit;text-align:left;animation:dgVbIn .45s cubic-bezier(.2,1.5,.4,1) both;cursor:pointer}
+@keyframes dgVbIn{from{opacity:0;transform:translateY(30px)}}
+#dgVipBar span{font-size:26px}#dgVipBar b{font-size:17px;font-weight:900}#dgVipBar small{margin-left:auto;font-size:14px;font-weight:800;animation:dgVbBob 1.2s ease-in-out infinite}
+@keyframes dgVbBob{50%{transform:translateY(3px)}}
 
 </style>
 <script id="studioJs">/* STUDIO: legger studio-lagene inn i #stage .bg og slår dem på utenfor lobbyen */
@@ -35746,6 +35751,22 @@ setInterval(function () {
       strip.innerHTML = '<div class="st go"><i>👑</i><span><b>' + (vp ? esc(vp.n) + ' er sjef' : 'Sjefen') + '</b><small>trykker «Alle er med!» på mobilen når alle har kommet</small></span></div>' +
         '<div class="st sm"><i>+</i><span><b>Flere?</b><small>' + (url ? esc(url) : 'Skann QR-en') + '</small></span></div>';
     }
+  }, 400);
+})();
+/*LOB2: sjefens mobil i lobbyen – «Du er sjefen»-boksen med startknappen ligger under kanten på en vanlig iPhone. Så lenge den ikke synes,
+  står en fast gullstripe nederst: «👑 Du er sjefen · Start spillet ↓», og et trykk ruller ned til boksen*/
+(function () {
+  if (window.__elg && window.__elg.H) { return; }
+  var bar = null;
+  setInterval(function () {
+    var S = window.__phS, ps = S && S.ps, vb = document.querySelector('#phone .vipb');
+    var on = ps && ps.ph === 'lobby' && ps.vip && ps.vip === S.key && vb && !document.querySelector('#phone #nameIn');
+    var hid = false; if (on) { var r = vb.getBoundingClientRect(), vh = (window.visualViewport ? window.visualViewport.height : window.innerHeight); hid = r.top > vh - 90; }
+    if (on && hid) {
+      if (!bar) { bar = document.createElement('button'); bar.type = 'button'; bar.id = 'dgVipBar'; bar.addEventListener('click', function () { var v = document.querySelector('#phone .vipb'); if (v) { v.scrollIntoView({ behavior: 'smooth', block: 'center' }); } if (navigator.vibrate) { try { navigator.vibrate(10); } catch (e) {} } }); document.body.appendChild(bar); }
+      var n = (ps.pl || []).length, txt = '<span>👑</span><b>Du er sjefen</b><small>' + (n >= 3 ? 'Start spillet her ↓' : 'Velg spill ↓ · ' + n + ' av 3 inne') + '</small>';
+      if (bar.dataset.t !== txt) { bar.dataset.t = txt; bar.innerHTML = txt; }
+    } else if (bar) { bar.remove(); bar = null; }
   }, 400);
 })();
 
