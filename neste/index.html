@@ -9203,10 +9203,10 @@ var pal = PAL[i][L[6]], sc = new THREE.Scene(); lights(sc); kLit(sc); /*FIGUR3-L
 var b = side < 0 ? ARM_BOX.l : ARM_BOX.r;
 return (cache[k] = shot(sc, b[0], b[1], b[2], b[3]));
 }
-/*HENR-FIG*/ function full3d(i, mood, c, L, o) { o = o || {}; L = lookPad(L); /*FIGUR3-3D*/ if (!window.__ikkeFigur3) { c = kDeep(c); } var pal = PAL[i][L[6]], root = new THREE.Group(), g = new THREE.Group(); g.rotation.y = -0.08; root.add(g);
-reseed(i + 40); tail(g, i, pal, L); torso(g, stilTop(i, L[2]), c, i, pal, L); if (!o.sit) { lower(g, stilLeg(i, L[3]), c, i, pal); shoesS(g, c, i); } /*STIL-3D*/ /*STIL-SKO-3D*/
+/*HENR-FIG*/ function full3d(i, mood, c, L, o) { o = o || {}; L = lookPad(L); var pal = PAL[i][L[6]], root = new THREE.Group(), g = new THREE.Group(); g.rotation.y = -0.08; root.add(g);
+reseed(i + 40); tail(g, i, pal, L); torso(g, L[2], c, i, pal, L); if (!o.sit) { lower(g, L[3], c, i, pal); shoes(g, c); }
 g.add(cyl(8, 9.5, 8, furLimb(pal.h), 0, TY + 17, -1, 24)); if (i === 6) { var sp = new THREE.Group(); sp.position.set(0, TY + 2, -3); sp.scale.set(0.8, 0.92, 0.75); spines(sp, pal, 18, true); g.add(sp); } neckwear(g, L[4], i, c, pal);
-var arms = [-1, 1].map(function (sd) { var a = armGroup(sd, stilTop(i, L[2]), c, i, pal, sd > 0 ? L[5] : 0) /*STIL-3DA*/, sx = (sd < 0 ? SH.l[0] : SH.r[0]) - 50, sy = 70 - SH.l[1], pv = new THREE.Group(); pv.position.set(sx, sy, 0); a.position.set(-sx, -sy, 0); pv.add(a); pv.rotation.y = -0.08; root.add(pv); return pv; });
+var arms = [-1, 1].map(function (sd) { var a = armGroup(sd, L[2], c, i, pal, sd > 0 ? L[5] : 0), sx = (sd < 0 ? SH.l[0] : SH.r[0]) - 50, sy = 70 - SH.l[1], pv = new THREE.Group(); pv.position.set(sx, sy, 0); a.position.set(-sx, -sy, 0); pv.add(a); pv.rotation.y = -0.08; root.add(pv); return pv; });
 var hp = new THREE.Group(); hp.position.set(0, TY + 20, 0); root.add(hp); var hh = (typeof dyrHead === 'function' && dyrHead(i, mood, L, c, true)) || head(i, mood, L, c); hh.position.set(0, 8 - (TY + 20), 0); hh.rotation.set(0.05, -0.1, 0); hp.add(hh);
 root.traverse(function (m) { if (m.isMesh) { m.castShadow = true; } });
 return { g: root, head: hp, h: hh, armL: arms[0], armR: arms[1] }; }
@@ -19312,6 +19312,8 @@ kw3HeroFrame = function (t, dt) {
     if (onW) { var uu = t - K.heroT, ee = kb3Sm(0, 0.9, uu), ov = 1 + 0.12 * Math.sin(Math.min(1, uu / 0.9) * Math.PI); sb.position.set(hgo.position.x, hgo.position.y, hgo.position.z + 0.1); var hs = hgo.scale.x / 2.6; sb.scale.setScalar(Math.max(0.001, hs * 3.0 * ee * ov));
       var dk = 1 - 0.66 * ee; K.figs.forEach(function (f2, n2) { if (n2 !== K.heroI && f2.s && f2.s.material) { f2.s.material.color.setScalar(dk); } }); sb.rotation.z = uu * 0.18; sb.material.opacity = (K.mode === 'lead' || K.mode === 'aw' ? 0.42 : 0.5) * ee; sb.material.color.setHex(SBC[K.mode]); if (K.mode === 'lead') { sb.rotateZ(-uu * 0.5); } if (K.mode === 'ko') { sb.rotateZ(uu * 0.6); } if (K.mode === 'gavel') { sb.scale.multiplyScalar(1 + 0.06 * Math.sin(uu * 5)); } sb.lookAt(K.cam.position); sb.rotateZ(uu * 0.18); }
     else { sb.material.opacity = 0; sb.position.set(0, -50, -50); } }
+  // SPY1: oppstillingen i Elgposter var nesten svart før avsløringen, så ingen så hvem som sto der. Mistenkte får et kaldt, lyst vaskelys til spionen avsløres, så går det mykt ned igjen.
+  if (K.mode === 'spy' && K.wash && !window.__spyLysOld) { if (K.__spyW0 == null) { K.__spyW0 = K.wash.intensity; } var sk = K.won >= 0 ? Math.max(0, Math.min(1, (t - K.won) / 0.8)) : 0, wi = (window.__spyWI || 11) * (1 - sk) + K.__spyW0 * sk; K.wash.intensity = wi; K.wash.color.setHex(sk < 0.5 ? 0xa8d8a0 : 0x6a8a5a); } else if (K.__spyW0 != null && K.mode !== 'spy') { K.__spyW0 = null; }
   // vinnerscenen: det røde vaskelyset (14) farget 3D-figurene helt røde, så pels og uttrykk forsvant. Dempes til 5,5 som i de andre scenene.
   if ((K.mode === 'win' || K.mode === 'lead') && K.wash && !window.__kw3WashOld && K.wash.intensity > 5.5) { K.wash.intensity = 5.5; K.wash.color.setHex(0xff8a96); }
   if (!K.__coneFix && K.sc) { K.__coneFix = 1; K.sc.traverse(function (o) { var m = o.material, g = o.geometry; if (o.isMesh && m && g && g.type === 'CylinderGeometry' && m.blending === THREE.AdditiveBlending && m.side === THREE.DoubleSide && !window.__kw3ConeOld) { m.side = THREE.BackSide; m.color.multiplyScalar(1.6); m.needsUpdate = true; } }); }
