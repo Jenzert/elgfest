@@ -19862,6 +19862,10 @@ if (typeof KW3_TRL !== 'undefined' && KW3_TRL.raad && !KW3_TRL.raad.__t1) { (fun
   R.b = function (K, g, font) { var A = ob(K, g, font); try { if (!window.__trlRaadOld) { A.moon.scale.setScalar(1.35); A.eyes.forEach(function (e) { e.g.scale.setScalar(1.7); }); } } catch (e) {} return A; };
   R.f = function (K, A, t, dt) { of(K, A, t, dt); if (window.__trlRaadOld) { return; } try { A.ml.intensity *= 2.0; K.sc.fog.density = 0.03; } catch (e) {} };
 })(KW3_TRL.raad); }
+// TRL2: Svarduell-traileren: duellantene stod små helt ute i kantene med mye svart rundt. De står nå lenger fram og 1,22× større. window.__trlSvarOld = gammel.
+if (typeof KW3_TRL !== 'undefined' && KW3_TRL.svar && !KW3_TRL.svar.__t2) { (function (R) { var of = R.f; R.__t2 = 1;
+  R.f = function (K, A, t, dt) { of(K, A, t, dt); try { K.figs.forEach(function (f, i) { if (!f.__bs) { f.__bs = f.s.scale.clone(); } if (window.__trlSvarOld) { f.s.scale.copy(f.__bs); return; } var sd = i ? 1 : -1; f.s.scale.set(f.__bs.x * 1.22, f.__bs.y * 1.22, 1); f.s.position.set(sd * 4.5, 0, 2.2); f.sh.position.set(sd * 4.5, 0.03, 2.2); f.sh.scale.set(1.22, 0.49, 1.22); }); } catch (e) {} };
+})(KW3_TRL.svar); }
 window.__kw3ElgTest = function (ts, wonAt) { var ps = kqPlayers().slice(0, 6), K = kw3Ready(ps, [ps[0].k]); if (!K) { return null; } K.t0 = performance.now(); var o = []; ts.forEach(function (t) { if (wonAt != null && t >= wonAt && K.won < 0) { kw3Won(); K.won = wonAt; } kw3Frame(t, 0.016); o.push(K.cv.toDataURL('image/jpeg', 0.85)); }); return o; };
 window.__kw3WinHeroTest = function (n, idx, ts) { var ps = kqPlayers().slice(0, n), K = kw3Ready(ps, [ps[idx].k]); if (!K) { return null; } K.t0 = performance.now(); kw3Won(); K.won = 0.8; kw3Hero(idx, ps[idx].c); K.heroT = 1.5; var o = []; ts.forEach(function (t) { kw3Frame(t, 0.016); o.push(K.cv.toDataURL('image/jpeg', 0.8)); }); return o; };
 })();
