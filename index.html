@@ -17525,12 +17525,12 @@ async function kinoMatch(txt, ak) {
   var seq = [], others = ps.filter(function (p) { return p.k !== ak; });
   for (var i = 0; i < 16; i++) { seq.push(others[i % others.length].k); if (i % 3 === 2) { seq.push(ak); } }
   /*KMKORT1*/ var KN = Date.now(); if (KN - (window.__kmLast || 0) > 240000) { window.__kmN = 0; } window.__kmLast = KN; window.__kmN = (window.__kmN || 0) + 1; var KS = window.__kmN >= 3 && !window.__kmOld;
-  seq = seq.slice(0, KS ? 7 : 15); seq.push(ak);
+  seq = seq.slice(0, KS ? 7 : 15); seq.push(ak); var DEC = null, NEI = null; /*KMDECO1*/ try { window.__kmdN = (window.__kmdN || 0) + 1; if (!window.__kmDecoOld && others.length && (window.__kmDecoVar === 'deco' || (window.__kmDecoVar !== 'vanlig' && window.__kmdN % 3 === 2))) { DEC = others[Math.floor(Math.random() * others.length)].k; seq.splice(seq.length - 1, 0, DEC); } } catch (e) { DEC = null; }
   var t = KS ? 450 : 700, d = KS ? 80 : 55, cur = null;
   seq.forEach(function (k, i) {
-    var last = i === seq.length - 1;
-    later(t, function () { if (!w.isConnected) { return; } if (cur) { cur.classList.remove('on'); } cur = figs[k]; cur.classList.add('on'); if (W3) { kw3LinOn(k); } var p = P(k); nm.textContent = p ? p.n : '?'; pc.textContent = last ? '99,7 % samsvar' : 'Søker … ' + Math.min(96, Math.round(i / seq.length * 100 + Math.random() * 9)) + ' %'; try { SFX.play('tick'); } catch (e) {} if (last) { w.classList.add('lock'); if (W3) { kw3LinLock(); } if (!window.__mobCueOld) { kqCue('skrev', ak); } try { SFX.play('ding'); } catch (e) {} later(260, function () { if (w.isConnected) { hit.classList.add('on'); try { SFX.play('stamp'); } catch (e) {} } }); } });
-    t += d; d = Math.min(260, d * 1.17);
+    var last = i === seq.length - 1, deco = !!DEC && i === seq.length - 2;
+    later(t, function () { if (!w.isConnected) { return; } if (cur) { cur.classList.remove('on'); } if (deco) { w.classList.add('deco'); NEI = kqE(w, 'kqmanei', 'Feil spor!'); later(720, function () { if (NEI && w.isConnected) { NEI.classList.add('on'); try { SFX.play('buzz'); } catch (e) {} } }); } else if (NEI) { if (window.__kmDecoHold) { return; } NEI.remove(); NEI = null; w.classList.remove('deco'); } cur = figs[k]; cur.classList.add('on'); if (W3) { kw3LinOn(k); } var p = P(k); nm.textContent = p ? p.n : '?'; pc.textContent = last ? '99,7 % samsvar' : deco ? '71 % samsvar …' : 'Søker … ' + Math.min(96, Math.round(i / seq.length * 100 + Math.random() * 9)) + ' %'; try { SFX.play('tick'); } catch (e) {} if (last) { w.classList.add('lock'); if (W3) { kw3LinLock(); } if (!window.__mobCueOld) { kqCue('skrev', ak); } try { SFX.play('ding'); } catch (e) {} later(260, function () { if (w.isConnected) { hit.classList.add('on'); try { SFX.play('stamp'); } catch (e) {} } }); } });
+    t += deco ? 1350 : d; d = Math.min(260, d * 1.17);
   });
   try { await wait(t + (KS ? 1150 : 1900)); w.classList.add('out'); await wait(420); } finally { if (W3) { kw3Stop(); } setTimeout(function () { if (w.parentNode) { w.remove(); } }, 600); }
 }
@@ -33267,6 +33267,13 @@ html[data-kul=bar] #phone::before{background-image:url(/elgfest/studio/m-bar.jpg
 .kq.kqtm .kqtmoops{position:absolute;left:50%;top:468px;z-index:30;transform:translateX(-50%) rotate(-5deg);padding:8px 22px;border:4px solid #ff4a3a;border-radius:8px;color:#ff5a4a;background:rgba(20,6,6,.82);font:900 34px var(--display);letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;animation:kqTmOops .28s cubic-bezier(.2,1.5,.4,1) both}
 .kq.kqtm .kqtmoops.gone{opacity:0;transition:opacity .25s}
 @keyframes kqTmOops{0%{opacity:0;scale:1.8}100%{opacity:1;scale:1}}
+/*KMDECO1: feil spor i Håndskriftanalysen*/
+.kqma .kqmanei{position:absolute;left:190px;top:-34px;font:900 46px/1 var(--display);color:#ff5a4a;border:6px solid #ff5a4a;border-radius:12px;padding:8px 18px 4px;text-transform:uppercase;letter-spacing:.06em;transform:rotate(8deg) scale(2.4);opacity:0;z-index:3;white-space:nowrap;text-shadow:0 0 20px rgba(255,80,60,.6);background:rgba(24,6,6,.6)}
+.kqma.k3 .kqmanei{left:390px;top:200px}
+.kqma .kqmanei.on{animation:kqMaNei .26s cubic-bezier(.6,0,.4,1) forwards}
+@keyframes kqMaNei{to{opacity:1;transform:rotate(8deg) scale(1)}}
+.kqma.deco .kqmapc{color:#ffb547}
+.kqma .kqmanei,.kqma.k3 .kqmanei{left:50%;top:548px;margin-left:-170px;width:340px;text-align:center;box-sizing:border-box;z-index:40}
 
 </style>
 <script id="filmJs">
