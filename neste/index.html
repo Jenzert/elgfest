@@ -16916,7 +16916,7 @@ async function kinoMeasure(ans, q) {
   later(2250, function () {
     if (!w.isConnected) { return; }
     var win = lanes[1], lose = lanes[0];
-    w.classList.add('hit'); win.ln.classList.add('best'); if (tie) { lose.ln.classList.add('best'); } else { lose.ln.classList.add('dim'); }
+    w.classList.add('hit'); if (!window.__mobCueOld) { try { kqCue('maal', top[0], nail ? '1' : ''); } catch (e) {} } win.ln.classList.add('best'); if (tie) { lose.ln.classList.add('best'); } else { lose.ln.classList.add('dim'); }
     if (W3) { kw3Ko('hit'); kw3Won(); }
     try { figMood(win.fig.firstChild, 'happy'); if (tie) { figMood(lose.fig.firstChild, 'happy'); } } catch (e) {}
     try { SFX.play(nail ? 'bang' : 'ding'); SFX.play('stamp'); } catch (e) {}
@@ -23509,6 +23509,7 @@ function kqPhoneCue(root, ps, me) {
     /*MOBCUE2*/ solgt: mine ? ['l', '🔨', 'SOLGT!', 'Til deg for 🌰 ' + (c.k2 || ''), [60, 40, 60, 40, 260]] : ['k', '🔨', 'Solgt!', nm + ' kjøpte', [90]],
     skrev: mine ? ['a', '🔎', 'Avslørt!', 'Håndskriften var din', [300, 100, 300]] : ['a', '🔎', 'Skrevet av', nm, [100]],
     /*MOBCUE3*/ pris: mine ? ['v', '🏆', 'Du fikk en pris!', c.k2 || '', [60, 40, 60, 40, 300]] : ['l', '🏆', 'Kveldens pris', nm + ' · ' + (c.k2 || ''), [70]],
+    /*MOBCUE4*/ maal: mine ? ['v', '📏', c.k2 === '1' ? 'SPIKRET!' : 'Nærmest!', c.k2 === '1' ? 'Rett på prikken' : 'Ditt svar var nærmest', [60, 40, 60, 40, 260]] : ['l', '📏', 'Målfoto', nm + (c.k2 === '1' ? ' spikret det' : ' var nærmest'), [80]],
     felt: mine ? ['f', '🫎', 'FELT', 'Du er ute av Skogsrådet', [500, 250, 500]] : ['f', '🫎', 'FELT', nm + ' er ute', [140]]
   }[c.t];
   if (!S) { return; }
