@@ -19468,6 +19468,8 @@ kw3HeroFrame = function (t, dt) {
   var K0 = KW3, sh = 0; if (K0 && K0.heroI != null && K0.heroI >= 0 && !window.__kw3DollyOld) { var ov = t - K0.heroT - 2.2; if (ov > 0) { sh = ov - 0.5 * (1 - Math.exp(-ov / 0.5)); K0.heroT += sh; } }
   try { oHF(t, dt); } finally { if (sh) { K0.heroT -= sh; } }
   var K = KW3; if (!K) { return; } if (!K.__ltOn) { ltInstall(K); }
+  /* KAM1: kamerastøt i det vinneren avsløres (rask zoom inn + liten risting som klinger av på 0,6 s), så avsløringen får et slag. window.__kam1Old = gammel. */
+  if (!window.__kam1Old && K.won >= 0 && (K.mode === 'win' || K.mode === 'lead' || K.mode === 'gavel' || K.mode === 'spy')) { var dk = t - K.won; if (dk >= 0 && dk < 0.7) { var ak = Math.exp(-dk * 5) * Math.sin(Math.min(1, dk / 0.07) * Math.PI / 2); K.cam.fov -= 6.5 * ak; K.cam.position.x += 0.14 * ak * Math.sin(dk * 70); K.cam.position.y += 0.08 * ak * Math.cos(dk * 55); K.cam.updateProjectionMatrix(); } }
   // VINNER-LØFT: strålekrans i gull bak vinneren som folder seg ut og roterer sakte, de andre figurene trer tilbake i mørket
   if (K.__sb) { var sb = K.__sb, hgo = K.hg && K.hg.glow, SBC = { win: 0xffd27a, lead: 0x9cffd0, gavel: 0xffe6a0, ko: 0xff9a4a }, onW = SBC[K.mode] != null && !(K.mode === 'lead' && window.__lederLoftOld) && !window['__sbOld_' + K.mode] && K.heroI != null && K.heroI >= 0 && hgo && !window.__vinnerLoftOld;
     if (onW) { var uu = t - K.heroT, ee = kb3Sm(0, 0.9, uu), ov = 1 + 0.12 * Math.sin(Math.min(1, uu / 0.9) * Math.PI); sb.position.set(hgo.position.x, hgo.position.y, hgo.position.z + 0.1); var hs = hgo.scale.x / 2.6; sb.scale.setScalar(Math.max(0.001, hs * 3.0 * ee * ov));
