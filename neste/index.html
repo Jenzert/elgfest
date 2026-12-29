@@ -30459,6 +30459,21 @@ html[data-kul=bar] #phone::before{background-image:url(/elgfest/studio/m-bar.jpg
       disposeAll(bs);
     } catch (e) { if (window.console) { console.warn('fm3 tjuv', e); } }
   }
+  function fmChunk(k, g, done) {
+    var U = g.userData, br = (U && U.ok && U.no && !window.__fmw2Old) ? [[true, false], [false, true]] : [null], list = [], bi = 0, ci = 0, N = 3;
+    g.traverse(function (o) { if (o.isMesh || o.isPoints || o.isSprite || o.isLine) { list.push(o); } });
+    function prep() { Object.keys(F.props).forEach(function (q) { F.props[q].visible = q === k; }); g.visible = true; }
+    function step() {
+      if (!F || LIVE || (window.__warmOk && !window.__warmOk())) { idle(step, 1500); return; }
+      if (bi >= br.length) { try { prep(); F.R.render(F.sc, F.cam); } catch (e) {} g.visible = false; done(); return; }
+      var vis = list.map(function (o) { return o.visible; }), b = br[bi], ov, nv;
+      try { prep(); if (b) { ov = U.ok.visible; nv = U.no.visible; U.ok.visible = b[0]; U.no.visible = b[1]; } list.forEach(function (o, n) { if (n < ci || n >= ci + N) { o.visible = false; } }); F.R.compile(F.sc, F.cam); } catch (e) {}
+      finally { list.forEach(function (o, n) { o.visible = vis[n]; }); if (b) { U.ok.visible = ov; U.no.visible = nv; } g.visible = false; }
+      ci += N; if (ci >= list.length) { ci = 0; bi++; }
+      idle(step, 40);
+    }
+    step();
+  }
   function warmOne() {
     if (!F || F_BAD) { return; }
     if (LIVE || (window.__warmOk && !window.__warmOk())) { idle(warmOne, 3000); return; }
@@ -30469,6 +30484,8 @@ html[data-kul=bar] #phone::before{background-image:url(/elgfest/studio/m-bar.jpg
     var fest = []; try { if (window.__elg && window.__elg.PASK && window.__elg.PASK.on) { fest.push('eg'); } if (document.documentElement.classList.contains('jul') || /jul/i.test(document.body.className)) { fest.push('gf'); } } catch (e) {}
     var k = (GW[gm] || []).concat(fest, ['sw', 'wp', 'kn', 'dr', 'fp', 'pw', 'nx', 'vs', 'x2', 'bl']).concat(Object.keys(PROPS)).filter(function (q) { return !F.props[q] && !F.fail[q] && !F.warm[q]; })[0]; if (!k) { return; }
     F.warm[k] = 1;
+    /*FMW3: forvarmingen kompilerte en hel overgang (5–15 shaderprogram) i én jafs mens gjestene stemte/skrev (testtråden: 1,1 s bilde i Svarduells stemmerunde på Macen). Nå tre mesher om gangen i ledig tid, så hvert stykke er kort. window.__fmw3Old = gammel. */
+    if (!window.__fmw3Old) { var g3 = null; try { g3 = ensure(k); } catch (e) { F.fail[k] = 1; } if (g3) { fmChunk(k, g3, function () { idle(warmOne, 250); }); return; } idle(warmOne, 250); return; }
     try { var g = ensure(k); if (g) { Object.keys(F.props).forEach(function (q) { F.props[q].visible = q === k; }); g.visible = true; F.R.compile(F.sc, F.cam); F.R.render(F.sc, F.cam); /*FMW2: overganger med to utfall (kd: ok/no) har egne lys i hver gren, så hver gren for seg gir andre shaderprogram. Varm begge.*/ var U = g.userData; if (U && U.ok && U.no && !window.__fmw2Old) { var ov = U.ok.visible, nv = U.no.visible; U.ok.visible = true; U.no.visible = false; F.R.compile(F.sc, F.cam); U.ok.visible = false; U.no.visible = true; F.R.compile(F.sc, F.cam); U.ok.visible = ov; U.no.visible = nv; } g.visible = false; } } catch (e) { F.fail[k] = 1; }
     idle(warmOne, 250);
   }
