@@ -18398,7 +18398,7 @@ function kw3CatFrame(t, dt) {
   // kamera: lavt foran banen, følger skjorta, svinger inn til forsidebilde ved posering
   var hz = kb3Sm(0, 0.7, pz >= 0 ? pz : -1), cx = 1.4 * (1 - hz) + 0.3 * Math.sin(t * 0.4) * (1 - hz), cy = 2.4 + 0.6 * we + 0.6 * hz, cz = z + 12.5 - 1.5 * we + 4.7 * hz;
   K.cam.position.set(cx, cy, cz); K.cam.lookAt(0, 3.5 - 0.15 * hz, z); K.cam.fov = 36 - 2 * we - 5 * hz; K.cam.updateProjectionMatrix();
-  K.figs.forEach(function (f, i) { var sd = i ? 1 : -1; f.s.position.set(sd * 2.7, f.s.position.y, 1.0); f.sh.position.set(sd * 2.7, 0.03, 1.0); });
+  K.figs.forEach(function (f, i) { var sd = i ? 1 : -1, ci = window.__catInOld ? 1 : kb3Sm(5.5, 9.5, cz - 1.0), cxx = sd * (2.7 + 5.5 * (1 - ci)); /*CATIN1*/ f.s.position.set(cxx, f.s.position.y, 1.0); f.sh.position.set(cxx, 0.03, 1.0); });
 }
 // Takseringen i ekte 3D: maleriet i gullramme under bildelampe, messinglupe som forstørrer ekte penselstrøk, prislapp i snor og fløyelstau
 function kw3Apr(K) {
