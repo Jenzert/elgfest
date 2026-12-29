@@ -14478,7 +14478,7 @@ var names = o.by.map(function (k) { return P(k) ? P(k).n : '?'; }).join(' og '),
 say(fill(vict.length > 1 ? DRAW_LINES.fooled : DRAW_LINES.fooledOne, { n: names, c: vict.length > 2 ? vict.length + ' stykker' : vict.join(' og ') }), 'ler');
 await wait(2500); ball.classList.remove('focus'); ball.classList.add('dim');
 }
-try { var tiL = D.opts.findIndex(function (o) { return o.truth; }); window.__liePk = { t: Object.keys(D.picks).filter(function (k) { return D.picks[k] === tiL; }), f: Object.keys(D.picks).filter(function (k) { return D.picks[k] != null && D.picks[k] !== tiL; }) }; } catch (e) { window.__liePk = null; } if (kinoOk()) { await kinoLie(D.opts); }
+try { var tiL = D.opts.findIndex(function (o) { return o.truth; }); window.__liePk = { t: Object.keys(D.picks).filter(function (k) { return D.picks[k] === tiL; }), f: Object.keys(D.picks).filter(function (k) { return D.picks[k] != null && D.picks[k] !== tiL; }) }; } catch (e) { window.__liePk = null; } if (kinoOk()) { /*LIEFOOL1*/ try { D.opts.forEach(function (o, i) { o.fool = Object.keys(D.picks).filter(function (k) { return D.picks[k] === i && P(k); }).map(function (k) { return P(k).n; }); }); } catch (e) {} await kinoLie(D.opts); }
 var ti = D.opts.findIndex(function (o) { return o.truth; }), tb = balls[ti], right = pickers[ti];
 s.classList.add('on-f'); tb.classList.add('focus'); await wait(500);
 for (var r = 0; r < right.length; r++) { addVoter(tb, right[r]); await wait(240); }
@@ -20303,7 +20303,7 @@ function lognDress(opts) {
   var seq = opts.filter(function (o) { return !o.truth; }).slice(0, 4).concat([tr]);
   var LKS = (window.__lkN || 0) >= 3 && !window.__lieKortOld, PER = LKS ? 420 : 620, t0 = LKS ? 350 : 500;
   w.classList.add('lg1');
-  var cd = kqE(w, 'kqlgcard'), face = kqE(cd, 'kqlgface'), info = kqE(cd, 'kqlginfo'), who = kqE(info, 'kqlgwho'), nm = kqE(info, 'kqlgnm'), qt = kqE(info, 'kqlgq'), st = kqE(cd, 'kqlgst');
+  var cd = kqE(w, 'kqlgcard'), face = kqE(cd, 'kqlgface'), info = kqE(cd, 'kqlginfo'), who = kqE(info, 'kqlgwho'), nm = kqE(info, 'kqlgnm'), qt = kqE(info, 'kqlgq'), fl = kqE(info, 'kqlgfool'), st = kqE(cd, 'kqlgst');
   var liars = [];
   function show(o, i) {
     if (!w.isConnected) { return; }
@@ -20315,18 +20315,18 @@ function lognDress(opts) {
       if (ps.length) { nm.textContent = ps.map(function (q) { return q.n; }).join(' og '); ps.slice(0, 2).forEach(function (q) { lognFace(q, 'kqlgf', face); if (liars.indexOf(q) < 0) { liars.push(q); } }); if (ps.length > 1) { cd.classList.add('two'); } }
       else { nm.textContent = 'Elgen'; kqE(face, 'kqlgchk', '?'); }
     }
-    qt.textContent = '«' + o.x + '»'; cd.classList.add('on');
+    qt.textContent = '«' + o.x + '»'; /*LIEFOOL1*/ fl.textContent = ''; if (!o.truth && o.fool && !window.__lieFoolOld) { fl.textContent = o.fool.length ? 'Lurte ' + (o.fool.length > 2 ? o.fool.length + ' stykker' : o.fool.join(' og ')) : 'Lurte ingen'; fl.className = 'kqlgfool' + (o.fool.length ? ' got' : ''); } cd.classList.add('on');
   }
   var HD = window.__lognHold, dur = seq.length * PER; if (HD != null && HD !== 'row') { setTimeout(function () { show(seq[HD], HD); }, 100); return; }
   if (HD == null) { seq.forEach(function (o, i) { setTimeout(function () { show(o, i); }, T(t0 + (i + 0.5) * PER)); }); }
   setTimeout(function () {
     if (!w.isConnected) { return; } cd.classList.add('gone'); if (HD === 'row') { seq.forEach(function (o) { (o.by || []).forEach(function (k) { var q = P(k); if (q && liars.indexOf(q) < 0) { liars.push(q); } }); }); }
     if (!liars.length) { return; } var row = kqE(w, 'kqlgrow'); kqE(row, 'kqlgrh', liars.length > 1 ? 'Løgnerne' : 'Løgneren');
-    liars.slice(0, 6).forEach(function (q, j) { var c = kqE(row, 'kqlgm', null, '--j:' + j); c.style.setProperty('--pc', q.c || '#FF8FA3'); lognFace(q, 'kqlgmf', c); kqE(c, 'kqlgmn', q.n); });
+    liars.slice(0, 6).forEach(function (q, j) { var c = kqE(row, 'kqlgm', null, '--j:' + j); c.style.setProperty('--pc', q.c || '#FF8FA3'); lognFace(q, 'kqlgmf', c); kqE(c, 'kqlgmn', q.n); var nf = 0; seq.forEach(function (o) { if ((o.by || []).indexOf(q.k) >= 0 && o.fool) { nf += o.fool.length; } }); if (nf && !window.__lieFoolOld) { kqE(c, 'kqlgmb', 'lurte ' + nf); } });
     void row.offsetWidth; row.classList.add('on');
   }, HD === 'row' ? 100 : T(t0 + dur + 450));
 }
-window.__lognTest = function (n) { var ps = kqPlayers(); n = n || 4; var L = ['En pinnsvinfamilie', 'Ost', 'En gammel sykkel', 'Tre elger som spiller kort', 'Kongen']; var o = [{ x: L[0], truth: true, by: [] }]; for (var i = 1; i < n; i++) { o.push({ x: L[i], truth: false, by: [ps[(i - 1) % ps.length].k].concat(i === 2 && ps.length > 3 ? [ps[3].k] : []) }); } return kinoLie(o); };
+window.__lognTest = function (n) { var ps = kqPlayers(); n = n || 4; var L = ['En pinnsvinfamilie', 'Ost', 'En gammel sykkel', 'Tre elger som spiller kort', 'Kongen']; var o = [{ x: L[0], truth: true, by: [] }]; for (var i = 1; i < n; i++) { o.push({ x: L[i], truth: false, fool: ps.slice(i % 3, i % 3 + (i - 1)).map(function (q) { return q.n; }), by: [ps[(i - 1) % ps.length].k].concat(i === 2 && ps.length > 3 ? [ps[3].k] : []) }); } return kinoLie(o); };
 // FOTO1: Fotofinish ender med selve fotoet: et stort målfoto (3D-portretter, målstrek, tidskode) av vinneren, og nummer to bak hvis det var hårfint. window.__foto1Old = gammel.
 if (typeof kinoPhoto === 'function') {
   var oPho = kinoPhoto;
@@ -33083,6 +33083,10 @@ html[data-kul=bar] #phone::before{background-image:url(/elgfest/studio/m-bar.jpg
 .kq.kqfo .kqfonm{position:relative;font:900 40px/1 var(--display);color:#1A1430;max-width:560px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .kq.kqfo .kqfosub{position:relative;margin-top:6px;font:700 18px var(--display);letter-spacing:.06em;text-transform:uppercase;color:#7a6f63}
 .kq.kqfo.close .kqfosub{color:#c0892a}
+.kq.lg1 .kqlgfool{position:relative;margin-top:3px;font:800 14px var(--display);letter-spacing:.08em;text-transform:uppercase;color:#8a8398;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kq.lg1 .kqlgfool.got{color:#ffd166}
+.kq.lg1 .kqlgfool:empty{display:none}
+.kq.lg1 .kqlgmb{position:relative;margin-top:1px;font:800 12px var(--display);letter-spacing:.08em;text-transform:uppercase;color:#ffd166;text-shadow:0 2px 6px #000}
 
 </style>
 <script id="filmJs">
