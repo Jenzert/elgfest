@@ -9397,7 +9397,7 @@ function latStep() {
   // spillerfigurene først: hold de tunge forvarmingene (filmscener, vibe-scenen) unna mens køen har jobber
   window.__wHoldT = Math.max(window.__wHoldT || 0, Date.now() + 900); /*LATFIG-H3c*/
   if (window.__animNow && window.__animNow() && Date.now() - j.t0 < 4000) { setTimeout(latKick, 250); return; }
-  try { var lvH = window.__elg && window.__elg.H; if (!window.__latVcOld && lvH && lvH.vc) { if (!window.__latVcT) { window.__latVcT = Date.now(); } if (Date.now() - window.__latVcT < 150000) { setTimeout(latKick, 700); return; } } else { window.__latVcT = 0; } } catch (eV) {} /*LATVC1*/
+  try { var lvH = window.__elg && window.__elg.H; if (!window.__latVcOld && lvH && (lvH.vc || window.__vcRunning)) { if (!window.__latVcT) { window.__latVcT = Date.now(); } if (Date.now() - window.__latVcT < 150000) { setTimeout(latKick, 700); return; } } else { window.__latVcT = 0; } } catch (eV) {} /*LATVC1*/
   if (window.__latMob() && !window.__latMobGo()) { setTimeout(latKick, 700); return; } /*LATFIG-MOB2*/
   try {
     if (j.st === 0) { FIG3.body(j.i, j.c, j.L); j.st = 1; }
@@ -11021,7 +11021,7 @@ return Math.random() < 0.4;
 function vcGl() { if (vcGl.ok != null) { return vcGl.ok; } try { var c = document.createElement('canvas'); vcGl.ok = !!(window.THREE && typeof buildVibeStage === 'function' && typeof makeKongle === 'function' && (c.getContext('webgl2') || c.getContext('webgl'))); } catch (e) { vcGl.ok = false; } return vcGl.ok; }
 // the moose keeps animating under the black stage; skip its drawing while Kongla has the floor (saves the TV's GPU)
 function vcElk(off) { M(function (e) { var r = e && e.renderer; if (!r) { return; } if (off && !r.__vcOrig) { r.__vcOrig = r.render; r.render = function () {}; } else if (!off && r.__vcOrig) { r.render = r.__vcOrig; delete r.__vcOrig; } }); }
-async function vibeCheck(opt) { H.vcIn = false; H.vcBest = null; H.vcWorst = null; await vibeCheckCore(opt); await fmKongla(); }
+async function vibeCheck(opt) { window.__vcRunning = Date.now(); /*LATVC2*/ try { H.vcIn = false; H.vcBest = null; H.vcWorst = null; await vibeCheckCore(opt); await fmKongla(); } finally { window.__vcRunning = 0; } }
 async function vibeCheckCore(opt) {
 opt = opt || {};
 if (H.vc) { return; }
