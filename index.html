@@ -17254,7 +17254,8 @@ async function kinoKO(wp, lp) {
   later(1050, function () { if (!w.isConnected) { return; } w.classList.add('hit'); if (W3) { kw3Ko('hit'); } kqCue('ko', wp.k, lp.k); if (!W3) { try { figMood(lf, 'sad'); } catch (e) {} } try { SFX.play('bang'); SFX.play('thud'); SFX.play('boing'); SFX.play('kqcrowd', 1); } catch (e) {} shake(w, 22); });
   later(1350, function () { if (w.isConnected) { w.classList.add('txt'); if (W3) { kw3Won(); } else { try { figMood(wf, 'happy'); } catch (e) {} } try { SFX.play('stamp'); SFX.play('fanfare'); } catch (e) {} } });
   later(2350, function () { if (!w.isConnected) { return; } w.classList.add('hero'); if (W3) { kw3Hero(0, wp.c); } kqHero(w, { acc: wp.c, kick: 'Knockout · ' + lp.n + ' ligger i tauene', name: wp.n, tag: 'Mesterbokser', quote: 'Alle stemte på meg. Selvfølgelig.', stats: kqHeroStats(wp, [['Slagkraft', 100, 100]]) }); try { SFX.play('thud'); SFX.play('kqcrowd', 0.6); } catch (e) {} });
-  try { await wait(W3 ? 4900 : 4400); w.classList.add('out'); await wait(420); } finally { if (W3) { kw3Stop(); } setTimeout(function () { if (w.parentNode) { w.remove(); } }, 600); }
+  /*KOKORT1*/ var KON = Date.now(); if (KON - (window.__koLast || 0) > 240000) { window.__koN = 0; } window.__koLast = KON; window.__koN = (window.__koN || 0) + 1; var KOS = window.__koN >= 3 && !window.__koKortOld;
+  try { await wait(KOS ? 3500 : (W3 ? 4900 : 4400)); w.classList.add('out'); await wait(420); } finally { if (W3) { kw3Stop(); } setTimeout(function () { if (w.parentNode) { w.remove(); } }, 600); }
 }
 window.kinoKO = kinoKO;
 
