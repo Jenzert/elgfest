@@ -17664,9 +17664,20 @@ var HVC = {};
 function hvKey(p) { return p.k + '|' + p.a + '|' + p.c + '|' + (typeof LOOK !== 'undefined' && LOOK[p.c] ? String(LOOK[p.c]) : ''); }
 function hvGet(K, p) {
   var key = hvKey(p), H = HVC[key];
-  if (!H || H.K !== K) { H = hvBuild(K, p); H.K = K; H.key = key; HVC[key] = H; K.R.compile(K.sc, K.cam); H.sad.visible = true; K.R.compile(K.sc, K.cam); H.sad.visible = false; }
+  if (!H || H.K !== K) { H = hvBuild(K, p); H.K = K; H.key = key; HVC[key] = H; K.R.compile(K.sc, K.cam); H.sad.visible = true; K.R.compile(K.sc, K.cam); H.sad.visible = false; hvWarm2(K, H); }
   Object.keys(HVC).forEach(function (k) { if (HVC[k] !== H && HVC[k].K === K) { HVC[k].pivot.visible = false; } });
   return H;
+}
+// HENR2: dødsscenene (lyn, gran, ulv) har egne lys i K.dd.g. Med dem synlige får figurens materialer andre shaderprogram, og de ble bygd midt i scenen (20 i ulvescenen). Kompiler derfor også med dødsscenen synlig, og tegn skyggekartet én gang så dybdeprogrammene finnes.
+function hvWarm2(K, H) {
+  if (window.__henr2Old) { return; }
+  var D = null; try { D = kd3Build(K); } catch (e) { D = null; }
+  var pv = H.pivot.visible; H.pivot.visible = true;
+  try {
+    if (D) { var dv = D.g.visible; D.g.visible = true; K.R.compile(K.sc, K.cam); H.sad.visible = true; K.R.compile(K.sc, K.cam); H.sad.visible = false; D.g.visible = dv; }
+    var cv = K.R.domElement; if (K.R.shadowMap && K.R.shadowMap.enabled && !(cv && cv.isConnected)) { K.R.shadowMap.needsUpdate = true; K.R.render(K.sc, K.cam); if (D) { var dv2 = D.g.visible; D.g.visible = true; K.R.shadowMap.needsUpdate = true; K.R.render(K.sc, K.cam); D.g.visible = dv2; } }
+  } catch (e) {}
+  H.pivot.visible = pv;
 }
 function hvWarmAll() {
   var K = KB3; if (!K || !H || !H.players) { return; }
