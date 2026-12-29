@@ -6744,6 +6744,10 @@ var checkM = (function () { var cv = document.createElement('canvas'); cv.width 
   var t = new THREE.CanvasTexture(cv); t.encoding = THREE.sRGBEncoding; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(3, 2);
   return new THREE.MeshPhysicalMaterial({ map: t, metalness: 0, roughness: 0.9, clearcoat: 0.05, clearcoatRoughness: 0.9, envMapIntensity: 0.4 }); })();
 var HATS = {
+  tegn: function (h) { var b = new THREE.Mesh(new THREE.SphereGeometry(0.62, 32, 12), red); b.scale.set(1, 0.32, 1); b.position.set(0.15, 0.08, 0); b.rotation.z = -0.25; h.add(b); var st = cyl(0.03, 0.05, 0.14, red, 8); st.position.set(0.12, 0.3, 0); h.add(st); },
+  bloff: function (h) { var brim = cyl(0.72, 0.72, 0.05, blackM, 40); brim.scale.z = 0.85; h.add(brim); var top = cyl(0.42, 0.46, 1.0, blackM, 32); top.scale.z = 0.85; top.position.y = 0.52; h.add(top); var band = cyl(0.465, 0.47, 0.16, red, 32); band.scale.z = 0.86; band.position.y = 0.13; h.add(band); },
+  slag: function (h) { var dome = new THREE.Mesh(new THREE.SphereGeometry(0.56, 32, 12, 0, Math.PI * 2, 0, Math.PI / 2), phys(0x3dd9c1, { roughness: 0.6 })); dome.scale.set(1, 0.8, 1.05); h.add(dome); var bill = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.5, 0.05, 24, 1, false, 0, Math.PI), phys(0x1a1430, { roughness: 0.6 })); bill.position.set(0, 0.03, -0.42); bill.rotation.y = Math.PI / 2; bill.scale.set(1, 1, 0.9); h.add(bill); var bt = sph(0.06, white); bt.position.y = 0.45; h.add(bt); },
+  spion: function (h) { var b = new THREE.Mesh(new THREE.SphereGeometry(0.58, 32, 12, 0, Math.PI * 2, 0, Math.PI / 2), phys(0x22303a, { roughness: 0.9 })); b.scale.set(1, 0.9, 1.05); h.add(b); var cuff = cyl(0.6, 0.6, 0.18, phys(0x2c3e4a, { roughness: 0.9 }), 32); cuff.scale.z = 1.05; cuff.position.y = 0.04; h.add(cuff); },
   auk: function (h) { var brim = cyl(0.78, 0.82, 0.06, ink, 40); brim.scale.z = 0.86; h.add(brim);
     var dome = new THREE.Mesh(new THREE.SphereGeometry(0.5, 32, 16, 0, Math.PI * 2, 0, Math.PI / 2), ink); dome.scale.set(1, 1.05, 0.9); dome.position.y = 0.2; h.add(dome);
     var band = cyl(0.505, 0.505, 0.14, gold, 40); band.scale.z = 0.9; band.position.y = 0.24; h.add(band);
@@ -6754,7 +6758,114 @@ var HATS = {
     var btn = new THREE.Mesh(new THREE.SphereGeometry(0.07, 12, 8), checkM); btn.position.y = 0.51; h.add(btn); }
 };
 var HT = {};
+function texM(draw, w, h) { var cv = document.createElement('canvas'); cv.width = w || 256; cv.height = h || 256; draw(cv.getContext('2d'), cv.width, cv.height); var t = new THREE.CanvasTexture(cv); t.encoding = THREE.sRGBEncoding; t.anisotropy = 4;
+  return new THREE.MeshPhysicalMaterial({ map: t, metalness: 0, roughness: 0.7, clearcoat: 0.3, clearcoatRoughness: 0.5, envMapIntensity: 0.5 }); }
+var silver = alu, red = phys(0xc0262d, { roughness: 0.5 }), white = phys(0xf2ece0, { roughness: 0.6 }), blackM = phys(0x141018, { roughness: 0.5 });
+var glow = phys(0xfff0b0, { roughness: 0.4, emissive: new THREE.Color(0xffc860), emissiveIntensity: 1.6 });
+function sph(r, m) { return new THREE.Mesh(new THREE.SphereGeometry(r, 20, 14), m); }
+function sway(g, a, b) { return function (t, ph, k) { g.rotation.z = (a || -0.3) + 0.08 * Math.sin(t * 1.2) - 0.3 * k; g.rotation.x = 0.06 * Math.sin(t * 0.9) - (b || 0) * k; }; }
 var BUILD = {
+  svar: function (g) { // ringkunngjører: mikrofon
+    var hd = cyl(0.15, 0.11, 1.3, blackM); hd.position.y = 0.1; g.add(hd);
+    var col = cyl(0.2, 0.16, 0.22, silver); col.position.y = 0.85; g.add(col);
+    var ball = sph(0.34, silver); ball.position.y = 1.18; g.add(ball);
+    var band = new THREE.Mesh(new THREE.TorusGeometry(0.33, 0.04, 8, 24), red); band.rotation.x = Math.PI / 2; band.position.y = 1.15; g.add(band);
+    g.userData.tick = sway(g, -0.2, 0.5); g.userData.act = /reveal|duel|vote/;
+  },
+  tegn: function (g) { // kunstner: pensel
+    var hd = cyl(0.09, 0.13, 2.0, red); hd.position.y = 0.35; g.add(hd);
+    var fer = cyl(0.13, 0.12, 0.35, silver); fer.position.y = 1.5; g.add(fer);
+    var tip = new THREE.Mesh(new THREE.ConeGeometry(0.13, 0.5, 16), phys(0x2d6be0, { roughness: 0.6 })); tip.position.y = 1.9; g.add(tip);
+    g.userData.tick = function (t, ph, k) { g.rotation.z = -0.25 + 0.12 * Math.sin(t * 2.1) - 0.2 * k; g.rotation.x = 0.1 * Math.sin(t * 1.7); }; g.userData.act = /draw|dreveal/;
+  },
+  bloff: function (g) { // tryllekunstner: tryllestav
+    var st = cyl(0.08, 0.08, 2.4, blackM); st.position.y = 0.5; g.add(st);
+    [1.62, -0.62].forEach(function (y) { var tp = cyl(0.085, 0.085, 0.3, white); tp.position.y = y; g.add(tp); });
+    var spk = sph(0.08, glow); spk.position.y = 1.82; g.add(spk);
+    g.userData.tick = function (t, ph, k) { g.rotation.z = -0.35 + 0.1 * Math.sin(t * 1.4) - 0.6 * Math.sin(k * Math.PI); spk.scale.setScalar(0.6 + 0.6 * Math.abs(Math.sin(t * 3)) + 2 * k); }; g.userData.act = /truth|reveal|bfound|bsh/;
+  },
+  hvem: function (g) { // valgleder: stemmeseddel
+    var card = new THREE.Mesh(new THREE.BoxGeometry(0.95, 1.25, 0.03), texM(function (x, w, h) { x.fillStyle = '#f4efe2'; x.fillRect(0, 0, w, h); x.fillStyle = '#2a4fb0'; x.fillRect(0, 0, w, 44); x.fillStyle = '#fff'; x.font = '900 26px sans-serif'; x.textAlign = 'center'; x.fillText('STEMME', w / 2, 32);
+      x.strokeStyle = '#c0262d'; x.lineWidth = 16; x.lineCap = 'round'; x.beginPath(); x.moveTo(70, 90); x.lineTo(186, 210); x.moveTo(186, 90); x.lineTo(70, 210); x.stroke(); }));
+    card.position.y = 0.95; card.rotation.y = -0.5; g.add(card);
+    g.userData.tick = sway(g, -0.15, 0.4); g.userData.act = /wreveal/;
+  },
+  slag: function (g) { // gatekunstner: spraybokse
+    var b = cyl(0.36, 0.36, 1.25, phys(0xff5fa8, { roughness: 0.35 }), 32); g.add(b);
+    var top = new THREE.Mesh(new THREE.SphereGeometry(0.36, 24, 10, 0, Math.PI * 2, 0, Math.PI / 2), silver); top.position.y = 0.62; g.add(top);
+    var noz = cyl(0.1, 0.1, 0.16, white); noz.position.y = 0.98; g.add(noz);
+    var lab = cyl(0.365, 0.365, 0.36, phys(0x3dd9c1, { roughness: 0.4 }), 32); lab.position.y = -0.05; g.add(lab);
+    g.userData.tick = function (t, ph, k) { g.rotation.z = -0.1 + 0.25 * Math.sin(t * 8) * k + 0.05 * Math.sin(t); g.rotation.x = 0.05 * Math.sin(t * 1.3); }; g.userData.act = /draw|slog|svote/;
+  },
+  quiz: function (g) { // quizmaster: spørsmålskort
+    var mk = function (c, i) { var m = new THREE.Mesh(new THREE.BoxGeometry(0.85, 1.15, 0.025), c); m.position.set(0.04 * i, 0.9 + 0.02 * i, -0.03 * i); m.rotation.z = 0.08 * i; g.add(m); };
+    var qm = texM(function (x, w, h) { x.fillStyle = '#ffb547'; x.fillRect(0, 0, w, h); x.fillStyle = '#1a1430'; x.font = '900 170px sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('?', w / 2, h / 2 + 8); });
+    mk(white, 2); mk(white, 1); mk(qm, 0); g.rotation.y = -0.5;
+    g.userData.tick = sway(g, -0.15, 0.4); g.userData.act = /qrev|qask/;
+  },
+  staf: function (g) { // stafett: stafettpinne
+    var b = cyl(0.17, 0.17, 1.9, phys(0xffb547, { roughness: 0.35 }), 24); b.position.y = 0.3; g.add(b);
+    [-0.25, 0.5, 1.0].forEach(function (y) { var r = cyl(0.175, 0.175, 0.16, red, 24); r.position.y = y; g.add(r); });
+    g.userData.tick = function (t, ph, k) { g.rotation.z = -0.6 + 0.1 * Math.sin(t * 2) - 0.5 * k; }; g.userData.act = /sstep|sguess|sdraw/;
+  },
+  spion: function (g) { // skogspatrulje: lommelykt
+    var b = cyl(0.17, 0.15, 1.4, blackM, 24); b.position.y = 0.2; g.add(b);
+    var hd = cyl(0.3, 0.18, 0.4, blackM, 24); hd.position.y = 1.08; g.add(hd);
+    var lens = cyl(0.27, 0.27, 0.04, glow, 24); lens.position.y = 1.3; g.add(lens);
+    var beam = new THREE.Mesh(new THREE.ConeGeometry(1.1, 3.2, 24, 1, true), new THREE.MeshPhysicalMaterial({ color: 0xfff1c0, roughness: 0, transparent: true, opacity: 0.12, clearcoat: 1, envMapIntensity: 2, depthWrite: false, side: THREE.DoubleSide }));
+    beam.position.y = 2.9; beam.rotation.x = Math.PI; g.add(beam);
+    g.userData.tick = function (t, ph, k) { g.rotation.z = -0.5 + 0.25 * Math.sin(t * 0.7); g.rotation.x = 0.1 * Math.sin(t * 1.1); beam.material.opacity = 0.1 + 0.08 * k; }; g.userData.act = /spvote|spreveal|spguess/;
+  },
+  raad: function (g) { // skogsrådets vokter: lykt
+    var hd = new THREE.Mesh(new THREE.TorusGeometry(0.32, 0.05, 8, 20, Math.PI), blackM); hd.position.y = 0.35; g.add(hd);
+    var lan = new THREE.Group(); lan.position.y = -0.4; g.add(lan);
+    var top = new THREE.Mesh(new THREE.ConeGeometry(0.42, 0.3, 4), blackM); top.rotation.y = Math.PI / 4; top.position.y = 0.55; lan.add(top);
+    var core = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.7, 0.5), glow); core.position.y = 0.05; lan.add(core);
+    [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(function (c) { var p = cyl(0.04, 0.04, 0.8, blackM, 8); p.position.set(c[0] * 0.27, 0.05, c[1] * 0.27); lan.add(p); });
+    var bot = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.1, 0.62), blackM); bot.position.y = -0.33; lan.add(bot);
+    var stick = cyl(0.03, 0.03, 0.5, blackM, 6); stick.position.y = 0.0; g.add(stick);
+    g.userData.tick = function (t, ph, k) { lan.rotation.z = 0.12 * Math.sin(t * 1.6); lan.rotation.x = 0.08 * Math.sin(t * 1.1); core.material.emissiveIntensity = 1.3 + 0.35 * Math.sin(t * 9) * Math.sin(t * 3.7) + 1.5 * k; g.rotation.z = -0.1; }; g.userData.act = /rnight|rvote|rreveal/;
+  },
+  tid: function (g) { // tidsreisende: timeglass
+    var hg = new THREE.Group(); hg.position.y = 1.15; g.add(hg);
+    [0.55, -0.55].forEach(function (y) { var p = cyl(0.45, 0.45, 0.08, wood, 24); p.position.y = y; hg.add(p); });
+    [0.25, -0.25].forEach(function (y, i) { var c = new THREE.Mesh(new THREE.ConeGeometry(0.36, 0.5, 24, 1, true), glassM); c.position.y = y; c.rotation.x = i ? 0 : Math.PI; hg.add(c); });
+    var sand = new THREE.Mesh(new THREE.ConeGeometry(0.28, 0.28, 20), phys(0xe8c27a, { roughness: 0.9 })); sand.position.y = -0.36; hg.add(sand);
+    [[-1, 0], [1, 0], [0, -1]].forEach(function (c) { var r = cyl(0.04, 0.04, 1.1, wood, 8); r.position.set(c[0] * 0.38, 0, c[1] * 0.38); hg.add(r); });
+    var hd = cyl(0.12, 0.12, 0.8, wood); hd.position.y = 0.4; g.add(hd);
+    g.userData.tick = function (t, ph, k) { hg.rotation.z = Math.PI * Math.min(1, k * 2); g.rotation.z = -0.2 + 0.06 * Math.sin(t); }; g.userData.act = /treveal|tplace/;
+  },
+  est: function (g) { // landmåler: tommestokk
+    var ym = texM(function (x, w, h) { x.fillStyle = '#ffd23a'; x.fillRect(0, 0, w, h); x.fillStyle = '#1a1430'; for (var i = 0; i < 20; i++) { x.fillRect(0, i * h / 20, i % 2 ? 40 : 90, 3); } x.font = '900 24px sans-serif'; x.fillText('ELG', 110, 40); }, 256, 512);
+    var r = new THREE.Mesh(new THREE.BoxGeometry(0.28, 2.6, 0.06), ym); r.position.y = 0.8; g.add(r);
+    g.userData.tick = function (t, ph, k) { g.rotation.z = -0.35 + 0.08 * Math.sin(t * 1.1) - 0.3 * k; g.rotation.y = -0.4; }; g.userData.act = /ereveal/;
+  },
+  refleks: function (g) { // dommer: stoppeklokke
+    var w = new THREE.Group(); w.position.y = 0.85; g.add(w);
+    var body = cyl(0.55, 0.55, 0.22, silver, 32); body.rotation.x = Math.PI / 2; w.add(body);
+    var face = new THREE.Mesh(new THREE.CircleGeometry(0.47, 32), white); face.position.z = 0.115; w.add(face);
+    var hand = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.4, 0.02), red); hand.geometry.translate(0, 0.18, 0); hand.position.z = 0.13; w.add(hand);
+    var btn = cyl(0.09, 0.09, 0.18, silver, 12); btn.position.y = 0.64; w.add(btn);
+    w.rotation.y = -0.5;
+    g.userData.tick = function (t, ph, k) { hand.rotation.z = -t * 6.283; g.rotation.z = -0.15 + 0.05 * Math.sin(t); btn.position.y = 0.64 - 0.06 * k; }; g.userData.act = /rgo|rshow|signal/;
+  },
+  dilem: function (g) { // dommer: A/B-skilt
+    var A = texM(function (x, w, h) { x.fillStyle = '#ff8a3d'; x.beginPath(); x.arc(w / 2, h / 2, w / 2, 0, 7); x.fill(); x.fillStyle = '#fff'; x.font = '900 170px sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('A', w / 2, h / 2 + 10); });
+    var B = texM(function (x, w, h) { x.fillStyle = '#4aa8ff'; x.beginPath(); x.arc(w / 2, h / 2, w / 2, 0, 7); x.fill(); x.fillStyle = '#fff'; x.font = '900 170px sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('B', w / 2, h / 2 + 10); });
+    var hd = cyl(0.08, 0.08, 1.4, wood); hd.position.y = 0.4; g.add(hd);
+    var sg = new THREE.Group(); sg.position.y = 1.45; g.add(sg);
+    var a = new THREE.Mesh(new THREE.CircleGeometry(0.62, 40), A); a.position.z = 0.02; sg.add(a);
+    var b = new THREE.Mesh(new THREE.CircleGeometry(0.62, 40), B); b.position.z = -0.02; b.rotation.y = Math.PI; sg.add(b);
+    var rim = new THREE.Mesh(new THREE.TorusGeometry(0.62, 0.035, 8, 40), white); sg.add(rim);
+    g.userData.tick = function (t, ph, k) { sg.rotation.y = -0.4 + (Math.floor(t / 2.5) % 2) * Math.PI + Math.PI * 2 * k; g.rotation.z = -0.2 + 0.06 * Math.sin(t * 1.3); }; g.userData.act = /dmrev/;
+  },
+  chug: function (g) { // bartender: shaker
+    var b = cyl(0.36, 0.3, 1.2, silver, 32); g.add(b);
+    var mid = cyl(0.37, 0.37, 0.12, silver, 32); mid.position.y = 0.62; g.add(mid);
+    var cap = cyl(0.26, 0.36, 0.5, silver, 32); cap.position.y = 0.92; g.add(cap);
+    var nob = sph(0.13, silver); nob.position.y = 1.2; g.add(nob);
+    g.userData.tick = function (t, ph, k) { var sh = 0.5 + 0.5 * Math.sin(t * 0.9); g.rotation.z = -0.15 + 0.25 * Math.sin(t * 18) * Math.max(k, sh > 0.95 ? 1 : 0); g.position.y = -0.05 + 0.1 * Math.sin(t * 18) * k; }; g.userData.act = /chug|cvote|cplay/;
+  },
   auk: function (g) { // auksjonarius: klubbe
     var hd = cyl(0.13, 0.11, 2.0, woodL); hd.position.y = 0.25; g.add(hd);
     var knob = new THREE.Mesh(new THREE.SphereGeometry(0.17, 16, 12), woodL); knob.position.y = -0.82; g.add(knob);
@@ -6783,7 +6894,7 @@ var BUILD = {
 };
 function make(id) {
   if (!RL[id]) { var g = new THREE.Group(); g.position.y = -0.05; BUILD[id](g); g.traverse(function (o) { if (o.isMesh) { o.castShadow = true; } }); g.visible = false; can.add(g); RL[id] = g; }
-  if (HATS[id] && !HT[id]) { HT[id] = hatG(id === 'skrev' ? 1.3 : 1.2); HATS[id](HT[id]); HT[id].visible = false; }
+  if (HATS[id] && !HT[id]) { HT[id] = hatG(id === 'skrev' ? 1.3 : id === 'bloff' ? 1.05 : 1.2); HATS[id](HT[id]); HT[id].visible = false; }
 }
 var warm = null, lobT = 0;
 function setRole(id) {
@@ -6803,7 +6914,7 @@ PM.onBeforeRender = function () { if (ob) { try { ob.apply(this, arguments); } c
     setRole(id); var g = cur && RL[cur]; if (!g) { lastPh = ph; return; }
     if (ph !== lastPh) { if (g.userData.act && g.userData.act.test(ph)) { actT = t; } lastPh = ph; }
     if (window.__elgRolleAct) { window.__elgRolleAct = 0; actT = t; }
-    g.userData.tick(t, ph); } catch (e) {} };
+    var ka = t - actT, kk = ka >= 0 && ka < 1.4 ? Math.sin(ka / 1.4 * Math.PI) : 0; g.userData.tick(t, ph, kk); } catch (e) {} };
 window.__elgRolle = function () { return cur; };
 })(); } catch (e) { if (window.console) { console.warn('elgrolle', e); } } }
 var DRESS = null; if (OPT.dress) { try { DRESS = OPT.dress({ T: THREE, get: function (n) { try { return eval(n); } catch (e) { return null; } } }); } catch (e) { if (window.console) { console.warn('dress', e); } } }
