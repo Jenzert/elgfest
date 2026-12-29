@@ -36622,6 +36622,24 @@ html.lett #s-shirt #shStage:has(.shirt.champ)::before { animation:none }
   };
 })();
 
+/* SPILL8 (29.12) del 7: Chug – undertekstene til rundetypene varierer etter første gang (regelen står fortsatt). */
+(function () {
+  function HH() { try { return window.__elg && window.__elg.H; } catch (e) { return null; } }
+  var V = {
+    'Gjør det elgen sier. Sistemann chugger.': ['Elgen gir ordre. Tregeste chugger.', 'Gjør det, trykk på mobilen. Sistemann chugger.', 'Ikke bli sist. Den sist chugger.'],
+    'Ingen ferdigheter. Bare flaks.': ['Hjulet velger. Den det peker på, chugger.', 'Ren flaks. Hjulet bestemmer hvem som chugger.', 'Ingen kan påvirke hjulet. Bare be.'],
+    'Send den videre. Den som holder den når den smeller, chugger.': ['Send bomba videre på mobilen. Smeller den hos deg, chugger du.', 'Ikke hold på den. Den som har bomba når den smeller, chugger.', 'Bomba går rundt. Send fort, ellers chugger du.'],
+    'Ingen taper. Alle chugger.': ['Siste runde. Alle chugger sammen.', 'Skål for kvelden. Alle chugger.'],
+    'Pek ut hvem det gjelder på mobilen.': ['Elgen sier hvem. Dere peker på mobilen.', 'Pek på den det passer best på. Flest pek chugger.', 'Elgen beskriver, dere peker ut på mobilen.']
+  };
+  var seen = {}, run = null, who = document.getElementById('s-who'); if (!who || !window.MutationObserver) { return; }
+  new MutationObserver(function () {
+    if (!who.classList.contains('chscr')) { return; } var sm = who.querySelector('#wQ .bsm'); if (!sm || sm.dataset.s8) { return; }
+    var t = sm.textContent, H = HH(); if (!V[t]) { return; } sm.dataset.s8 = '1';
+    seen[t] = (seen[t] || 0) + 1; if (seen[t] > 1) { var l = V[t].concat([t]); sm.textContent = l[(seen[t] - 2) % l.length]; }
+  }).observe(who, { childList: true, subtree: true });
+})();
+
 
 </script>
 <!--/SPILL8-->
