@@ -9397,6 +9397,7 @@ function latStep() {
   // spillerfigurene først: hold de tunge forvarmingene (filmscener, vibe-scenen) unna mens køen har jobber
   window.__wHoldT = Math.max(window.__wHoldT || 0, Date.now() + 900); /*LATFIG-H3c*/
   if (window.__animNow && window.__animNow() && Date.now() - j.t0 < 4000) { setTimeout(latKick, 250); return; }
+  try { var lvH = window.__elg && window.__elg.H; if (!window.__latVcOld && lvH && lvH.vc) { if (!window.__latVcT) { window.__latVcT = Date.now(); } if (Date.now() - window.__latVcT < 150000) { setTimeout(latKick, 700); return; } } else { window.__latVcT = 0; } } catch (eV) {} /*LATVC1*/
   if (window.__latMob() && !window.__latMobGo()) { setTimeout(latKick, 700); return; } /*LATFIG-MOB2*/
   try {
     if (j.st === 0) { FIG3.body(j.i, j.c, j.L); j.st = 1; }
