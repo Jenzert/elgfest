@@ -30281,6 +30281,9 @@ html.nytt #stage .dgFrost::before{content:"";position:absolute;inset:0;opacity:.
 #wStage > .fig > .dgTit span{font-size:11.5px;padding:3px 7px;box-shadow:0 2px 6px rgba(0,0,0,.45)}
 #wStage > .fig > .dgTit,#s-who.on-v #wStage > .fig > .dgTit,#s-who.on-w #wStage > .fig > .dgTit{bottom:40px!important}
 #wStage > .fig > .dgTit,#s-who.on-v #wStage > .fig > .dgTit,#s-who.on-w #wStage > .fig > .dgTit{bottom:74px!important}
+/*SPY5: Elgposter 5–6 spillere – hint-lappene i to høyder og smalere (testkveld: «Elg fest 35» under «Elg dans 8»)*/
+html #s-who.spy :has(> .fig:nth-child(5)):not(:has(> .fig:nth-child(7))) > .fig .spb{font-size:19px;padding:7px 11px 6px;max-width:168px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html #s-who.spy :has(> .fig:nth-child(5)):not(:has(> .fig:nth-child(7))) > .fig:nth-child(2n) .spb{bottom:calc(var(--av) * 1.25 + 108px)}
 
 </style>
 <script id="studioJs">/* STUDIO: legger studio-lagene inn i #stage .bg og slår dem på utenfor lobbyen */
