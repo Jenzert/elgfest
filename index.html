@@ -35802,7 +35802,7 @@ setInterval(function () {
   var bar = null;
   setInterval(function () {
     var S = window.__phS, ps = S && S.ps, vb = document.querySelector('#phone .vipb');
-    var on = ps && ps.ph === 'lobby' && ps.vip && ps.vip === S.key && vb && !document.querySelector('#phone #nameIn');
+    var on = ps && ps.ph === 'lobby' && ps.vip && ps.vip === S.key && vb && !document.querySelector('#phone #nameIn') && !document.querySelector('.elgIntro, .lkwrap, .lkEd, #dgPris');
     var hid = false; if (on) { var r = vb.getBoundingClientRect(), vh = (window.visualViewport ? window.visualViewport.height : window.innerHeight); hid = r.top > vh - 90; }
     if (on && hid) {
       if (!bar) { bar = document.createElement('button'); bar.type = 'button'; bar.id = 'dgVipBar'; bar.addEventListener('click', function () { var v = document.querySelector('#phone .vipb'); if (v) { v.scrollIntoView({ behavior: 'smooth', block: 'center' }); } if (navigator.vibrate) { try { navigator.vibrate(10); } catch (e) {} } }); document.body.appendChild(bar); }
