@@ -11266,7 +11266,7 @@ var FM_CARDS = [
 { id: 'bunn', e: '🫳', t: 'Hevnen fra bunnen', d: 'Den som ligger sist, deler ut 3 slurker.', w: 2, ok: function () { return fmBottom().length === 1; }, run: function () { var p = fmBottom()[0]; fmGiveLater(p.k, 3, 'Sistemann'); } },
 { id: 'tort', e: '🏜️', t: 'Tørkesommer', d: 'Den som har drukket minst i kveld, tar 2.', w: 2, ok: function () { return Object.keys(FM.tot).length > 0; }, run: function () { var mn = Math.min.apply(null, H.players.map(function (p) { return FM.tot[p.k] || 0; })); var c = H.players.filter(function (p) { return (FM.tot[p.k] || 0) === mn; }); sip(pick(c).k, 2, 'Tørrest i kveld'); } },
 { id: 'venn', e: '🤝', t: 'Drikkevenner', d: '', w: 2, ok: function () { return !FM.buddy && H.players.length >= 3; }, run: function (c) { var two = shuffle(H.players).slice(0, 2); FM.buddy = [two[0].k, two[1].k]; c.d = two[0].n + ' og ' + two[1].n + ' er drikkevenner resten av spillet. Når én drikker, drikker begge.'; } },
-{ id: 'regel', e: '📜', t: 'Ny regel', d: '', w: 2, run: function (c) { FM.rule = pick(FM_RULES.filter(function (r) { return r !== FM.rule; })); c.d = FM.rule; } },
+{ id: 'regel', e: '📜', t: 'Ny regel', d: '', w: 2, run: function (c) { FM.rule = (function () { var rr = window.__s8frr || (window.__s8frr = []), l = FM_RULES.filter(function (r) { return r !== FM.rule && rr.indexOf(r) < 0; }); if (!l.length) { l = FM_RULES.filter(function (r) { return r !== FM.rule; }); } var x = pick(l); rr.push(x); while (rr.length > Math.min(10, FM_RULES.length - 2)) { rr.shift(); } return x; })(); c.d = FM.rule; } },
 { id: 'peke', e: '👉', t: 'Pekeleken', d: 'Pek på den som tåler minst. Flest pek tar 2.', w: 3, point: 1 },
 { id: 'dgskaal3', e: '🥂', t: 'Trekantskål', d: '', w: 2, ok: function () { return H.players.length >= 3; }, run: function (c) { var s = shuffle(H.players.slice()).slice(0, 3); c.d = s[0].n + ', ' + s[1].n + ' og ' + s[2].n + ' skåler sammen. Alle tre tar 1.'; s.forEach(function (p) { sip(p.k, 1, 'Trekantskål'); }); } },
 { id: 'dgskilpadde', e: '🐢', t: 'Skilpadda', d: '', w: 2, ok: function () { return fmBottom().length === 1 && H.players.length >= 3; }, run: function (c) { var b = fmBottom()[0]; c.d = b.n + ' ligger sist og får en trøstegave: 2 slurker å dele ut. Og en klem.'; fmGiveLater(b.k, 2, 'Skilpadda'); } },
@@ -11284,7 +11284,7 @@ var FM_CARDS = [
 function fmLook(n, vals) { return H.players.filter(function (p) { var l = lookOk(p.lk) ? p.lk : lookOf(p.c); return vals.indexOf(l[n]) >= 0; }); }
 function fmTop() { var mx = Math.max.apply(null, H.players.map(function (p) { return p.s; })); return mx > 0 ? H.players.filter(function (p) { return p.s === mx; }) : []; }
 function fmBottom() { var mn = Math.min.apply(null, H.players.map(function (p) { return p.s; })); return H.players.filter(function (p) { return p.s === mn; }); }
-function fmDraw() { var ok = FM_CARDS.filter(function (c) { return !c.ok || c.ok(); }), tot = 0; ok.forEach(function (c) { tot += c.w; }); var r = Math.random() * tot; for (var i = 0; i < ok.length; i++) { r -= ok[i].w; if (r <= 0) { return Object.assign({}, ok[i]); } } return Object.assign({}, ok[0]); }
+function fmDraw() { var ok = FM_CARDS.filter(function (c) { return !c.ok || c.ok(); }), tot = 0; var rc = window.__s8fmr || (window.__s8fmr = []), ok2 = ok.filter(function (c) { return rc.indexOf(c.id) < 0; }); if (ok2.length) { ok = ok2; } var o0 = fmDraw0(ok); rc.push(o0.id); while (rc.length > Math.min(6, Math.max(0, FM_CARDS.length - 3))) { rc.shift(); } return o0; } function fmDraw0(ok) { var tot = 0; ok.forEach(function (c) { tot += c.w; }); var r = Math.random() * tot; for (var i = 0; i < ok.length; i++) { r -= ok[i].w; if (r <= 0) { return Object.assign({}, ok[i]); } } return Object.assign({}, ok[0]); }
 async function fmCard(force) {
 var c = force ? Object.assign({}, FM_CARDS.filter(function (x) { return x.id === force; })[0]) : fmDraw();
 if (c.run) { c.run(c); }
@@ -14434,7 +14434,7 @@ hjul: { e: '🎡', name: 'Lykkehjulet', sub: 'Ingen ferdigheter. Bare flaks.', s
 bombe: { e: '💣', name: 'Tidsbomba', sub: 'Send den videre. Den som holder den når den smeller, chugger.', say: ['Tidsbomba! Den hopper rundt på mobilene. Trykk «send videre» så fort du kan. Den som sitter med den når den smeller, chugger.', 'Tidsbomba er tilbake. Den er sur. Send den videre før den smeller.'] },
 pek: { e: '👉', name: 'Elgen bestemmer', sub: 'Pek ut hvem det gjelder på mobilen.', say: ['Elgen bestemmer! Jeg sier hvem som skal chugge. Dere peker ut hvem det er. Ingen protester.', 'Elgen bestemmer igjen. Og nå gjelder det ingen fritak. Fakta er fakta.'] }
 };
-var CH_CMD = ['Reis deg!', 'Ta deg på nesa!', 'Hånda i været!', 'Rop «skål»!', 'Klapp tre ganger!', 'Pek på elgen!', 'Ta på gulvet!', 'Hånda på hodet!', 'Lag gevir med hendene!', 'Gi naboen en high five!', 'Si «elg» med dyp stemme!', 'Ta på skulderen til naboen!', 'Stå på ett bein!', 'Hold glasset i været!', 'Trykk med albuen!', 'Trykk med nesa!', 'Hyl som en ulv!', 'Lag gevir og brøl!', 'Vis biceps!', 'Snu deg rundt!', 'Blunk til noen!', 'Ta på noe grønt!', 'Kyss glasset ditt!', 'Bytt plass med naboen!', 'Sett deg på gulvet!', 'Si «skål» på dansk!', 'Hånda på hjertet!', 'Hopp!', 'Rop navnet ditt!', 'Ta av deg en sko!', 'Lukk øynene og trykk!', 'Klapp naboen på hodet!', 'Gjør verdens dårligste dansemove!', 'Si «jeg elsker elgen»!', 'Ta på noe rødt!', 'Si «hei» til elgen!', 'Kryss armene!', 'Lag en hjerteform med hendene!', 'Gni deg på magen!', 'Ta deg i øret!', 'Lag en grimase!', 'Vink til TV-en!', 'Klapp deg på kneet!', 'Si «Elgfest» baklengs!', 'Ta på nesa til naboen!', 'Rop «ELGFEST»!', 'Klapp over hodet!', 'Ta på noe blått!', 'Lag en elgelyd!', 'Si navnet til den til venstre!', 'Pek på taket!', 'Stå på tærne!', 'Gjør en robotdans!', 'Gi deg selv en klem!', 'Hold pusten og trykk!', 'Lag kaninører på naboen!', 'Si «skål» på svensk!', 'Lag et hjerte sammen med naboen!', 'Klapp fem ganger!', 'Rop «HEI ELG»!', 'Gjør en superhelt-positur!', 'Ta på hælen din!', 'Vink med begge hender!', 'Si «brunost» med fransk aksent!'];
+var CH_CMD = ['Reis deg!', 'Ta deg på nesa!', 'Hånda i været!', 'Rop «skål»!', 'Klapp tre ganger!', 'Pek på elgen!', 'Lat som du kjører moped!', 'Hånda på hodet!', 'Lag gevir med hendene!', 'Gi naboen en high five!', 'Si «elg» med dyp stemme!', 'Ta på skulderen til naboen!', 'Stå på ett bein!', 'Hold glasset i været!', 'Trykk med albuen!', 'Trykk med nesa!', 'Hyl som en ulv!', 'Lag gevir og brøl!', 'Vis biceps!', 'Snu deg rundt!', 'Blunk til noen!', 'Ta på noe grønt!', 'Kyss glasset ditt!', 'Bytt plass med naboen!', 'Sett deg på gulvet!', 'Si «skål» på dansk!', 'Hånda på hjertet!', 'Hopp!', 'Rop navnet ditt!', 'Ta av deg en sko!', 'Lukk øynene og trykk!', 'Klapp naboen på hodet!', 'Gjør verdens dårligste dansemove!', 'Si «jeg elsker elgen»!', 'Ta på noe rødt!', 'Si «jeg er ikke full» uten å le!', 'Se ut som en sur sjef!', 'Lag en hjerteform med hendene!', 'Gni magen og si «mmm, brunost»!', 'Lat som du tar en selfie!', 'Lag en grimase!', 'Vink til TV-en!', 'Rop «DET VAR IKKE MEG»!', 'Si «Elgfest» baklengs!', 'Ta på nesa til naboen!', 'Rop «ELGFEST»!', 'Klapp over hodet!', 'Ta på noe blått!', 'Lag en elgelyd!', 'Si navnet til den til venstre!', 'Pek på taket!', 'Stå på tærne!', 'Gjør en robotdans!', 'Gi deg selv en klem!', 'Hold pusten og trykk!', 'Lag kaninører på naboen!', 'Si «skål» på svensk!', 'Lag et hjerte sammen med naboen!', 'Klapp fem ganger!', 'Rop «HEI ELG»!', 'Gjør en superhelt-positur!', 'Gjør duckface til TV-en!', 'Vink med begge hender!', 'Si «brunost» med fransk aksent!'];
 var CH_CAT = [
 ['Yngstemann chugger!', 'Hvem er yngst her?'],
 ['Eldstemann chugger!', 'Hvem er eldst her?'],
@@ -14455,17 +14455,17 @@ var CH_CAT = [
 ['Den som sier «én til» oftest, chugger!', 'Hvem sier alltid «én til»?'],
 ['Den som sist var på Tinder, chugger!', 'Hvem var sist inne på Tinder?'],
 ['Den som sto opp sist i dag, chugger!', 'Hvem kom seinest ut av senga i dag?'],
-['Den med kortest hår chugger!', 'Hvem har kortest hår?'],
+['Den som sist ringte mamma, chugger!', 'Hvem ringte mamma sist?'],
 ['Den som har flest uleste meldinger, chugger!', 'Hvem har flest uleste meldinger?'],
 ['Den som ble full sist, chugger!', 'Hvem var sist skikkelig full?'],
 ['Den som synger høyest i dusjen, chugger!', 'Hvem synger høyest i dusjen?'],
 ['Den som skylder noen her penger, chugger!', 'Hvem skylder noen her penger?'],
 ['Den som ville overlevd kortest i skogen, chugger!', 'Hvem ville klart seg dårligst alene i skogen?'],
 ['Den som har vært lengst på jobb i dag, chugger!', 'Hvem har jobbet lengst i dag?'],
-['Den med flest søsken chugger!', 'Hvem har flest søsken?'],
+['Den som svarer tregest på meldinger, chugger!', 'Hvem bruker lengst tid på å svare på meldinger?'],
 ['Den som sist var på ferie, chugger!', 'Hvem var sist på ferie?'],
-['Den med størst sko chugger!', 'Hvem har størst sko?'],
-['Den som har flest apper på mobilen, chugger!', 'Hvem har flest apper? Tell!'],
+['Den med pinligst låt på Spotify, chugger!', 'Hvem har den pinligste låta på Spotify? Vis fram!'],
+['Den med mest skjermtid, chugger!', 'Hvem har mest skjermtid denne uka? Sjekk!'],
 ['Den som ler høyest, chugger!', 'Hvem ler høyest?'],
 ['Den som tar flest selfies, chugger!', 'Hvem tar flest selfies?'],
 ['Den som tåler dårligst å tape, chugger!', 'Hvem tåler dårligst å tape?'],
@@ -14586,7 +14586,7 @@ var sg = chSignEl(); sg.classList.add('wait'); sg.appendChild(h('b', null, pick(
 var el = chElig(C);
 phase('cplay'); pushState(); $('wSub').textContent = 'Vent på kommandoen. Gjør den, og trykk på mobilen.';
 await wait(1800 + Math.random() * 2400);
-C.cmd = pick(CH_CMD); C.go = 1; C.goAt = Date.now();
+C.cmd = (function () { var rr = window.__s8cc || (window.__s8cc = []), l = CH_CMD.filter(function (x) { return rr.indexOf(x) < 0; }); var x = pick(l.length ? l : CH_CMD); rr.push(x); while (rr.length > Math.min(30, CH_CMD.length - 4)) { rr.shift(); } return x; })(); C.go = 1; C.goAt = Date.now();
 sg.className = 'chsign go'; sg.textContent = ''; sg.appendChild(h('b', 'chcmd' + (C.cmd.length > 16 ? ' long' : ''), C.cmd)); sg.appendChild(h('small', null, 'og trykk!'));
 SFX.play('sting'); say(C.cmd + ' Og trykk!', 'ler'); shake($('s-who'), 6); pushState();
 H.players.forEach(function (p) { if (p.bot && el.indexOf(p.k) >= 0) { later(450 + Math.random() * 2300, function () { chTap(p.k, C); }); } });
@@ -15842,7 +15842,7 @@ function allDrawn() { return D.items.every(function (it) { return it.s != null |
 await until(allDrawn, SDRAW_MS); if (!allDrawn()) { await until(allDrawn, 2500); }
 stopTimer(); tileFor = null; phase('drawEnd'); await wait(900);
 // slogans
-var sp = freshOrder(SHIRT_SLOG, 'shs'), si = 0, pool = shuffle(BOT_SLOGANS), pi = 0; noteSeen('shs', sp.slice(0, H.players.length), SHIRT_SLOG.length);
+var sp = freshOrder(SHIRT_SLOG, 'shs'), si = 0, pool = shuffle(BOT_SLOGANS), pi = 0; noteSeen('shs', sp.slice(0, H.players.length * 2), SHIRT_SLOG.length);
 H.players.forEach(function (p) { D.sq[p.k] = [0, 1].map(function () { return { id: 'q' + Math.random().toString(36).slice(2, 7), t: sp[si++ % sp.length] }; }); D.slog[p.k] = {}; });
 var sps = { ans: {} };
 show('s-write'); $('writeHead').innerHTML = 'Skriv to <em>slagord</em>!'; $('tiles').textContent = ''; tileFor = [sps]; renderTiles();
@@ -35331,6 +35331,9 @@ html.lett #s-shirt #shStage:has(.shirt.champ)::before { animation:none }
     seen[t] = (seen[t] || 0) + 1; if (seen[t] > 1) { var l = V[t].concat([t]); sm.textContent = l[(seen[t] - 2) % l.length]; }
   }).observe(who, { childList: true, subtree: true });
 })();
+
+/* SPILL8 (29.12) del 8: samme tegneoppgave sto både i Elgtegning og Slagordfabrikken – fjernet fra t-skjortelista. */
+(function () { try { var n = function (x) { return String(x).toLowerCase().replace(/^tegn (en |et |ei )?/, '').replace(/[^a-zæøå0-9 ]/g, '').trim(); }; if (typeof DRAW_PROMPTS !== 'undefined' && typeof SHIRT_DRAW !== 'undefined') { var d = {}; DRAW_PROMPTS.forEach(function (x) { d[n(Array.isArray(x) ? x[0] : x)] = 1; }); for (var i = SHIRT_DRAW.length - 1; i >= 0; i--) { if (d[n(SHIRT_DRAW[i])]) { SHIRT_DRAW.splice(i, 1); } } } } catch (e) {} })();
 
 
 </script>
