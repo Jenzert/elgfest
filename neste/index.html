@@ -29934,6 +29934,22 @@ html.nytt #stage .dgFrost::before{content:"";position:absolute;inset:0;opacity:.
 .step.dgSfcH .dgSfc .dt{margin-top:4px;gap:3px}
 .step.dgSfcH .dgSfc .dt i{width:12px;height:4px}
 .step.dgSfcH .dgSfc .dt small{font-size:10px;margin-left:3px}
+/*REF3*/
+.dgRfM{margin:14px auto 0;width:86%;max-width:330px;padding:12px 14px 10px;border-radius:18px;background:linear-gradient(180deg,#2d2448,#1d1730);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1),0 10px 24px rgba(0,0,0,.35);animation:dgRfMIn .5s cubic-bezier(.2,1.4,.4,1) both}
+.dgRfM .sc{display:flex;justify-content:space-between;font-size:18px;line-height:1;margin-bottom:6px}
+.dgRfM .tr{position:relative;height:12px;border-radius:6px;background:linear-gradient(90deg,#6b5b7a,#b0577a 35%,#ff9f43 70%,#3dd9c1)}
+.dgRfM .nd{position:absolute;top:-6px;left:0;width:6px;height:24px;margin-left:-3px;border-radius:3px;background:#fff;box-shadow:0 0 0 2px #1d1730,0 0 12px #fff;animation:dgRfMNd 1.1s .2s cubic-bezier(.2,1.3,.4,1) both}
+.dgRfM .pb{position:absolute;top:-3px;width:2px;height:18px;margin-left:-1px;background:#FFD23F;opacity:.8}
+.dgRfM .pb::after{content:'PERS';position:absolute;top:19px;left:50%;transform:translateX(-50%);font:900 8px/1 var(--body,system-ui);letter-spacing:.08em;color:#FFD23F}
+.dgRfM .lv{display:flex;justify-content:space-between;align-items:baseline;margin-top:16px}
+.dgRfM .lv b{font:900 18px/1 var(--display,system-ui);color:#F6F1E7}
+.dgRfM .lv em{font:900 22px/1 var(--display,system-ui);font-style:normal;color:#3DD9C1;font-variant-numeric:tabular-nums}
+.dgRfM small{display:block;margin-top:6px;font:700 12px/1.2 var(--body,system-ui);color:rgba(246,241,231,.7)}
+@keyframes dgRfMIn{0%{opacity:0;transform:translateY(18px) scale(.95)}100%{opacity:1;transform:none}}
+@keyframes dgRfMNd{0%{left:0}100%{left:var(--p)}}
+@media (max-height:700px){.dgRfM{margin-top:8px;padding:9px 12px 8px}.dgRfM .lv{margin-top:13px}}
+.center:has(> .dgRfM) > .ptip{display:none}
+.dgRfM .sc{padding:0 calc(100%/12 - 11px)}
 
 </style>
 <script id="studioJs">/* STUDIO: legger studio-lagene inn i #stage .bg og slår dem på utenfor lobbyen */
@@ -34375,6 +34391,24 @@ setInterval(function () {
     c.innerHTML = '<div class="rw">' + (me.f ? who(me.f, 'fr') + '<b class="ar">➜</b>' : '') + '<span class="w du">DU</span><b class="ar">➜</b>' + who(me.t, 'to') + '</div><div class="dt">' + dots + '<small>' + (me.r + 1) + '/' + me.n + '</small></div>';
     var hd = ph.querySelector(':scope > .step'); if (hd) { hd.classList.add('dgSfcH'); hd.appendChild(c); } else { return; }
   }, 350);
+})();
+/*REF3: Elgreflekser mobil – reaksjonsmåler på resultatskjermen: viser tida di på en skala fra snegle til gepard, med din beste i kveld*/
+(function () {
+  if (window.__elg) { return; }
+  var best = null, lastId = null;
+  var LV = [[0.30, '🐆', 'Gepard'], [0.42, '🦅', 'Ørn'], [0.55, '🦊', 'Rev'], [0.75, '🫎', 'Elg'], [1.0, '🐻', 'Bjørn i dvale'], [99, '🐌', 'Snegle']];
+  setInterval(function () {
+    var S = window.__phS, ps = S && S.ps; if (!ps || ps.ph !== 'rres' || !ps.my || !ps.my.m || !S.key) { return; }
+    var mm = ps.my.m[S.key]; if (!mm || !mm[3]) { return; }
+    var t = parseFloat(String(mm[2]).replace(',', '.')); if (!(t > 0 && t < 10)) { return; }
+    var ph = document.querySelector('#phone .ph'); if (!ph || ph.querySelector('.dgRfM')) { return; }
+    var nb = false; if (lastId !== ps.my.id) { lastId = ps.my.id; if (best == null || t < best) { nb = best != null; best = t; } }
+    var lv = LV.find(function (l) { return t <= l[0]; });
+    var li = function (x) { for (var i = 0; i < LV.length; i++) { if (x <= LV[i][0]) { return i; } } return LV.length - 1; }, pos = (5 - li(t) + 0.5) / 6, pb = (5 - li(best) + 0.5) / 6;
+    var c = document.createElement('div'); c.className = 'dgRfM';
+    c.innerHTML = '<div class="g"><div class="sc"><span>🐌</span><span>🐻</span><span>🫎</span><span>🦊</span><span>🦅</span><span>🐆</span></div><div class="tr"><i class="pb" style="left:' + (pb * 100).toFixed(1) + '%" title="best"></i><i class="nd" style="--p:' + (pos * 100).toFixed(1) + '%"></i></div></div><div class="lv"><b>' + lv[1] + ' ' + lv[2] + '</b><em>' + t.toFixed(2) + ' s</em></div><small>' + (nb ? '🔥 NY PERS i kveld!' : 'Beste i kveld: ' + best.toFixed(2) + ' s') + '</small>';
+    var cn = ph.querySelector('.center') || ph, tp = cn.querySelector(':scope > .ptip'); if (tp) { cn.insertBefore(c, tp); } else { cn.appendChild(c); }
+  }, 300);
 })();
 
 </script>
