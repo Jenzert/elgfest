@@ -29989,6 +29989,14 @@ html.nytt #stage .dgFrost::before{content:"";position:absolute;inset:0;opacity:.
 @keyframes dgRomIn{0%{opacity:0;transform:scale(1.8) rotate(-8deg)}100%{opacity:1;transform:rotate(var(--r))}}
 @media (max-height:700px){.dgRom{margin-top:8px}.dgRom .s:nth-of-type(3){display:none}}
 .dgRom .s:first-of-type{font-size:16px;padding:8px 14px}
+/*DLM4*/
+.dgFlk{margin:10px auto 0;width:86%;max-width:330px;display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:10px;align-items:center;padding:8px 12px;border-radius:14px;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);text-align:left}
+.dgFlk .ic{grid-row:1 / span 2;display:flex;gap:2px;font-size:20px;line-height:1}
+.dgFlk .ic span{animation:dgFlkIn .4s cubic-bezier(.2,1.8,.4,1) both}
+.dgFlk b{font:900 16px/1.1 var(--display,system-ui);color:#F6F1E7}
+.dgFlk small{font:700 11px/1.2 var(--body,system-ui);color:rgba(246,241,231,.65)}
+.center:has(> .dgFlk) > .ptip{display:none}
+@keyframes dgFlkIn{0%{transform:scale(0) translateY(10px)}100%{transform:none}}
 
 </style>
 <script id="studioJs">/* STUDIO: legger studio-lagene inn i #stage .bg og slår dem på utenfor lobbyen */
@@ -34514,6 +34522,25 @@ setInterval(function () {
     c.innerHTML = '<small>ROMMET MENER AT DU …</small>' + list.map(function (q, i) { return '<div class="s" style="animation-delay:' + (0.2 + i * 0.12) + 's;--r:' + (i % 2 ? 1.5 : -1.5) + 'deg">' + q.replace(/[<&>]/g, '') + '</div>'; }).join('') + (st.length > 3 ? '<em>+' + (st.length - 3) + ' til</em>' : '');
     var cn = ph.querySelector('.center') || ph, tp = cn.querySelector(':scope > .ptip'); if (tp) { cn.insertBefore(c, tp); } else { cn.appendChild(c); }
   }, 300);
+})();
+/*DLM4: Elgdilemma mobil – flokkmåler: et 🐑 eller 🐺 for hver runde (med eller mot flertallet) og ryktet ditt, samme som på TV-en*/
+(function () {
+  if (window.__elg) { return; }
+  var hist = {}, order = [], lastG = null;
+  var prev = window.__myResX;
+  window.__myResX = function (c, myr, ps, key) {
+    if (prev) { try { prev(c, myr, ps, key); } catch (e) {} }
+    var d = ps && ps.my && ps.my.x && ps.my.x.dm; if (!d || !d.cnt || ps.ph === 'shreveal') { return; }
+    var id = ps.my.id, mine = d.pick ? d.pick[key] : null;
+    if (hist[id] == null) { hist[id] = mine == null || d.maj < 0 ? 'x' : mine === d.maj ? 's' : 'u'; order.push(id); }
+    var arr = order.map(function (i) { return hist[i]; }).filter(function (v) { return v !== 'x'; }); if (!arr.length) { return; }
+    var s = arr.filter(function (v) { return v === 's'; }).length, u = arr.length - s;
+    var lab = u >= 2 && u > s ? '🐺 Einstøing' : s >= 2 && s > u ? '🐑 Flokkdyr' : '⚖️ Uavhengig';
+    var w = document.createElement('div'); w.className = 'dgFlk';
+    w.innerHTML = '<div class="ic">' + arr.map(function (v, i) { return '<span style="animation-delay:' + (0.3 + i * 0.08) + 's">' + (v === 's' ? '🐑' : '🐺') + '</span>'; }).join('') + '</div><b>' + lab + '</b><small>' + s + ' med flertallet · ' + u + ' mot</small>';
+    var dl = c.querySelector('.dgDl'); if (dl && dl.nextSibling) { c.insertBefore(w, dl.nextSibling); } else if (dl) { c.appendChild(w); } else { var p0 = c.querySelector('p'); if (p0 && p0.nextSibling) { c.insertBefore(w, p0.nextSibling); } else { c.appendChild(w); } }
+  };
+  setInterval(function () { var S = window.__phS, ps = S && S.ps; if (ps && ps.ph === 'title' && ps.g === 'dilem') { hist = {}; order = []; } }, 500);
 })();
 
 </script>
