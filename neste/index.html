@@ -10959,7 +10959,7 @@ return [['demo0', 'Kari', 0, '#FF8FA3'], ['demo1', 'Ola', 1, '#7FD1FF'], ['demo2
 function vcRandomOk(label) {
 if (!label || H.vc || H.phase === 'lobby' || H.phase === 'end' || H.phase === 'podium' || document.hidden) { return false; }
 if (H.vcRun === H.run) { return false; }
-var m = /^(Runde|Spørsmål|Kule|Kort|Tall|Dilemma|Signal|Skatt nr\.?|Stafett|Tegning) (\d+)/.exec(label); if (!m || +m[2] < 2) { return false; }
+var m = /^(Runde|Spørsmål|Kule|Kort|Tall|Dilemma|Signal|Skatt nr\.?|Tegning) (\d+)/.exec(label); /*DØD6: ikke midt i stafett-avsløringen*/ if (!m || +m[2] < 2) { return false; }
 if (H.vcForce) { return true; }
 if (Date.now() - (H.vcAt || 0) < (window.__vcGap || 720000)) { return false; }
 return Math.random() < 0.4;
@@ -16000,36 +16000,36 @@ var strip = $('sfStrip'), m = h('div', 'sfm ' + (it.t === 'd' ? 'dr' : 'tx')); m
 if (it.t === 'd') { var c = h('canvas'); c.width = c.height = 160; paintStrokes(c.getContext('2d'), it.s || [], 160, 1); m.appendChild(c); } else { m.appendChild(h('span', null, it.x)); }
 if (strip.children.length) { strip.appendChild(h('i', 'sfar', '→')); } strip.appendChild(m);
 }
-async function stafChain(ch, n, total) { kinoDrum(1100, '#FFA9E0');
+async function stafChain(ch, n, total) { kinoDrum(1100, '#FFA9E0'); var SQ = (total >= 5 ? 0.6 : total >= 4 ? 0.75 : 1) * (n > 2 ? 0.85 : 1); /*STAF3: mange stafetter → raskere gjennomgang, sammenligningen står like lenge*/
 var O = P(ch.owner) || { n: '?', a: 0, c: '#888' }, sc = $('s-staf'), strip = $('sfStrip'), stg = $('sfStage');
 info('');
 if (n > 1) { await wipe('Stafett ' + n, 'Startet av ' + O.n); }
 sc.classList.remove('out', 'cmp'); strip.textContent = ''; stg.textContent = '';
 var hd = $('sfHead'); hd.textContent = ''; hd.appendChild(h('small', null, 'Stafett ' + n + ' av ' + total)); hd.appendChild(h('b', null, 'Startet av ' + O.n)); hd.classList.remove('go'); void hd.offsetWidth; hd.classList.add('go');
-say(fill(pick(STAF_LINES.start), { n: O.n }), 'chill'); await wait(1500);
+say(fill(pick(STAF_LINES.start), { n: O.n }), 'chill'); await wait(SQ * 1500);
 var prevIt = null;
 for (var i = 0; i < ch.it.length; i++) {
 var it = ch.it[i], A = P(it.k) || { n: '?', a: 0, c: '#888' };
-var old = stg.firstChild; if (old) { old.classList.add('leave'); if (prevIt) { sfMini(prevIt); } await wait(380); old.remove(); }
+var old = stg.firstChild; if (old) { old.classList.add('leave'); if (prevIt) { sfMini(prevIt); } await wait(SQ * 380); old.remove(); }
 var card = h('div', 'sfb ' + (it.t === 'd' ? 'dr' : 'tx')); card.dataset.k = it.k;
 var by = h('div', 'sfby'), fg = figEl(A.a, 'idle', 150, A.c); by.appendChild(fg); var tg = h('div', 'sftag', A.n); tg.style.background = A.c; by.appendChild(tg); by.appendChild(h('small', null, it.t === 'w' ? 'skrev' : it.t === 'd' ? 'tegnet' : 'gjettet'));
 card.appendChild(by); var body = h('div', 'sfbody'); card.appendChild(body);
 stg.appendChild(card); void card.offsetWidth; card.classList.add('in');
 if (it.t === 'd') {
-var cv = h('canvas'); cv.width = cv.height = 760; body.appendChild(cv); await wait(400);
-if (!it.s || !it.s.length) { body.appendChild(h('div', 'sfblank', 'Blankt ark')); figMood(fg, 'sad'); say(fill(STAF_LINES.blank, { n: A.n }), 'sjokk'); await wait(2400); }
-else { fg.classList.add('typing'); await replayOn(cv, it.s, 1900); fg.classList.remove('typing'); shake(body, 5); await wait(500); }
+var cv = h('canvas'); cv.width = cv.height = 760; body.appendChild(cv); await wait(SQ * 400);
+if (!it.s || !it.s.length) { body.appendChild(h('div', 'sfblank', 'Blankt ark')); figMood(fg, 'sad'); say(fill(STAF_LINES.blank, { n: A.n }), 'sjokk'); await wait(SQ * 2400); }
+else { fg.classList.add('typing'); await replayOn(cv, it.s, Math.max(900, 1900 * SQ)); fg.classList.remove('typing'); shake(body, 5); await wait(SQ * 500); }
 } else {
-var q = h('div', 'sfq'); body.appendChild(q); await wait(350); await typeOut(q, it.x); if (it.auto) { body.appendChild(h('small', 'sfauto', 'Elgen fylte inn')); }
+var q = h('div', 'sfq'); body.appendChild(q); await wait(SQ * 350); await typeOut(q, it.x); if (it.auto) { body.appendChild(h('small', 'sfauto', 'Elgen fylte inn')); }
 if (it.t === 'g' && it.prev && it.prev.prev) {
 var src = it.prev.prev.x, hits = it.prev.blank ? 0 : sfHits(it.x, src);
-await wait(600);
+await wait(SQ * 600);
 if (hits) {
 var g = 300 * Math.min(2, hits), D2 = P(it.prev.k); if (A.k) { A.s += g; A.gain += g; } if (D2) { D2.s += g; D2.gain += g; }
 body.appendChild(h('div', 'sfhit', 'Treff! +' + g)); SFX.play('ding'); figMood(fg, 'happy'); fg.classList.add('cheer'); var bq = stagePos(body); burst(bq.x + bq.w - 20, bq.y, 24, ['#3DD9C1', '#F6F1E7', '#FFA9E0'], 160);
-say(fill(pick(STAF_LINES.hit), { n: A.n }), 'ler'); await wait(2300);
-} else { if (Math.random() < 0.45) { say(pick(STAF_LINES.miss), 'sjokk'); await wait(1800); } else { await wait(1000); } }
-} else { await wait(1000); }
+say(fill(pick(STAF_LINES.hit), { n: A.n }), 'ler'); await wait(SQ * 2300);
+} else { if (Math.random() < 0.45) { say(pick(STAF_LINES.miss), 'sjokk'); await wait(SQ * 1800); } else { await wait(SQ * 1000); } }
+} else { await wait(SQ * 1000); }
 }
 prevIt = it;
 }
@@ -16049,7 +16049,7 @@ if (whole) {
 var ks = []; ch.it.forEach(function (x) { if (ks.indexOf(x.k) < 0) { ks.push(x.k); } }); ks.forEach(function (k) { var p = P(k); if (p) { p.s += 300; p.gain += 300; } });
 var wb = h('div', 'sfwhole', 'Hele veien rundt! +300 til alle'); stg.appendChild(wb); confetti(); say(STAF_LINES.whole, 'ler');
 } else if (same) { say(STAF_LINES.safe, 'chill'); } else { say(fill(pick(STAF_LINES.broke), { a: first.x, b: last.x }), 'ler'); mood('ler'); }
-await wait(total > 5 ? 3600 : 4600); mood('chill');
+await wait(total > 5 ? 3200 : total > 3 ? 3800 : 4600); mood('chill');
 }
 
 function backToLobby() { var cu = $('curtain'); if (cu) { cu.classList.remove('shut', 'lab'); }
