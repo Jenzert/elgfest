@@ -33613,6 +33613,8 @@ window.__dgQ = function (t) { t = String(t == null ? '' : t).trim(); if (/^«[^�
     if (H.phase !== 'lobby') { return; }
     try { E.pickGame(old.g); } catch (e) {}
     try { for (var i = 0; i < (old.nb || 0); i++) { E.addBot(); } } catch (e) {}
+    /*JEVN13b: en mobil som kobler seg på igjen kan sende sitt gamle spillvalg; de første 60 s settes spillet tilbake hvis det byttes rett etter at en gjest kom inn*/
+    (function () { var t0 = Date.now(), nh = -1, lastJ = 0; var iv = setInterval(function () { var H3 = window.__elg && window.__elg.H; if (!H3 || H3.phase !== 'lobby' || Date.now() - t0 > 60000) { clearInterval(iv); return; } var n = H3.players.filter(function (p) { return !p.bot; }).length; if (n > nh) { if (nh >= 0) { lastJ = Date.now(); } nh = n; } if (H3.game !== old.g && Date.now() - lastJ < 4000) { try { window.__elg.pickGame(old.g); console.info('[JEVN13b] spillvalg satt tilbake til', old.g); } catch (e) {} } }, 250); })();
     var b = document.createElement('div'); b.className = 'dgResume'; b.setAttribute('role', 'status');
     var ns = (old.ns || []).slice(0, 6).join(', ');
     b.innerHTML = '<span class="dgRsI">↻</span><div><b>Dere var midt i ' + gname(old.g).replace(/</g, '') + '</b><small>TV-en ble lastet på nytt. ' + (ns ? 'Mobilene til ' + ns.replace(/</g, '') + ' kobler seg på igjen av seg selv.' : 'Mobilene kobler seg på igjen av seg selv.') + ' Start spillet på nytt når alle er tilbake.</small></div><button type="button" class="dgRsX" aria-label="Lukk">✕</button>';
