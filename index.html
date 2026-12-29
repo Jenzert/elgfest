@@ -29409,6 +29409,11 @@ body:has(> .skm.on) #phone .reacts{visibility:hidden}
 @keyframes dgBalX{to{transform:rotate(45deg) scaleX(1)}}
 @keyframes dgBalX2{to{transform:rotate(-45deg) scaleX(1)}}
 :is(#phone,#sideFrame) .ph.dgBal .pgrid .pbtn.pick{box-shadow:0 0 0 3px #fff,0 0 24px rgba(120,170,255,.55)}
+/*DLM1*/
+:is(#phone,#sideFrame) .ph .dmph .dmpb{position:relative}
+:is(#phone,#sideFrame) .ph .dmph .dmpb > .dgDmMine{position:absolute;right:14px;top:14px;padding:5px 11px 5px 28px;border-radius:999px;background:#1d1830;color:#fff;font:800 13px/1 system-ui,sans-serif;font-style:normal;letter-spacing:.02em;box-shadow:0 3px 8px rgba(0,0,0,.3);animation:pop .4s .25s both;pointer-events:none}
+:is(#phone,#sideFrame) .ph .dmph .dmpb > .dgDmMine::before{content:"✓";position:absolute;left:9px;top:50%;transform:translateY(-50%);color:#9BE15D;font-weight:900}
+:is(#phone,#sideFrame) .ph.dgDmG > .step::before{content:"👥 "}
 
 </style>
 <script id="studioJs">/* STUDIO: legger studio-lagene inn i #stage .bg og slår dem på utenfor lobbyen */
@@ -33480,6 +33485,13 @@ setInterval(function () {
   var gs = ps.ph === 'wguess'; ph.classList.add('dgBal', gs ? 'dgBalG' : 'dgBalV');
   var q = ph.querySelector(':scope > .pq.small'); if (q) { var hd = document.createElement('i'); hd.className = 'dgBalH'; hd.innerHTML = '<b>' + (gs ? 'PROGNOSE' : 'STEMMESEDDEL') + '</b><em>' + (gs ? 'Hvem fikk flest kryss?' : 'Ett kryss · hemmelig') + '</em>'; q.insertBefore(hd, q.firstChild); }
   ph.querySelectorAll('.pgrid .pbtn').forEach(function (b) { var c = document.createElement('i'); c.className = 'dgBalC'; b.appendChild(c); });
+}, 150);
+/*DLM1: Elgdilemma mobil – i gjettefasen ser du hva du selv valgte*/
+setInterval(function () {
+  var S = window.__phS, ps = S && S.ps; if (!ps || ps.ph !== 'dguess' || !ps.dm || !S.voted) { return; }
+  var g = document.querySelector('.ph .dmph:not(.dgDm1)'); if (!g) { return; } g.classList.add('dgDm1'); g.closest('.ph').classList.add('dgDmG');
+  var mine = S.voted[ps.dm.id + 'p']; var bs = g.querySelectorAll('.dmpb'); if (mine == null || !bs[mine]) { return; }
+  var t = document.createElement('em'); t.className = 'dgDmMine'; t.textContent = 'Du valgte denne'; bs[mine].appendChild(t); bs[mine].classList.add('dgMine');
 }, 150);
 
 </script>
