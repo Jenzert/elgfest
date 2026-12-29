@@ -16444,6 +16444,7 @@ async function kinoRound() {
   var tx = kqE(w, 'kqrtx'); kqE(tx, 'kqrk', 'Rundens elg'); var nb = kqE(tx, 'kqrn'); kqLetters(nb, best.n, 0.35, 0.04); kqE(tx, 'kqrp', '+' + best.gain + ' poeng'); try { if (FM && FM.on) { kqE(tx, 'kqrfm', '🍺 Skål for ' + best.n + '!'); } } catch (e) {}
   kqE(w, 'kqbar t'); kqE(w, 'kqbar b');
   /*EGR1*/ window.__kqEgR = 1;
+  if (!window.__mobCueOld) { kqCue('runde', best.k, '+' + best.gain + ' poeng'); }
   var W3 = null; try { W3 = typeof kw3Ready === 'function' ? kw3Ready([best], [best.k], 'win') : null; } catch (e) { W3 = null; } if (W3) { w.classList.add('k3'); kqE(w, 'kqrshade'); w.insertBefore(W3.cv, w.firstChild); kw3Start(); kw3Aim(0); }
   void w.offsetWidth; w.classList.add('go');
   try { SFX.play('whoosh'); } catch (e) {}
@@ -17162,7 +17163,7 @@ async function kinoSab(by, tp, sx) {
   later(500, function () { try { SFX.play('tick'); } catch (e) {} }); later(700, function () { try { SFX.play('tick'); } catch (e) {} });
   later(950, function () { if (!w.isConnected) { return; } w.classList.add('lock'); if (W3) { kw3Ko('dash'); } try { SFX.play('buzz'); } catch (e) {} });
   later(1400, function () { if (!w.isConnected) { return; } w.classList.add('fire'); if (W3) { kw3Ko('fire'); } try { SFX.play('whoosh'); } catch (e) {} });
-  later(1850, function () { if (!w.isConnected) { return; } w.classList.add('hit'); if (W3) { kw3Ko('hit'); } else { try { figMood(ft, 'sad'); } catch (e) {} } try { SFX.play('bang'); SFX.play('thud'); } catch (e) {} shake(w, 16); });
+  later(1850, function () { if (!w.isConnected) { return; } w.classList.add('hit'); if (W3) { kw3Ko('hit'); } if (!window.__mobCueOld) { kqCue('sab', by.k, tp.k); } else { try { figMood(ft, 'sad'); } catch (e) {} } try { SFX.play('bang'); SFX.play('thud'); } catch (e) {} shake(w, 16); });
   later(2150, function () { if (w.isConnected) { try { SFX.play('stamp'); } catch (e) {} } });
   try { await wait(3600); w.classList.add('out'); await wait(420); } finally { if (W3) { kw3Stop(); } setTimeout(function () { if (w.parentNode) { w.remove(); } }, 600); }
 }
@@ -23503,6 +23504,8 @@ function kqPhoneCue(root, ps, me) {
     trailer: ['t', '🎬', nm || 'Neste spill', c.k2 || 'Se på TV-en!', [40]],
     siste: ['s', '🔥', 'Siste runde', 'Dobbel poeng!', [100, 60, 100, 60, 100]],
     vinner: mine ? ['v', '🏆', 'Du vant!', 'Kveldens elg', [80, 50, 80, 50, 80, 50, 400]] : ['v', '🏆', nm + ' vant!', 'Kveldens elg', [120]],
+    /*MOBCUE1*/ runde: mine ? ['l', '🏅', 'Rundens elg!', c.k2 || 'Runden var din', [60, 40, 60, 40, 260]] : ['l', '🏅', 'Rundens elg', nm, [90]],
+    sab: mine ? ['k', '😈', 'Truffet!', 'Hevnen var søt', [60, 40, 220]] : hit ? ['x', '🎯', 'PANG!', nm + ' saboterte deg', [400]] : ['k', '🎯', 'Sabotasje!', nm + ' slo til', [80]],
     felt: mine ? ['f', '🫎', 'FELT', 'Du er ute av Skogsrådet', [500, 250, 500]] : ['f', '🫎', 'FELT', nm + ' er ute', [140]]
   }[c.t];
   if (!S) { return; }
