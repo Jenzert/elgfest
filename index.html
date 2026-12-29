@@ -16834,7 +16834,7 @@ async function kinoCredits() {
   kqE(w, 'kqcrbeam a'); kqE(w, 'kqcrbeam b'); kqE(w, 'kqcrglow');
   var parade = kqE(w, 'kqcrpar'); ps.slice(0, 8).forEach(function (p, i) { var f = kqE(parade, 'kqcrfig', null, '--i:' + i); f.appendChild(kqFig(p.a, 'happy', 150, p.c)); });
   kqE(w, 'kqvig'); kqE(w, 'kqbar t'); kqE(w, 'kqbar b');
-  void w.offsetWidth; w.classList.add('go'); try { SFX.play('fanfare'); } catch (e) {}
+  void w.offsetWidth; w.classList.add('go'); try { SFX.play('fanfare'); } catch (e) {} if (!window.__mobCueOld) { try { kqCue('kred', '', ps.map(function (p) { return p.k; }).join(',')); } catch (e) {} }
   var dist = roll.offsetHeight + 370, dur = Math.max(9000, Math.min(26000, dist / 95 * 1000));
   later(60, function () { roll.style.transition = 'transform ' + (T(dur) / 1000).toFixed(2) + 's linear'; roll.style.transform = 'translateY(' + (-dist) + 'px)'; });
   try { await wait(dur + 400); w.classList.add('out'); await wait(450); } finally { setTimeout(function () { if (w.parentNode) { w.remove(); } }, 700); }
@@ -23541,6 +23541,7 @@ function kqPhoneCue(root, ps, me) {
     /*MOBCUE9*/ lie: (function () { var inL = function (l) { return !!me && (',' + (l || '') + ',').indexOf(',' + me + ',') >= 0; }; return inL(c.k2) ? ['v', '✅', 'Sannheten!', 'Du så gjennom bløffen', [60, 40, 60, 40, 220]] : inL(c.n) ? ['k', '🤥', 'Lurt!', 'Du gikk på en bløff', [300]] : ['l', '🤥', 'Løgndetektoren', 'Se på TV-en!', [80]]; })(),
     /*MOBCUE10*/ drum: (function () { var d = Math.max(400, Math.min(4000, +c.k2 || 1200)), vb = []; for (var tq = 0; tq < d; tq += 70) { vb.push(35, 35); } return ['s', '🥁', 'Spenning …', 'Trommevirvel på TV-en', vb, d + 200]; })(),
     /*MOBCUE11*/ lys: (function () { var d = Math.max(800, Math.min(5000, +c.k2 || 3080)), u = d / 3080, vb = [0, Math.round(500 * u)]; for (var q = 0; q < 5; q++) { vb.push(40, Math.round((q < 4 ? 380 : 860) * u)); } vb.push(450); return ['s', '🚦', 'Startlys', 'Gjør deg klar …', vb, d]; })(),
+    /*MOBCUE12*/ kred: (function () { var L = String(c.k2 || '').split(','), r = me ? L.indexOf(me) : -1; return ['v', '🎬', 'Takk for i kveld!', r >= 0 ? 'Du endte på ' + (r + 1) + '. plass av ' + L.length : 'Se rulleteksten på TV-en', [80, 60, 80, 60, 300], 6000]; })(),
     felt: mine ? ['f', '🫎', 'FELT', 'Du er ute av Skogsrådet', [500, 250, 500]] : ['f', '🫎', 'FELT', nm + ' er ute', [140]]
   }[c.t];
   if (!S) { return; }
