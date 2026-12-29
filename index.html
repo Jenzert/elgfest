@@ -10508,7 +10508,7 @@ function P(k) { for (var i = 0; i < H.players.length; i++) { if (H.players[i].k 
 function freeColor() { var used = H.players.map(function (p) { return p.c; }); for (var i = 0; i < COLORS.length; i++) { if (used.indexOf(COLORS[i]) < 0) { return COLORS[i]; } } return pick(COLORS); }
 function addPlayer(k, n, bot, col, lk) {
 if (!P(k) && H.phase === 'lobby' && window.__preAdd) { try { n = window.__preAdd(k, n, !!bot) || n; } catch (e) {} } /*LOFT2: en ny gjest får plass i fullt rom (bot eller frakoblet gjest viker), og bot-navn viker for gjestens navn*/
-if (P(k) || H.phase !== 'lobby' || H.players.length >= 8) { return; }
+if (P(k) || (H.phase !== 'lobby' && !(window.MIKS && MIKS.active && H.phase === 'mixslot')) || H.players.length >= 8) { return; } /*S8: sene gjester slipper inn mellom etappene i Elgmiks*/
 var same = H.players.filter(function (p) { return p.n.toLowerCase() === n.toLowerCase(); }).length; if (same) { n = n + ' ' + (same + 1); }
 var usedA = H.players.map(function (q) { return q.a; }), freeA = [0, 1, 2, 3, 4, 5, 6, 7].filter(function (x) { return usedA.indexOf(x) < 0; });
 var nc = col || freeColor(); var bm = bot ? (window.__botMem = window.__botMem || {})[k] : null; /*LAGG2 bot*/ if (bm && bm.c === nc) { lk = bm.lk ? bm.lk.slice() : null; } else if (bot && !lk && Math.random() < 0.75) { lk = LOOK_OPTS.map(function (o, n) { return n < 2 && Math.random() < 0.4 ? 0 : Math.floor(Math.random() * o[1].length); }); }
@@ -10857,7 +10857,7 @@ for (var i = 0; i < ks.length; i++) { var side = m.votes[ks[i]]; var tg = voterT
 await wait(500);
 var tot = va + vb, sa = tot ? va / tot : 0, sb = tot ? vb / tot : 0;
 var ga = Math.round(1000 * r * sa / 10) * 10, gb = Math.round(1000 * r * sb / 10) * 10;
-var full = tot > 0 && (va === 0 || vb === 0) ? (va ? 0 : 1) : -1;
+var full = tot > 1 && (va === 0 || vb === 0) ? (va ? 0 : 1) : -1; /*S8: én velger (3 spillere) er ingen knockout*/
 if (full === 0) { ga += 250 * r; } if (full === 1) { gb += 250 * r; }
 if (pa) { pa.s += ga; pa.gain += ga; } if (pb) { pb.s += gb; pb.gain += gb; }
 s.classList.add('on-r');
@@ -36696,6 +36696,15 @@ html.lett #s-shirt #shStage:has(.shirt.champ)::before { animation:none }
 (function () { try { var n = function (x) { return String(x).toLowerCase().replace(/^tegn (en |et |ei )?/, '').replace(/[^a-zæøå0-9 ]/g, '').trim(); }; if (typeof DRAW_PROMPTS !== 'undefined' && typeof SHIRT_DRAW !== 'undefined') { var d = {}; DRAW_PROMPTS.forEach(function (x) { d[n(Array.isArray(x) ? x[0] : x)] = 1; }); for (var i = SHIRT_DRAW.length - 1; i >= 0; i--) { if (d[n(SHIRT_DRAW[i])]) { SHIRT_DRAW.splice(i, 1); } } } } catch (e) {} })();
 
 
+
+/* SPILL8 del 9: Elgmiks – gjester som kommer sent, slipper inn mellom etappene (ikke først når hele miksen er ferdig) */
+(function () {
+  if (!/#tv/.test(location.hash)) { return; }
+  setInterval(function () {
+    var E = window.__elg, H = E && E.H, M = window.MIKS; if (!H || !M || !M.active || H.phase !== 'mixslot' || !H.room || !H.room.peers || !E.handleInput) { return; }
+    try { H.room.peers().forEach(function (pe) { if (!pe.sameTab && pe.kind === 'viewer' && pe.presence && pe.presence.role === 'p' && pe.presence.n && !H.players.some(function (p) { return p.k === pe.peer; })) { E.handleInput(pe.peer, pe.presence); if (M.tot && M.tot[pe.peer] == null) { M.tot[pe.peer] = 0; } } }); } catch (e) {}
+  }, 1500);
+})();
 
 </script>
 <!--/SPILL8-->
