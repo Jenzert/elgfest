@@ -9860,7 +9860,7 @@ var tl = root.querySelector('.tl'); if (!tl || !S.ps || !S.ps.dur) { return; }
 var l = left(), fb = tl.firstChild; if (!fb._i) { fb._i = 1; fb.style.transition = 'none'; fb.style.width = (100 * l / S.ps.dur).toFixed(1) + '%'; void fb.offsetWidth; fb.style.transition = ''; } fb.style.width = (100 * l / S.ps.dur).toFixed(1) + '%';
 tl.classList.toggle('low', l < T(10000));
 }
-var WAIT_TIPS = ['Mens du venter: øv på seiersdansen.', 'Den som ler mest nå, har garantert skrevet noe frekt.', 'Djevelelgen kan dukke opp når som helst. Følg med.', 'Ikke kikk på mobilen til naboen. Elgen ser alt.', 'Det er lov å dømme de andre. Høyt, hvis du tør.', 'Visste du? En ekte elg løper 55 km/t. Vår elg gjør ikke det.', 'Mens du venter: se ut som du vet hva du driver med.', 'Elgdamene følger med på hvem som er morsomst.', 'Tips: Frekt er ofte morsomt. Elgen er enig.', 'Pust ut. Du har gjort ditt beste. Kanskje.', 'Tips: Det første svaret er ofte det morsomste.', 'Elgen har glemt navnet ditt. Han later som ikke.', 'Mens du venter: finn ut hvem som jukser.', 'Hold mobilen fast. Elgen har sett ting.', 'Visste du? Elger kan svømme langt. Vår elg flyter mest.', 'Tips: Pek på den som ler mest. Det er alltid noen.', 'Drikk vann innimellom. Elgen sier det, ikke mamma.', 'Mens du venter: øv på pokerfjeset.', 'Elgdamene har allerede valgt en favoritt. Det er kanskje deg.', 'Noen her skriver «pølse» på alt. Du vet hvem.'];
+var WAIT_TIPS = window.__s8WT = ['Mens du venter: øv på seiersdansen.', 'Den som ler mest nå, har garantert skrevet noe frekt.', 'Djevelelgen kan dukke opp når som helst. Følg med.', 'Ikke kikk på mobilen til naboen. Elgen ser alt.', 'Det er lov å dømme de andre. Høyt, hvis du tør.', 'Visste du? En ekte elg løper 55 km/t. Vår elg gjør ikke det.', 'Mens du venter: se ut som du vet hva du driver med.', 'Elgdamene følger med på hvem som er morsomst.', 'Tips: Frekt er ofte morsomt. Elgen er enig.', 'Pust ut. Du har gjort ditt beste. Kanskje.', 'Tips: Det første svaret er ofte det morsomste.', 'Elgen har glemt navnet ditt. Han later som ikke.', 'Mens du venter: finn ut hvem som jukser.', 'Hold mobilen fast. Elgen har sett ting.', 'Visste du? Elger kan svømme langt. Vår elg flyter mest.', 'Tips: Pek på den som ler mest. Det er alltid noen.', 'Drikk vann innimellom. Elgen sier det, ikke mamma.', 'Mens du venter: øv på pokerfjeset.', 'Elgdamene har allerede valgt en favoritt. Det er kanskje deg.', 'Noen her skriver «pølse» på alt. Du vet hvem.'];
 WAIT_TIPS.push('Elgen øver på stemmen sin. Ikke si noe.', 'Visste du? En ekte elg feller geviret hver vinter. Vår elg nekter.', 'Skjermen er ikke et speil. Slutt å sjekke håret.', 'Kongla har aldri tapt. Den har heller aldri spilt.', 'Visste du? Elger dykker etter planter. Vår elg dykker bare etter snacks.', 'Det beste svaret er ofte det første du tenker på. Eller det andre.', 'Se rundt deg. Hvem ser skyldig ut?', 'Visste du? En elgokse kan veie over 600 kilo. Vår elg veier mest i stil.', 'Elgen sier: et godt svar varer evig. Et dårlig svar varer lenger.', 'Tips: Bruk navnet til noen i rommet. Det funker nesten alltid.');
 function tipLine(c) { var t = h('p', 'ptip'); var i = Math.floor(Math.random() * WAIT_TIPS.length); function nx() { if (!t.isConnected && t._st) { clearInterval(t._iv); return; } t._st = 1; i = (i + 1) % WAIT_TIPS.length; t.classList.remove('in'); void t.offsetWidth; t.textContent = WAIT_TIPS[i]; t.classList.add('in'); } nx(); t._iv = setInterval(nx, 5200); c.appendChild(t); return t; }
 function centerMsg(ph, big, title, txt) {
@@ -38533,6 +38533,13 @@ html.lett #s-shirt #shStage:has(.shirt.champ)::before { animation:none }
 .s8masP .h { font:900 18px/1.1 var(--display,inherit) } .s8masP .q { font:700 13px/1.2 var(--body,inherit);margin-top:3px }
 .s8masP.out { opacity:0;transition:.3s }
 @keyframes s8mIn2 { from { opacity:0;transform:translateY(-10px) scale(.9) } to { opacity:1;transform:none } }
+/* del 24: nyttår på mobil + slurkerunde */
+#s8nyR { position:fixed;top:calc(50px + env(safe-area-inset-top,0px));left:14px;z-index:50;padding:4px 10px;border-radius:999px;background:linear-gradient(180deg,#FFE08A,#E7A92E);color:#2a1a00;font:900 12px/1 var(--display,inherit);letter-spacing:.06em;box-shadow:0 0 14px rgba(255,209,102,.55);pointer-events:none;animation:s8nyG 2.4s ease-in-out infinite }
+@keyframes s8nyG { 50% { box-shadow:0 0 22px rgba(255,209,102,.9) } }
+html.nyttP #phone::after { content:"";position:fixed;inset:0;pointer-events:none;z-index:1;background:radial-gradient(2px 2px at 12% 18%,#FFE08A,transparent 60%),radial-gradient(2px 2px at 82% 12%,#FFF3C4,transparent 60%),radial-gradient(1.5px 1.5px at 64% 30%,#FFD166,transparent 60%),radial-gradient(2px 2px at 30% 8%,#fff,transparent 60%),radial-gradient(1.5px 1.5px at 90% 40%,#FFD166,transparent 60%);opacity:.7;animation:s8nyTw 3s ease-in-out infinite alternate }
+@keyframes s8nyTw { to { opacity:.25 } }
+html.nytt #fmw::before { content:"🥂 NYTTÅRSSKÅL · 2027 🥂";position:absolute;left:50%;top:154px;transform:translateX(-50%);z-index:5;padding:6px 18px;border-radius:999px;background:#2a1450;color:#FFE08A;font:900 15px/1 var(--display,inherit);letter-spacing:.12em;box-shadow:0 0 0 3px #FFD166,0 8px 20px rgba(0,0,0,.3);white-space:nowrap;pointer-events:none }
+html.nytt #fmw::after { content:"";position:absolute;inset:0;pointer-events:none;z-index:1;background:radial-gradient(5px 5px at 8% 30%,#FFD166,transparent 60%),radial-gradient(4px 4px at 92% 24%,#fff3c4,transparent 60%),radial-gradient(6px 6px at 18% 78%,#ffd166,transparent 60%),radial-gradient(4px 4px at 85% 70%,#fff,transparent 60%),radial-gradient(5px 5px at 50% 90%,#FFE08A,transparent 60%),radial-gradient(3px 3px at 70% 45%,#fff,transparent 60%);animation:s8nyTw 1.6s ease-in-out infinite alternate }
 
 </style>
 <script id="spill8Js">
@@ -39445,7 +39452,7 @@ setInterval(function () { try { var H = window.__elg && window.__elg.H; if (H &&
   if (E && E.H) {
     var seen = {}, lastBy = {}, lastTo = {}, M = null, n0 = 0, RND = { k: '' };
     // fase → [svar-kart, hvem som ikke skal svare]. Spilltrådens spill (THEIRS) av med window.__s8masAll = false
-    var THEIRS = { sphint: 1, spvote: 1, dpick: 1, dguess: 1, hwrite: 1, hguess: 1 }; // Hvem i rommet (wvote/wguess) av inntil videre: mobilens stemme/gjett-steg og H.wr.st stemte ikke i test // Skogsrådet (sfvote/rday) holdes utenfor: mas kan avsløre bløffen
+    var THEIRS = { sphint: 1, spvote: 1, dpick: 1, dguess: 1, hwrite: 1, hguess: 1, wvote: 1, wguess: 1 }; // Skogsrådet (sfvote/rday) holdes utenfor: mas kan avsløre bløffen
     function cur(H) {
       var ph = H.phase, o = null, skip = [];
       try {
@@ -39464,7 +39471,7 @@ setInterval(function () { try { var H = window.__elg && window.__elg.H; if (H &&
         else if ((ph === 'dpick' || ph === 'dguess') && H.dm) { o = ph === 'dpick' ? H.dm.pick : H.dm.guess; }
         else if (ph === 'hwrite' && H.hs) { o = H.hs.ans; }
         else if (ph === 'hguess' && H.hs && H.hs.cur) { o = H.hs.cur.g; skip = [H.hs.cur.k]; }
-        else if (false && (ph === 'wvote' || ph === 'wguess') && H.wr) { o = (H.wr.st ? H.wr.st === 'v' : ph === 'wvote') ? H.wr.votes : H.wr.guesses; }
+        else if ((ph === 'wvote' || ph === 'wguess') && H.wr) { o = (H.wr.st ? H.wr.st === 'v' : ph === 'wvote') ? H.wr.votes : H.wr.guesses; }
       } catch (e) { o = null; }
       return o ? { A: o, skip: skip } : null;
     }
@@ -39534,6 +39541,26 @@ setInterval(function () { try { var H = window.__elg && window.__elg.H; if (H &&
       }
     });
   }, 300);
+})();
+// ---- del 24 (29.12 kveld): Nyttårspakken på mobilen og slurkerunden – 🎆 2027-bånd på mobilen, nyttårstips mens man venter, nyttårsskål på slurkeskjermen (bare /neste/, bare når pakken er på) ----
+(function () {
+  if (!/\/neste\/|_n8/.test(location.pathname)) { return; }
+  var TIPS = ['Mens du venter: tenk ut et nyttårsforsett du ikke kommer til å holde.', 'Om litt er det 2027. Elgen har ikke tenkt å bli et bedre menneske.', 'Den som vinner nå, får skryte helt til neste nyttår.', 'Spar litt stemme til tolvslaget.', 'Elgen øver på å si «godt nytt år» uten å gjespe.', 'Nyttårsforsett for i kveld: le minst like høyt som naboen.'];
+  function setTips(on) { var W = window.__s8WT; if (!W) { return; } TIPS.forEach(function (t) { var i = W.indexOf(t); if (on && i < 0) { W.push(t); } else if (!on && i >= 0) { W.splice(i, 1); } }); }
+  var E = window.__elg;
+  if (E && E.H) {
+    var pX = window.__psX;
+    window.__psX = function (ps, H) { if (pX) { try { pX(ps, H); } catch (e) {} } try { if (window.__nytt && window.__nytt.on()) { ps.ny = 1; } } catch (e) {} };
+    // slurkerunden: nyttårsbånd når pakken er på (CSS html.nytt #fmw)
+    return;
+  }
+  var last = null;
+  setInterval(function () {
+    var S = window.__phS, ps = S && S.ps; if (!ps) { return; }
+    var on = !!ps.ny; if (on === last) { return; } last = on;
+    document.documentElement.classList.toggle('nytt', on); document.documentElement.classList.toggle('nyttP', on); setTips(on);
+    var r = document.getElementById('s8nyR'); if (on && !r) { r = document.createElement('div'); r.id = 's8nyR'; r.setAttribute('aria-hidden', 'true'); r.textContent = '🎆 2027'; document.body.appendChild(r); } else if (!on && r) { r.remove(); }
+  }, 700);
 })();
 
 </script>
