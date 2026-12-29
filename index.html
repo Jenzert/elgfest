@@ -30486,12 +30486,17 @@ html[data-kul=bar] #phone::before{background-image:url(/elgfest/studio/m-bar.jpg
       disposeAll(bs);
     } catch (e) { if (window.console) { console.warn('fm3 tjuv', e); } }
   }
+  /*FMW4: når et spill er valgt og overgangene til spillet ikke er varmet ennå (lobbyen var for kort), varmes de også i tittelfasen (regelkortet), tre mesher om gangen, i stedet for å kompileres idet de spilles. window.__fmw4Old = gammel. */
+  var fmGW0 = { bloff: ['bb'], auk: ['ak'], hvem: ['st'], staf: ['bt', 'br'], skrev: ['ev'], quiz: ['fl'], spion: ['sp'], est: ['gg'], dilem: ['dm'], tid: ['cl'], svar: ['vs', 'bu', 'x2'], tegn: ['br'], slag: ['br'], chug: ['wh'] };
+  function fmGW() { var gm = ''; try { gm = window.__elg && window.__elg.H ? window.__elg.H.game : ''; } catch (e) {} return fmGW0[gm] || []; }
+  function fmPri0() { try { var H = window.__elg && window.__elg.H; return !window.__fmw4Old && !!H && H.phase === 'title'; } catch (e) { return false; } }
+  function fmPri() { return fmPri0() && !document.querySelector('#stage > .kq, .f3') && !(window.__wHoldT && Date.now() < window.__wHoldT); }
   function fmChunk(k, g, done) {
     var U = g.userData, br = (U && U.ok && U.no && !window.__fmw2Old) ? [[true, false], [false, true]] : [null], list = [], bi = 0, ci = 0, N = 3;
     g.traverse(function (o) { if (o.isMesh || o.isPoints || o.isSprite || o.isLine) { list.push(o); } });
     function prep() { Object.keys(F.props).forEach(function (q) { F.props[q].visible = q === k; }); g.visible = true; }
     function step() {
-      if (!F || LIVE || (window.__warmOk && !window.__warmOk())) { idle(step, 1500); return; }
+      if (!F || LIVE || (window.__warmOk && !window.__warmOk() && !(fmPri() && fmGW().indexOf(k) >= 0))) { idle(step, fmPri0() ? 400 : 1500); return; }
       if (bi >= br.length) { try { prep(); F.R.render(F.sc, F.cam); } catch (e) {} g.visible = false; done(); return; }
       var vis = list.map(function (o) { return o.visible; }), b = br[bi], ov, nv;
       try { prep(); if (b) { ov = U.ok.visible; nv = U.no.visible; U.ok.visible = b[0]; U.no.visible = b[1]; } list.forEach(function (o, n) { if (n < ci || n >= ci + N) { o.visible = false; } }); F.R.compile(F.sc, F.cam); } catch (e) {}
@@ -30503,11 +30508,12 @@ html[data-kul=bar] #phone::before{background-image:url(/elgfest/studio/m-bar.jpg
   }
   function warmOne() {
     if (!F || F_BAD) { return; }
-    if (LIVE || (window.__warmOk && !window.__warmOk())) { idle(warmOne, 3000); return; }
+    if (LIVE || (window.__warmOk && !window.__warmOk() && !fmPri())) { idle(warmOne, fmPri0() ? 700 : 3000); return; }
+    if (!(window.__warmOk && window.__warmOk()) && fmPri()) { var kp = fmGW().filter(function (q) { return PROPS[q] && !F.props[q] && !F.fail[q] && !F.warm[q]; })[0]; if (!kp) { idle(warmOne, 1500); return; } F.warm[kp] = 1; var gp = null; try { gp = ensure(kp); } catch (e) { F.fail[kp] = 1; } if (gp) { fmChunk(kp, gp, function () { idle(warmOne, 250); }); } else { idle(warmOne, 250); } return; }
     if (!F.bombDone) { bakeBomb(); idle(warmOne, 250); return; }
     if (!F.gagDone) { bakeGag(); idle(warmOne, 250); return; }
     if (!F.tjDone) { bakeTjuv(); idle(warmOne, 250); return; }
-    var GW = { bloff: ['bb'], auk: ['ak'], hvem: ['st'], staf: ['bt', 'br'], skrev: ['ev'], quiz: ['fl'], spion: ['sp'], est: ['gg'], dilem: ['dm'], tid: ['cl'], svar: ['vs', 'bu', 'x2'], tegn: ['br'], slag: ['br'], chug: ['wh'] }, gm = ''; try { gm = window.__elg && window.__elg.H ? window.__elg.H.game : ''; } catch (e) {}
+    var GW = fmGW0, gm = ''; try { gm = window.__elg && window.__elg.H ? window.__elg.H.game : ''; } catch (e) {}
     var fest = []; try { if (window.__elg && window.__elg.PASK && window.__elg.PASK.on) { fest.push('eg'); } if (document.documentElement.classList.contains('jul') || /jul/i.test(document.body.className)) { fest.push('gf'); } } catch (e) {}
     var k = (GW[gm] || []).concat(fest, ['sw', 'wp', 'kn', 'dr', 'fp', 'pw', 'nx', 'vs', 'x2', 'bl']).concat(Object.keys(PROPS)).filter(function (q) { return !F.props[q] && !F.fail[q] && !F.warm[q]; })[0]; if (!k) { return; }
     F.warm[k] = 1;
@@ -30518,7 +30524,7 @@ html[data-kul=bar] #phone::before{background-image:url(/elgfest/studio/m-bar.jpg
   }
   function warm() {
     if (F || !ok()) { return; }
-    if (window.__warmOk && !window.__warmOk()) { setTimeout(function () { (window.requestIdleCallback || function (f) { return setTimeout(f, 100); })(warm, { timeout: 4000 }); }, 3000); return; } // bare i lobbyen / mens folk skriver, aldri midt i en animasjon
+    if (window.__warmOk && !window.__warmOk() && !fmPri()) { setTimeout(function () { (window.requestIdleCallback || function (f) { return setTimeout(f, 100); })(warm, { timeout: 4000 }); }, fmPri0() ? 800 : 3000); return; } // bare i lobbyen / mens folk skriver, aldri midt i en animasjon
     try { build(); F.cam.position.set(0, 2, 9); F.cam.lookAt(0, 1.5, 0); F.R.compile(F.sc, F.cam); F.R.render(F.sc, F.cam); } catch (e) { F = null; F_BAD = true; return; }
     idle(warmOne, 500);
   }
