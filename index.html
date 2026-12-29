@@ -17103,7 +17103,7 @@ async function kinoMatch(txt, ak) {
   var t = KS ? 450 : 700, d = KS ? 80 : 55, cur = null;
   seq.forEach(function (k, i) {
     var last = i === seq.length - 1;
-    later(t, function () { if (!w.isConnected) { return; } if (cur) { cur.classList.remove('on'); } cur = figs[k]; cur.classList.add('on'); if (W3) { kw3LinOn(k); } var p = P(k); nm.textContent = p ? p.n : '?'; pc.textContent = last ? '99,7 % samsvar' : 'Søker … ' + Math.min(96, Math.round(i / seq.length * 100 + Math.random() * 9)) + ' %'; try { SFX.play('tick'); } catch (e) {} if (last) { w.classList.add('lock'); if (W3) { kw3LinLock(); } try { SFX.play('ding'); } catch (e) {} later(260, function () { if (w.isConnected) { hit.classList.add('on'); try { SFX.play('stamp'); } catch (e) {} } }); } });
+    later(t, function () { if (!w.isConnected) { return; } if (cur) { cur.classList.remove('on'); } cur = figs[k]; cur.classList.add('on'); if (W3) { kw3LinOn(k); } var p = P(k); nm.textContent = p ? p.n : '?'; pc.textContent = last ? '99,7 % samsvar' : 'Søker … ' + Math.min(96, Math.round(i / seq.length * 100 + Math.random() * 9)) + ' %'; try { SFX.play('tick'); } catch (e) {} if (last) { w.classList.add('lock'); if (W3) { kw3LinLock(); } if (!window.__mobCueOld) { kqCue('skrev', ak); } try { SFX.play('ding'); } catch (e) {} later(260, function () { if (w.isConnected) { hit.classList.add('on'); try { SFX.play('stamp'); } catch (e) {} } }); } });
     t += d; d = Math.min(260, d * 1.17);
   });
   try { await wait(t + (KS ? 1150 : 1900)); w.classList.add('out'); await wait(420); } finally { if (W3) { kw3Stop(); } setTimeout(function () { if (w.parentNode) { w.remove(); } }, 600); }
@@ -17226,7 +17226,7 @@ async function kinoGavel(p, v) {
   void w.offsetWidth; w.classList.add('go'); try { SFX.play('whoosh'); } catch (e) {}
   later(380, function () { try { SFX.play('tick'); } catch (e) {} });
   later(820, function () { if (!w.isConnected) { return; } w.classList.add('hit'); if (W3) { kw3Ko('hit'); } try { SFX.play('bang'); SFX.play('stamp'); SFX.play('thud'); } catch (e) {} shake(w, 18); });
-  later(1100, function () { if (w.isConnected) { w.classList.add('txt'); if (W3) { kw3Won(); } try { SFX.play('ding'); SFX.play('coin'); SFX.play('kqcrowd', 0.6); } catch (e) {} } });
+  later(1100, function () { if (w.isConnected) { w.classList.add('txt'); if (W3) { kw3Won(); } if (!window.__mobCueOld) { kqCue('solgt', p.k, String(v)); } try { SFX.play('ding'); SFX.play('coin'); SFX.play('kqcrowd', 0.6); } catch (e) {} } });
   later(2300, function () { if (!w.isConnected) { return; } w.classList.add('hero'); if (W3) { kw3Hero(0, p.c); } kqHero(w, { acc: p.c, kick: 'Solgt for 🌰 ' + v, name: p.n, tag: 'Kunstsamler', quote: 'Det var et kupp. For meg.', stats: kqHeroStats(p, [['Budlyst', 100, 100]]) }); try { SFX.play('thud'); } catch (e) {} });
   try { await wait(W3 ? 4600 : 4000); w.classList.add('out'); await wait(420); } finally { if (W3) { kw3Stop(); } setTimeout(function () { if (w.parentNode) { w.remove(); } }, 600); }
 }
@@ -23506,6 +23506,8 @@ function kqPhoneCue(root, ps, me) {
     vinner: mine ? ['v', '🏆', 'Du vant!', 'Kveldens elg', [80, 50, 80, 50, 80, 50, 400]] : ['v', '🏆', nm + ' vant!', 'Kveldens elg', [120]],
     /*MOBCUE1*/ runde: mine ? ['l', '🏅', 'Rundens elg!', c.k2 || 'Runden var din', [60, 40, 60, 40, 260]] : ['l', '🏅', 'Rundens elg', nm, [90]],
     sab: mine ? ['k', '😈', 'Truffet!', 'Hevnen var søt', [60, 40, 220]] : hit ? ['x', '🎯', 'PANG!', nm + ' saboterte deg', [400]] : ['k', '🎯', 'Sabotasje!', nm + ' slo til', [80]],
+    /*MOBCUE2*/ solgt: mine ? ['l', '🔨', 'SOLGT!', 'Til deg for 🌰 ' + (c.k2 || ''), [60, 40, 60, 40, 260]] : ['k', '🔨', 'Solgt!', nm + ' kjøpte', [90]],
+    skrev: mine ? ['a', '🔎', 'Avslørt!', 'Håndskriften var din', [300, 100, 300]] : ['a', '🔎', 'Skrevet av', nm, [100]],
     felt: mine ? ['f', '🫎', 'FELT', 'Du er ute av Skogsrådet', [500, 250, 500]] : ['f', '🫎', 'FELT', nm + ' er ute', [140]]
   }[c.t];
   if (!S) { return; }
