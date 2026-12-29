@@ -7028,7 +7028,11 @@ pose: function (T, ko) {
 var dt = Math.min(0.05, Math.max(0, T - lastT)); lastT = T; ko = ko || {};
 var m = ko.mood || 'idle', walk = m === 'walk';
 var MOOD = { idle: 'chill', pose: 'chill', walk: 'lur', dance: 'chill', scan: 'tenke', jubel: 'ler', point: 'lur', shrug: 'himle', cross: 'sur', bow: 'lur' };
-e.set('mood', ko.mouth === 'grin' && m !== 'jubel' ? 'lur' : (MOOD[m] || 'lur')); e.set('walk', walk ? 1 : 0); e.set('face', 0);
+/*DVREAK*/ var dvm = ko.mouth === 'grin' && m !== 'jubel' ? 'lur' : (MOOD[m] || 'lur'); if (!window.__ikkeDvReak) { if (m !== e.__dvLm) { e.__dvLm = m; e.__dvT = T; } var dvd = T - (e.__dvT || T), dvs = window.__dvS == null ? 50 : window.__dvS;
+  if (m === 'cross') { dvm = dvs < 25 && dvd < 0.55 ? 'sjokk' : 'sur'; }
+  else if (m === 'jubel') { dvm = dvs >= 100 ? 'jubel' : 'ler'; }
+  else if (m === 'point') { dvm = dvd < 0.8 ? 'lur' : 'ler'; } }
+e.set('mood', dvm); e.set('walk', walk ? 1 : 0); e.set('face', 0);
 e.set('talking', !!ko.talk); e.set('lookAt', m === 'scan' || m === 'point' ? -(ko.side || 0) * 0.9 : 0);
 e.tick(performance.now()); if (D.can) { D.can.visible = false; }
 // egne fakter oppå elgens: vugge i hoftene, peke, bukke
@@ -7053,7 +7057,7 @@ flame.visible = lighter > 0; if (lighter) { flame.position.copy(_v).add(new THRE
 flameL.position.copy(_v).add(new THREE.Vector3(0.1, -0.35, 0.5)); flameL.intensity = lighter ? 5.5 * (0.85 + 0.15 * Math.sin(T * 27) * Math.sin(T * 11)) : 0;
 }
 keyL.intensity += ((keyOn ? 1.9 : 0) - keyL.intensity) * 0.08; keyL.position.copy(hp).add(new THREE.Vector3(1.6, 0.6, 5.0)); faceL.intensity = keyL.intensity * 0.3; faceL.position.copy(hp).add(new THREE.Vector3(0.2, 0.2, 2.6)); rimL.intensity = keyL.intensity * 1.6; rimL.position.copy(hp).add(new THREE.Vector3(-2.5, 1.5, -2.5));
-eyeL.position.copy(hp).add(new THREE.Vector3(0, 0.15, 1.0)); eyeL.intensity = 0.9;
+eyeL.position.copy(hp).add(new THREE.Vector3(0, 0.15, 1.0)); eyeL.intensity = 0.9; /*DVREAK-L*/ if (!window.__ikkeDvReak && e.__dvT != null && (m === 'cross' || m === 'jubel' || m === 'point')) { var dfl = Math.max(0, 1 - (T - e.__dvT) / 1.5); dfl *= dfl; eyeL.intensity = 0.9 + 9 * dfl; eyeL.distance = 2.2 + 2.5 * dfl; eyeL.color.setHex(m === 'cross' ? 0xff2010 : 0xffb030); rimL.intensity += 12 * dfl; } else { eyeL.color.setHex(0xff2010); eyeL.distance = 2.2; }
 puffs.forEach(function (p) { if (!p.s.visible) { return; } var a = (T - p.t0) / p.life; if (a >= 1 || a < 0) { p.s.visible = false; return; } p.s.position.addScaledVector(p.v, dt); p.v.multiplyScalar(1 - 0.8 * dt); p.v.x += Math.sin(T * 1.3 + p.t0) * 0.02 * dt; var sc = p.s0 + (p.s1 - p.s0) * Math.sqrt(a); p.s.scale.set(sc, sc, 1); p.s.material.opacity = p.o * Math.min(1, a * 6) * (1 - a); p.s.material.rotation += dt * 0.3; });
 }
 };
@@ -10971,9 +10975,9 @@ Object.keys(slots).forEach(function (k) { slots[k].el.classList.toggle('on', k =
 S.cue('cam', { n: side < 0 ? 'judgeL' : 'judgeR', d: 0.9 }); S.cue('aim', { x: (sl.x - 640) / 640 * 6.5, z: 4.6 }); S.kon('scan', { yaw: 0, side: side }); SFX.play('whoosh');
 hud.querySelectorAll('.vc2cap').forEach(function (c) { c.remove(); }); var card = vcCard(p, v, sl); hud.appendChild(card.el); if (Math.random() < 0.7) { cap(fill(pick(VC_LINES.scan), { n: p.n }), { away: side }); }
 await wait(300); SFX.play('rattle', 1.1);
-await card.spin(jd.s, per * 0.38);
+window.__dvSpin = [performance.now(), per * 0.38]; /*DVREAK-SP*/ await card.spin(jd.s, per * 0.38);
 SFX.play('thud'); card.done(jd); sl.bub.textContent = v ? vibeOf(v)[1] : '…'; sl.el.classList.add('rv');
-var good = jd.s >= 70, mid = jd.s >= 42 && !good;
+if (window.__dvForceS != null) { jd.s = window.__dvForceS.length ? window.__dvForceS[ci % window.__dvForceS.length] : window.__dvForceS; } var good = jd.s >= 70, mid = jd.s >= 42 && !good; window.__dvS = jd.s; /*DVREAK-S*/
 S.kon(good ? (jd.s >= 100 ? 'jubel' : 'point') : mid ? 'shrug' : 'cross', { yaw: 0, side: side, shades: good ? 0 : 1, mouth: good ? 'grin' : null });
 try { var dq = stagePos(sl.f), dst2 = h('div', 'dvburn' + (good ? ' g' : ''), good ? (jd.s >= 100 ? 'HELLIG!' : 'GODKJENT') : mid ? 'MJA.' : 'BRENT!'); dst2.style.left = (dq.x + dq.w / 2) + 'px'; dst2.style.top = Math.max(120, dq.y - 40) + 'px'; hud.appendChild(dst2); later(1700, function () { dst2.remove(); }); if (!mid) { S.cue('pyroSide', side); } if (!good && !mid) { S.cue('shake', 0.3); SFX.play('fire'); } } catch (e) {} /* djevel/scener */
 if (good) { SFX.play(jd.s >= 100 ? 'fanfare' : 'ding'); var q = stagePos(sl.f); burst(q.x + q.w / 2, q.y + 20, jd.s >= 100 ? 34 : 18, ['#FFD166', '#FF8FA3', '#3DD9C1'], 150); figMood(sl.f, 'happy'); } else if (mid) { SFX.play('pluck'); } else { SFX.play('buzz'); figMood(sl.f, 'sad'); }
