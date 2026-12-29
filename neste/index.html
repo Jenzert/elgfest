@@ -29966,6 +29966,18 @@ html.nytt #stage .dgFrost::before{content:"";position:absolute;inset:0;opacity:.
 @keyframes dgDetIn{0%{opacity:0;transform:translateY(18px) rotate(-4deg)}100%{opacity:1;transform:rotate(1deg)}}
 @keyframes dgDetDot{0%{transform:scale(0)}100%{transform:scale(1)}}
 @media (max-height:700px){.dgDet{margin-top:8px;padding:9px 12px 8px}.dgDet .rw{margin:7px 0 5px}}
+/*SPY4*/
+.pbtn.dgSpB{position:relative;padding-bottom:30px}
+.pbtn .dgSpH{position:absolute;left:8px;right:8px;bottom:6px;font:800 13px/1.15 var(--display,system-ui);font-style:normal;color:#2a1f3d;background:#fffaf0;border-radius:10px;padding:4px 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-shadow:0 2px 0 rgba(0,0,0,.25);animation:dgSpHIn .35s cubic-bezier(.2,1.6,.4,1) both}
+.pbtn .dgSpH::before{content:'';position:absolute;left:50%;top:-5px;margin-left:-5px;border:5px solid transparent;border-top:0;border-bottom-color:#fffaf0}
+.pbtn .dgSpH.none{background:rgba(255,255,255,.12);color:rgba(246,241,231,.6);font-weight:700}
+.pbtn .dgSpH.none::before{border-bottom-color:rgba(255,255,255,.12)}
+@keyframes dgSpHIn{0%{opacity:0;transform:translateY(8px) scale(.8)}100%{opacity:1;transform:none}}
+.pbtn.dgSpB{padding-bottom:revert}
+.pbtn .dgSpH{position:relative;left:auto;right:auto;bottom:auto;display:block;margin:6px auto 2px;max-width:92%;font-size:15px;padding:5px 8px;background:#2a1f3d;color:#fff3d0;box-shadow:0 2px 0 rgba(0,0,0,.3)}
+.pbtn .dgSpH::before{border-bottom-color:#2a1f3d}
+.pbtn .dgSpH.none{background:rgba(42,31,61,.25);color:rgba(42,31,61,.65)}
+.pbtn .dgSpH.none::before{border-bottom-color:rgba(42,31,61,.25)}
 
 </style>
 <script id="studioJs">/* STUDIO: legger studio-lagene inn i #stage .bg og slår dem på utenfor lobbyen */
@@ -34444,6 +34456,27 @@ setInterval(function () {
     var c = document.createElement('div'); c.className = 'dgDet';
     c.innerHTML = '<div class="tp"><i>🔍</i><div><small>DETEKTIVKORT</small><b>' + rk + '</b></div></div><div class="rw">' + hist.map(function (x, i) { return '<span class="' + (x ? 'ok' : 'no') + '" style="animation-delay:' + (0.15 + i * 0.08) + 's">' + (x ? '✓' : '✗') + '</span>'; }).join('') + '</div><div class="ft"><span>' + ok + ' av ' + hist.length + ' riktige</span>' + (lurt ? '<span class="lu">🤫 Du har lurt ' + lurt + '</span>' : '') + '</div>';
     var cn = ph.querySelector('.center') || ph, tp = cn.querySelector(':scope > .ptip'); if (tp) { cn.insertBefore(c, tp); } else { cn.appendChild(c); }
+  }, 300);
+})();
+/*SPY4: Elgposter mobil – i stemmingen står hintet hver spiller ga som snakkeboble på knappen, så du kan stemme uten å se opp*/
+(function () {
+  if (window.__elg) {
+    var prev = window.__psX;
+    window.__psX = function (ps, H) {
+      if (prev) { try { prev(ps, H); } catch (e) {} }
+      if (H.game === 'spion' && H.sp && H.phase === 'spvote' && H.sp.hints) { ps.sph = H.sp.hints; }
+    };
+    return;
+  }
+  setInterval(function () {
+    var S = window.__phS, ps = S && S.ps; if (!ps || ps.ph !== 'spvote' || !ps.sph || !ps.pl || !S.key) { return; }
+    var bs = document.querySelectorAll('#phone .ph .pgrid > .pbtn'); if (!bs.length) { return; }
+    var others = ps.pl.filter(function (pl) { return pl.k !== S.key; }); if (others.length !== bs.length) { return; }
+    others.forEach(function (pl, i) {
+      var b = bs[i]; if (b.querySelector('.dgSpH')) { return; }
+      var hv = ps.sph[pl.k], e = document.createElement('em'); e.className = 'dgSpH' + (hv ? '' : ' none');
+      e.textContent = hv ? '«' + hv + '»' : 'ingen hint'; e.style.animationDelay = (0.25 + i * 0.06) + 's'; b.appendChild(e); b.classList.add('dgSpB');
+    });
   }, 300);
 })();
 
