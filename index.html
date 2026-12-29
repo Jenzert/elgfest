@@ -19496,6 +19496,8 @@ kw3HeroFrame = function (t, dt) {
   var K = KW3; if (!K) { return; } if (!K.__ltOn) { ltInstall(K); }
   /* ELGKO1: elgen står ringside i Knockout (før: ikke med), får sjokk ved slaget og ler etterpå. window.__elgKoOld = gammel. */
   if (K.mode === 'ko' && K.eg && !window.__elgKoOld && !(K.heroI != null && K.heroI >= 0)) { K.eg.visible = true; if (K.eKey) { K.eKey.intensity = 3; } }
+  /* ELGMP1: elgen er dommer ved målstreken i fotofinishen (før: ikke med); skjules når kameraet zoomer inn så han ikke kuttes i kanten. window.__elgMpOld = gammel. */
+  if (K.mode === 'pho' && K.eg && !window.__elgMpOld && !(K.heroI != null && K.heroI >= 0) && K.cam) { var mpV = K.__mpV || (K.__mpV = new THREE.Vector3()); K.eg.getWorldPosition(mpV); mpV.y += 1.2; mpV.project(K.cam); var mpIn = mpV.x > -0.8 && mpV.x < 0.8; K.eg.visible = mpIn; if (K.eKey) { K.eKey.intensity = mpIn ? 3 : 0; } }
   /* KRONE1: lederkronen var metall uten noe å speile (nesten svart). Nå gull som lyser av seg selv. window.__kroneOld = gammel. */
   if (K.crown && K.__crG == null) { K.__crG = 1; var gm = null; K.crown.traverse(function (o) { if (o.isMesh && o.material && o.material.metalness === 1) { gm = o.material; } }); if (gm) { K.__crM = gm; K.__crV = [gm.metalness, gm.roughness, gm.emissive.getHex(), gm.emissiveIntensity]; } }
   if (K.__crM) { var crO = !!window.__kroneOld, gm2 = K.__crM; if (K.__crO !== crO) { K.__crO = crO; if (crO) { gm2.metalness = K.__crV[0]; gm2.roughness = K.__crV[1]; gm2.emissive.setHex(K.__crV[2]); gm2.emissiveIntensity = K.__crV[3]; } else { gm2.metalness = 0.55; gm2.roughness = 0.3; gm2.emissive.setHex(0x8a5a10); gm2.emissiveIntensity = 0.75; } } }
