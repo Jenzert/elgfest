@@ -10428,7 +10428,7 @@ if (nr && nr.name !== name2) { nr.leave().catch(noop); nr = null; }
 room.join(name2).then(function (r2) {
 nr = r2;
 if (offState) { offState(); }
-var to = setTimeout(function () { ph.fail('Fant ingen TV med koden ' + code + ' ennå. Sjekk koden.'); }, 8000);
+var to = setTimeout(function () { ph.fail('Venter på TV-en med koden ' + code + ' … Er den midt i et spill, kommer du inn om litt. Sjekk ellers at koden stemmer.'); }, 8000);
 offState = nr.on('state', function (msg) { var d = msg && msg.data; if (!d || typeof d !== 'object' || d.code !== code || !Array.isArray(d.pl)) { return; } clearTimeout(to); ph.update(d); });
 nr.on('fp', function (msg) { var d = msg && msg.data; if (d && d.code === code) { ph.fp(d); } });
 if (offImg) { offImg(); } offImg = nr.on('img', function (msg) { var d = msg && msg.data; if (!d || typeof d !== 'object' || d.code !== code) { return; } ph.img(d); });
