@@ -29437,6 +29437,18 @@ body:has(> .skm.on) #phone .reacts{visibility:hidden}
 :is(#phone,#sideFrame) .ph.dgBb .opt.ballopt > .dgBn{position:absolute;top:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:50%;color:#1d1830;font-weight:900;line-height:.9;font-style:normal;pointer-events:none;font-family:system-ui,sans-serif}
 :is(#phone,#sideFrame) .ph.dgBb .opt.ballopt > .dgBn small{font-size:.55em;font-weight:900;opacity:.7;margin-bottom:1px}
 @media (prefers-reduced-motion:reduce){:is(#phone,#sideFrame) .ph.dgBb .pq .dgBlank{animation:none}}
+/*N8a: 7–8 spillere – navneskilt under figurene på én linje (testtråden: «Mohammed Ali W» brøt og gikk inn i naboen)*/
+#stage #wStage:has(> .fig:nth-child(7)) .fig .fn{white-space:nowrap!important;overflow:hidden;text-overflow:ellipsis;max-width:100%;font-size:12.5px!important;letter-spacing:-.01em;line-height:1.2}
+/*N8b: Hvem i rommet – prosenttallene i valgstudio-bildet skinte gjennom tidslinja; tett spor*/
+#stage #s-who .wbar .dtim .timer{background:linear-gradient(180deg,#141029,#0d0a1d)!important;box-shadow:inset 0 1px 2px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.08)}
+/*N8c: Elgposter 7–8 spillere – hint-lappene i tre høyder og litt mindre, så de ikke ligger oppå hverandre*/
+html #s-who.spy :has(> .fig:nth-child(7)) > .fig .spb{font-size:18px;padding:7px 11px 6px;max-width:150px;bottom:calc(var(--av) * 1.25 + 60px)}
+html #s-who.spy :has(> .fig:nth-child(7)) > .fig:nth-child(3n+2) .spb{bottom:calc(var(--av) * 1.25 + 104px)}
+html #s-who.spy :has(> .fig:nth-child(7)) > .fig:nth-child(3n) .spb{bottom:calc(var(--av) * 1.25 + 148px)}
+/*N8d: Elgtegning 7–8 svar – LØGN!-stempelet sitter inne i raden (stakk opp i raden over) og radene får litt luft*/
+#stage #s-draw .dopts:has(> .dopt:nth-child(7)) > .dopt .lb{top:5px!important;right:8px;transform:rotate(4deg) scale(.82);transform-origin:100% 0}
+#stage #s-draw .dopts:has(> .dopt:nth-child(7)) > .dopt + .dopt{margin-top:3px}
+#stage #s-draw .dopts:has(> .dopt:nth-child(7)) > .dopt .tx{padding-right:76px}
 
 </style>
 <script id="studioJs">/* STUDIO: legger studio-lagene inn i #stage .bg og slår dem på utenfor lobbyen */
