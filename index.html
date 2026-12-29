@@ -20323,6 +20323,29 @@ function lognDress(opts) {
   }, HD === 'row' ? 100 : T(t0 + dur + 450));
 }
 window.__lognTest = function (n) { var ps = kqPlayers(); n = n || 4; var L = ['En pinnsvinfamilie', 'Ost', 'En gammel sykkel', 'Tre elger som spiller kort', 'Kongen']; var o = [{ x: L[0], truth: true, by: [] }]; for (var i = 1; i < n; i++) { o.push({ x: L[i], truth: false, by: [ps[(i - 1) % ps.length].k].concat(i === 2 && ps.length > 3 ? [ps[3].k] : []) }); } return kinoLie(o); };
+// FOTO1: Fotofinish ender med selve fotoet: et stort målfoto (3D-portretter, målstrek, tidskode) av vinneren, og nummer to bak hvis det var hårfint. window.__foto1Old = gammel.
+if (typeof kinoPhoto === 'function') {
+  var oPho = kinoPhoto;
+  kinoPhoto = async function (list) {
+    var L = (list || []).filter(function (x) { return P(x[0]) && x[1] != null; }).slice(0, 6);
+    if (window.__foto1Old || !L.length || !kinoOk()) { return oPho.apply(this, arguments); }
+    var pr = oPho.apply(this, arguments), fw = null;
+    var tm = setTimeout(function () { try { fw = fotoPrint(L); } catch (e) { fw = null; } }, T(500 + 1700 + 250));
+    try { await pr; } finally { clearTimeout(tm); }
+    if (fw && fw.isConnected) { await wait(1100); fw.classList.add('out'); await wait(380); fw.remove(); }
+  };
+  window.kinoPhoto = kinoPhoto;
+}
+function fotoPrint(L) {
+  if (!document.getElementById('kqphoto')) { return null; }
+  var a = P(L[0][0]), b = L[1] ? P(L[1][0]) : null, gap = L[1] ? L[1][1] - L[0][1] : null, close = gap != null && gap < 60;
+  var w = kqWrap('kqfoto', 'kqfo' + (close ? ' close' : '')); kqE(w, 'kqfobg'); var pp = kqE(w, 'kqfopr'), ph = kqE(pp, 'kqfoph');
+  kqE(ph, 'kqfoslit'); if (b && close) { var fb = lognFace(b, 'kqfof two', ph); fb.style.setProperty('--pc', b.c || '#fff'); } var fa = lognFace(a, 'kqfof one', ph); kqE(ph, 'kqfoline');
+  kqE(ph, 'kqfotc', 'MÅL · ' + (L[0][1] / 1000).toFixed(3).replace('.', ',') + ' s');
+  var cap = kqE(pp, 'kqfocap'); kqE(cap, 'kqfonm', a.n); kqE(cap, 'kqfosub', close ? 'slo ' + b.n + ' med ' + gap + ' ms' : 'raskest av alle');
+  void w.offsetWidth; w.classList.add('go'); return w;
+}
+window.__fotoTest = function (gap) { var ps = kqPlayers(), t = 420, l = ps.slice(0, 5).map(function (p, i) { t += i === 1 ? gap : 110 + i * 40; return [p.k, t]; }); return kinoPhoto(l); };
 })();
 
 /*KW3HERO-END*/
@@ -33033,6 +33056,29 @@ html[data-kul=bar] #phone::before{background-image:url(/elgfest/studio/m-bar.jpg
 @keyframes kqLgUp{0%{opacity:0;transform:translateY(40px)}100%{opacity:1;transform:none}}
 .kq.lg1 .kqlgmf{position:relative;width:96px;height:108px;border-radius:8px;overflow:hidden;background:repeating-linear-gradient(180deg,#2b3138 0 11px,#353c44 11px 12px);box-shadow:inset 0 0 0 2px var(--pc),0 6px 18px rgba(0,0,0,.6)}
 .kq.lg1 .kqlgmn{position:relative;margin-top:4px;max-width:96px;font:800 15px var(--display);color:#F6F1E7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 2px 6px #000}
+/*FOTO1 målfoto*/
+.kq.kqfo{z-index:99;background:rgba(3,8,6,0);transition:background .35s}
+.kq.kqfo .kqfobg{inset:0;background:radial-gradient(ellipse 70% 60% at 50% 45%,rgba(14,30,22,.9),rgba(2,6,4,.97));opacity:0;transition:opacity .35s}
+.kq.kqfo.go .kqfobg{opacity:1}
+.kq.kqfo.out{opacity:0;transition:opacity .38s}
+.kq.kqfo .kqfopr{left:50%;top:50%;width:620px;height:470px;margin:-250px 0 0 -310px;padding:18px 18px 0;box-sizing:border-box;background:#f4f1ea;border-radius:6px;box-shadow:0 30px 80px rgba(0,0,0,.8),0 0 0 1px rgba(0,0,0,.2);transform:translateY(520px) rotate(8deg);opacity:0}
+.kq.kqfo.go .kqfopr{animation:kqFoIn .55s cubic-bezier(.2,1.25,.35,1) forwards}
+@keyframes kqFoIn{0%{transform:translateY(520px) rotate(8deg);opacity:0}100%{transform:rotate(-2.5deg);opacity:1}}
+.kq.kqfo .kqfoph{position:relative;width:584px;height:360px;overflow:hidden;background:linear-gradient(180deg,#24161a 0%,#5a2318 62%,#3c1810 100%);filter:sepia(.25) contrast(1.08)}
+.kq.kqfo.go .kqfoph{animation:kqFoDev .9s .35s ease-out both}
+@keyframes kqFoDev{0%{filter:brightness(2.4) contrast(.4) sepia(.6)}100%{filter:sepia(.25) contrast(1.08)}}
+.kq.kqfo .kqfoslit{inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.07) 0 2px,transparent 2px 9px,rgba(0,0,0,.12) 9px 11px,transparent 11px 17px),linear-gradient(180deg,transparent 70%,rgba(255,255,255,.12) 71%,transparent 74%)}
+.kq.kqfo .kqfof{bottom:-4px;width:300px;height:340px;overflow:hidden}
+.kq.kqfo .kqfof img{position:absolute;left:50%;top:0;height:150%;transform:translateX(-50%)}
+.kq.kqfo .kqfof.fig > *{position:absolute;left:50%;bottom:-60px;transform:translateX(-50%) scale(1.5);transform-origin:50% 100%}
+.kq.kqfo .kqfof.one{left:210px;z-index:2}
+.kq.kqfo .kqfof.two{left:60px;z-index:1;filter:brightness(.78) blur(.6px)}
+.kq.kqfo .kqfoline{left:452px;top:0;bottom:0;width:6px;z-index:3;background:repeating-linear-gradient(180deg,#fff 0 18px,#e2453c 18px 36px);box-shadow:0 0 14px rgba(255,255,255,.6);opacity:.9}
+.kq.kqfo .kqfotc{right:10px;top:8px;z-index:4;padding:3px 8px;font:800 17px/1 ui-monospace,Menlo,monospace;color:#ffd166;background:rgba(0,0,0,.55);letter-spacing:.04em}
+.kq.kqfo .kqfocap{position:relative;height:92px;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.kq.kqfo .kqfonm{position:relative;font:900 40px/1 var(--display);color:#1A1430;max-width:560px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kq.kqfo .kqfosub{position:relative;margin-top:6px;font:700 18px var(--display);letter-spacing:.06em;text-transform:uppercase;color:#7a6f63}
+.kq.kqfo.close .kqfosub{color:#c0892a}
 
 </style>
 <script id="filmJs">
