@@ -20296,7 +20296,8 @@ if (typeof kinoLie === 'function') {
   };
   window.kinoLie = kinoLie;
 }
-function lognFace(q, cls, el) { var u = null; try { u = porUrl(q); } catch (e) {} var f = kqE(el, cls); if (u) { var im = document.createElement('img'); im.src = u; im.alt = ''; f.appendChild(im); } else { try { f.appendChild(kqFig(q.a, 'idle', 150, q.c)); f.classList.add('fig'); } catch (e) {} } return f; }
+function porTop(q) { /*PORTOP1: øverste synlige rad i portrettet, så hodet havner øverst i rammen*/ var K = KW3, H = K && get(K, q); if (!H || !H.bk) { return 0; } if (H.bkTop == null) { H.bkTop = 0; try { var c = H.bk, d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data, W = c.width; for (var y = 0; y < c.height; y += 2) { var hit = false; for (var x = 0; x < W; x += 3) { if (d[(y * W + x) * 4 + 3] > 40) { hit = true; break; } } if (hit) { H.bkTop = y / c.height; break; } } } catch (e) { H.bkTop = 0; } } return H.bkTop; }
+function lognFace(q, cls, el) { var u = null; try { u = porUrl(q); } catch (e) {} var f = kqE(el, cls); if (u) { var im = document.createElement('img'); im.src = u; im.alt = ''; if (!window.__porTopOld) { try { var tp = porTop(q); if (tp > 0.02) { im.style.top = (-tp * (/kqfof/.test(cls) ? 150 : 176) + 5).toFixed(1) + '%'; } } catch (e) {} } f.appendChild(im); } else { try { f.appendChild(kqFig(q.a, 'idle', 150, q.c)); f.classList.add('fig'); } catch (e) {} } return f; }
 function lognDress(opts) {
   var w = document.getElementById('kqlie'); if (!w) { return; }
   opts = (opts || []).filter(function (o) { return o && o.x; }); var tr = opts.filter(function (o) { return o.truth; })[0]; if (!tr) { return; }
@@ -20350,6 +20351,17 @@ function fotoPrint(L) {
   void w.offsetWidth; w.classList.add('go'); return w;
 }
 window.__fotoTest = function (gap) { var ps = kqPlayers(), t = 420, l = ps.slice(0, 5).map(function (p, i) { t += i === 1 ? gap : 110 + i * 40; return [p.k, t]; }); return kinoPhoto(l); };
+// TAKS1: Takseringen viser kunstneren: messingskilt med 3D-portrett og navn ved siden av maleriet. window.__taks1Old = uten.
+if (typeof kinoAppraise === 'function') {
+  var oApr = kinoAppraise;
+  kinoAppraise = function (lots) {
+    var pr = oApr.apply(this, arguments);
+    try { var it = (lots || [])[0], q = it && it.k ? P(it.k) : null, w = document.getElementById('kqapr'); if (q && w && !window.__taks1Old) { var c = kqE(w, 'kqtkart'); c.style.setProperty('--pc', q.c || '#FFD166'); lognFace(q, 'kqtkf', c); var tx = kqE(c, 'kqtktx'); kqE(tx, 'kqtkk', 'Kunstner'); kqE(tx, 'kqtkn', q.n); } } catch (e) {}
+    return pr;
+  };
+  window.kinoAppraise = kinoAppraise;
+}
+window.__taksTest = function () { var ps = kqPlayers(); return kinoAppraise([{ k: ps[1].k, n: 'Elg i solnedgang', s: null }]); };
 })();
 
 /*KW3HERO-END*/
@@ -33090,6 +33102,17 @@ html[data-kul=bar] #phone::before{background-image:url(/elgfest/studio/m-bar.jpg
 .kq.lg1 .kqlgfool.got{color:#ffd166}
 .kq.lg1 .kqlgfool:empty{display:none}
 .kq.lg1 .kqlgmb{position:relative;margin-top:1px;font:800 12px var(--display);letter-spacing:.08em;text-transform:uppercase;color:#ffd166;text-shadow:0 2px 6px #000}
+/*TAKS1 kunstnerskilt*/
+.kq.kqap .kqtkart{left:1010px;top:200px;width:210px;z-index:6;display:flex;flex-direction:column;align-items:center;gap:10px;opacity:0;transform:translateX(40px)}
+.kq.kqap.go .kqtkart{animation:kqTkIn .5s .55s cubic-bezier(.2,1.3,.4,1) forwards}
+.kq.kqap.out .kqtkart{opacity:0!important;transition:opacity .3s}
+@keyframes kqTkIn{0%{opacity:0;transform:translateX(40px)}100%{opacity:1;transform:none}}
+.kq.kqap .kqtkf{position:relative;width:150px;height:170px;border-radius:6px;overflow:hidden;background:radial-gradient(ellipse at 50% 30%,#3a2a1e,#1a120c);box-shadow:0 0 0 6px #b8893a,0 0 0 9px #5c3f17,0 18px 40px rgba(0,0,0,.7)}
+.kq.kqap .kqtkf img{position:absolute;left:50%;top:-2%;height:175%;transform:translateX(-50%)}
+.kq.kqap .kqtkf.fig > *{position:absolute;left:50%;bottom:-40px;transform:translateX(-50%) scale(1.1);transform-origin:50% 100%}
+.kq.kqap .kqtktx{position:relative;margin-top:8px;padding:6px 16px 8px;min-width:150px;box-sizing:border-box;text-align:center;border-radius:4px;background:linear-gradient(180deg,#e9c36d,#b8893a 55%,#9a6f28);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 6px 16px rgba(0,0,0,.6)}
+.kq.kqap .kqtkk{position:relative;font:800 11px var(--display);letter-spacing:.2em;text-transform:uppercase;color:#4a3210}
+.kq.kqap .kqtkn{position:relative;font:900 24px/1.1 var(--display);color:#2a1a06;max-width:180px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
 </style>
 <script id="filmJs">
