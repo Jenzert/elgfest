@@ -20280,6 +20280,47 @@ if (typeof KW3_TRL !== 'undefined' && KW3_TRL.svar && !KW3_TRL.svar.__t2) { (fun
 })(KW3_TRL.svar); }
 window.__kw3ElgTest = function (ts, wonAt) { var ps = kqPlayers().slice(0, 6), K = kw3Ready(ps, [ps[0].k]); if (!K) { return null; } K.t0 = performance.now(); var o = []; ts.forEach(function (t) { if (wonAt != null && t >= wonAt && K.won < 0) { kw3Won(); K.won = wonAt; } kw3Frame(t, 0.016); o.push(K.cv.toDataURL('image/jpeg', 0.85)); }); return o; };
 window.__kw3WinHeroTest = function (n, idx, ts) { var ps = kqPlayers().slice(0, n), K = kw3Ready(ps, [ps[idx].k]); if (!K) { return null; } K.t0 = performance.now(); kw3Won(); K.won = 0.8; kw3Hero(idx, ps[idx].c); K.heroT = 1.5; var o = []; ts.forEach(function (t) { kw3Frame(t, 0.016); o.push(K.cv.toDataURL('image/jpeg', 0.8)); }); return o; };
+// LOGN1: Løgndetektoren bygd om til et avhør. Hver løgn får sin forfatter: mugshot (3D-portrett), navn, sitatet og et rødt LØGNER!-stempel når nålen slår ut. Sannheten får grønt kort, og til slutt står alle løgnerne på rekke under «Sannheten er». window.__logn1Old = gammel.
+if (typeof kinoLie === 'function') {
+  var oLie = kinoLie;
+  kinoLie = function (opts) {
+    var pr = oLie.apply(this, arguments);
+    try { if (!window.__logn1Old) { lognDress(opts); } } catch (e) {}
+    return pr;
+  };
+  window.kinoLie = kinoLie;
+}
+function lognFace(q, cls, el) { var u = null; try { u = porUrl(q); } catch (e) {} var f = kqE(el, cls); if (u) { var im = document.createElement('img'); im.src = u; im.alt = ''; f.appendChild(im); } else { try { f.appendChild(kqFig(q.a, 'idle', 150, q.c)); f.classList.add('fig'); } catch (e) {} } return f; }
+function lognDress(opts) {
+  var w = document.getElementById('kqlie'); if (!w) { return; }
+  opts = (opts || []).filter(function (o) { return o && o.x; }); var tr = opts.filter(function (o) { return o.truth; })[0]; if (!tr) { return; }
+  var seq = opts.filter(function (o) { return !o.truth; }).slice(0, 4).concat([tr]);
+  var LKS = (window.__lkN || 0) >= 3 && !window.__lieKortOld, PER = LKS ? 420 : 620, t0 = LKS ? 350 : 500;
+  w.classList.add('lg1');
+  var cd = kqE(w, 'kqlgcard'), face = kqE(cd, 'kqlgface'), info = kqE(cd, 'kqlginfo'), who = kqE(info, 'kqlgwho'), nm = kqE(info, 'kqlgnm'), qt = kqE(info, 'kqlgq'), st = kqE(cd, 'kqlgst');
+  var liars = [];
+  function show(o, i) {
+    if (!w.isConnected) { return; }
+    var ps = (o.by || []).map(function (k) { return P(k); }).filter(Boolean);
+    face.innerHTML = ''; cd.classList.remove('on', 'tru', 'lie', 'two'); void cd.offsetWidth;
+    if (o.truth) { cd.classList.add('tru'); who.textContent = 'Fasit'; nm.textContent = 'Sannheten'; kqE(face, 'kqlgchk', '✓'); st.textContent = 'Sant'; }
+    else {
+      cd.classList.add('lie'); who.textContent = 'Mistenkt ' + (i + 1); st.textContent = 'Løgner!';
+      if (ps.length) { nm.textContent = ps.map(function (q) { return q.n; }).join(' og '); ps.slice(0, 2).forEach(function (q) { lognFace(q, 'kqlgf', face); if (liars.indexOf(q) < 0) { liars.push(q); } }); if (ps.length > 1) { cd.classList.add('two'); } }
+      else { nm.textContent = 'Elgen'; kqE(face, 'kqlgchk', '?'); }
+    }
+    qt.textContent = '«' + o.x + '»'; cd.classList.add('on');
+  }
+  var HD = window.__lognHold, dur = seq.length * PER; if (HD != null && HD !== 'row') { setTimeout(function () { show(seq[HD], HD); }, 100); return; }
+  if (HD == null) { seq.forEach(function (o, i) { setTimeout(function () { show(o, i); }, T(t0 + (i + 0.5) * PER)); }); }
+  setTimeout(function () {
+    if (!w.isConnected) { return; } cd.classList.add('gone'); if (HD === 'row') { seq.forEach(function (o) { (o.by || []).forEach(function (k) { var q = P(k); if (q && liars.indexOf(q) < 0) { liars.push(q); } }); }); }
+    if (!liars.length) { return; } var row = kqE(w, 'kqlgrow'); kqE(row, 'kqlgrh', liars.length > 1 ? 'Løgnerne' : 'Løgneren');
+    liars.slice(0, 6).forEach(function (q, j) { var c = kqE(row, 'kqlgm', null, '--j:' + j); c.style.setProperty('--pc', q.c || '#FF8FA3'); lognFace(q, 'kqlgmf', c); kqE(c, 'kqlgmn', q.n); });
+    void row.offsetWidth; row.classList.add('on');
+  }, HD === 'row' ? 100 : T(t0 + dur + 450));
+}
+window.__lognTest = function (n) { var ps = kqPlayers(); n = n || 4; var L = ['En pinnsvinfamilie', 'Ost', 'En gammel sykkel', 'Tre elger som spiller kort', 'Kongen']; var o = [{ x: L[0], truth: true, by: [] }]; for (var i = 1; i < n; i++) { o.push({ x: L[i], truth: false, by: [ps[(i - 1) % ps.length].k].concat(i === 2 && ps.length > 3 ? [ps[3].k] : []) }); } return kinoLie(o); };
 })();
 
 /*KW3HERO-END*/
@@ -32922,6 +32963,36 @@ html[data-kul=bar] #phone::before{background-image:url(/elgfest/studio/m-bar.jpg
 .kqpr .kqprwi{font-size:36px;line-height:1;margin-top:-6px;filter:drop-shadow(0 3px 0 rgba(0,0,0,.4))}
 .kqpr .kqprwn{margin-top:6px;padding:4px 14px;border-radius:14px;background:#F6F1E7;color:#1b1020;font:900 22px var(--display);text-transform:uppercase;white-space:nowrap}
 .kqpr.fin .kqprsay{left:236px;top:330px}
+/*LOGN1 Løgndetektoren som avhør*/
+.kq.lg1 .kqlgcard{left:500px;top:62px;width:440px;height:150px;z-index:7;display:flex;align-items:center;gap:14px;padding:10px 14px 10px 10px;box-sizing:border-box;border-radius:12px;background:linear-gradient(160deg,#1d1a26,#0e0c14);box-shadow:0 14px 40px rgba(0,0,0,.7),inset 0 0 0 2px rgba(255,255,255,.08);opacity:0;transform:translateY(-16px) scale(.94)}
+.kq.lg1 .kqlgcard.on{animation:kqLgIn .22s cubic-bezier(.2,1.5,.4,1) both}
+.kq.lg1 .kqlgcard.lie{box-shadow:0 14px 40px rgba(0,0,0,.7),inset 0 0 0 3px #e2453c,0 0 46px rgba(226,69,60,.45)}
+.kq.lg1 .kqlgcard.tru{box-shadow:0 14px 40px rgba(0,0,0,.7),inset 0 0 0 3px #3dd9a0,0 0 46px rgba(61,217,160,.45)}
+.kq.lg1 .kqlgcard.gone{transition:opacity .3s,transform .3s;opacity:0!important;transform:translateY(-20px) scale(.9)!important;animation:none}
+@keyframes kqLgIn{0%{opacity:0;transform:translateY(-16px) scale(.94)}100%{opacity:1;transform:none}}
+.kq.lg1 .kqlgface{position:relative;flex:0 0 auto;width:112px;height:128px;border-radius:8px;overflow:hidden;display:flex;background:repeating-linear-gradient(180deg,#2b3138 0 15px,#353c44 15px 16px);box-shadow:inset 0 0 0 2px rgba(255,255,255,.12)}
+.kq.lg1 .kqlgcard.two .kqlgface{width:150px}
+.kq.lg1 .kqlgf{position:relative;flex:1;height:100%;overflow:hidden}
+.kq.lg1 .kqlgf img,.kq.lg1 .kqlgmf img{position:absolute;left:50%;top:-2%;height:178%;transform:translateX(-50%)}
+.kq.lg1 .kqlgf.fig > *,.kq.lg1 .kqlgmf.fig > *{position:absolute;left:50%;bottom:-30px;transform:translateX(-50%) scale(.85);transform-origin:50% 100%}
+.kq.lg1 .kqlgchk{position:relative;flex:1;display:flex;align-items:center;justify-content:center;font:900 72px var(--display);color:#3dd9a0;text-shadow:0 0 24px rgba(61,217,160,.6)}
+.kq.lg1 .kqlginfo{position:relative;flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.kq.lg1 .kqlgwho{position:relative;font:800 13px var(--display);letter-spacing:.16em;text-transform:uppercase;color:#9a93ad}
+.kq.lg1 .kqlgnm{position:relative;font:900 34px/1.05 var(--display);color:#F6F1E7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kq.lg1 .kqlgq{position:relative;font:700 19px/1.2 var(--display);color:#ffc9c4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.kq.lg1 .kqlgcard.tru .kqlgq{color:#b6f5dc}
+.kq.lg1 .kqlgst{right:8px;top:-20px;padding:4px 12px;border:4px solid #e2453c;border-radius:8px;font:900 26px var(--display);letter-spacing:.06em;text-transform:uppercase;color:#ff6a5e;background:rgba(20,6,8,.85);transform:rotate(9deg) scale(2.2);opacity:0}
+.kq.lg1 .kqlgcard.tru .kqlgst{border-color:#3dd9a0;color:#5ff0b8;background:rgba(4,20,14,.85)}
+.kq.lg1 .kqlgcard.on .kqlgst{animation:kqLgSt .2s .12s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes kqLgSt{0%{opacity:0;transform:rotate(9deg) scale(2.2)}100%{opacity:1;transform:rotate(9deg) scale(1)}}
+.kq.lg1 .kqlgrow{left:0;right:0;top:566px;z-index:7;display:flex;justify-content:center;align-items:flex-end;gap:14px;pointer-events:none}
+.kq.lg1 .kqlgrh{position:relative;align-self:center;margin-right:6px;font:900 18px var(--display);letter-spacing:.16em;text-transform:uppercase;color:#ff8fa3;opacity:0;transition:opacity .3s}
+.kq.lg1 .kqlgrow.on .kqlgrh{opacity:1}
+.kq.lg1 .kqlgm{position:relative;display:flex;flex-direction:column;align-items:center;opacity:0;transform:translateY(40px)}
+.kq.lg1 .kqlgrow.on .kqlgm{animation:kqLgUp .35s calc(var(--j)*90ms + 120ms) cubic-bezier(.2,1.4,.4,1) both}
+@keyframes kqLgUp{0%{opacity:0;transform:translateY(40px)}100%{opacity:1;transform:none}}
+.kq.lg1 .kqlgmf{position:relative;width:96px;height:108px;border-radius:8px;overflow:hidden;background:repeating-linear-gradient(180deg,#2b3138 0 11px,#353c44 11px 12px);box-shadow:inset 0 0 0 2px var(--pc),0 6px 18px rgba(0,0,0,.6)}
+.kq.lg1 .kqlgmn{position:relative;margin-top:4px;max-width:96px;font:800 15px var(--display);color:#F6F1E7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 2px 6px #000}
 
 </style>
 <script id="filmJs">
