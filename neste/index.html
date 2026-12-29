@@ -85,6 +85,34 @@ html.castAway #tv,html.castAway #phone,html.castAway #castSheet{display:none!imp
 /* Mottakeren på Chromecast: ingen knapper eller peker som ikke hører hjemme på en TV */
 html.castRecv body{cursor:none}
 html.castRecv .castbtn,html.castRecv #castExit,html.castRecv #fsBtn{display:none!important}
+/*LOBBYFIG-CSS*/
+#lobbyPlayers .pf.lfIn{animation:none!important}
+#lobbyPlayers .pf.lfIn > .figw{animation:lfIn0 1s cubic-bezier(.3,.9,.4,1) both;transform-origin:50% 100%}
+#lobbyPlayers .pf.lfIn > .figw[data-a="0"]{animation-name:lfIn0;animation-duration:1.15s}
+#lobbyPlayers .pf.lfIn > .figw[data-a="1"]{animation-name:lfIn1;animation-duration:.95s}
+#lobbyPlayers .pf.lfIn > .figw[data-a="2"]{animation-name:lfIn2;animation-duration:1.3s}
+#lobbyPlayers .pf.lfIn > .figw[data-a="3"]{animation-name:lfIn3;animation-duration:1.2s}
+#lobbyPlayers .pf.lfIn > .figw[data-a="4"]{animation-name:lfIn4;animation-duration:1.05s}
+#lobbyPlayers .pf.lfIn > .figw[data-a="5"]{animation-name:lfIn5;animation-duration:.9s}
+#lobbyPlayers .pf.lfIn > .figw[data-a="6"]{animation-name:lfIn6;animation-duration:1.2s}
+#lobbyPlayers .pf.lfIn > .figw[data-a="7"]{animation-name:lfIn7;animation-duration:1.05s}
+#lobbyPlayers .pf.lfIn > .ptag{animation:lfTag .5s .55s cubic-bezier(.3,1.5,.5,1) both}
+@keyframes lfTag{from{opacity:0;transform:translateY(8px) scale(.7)}}
+@keyframes lfIn0{0%{opacity:0;transform:translateX(-90px) translateY(6px) skewX(14deg) scaleY(.86)}35%{opacity:1;transform:translateX(-50px) translateY(6px) skewX(14deg) scaleY(.86)}55%{transform:translateX(-46px) translateY(6px) rotate(-4deg) scaleY(.86)}78%{transform:translateX(4px) rotate(5deg)}100%{transform:none}}
+@keyframes lfIn1{0%{opacity:0;transform:translateY(-170px)}55%{opacity:1;transform:translateY(0) scale(1.18,.72)}72%{transform:translateY(-14px) scale(.94,1.08)}86%{transform:scale(1.06,.94)}100%{transform:none}}
+@keyframes lfIn2{0%{opacity:0;transform:translate(110px,-150px) rotate(25deg) scale(.7)}40%{opacity:1;transform:translate(40px,-60px) rotate(-12deg) scale(.9)}70%{transform:translate(-6px,-14px) rotate(6deg)}100%{transform:none}}
+@keyframes lfIn3{0%{opacity:0;transform:translate(120px,0)}14%{opacity:1;transform:translate(90px,-60px)}28%{transform:translate(60px,0) scale(1.1,.85)}44%{transform:translate(32px,-48px)}58%{transform:translate(10px,0) scale(1.08,.88)}74%{transform:translateY(-26px)}88%{transform:scale(1.05,.92)}100%{transform:none}}
+@keyframes lfIn4{0%{opacity:0;transform:translateY(-200px)}50%{opacity:1;transform:translateY(0) scale(1.28,.66)}58%{transform:translateX(-4px) scale(1.2,.76)}66%{transform:translateX(4px) scale(1.12,.86)}78%{transform:translateX(-2px) scale(.97,1.04)}100%{transform:none}}
+@keyframes lfIn5{0%{opacity:0;transform:translateX(-140px) rotate(-360deg) scale(.6)}60%{opacity:1;transform:translateX(10px) rotate(0) scale(1.05)}78%{transform:translateX(-4px) rotate(-6deg)}100%{transform:none}}
+@keyframes lfIn6{0%{opacity:0;transform:translateX(150px) translateY(18px) rotate(-720deg) scale(.55)}65%{opacity:1;transform:translateX(0) translateY(18px) rotate(0) scale(.55)}82%{transform:translateY(-10px) scale(1.08)}100%{transform:none}}
+@keyframes lfIn7{0%{opacity:0;transform:translate(-150px,10px) scale(.9,1.1)}45%{opacity:1;transform:translate(-60px,-90px) rotate(-10deg)}78%{transform:translate(0,0) scale(1.22,.74)}90%{transform:scale(.95,1.06)}100%{transform:none}}
+#lobbyPlayers .pf > .figw.lfL{animation:lfLean .9s ease-in-out both;--lf:-1}
+#lobbyPlayers .pf > .figw.lfR{animation:lfLean .9s ease-in-out both;--lf:1}
+@keyframes lfLean{40%,65%{transform:translateX(calc(var(--lf) * 9px)) rotate(calc(var(--lf) * 11deg))}}
+#lobbyPlayers .pf > .figw.lfPeek{animation:lfPeek 1.4s ease-in-out both}
+@keyframes lfPeek{30%,70%{transform:translateY(-6px) rotate(-6deg) scale(1.05)}}
+@media (prefers-reduced-motion:reduce){#lobbyPlayers .pf.lfIn > .figw,#lobbyPlayers .pf > .figw.lfL,#lobbyPlayers .pf > .figw.lfR,#lobbyPlayers .pf > .figw.lfPeek{animation:none!important}}
+/*LOBBYFIG-CSS-END*/
 </style>
 <script>// CAST2 (cast2_patch.py): husk alle lydkontekster, så vi kan dempe denne fanen når spillet sendes til Chromecast
 (function () {
@@ -10774,9 +10802,22 @@ renderLobby(); pushState();
 if (!bot) { var np = H.players[H.players.length - 1], jt = h('div', 'jtoast'); jt.style.setProperty('--c', np.c); jt.appendChild(figEl(np.a, 'happy', 64, np.c)); var jx = h('span'); jx.appendChild(h('b', null, np.n)); jx.appendChild(document.createTextNode(' er med!')); jt.appendChild(jx); stage.appendChild(jt); setTimeout(function () { jt.remove(); }, 3200); }
 }
 function addBot() { var have = H.players.map(function (p) { return p.k; }), hn = H.players.map(function (p) { return p.n.toLowerCase(); }); /*JEVN13: hopp over bot-navn som en gjest allerede har*/ for (var j = 0; j < 2; j++) { for (var i = 0; i < BOTS.length; i++) { if (have.indexOf('bot' + i) < 0 && (j || hn.indexOf(String(BOTS[i][0]).toLowerCase()) < 0)) { var c = BOTS[i][1]; if (H.players.some(function (p) { return p.c === c; })) { c = freeColor(); } addPlayer('bot' + i, BOTS[i][0], true, c); return; } } } }
+/*LOBBYFIG-FN*/ window.__lfNew = function (c, p) { c.classList.add('lfIn'); setTimeout(function () { c.classList.remove('lfIn'); }, 1700);
+  setTimeout(function () { try { if (!c.isConnected || H.phase !== 'lobby') { return; } var r = c.getBoundingClientRect(); if (typeof elgReact === 'function') { elgReact('look', Math.max(-1, Math.min(1, ((r.left + r.width / 2) / innerWidth - 0.5) * 2.2))); }
+    var nb = c.previousElementSibling; if (nb && nb.classList.contains('pf') && !nb.classList.contains('ghost')) { window.__lfAct(nb.querySelector('.figw'), 'act-wave', 1500); } } catch (e) {} }, 900); };
+window.__lfAct = function (f, cls, ms) { if (!f || !f.isConnected || f.dataset.lfB) { return; } f.dataset.lfB = '1'; f.classList.add(cls); setTimeout(function () { f.classList.remove(cls); delete f.dataset.lfB; }, ms || 1500); };
+(function () { var lfT = 0; setInterval(function () { try {
+  if (window.__ikkeLobbyFig || typeof H === 'undefined' || H.phase !== 'lobby' || document.hidden || document.querySelector('#stage > .kq, #stage .f3')) { return; }
+  var now = Date.now(); if (now < lfT) { return; } lfT = now + 6000 + Math.random() * 4000;
+  var fs = [].slice.call(document.querySelectorAll('#lobbyPlayers .pf:not(.ghost):not(.lfIn) > .figw')); if (fs.length < 2) { return; }
+  var i = Math.floor(Math.random() * (fs.length - 1)), a = fs[i], b = fs[i + 1], k = Math.random();
+  if (k < 0.4) { window.__lfAct(a, 'act-wave', 1500); setTimeout(function () { window.__lfAct(b, 'act-hop', 900); }, 450); }
+  else if (k < 0.75) { window.__lfAct(a, 'lfR', 950); window.__lfAct(b, 'lfL', 950); setTimeout(function () { try { var ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect(); if (typeof burst === 'function' && ra.width) { var q0 = stagePos(a), q1 = stagePos(b); burst((q0.x + q0.w + q1.x) / 2, q0.y + q0.h * 0.35, 8, ['#FFD166', '#F6F1E7'], 60); } } catch (e) {} }, 380); }
+  else { var f = fs[Math.floor(Math.random() * fs.length)], r = f.getBoundingClientRect(); if (typeof elgReact === 'function') { elgReact('look', Math.max(-1, Math.min(1, ((r.left + r.width / 2) / innerWidth - 0.5) * 2.2))); } setTimeout(function () { window.__lfAct(f, Math.random() < 0.5 ? 'act-wave' : 'lfPeek', 1500); }, 500); }
+} catch (e) {} }, 1000); })();
 function renderLobby() {
 var box = $('lobbyPlayers'); box.textContent = '';
-H.players.forEach(function (p, i) { var c = h('div', 'pf'); c.dataset.k = p.k; c.appendChild(figEl(p.a, 'happy', 92, p.c)); var tg = h('div', 'ptag', p.n); tg.style.background = p.c; if (p.bot) { tg.appendChild(h('i', null, 'bot')); } c.appendChild(tg); if (p.k === vipKey()) { c.classList.add('vip'); c.appendChild(h('span', 'crown', '👑')); } c.style.animation = p.shown ? 'none' : ''; box.appendChild(c); if (!p.shown) { p.shown = true; setTimeout(function () { var q = stagePos(c); burst(q.x + q.w / 2, q.y + q.h / 2, 18, [p.c, '#F6F1E7'], 90); }, 250); } });
+H.players.forEach(function (p, i) { var c = h('div', 'pf'); c.dataset.k = p.k; c.appendChild(figEl(p.a, 'happy', 92, p.c)); var tg = h('div', 'ptag', p.n); tg.style.background = p.c; if (p.bot) { tg.appendChild(h('i', null, 'bot')); } c.appendChild(tg); if (p.k === vipKey()) { c.classList.add('vip'); c.appendChild(h('span', 'crown', '👑')); } c.style.animation = p.shown ? 'none' : ''; box.appendChild(c); if (!p.shown) { p.shown = true; /*LOBBYFIG-IN*/ if (!window.__ikkeLobbyFig) { try { window.__lfNew(c, p); } catch (e) {} } setTimeout(function () { var q = stagePos(c); burst(q.x + q.w / 2, q.y + q.h / 2, 18, [p.c, '#F6F1E7'], 90); }, 250); } });
 var free = 8 - H.players.length; for (var gi = 0; gi < free; gi++) { var gh = h('div', 'pf ghost'); gh.style.animation = 'none'; var gs = h('div', 'gsil'); gh.appendChild(gs); gh.appendChild(h('div', 'ptag', gi === 0 ? 'Din plass?' : '')); if (gi === 0) { gh.classList.add('gfirst'); } box.appendChild(gh); }
 $('startBtn').disabled = H.players.length < 3;
 $('startHint').textContent = H.players.length < 3 ? 'Dere må være minst 3. Bot-elger teller.' : H.players.length + ' spillere klare. Trykk start, eller la sjefen 👑 starte fra mobilen.';
