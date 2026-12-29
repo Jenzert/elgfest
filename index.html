@@ -26851,10 +26851,10 @@ setInterval(function () { var xs = document.querySelectorAll('#s-bingo .ball .tx
     var root = document.getElementById('phone'), box = document.getElementById('tvBorte');
     var seen = window.__elgTvSeen, borte = root && seen && Date.now() - seen > 15000 && Date.now() - visT > 8000 && document.visibilityState === 'visible' && !root.querySelector('#nameIn');
     if (!borte) { if (box) { box.remove(); } return; }
-    if (box) { return; }
+    if (box) { var bb = box.querySelector('button'); if (bb && bb.hidden && Date.now() - seen > 40000) { bb.hidden = false; box.querySelector('span').textContent = 'Har TV-en fått en ny kode? Da kan du bli med på nytt.'; } return; } /*TVB1: knappen først etter 40 s, så et kort TV-hikk ikke kaster gjesten ut*/
     if (!css.isConnected) { document.head.appendChild(css); }
     box = document.createElement('div'); box.id = 'tvBorte'; box.setAttribute('role', 'status');
-    box.innerHTML = '<b>📡 Finner ikke TV-en</b><span>Prøver igjen … Har TV-en fått en ny kode? Da kan du bli med på nytt.</span><button type="button">Skriv ny kode</button>';
+    box.innerHTML = '<b>📡 Finner ikke TV-en</b><span>Prøver igjen … Ikke lukk siden, du er fortsatt med.</span><button type="button" hidden>Skriv ny kode</button>';
     box.querySelector('button').addEventListener('click', function () { try { sessionStorage.removeItem('elgfest-igjen'); } catch (e) {} location.href = location.pathname + location.search + '#mobil'; location.reload(); });
     document.body.appendChild(box);
   }, 1000);
