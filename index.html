@@ -36097,9 +36097,11 @@ html.lett #s-shirt #shStage:has(.shirt.champ)::before { animation:none }
 #s-draw .s8plq b { display:block;font:800 24px/1.15 var(--display);color:#2f1c04;white-space:nowrap;overflow:hidden;text-overflow:ellipsis }
 #s-draw .s8plq small { display:block;font:700 13px/1.2 var(--body,system-ui);letter-spacing:.08em;text-transform:uppercase;color:#5a3a10 }
 #s-draw #paper.s8alive { animation:s8paper 2.6s ease-in-out }
+#s-draw #dcv.s8wig { animation:s8wig .36s steps(1,end) 7;transform-origin:50% 60% }
+@keyframes s8wig { 0%{transform:rotate(-1.2deg) skewX(1deg)} 33%{transform:rotate(1deg) skewY(-1deg) scale(1.01)} 66%{transform:rotate(-.4deg) skewX(-1.2deg)} }
 @keyframes s8plq { 0%{transform:translateX(-50%) translateY(30px) scale(.6);opacity:0} 100%{transform:translateX(-50%);opacity:1} }
 @keyframes s8paper { 0%,100%{scale:1} 15%{scale:1.04} 50%{scale:1.025} }
-@media (prefers-reduced-motion:reduce){ #s-auk .s8pad,#s-auk .s8pad.won,#s-draw .s8plq,#s-draw #paper.s8alive{animation:none} }
+@media (prefers-reduced-motion:reduce){ #s-auk .s8pad,#s-auk .s8pad.won,#s-draw .s8plq,#s-draw #paper.s8alive,#s-draw #dcv.s8wig{animation:none} }
 
 /* ===== Svarduell: dragkamp om stemmene ===== */
 #s-duel .s8tug { position:absolute;left:340px;width:850px;top:502px;height:40px;z-index:3;pointer-events:none;opacity:0;transform:translateY(-14px) scale(.96);transition:opacity .3s,transform .4s cubic-bezier(.2,1.5,.4,1) }
@@ -36135,6 +36137,21 @@ html.lett #s-shirt #shStage:has(.shirt.champ)::before { animation:none }
   background:radial-gradient(circle,rgba(70,70,80,.95),rgba(50,50,60,0) 70%);animation:s8smoke 2.2s ease-out calc(var(--i) * .5s) infinite }
 @keyframes s8smoke { 0%{translate:0 0;scale:.5;opacity:0} 20%{opacity:.9} 100%{translate:calc(var(--i) * 8px - 8px) -70px;scale:2.2;opacity:0} }
 @media (prefers-reduced-motion:reduce){ #s-who.chscr .s8vig.p1,#s-who.chscr .s8vig.p2,#s-who.chscr .s8smoke,#s-duel .s8tug em,#s-duel .acard.s8pow{animation:none} }
+
+/* ===== Bløffbingo (TV): sannheten flyr inn i hullet i setningen ===== */
+#s-bingo .s8word { position:absolute;z-index:30;pointer-events:none;transform:translate(-50%,-50%);white-space:nowrap;padding:6px 16px;border-radius:12px;
+  font:800 30px/1.1 var(--display);color:#3a1030;background:linear-gradient(180deg,#fff6d6,#FFD166);box-shadow:0 0 0 3px #1a1430,0 0 30px rgba(255,209,102,.9),0 8px 16px rgba(0,0,0,.45);
+  animation:s8word .7s cubic-bezier(.5,0,.3,1) both }
+@keyframes s8word { 0%{translate:var(--dx) var(--dy);scale:.7;rotate:-8deg} 55%{translate:calc(var(--dx) * .4) calc(var(--dy) * .4 - 60px);scale:1.15;rotate:4deg} 100%{translate:0 0;scale:1;rotate:0deg} }
+#s-bingo #bQ .blank.s8wait { transition:none!important;color:transparent!important;background:rgba(255,255,255,.15)!important;animation:none!important }
+#s-bingo #bQ .blank.s8fill, #s-bingo #bQ .blank.fill.s8fill { color:#3a1030;background:linear-gradient(180deg,#fff6d6,#FFD166);border-radius:10px;padding:0 10px;box-shadow:0 0 0 3px #1a1430,0 0 26px rgba(255,209,102,.85);
+  animation:s8blank .5s cubic-bezier(.2,1.7,.4,1) }
+@keyframes s8blank { 0%{scale:1.5} 100%{scale:1} }
+#s-bingo #bQ .s8bingo { position:absolute;right:30px;top:-12px;z-index:6;pointer-events:none;padding:6px 16px;border-radius:12px;
+  font:900 34px/1 var(--display);letter-spacing:.04em;color:#fff;background:linear-gradient(160deg,#ff8fb8,#FF5D8F 50%,#c42d63);box-shadow:0 0 0 3px #1a1430,0 0 30px rgba(255,93,143,.9),0 8px 16px rgba(0,0,0,.45);
+  transform:rotate(8deg);animation:s8stamp2 .55s cubic-bezier(.2,1.7,.4,1) both }
+@keyframes s8stamp2 { 0%{transform:rotate(-14deg) scale(2.4);opacity:0} 60%{opacity:1} 100%{transform:rotate(8deg) scale(1)} }
+@media (prefers-reduced-motion:reduce){ #s-bingo .s8word,#s-bingo #bQ .s8bingo,#s-bingo #bQ .blank.s8fill{animation:none} }
 
 </style>
 <script id="spill8Js">
@@ -36228,11 +36245,7 @@ html.lett #s-shirt #shStage:has(.shirt.champ)::before { animation:none }
   /* ---------- Elgtegning: når sannheten kommer, våkner tegningen til liv og får museumsskilt ---------- */
   var drw = document.getElementById('s-draw'), paper = document.getElementById('paper');
   if (drw && paper && window.MutationObserver) {
-    var NS = 'http://www.w3.org/2000/svg', svg = document.createElementNS(NS, 'svg');
-    svg.setAttribute('width', '0'); svg.setAttribute('height', '0'); svg.style.position = 'absolute';
-    svg.innerHTML = '<filter id="s8boil" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves="2" seed="1" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="9" xChannelSelector="R" yChannelSelector="G"/></filter>';
-    document.body.appendChild(svg);
-    var turb = svg.querySelector('feTurbulence'), boilT = 0, done = null;
+    var done = null;
     function alive() {
       var tc = drw.querySelector('.dopt.truth'); if (!tc || done === tc) { return; } done = tc;
       var old = paper.querySelector('.s8plq'); if (old) { old.remove(); }
@@ -36241,8 +36254,7 @@ html.lett #s-shirt #shStage:has(.shirt.champ)::before { animation:none }
       pl.innerHTML = '<b></b><small></small>'; pl.querySelector('b').textContent = '«' + t + '»'; pl.querySelector('small').textContent = a ? a + ' · Elgfest ' + new Date().getFullYear() : ''; paper.appendChild(pl);
       paper.classList.add('s8alive');
       if (reduce || fast()) { setTimeout(function () { paper.classList.remove('s8alive'); }, 300); return; }
-      var cv = document.getElementById('dcv'), s = 1, t0 = performance.now(); if (cv) { cv.style.filter = 'url(#s8boil)'; }
-      clearInterval(boilT); boilT = setInterval(function () { s = s % 7 + 1; turb.setAttribute('seed', String(s)); if (performance.now() - t0 > 2600) { clearInterval(boilT); if (cv) { cv.style.filter = ''; } paper.classList.remove('s8alive'); } }, 120);
+      var cv = document.getElementById('dcv'); if (cv) { cv.classList.add('s8wig'); } setTimeout(function () { if (cv) { cv.classList.remove('s8wig'); } paper.classList.remove('s8alive'); }, 2600);
     }
     new MutationObserver(function () {
       if (drw.querySelector('.dopt.truth')) { alive(); }
@@ -36310,6 +36322,29 @@ html.lett #s-shirt #shStage:has(.shirt.champ)::before { animation:none }
     }).observe(who, { attributes: true, attributeFilter: ['class'], subtree: true, childList: true });
   }
 })();
+
+/* SPILL8 (29.12) del 4: Bløffbingo på TV – sannheten flyr inn i hullet i setningen, og kortet får BINGO! */
+(function () {
+  function fast() { return /fast/.test(location.hash) && !window.__slow; }
+  var sb = document.getElementById('s-bingo'); if (!sb || !window.MutationObserver) { return; }
+  var doneBlank = null;
+  function fill(ball) {
+    var qc = document.getElementById('bQ'), bl = qc && qc.querySelector('.blank'); if (!bl || doneBlank === bl) { return; } doneBlank = bl;
+    var tx = ((ball.querySelector('.tx') || {}).textContent || '').trim(); if (!tx) { return; }
+    var sc = sb.getBoundingClientRect().width / (sb.offsetWidth || 1) || 1, sr = sb.getBoundingClientRect(), a = ball.getBoundingClientRect(), b = bl.getBoundingClientRect();
+    var fl = document.createElement('div'); fl.className = 's8word'; fl.textContent = tx;
+    fl.style.left = ((b.left + b.width / 2 - sr.left) / sc) + 'px'; fl.style.top = ((b.top + b.height / 2 - sr.top) / sc) + 'px';
+    fl.style.setProperty('--dx', ((a.left + a.width / 2 - (b.left + b.width / 2)) / sc).toFixed(0) + 'px'); fl.style.setProperty('--dy', ((a.top + a.height / 2 - (b.top + b.height / 2)) / sc).toFixed(0) + 'px');
+    sb.appendChild(fl); bl.classList.add('s8wait');
+    var d = fast() ? 80 : 700;
+    setTimeout(function () { fl.remove(); if (!bl.isConnected) { return; } bl.classList.remove('s8wait'); bl.classList.add('s8fill');
+      var st = document.createElement('div'); st.className = 's8bingo'; st.textContent = 'BINGO!'; qc.appendChild(st); }, d);
+  }
+  new MutationObserver(function () {
+    var t = sb.querySelector('.ball.truth'); if (t) { fill(t); }
+  }).observe(sb, { attributes: true, attributeFilter: ['class'], subtree: true });
+})();
+
 
 </script>
 <!--/SPILL8-->
