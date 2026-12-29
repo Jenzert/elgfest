@@ -35406,7 +35406,7 @@ setInterval(function () {
     var prev = window.__psX;
     window.__psX = function (ps, H) {
       if (prev) { try { prev(ps, H); } catch (e) {} }
-      if (H.game === 'hvem' && H.wr && H.wr.q && /^w/.test(H.phase)) { ps.wq = H.wr.q; }
+      if (H.game === 'hvem' && H.wr && H.wr.q && /^w/.test(H.phase)) { ps.wqq = H.wr.q; } /*HVR4b: egen nøkkel – ps.wq er kildens {id,q,st} og må ikke overskrives*/
     };
     return;
   }
@@ -35416,8 +35416,8 @@ setInterval(function () {
     var S = window.__phS, ps = S && S.ps; if (!ps) { return; }
     if (ps.ph === 'title' && ps.g === 'hvem') { st = []; seen = {}; }
     if (ps.g !== 'hvem') { return; }
-    var my = ps.my; if (!my || !my.x || !my.x.hv || my.x.hv.lab || !S.key || !ps.wq) { return; }
-    if (!seen[my.id]) { seen[my.id] = 1; if ((my.x.hv.top || []).indexOf(S.key) >= 0) { st.push(short(ps.wq)); } }
+    var my = ps.my; if (!my || !my.x || !my.x.hv || my.x.hv.lab || !S.key || !ps.wqq) { return; }
+    if (!seen[my.id]) { seen[my.id] = 1; if ((my.x.hv.top || []).indexOf(S.key) >= 0) { st.push(short(ps.wqq)); } }
     var ph = document.querySelector('#phone .ph'); if (!ph || ph.querySelector('.dgRom') || !st.length) { return; }
     var c = document.createElement('div'); c.className = 'dgRom';
     var list = st.slice(-3).reverse();
