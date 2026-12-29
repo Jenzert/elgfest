@@ -9839,7 +9839,7 @@ pv.addEventListener('click', function () { go(-1); }); nx.addEventListener('clic
 row.appendChild(pv); row.appendChild(mid); row.appendChild(nx); bx.appendChild(row); if (pvg) { bx.appendChild(h('small', 'vipd', pvg.tag + '\u00a0· ' + pvg.who + (PVM[pvg.id] ? '\u00a0· ca.\u00a0' + PVM[pvg.id] + '\u00a0min' : ''))); }
 var n = ps.pl.length, ok = n >= 3; var st = h('button', 'send vipgo', ok ? 'Alle er med!' : 'Venter på ' + (3 - n) + ' til'); st.type = 'button'; st.disabled = !ok;
 st.addEventListener('click', function () { if (st.disabled) { return; } st.disabled = true; S.goN = (S.goN || 0) + 1; send({ go: S.goN }); st.textContent = 'Starter…'; });
-bx.appendChild(st); bx.appendChild(h('small', 'viph', 'Velg spill og start når alle har kommet inn')); bx.appendChild(fmVipBtn(ps)); bx.appendChild(julVipBtn(ps)); bx.appendChild(paskVipBtn(ps)); return bx;
+bx.appendChild(st); bx.appendChild(h('small', 'viph', 'Velg spill og start når alle har kommet inn')); bx.appendChild(fmVipBtn(ps)); bx.appendChild(julVipBtn(ps)); bx.appendChild(paskVipBtn(ps)); if (window.__vipX) { try { window.__vipX(bx, ps, send, S); } catch (e) {} } /*KVP1*/ return bx;
 }
 function reactBar(ph) {
 var bar = h('div', 'reacts'); bar.appendChild(h('small', null, 'Reager på TV-en'));
@@ -10094,7 +10094,7 @@ else if (ps.ph === 'sfvote' && ps.sfv) { sig = 'sfv' + ps.sfv.id + (S.voted[ps.s
 else if (ps.ph === 'sguess' && ps.sg && ps.sg[S.key]) { sig = 'sg' + ps.sg[S.key].id + (S.sent[ps.sg[S.key].id] ? 'd' : ''); }
 else if (ps.mx && /^mix/.test(ps.ph) && window.miksSig) { sig = miksSig(ps, S); }
 else if (ps.ph === 'podium') { sig = 'pod' + (ps.pt ? 't' : '') + (ps.pod || []).join(','); }
-else { sig = 'o' + ps.ph + (ps.ph === 'scores' || ps.ph === 'end' ? JSON.stringify(rank()) + (ps.aw ? 'A' : '') : '') + ps.pl.length + (ps.ph === 'lobby' ? ps.g + (ps.vip || '') + (ps.fm ? 'f' + ps.fm.on + ps.fm.max : '') + (ps.jul ? 'j' : '') + (ps.pask ? 'p' : '') + (S.edit ? 'E' : '') : ''); }
+else { sig = 'o' + ps.ph + (ps.ph === 'scores' || ps.ph === 'end' ? JSON.stringify(rank()) + (ps.aw ? 'A' : '') : '') + ps.pl.length + (ps.ph === 'lobby' ? ps.g + (ps.vip || '') + (ps.fm ? 'f' + ps.fm.on + ps.fm.max : '') + (ps.jul ? 'j' : '') + (ps.pask ? 'p' : '') + (ps.kvp ? 'K' + ps.kvp : '') /*KVP1*/ + (S.edit ? 'E' : '') : ''); }
 if (!m && ps && ps.ph && ps.ph !== 'lobby' && sig !== 'join' && sig !== 'wait' && window.elgVenterom) { sig = 'spect' + (ps.g || ''); } if (sig === S.sig && !force) { updTimer(); return; }
 S.sig = sig;
 var ph;
@@ -10781,7 +10781,7 @@ $('botBtn').disabled = H.players.length >= 8;
 // ---- input from phones (presence) and from the demo phone ----
 function vipKey() { for (var i = 0; i < H.players.length; i++) { if (!H.players[i].bot && !H.players[i].gone) { return H.players[i].k; } } return null; } /*GONE2: krona hopper over gjester som er borte; i lobbyen fjernes en gjest som har vært borte lenge (kommer tilbake via LOFT2 når mobilen kobler på)*/ window.__pushNow = function () { try { pushState(); } catch (e) {} }; window.__dropGone = function (k) { if (H.phase !== 'lobby') { return false; } for (var i = 0; i < H.players.length; i++) { if (H.players[i].k === k && !H.players[i].bot) { H.players.splice(i, 1); try { renderLobby(); pushState(); } catch (e) {} return true; } } return false; };
 function handleInput(k, pr) {
-if (!pr || pr.role !== 'p') { return; }
+if (!pr || pr.role !== 'p') { return; } if (window.__inX) { try { window.__inX(k, pr, H, vipKey()); } catch (e) {} } /*KVP1*/
 if (H.phase === 'lobby' && !(P(k) || {}).bot) { try { var pj = JSON.stringify(pr), PL = window.__prLast = window.__prLast || {}; if (PL[k] !== pj) { PL[k] = pj; window.__warmHold && window.__warmHold(3000); } } catch (e) {} } /*JEVN12: mens gjestene trykker i lobbyen (navn, figur), venter forvarmingen*/
 var p = P(k);
 if (!p) { var n = clean(pr.n, 14); if (n) { try { window.__warmHold && window.__warmHold(8000); } catch (e) {} addPlayer(k, n, false, null, pr.lk && pr.lk.v); var np0 = P(k); if (np0 && pr.lk && typeof pr.lk.n === 'number') { np0.lkN = pr.lk.n; } } return; }
@@ -30285,6 +30285,65 @@ html.nytt #stage .dgFrost::before{content:"";position:absolute;inset:0;opacity:.
 /*SPY5: Elgposter 5–6 spillere – hint-lappene i to høyder og smalere (testkveld: «Elg fest 35» under «Elg dans 8»)*/
 html #s-who.spy :has(> .fig:nth-child(5)):not(:has(> .fig:nth-child(7))) > .fig .spb{font-size:19px;padding:7px 11px 6px;max-width:168px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 html #s-who.spy :has(> .fig:nth-child(5)):not(:has(> .fig:nth-child(7))) > .fig:nth-child(2n) .spb{bottom:calc(var(--av) * 1.25 + 108px)}
+/*KVP1: Kveldens priser – TV-skjerm (#dgPris), lobbyknapp (#dgPrBtn), sjefens mobil (.dgPrVip)*/
+#dgPrBtn{background:linear-gradient(180deg,#ffe08a,#e9b43c);color:#3a2604;border-color:#b98a1f;font-weight:800}
+#dgPris{position:fixed;inset:0;z-index:9000;display:flex;flex-direction:column;align-items:center;color:#fff;font-family:inherit;overflow:hidden;animation:dgPrIn .5s ease both}
+#dgPris.out{animation:dgPrOut .45s ease both}
+@keyframes dgPrIn{from{opacity:0;transform:scale(1.04)}}@keyframes dgPrOut{to{opacity:0;transform:scale(.98)}}
+#dgPris .dgPrBg{position:absolute;inset:0;background:radial-gradient(60% 50% at 50% 0%,rgba(255,205,90,.35),transparent 70%),radial-gradient(90% 70% at 50% 110%,#3b1d5e,transparent 70%),linear-gradient(180deg,#1a0d2b,#120820 60%,#0b0514)}
+#dgPris .dgPrBg::after{content:"";position:absolute;inset:0;background:repeating-conic-gradient(from 0deg at 50% -10%,rgba(255,220,140,.07) 0 4deg,transparent 4deg 12deg);animation:dgPrRay 40s linear infinite}
+@keyframes dgPrRay{to{transform:rotate(8deg)}}
+#dgPris .dgPrConf{position:absolute;inset:0;pointer-events:none}
+#dgPris .dgPrConf i{position:absolute;top:-4vh;left:var(--x);width:.7vw;height:1.3vw;background:hsl(var(--h) 85% 62%);border-radius:2px;animation:dgPrFall var(--s) linear var(--d) infinite;opacity:.8}
+@keyframes dgPrFall{to{transform:translateY(110vh) rotate(720deg)}}
+#dgPris header{position:relative;text-align:center;margin-top:3.2vh}
+#dgPris header small{display:block;font-size:1.25vw;letter-spacing:.3em;text-transform:uppercase;color:#f3d38a;opacity:.85}
+#dgPris header h2{margin:.2vh 0 0;font-size:5vw;line-height:1;font-weight:900;letter-spacing:.02em;background:linear-gradient(180deg,#fff6d6,#ffd36b 55%,#c98a1d);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 .35vw 0 #5a3508) drop-shadow(0 0 2vw rgba(255,200,80,.45))}
+#dgPris .dgPrLaur{position:absolute;right:-6vw;top:2vh;font-size:3.4vw;animation:dgPrBob 2.4s ease-in-out infinite}
+@keyframes dgPrBob{50%{transform:translateY(-.6vw) rotate(-8deg)}}
+#dgPris .dgPrGrid{position:relative;flex:1;display:grid;grid-template-columns:repeat(3,22vw);grid-auto-rows:min(30vh,15.5vw);gap:2.4vh 2.2vw;align-content:center;justify-content:center;perspective:1400px;padding-bottom:12vh}
+#dgPris .dgPrGrid.n4{grid-template-columns:repeat(2,24vw)}
+#dgPris .dgPrC{position:relative}
+#dgPris .dgPrIn{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.2,1.4,.4,1);transform:rotateY(180deg)}
+#dgPris .dgPrC.on .dgPrIn{transform:none}
+#dgPris .dgPrC.cur{z-index:2}
+#dgPris .dgPrC.cur .dgPrIn{transform:scale(1.13);transition:transform .9s cubic-bezier(.2,1.4,.4,1)}
+#dgPris .dgPrBack,#dgPris .dgPrFront{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:1.4vw}
+#dgPris .dgPrBack{transform:rotateY(180deg);display:flex;flex-direction:column;align-items:center;justify-content:center;background:repeating-linear-gradient(45deg,#5b2d8a 0 1vw,#4b2275 1vw 2vw);border:.3vw solid #e2b04a;box-shadow:inset 0 0 0 .4vw #2a1240,0 1vw 2.5vw rgba(0,0,0,.5)}
+#dgPris .dgPrBack span{font-size:5vw;font-weight:900;color:#ffd56b;text-shadow:0 .3vw 0 #6b3d05}
+#dgPris .dgPrBack em{font-style:normal;font-size:1vw;letter-spacing:.25em;text-transform:uppercase;color:#f3d38a}
+#dgPris .dgPrFront{display:grid;grid-template-rows:auto auto 1fr auto auto;justify-items:center;padding:1.2vw 1vw .9vw;background:linear-gradient(180deg,#fffaf0,#f4e5c4);color:#2b1a05;border:.3vw solid #e2b04a;box-shadow:0 1vw 2.5vw rgba(0,0,0,.5),inset 0 -.5vw 0 rgba(0,0,0,.06);overflow:visible}
+#dgPris .dgPrFront::before{content:"";position:absolute;left:0;right:0;top:0;height:.7vw;border-radius:1.2vw 1.2vw 0 0;background:var(--pc,#e2b04a)}
+#dgPris .dgPrMed{position:absolute;top:-2.2vw;left:-1.4vw;width:4.6vw;height:4.6vw;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#fff3c0,#f2c14e 45%,#b57b12);box-shadow:0 .4vw 0 #7a4f08,0 .6vw 1.4vw rgba(0,0,0,.4);font-size:2.4vw;transform:rotate(-10deg)}
+#dgPris .dgPrT{font-size:1.45vw;font-weight:900;text-transform:uppercase;letter-spacing:.04em;color:#9a5d00;text-align:center;line-height:1.05;margin-top:.3vw}
+#dgPris .dgPrFig{display:flex;align-items:flex-end;justify-content:center;min-height:0;overflow:hidden}
+#dgPris .dgPrFig .figw{height:min(10.5vh,6vw)!important;width:auto!important;aspect-ratio:100/140}
+#dgPris .dgPrNoF{font-size:4vw}
+#dgPris .dgPrN{font-size:2.1vw;font-weight:900;line-height:1;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#dgPris .dgPrG{font-size:1.02vw;line-height:1.2;text-align:center;color:#5d4520;margin-top:.25vw;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#dgPris .dgPrC.cur .dgPrFront{box-shadow:0 0 0 .3vw #fff3c0,0 0 3vw rgba(255,210,100,.8),0 1vw 2.5vw rgba(0,0,0,.5)}
+#dgPris .dgPrSay{position:absolute;left:50%;bottom:9vh;transform:translateX(-50%) translateY(1vh);max-width:62vw;padding:1vw 1.8vw;border-radius:1.4vw;background:#fffdf6;color:#20140a;font-size:1.6vw;font-weight:700;box-shadow:0 .6vw 2vw rgba(0,0,0,.45);opacity:0;transition:opacity .4s,transform .4s;text-align:center}
+#dgPris .dgPrSay b{color:#9a5d00}
+#dgPris.say .dgPrSay{opacity:1;transform:translateX(-50%)}
+#dgPris footer{position:absolute;right:2vw;bottom:2.2vh;display:flex;gap:.8vw;opacity:.55}
+#dgPris footer button{font:inherit;font-size:1vw;padding:.5vw 1vw;border-radius:2vw;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.35);color:#fff;cursor:pointer}
+#dgPris footer button:hover{opacity:1;background:rgba(255,255,255,.15)}
+#phone .dgPrVip{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:10px;align-items:center;text-align:left;width:100%;margin-top:10px;padding:10px 14px;border-radius:14px;border:2px solid #e2b04a;background:linear-gradient(180deg,#fff3c9,#f3cf6f);color:#3a2604;font:inherit;cursor:pointer}
+#phone .dgPrVip span{grid-row:1/3;font-size:28px}
+#phone .dgPrVip b{font-size:16px}#phone .dgPrVip small{font-size:12px;opacity:.8}
+#phone .dgPrVip.tap{animation:dgPrTap .4s}
+@keyframes dgPrTap{50%{transform:scale(.95)}}
+#dgPris .dgPrGrid{display:flex;flex-wrap:wrap;align-content:center;justify-content:center;max-width:76vw}
+#dgPris .dgPrC{width:22vw;height:min(31vh,16vw)}
+#dgPris .dgPrGrid.n4 .dgPrC{width:26vw}
+#dgPris .dgPrT{padding:0 .6vw 0 2.4vw}
+#dgPris .dgPrMed{top:-1.8vw;left:-1.6vw;width:4vw;height:4vw;font-size:2.1vw}
+#dgPris .dgPrFig .figw{height:min(14vh,7.6vw)!important}
+#dgPris .dgPrT{white-space:nowrap;font-size:1.28vw;letter-spacing:.02em;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+#dgPris .dgPrC{height:min(33vh,17vw)}
+#dgPris .dgPrFront{grid-template-rows:auto minmax(0,1fr) auto auto}
+#dgPris .dgPrT.lg{font-size:1.06vw}
+#dgPris .dgPrGrid{padding-bottom:15vh}
 
 </style>
 <script id="studioJs">/* STUDIO: legger studio-lagene inn i #stage .bg og slår dem på utenfor lobbyen */
@@ -34930,6 +34989,79 @@ setInterval(function () {
     if (sr.classList.contains('on')) { return; }
     ['rRow', 'nMoss'].forEach(function (id) { var e = document.getElementById(id); if (e && e.firstChild) { e.textContent = ''; } });
   }, 3000);
+})();
+/*KVP1: «Kveldens priser» – knapp i lobbyen + på sjefens mobil, og en TV-skjerm der prisene snus én og én.
+  Data fra window.__kveldPriser() (spørsmålstråden). Finnes window.__kinoPriser(liste) (filmscene), brukes den i stedet.*/
+(function () {
+  function esc(t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function list() { try { return (window.__kveldPriser && window.__kveldPriser(6)) || []; } catch (e) { return []; } }
+  var E = window.__elg, isTV = !!(E && E.H);
+  if (isTV) {
+    // TV: antall priser følger med til mobilen (ps.kvp), så sjefen ser knappen
+    var oX = window.__psX; window.__psX = function (ps, H) { if (oX) { try { oX(ps, H); } catch (e) {} } try { if (H.phase === 'lobby') { ps.kvp = KVN; ps.kvpOn = OPEN ? 1 : 0; } } catch (e) {} };
+    var KVN = 0, OPEN = null, T = [];
+    function count() { var n = list().length; if (n !== KVN) { KVN = n; if (window.__pushNow) { window.__pushNow(); } } return n; }
+    function close() { T.forEach(clearTimeout); T = []; if (OPEN) { var o = OPEN; OPEN = null; o.classList.add('out'); setTimeout(function () { o.remove(); }, 450); if (window.__pushNow) { window.__pushNow(); } } }
+    function show() {
+      var L = list(); if (!L.length) { return; }
+      if (typeof window.__kinoPriser === 'function') { try { window.__kinoPriser(L); return; } catch (e) {} }
+      close(); var H = E.H, byK = {}; (H.players || []).forEach(function (p) { byK[p.k] = p; });
+      var o = document.createElement('div'); o.id = 'dgPris'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-label', 'Kveldens priser');
+      var d = new Date(), dt = ['søndag', 'mandag', 'tirsdag', 'onsdag', 'torsdag', 'fredag', 'lørdag'][d.getDay()] + ' ' + d.getDate() + '.' + (d.getMonth() + 1) + '.';
+      var conf = ''; for (var i = 0; i < 26; i++) { conf += '<i style="--x:' + (Math.random() * 100).toFixed(1) + '%;--d:' + (Math.random() * 6).toFixed(2) + 's;--s:' + (5 + Math.random() * 5).toFixed(1) + 's;--h:' + Math.floor(Math.random() * 360) + '"></i>'; }
+      o.innerHTML = '<div class="dgPrBg"></div><div class="dgPrConf">' + conf + '</div>' +
+        '<header><small>Elgfest · ' + dt + '</small><h2>Kveldens priser</h2><span class="dgPrLaur">🏆</span></header>' +
+        '<div class="dgPrGrid n' + L.length + '"></div>' +
+        '<div class="dgPrSay"><b>Elgen:</b> <span></span></div>' +
+        '<footer><button type="button" class="dgPrX">Lukk</button><button type="button" class="dgPrNy">Ny kveld (nullstill)</button></footer>';
+      var g = o.querySelector('.dgPrGrid');
+      L.forEach(function (w, i) {
+        var p = byK[w.k], c = document.createElement('div'); c.className = 'dgPrC'; c.style.setProperty('--i', i);
+        if (p && p.c) { c.style.setProperty('--pc', p.c); }
+        c.innerHTML = '<div class="dgPrIn"><div class="dgPrBack"><span>' + (i + 1) + '</span><em>Kveldens pris</em></div>' +
+          '<div class="dgPrFront"><div class="dgPrMed"><span>' + esc(w.ico) + '</span></div><div class="dgPrT' + (String(w.tittel).length > 17 ? ' lg' : '') + '">' + esc(w.tittel) + '</div>' +
+          '<div class="dgPrFig"></div><div class="dgPrN">' + esc(w.n) + '</div><div class="dgPrG">' + esc(w.grunn) + '</div></div></div>';
+        if (p && typeof E.figEl === 'function') { try { c.querySelector('.dgPrFig').appendChild(E.figEl(p.a, 'happy', 92, p.c)); } catch (e) {} }
+        else { c.querySelector('.dgPrFig').innerHTML = '<span class="dgPrNoF">' + esc(w.ico) + '</span>'; }
+        g.appendChild(c);
+      });
+      o.querySelector('.dgPrX').addEventListener('click', close);
+      o.querySelector('.dgPrNy').addEventListener('click', function () { if (window.__kveldPriserReset) { window.__kveldPriserReset(); } close(); count(); });
+      document.body.appendChild(o); OPEN = o; if (window.__pushNow) { window.__pushNow(); }
+      var cs = g.children, sy = o.querySelector('.dgPrSay span'), STEP = 3400;
+      T.push(setTimeout(function () { sy.textContent = 'Før dere går: noen av dere har fortjent en pris. Andre har fortjent en prat.'; o.classList.add('say'); }, 600));
+      L.forEach(function (w, i) {
+        T.push(setTimeout(function () {
+          if (OPEN !== o) { return; } [].forEach.call(cs, function (x) { x.classList.remove('cur'); });
+          cs[i].classList.add('on', 'cur'); sy.textContent = w.linje || (w.n + ': ' + w.grunn);
+          try { if (E.SFX && E.SFX.ding) { E.SFX.ding(); } } catch (e) {}
+        }, 2600 + i * STEP));
+      });
+      T.push(setTimeout(function () { if (OPEN !== o) { return; } [].forEach.call(cs, function (x) { x.classList.remove('cur'); }); o.classList.add('done'); sy.textContent = 'Takk for i kveld. Dere var … en opplevelse.'; }, 2600 + L.length * STEP + 600));
+    }
+    window.__dgPrisShow = show; window.__dgPrisClose = close;
+    window.__inX = (function (o) { return function (k, pr, H, vk) { if (o) { try { o(k, pr, H, vk); } catch (e) {} }
+      var p = H.players.filter(function (x) { return x.k === k; })[0];
+      if (p && pr.kvp && typeof pr.kvp.n === 'number' && pr.kvp.n > (p.kvpN || 0)) { p.kvpN = pr.kvp.n; if (H.phase === 'lobby' && k === vk) { if (OPEN) { close(); } else { show(); } } }
+    }; })(window.__inX);
+    // knapp i lobbyen ved «Spill selv her»
+    setInterval(function () {
+      var H = E.H, n = H.phase === 'lobby' ? count() : 0, b = document.getElementById('dgPrBtn'), row = document.getElementById('demoBtn');
+      if (!b && row && row.parentNode) { b = document.createElement('button'); b.id = 'dgPrBtn'; b.type = 'button'; b.className = 'btn2'; b.addEventListener('click', function () { if (OPEN) { close(); } else { show(); } }); row.parentNode.appendChild(b); }
+      if (b) { b.hidden = !n; b.textContent = '🏆 Kveldens priser (' + n + ')'; }
+      if (OPEN && H.phase !== 'lobby') { close(); }
+    }, 1500);
+    document.addEventListener('keydown', function (e) { if (OPEN && e.key === 'Escape') { close(); } });
+  } else {
+    // mobil: sjefen får knappen i sjefsboksen når kvelden har priser
+    window.__vipX = (function (o) { return function (bx, ps, send, S) { if (o) { try { o(bx, ps, send, S); } catch (e) {} }
+      if (!ps.kvp) { return; }
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'dgPrVip';
+      b.innerHTML = '<span>🏆</span><b>Kveldens priser</b><small>' + ps.kvp + ' priser venter · trykk for å vise eller lukke på TV-en</small>';
+      b.addEventListener('click', function () { S.kvpN = (S.kvpN || Date.now()) + 1; send({ kvp: { n: S.kvpN } }); b.classList.add('tap'); if (navigator.vibrate) { try { navigator.vibrate(15); } catch (e) {} } });
+      var st = bx.querySelector('.vipgo'); if (st && st.nextSibling) { bx.insertBefore(b, st.nextSibling.nextSibling || null); } else { bx.appendChild(b); }
+    }; })(window.__vipX);
+  }
 })();
 
 </script>
