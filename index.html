@@ -20534,7 +20534,7 @@ setTimeout(function () { say(LINES.lobby[li++]); }, 900);
   window.__miks = { MIKS: MIKS, cycle: cycle, candidates: candidates, eligible: eligible, ui: ui, start: mixStart };
 })();
 /*MIKS-TV-SLUTT*/
-window.__elg = { PASK: PASK, paskSet: paskSet, paskCycle: paskCycle, paskEntre: paskEntre, paskBuildEntre: paskBuildEntre, paskHud: paskHud, eggWipe: eggWipe, SFX: SFX, INPUT_PH: INPUT_PH, getMode: function () { return mode; }, giftWipe: giftWipe, JUL: JUL, julSet: julSet, julCycle: julCycle, jelg: function () { return elg; }, STEMME: STEMME, podWipe: podWipe, nextWipe: nextWipe, gameById: gameById, flapWipe: flapWipe, brushWipe: brushWipe, bubbleWipe: bubbleWipe, FM: FM, slurk: slurk, sip: sip, fmCycle: fmCycle, fmGiveLater: fmGiveLater, fmEndBoard: fmEndBoard, scores: scores, endScreen: endScreen, setLayout: setLayout, H: H, wipe: wipe, addBot: addBot, openDemo: openDemo, handleInput: handleInput, pickGame: pickGame, podium: podium, tauntFx: tauntFx, figEl: figEl, vibeCheck: vibeCheck, vibeCheckOld: vibeCheckOld, konWipe: konWipe, konPeek: konPeek, KON: KON, M: M, publicState: publicState };
+window.__elg = { S8A: { FM_CARDS: FM_CARDS, FM_RULES: FM_RULES, CH_CAT: CH_CAT }, PASK: PASK, paskSet: paskSet, paskCycle: paskCycle, paskEntre: paskEntre, paskBuildEntre: paskBuildEntre, paskHud: paskHud, eggWipe: eggWipe, SFX: SFX, INPUT_PH: INPUT_PH, getMode: function () { return mode; }, giftWipe: giftWipe, JUL: JUL, julSet: julSet, julCycle: julCycle, jelg: function () { return elg; }, STEMME: STEMME, podWipe: podWipe, nextWipe: nextWipe, gameById: gameById, flapWipe: flapWipe, brushWipe: brushWipe, bubbleWipe: bubbleWipe, FM: FM, slurk: slurk, sip: sip, fmCycle: fmCycle, fmGiveLater: fmGiveLater, fmEndBoard: fmEndBoard, scores: scores, endScreen: endScreen, setLayout: setLayout, H: H, wipe: wipe, addBot: addBot, openDemo: openDemo, handleInput: handleInput, pickGame: pickGame, podium: podium, tauntFx: tauntFx, figEl: figEl, vibeCheck: vibeCheck, vibeCheckOld: vibeCheckOld, konWipe: konWipe, konPeek: konPeek, KON: KON, M: M, publicState: publicState };
 }
 
 if (mode === 'phone') { startPhone(); } else { startTV(); }
@@ -21132,6 +21132,7 @@ body.srcineOn #fsBtn{opacity:0;pointer-events:none;transition:opacity .4s}
       { id: 'miksBtn', ico: '🎰', kort: 'Miks', cls: 'm' },
       { id: 'julBtn', ico: '🎄', kort: 'Jul', cls: 'j' },
       { id: 'paskBtn', ico: '🐣', kort: 'Påske', cls: 'p' },
+      { id: 'nyttBtn', ico: '🎆', kort: 'Nyttår', cls: 'n' },
       { id: 'fmBtn', ico: '🍺', kort: 'Fest', cls: 'f' },
       { id: 'stemmeBtn', ico: '🗣️', kort: 'Stemme', cls: 's' }
     ];
@@ -33580,7 +33581,7 @@ window.__dgQ = function (t) { t = String(t == null ? '' : t).trim(); if (/^«[^�
 })();
 /* DES4: mens TV-en viser tittelfilmen og «Slik spiller du», står de tre reglene også på mobilen (under «Neste spill»), så man kan lese dem selv om det er bråkete. Ta ut: slett blokken (+ CSS DES4) */
 (function () {
-  var R = {"dilem":["Velg mellom to ting på mobilen","Gjett hva flertallet valgte","Riktig gjetning gir poeng"],"refleks":["Se på TV-en, ikke mobilen","Trykk samme farge og form på mobilen","Raskest får mest. Ikke trykk på Kongla!"],"skrev":["Svar ærlig på et spørsmål om deg selv","Ett og ett svar vises på TV-en","Gjett hvem som skrev det. Lur de andre!"],"svar":["Svar på to spørsmål på mobilen","To svar møtes i duell","Alle stemmer på det morsomste"],"tegn":["Tegn en hemmelig setning","Finn på falske titler","Gjett hvilken som er ekte"],"bloff":["Fyll hullet med en løgn","Finn den sanne kula","Poeng for å lure andre"],"hvem":["Stem på den som passer best","Gjett hvem som fikk flest","Riktig gjetning gir poeng"],"slag":["Tegn noe og skriv slagord","Elgen blander alt","Stem fram beste t-skjorte"],"quiz":["Svar raskt på mobilen","Sistemann får sabotere","Siste spørsmål gir dobbelt"],"auk":["Tegn en skatt","By på de andres skatter","Elgen takserer til slutt"],"staf":["Skriv en rar setning","Neste tegner, neste gjetter","Se hvor galt det gikk"],"tid":["Alle får samme hendelse","Plasser den på tidslinja di","Riktig plass: kortet er ditt"],"est":["Alle får samme tallspørsmål","Dra spaken på mobilen og lås svaret","Nærmest får mest. Blink gir bonus"],"raad":["Alle får en hemmelig rolle på mobilen","Natt, diskusjon på tid, så stemmer alle ut én","Elgene vinner når alle ulvene er ute"],"spion":["Alle får et hemmelig ord, bortsett fra spionen","Gi et hint på ett ord","Stem ut spionen før hen gjetter ordet"],"chug":["Hver runde er en ny drikkelek","Sistemann, lykkehjul, tidsbombe eller elgen bestemmer","Taperen chugger. De andre roper CHUG på mobilen"]};
+  var R = {"dilem":["Velg mellom to ting på mobilen","Gjett hva flertallet valgte","Riktig gjetning gir poeng"],"refleks":["Se på TV-en, ikke mobilen","Trykk samme farge og form på mobilen","Raskest får mest. Ikke trykk på Kongla!"],"skrev":["Svar ærlig på et spørsmål om deg selv","Ett og ett svar vises på TV-en","Gjett hvem som skrev det. Lur de andre!"],"svar":["Svar på to spørsmål på mobilen","To svar møtes i duell","Stem på det morsomste. Flest stemmer vinner"],"tegn":["Tegn en hemmelig setning","Finn på falske titler","Gjett den ekte. Poeng for riktig og for å lure"],"bloff":["Fyll hullet med en løgn","Finn den sanne kula","Poeng for å lure andre"],"hvem":["Stem på den som passer best","Gjett hvem som fikk flest","Riktig gjetning gir poeng"],"slag":["Tegn noe og skriv slagord","Elgen blander alt","Stem fram beste t-skjorte. Stemmer gir poeng"],"quiz":["Svar riktig på mobilen. Raskest får mest","Sistemann får sabotere","Siste spørsmål gir dobbelt"],"auk":["Tegn en skatt","By på de andres skatter","Elgen takserer. Rikest til slutt vinner"],"staf":["Skriv en rar setning","Neste tegner, neste gjetter","Se hvor galt det gikk. Treff og stemmer gir poeng"],"tid":["Alle får samme hendelse","Plasser den på tidslinja di","Riktig plass: kortet er ditt. Flest kort vinner"],"est":["Alle får samme tallspørsmål","Dra spaken på mobilen og lås svaret","Nærmest får mest. Blink gir bonus"],"raad":["Alle får en hemmelig rolle på mobilen","Natt, diskusjon på tid, så stemmer alle ut én","Elgene vinner når alle ulvene er ute"],"spion":["Alle får et hemmelig ord, bortsett fra spionen","Gi et hint på ett ord","Stem ut spionen før hen gjetter ordet"],"chug":["Hver runde er en ny drikkelek","Sistemann, lykkehjul, tidsbombe eller elgen bestemmer","Taperen chugger. De andre roper CHUG på mobilen"]};
   var prev = window.__waitX;
   window.__waitX = function (wc, ps, key, S) {
     if (prev) { try { prev(wc, ps, key, S); } catch (e) {} }
@@ -36551,6 +36552,22 @@ html.lett #s-shirt #shStage:has(.shirt.champ)::before { animation:none }
 @keyframes s8fastIn { 0%{scale:2.2;opacity:0;filter:brightness(3)} 100%{scale:1;opacity:1;filter:none} }
 @media (prefers-reduced-motion:reduce){ #s-quiz #qWho .s8fast{animation:none} }
 
+/* SPILL8 del 10: Nyttår-knappen i Moduser */
+#nyttBtn{position:absolute;left:-9999px;display:flex;align-items:center;gap:10px;cursor:pointer;text-align:left;font:inherit;color:var(--cream,#FFF6DC);background:var(--panel,#2b2156);border:2px solid var(--line,#4a3f7a)}
+#nyttBtn .nico{width:52px;height:52px;flex:none;border-radius:50%;display:grid;place-items:center;font-size:28px;background:var(--panel2,#3a2f6e);border:2px solid var(--line,#4a3f7a);transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
+#nyttBtn .ntx{display:flex;flex-direction:column;line-height:1.1}
+#nyttBtn .ntx b{font:800 22px var(--display,inherit);letter-spacing:-.3px}
+#nyttBtn .ntx small{font-size:14px;color:var(--muted,#a99fd0)}
+#nyttBtn .nsw{margin-left:auto;font:800 15px var(--display,inherit);padding:7px 14px;border-radius:999px;background:var(--panel2,#3a2f6e);border:2px solid var(--line,#4a3f7a);color:var(--muted,#a99fd0)}
+#nyttBtn.on{background:linear-gradient(180deg,#1d2a6b,#0d1440);border-color:#FFD166;box-shadow:0 6px 0 #070b26,0 0 34px rgba(255,209,102,.35)}
+#nyttBtn.on .nico{background:#0d1440;border-color:#FFD166;transform:rotate(-10deg) scale(1.08)}
+#nyttBtn.on .ntx small{color:#ffe7a8}
+#nyttBtn.on .nsw{background:#FFD166;color:#1b1433;border-color:#FFD166}
+#nyttBtn.pop{animation:nyPop .45s cubic-bezier(.3,1.6,.5,1)}
+@keyframes nyPop{40%{transform:scale(1.05)}}
+#modBtn .mchip.n.on{background:#1d2a6b;color:#FFD166}
+#modList > button{min-height:76px!important}
+
 </style>
 <script id="spill8Js">
 /* SPILL8 (29.12): egne høydepunkter i Gjettometeret og Tidslinja. Rører ikke spillflyten: lytter på klasser/DOM i spillets egen skjerm. */
@@ -36874,6 +36891,141 @@ html.lett #s-shirt #shStage:has(.shirt.champ)::before { animation:none }
     var E = window.__elg, H = E && E.H, M = window.MIKS; if (!H || !M || !M.active || H.phase !== 'mixslot' || !H.room || !H.room.peers || !E.handleInput) { return; }
     try { H.room.peers().forEach(function (pe) { if (!pe.sameTab && pe.kind === 'viewer' && pe.presence && pe.presence.role === 'p' && pe.presence.n && !H.players.some(function (p) { return p.k === pe.peer; })) { E.handleInput(pe.peer, pe.presence); if (M.tot && M.tot[pe.peer] == null) { M.tot[pe.peer] = 0; } } }); } catch (e) {}
   }, 1500);
+})();
+
+/* SPILL8 del 10: NYTTÅRSPAKKE (Moduser → 🎆 Nyttår, av som standard). Legger nyttårsinnhold inn i listene når den er på, tar det ut igjen når den slås av. Kan ikke være på samtidig med julebord/påske. Fakta om 2026 sjekket 29.12.2026. */
+(function () {
+  /* foreløpig bare på /neste/ til Jens har sett den: fjern denne linja for å slå den på hovedlenken */ if (!/\/neste\/|_n8/.test(location.pathname)) { return; }
+  var NY = {
+    QUIZ: [
+      ['Hvem vant fotball-VM for menn i 2026?', 'Spania', ['Argentina', 'England', 'Frankrike']],
+      ['Hvilket land vant Eurovision 2026?', 'Bulgaria', ['Østerrike', 'Israel', 'Sverige']],
+      ['Hvilken by arrangerte Eurovision 2026?', 'Wien', ['Basel', 'Malmö', 'Oslo']],
+      ['Hvem slo Norge ut av fotball-VM 2026, i kvartfinalen?', 'England', ['Brasil', 'Spania', 'Frankrike']],
+      ['Hvilket land ble slått ut av Norge i åttedelsfinalen i fotball-VM 2026?', 'Brasil', ['Tyskland', 'Argentina', 'Italia']],
+      ['Hvor ble vinter-OL 2026 arrangert?', 'Milano og Cortina', ['Stockholm og Åre', 'Oslo og Lillehammer', 'Sapporo']],
+      ['Hvem ble den første til å vinne seks gull i ett og samme vinter-OL (2026)?', 'Johannes Høsflot Klæbo', ['Therese Johaug', 'Jarl Magnus Riiber', 'Marit Bjørgen']],
+      ['Hvem holder nyttårstale på nyttårsaften i Norge?', 'Kongen', ['Statsministeren', 'Stortingspresidenten', 'Biskopen']],
+      ['Hva spiser mange spanjoler ved midnatt på nyttårsaften?', 'Tolv druer', ['Tolv oliven', 'Tolv mandler', 'Én hel kake']],
+      ['Hva hopper mange dansker ned fra ved midnatt?', 'En stol', ['Et bord', 'En trapp', 'En benk']],
+      ['Hvilken sang synges ved midnatt i mange land?', 'Auld Lang Syne', ['Jingle Bells', 'Hallelujah', 'Happy Birthday']],
+      ['Hvor slippes en stor, lysende kule ned ved midnatt?', 'Times Square i New York', ['Trafalgar Square i London', 'Rådhusplassen i Oslo', 'Den røde plass i Moskva']],
+      ['Hvilket år er det om noen timer?', '2027', ['2026', '2028', '2030']]
+    ],
+    EST_Q: [
+      [18, 'Hvor mange gullmedaljer tok Norge i vinter-OL 2026?', 5, 40, 'gull'],
+      [6, 'Hvor mange OL-gull tok Klæbo i vinter-OL 2026?', 1, 12, 'gull'],
+      [12, 'Hvor mange slag slår klokka ved midnatt?', 1, 30, 'slag'],
+      [365, 'Hvor mange dager har 2027?', 300, 400, 'dager']
+    ],
+    TID_EV: [
+      [2026, 'Klæbo tar seks gull i ett og samme vinter-OL'],
+      [2026, 'Bulgaria vinner Eurovision for første gang'],
+      [2026, 'Spania vinner fotball-VM for andre gang'],
+      [2010, 'Spania vinner fotball-VM for første gang']
+    ],
+    WHO_Q: ['Hvem har allerede brutt nyttårsforsettet sitt før det har begynt?', 'Hvem sovner før tolv i kveld?', 'Hvem sender «godt nytt år» til eksen ved midnatt?', 'Hvem lover å trene i januar og gir opp innen 3. januar?', 'Hvem havner på et pinlig nyttårsbilde i kveld?', 'Hvem roper «Godt nytt år!» ti sekunder for tidlig?', 'Hvem har hatt det mest kaotiske 2026?', 'Hvem filmer rakettene i stedet for å se på dem?', 'Hvem har det mest urealistiske nyttårsforsettet?', 'Hvem sier «nytt år, ny meg» i kveld?', 'Hvem skriver 2026 på ting langt ut i februar?', 'Hvem sover gjennom hele nyttårsdagen?', 'Hvem har allerede planlagt hele 2027 i et regneark?', 'Hvem gir nyttårsklem til en vilt fremmed?'],
+    DILEM: [
+      ['Gjenta 2026 helt likt', 'Hoppe rett til 2028'],
+      ['Aldri se raketter igjen', 'Aldri høre en nedtelling igjen'],
+      ['Holde nyttårstale for hele familien', 'Synge «Auld Lang Syne» alene'],
+      ['Feire nyttår i en heis', 'Feire nyttår på en nattbuss'],
+      ['Slette alle pinlige bilder fra 2026', 'Få tilbake alt du brukte på mat i 2026'],
+      ['Våkne 1. januar uten mobil', 'Våkne 1. januar uten stemme'],
+      ['Holde ett nyttårsforsett hele året', 'Bryte alle, men få en ekstra fridag'],
+      ['Ett minutt perfekt fyrverkeri', 'Ti minutter middels fyrverkeri']
+    ],
+    PROMPTS: [
+      ['Et nyttårsforsett du garantert bryter innen 2. januar', ['Gå og legge meg før midnatt.', 'Si nei til taco.', 'Slutte å si «nytt år, ny meg».']],
+      ['Det verste å si ved midnatt', ['Var det nå?', 'Jeg har noe å fortelle om 2026.', 'Hvem skal betale for rakettene?']],
+      ['Overskriften om deg i avisa 2. januar', ['Lokal person sovnet før tolv. Igjen.', 'Rakett tente feil vei.', 'Forsett varte i 14 minutter.']],
+      ['Elgens nyttårsforsett', ['Bytte solbriller. Kanskje.', 'Mindre gevir, mer meg.', 'Slutte å dømme dere. Nei, forresten.']],
+      ['Det pinligste fra 2026, med fem ord', ['Jeg ropte feil navn høyt.', 'Sendte meldingen til feil gruppe.', 'Svarte «i like måte» til kelneren.']],
+      ['Hva du egentlig ønsker deg for 2027', ['Færre e-poster.', 'En sofa som ikke dømmer meg.', 'At noen andre rydder etter i kveld.']],
+      ['En dårlig nyttårstale på én setning', ['Takk for i år, eller noe.', 'Jeg husker ingenting av 2026.', 'Skål for meg, og litt for dere.']],
+      ['Navnet på en rakett som bare bråker', ['Svigerfar 3000', 'Mandagsmorgen', 'Naboens hund']]
+    ],
+    SKREV_Q: [
+      ['Hva er nyttårsforsettet ditt for 2027?', ['Drikke mer vann. Sier jeg hvert år.', 'Trene. Eller i alle fall kjøpe treningsklær.', 'Svare på meldinger samme dag.', 'Ingen. Jeg er perfekt.']],
+      ['Hva var ditt pinligste øyeblikk i 2026?', ['Sa «i like måte» da kelneren sa «god appetitt»', 'Satt ved feil gate i 40 minutter', 'Sendte en skjermdump til personen den handlet om', 'Sovnet på et møte og snorket']],
+      ['Hva var det beste du gjorde i 2026?', ['Kjøpte en airfryer', 'Reiste alene for første gang', 'Sa nei til noe. Det føltes fantastisk.', 'Kom meg hit i kveld']],
+      ['Hva vil du helst glemme fra 2026?', ['Alt fra julebordet', 'Den gangen jeg prøvde å bli løper', 'Søkehistorikken min', 'Alt jeg sa på Teams']],
+      ['Hvordan feiret du nyttår i fjor?', ['Sovnet kvart over elleve', 'Sto ute i kulda og filmet raketter', 'Gråt litt til «Auld Lang Syne»', 'Spiste pinnekjøtt-rester i sofaen']],
+      ['Hva er det mest urealistiske løftet du har gitt deg selv?', ['Å lese en bok i måneden', 'Å stå opp klokka seks', 'Å slutte med sukker', 'Å bli et morgenmenneske']]
+    ],
+    FINALS: [
+      ['Lag et nyttårsforsett for elgen', ['Mindre gevir, mer glitter.', 'Lære seg å lese klokka.', 'Slutte å vinne alt.', 'Si «takk» minst én gang.', 'Gå på ski. Som Klæbo.']],
+      ['Hva står det i elgens nyttårstale?', ['Takk til meg selv.', 'Dere var helt ok i år.', 'Neste år blir det mer gevir.', 'Rakettene er for mine damer.', 'Skål. Det var det.']]
+    ],
+    DRAW_PROMPTS: ['Elgen tenner en rakett feil vei', 'Et nyttårsforsett som rømmer', 'Kongla sovner før midnatt', 'Ekorn med partyhatt og tolv druer', 'Elgen holder nyttårstale', 'En rakett med høydeskrekk', 'Bakrus 1. januar', 'Nyttårsforsett på treningssenteret', 'Klokka slår tolv', 'Snømann med partyhatt'],
+    AUK_DRAW: ['Et brukt nyttårsforsett', 'Den siste raketten', 'Konfetti fra 2026', 'Elgens partyhatt', 'En kalender for 2027'],
+    SHIRT_DRAW: ['Tegn 2027 som et dyr', 'Tegn fyrverkeri med følelser', 'Tegn det beste fra 2026'],
+    SHIRT_SLOG: ['Et slagord for 2027', 'Et nyttårsforsett på en t-skjorte', 'Noe du roper ved midnatt'],
+    BINGO: [
+      ['I Spania spiser mange tolv ___ ved midnatt.', 'Druer', ['Oliven', 'Reker', 'Mandler']],
+      ['I Danmark hopper mange ned fra en ___ ved midnatt.', 'Stol', ['Stige', 'Benk', 'Trapp']],
+      ['På Times Square slippes en lysende ___ ned ved midnatt.', 'Kule', ['Klokke', 'Stjerne', 'Ballong']],
+      ['Eurovision 2026 ble vunnet av ___.', 'Bulgaria', ['Sverige', 'Østerrike', 'Kypros']],
+      ['Klæbo tok ___ gull i vinter-OL 2026.', 'Seks', ['Fire', 'Fem', 'Sju']],
+      ['Fotball-VM 2026 ble vunnet av ___.', 'Spania', ['Argentina', 'England', 'Brasil']],
+      ['Norge slo ut ___ i åttedelsfinalen i VM 2026.', 'Brasil', ['Tyskland', 'Argentina', 'Portugal']]
+    ]
+  };
+  function pk(a) { return a[Math.floor(Math.random() * a.length)]; }
+  function E() { return window.__elg; }
+  function pl() { var e = E(); return e && e.H ? e.H.players : []; }
+  function sipAll(n, why) { var e = E(); pl().forEach(function (p) { try { e.sip(p.k, n, why, true); } catch (x) {} }); }
+  var CARDS = [
+    { id: 'nyNed', e: '🕛', t: 'Nedtellingen', d: 'Alle teller ned fra ti sammen, høyt. Den som roper «Godt nytt år!» for tidlig, tar 2.', w: 5 },
+    { id: 'nySkal', e: '🥂', t: 'Skål for 2026', d: 'Alle skåler for det beste fra 2026 og tar 1. Det verste skåler vi ikke for.', w: 4, run: function () { sipAll(1, 'Skål for 2026'); } },
+    { id: 'nyForsett', e: '📝', t: 'Nyttårsforsettet', d: '', w: 4, run: function (c) { var p = pk(pl()); c.d = p.n + ' sier nyttårsforsettet sitt høyt. Tror flertallet at det er brutt før februar, tar ' + p.n + ' 1.'; } },
+    { id: 'nyPinlig', e: '🙈', t: 'Pinlige 2026', d: '', w: 4, run: function (c) { var p = pk(pl()); c.d = p.n + ' forteller sitt pinligste øyeblikk fra 2026. Nekter du, tar du 2.'; } },
+    { id: 'nyRakett', e: '🎆', t: 'Raketten', d: '', w: 4, run: function (c) { var p = pk(pl()); c.d = p.n + ' er en rakett: «Pssssjjjj … BANG!», med armene. Ler noen, deler ' + p.n + ' ut 2.'; try { E().fmGiveLater(p.k, 2, 'Raketten'); } catch (x) {} } },
+    { id: 'nyTale', e: '🎤', t: 'Nyttårstalen', d: '', w: 4, run: function (c) { var p = pk(pl()); c.d = p.n + ' holder nyttårstale i 15 sekunder, som kongen. Etterpå tar alle 1.'; sipAll(1, 'Nyttårstalen'); } }
+  ];
+  var RULES = ['Hver gang noen sier «2026», tar de 1.', 'Den som sier «nytt år», må si «ny meg» etterpå. Glemmer du det, tar du 1.', 'Den som sjekker klokka, tar 1.'];
+  var CHC = [['Den som har brutt flest nyttårsforsetter, chugger!', 'Hvem har brutt flest nyttårsforsetter?'], ['Den som sovnet tidligst i fjor nyttårsaften, chugger!', 'Hvem sovnet tidligst i fjor nyttårsaften?'], ['Den med det pinligste 2026, chugger!', 'Hvem hadde det pinligste 2026? Stem!']];
+  var ON = false, added = [], saved = {};
+  var MIN = { QUIZ: 26, EST_Q: 14, TID_EV: 18, WHO_Q: 28, DILEM: 16, BINGO: 14, SKREV_Q: 12, PROMPTS: 24, FINALS: 8, DRAW_PROMPTS: 30, AUK_DRAW: 15, SHIRT_DRAW: 10, SHIRT_SLOG: 10 };
+  function shuf(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function glob() { var o = {}; Object.keys(NY).forEach(function (k) { try { var a = eval(k); if (Array.isArray(a)) { o[k] = a; } } catch (x) {} }); return o; }
+  function set(on) {
+    on = !!on; if (on === ON) { return; }
+    var G = glob(), A = E() && E().S8A;
+    var X = A ? { FM_CARDS: [A.FM_CARDS, CARDS], FM_RULES: [A.FM_RULES, RULES], CH_CAT: [A.CH_CAT, CHC] } : {};
+    if (on) {
+      saved = {}; added = [];
+      // nyttårsinnhold + et utvalg av de vanlige, så omtrent halvparten av spørsmålene blir nyttår
+      Object.keys(G).forEach(function (k) { var a = G[k], ny = NY[k]; saved[k] = a.slice(); var n = Math.max(ny.length, (MIN[k] || 0) - ny.length); var mix = ny.concat(shuf(saved[k]).slice(0, n)); a.length = 0; Array.prototype.push.apply(a, mix); });
+      Object.keys(X).forEach(function (k) { var a = X[k][0]; X[k][1].forEach(function (x) { a.unshift(x); added.push([a, x]); }); });
+    } else {
+      Object.keys(saved).forEach(function (k) { var a = G[k]; if (a) { a.length = 0; Array.prototype.push.apply(a, saved[k]); } }); saved = {};
+      added.forEach(function (ax) { var i = ax[0].indexOf(ax[1]); if (i >= 0) { ax[0].splice(i, 1); } }); added = [];
+    }
+    ON = on; document.documentElement.classList.toggle('nytt', on); ui(true);
+    try { E().SFX.play(on ? 'coin' : 'pluck'); } catch (x) {}
+  }
+  window.__nytt = { set: set, on: function () { return ON; }, data: NY };
+  var btn = null;
+  function ui(pop) {
+    if (!btn) { return; }
+    btn.classList.toggle('on', ON); btn.setAttribute('aria-pressed', ON ? 'true' : 'false');
+    btn.querySelector('small').textContent = ON ? 'Året som gikk, forsetter og nedtelling' : 'Trykk for nyttårsversjonen';
+    btn.querySelector('.nsw').textContent = ON ? 'PÅ' : 'AV';
+    if (pop) { btn.classList.remove('pop'); void btn.offsetWidth; btn.classList.add('pop'); }
+  }
+  function build() {
+    var jb = document.getElementById('julBtn'); if (!jb || btn) { return !!btn; }
+    btn = document.createElement('button'); btn.id = 'nyttBtn'; btn.type = 'button'; btn.setAttribute('aria-pressed', 'false');
+    btn.innerHTML = '<span class="nico" aria-hidden="true">🎆</span><span class="ntx"><b>Nyttårspakke</b><small></small></span><span class="nsw">AV</span>';
+    (document.getElementById('s-lobby') || jb.parentNode).appendChild(btn);
+    btn.addEventListener('click', function () { var e = E(); if (!e || !e.H || e.H.phase !== 'lobby') { return; } if (!ON) { try { if (e.JUL && e.JUL.on) { e.julSet(false, true); } if (e.PASK && e.PASK.on) { e.paskSet(false, true); } } catch (x) {} } set(!ON); try { if (typeof pushState === 'function') { pushState(); } } catch (x) {} });
+    ui(false); return true;
+  }
+  // julebord/påske slås på → nyttår av først (før deres egen lagring av listene)
+  document.addEventListener('click', function (ev) { var t = ev.target && ev.target.closest && ev.target.closest('#julBtn,#paskBtn'); if (t && ON) { set(false); } }, true);
+  var tries = 0; (function poll() { if (build() || ++tries > 80) { return; } setTimeout(poll, 400); })();
+  setInterval(function () { var c = document.documentElement.classList; if (ON && (c.contains('jul') || c.contains('pask'))) { set(false); } }, 1500);
 })();
 
 </script>
