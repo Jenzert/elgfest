@@ -17557,12 +17557,13 @@ async function kinoTime(year, txt) {
   var W3 = null; try { W3 = typeof kw3Ready === 'function' ? kw3Ready([], [], 'time') : null; } catch (e) { W3 = null; } if (W3) { w.classList.add('k3'); w.insertBefore(W3.cv, w.firstChild); kw3Start(); }
   void w.offsetWidth; w.classList.add('go'); try { SFX.play('whoosh'); SFX.play('rattle', 1); } catch (e) {}
   var t0 = 450, base = 1100, stag = 300, H0 = 150;
+  var TMF = 0; /*TMFAKE1*/ try { window.__tmN = (window.__tmN || 0) + 1; TMF = !window.__tmFakeOld && cols.length && (window.__tmVar === 'fake' || (window.__tmVar !== 'vanlig' && window.__tmN % 3 === 2)) ? 1 : 0; } catch (e) {}
   cols.forEach(function (cc, i) {
-    var dur = base + i * stag;
-    try { cc[1].animate([{ transform: 'translateY(0)', filter: 'blur(3px)' }, { filter: 'blur(3px)', offset: 0.7 }, { transform: 'translateY(' + (-cc[2] * H0) + 'px)', filter: 'blur(0px)' }], { duration: T(dur), delay: T(t0), easing: 'cubic-bezier(.25,.6,.2,1)', fill: 'forwards' }); } catch (e) { cc[1].style.transform = 'translateY(' + (-cc[2] * H0) + 'px)'; }
-    later(t0 + dur, function () { if (!w.isConnected) { return; } cc[0].classList.add('set'); try { SFX.play('clunk'); } catch (e) {} });
+    var dur = base + i * stag, fk = TMF && i === cols.length - 1, tg = fk ? cc[2] + (cc[2] >= 39 ? -1 : 1) : cc[2];
+    try { cc[1].animate([{ transform: 'translateY(0)', filter: 'blur(3px)' }, { filter: 'blur(3px)', offset: 0.7 }, { transform: 'translateY(' + (-tg * H0) + 'px)', filter: 'blur(0px)' }], { duration: T(dur), delay: T(t0), easing: 'cubic-bezier(.25,.6,.2,1)', fill: 'forwards' }); } catch (e) { cc[1].style.transform = 'translateY(' + (-cc[2] * H0) + 'px)'; }
+    later(t0 + dur, function () { if (!w.isConnected) { return; } if (fk) { cc[0].classList.add('kqtmfk'); var oo = kqE(w, 'kqtmoops', 'Nei, vent …'); try { SFX.play('clunk'); } catch (e) {} later(700, function () { if (!w.isConnected) { return; } cc[0].classList.remove('kqtmfk'); oo.classList.add('gone'); try { cc[1].animate([{ transform: 'translateY(' + (-tg * H0) + 'px)' }, { transform: 'translateY(' + (-cc[2] * H0 + (tg > cc[2] ? -22 : 22)) + 'px)', offset: 0.7 }, { transform: 'translateY(' + (-cc[2] * H0) + 'px)' }], { duration: T(380), easing: 'cubic-bezier(.3,1.3,.5,1)', fill: 'forwards' }); } catch (e) { cc[1].style.transform = 'translateY(' + (-cc[2] * H0) + 'px)'; } later(380, function () { if (w.isConnected) { cc[0].classList.add('set'); try { SFX.play('clunk'); } catch (e) {} } }); }); return; } cc[0].classList.add('set'); try { SFX.play('clunk'); } catch (e) {} });
   });
-  var tEnd = t0 + base + Math.max(0, cols.length - 1) * stag;
+  var tEnd = t0 + base + Math.max(0, cols.length - 1) * stag + (TMF ? 1150 : 0);
   later(tEnd + 80, function () { if (!w.isConnected) { return; } w.classList.add('lock'); if (W3) { kw3Ko('hit'); } try { SFX.play('stamp'); SFX.play('ding'); } catch (e) {} if (!window.__mobCueOld) { try { kqCue('tid', '', ys); } catch (e) {} } });
   try { await wait(tEnd + 1300); w.classList.add('out'); await wait(420); } finally { if (W3) { kw3Stop(); } setTimeout(function () { if (w.parentNode) { w.remove(); } }, 600); }
 }
@@ -33260,6 +33261,12 @@ html[data-kul=bar] #phone::before{background-image:url(/elgfest/studio/m-bar.jpg
 .kq.kqap .kqtkow{position:relative;margin-top:4px;padding:4px 12px;border-radius:12px;background:rgba(20,12,6,.75);color:#f3e2c0;font:800 15px var(--display);white-space:nowrap;max-width:230px;overflow:hidden;text-overflow:ellipsis;box-shadow:0 4px 12px rgba(0,0,0,.5)}
 /*TAKS3: kunstnerkortet høyt oppe til høyre, så 3D-prislappen ikke havner under det når kameraet zoomer inn*/
 .kq.kqap .kqtkart{left:1068px;top:96px;width:180px;transform-origin:50% 0;scale:.86}
+/*TMFAKE1: feil siffer rister rødt, «Nei, vent …»-stempel*/
+.kq.kqtm .kqtmcol.kqtmfk{animation:kqTmFk .12s 4 linear;box-shadow:0 0 0 3px #ff4a3a,0 0 34px rgba(255,60,40,.7)!important}
+@keyframes kqTmFk{0%,100%{translate:0 0}25%{translate:-5px 0}75%{translate:5px 0}}
+.kq.kqtm .kqtmoops{position:absolute;left:50%;top:468px;z-index:30;transform:translateX(-50%) rotate(-5deg);padding:8px 22px;border:4px solid #ff4a3a;border-radius:8px;color:#ff5a4a;background:rgba(20,6,6,.82);font:900 34px var(--display);letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;animation:kqTmOops .28s cubic-bezier(.2,1.5,.4,1) both}
+.kq.kqtm .kqtmoops.gone{opacity:0;transition:opacity .25s}
+@keyframes kqTmOops{0%{opacity:0;scale:1.8}100%{opacity:1;scale:1}}
 
 </style>
 <script id="filmJs">
