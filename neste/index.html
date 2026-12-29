@@ -29856,6 +29856,17 @@ html.nytt #stage .dgFrost::before{content:"";position:absolute;inset:0;opacity:.
 @keyframes dgTitIn{0%{transform:scale(2.2) rotate(-14deg);opacity:0}100%{transform:rotate(var(--r));opacity:1}}
 #wStage > .fig > .dgTit i{font:900 10px/1 system-ui,sans-serif;font-style:normal;color:#FFD166;text-shadow:0 1px 3px #000}
 #wStage > .fig > .dgTit{width:170px;bottom:auto;top:-34px} #s-who.on-v #wStage > .fig > .dgTit,#s-who.on-w #wStage > .fig > .dgTit{top:-34px} #wStage > .fig > .dgTit span{max-width:166px;font-size:13px;line-height:1.15;padding:4px 9px}
+/*DLM3*/
+#dmBox .dmdots > span{position:relative}
+#dmBox .dmdots > span > .dgRy{position:absolute;left:50%;top:-22px;transform:translateX(-50%) rotate(-4deg);white-space:nowrap;padding:3px 7px;border-radius:6px;font:900 11px/1 system-ui,sans-serif;letter-spacing:.03em;box-shadow:0 3px 8px rgba(0,0,0,.45);animation:dgRyIn .5s cubic-bezier(.2,1.8,.4,1) both;z-index:3}
+#dmBox .dmdots > span > .dgRy.sau{background:#f4f1ea;color:#3b3328}
+#dmBox .dmdots > span > .dgRy.ulv{background:#3a3550;color:#ffd9a8;box-shadow:0 0 0 1px rgba(255,217,168,.4),0 3px 8px rgba(0,0,0,.45)}
+@keyframes dgRyIn{0%{transform:translateX(-50%) scale(2) rotate(-14deg);opacity:0}100%{transform:translateX(-50%) rotate(-4deg);opacity:1}}
+#dmBox .dmdots{z-index:6}
+#dmBox .dmdots > span > .dgRy{top:-30px;font-size:13px;padding:4px 8px}
+#dmBox .dmdots > span:nth-child(even) > .dgRy{top:-54px}
+#dmBox .dmdots > span:not(.on){opacity:1}
+#dmBox .dmdots > span:not(.on) > :not(.dgRy){opacity:.35}
 
 </style>
 <script id="studioJs">/* STUDIO: legger studio-lagene inn i #stage .bg og slår dem på utenfor lobbyen */
@@ -34179,6 +34190,27 @@ setInterval(function () {
       var prev = (box.dataset.s || '').split(','); box.dataset.s = want; box.innerHTML = '';
       L.slice(-2).forEach(function (x, i) { var c = document.createElement('span'); c.textContent = x.t; if (prev.indexOf(x.id) < 0) { c.className = 'ny'; } c.style.setProperty('--r', (i ? 3 : -3) + 'deg'); box.appendChild(c); });
       if (L.length > 2) { var m = document.createElement('i'); m.textContent = '+' + (L.length - 2); box.appendChild(m); }
+    });
+  }, 300);
+})();
+/*DLM3: Elgdilemma TV – hver spiller får et rykte etter hvor ofte hen står med flertallet: 🐑 FLOKKDYR eller 🐺 EINSTØING (fra to like), vist på brikkene nede mens dere velger*/
+(function () {
+  if (!window.__elg) { return; }
+  var run = -1, done = {}, maj = {}, min = {}, lastId = null;
+  function tag(k) { var a = maj[k] || 0, b = min[k] || 0; if (b >= 2 && b > a) { return ['ulv', '🐺 Einstøing']; } if (a >= 2 && a > b) { return ['sau', '🐑 Flokkdyr']; } return null; }
+  setInterval(function () {
+    var E = window.__elg, H = E && E.H; if (!H) { return; }
+    if (H.run !== run) { run = H.run; done = {}; maj = {}; min = {}; lastId = null; }
+    if (H.game !== 'dilem') { return; }
+    var D = H.dm;
+    if (lastId && D && D.id !== lastId && !done[lastId] && window.__dgDmPrev) { var P0 = window.__dgDmPrev; done[lastId] = 1; var c = [0, 0]; Object.keys(P0).forEach(function (k) { c[P0[k]]++; }); if (c[0] !== c[1]) { var m = c[0] > c[1] ? 0 : 1; Object.keys(P0).forEach(function (k) { if (P0[k] === m) { maj[k] = (maj[k] || 0) + 1; } else { min[k] = (min[k] || 0) + 1; } }); } }
+    if (D) { lastId = D.id; window.__dgDmPrev = D.pick; }
+    Array.prototype.forEach.call(document.querySelectorAll('#dmBox .dmdots > span[data-k]'), function (sp) {
+      var t = tag(sp.dataset.k), ch = sp.querySelector(':scope > .dgRy');
+      if (!t) { if (ch) { ch.remove(); } return; }
+      if (ch && ch.dataset.t === t[1]) { return; }
+      if (!ch) { ch = document.createElement('b'); sp.appendChild(ch); }
+      ch.className = 'dgRy ' + t[0]; ch.dataset.t = t[1]; ch.textContent = t[1];
     });
   }, 300);
 })();
