@@ -30050,6 +30050,14 @@ html.nytt #stage .dgFrost::before{content:"";position:absolute;inset:0;opacity:.
 .many .dgSfD canvas{width:80px;height:80px}
 .many .dgSfD.n2 canvas{width:58px;height:58px}
 @keyframes dgSfDIn{0%{opacity:0;transform:rotate(var(--r)) scale(.4)}100%{opacity:1;transform:rotate(var(--r))}}
+/*HVR3b: én lapp per figur, smalere, maks to linjer*/
+#wStage > .fig > .dgTit{width:132px}
+#wStage > .fig > .dgTit span{max-width:128px;font-size:12px;line-height:1.12;padding:3px 7px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;white-space:normal}
+#wStage > .fig > .dgTit i{position:absolute;right:-6px;top:-8px;font:900 10px/1 var(--display,system-ui);font-style:normal;background:#2a1f3d;color:#FFD23F;border-radius:999px;padding:3px 5px}
+#wStage > .fig > .dgTit,#s-who.on-v #wStage > .fig > .dgTit,#s-who.on-w #wStage > .fig > .dgTit{top:auto!important;bottom:-30px!important;z-index:4}
+#wStage > .fig > .dgTit span{font-size:11.5px;padding:3px 7px;box-shadow:0 2px 6px rgba(0,0,0,.45)}
+#wStage > .fig > .dgTit,#s-who.on-v #wStage > .fig > .dgTit,#s-who.on-w #wStage > .fig > .dgTit{bottom:40px!important}
+#wStage > .fig > .dgTit,#s-who.on-v #wStage > .fig > .dgTit,#s-who.on-w #wStage > .fig > .dgTit{bottom:74px!important}
 
 </style>
 <script id="studioJs">/* STUDIO: legger studio-lagene inn i #stage .bg og slår dem på utenfor lobbyen */
@@ -34386,16 +34394,16 @@ setInterval(function () {
     if (W && H.phase === 'wreveal' && sw.classList.contains('on-w') && !done[W.id]) {
       done[W.id] = 1; var cnt = {}, best = 0; Object.keys(W.votes || {}).forEach(function (k) { var t = W.votes[k]; if (t != null) { cnt[t] = (cnt[t] || 0) + 1; best = Math.max(best, cnt[t]); } });
       var qt = short(Array.isArray(W.q) ? W.q[0] : (W.q && W.q.t) || W.q);
-      if (best) { Object.keys(cnt).forEach(function (k) { if (cnt[k] === best) { (tit[k] = tit[k] || []).push({ t: qt, id: W.id }); } }); }
+      var tops = Object.keys(cnt).filter(function (k) { return cnt[k] === best; }); if (best >= 2 && tops.length <= 2) { tops.forEach(function (k) { (tit[k] = tit[k] || []).push({ t: qt, id: W.id }); }); }
     }
     Array.prototype.forEach.call(document.querySelectorAll('#wStage > .fig[data-k]'), function (f) {
-      var L = tit[f.dataset.k] || [], box = f.querySelector(':scope > .dgTit'), want = L.slice(-2).map(function (x) { return x.id; }).join(',');
+      var L = tit[f.dataset.k] || [], box = f.querySelector(':scope > .dgTit'), want = L.slice(-1).map(function (x) { return x.id; }).join(',');
       if (!L.length) { if (box) { box.remove(); } return; }
       if (box && box.dataset.s === want) { return; }
       if (!box) { box = document.createElement('div'); box.className = 'dgTit'; f.appendChild(box); }
       var prev = (box.dataset.s || '').split(','); box.dataset.s = want; box.innerHTML = '';
-      L.slice(-2).forEach(function (x, i) { var c = document.createElement('span'); c.textContent = x.t; if (prev.indexOf(x.id) < 0) { c.className = 'ny'; } c.style.setProperty('--r', (i ? 3 : -3) + 'deg'); box.appendChild(c); });
-      if (L.length > 2) { var m = document.createElement('i'); m.textContent = '+' + (L.length - 2); box.appendChild(m); }
+      L.slice(-1).forEach(function (x, i) { var c = document.createElement('span'); c.textContent = x.t; if (prev.indexOf(x.id) < 0) { c.className = 'ny'; } c.style.setProperty('--r', (i ? 3 : -3) + 'deg'); box.appendChild(c); });
+      if (L.length > 1) { var m = document.createElement('i'); m.textContent = '×' + L.length; box.appendChild(m); }
     });
   }, 300);
 })();
