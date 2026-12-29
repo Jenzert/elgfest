@@ -29660,6 +29660,28 @@ html #s-who.spy :has(> .fig:nth-child(7)) > .fig:nth-child(3n) .spb{bottom:calc(
 @keyframes dgSfFly{0%{transform:translate(0,0) rotate(0) scale(.6);opacity:0}15%{opacity:1;transform:translate(0,-10px) scale(1)}55%{transform:translate(calc(var(--dx) * .5),var(--up)) rotate(14deg)}100%{transform:translate(var(--dx),0) rotate(0) scale(.7);opacity:0}}
 @media (prefers-reduced-motion:reduce){#s-write #dgSfRel .ar,#s-write #dgSfRel .pp{animation:none}}
 #s-write #dgSfRel{transition:opacity .3s} #s-write #dgSfRel.dgOut{opacity:0}
+/*NYTT1: nyttårspynt (html.nytt)*/
+html.nytt #stage .dgFrost{display:block;position:absolute;inset:0;pointer-events:none;z-index:6;mix-blend-mode:screen;background:radial-gradient(ellipse 420px 300px at 0 0,rgba(255,206,110,.16),transparent 70%),radial-gradient(ellipse 420px 300px at 100% 0,rgba(255,206,110,.16),transparent 70%),radial-gradient(ellipse 900px 120px at 50% 100%,rgba(255,214,120,.07),transparent 70%)}
+html.nytt #stage .dgFrost::before{content:"";position:absolute;inset:0;opacity:.55;background-image:radial-gradient(1.6px 1.6px at 4% 12%,#ffe7a8 50%,transparent 51%),radial-gradient(1.4px 1.4px at 11% 5%,#fff 50%,transparent 51%),radial-gradient(2px 2px at 17% 15%,#ffd36b 50%,transparent 51%),radial-gradient(1.4px 1.4px at 7% 24%,#fff3cf 50%,transparent 51%),radial-gradient(1.6px 1.6px at 96% 10%,#ffe7a8 50%,transparent 51%),radial-gradient(1.4px 1.4px at 89% 4%,#fff 50%,transparent 51%),radial-gradient(2px 2px at 84% 17%,#ffd36b 50%,transparent 51%),radial-gradient(1.4px 1.4px at 93% 25%,#fff3cf 50%,transparent 51%);animation:dgNyTw 3.2s ease-in-out infinite alternate}
+@keyframes dgNyTw{from{opacity:.25}to{opacity:.7}}
+#stage .dgFw{position:absolute;width:0;height:0;pointer-events:none;z-index:7}
+#stage .dgFw i{position:absolute;left:-3px;top:-3px;width:6px;height:6px;border-radius:50%;animation:dgFwB 1.5s cubic-bezier(.15,.7,.3,1) forwards}
+#stage .dgFw.big i{width:8px;height:8px;left:-4px;top:-4px}
+@keyframes dgFwB{0%{transform:translate(0,0) scale(.4);opacity:1}70%{opacity:1}100%{transform:translate(var(--dx),calc(var(--dy) + 40px)) scale(.15);opacity:0}}
+#s-lobby > .dgNy{position:absolute;right:40px;bottom:30px;z-index:4;display:flex;flex-direction:column;align-items:flex-end;pointer-events:none;transform:rotate(-4deg)}
+#s-lobby > .dgNy small{font:800 13px/1 system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#ffe2a0;text-shadow:0 1px 4px rgba(0,0,0,.7)}
+#s-lobby > .dgNy b{font-family:var(--display,system-ui);font-weight:800;font-size:64px;line-height:1;background:linear-gradient(100deg,#b9832b 0%,#ffe9a8 35%,#fff8e2 45%,#e3b04f 60%,#a8741f 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 6px rgba(0,0,0,.55));animation:dgNyGl 4s linear infinite}
+@keyframes dgNyGl{from{background-position:120% 0}to{background-position:-100% 0}}
+#stage .dgCd{position:absolute;left:0;right:0;top:250px;z-index:40;display:flex;justify-content:center;pointer-events:none;transition:opacity .5s}
+#stage .dgCd.out{opacity:0}
+#stage .dgCd b{font-family:var(--display,system-ui);font-weight:800;font-size:170px;line-height:1;color:#fff4d6;text-shadow:0 0 30px rgba(255,200,90,.8),0 6px 0 rgba(0,0,0,.35);animation:dgCdP .48s cubic-bezier(.2,1.6,.4,1) both}
+#stage .dgCd b.ny{font-size:110px;background:linear-gradient(100deg,#c08a2e,#fff3c8 45%,#e7b452 70%,#b07a22);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 18px rgba(255,200,90,.7)) drop-shadow(0 6px 0 rgba(0,0,0,.35));animation:dgCdN .8s cubic-bezier(.2,1.5,.4,1) both}
+@keyframes dgCdP{0%{transform:scale(1.8);opacity:0}40%{opacity:1}100%{transform:scale(1);opacity:.95}}
+@keyframes dgCdN{0%{transform:scale(.3) rotate(-8deg);opacity:0}100%{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){#stage .dgFw,#stage .dgCd b{animation:none}}
+#s-lobby > .dgNy{right:auto;bottom:auto;left:66px;top:78px;align-items:flex-start;transform:rotate(-3deg)} #s-lobby > .dgNy b{font-size:46px} #s-lobby > .dgNy small{font-size:11px}
+#stage .dgCd::before{content:"";position:absolute;left:50%;top:50%;width:980px;height:300px;transform:translate(-50%,-50%);background:radial-gradient(ellipse at center,rgba(10,6,24,.78) 0%,rgba(10,6,24,.45) 45%,transparent 72%);z-index:-1}
+#stage .dgCd b.ny{background:none;color:#fff1c4;-webkit-text-fill-color:#fff1c4;filter:none;text-shadow:0 0 22px rgba(255,190,70,.9),0 0 50px rgba(255,170,40,.55),0 5px 0 #7a4a10,0 8px 14px rgba(0,0,0,.6)}
 
 </style>
 <script id="studioJs">/* STUDIO: legger studio-lagene inn i #stage .bg og slår dem på utenfor lobbyen */
@@ -33829,6 +33851,45 @@ setInterval(function () {
       if (!p.gone && now - p.__offAt > 20000 && H.phase !== 'lobby') { p.gone = true; console.info('[GONE1] borte', p.n); }
     });
   }, 2000);
+})();
+/*NYTT1: nyttårspynt på TV (bare med html.nytt): gullglød + fyrverkeri i hjørnene, «2027» i lobbyen, nedtelling «10 … 1 GODT NYTT ÅR!» når pallen kommer. Ta ut: slett NYTT1 her og i daglig.css*/
+(function () {
+  if (!window.__elg) { return; }
+  var root = document.documentElement, lastFw = 0, cdRun = -1, wasPod = false;
+  function st() { return document.getElementById('stage'); }
+  function fw(x, y, big) {
+    var s = st(); if (!s) { return; }
+    var b = document.createElement('div'); b.className = 'dgFw' + (big ? ' big' : ''); b.style.left = x + 'px'; b.style.top = y + 'px';
+    var cols = ['#FFD36B', '#FFF4D6', '#FF8FA3', '#7FD1FF', '#C9A7FF'], c = cols[(Math.random() * cols.length) | 0], n = big ? 18 : 12;
+    for (var i = 0; i < n; i++) { var d = document.createElement('i'), a = i / n * 6.283; d.style.setProperty('--dx', (Math.cos(a) * (big ? 130 : 70)).toFixed(0) + 'px'); d.style.setProperty('--dy', (Math.sin(a) * (big ? 130 : 70)).toFixed(0) + 'px'); d.style.background = c; d.style.boxShadow = '0 0 6px ' + c; b.appendChild(d); }
+    s.appendChild(b); setTimeout(function () { b.remove(); }, 1700);
+  }
+  function badge() {
+    var lb = document.getElementById('s-lobby'); if (!lb) { return; }
+    var e = lb.querySelector(':scope > .dgNy');
+    if (root.classList.contains('nytt')) { if (!e) { e = document.createElement('div'); e.className = 'dgNy'; e.innerHTML = '<small>Godt nytt år</small><b>2027</b>'; lb.appendChild(e); } }
+    else if (e) { e.remove(); }
+  }
+  function countdown() {
+    var s = st(); if (!s || s.querySelector('.dgCd')) { return; }
+    var o = document.createElement('div'); o.className = 'dgCd'; s.appendChild(o);
+    var n = 10;
+    (function tick() {
+      if (!root.classList.contains('nytt')) { o.remove(); return; }
+      o.innerHTML = ''; var b = document.createElement('b'); b.textContent = n > 0 ? String(n) : 'GODT NYTT ÅR!'; if (n <= 0) { b.className = 'ny'; } o.appendChild(b);
+      if (n > 0) { n--; setTimeout(tick, 480); }
+      else { fw(240, 170, 1); setTimeout(function () { fw(1040, 150, 1); }, 180); setTimeout(function () { fw(640, 110, 1); }, 360); setTimeout(function () { o.classList.add('out'); }, 2300); setTimeout(function () { o.remove(); }, 2900); }
+    })();
+  }
+  setInterval(function () {
+    badge();
+    var E = window.__elg, H = E && E.H; if (!H || !root.classList.contains('nytt') || document.hidden) { wasPod = false; return; }
+    var now = Date.now(), calm = !(E.INPUT_PH && E.INPUT_PH.indexOf(H.phase) >= 0);
+    if (now - lastFw > (calm ? 5200 : 9000) + Math.random() * 3000) { lastFw = now; var L = Math.random() < 0.5; fw(L ? 70 + Math.random() * 150 : 1060 + Math.random() * 150, 60 + Math.random() * 110, 0); }
+    var pod = H.phase === 'podium';
+    if (pod && !wasPod && cdRun !== H.run && !(window.MIKS && MIKS.active && H.phase !== 'podium')) { cdRun = H.run; countdown(); }
+    wasPod = pod;
+  }, 400);
 })();
 
 </script>
