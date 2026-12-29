@@ -10546,7 +10546,7 @@ $('botBtn').disabled = H.players.length >= 8;
 }
 
 // ---- input from phones (presence) and from the demo phone ----
-function vipKey() { for (var i = 0; i < H.players.length; i++) { if (!H.players[i].bot) { return H.players[i].k; } } return null; }
+function vipKey() { for (var i = 0; i < H.players.length; i++) { if (!H.players[i].bot && !H.players[i].gone) { return H.players[i].k; } } return null; } /*GONE2: krona hopper over gjester som er borte; i lobbyen fjernes en gjest som har vært borte lenge (kommer tilbake via LOFT2 når mobilen kobler på)*/ window.__pushNow = function () { try { pushState(); } catch (e) {} }; window.__dropGone = function (k) { if (H.phase !== 'lobby') { return false; } for (var i = 0; i < H.players.length; i++) { if (H.players[i].k === k && !H.players[i].bot) { H.players.splice(i, 1); try { renderLobby(); pushState(); } catch (e) {} return true; } } return false; };
 function handleInput(k, pr) {
 if (!pr || pr.role !== 'p') { return; }
 if (H.phase === 'lobby' && !(P(k) || {}).bot) { try { var pj = JSON.stringify(pr), PL = window.__prLast = window.__prLast || {}; if (PL[k] !== pj) { PL[k] = pj; window.__warmHold && window.__warmHold(3000); } } catch (e) {} } /*JEVN12: mens gjestene trykker i lobbyen (navn, figur), venter forvarmingen*/
@@ -33541,7 +33541,7 @@ window.__dgQ = function (t) { t = String(t == null ? '' : t).trim(); if (/^«[^�
 })();
 /* DES4: mens TV-en viser tittelfilmen og «Slik spiller du», står de tre reglene også på mobilen (under «Neste spill»), så man kan lese dem selv om det er bråkete. Ta ut: slett blokken (+ CSS DES4) */
 (function () {
-  var R = {"dilem":["Velg mellom to ting på mobilen","Gjett hva flertallet valgte","Riktig gjetning gir poeng"],"refleks":["Se på TV-en, ikke mobilen","Trykk samme farge og form på mobilen","Raskest får mest. Ikke trykk på Kongla!"],"skrev":["Svar ærlig på et spørsmål om deg selv","Ett og ett svar vises på TV-en","Gjett hvem som skrev det. Lur de andre!"],"svar":["Svar på to spørsmål på mobilen","To svar møtes i duell","Stem på det morsomste. Flest stemmer vinner"],"tegn":["Tegn en hemmelig setning","Finn på falske titler","Gjett den ekte. Poeng for riktig og for å lure"],"bloff":["Fyll hullet med en løgn","Finn den sanne kula","Poeng for å lure andre"],"hvem":["Stem på den som passer best","Gjett hvem som fikk flest","Riktig gjetning gir poeng"],"slag":["Tegn noe og skriv slagord","Elgen blander alt","Stem fram beste t-skjorte. Stemmer gir poeng"],"quiz":["Svar riktig på mobilen. Raskest får mest","Sistemann får sabotere","Siste spørsmål gir dobbelt"],"auk":["Tegn en skatt","By på de andres skatter","Elgen takserer. Rikest til slutt vinner"],"staf":["Skriv en rar setning","Neste tegner, neste gjetter","Se hvor galt det gikk. Treff og stemmer gir poeng"],"tid":["Alle får samme hendelse","Plasser den på tidslinja di","Riktig plass: kortet er ditt. Flest kort vinner"],"est":["Alle får samme tallspørsmål","Dra spaken på mobilen og lås svaret","Nærmest får mest. Blink gir bonus"],"raad":["Alle får en hemmelig rolle på mobilen","Natt, diskusjon på tid, så stemmer alle ut én","Elgene vinner når alle ulvene er ute"],"spion":["Alle får et hemmelig ord, bortsett fra spionen","Gi et hint på ett ord","Stem ut spionen før hen gjetter ordet"],"chug":["Hver runde er en ny drikkelek","Sistemann, lykkehjul, tidsbombe eller elgen bestemmer","Taperen chugger. De andre roper CHUG på mobilen"]};
+  var R = {"dilem":["Velg mellom to ting på mobilen","Gjett hva flertallet valgte","Riktig gjetning gir poeng"],"refleks":["Se på TV-en, ikke mobilen","Trykk samme farge og form på mobilen","Raskest får mest. Ikke trykk på Kongla!"],"skrev":["Svar ærlig på et spørsmål om deg selv","Ett og ett svar vises på TV-en","Gjett hvem som skrev det. Lur de andre!"],"svar":["Svar på to spørsmål på mobilen","To svar møtes i duell","Alle stemmer på det morsomste"],"tegn":["Tegn en hemmelig setning","Finn på falske titler","Gjett hvilken som er ekte"],"bloff":["Fyll hullet med en løgn","Finn den sanne kula","Poeng for å lure andre"],"hvem":["Stem på den som passer best","Gjett hvem som fikk flest","Riktig gjetning gir poeng"],"slag":["Tegn noe og skriv slagord","Elgen blander alt","Stem fram beste t-skjorte"],"quiz":["Svar raskt på mobilen","Sistemann får sabotere","Siste spørsmål gir dobbelt"],"auk":["Tegn en skatt","By på de andres skatter","Elgen takserer til slutt"],"staf":["Skriv en rar setning","Neste tegner, neste gjetter","Se hvor galt det gikk"],"tid":["Alle får samme hendelse","Plasser den på tidslinja di","Riktig plass: kortet er ditt"],"est":["Alle får samme tallspørsmål","Dra spaken på mobilen og lås svaret","Nærmest får mest. Blink gir bonus"],"raad":["Alle får en hemmelig rolle på mobilen","Natt, diskusjon på tid, så stemmer alle ut én","Elgene vinner når alle ulvene er ute"],"spion":["Alle får et hemmelig ord, bortsett fra spionen","Gi et hint på ett ord","Stem ut spionen før hen gjetter ordet"],"chug":["Hver runde er en ny drikkelek","Sistemann, lykkehjul, tidsbombe eller elgen bestemmer","Taperen chugger. De andre roper CHUG på mobilen"]};
   var prev = window.__waitX;
   window.__waitX = function (wc, ps, key, S) {
     if (prev) { try { prev(wc, ps, key, S); } catch (e) {} }
@@ -33889,13 +33889,15 @@ setInterval(function () {
   setInterval(function () {
     var H = window.__elg && window.__elg.H; if (!H || !H.players || !H.room || !H.room.peers) { return; }
     var on = {}; try { H.room.peers().forEach(function (pe) { on[pe.peer] = 1; }); } catch (e) { return; }
-    var now = Date.now();
+    var now = Date.now(), drop = [], E = window.__elg;
     H.players.forEach(function (p) {
       if (p.bot) { p.gone = false; p.__offAt = 0; return; }
-      if (on[p.k]) { if (p.gone) { console.info('[GONE1] tilbake', p.n); } p.gone = false; p.__offAt = 0; return; }
+      if (on[p.k]) { if (p.gone) { console.info('[GONE1] tilbake', p.n); setTimeout(function () { if (window.__pushNow) { window.__pushNow(); } }, 0); } p.gone = false; p.__offAt = 0; return; }
       if (!p.__offAt) { p.__offAt = now; }
-      if (!p.gone && now - p.__offAt > 20000 && H.phase !== 'lobby') { p.gone = true; console.info('[GONE1] borte', p.n); }
-    });
+      if (!p.gone && now - p.__offAt > 20000) { p.gone = true; console.info('[GONE1] borte', p.n); if (window.__pushNow) { window.__pushNow(); } }
+      if (p.gone && H.phase === 'lobby' && now - p.__offAt > 45000 && window.__dropGone) { drop.push(p.k); }
+    }); /*GONE2: også i lobbyen; etter 45 s borte i lobbyen tas gjesten ut av ringen*/
+    drop.forEach(function (k) { if (window.__dropGone(k)) { console.info('[GONE2] fjernet fra lobbyen', k); } });
   }, 2000);
 })();
 /*NYTT1: nyttårspynt på TV (bare med html.nytt): gullglød + fyrverkeri i hjørnene, «2027» i lobbyen, nedtelling «10 … 1 GODT NYTT ÅR!» når pallen kommer. Ta ut: slett NYTT1 her og i daglig.css*/

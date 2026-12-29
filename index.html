@@ -10546,7 +10546,7 @@ $('botBtn').disabled = H.players.length >= 8;
 }
 
 // ---- input from phones (presence) and from the demo phone ----
-function vipKey() { for (var i = 0; i < H.players.length; i++) { if (!H.players[i].bot) { return H.players[i].k; } } return null; }
+function vipKey() { for (var i = 0; i < H.players.length; i++) { if (!H.players[i].bot && !H.players[i].gone) { return H.players[i].k; } } return null; } /*GONE2: krona hopper over gjester som er borte; i lobbyen fjernes en gjest som har vært borte lenge (kommer tilbake via LOFT2 når mobilen kobler på)*/ window.__pushNow = function () { try { pushState(); } catch (e) {} }; window.__dropGone = function (k) { if (H.phase !== 'lobby') { return false; } for (var i = 0; i < H.players.length; i++) { if (H.players[i].k === k && !H.players[i].bot) { H.players.splice(i, 1); try { renderLobby(); pushState(); } catch (e) {} return true; } } return false; };
 function handleInput(k, pr) {
 if (!pr || pr.role !== 'p') { return; }
 if (H.phase === 'lobby' && !(P(k) || {}).bot) { try { var pj = JSON.stringify(pr), PL = window.__prLast = window.__prLast || {}; if (PL[k] !== pj) { PL[k] = pj; window.__warmHold && window.__warmHold(3000); } } catch (e) {} } /*JEVN12: mens gjestene trykker i lobbyen (navn, figur), venter forvarmingen*/
@@ -33889,13 +33889,15 @@ setInterval(function () {
   setInterval(function () {
     var H = window.__elg && window.__elg.H; if (!H || !H.players || !H.room || !H.room.peers) { return; }
     var on = {}; try { H.room.peers().forEach(function (pe) { on[pe.peer] = 1; }); } catch (e) { return; }
-    var now = Date.now();
+    var now = Date.now(), drop = [], E = window.__elg;
     H.players.forEach(function (p) {
       if (p.bot) { p.gone = false; p.__offAt = 0; return; }
-      if (on[p.k]) { if (p.gone) { console.info('[GONE1] tilbake', p.n); } p.gone = false; p.__offAt = 0; return; }
+      if (on[p.k]) { if (p.gone) { console.info('[GONE1] tilbake', p.n); setTimeout(function () { if (window.__pushNow) { window.__pushNow(); } }, 0); } p.gone = false; p.__offAt = 0; return; }
       if (!p.__offAt) { p.__offAt = now; }
-      if (!p.gone && now - p.__offAt > 20000 && H.phase !== 'lobby') { p.gone = true; console.info('[GONE1] borte', p.n); }
-    });
+      if (!p.gone && now - p.__offAt > 20000) { p.gone = true; console.info('[GONE1] borte', p.n); if (window.__pushNow) { window.__pushNow(); } }
+      if (p.gone && H.phase === 'lobby' && now - p.__offAt > 45000 && window.__dropGone) { drop.push(p.k); }
+    }); /*GONE2: også i lobbyen; etter 45 s borte i lobbyen tas gjesten ut av ringen*/
+    drop.forEach(function (k) { if (window.__dropGone(k)) { console.info('[GONE2] fjernet fra lobbyen', k); } });
   }, 2000);
 })();
 /*NYTT1: nyttårspynt på TV (bare med html.nytt): gullglød + fyrverkeri i hjørnene, «2027» i lobbyen, nedtelling «10 … 1 GODT NYTT ÅR!» når pallen kommer. Ta ut: slett NYTT1 her og i daglig.css*/
