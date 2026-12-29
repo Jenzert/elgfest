@@ -16525,7 +16525,7 @@ async function kinoGallery(lots) {
   var W3 = null; try { W3 = typeof kw3Ready === 'function' ? kw3Ready([], [], 'gal') : null; } catch (e) { W3 = null; } if (W3) { w.classList.add('k3'); w.insertBefore(W3.cv, w.firstChild); }
   list.forEach(function (it, i) {
     var f = kqE(row, 'kqgf'); f.style.setProperty('--i', i);
-    var bm = kqE(f, 'kqgbeam'); later(500 + i * 380, function () { bm.classList.add('on'); if (W3) { try { kw3GalOn(i); } catch (e) {} } });
+    var bm = kqE(f, 'kqgbeam'); later(500 + i * 380, function () { bm.classList.add('on'); if (!window.__mobCueOld && it.k) { try { kqCue('gal', it.k, String(i + 1)); } catch (e) {} } if (W3) { try { kw3GalOn(i); } catch (e) {} } });
     var fr = kqE(f, 'kqgframe'); var cv = document.createElement('canvas'); cv.width = 400; cv.height = 400; fr.appendChild(cv); cvs.push(cv);
     try { var ctx = cv.getContext('2d'); ctx.fillStyle = '#FFFDF6'; ctx.fillRect(0, 0, 400, 400); paintStrokes(ctx, it.s, 400, 1); } catch (e) {}
     kqE(f, 'kqgplate', 'Nr. ' + (i + 1));
@@ -23544,6 +23544,7 @@ function kqPhoneCue(root, ps, me) {
     /*MOBCUE12*/ kred: (function () { var L = String(c.k2 || '').split(','), r = me ? L.indexOf(me) : -1; return ['v', '🎬', 'Takk for i kveld!', r >= 0 ? 'Du endte på ' + (r + 1) + '. plass av ' + L.length : 'Se rulleteksten på TV-en', [80, 60, 80, 60, 300], 6000]; })(),
     /*MOBCUE13*/ puls: mine ? ['x', '💓', 'Dunk dunk', 'Alle ser på deg', [70, 190, 70, 490, 70, 190, 70, 410, 70, 130, 70], 1900] : null,
     /*MOBCUE14*/ ark: mine ? ['t', '✏️', 'Arket!', 'Det er hos deg nå', [55], Math.max(650, +c.k2 || 900)] : null,
+    /*MOBCUE15*/ gal: mine ? ['l', '🖼️', 'Din skatt!', 'Nr. ' + (c.k2 || '?') + ' henger på veggen', [50, 60, 120], 1700] : null,
     felt: mine ? ['f', '🫎', 'FELT', 'Du er ute av Skogsrådet', [500, 250, 500]] : ['f', '🫎', 'FELT', nm + ' er ute', [140]]
   }[c.t];
   if (!S) { return; }
