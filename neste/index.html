@@ -6759,7 +6759,7 @@ kon.pose(t, { mood: km === 'hand' ? 'wave' : 'dance', yaw: 0.1, shadow: false })
 }
 }
 gunFrame();
-/*ELGROLLE-ARM*/ if (RARM) { try { RARM(performance.now() / 1000); } catch (e) {} } if (HOST) { return; } /*ELGLIV-SKJULT*/ if (elgCov(now)) { window.__elgSkip = (window.__elgSkip || 0) + 1; raf = requestAnimationFrame(frame); return; } renderer.render(scene, camera); raf = requestAnimationFrame(frame); }
+/*ELGROLLE-ARM*/ if (RARM) { try { RARM(performance.now() / 1000); } catch (e) {} } /*NYFIG-TICK*/ if (NYT) { try { NYT(); } catch (e) {} } if (HOST) { return; } /*ELGLIV-SKJULT*/ if (elgCov(now)) { window.__elgSkip = (window.__elgSkip || 0) + 1; raf = requestAnimationFrame(frame); return; } renderer.render(scene, camera); raf = requestAnimationFrame(frame); }
 var covT = 0, covV = false, covIO = null, covIn = null, covA = 0; /*ELGCOV*/ function elgCov(now) { if (!window.__elgLiv || window.__elgAlltid || !canvas || OPT.noAdapt) { return false; } if (!window.__ikkeElgCov) { if (!covIO && window.IntersectionObserver) { covIO = new IntersectionObserver(function (es) { var en = es[es.length - 1], br = en.boundingClientRect; covIn = en.isIntersecting && br.width >= 2 && br.height >= 2; if (covIn) { covT = 0; } }); covIO.observe(canvas); } if (covIn === false) { covV = true; return covV; } if (now - covT < (covV ? 300 : 700)) { return covV; } if (!covV && now - covT < 1200) { if (now - covA < 250) { return covV; } covA = now; if (window.__animNow && window.__animNow()) { return covV; } } /*ELGCOV4*/ } else if (now - covT < 300) { return covV; } /*ELGCOV2*/ covT = now; covV = false; try { var r = canvas.getBoundingClientRect(); if (r.width < 2 || r.height < 2) { covV = true; return covV; } var box = canvas.parentNode, cs = getComputedStyle(canvas); if (cs.pointerEvents === 'none' || (box && getComputedStyle(box).pointerEvents === 'none')) { return covV; } var op = 1, e = box; for (var q = 0; e && q < 4; q++) { op *= +getComputedStyle(e).opacity; e = e.parentElement; } if (op < 0.02) { covV = true; return covV; } var pts = [[0.5, 0.3], [0.35, 0.55], [0.65, 0.55], [0.5, 0.8]], seen = 0, inside = 0; for (var n = 0; n < pts.length; n++) { var x = r.left + r.width * pts[n][0], y = r.top + r.height * pts[n][1]; if (x < 0 || y < 0 || x > innerWidth || y > innerHeight) { continue; } inside++; var el = document.elementFromPoint(x, y); if (!el || el === canvas || (box && box.contains(el)) || (el.closest && el.closest('#bubble, .bubble'))) { seen++; } } covV = inside > 0 && seen === 0; } catch (er) { covV = false; } return covV; }
 /*ELGROLLE*/ var RARM = null; if (!HOST && !LADY) { try { (function () {
 var RL = {}, cur = null, kids = [canBody, canTop, canRim, canBot, tabC], lastPh = '', actT = -9;
@@ -6961,6 +6961,33 @@ PM.onBeforeRender = function () { if (ob) { try { ob.apply(this, arguments); } c
 window.__elgRolle = function () { return cur; };
 window.__elgAim = function (x, y, z) { if (x == null) { GUN_AIM.set(30, 4, -20); } else { GUN_AIM.set(x, y, z); } };
 })(); } catch (e) { if (window.console) { console.warn('elgrolle', e); } } }
+/*NYFIG-ELG*/ var NYT = null; if (!LADY && (!HOST || OPT.dress)) { try { (function () {
+  var ny = null, devil = !!OPT.dress, last = null;
+  function build() { ny = new THREE.Group(); ny.visible = false; head.add(ny);
+    var silk = phys(0x0b0b10, { roughness: 0.22, clearcoat: 1, clearcoatRoughness: 0.12, sheen: 1, sheenColor: new THREE.Color(0x6a6a90), envMapIntensity: 1.2 });
+    var gold = phys(0xffc23d, { roughness: 0.28, metalness: 1, envMapIntensity: 1.5 });
+    var cv = document.createElement('canvas'); cv.width = 512; cv.height = 64; var x = cv.getContext('2d'); x.fillStyle = devil ? '#8a0f14' : '#d9a21c'; x.fillRect(0, 0, 512, 64);
+    for (var q = 0; q < 90; q++) { x.fillStyle = 'rgba(255,' + (230 + (q * 7) % 25) + ',' + (140 + (q * 13) % 100) + ',' + (0.35 + (q % 5) * 0.12) + ')'; x.beginPath(); x.arc((q * 97) % 512, (q * 41) % 64, 1.5 + (q % 3), 0, 7); x.fill(); }
+    x.font = '900 44px system-ui, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillStyle = devil ? '#ffcf5a' : '#1a1206';
+    x.fillText('2027', 128, 34); x.fillText('2027', 384, 34);
+    var tx = new THREE.CanvasTexture(cv); tx.encoding = THREE.sRGBEncoding; tx.anisotropy = 4;
+    var band = new THREE.Mesh(new THREE.CylinderGeometry(0.335, 0.33, 0.13, 48, 1, true), new THREE.MeshStandardMaterial({ map: tx, roughness: 0.35, metalness: 0.55, emissive: new THREE.Color(devil ? 0x400000 : 0x3a2600), emissiveMap: tx }));
+    var crown = new THREE.Mesh(new THREE.CylinderGeometry(0.31, 0.33, 0.62, 48), silk); crown.position.y = 0.31; ny.add(crown);
+    band.position.y = 0.09; ny.add(band);
+    var brim = new THREE.Mesh(new THREE.CylinderGeometry(0.56, 0.56, 0.035, 56), silk); brim.scale.z = 0.86; ny.add(brim);
+    var rim = new THREE.Mesh(new THREE.TorusGeometry(0.56, 0.02, 8, 56), gold); rim.rotation.x = Math.PI / 2; rim.scale.y = 0.86; ny.add(rim);
+    var top = new THREE.Mesh(new THREE.TorusGeometry(0.31, 0.014, 8, 48), gold); top.rotation.x = Math.PI / 2; top.position.y = 0.62; ny.add(top);
+    for (var k = 0; k < 7; k++) { var st = new THREE.Mesh(new THREE.OctahedronGeometry(0.045 + (k % 3) * 0.012, 0), gold); var an = k * 0.9 + 0.3; st.position.set(Math.sin(an) * 0.2, 0.68 + (k % 3) * 0.06, Math.cos(an) * 0.12); st.userData.sp = 0.6 + k * 0.15; ny.add(st); }
+    if (devil) { ny.position.set(0.03, 1.62, -0.14); ny.rotation.set(-0.22, 0.1, 0.16); ny.scale.setScalar(window.__nyS || 2.1); }
+    else { ny.position.set(0.05, 1.6, -0.1); ny.rotation.set(-0.2, 0.12, 0.13); ny.scale.setScalar(window.__nyS || 2.2); } if (window.__nyY != null) { ny.position.y = window.__nyY; }
+  }
+  var RH = /^(auk|skrev|tegn|bloff|slag|spion)$/;
+  NYT = function () { var on = !window.__ikkeNyFig && document.documentElement.classList.contains('nytt');
+    if (on && !ny) { build(); } if (!ny) { return; }
+    var rl = !devil && window.__elgRolle ? window.__elgRolle() : null, show = on && !(julHat && julHat.visible) && !(rl && RH.test(rl));
+    if (show !== last) { ny.visible = show; last = show; }
+    if (show) { var t = performance.now() / 1000; for (var i = 6; i < ny.children.length; i++) { var c = ny.children[i]; if (c.userData.sp) { c.rotation.y = t * c.userData.sp * 3; c.rotation.x = t * c.userData.sp; } } } };
+})(); } catch (e) { NYT = null; } }
 var DRESS = null; if (OPT.dress) { try { DRESS = OPT.dress({ T: THREE, get: function (n) { try { return eval(n); } catch (e) { return null; } } }); } catch (e) { if (window.console) { console.warn('dress', e); } } }
 if (!HOST) { raf = requestAnimationFrame(frame); }
 return { dress: DRESS, state: state,
@@ -8643,7 +8670,8 @@ var LOOK_ORDER = [6, 0, 1, 2, 3, 4, 5];
 var LOOK_N = LOOK_OPTS.length;
 function lookPad(v) { var o = []; for (var n = 0; n < LOOK_N; n++) { var x = Array.isArray(v) ? v[n] : 0; o.push(typeof x === 'number' && x >= 0 && x < LOOK_OPTS[n][1].length && x === Math.floor(x) ? x : 0); } return o; }
 function lookOk(v) { return Array.isArray(v) && (v.length === 4 || v.length === LOOK_N) && v.every(function (x, n) { return typeof x === 'number' && x >= 0 && x < LOOK_OPTS[n][1].length && x === Math.floor(x); }); }
-function lookOf(c) { var v = LOOK[c]; return lookOk(v) ? lookPad(v) : lookPad(null); }
+function lookOfRaw(c) { var v = LOOK[c]; return lookOk(v) ? lookPad(v) : lookPad(null); }
+function lookOf(c) { var L = lookOfRaw(c); /*NYFIG-LOOK*/ if (!window.__ikkeNyFig && document.documentElement.classList.contains('nytt')) { L = L.slice(); if (L[0] === 0) { L[0] = 5; } if (L[4] === 0) { L[4] = 3; } } return L; }
 var CHAR_THE = ['reven', 'grevlingen', 'ugla', 'haren', 'bjørnen', 'ekornet', 'pinnsvinet', 'frosken'];
 var FIG3 = (function () {
 if (typeof THREE === 'undefined') { return null; }
@@ -9915,7 +9943,7 @@ mark(); setTimeout(size, 0);
 }
 function sfPaint() { var g = S.gcv; if (!g || !g.cv.isConnected) { return; } var im = S.img[g.id]; if (!im || im.got < im.n) { return; } var st = decStrokes(im.parts.join('')); var px = Math.round((g.w.clientWidth || 300) * (window.devicePixelRatio || 1)); g.cv.width = g.cv.height = px; paintStrokes(g.cv.getContext('2d'), st, px, 1); var l = g.w.querySelector('.sgload'); if (l) { l.remove(); } g.w.classList.add('in'); }
 function lookEditor(m) {
-var ph = shell(); S.look = lookPad(S.look || lookOf(m.c));
+var ph = shell(); S.look = lookPad(S.look || lookOfRaw(m.c)); /*NYFIG-ED*/
 var box = h('div', 'lked'); ph.appendChild(box);
 var pv = figEl(m.a, 'happy', 230, m.c); pv.classList.add('pava', 'lkprev'); box.appendChild(pv);
 var rows = h('div', 'lkrows'); box.appendChild(rows);
@@ -10815,6 +10843,7 @@ window.__lfAct = function (f, cls, ms) { if (!f || !f.isConnected || f.dataset.l
   else if (k < 0.75) { window.__lfAct(a, 'lfR', 950); window.__lfAct(b, 'lfL', 950); setTimeout(function () { try { var ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect(); if (typeof burst === 'function' && ra.width) { var q0 = stagePos(a), q1 = stagePos(b); burst((q0.x + q0.w + q1.x) / 2, q0.y + q0.h * 0.35, 8, ['#FFD166', '#F6F1E7'], 60); } } catch (e) {} }, 380); }
   else { var f = fs[Math.floor(Math.random() * fs.length)], r = f.getBoundingClientRect(); if (typeof elgReact === 'function') { elgReact('look', Math.max(-1, Math.min(1, ((r.left + r.width / 2) / innerWidth - 0.5) * 2.2))); } setTimeout(function () { window.__lfAct(f, Math.random() < 0.5 ? 'act-wave' : 'lfPeek', 1500); }, 500); }
 } catch (e) {} }, 1000); })();
+ /*NYFIG-OBS*/ (function () { try { var was = document.documentElement.classList.contains('nytt'); new MutationObserver(function () { var on = document.documentElement.classList.contains('nytt'); if (on === was) { return; } was = on; try { if (typeof H !== 'undefined' && H.phase === 'lobby' && typeof renderLobby === 'function') { renderLobby(); } } catch (e) {} }).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] }); } catch (e) {} })();
 function renderLobby() {
 var box = $('lobbyPlayers'); box.textContent = '';
 H.players.forEach(function (p, i) { var c = h('div', 'pf'); c.dataset.k = p.k; c.appendChild(figEl(p.a, 'happy', 92, p.c)); var tg = h('div', 'ptag', p.n); tg.style.background = p.c; if (p.bot) { tg.appendChild(h('i', null, 'bot')); } c.appendChild(tg); if (p.k === vipKey()) { c.classList.add('vip'); c.appendChild(h('span', 'crown', '👑')); } c.style.animation = p.shown ? 'none' : ''; box.appendChild(c); if (!p.shown) { p.shown = true; /*LOBBYFIG-IN*/ if (!window.__ikkeLobbyFig) { try { window.__lfNew(c, p); } catch (e) {} } setTimeout(function () { var q = stagePos(c); burst(q.x + q.w / 2, q.y + q.h / 2, 18, [p.c, '#F6F1E7'], 90); }, 250); } });
@@ -11614,7 +11643,7 @@ var FM_CARDS = [
 { id: 'sp3tommel', e: '👍', t: 'Tommelmester', d: '', w: 2, run: function (c) { var p = pick(H.players); c.d = p.n + ' er tommelmester. Når hen legger tommelen på bordet, gjør alle det samme. Sistemann tar 1.'; } },
 { id: 'sp3venstre', e: '🫲', t: 'Venstrehåndsskål', d: 'Alle skåler med venstre hånd og tar 1. Elgen ser hvem som jukser.', w: 2, run: function () { H.players.forEach(function (p) { sip(p.k, 1, 'Venstrehåndsskål', true); }); } }
 ];
-function fmLook(n, vals) { return H.players.filter(function (p) { var l = lookOk(p.lk) ? p.lk : lookOf(p.c); return vals.indexOf(l[n]) >= 0; }); }
+function fmLook(n, vals) { return H.players.filter(function (p) { var l = lookOk(p.lk) ? p.lk : lookOfRaw(p.c); /*NYFIG-FM*/ return vals.indexOf(l[n]) >= 0; }); }
 function fmTop() { var mx = Math.max.apply(null, H.players.map(function (p) { return p.s; })); return mx > 0 ? H.players.filter(function (p) { return p.s === mx; }) : []; }
 function fmBottom() { var mn = Math.min.apply(null, H.players.map(function (p) { return p.s; })); return H.players.filter(function (p) { return p.s === mn; }); }
 function fmDraw() { var ok = FM_CARDS.filter(function (c) { return !c.ok || c.ok(); }), tot = 0; var rc = window.__s8fmr || (window.__s8fmr = []), ok2 = ok.filter(function (c) { return rc.indexOf(c.id) < 0; }); if (ok2.length) { ok = ok2; } var o0 = fmDraw0(ok); rc.push(o0.id); while (rc.length > Math.min(6, Math.max(0, FM_CARDS.length - 3))) { rc.shift(); } return o0; } function fmDraw0(ok) { var tot = 0; ok.forEach(function (c) { tot += c.w; }); var r = Math.random() * tot; for (var i = 0; i < ok.length; i++) { r -= ok[i].w; if (r <= 0) { return Object.assign({}, ok[i]); } } return Object.assign({}, ok[0]); }
