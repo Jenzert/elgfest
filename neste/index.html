@@ -29810,6 +29810,25 @@ html.nytt #stage .dgFrost::before{content:"";position:absolute;inset:0;opacity:.
 #s-who #dgRfBd .tag.rec{background:#ff4f7a;color:#fff}
 @keyframes dgRfTg{from{transform:rotate(6deg) scale(0)}to{transform:rotate(6deg) scale(1)}}
 #s-who #dgRfBd{top:212px;right:30px}
+/*HSK2*/
+#s-who #dgHsMap{position:absolute;right:28px;top:208px;width:290px;z-index:6;padding:12px 12px 8px;border-radius:6px;background:linear-gradient(180deg,#c9a36b,#b48a52);box-shadow:0 14px 30px rgba(0,0,0,.5),inset 0 0 0 2px rgba(255,255,255,.12),inset 0 -40px 60px rgba(60,30,0,.25);transform:rotate(1.2deg);font-family:system-ui,sans-serif;animation:dgHsIn .5s cubic-bezier(.2,1.3,.4,1) both}
+#s-who #dgHsMap::before{content:"";position:absolute;left:18px;top:-12px;width:96px;height:16px;border-radius:5px 5px 0 0;background:#b48a52}
+@keyframes dgHsIn{from{opacity:0;transform:translateX(40px) rotate(4deg)}to{opacity:1;transform:rotate(1.2deg)}}
+#s-who #dgHsMap .hd{display:flex;justify-content:space-between;align-items:baseline;margin:0 2px 8px}
+#s-who #dgHsMap .hd b{font:900 15px/1 ui-monospace,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;color:#3a1f05}
+#s-who #dgHsMap .hd small{font:800 11px/1 ui-monospace,Menlo,monospace;color:#5b3610;text-transform:uppercase;letter-spacing:.1em}
+#s-who #dgHsMap .sk{position:relative;margin:0 0 7px;padding:7px 9px 7px 12px;background:#fbf6ea;border-radius:2px;box-shadow:0 3px 6px rgba(0,0,0,.25);transform:rotate(var(--r));border-left:5px solid var(--pc)}
+#s-who #dgHsMap .sk.ny{animation:dgHsPin .55s cubic-bezier(.2,1.6,.4,1) .2s both}
+@keyframes dgHsPin{0%{opacity:0;transform:translateY(-30px) rotate(-8deg) scale(1.1)}100%{opacity:1;transform:rotate(var(--r))}}
+#s-who #dgHsMap .sk::after{content:"";position:absolute;right:10px;top:-5px;width:11px;height:11px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff8a8a,#c81e1e);box-shadow:0 2px 3px rgba(0,0,0,.4)}
+#s-who #dgHsMap q{display:block;font:italic 600 13px/1.25 Georgia,serif;color:#2b2118;quotes:"«" "»"}
+#s-who #dgHsMap .w{display:flex;align-items:center;gap:6px;margin-top:4px;flex-wrap:wrap}
+#s-who #dgHsMap .w b{font-weight:900;font-size:13px;color:#1d140c}
+#s-who #dgHsMap .c{font-size:10.5px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;padding:2px 6px;border-radius:4px}
+#s-who #dgHsMap .c.lur{background:#ff4f7a;color:#fff}
+#s-who #dgHsMap .c.none{background:#ddd2bd;color:#5d4a33}
+#s-who #dgHsMap .c.ok{background:#2fb98a;color:#fff}
+#s-who #dgHsMap{top:300px;right:26px}
 
 </style>
 <script id="studioJs">/* STUDIO: legger studio-lagene inn i #stage .bg og slår dem på utenfor lobbyen */
@@ -34055,6 +34074,39 @@ setInterval(function () {
     });
     sw.appendChild(el);
   }, 200);
+})();
+/*HSK2: Hvem skrev? TV – «Oppklarte saker»-mappe ved siden av scenen: hvert avslørt svar festes med forfatter, hvor mange som ble lurt og hvor mange som gjettet riktig*/
+(function () {
+  if (!window.__elg) { return; }
+  var run = -1, done = {}, list = [], el = null, sig = '';
+  function short(t) { t = String(t || ''); return t.length > 34 ? t.slice(0, 32).replace(/\s+\S*$/, '') + ' …' : t; }
+  setInterval(function () {
+    var E = window.__elg, H = E && E.H; if (!H) { return; }
+    if (H.run !== run) { run = H.run; done = {}; list = []; sig = ''; }
+    var sw = document.getElementById('s-who');
+    var on = H.game === 'skrev' && sw && sw.classList.contains('on') && /^(hguess|hreveal)$/.test(H.phase);
+    var HS = H.hs, cur = HS && HS.cur;
+    if (on && H.phase === 'hreveal' && cur && !done[cur.id] && sw.classList.contains('on-w')) {
+      done[cur.id] = 1; var ap = (H.players.filter(function (p) { return p.k === cur.k; })[0]) || {};
+      var g = cur.g || {}, ks = Object.keys(g), right = ks.filter(function (k) { return g[k] === cur.k; }).length;
+      list.push({ x: cur.x, n: ap.n || '?', c: ap.c || '#FF9EC7', lur: ks.length - right, ok: right });
+    }
+    if (!on || !list.length) { if (el) { el.remove(); el = null; sig = ''; } return; }
+    var s2 = list.length + '|' + H.phase; if (el && sig === s2) { return; }
+    var fresh = !el || sig.split('|')[0] !== String(list.length); sig = s2;
+    if (!el) { el = document.createElement('div'); el.id = 'dgHsMap'; sw.appendChild(el); }
+    if (!fresh) { return; }
+    el.innerHTML = '<div class="hd"><b>Oppklarte saker</b><small>' + list.length + ' av ' + Math.max(list.length, (HS && HS.q ? 0 : 0) || list.length) + '</small></div>';
+    el.querySelector('.hd small').textContent = 'sak ' + list.length;
+    list.slice(-5).forEach(function (it, i, arr) {
+      var r = document.createElement('div'); r.className = 'sk' + (i === arr.length - 1 ? ' ny' : ''); r.style.setProperty('--pc', it.c); r.style.setProperty('--r', (((i * 37) % 5) - 2) + 'deg');
+      var q = document.createElement('q'); q.textContent = short(it.x); r.appendChild(q);
+      var w = document.createElement('div'); w.className = 'w'; var nm = document.createElement('b'); nm.textContent = it.n; w.appendChild(nm);
+      var c1 = document.createElement('span'); c1.className = 'c ' + (it.lur ? 'lur' : 'none'); c1.textContent = it.lur ? 'lurte ' + it.lur : 'lurte ingen'; w.appendChild(c1);
+      if (it.ok) { var c2 = document.createElement('span'); c2.className = 'c ok'; c2.textContent = it.ok + ' så det'; w.appendChild(c2); }
+      r.appendChild(w); el.appendChild(r);
+    });
+  }, 250);
 })();
 
 </script>
