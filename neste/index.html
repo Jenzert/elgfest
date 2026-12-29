@@ -14217,7 +14217,7 @@ var names = o.by.map(function (k) { return P(k) ? P(k).n : '?'; }).join(' og '),
 say(fill(vict.length > 1 ? DRAW_LINES.fooled : DRAW_LINES.fooledOne, { n: names, c: vict.length > 2 ? vict.length + ' stykker' : vict.join(' og ') }), 'ler');
 await wait(2500); ball.classList.remove('focus'); ball.classList.add('dim');
 }
-if (kinoOk()) { await kinoLie(D.opts); }
+try { var tiL = D.opts.findIndex(function (o) { return o.truth; }); window.__liePk = { t: Object.keys(D.picks).filter(function (k) { return D.picks[k] === tiL; }), f: Object.keys(D.picks).filter(function (k) { return D.picks[k] != null && D.picks[k] !== tiL; }) }; } catch (e) { window.__liePk = null; } if (kinoOk()) { await kinoLie(D.opts); }
 var ti = D.opts.findIndex(function (o) { return o.truth; }), tb = balls[ti], right = pickers[ti];
 s.classList.add('on-f'); tb.classList.add('focus'); await wait(500);
 for (var r = 0; r < right.length; r++) { addVoter(tb, right[r]); await wait(240); }
@@ -16998,7 +16998,7 @@ async function kinoLie(opts) {
   var an = null; try { an = strip.animate([{ transform: 'none' }, { transform: 'translateX(' + (-L) + 'px)' }], { duration: T(dur), delay: T(t0), easing: 'linear', fill: 'forwards' }); } catch (e) {}
   later(t0, function () { if (!w.isConnected) { return; } if (!an) { strip.style.transform = 'translateX(' + (-L) + 'px)'; } pen.classList.add('jit'); try { SFX.play('rattle', 1); } catch (e) {} });
   seq.forEach(function (o, i) { later(t0 + (i + 0.5) * PER, function () { if (!w.isConnected) { return; } if (o.truth) { pen.classList.remove('jit'); w.classList.remove('kqlilie'); w.classList.add('kqlitru'); bn.textContent = '68'; try { SFX.play('ding'); } catch (e) {} } else { w.classList.remove('kqlilie'); void w.offsetWidth; w.classList.add('kqlilie'); bn.textContent = String(Math.round(118 + i * 14 + kqRnd(0, 9))); try { SFX.play('buzz'); SFX.play('tick'); } catch (e) {} } }); });
-  var hitP = an && an.finished ? an.finished.catch(function () {}) : wait(t0 + dur); hitP.then(function () { return new Promise(function (r) { setTimeout(r, T(200)); }); }).then(function () { if (!w.isConnected) { return; } pen.classList.remove('jit'); w.classList.add('hit'); if (W3) { kw3LieEv('hit'); } try { SFX.play('stamp'); SFX.play('sting'); } catch (e) {} var q = stagePos(big); if (typeof twHit === 'function') { twHit(w, q.x + q.w / 2, q.y + q.h / 2, ['#3DD9C1', '#F6F1E7', '#FFB547']); } });
+  var hitP = an && an.finished ? an.finished.catch(function () {}) : wait(t0 + dur); hitP.then(function () { return new Promise(function (r) { setTimeout(r, T(200)); }); }).then(function () { if (!w.isConnected) { return; } pen.classList.remove('jit'); w.classList.add('hit'); if (W3) { kw3LieEv('hit'); } if (!window.__mobCueOld && window.__liePk) { try { kqCue('lie', '', window.__liePk.t.join(',') || '-', window.__liePk.f.join(',') || '-'); } catch (e) {} window.__liePk = null; } try { SFX.play('stamp'); SFX.play('sting'); } catch (e) {} var q = stagePos(big); if (typeof twHit === 'function') { twHit(w, q.x + q.w / 2, q.y + q.h / 2, ['#3DD9C1', '#F6F1E7', '#FFB547']); } });
   try { await wait(t0 + dur); await hitP; await wait(2000); w.classList.add('out'); await wait(380); } finally { if (W3) { kw3Stop(); } setTimeout(function () { if (w.parentNode) { w.remove(); } }, 600); }
 }
 window.kinoLie = kinoLie;
@@ -23518,6 +23518,7 @@ function kqPhoneCue(root, ps, me) {
     /*MOBCUE6*/ vekt: (function () { var inL = function (l) { return !!me && (',' + (l || '') + ',').indexOf(',' + me + ',') >= 0; }; return c.k2 === '=' ? ['l', '⚖️', 'Helt likt!', 'Skogen er splittet', [80, 60, 80]] : inL(c.k2) ? ['v', '⚖️', 'Flertallet!', 'Du stemte som skogen', [60, 40, 60, 40, 200]] : inL(c.n) ? ['k', '⚖️', 'Mindretall', 'Du gikk mot skogen', [300]] : ['l', '⚖️', 'Skogen har valgt', 'Se på TV-en!', [80]]; })(),
     /*MOBCUE7*/ cat: mine || hit ? ['v', '👕', 'Du vant!', 'Kveldens t-skjorte er din', [60, 40, 60, 40, 260]] : ['l', '👕', 'Catwalk', nm || 'Kveldens t-skjorte', [80]],
     /*MOBCUE8*/ tid: ['l', '⏳', c.k2 || 'Tidsmaskinen', 'Tidsmaskinen har landet', [60, 40, 120]],
+    /*MOBCUE9*/ lie: (function () { var inL = function (l) { return !!me && (',' + (l || '') + ',').indexOf(',' + me + ',') >= 0; }; return inL(c.k2) ? ['v', '✅', 'Sannheten!', 'Du så gjennom bløffen', [60, 40, 60, 40, 220]] : inL(c.n) ? ['k', '🤥', 'Lurt!', 'Du gikk på en bløff', [300]] : ['l', '🤥', 'Løgndetektoren', 'Se på TV-en!', [80]]; })(),
     felt: mine ? ['f', '🫎', 'FELT', 'Du er ute av Skogsrådet', [500, 250, 500]] : ['f', '🫎', 'FELT', nm + ' er ute', [140]]
   }[c.t];
   if (!S) { return; }
