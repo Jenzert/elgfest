@@ -30728,6 +30728,19 @@ html.dgLbFew #s-lobby #qrJoin::after{content:"";position:absolute;inset:-6px;bor
 @keyframes dgVbIn{from{opacity:0;transform:translateY(30px)}}
 #dgVipBar span{font-size:26px}#dgVipBar b{font-size:17px;font-weight:900}#dgVipBar small{margin-left:auto;font-size:14px;font-weight:800;animation:dgVbBob 1.2s ease-in-out infinite}
 @keyframes dgVbBob{50%{transform:translateY(3px)}}
+/*STAF10: «Beste stafett?» – tegningene får egen plass til høyre i kortet (lå over teksten), 5–6 stafetter i tre kolonner i stedet for 4+1*/
+html .sfvc.dgSfHasD{padding-right:132px;min-height:150px}
+html .sfvc.dgSfHasD > .dgSfD{right:12px;top:50%;transform:translateY(-50%)}
+html .sfvc .dgSfD canvas{width:100px;height:100px}
+html .sfvc .dgSfD.n2{flex-direction:column;gap:0}
+html .sfvc .dgSfD.n2 canvas{width:84px;height:84px}
+html .sfvc .dgSfD.n2 canvas + canvas{margin-top:-6px;margin-left:22px}
+html .sfvg.many{grid-template-columns:repeat(3,minmax(0,1fr));width:1040px;gap:14px 16px}
+html .sfvg.many .sfvc.dgSfHasD{padding-right:104px;min-height:130px}
+html .sfvg.many .sfvc .dgSfD canvas{width:76px;height:76px}
+html .sfvg.many .sfvc .dgSfD.n2 canvas{width:66px;height:66px}
+html .sfvg.many .sfvc .dgSfD.n2 canvas + canvas{margin-left:18px}
+html .sfvg.many .sfvc .vt{min-height:34px}
 
 </style>
 <script id="studioJs">/* STUDIO: legger studio-lagene inn i #stage .bg og slår dem på utenfor lobbyen */
