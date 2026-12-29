@@ -38522,7 +38522,7 @@ html.lett #s-shirt #shStage:has(.shirt.champ)::before { animation:none }
 .pven .pvi.s8rung { animation:s8ring .45s ease-in-out 2 }
 .pven.s8cool .pvi.s8bell { opacity:.45 }
 .pven .s8masH { margin-top:8px;text-align:center;font:700 13px/1.2 var(--body,inherit);color:#FFD166;opacity:.9 }
-.s8masP { position:absolute;left:12px;right:12px;top:10px;z-index:60;margin:0;padding:10px 12px;border-radius:14px;background:linear-gradient(180deg,#FFE08A,#FFB547);color:#1A1430;text-align:center;box-shadow:0 6px 18px rgba(0,0,0,.4);animation:s8mIn2 .35s cubic-bezier(.3,1.6,.5,1) both }
+.s8masP { position:fixed;left:12px;right:12px;top:calc(10px + env(safe-area-inset-top,0px));z-index:9000;margin:0;padding:10px 12px;border-radius:14px;background:linear-gradient(180deg,#FFE08A,#FFB547);color:#1A1430;text-align:center;box-shadow:0 6px 18px rgba(0,0,0,.4);animation:s8mIn2 .35s cubic-bezier(.3,1.6,.5,1) both }
 .s8masP .h { font:900 18px/1.1 var(--display,inherit) } .s8masP .q { font:700 13px/1.2 var(--body,inherit);margin-top:3px }
 .s8masP.out { opacity:0;transition:.3s }
 @keyframes s8mIn2 { from { opacity:0;transform:translateY(-10px) scale(.9) } to { opacity:1;transform:none } }
@@ -39436,14 +39436,37 @@ setInterval(function () { try { var H = window.__elg && window.__elg.H; if (H &&
   function el(t, c, x) { var e = document.createElement(t); if (c) { e.className = c; } if (x != null) { e.textContent = x; } return e; }
   var E = window.__elg;
   if (E && E.H) {
-    var seen = {}, lastBy = {}, lastTo = {}, M = null, n0 = 0;
-    function cur(H) { if (H.phase === 'qask' && H.qz) { return H.qz.ans; } if (H.phase === 'eguess' && H.es) { return H.es.ans; } if (H.phase === 'tplace' && H.tl) { return H.tl.ans; } return null; }
+    var seen = {}, lastBy = {}, lastTo = {}, M = null, n0 = 0, RND = { k: '' };
+    // fase → [svar-kart, hvem som ikke skal svare]. Spilltrådens spill (THEIRS) av med window.__s8masAll = false
+    var THEIRS = { sphint: 1, spvote: 1, dpick: 1, dguess: 1, hwrite: 1, hguess: 1 }; // Hvem i rommet (wvote/wguess) av inntil videre: mobilens stemme/gjett-steg og H.wr.st stemte ikke i test // Skogsrådet (sfvote/rday) holdes utenfor: mas kan avsløre bløffen
+    function cur(H) {
+      var ph = H.phase, o = null, skip = [];
+      try {
+        if (THEIRS[ph] && window.__s8masAll === false) { return null; }
+        if (ph === 'qask' && H.qz) { o = H.qz.ans; }
+        else if (ph === 'eguess' && H.es) { o = H.es.ans; }
+        else if (ph === 'tplace' && H.tl) { o = H.tl.ans; }
+        else if (ph === 'vote' && H.game === 'svar' && H.cur) { o = H.cur.votes; skip = H.cur.p || []; }
+        else if (ph === 'fwrite' && H.fin) { o = H.fin.ans; }
+        else if (ph === 'fvote' && H.fin) { o = H.fin.votes; }
+        else if ((ph === 'lie' || ph === 'guess') && H.dg && H.dg.cur) { o = ph === 'lie' ? H.dg.cur.lies : H.dg.cur.picks; skip = [H.dg.cur.k]; }
+        else if (ph === 'svote' && H.sm) { o = H.sm.votes; }
+        else if (ph === 'cvote' && H.ch) { o = H.ch.votes; }
+        else if (ph === 'sphint' && H.sp) { o = H.sp.hints; }
+        else if (ph === 'spvote' && H.sp) { o = H.sp.votes; }
+        else if ((ph === 'dpick' || ph === 'dguess') && H.dm) { o = ph === 'dpick' ? H.dm.pick : H.dm.guess; }
+        else if (ph === 'hwrite' && H.hs) { o = H.hs.ans; }
+        else if (ph === 'hguess' && H.hs && H.hs.cur) { o = H.hs.cur.g; skip = [H.hs.cur.k]; }
+        else if (false && (ph === 'wvote' || ph === 'wguess') && H.wr) { o = (H.wr.st ? H.wr.st === 'v' : ph === 'wvote') ? H.wr.votes : H.wr.guesses; }
+      } catch (e) { o = null; }
+      return o ? { A: o, skip: skip } : null;
+    }
     function P(k) { var H = E.H; for (var i = 0; i < H.players.length; i++) { if (H.players[i].k === k) { return H.players[i]; } } return null; }
     var pX = window.__psX;
     window.__psX = function (ps, H) {
       if (pX) { try { pX(ps, H); } catch (e) {} }
       try {
-        if (!ps.dn) { var A = cur(H); if (A && H.players.length >= 2) { ps.dn = H.players.map(function (p) { return [p.k, A[p.k] != null ? 1 : 0]; }); } }
+        if (!ps.dn) { var C = cur(H); if (C && H.players.length >= 3) { var A = C.A; ps.dn = H.players.filter(function (p) { return C.skip.indexOf(p.k) < 0; }).map(function (p) { return [p.k, A[p.k] != null ? 1 : 0]; }); if (ps.dn.length < 2) { delete ps.dn; } } }
         if (M && Date.now() - M.t < 4000 && ps.dn) { ps.s8mas = { id: M.id, f: M.fn, t: M.to }; }
       } catch (e) {}
     };
@@ -39462,6 +39485,10 @@ setInterval(function () { try { var H = window.__elg && window.__elg.H; if (H &&
         var m = pr.s8mas; if (!m || m.n === seen[k]) { return; } seen[k] = m.n;
         var now = Date.now(); if (now - (lastBy[k] || 0) < 3500 || now - (lastTo[m.k] || 0) < 2500) { return; }
         var a = P(k), b = P(m.k); if (!a || !b || a === b) { return; }
+        var rk = H.phase + ':' + (H.endsAt || '') + ':' + H.run, pk = k + '>' + m.k; if (RND.k !== rk) { RND = { k: rk, n: {}, t: {} }; }
+        if ((RND.n[pk] || 0) >= 3 || (RND.t[m.k] || 0) >= 5) { return; }
+        var C0 = cur(H); if (C0 && C0.A[m.k] != null) { return; }
+        RND.n[pk] = (RND.n[pk] || 0) + 1; RND.t[m.k] = (RND.t[m.k] || 0) + 1;
         lastBy[k] = now; lastTo[m.k] = now; M = { id: ++n0, fn: a.n, to: b.k, t: now };
         toast(a, b); if (window.__kvAdd) { window.__kvAdd(k, 'mas'); }
         if (window.__pushNow) { window.__pushNow(); }
@@ -39470,20 +39497,20 @@ setInterval(function () { try { var H = window.__elg && window.__elg.H; if (H &&
     return;
   }
   // mobil
-  var nS = 0, coolT = 0, gotId = 0;
+  var nS = 0, coolT = 0, gotId = 0, MX = { k: '' };
   setInterval(function () {
-    var S = window.__phS, ps = S && S.ps; if (!ps) { return; }
+    var S = window.__phS, ps = S && S.ps; if (!ps) { return; } if (MX.k && MX.k !== ps.ph) { MX = { k: '' }; }
     ['#phone .ph'].forEach(function (sel) {
       var ph = document.querySelector(sel); if (!ph) { return; }
       var box = ph.querySelector('.pven');
       if (box && ps.dn && !box.classList.contains('all')) {
         Array.prototype.forEach.call(box.querySelectorAll('.pvi'), function (it) {
-          var k = it.dataset.k, can = k !== S.key && !it.classList.contains('ok');
+          var k = it.dataset.k, rk = ps.ph; if (MX.k !== rk) { MX = { k: rk, n: {} }; } var can = k !== S.key && !it.classList.contains('ok') && (MX.n[k] || 0) < 3;
           it.classList.toggle('s8bell', can);
           if (can && !it.__s8b) { it.__s8b = 1; it.setAttribute('role', 'button');
             it.addEventListener('click', function () {
               if (!it.classList.contains('s8bell') || Date.now() < coolT || typeof window.__phSend !== 'function') { return; }
-              coolT = Date.now() + 3500; nS++; window.__phSend({ s8mas: { k: k, n: nS } });
+              coolT = Date.now() + 3500; nS++; MX.n[k] = (MX.n[k] || 0) + 1; window.__phSend({ s8mas: { k: k, n: nS } });
               it.classList.remove('s8rung'); void it.offsetWidth; it.classList.add('s8rung'); box.classList.add('s8cool'); setTimeout(function () { box.classList.remove('s8cool'); }, 3500);
               try { navigator.vibrate && navigator.vibrate(20); } catch (e) {}
             }); }
@@ -39495,7 +39522,7 @@ setInterval(function () { try { var H = window.__elg && window.__elg.H; if (H &&
       if (M && M.t === S.key && M.id !== gotId) {
         gotId = M.id; var o = ph.querySelector('.s8masP'); if (o) { o.remove(); }
         var c = el('div', 's8masP'); c.appendChild(el('div', 'h', '🔔 ' + M.f + ' maser på deg!')); c.appendChild(el('div', 'q', 'Alle venter. Skynd deg litt.'));
-        ph.insertBefore(c, ph.firstChild); try { navigator.vibrate && navigator.vibrate([60, 50, 60, 50, 120]); } catch (e) {}
+        document.body.appendChild(c); try { navigator.vibrate && navigator.vibrate([60, 50, 60, 50, 120]); } catch (e) {}
         setTimeout(function () { c.classList.add('out'); setTimeout(function () { c.remove(); }, 300); }, 2600);
       }
     });
