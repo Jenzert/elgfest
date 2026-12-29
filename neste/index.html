@@ -14648,9 +14648,16 @@ await until(function () { return el.every(function (k) { return C.taps[k] != nul
 C.go = 0; phase('creveal'); pushState();
 var miss = el.filter(function (k) { return C.taps[k] == null; });
 C.chug = miss.length ? miss : [el.slice().sort(function (a, b) { return C.taps[b] - C.taps[a]; })[0]];
-el.forEach(function (k) { if (C.chug.indexOf(k) < 0) { chTag(k, 'ok', (C.taps[k] / 1000).toFixed(2).replace('.', ',') + ' s'); } else { chTag(k, 'bad', C.taps[k] != null ? (C.taps[k] / 1000).toFixed(2).replace('.', ',') + ' s' : 'Sov!'); } });
-sg.className = 'chsign wait'; sg.textContent = ''; sg.appendChild(h('b', null, 'Og sistemann var …'));
-kinoDrum(1200, '#FFB020'); SFX.play('drum'); await wait(1300); sg.remove();
+/*S8SIST: de trygge krysses av én og én fra raskest, til bare sistemann står igjen*/ var s8t = function (k) { return C.taps[k] != null ? (C.taps[k] / 1000).toFixed(2).replace('.', ',') + ' s' : 'Sov!'; }, s8hot = window.__s8hot || function () {};
+var s8ord = el.filter(function (k) { return C.chug.indexOf(k) < 0; }).sort(function (a, b) { return C.taps[a] - C.taps[b]; }), s8n = s8ord.length, s8gap = s8n > 5 ? 380 : 520;
+sg.className = 'chsign wait'; sg.textContent = ''; sg.appendChild(h('b', null, 'Hvem var tregest?'));
+el.forEach(function (k) { s8hot(H.chFigs[k], 1); });
+for (var s8i = 0; s8i < s8n; s8i++) { var s8k = s8ord[s8i]; chTag(s8k, 'ok', s8t(s8k)); s8hot(H.chFigs[s8k], 0); SFX.play('pop');
+ if (s8n - s8i - 1 + C.chug.length === 2 && s8n > 1) { sg.textContent = ''; sg.appendChild(h('b', null, 'To igjen …')); SFX.play('tick'); }
+ await wait(s8i >= s8n - 2 ? s8gap * 2 : s8gap); }
+sg.textContent = ''; sg.appendChild(h('b', null, 'Og sistemann var …'));
+kinoDrum(1200, '#FFB020'); SFX.play('drum'); await wait(1300);
+C.chug.forEach(function (k) { chTag(k, 'bad', s8t(k)); s8hot(H.chFigs[k], 0); }); sg.remove();
 }
 function chTap(k, C) { if (H.ch !== C || !C.go || C.taps[k] != null || C.imm.indexOf(k) >= 0) { return false; } C.taps[k] = Date.now() - C.goAt; var f = H.chFigs[k]; if (f) { f.classList.add('done'); var fa = f.querySelector('.fa'); if (fa && fa.animate) { fa.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.15,.85)' }, { transform: 'scale(1)' }], { duration: 220 }); } } SFX.play('pop'); pushState(); return true; }
 // ---- Lykkehjulet ----
@@ -35522,6 +35529,15 @@ html.lett #s-shirt #shStage:has(.shirt.champ)::before { animation:none }
 #stage .scr .shirt .stags { gap:4px 18px }
 #stage .scr .shirt .stags .tag.vf > span:not(.figw) { font-size:13px;max-width:104px;margin-left:-8px;margin-right:-8px;white-space:normal;overflow:visible;overflow-wrap:anywhere;line-height:1.05;text-align:center }
 #cdown.s8up { bottom:auto;top:206px;right:46px }
+#stage #s-duel .tags { gap:2px 22px }
+
+/* ===== Chug «Sistemann»: rød glød på dem som ikke er trygge ennå ===== */
+#s-who .fig .s8hotg { position:absolute;left:50%;bottom:calc(var(--av,90px) * .45);width:calc(var(--av,90px) * 1.7);height:calc(var(--av,90px) * 1.7);margin-left:calc(var(--av,90px) * -.85);
+  border-radius:50%;z-index:0;pointer-events:none;background:radial-gradient(circle,rgba(255,50,40,.9),rgba(255,50,40,.35) 45%,rgba(255,50,40,0) 70%);animation:s8hotP .55s ease-in-out infinite alternate }
+#s-who .fig.s8hot .fa { position:relative;z-index:1 }
+#s-who .fig.s8hot > .fn { color:#FFB3B3 }
+@keyframes s8hotP { from { opacity:.35;scale:.9 } to { opacity:1;scale:1.08 } }
+@media (prefers-reduced-motion:reduce){ #s-who .fig .s8hotg{animation:none} }
 
 </style>
 <script id="spill8Js">
@@ -35994,8 +36010,8 @@ html.lett #s-shirt #shStage:has(.shirt.champ)::before { animation:none }
 (function () {
   if (!document.getElementById('tv')) { return; }
   setInterval(function () {
-    var E = window.__elg, H = E && E.H; if (!H || H.game !== 'tid' || document.hidden) { return; }
-    var all = document.querySelectorAll('#stage .scr.on .wstage .fig .fn');
+    var E = window.__elg, H = E && E.H; if (!H || ['tid', 'svar', 'chug', 'est'].indexOf(H.game) < 0 || document.hidden) { return; }
+    var all = document.querySelectorAll(H.game === 'tid' ? '#stage .scr.on .wstage .fig .fn' : H.game === 'svar' ? '#stage #s-duel.on .tags .tag.vf > span:not(.figw)' : '#stage #s-who.on .fig > .fn, #stage #s-who.on .efig > .fn');
     for (var i = 0; i < all.length; i++) {
       var f = all[i], t = f.textContent; if (f.dataset.s8f === t) { continue; } f.dataset.s8f = t;
       f.style.fontSize = ''; f.style.whiteSpace = ''; f.style.overflowWrap = '';
@@ -36006,6 +36022,13 @@ html.lett #s-shirt #shStage:has(.shirt.champ)::before { animation:none }
     }
   }, 600);
 })();
+
+/* SPILL8 (29.12) del 13: Chug «Sistemann» – figurene som ennå ikke er trygge, gløder rødt mens de raskeste krysses av én og én. */
+window.__s8hot = function (f, on) {
+  if (!f) { return; } var g = f.querySelector(':scope > .s8hotg');
+  if (on && !g) { g = document.createElement('i'); g.className = 's8hotg'; f.insertBefore(g, f.firstChild); f.classList.add('s8hot'); }
+  else if (!on && g) { g.remove(); f.classList.remove('s8hot'); }
+};
 
 </script>
 <!--/SPILL8-->
