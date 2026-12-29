@@ -14809,7 +14809,7 @@ H.players.forEach(function (p) { if (p.bot) { later(1500 + Math.random() * 7000,
 await until(function () { return H.players.every(function (p) { return HS.ans[p.k] != null; }); }, HWRITE_MS);
 stopTimer(); s.classList.remove('on-v'); mood('chill');
 await ansComment(null, null, Object.keys(HS.ans).map(function (k) { return HS.ans[k]; }));
-var authors = shuffle(H.players.filter(function (p) { return HS.ans[p.k] != null; }).map(function (p) { return p.k; })).slice(0, N <= 4 ? N : 5);
+var authors = shuffle(H.players.filter(function (p) { return HS.ans[p.k] != null; }).map(function (p) { return p.k; })).slice(0, N <= 4 ? N : 4); /*DØD10: maks 4 avsløringer per runde*/
 if (authors.length < 1 || H.players.length < 2) { say('Ingen skrev noe. Dere er et mysterium.', 'sur'); await wait(2500); return; }
 for (var a = 0; a < authors.length; a++) {
 var ak = authors[a], cur = HS.cur = { id: HS.id + 'c' + a, k: ak, x: HS.ans[ak], g: {} };
@@ -14822,7 +14822,7 @@ stopTimer(); s.classList.remove('on-v');
 phase('hreveal'); $('wSub').textContent = 'Gjetningene faller …'; Array.prototype.forEach.call(st.children, function (f) { f.classList.remove('done'); });
 var cnt = {}, gk = shuffle(Object.keys(cur.g).filter(function (k) { return P(k) && figs[cur.g[k]]; }));
 for (var i = 0; i < gk.length; i++) { var to = cur.g[gk[i]], vp = P(gk[i]), col = figs[to].querySelector('.col'); var tk = avaEl(vp.a, 'happy', AV > 100 ? 40 : 32, vp.c); tk.classList.add('tok'); col.appendChild(tk); cnt[to] = (cnt[to] || 0) + 1; figs[to].querySelector('.fc').textContent = cnt[to]; figs[to].style.setProperty('--colh', (col.offsetHeight + 8) + 'px'); if (tk.animate) { tk.animate([{ transform: 'translateY(-420px) rotate(' + (Math.random() * 360 - 180) + 'deg)', opacity: 0 }, { transform: 'translateY(8px) rotate(0)', opacity: 1, offset: 0.8 }, { transform: 'none', opacity: 1 }], { duration: T(520), easing: 'cubic-bezier(.5,0,.8,.4)' }); } SFX.play('tick', i % 2); await wait(Math.max(160, 380 - i * 30)); }
-if (kinoOk()) { await wait(500); $('wSub').textContent = 'Og det var …'; await kinoMatch(cur.x, ak); } else { await wait(700); $('wSub').textContent = 'Og det var …'; SFX.play('drum'); kinoDrum(1300, '#FF9EC7'); await wait(1300); }
+if (kinoOk() && (a < 2 || a === authors.length - 1)) { await wait(500); $('wSub').textContent = 'Og det var …'; await kinoMatch(cur.x, ak); } /*DØD10: filmavsløringen på de to første og den siste, trommevirvel på resten*/ else { await wait(700); $('wSub').textContent = 'Og det var …'; SFX.play('drum'); kinoDrum(1300, '#FF9EC7'); await wait(1300); }
 var ap = P(ak), af = figs[ak];
 s.classList.add('on-w'); af.classList.add('win'); kinoSpot(af); af.querySelector('.col').appendChild(h('div', 'crownE', '✍️')); figMood(af.querySelector('.fa').firstChild, 'happy'); af.querySelector('.fa').firstChild.classList.add('cheer');
 Object.keys(figs).forEach(function (k) { if (k !== ak) { figs[k].classList.add('lose'); } });
