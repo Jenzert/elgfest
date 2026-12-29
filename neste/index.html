@@ -11051,7 +11051,7 @@ window.__dvSpin = [performance.now(), per * 0.38]; /*DVREAK-SP*/ await card.spin
 SFX.play('thud'); card.done(jd); sl.bub.textContent = v ? vibeOf(v)[1] : '…'; sl.el.classList.add('rv');
 if (window.__dvForceS != null) { jd.s = window.__dvForceS.length ? window.__dvForceS[ci % window.__dvForceS.length] : window.__dvForceS; } var good = jd.s >= 70, mid = jd.s >= 42 && !good; window.__dvS = jd.s; /*DVREAK-S*/
 S.kon(good ? (jd.s >= 100 ? 'jubel' : 'point') : mid ? 'shrug' : 'cross', { yaw: 0, side: side, shades: good ? 0 : 1, mouth: good ? 'grin' : null });
-try { var dq = stagePos(sl.f), dst2 = h('div', 'dvburn' + (good ? ' g' : ''), good ? (jd.s >= 100 ? 'HELLIG!' : 'GODKJENT') : mid ? 'MJA.' : 'BRENT!'); dst2.style.left = (dq.x + dq.w / 2) + 'px'; dst2.style.top = Math.max(120, dq.y - 40) + 'px'; hud.appendChild(dst2); later(1700, function () { dst2.remove(); }); if (!mid) { S.cue('pyroSide', side); } if (!good && !mid) { S.cue('shake', 0.3); SFX.play('fire'); } } catch (e) {} /* djevel/scener */
+try { var dq = stagePos(sl.f), dst2 = h('div', 'dvburn' + (good ? ' g' : ''), good ? (jd.s >= 100 ? 'HELLIG!' : 'GODKJENT') : mid ? 'MJA.' : 'BRENT!'); dst2.style.left = (dq.x + dq.w / 2) + 'px'; dst2.style.top = Math.max(120, dq.y - 40) + 'px'; hud.appendChild(dst2); later(1700, function () { dst2.remove(); }); if (!mid) { S.cue('pyroSide', side); } if (!good && !mid) { S.cue('shake', 0.3); SFX.play('fire'); } /*DVCAM1*/ if (!window.__dvCamOld && ((!good && !mid) || jd.s >= 100)) { S.cue('cam', { n: 'take', d: 0.32 }); (function (sd) { later(1500, function () { S.cue('cam', { n: sd < 0 ? 'judgeL' : 'judgeR', d: 0.55 }); }); })(side); } } catch (e) {} /* djevel/scener */
 if (good) { SFX.play(jd.s >= 100 ? 'fanfare' : 'ding'); var q = stagePos(sl.f); burst(q.x + q.w / 2, q.y + 20, jd.s >= 100 ? 34 : 18, ['#FFD166', '#FF8FA3', '#3DD9C1'], 150); figMood(sl.f, 'happy'); } else if (mid) { SFX.play('pluck'); } else { SFX.play('buzz'); figMood(sl.f, 'sad'); }
 H.vc.r[p.k] = [jd.s, jd.t, jd.d, jd.st, v || '']; pushState();
 cap(pick(!v ? VC_LINES.none : jd.s >= 100 ? VC_LINES.perf : good ? VC_LINES.hi : mid ? VC_LINES.mid : VC_LINES.lo), { away: side });
@@ -19448,9 +19448,12 @@ kw3HeroFrame = function (t, dt) {
   elgLiv(K, t);
 };
 // LAPP1: når 3D-figuren ikke er klar ennå og pappfiguren står i nærbildet, står navnelappen under føttene i tillegg til det store navnet. Lappen tas bort i nærbildet.
-function heroPlate(K, t) { if (window.__heroPlateOld || K.heroI == null || K.heroI < 0) { return; } var f = K.figs[K.heroI]; if (!f || !f.s || t - K.heroT < 0.15) { return; } var m = f.s.material, mp = m.map; if (!mp || !mp.image || (mp.userData && (mp.userData.f3 || mp.userData.np0))) { return; }
-  var np = mp.userData.np; if (!np) { try { var im = mp.image, W = im.width || 400, Hh = im.height || 660, cv = document.createElement('canvas'); cv.width = W; cv.height = Hh; cv.getContext('2d').drawImage(im, 0, 0, W, Math.round(Hh * 575 / 660), 0, 0, W, Math.round(Hh * 575 / 660)); np = new THREE.CanvasTexture(cv); np.encoding = mp.encoding; np.anisotropy = mp.anisotropy || 1; np.userData.np0 = 1; np.userData.o = mp; mp.userData.np = np; } catch (e) { return; } }
-  m.map = np; }
+function heroPlate(K, t) { if (window.__heroPlateOld) { return; } var two = K.mode === 'ko' || K.mode === 'sab', list = [];
+  // i Knockout og Hevnen står navnene allerede i toppen (MINA VS KARI), så lappene tas bort for begge hele scenen
+  if (two) { list = K.figs.slice(); } else if (K.heroI != null && K.heroI >= 0 && K.figs[K.heroI] && t - K.heroT >= 0.15) { list = [K.figs[K.heroI]]; }
+  list.forEach(function (f) { if (!f || !f.s) { return; } var m = f.s.material, mp = m.map; if (!mp || !mp.image || (mp.userData && (mp.userData.f3 || mp.userData.np0))) { return; }
+    var np = mp.userData.np; if (!np) { try { var im = mp.image, W = im.width || 400, Hh = im.height || 660, cv = document.createElement('canvas'); cv.width = W; cv.height = Hh; cv.getContext('2d').drawImage(im, 0, 0, W, Math.round(Hh * 575 / 660), 0, 0, W, Math.round(Hh * 575 / 660)); np = new THREE.CanvasTexture(cv); np.encoding = mp.encoding; np.anisotropy = mp.anisotropy || 1; np.userData.np0 = 1; np.userData.o = mp; mp.userData.np = np; } catch (e) { return; } }
+    m.map = np; }); }
 window.__kw3PlateDbg = function () { var K = KW3, f = K && K.heroI >= 0 && K.figs[K.heroI]; return f ? { np: !!(f.s.material.map && f.s.material.map.userData.np0), vis: f.s.material.visible } : null; };
 // ELG1: elgen i filmscenene følger med: snur hodet mot helten/vinneren, nikker når vinneren avsløres. Små elgdeler kaster ikke skygge.
 function elgLiv(K, t) { var e = K.e, eg = K.eg; if (!e || !eg || window.__elgLivOld) { return; }
