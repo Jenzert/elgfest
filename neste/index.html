@@ -15746,9 +15746,10 @@ else { f.classList.add('lose'); }
 await wait(320);
 }
 $('wSub').textContent = got.length ? got.length + ' av ' + H.players.length + ' fikk kortet' : 'Ingen fikk kortet';
-var tm = {}; H.players.forEach(function (p) { var a = TL.ans[p.k]; tm[p.k] = got.indexOf(p.n) >= 0 ? ['📌', 'Riktig plass!', 'Kortet er ditt. Du har ' + TL.tls[p.k].length + ' kort.', 1] : a == null ? ['⏰', 'For sent!', 'Det skjedde i ' + ev[0] + '.', 0] : ['❌', 'Feil plass', 'Det skjedde i ' + ev[0] + '.', 0]; }); myRes(tm);
+var tm = {}; H.players.forEach(function (p) { var a = TL.ans[p.k]; tm[p.k] = got.indexOf(p.n) >= 0 ? ['📌', 'Riktig plass!', 'Kortet er ditt. Du har ' + TL.tls[p.k].length + ' kort.', 1] : a == null ? ['⏰', 'For sent!', 'Det skjedde i ' + ev[0] + '.', 0] : ['❌', 'Feil plass', 'Det skjedde i ' + ev[0] + '.', 0]; }); var s8bw = 0; /*S8BOM*/ try { if (window.__s8tidBom) { s8bw = window.__s8tidBom(TL, ev, tm, figs, H.players, say) || 0; } } catch (e) {}
+myRes(tm);
 say(got.length === H.players.length ? TID_LINES.all : !got.length ? TID_LINES.none : fill(TID_LINES.some, { c: got.length > 2 ? got.length + ' stykker' : got.join(' og ') }), 'chill');
-await wait(3000);
+await wait(3000 + (s8bw || 0)); /*S8BOMw*/
 }
 
 // ================= Gjettometeret =================
@@ -15855,8 +15856,9 @@ if (nailed.length) { say(fill(pick(EST_LINES.nail), { n: nailed.map(function (k)
 else if (best) { say(fill(pick(EST_LINES.win), { n: ranked.filter(function (k) { return dist[k] === dist[best]; }).map(function (k) { return P(k) ? P(k).n : '?'; }).reduce(function (a, b, i, l) { return i === 0 ? b : a + (i === l.length - 1 ? ' og ' : ', ') + b; }, '') }), 'ler'); }
 else { say('Ingen gjettet. Elgen er skuffa.', 'sur'); }
 $('wSub').textContent = best ? 'Nærmest: ' + (P(best) ? P(best).n : '?') + ' (' + estFmt(dist[best]) + ' unna)' : 'Ingen gjettet';
+/*S8EFIRE*/ try { if (window.__s8estFire) { window.__s8estFire(best, figs, E); } } catch (e) {}
 await wait(2600);
-if (worst && ranked.length > 2 && dist[worst] > (hi - lo) * 0.25 && Math.random() < 0.6) { say(fill(pick(EST_LINES.far), { n: P(worst) ? P(worst).n : '?', d: estFmt(dist[worst]) + (q[4] ? ' ' + q[4] : (/år\b/i.test(q[1]) ? ' år' : '')) }), 'ler'); await wait(2600); }
+if (worst && ranked.length > 2 && dist[worst] > (hi - lo) * 0.25 && Math.random() < 0.6) { say(fill(pick(EST_LINES.far), { n: P(worst) ? P(worst).n : '?', d: estFmt(dist[worst]) + (q[4] ? ' ' + q[4] : (/år\b/i.test(q[1]) ? ' år' : '')) }), 'ler'); /*S8BOM*/ var s8bw = 0; try { if (window.__s8estBom) { s8bw = window.__s8estBom(worst, estFmt(E.ans[worst]), estFmt(q[0]), q[4], figs, P) || 0; } } catch (e) {} await wait(Math.max(2600, s8bw)); }
 }
 
 // ================= Sabotasjequiz =================
@@ -36449,6 +36451,31 @@ html.lett #s-shirt #shStage:has(.shirt.champ)::before { animation:none }
 @keyframes s8lV { 0% { translate:0 20px;scale:.3;opacity:0 } 100% { translate:0 0;scale:1;opacity:1 } }
 #s-draw .s8lby { font:700 18px/1 var(--display);color:#cfc6ee }
 @media (prefers-reduced-motion:reduce){ #s-draw .s8lie,#s-draw .s8lst,#s-draw .s8lvic .s8lv{animation:none} }
+/* ---- 29.12 kveld: «Rundens bom» i Gjettometer og Tidslinja + 🔥 på rad i Tidslinja ---- */
+#s-who .s8bom { position:absolute;left:360px;top:172px;width:580px;z-index:40;pointer-events:none;display:flex;flex-direction:column;align-items:center;gap:6px;
+  padding:10px 20px 10px;border-radius:22px;background:rgba(18,12,34,.9);box-shadow:0 0 0 3px rgba(255,92,92,.7),0 0 60px rgba(255,92,92,.35),0 20px 40px rgba(0,0,0,.55);
+  animation:s8bIn .5s cubic-bezier(.2,1.5,.4,1) both }
+#s-who .s8bom.out { animation:s8bOut .35s ease-in both }
+@keyframes s8bIn { 0% { scale:.5;rotate:8deg;opacity:0 } 100% { scale:1;rotate:1.5deg;opacity:1 } }
+@keyframes s8bOut { to { scale:.9;opacity:0 } }
+#s-who .s8btag { font:900 34px/1 var(--display);letter-spacing:.04em;color:#FF5C5C;text-shadow:0 3px 0 #7a1d1d,0 8px 18px rgba(0,0,0,.5);animation:s8bWob 1.1s ease-in-out .5s 2 }
+@keyframes s8bWob { 0%,100% { rotate:0deg } 25% { rotate:-4deg } 75% { rotate:4deg } }
+#s-who .s8brow { display:flex;align-items:center;gap:16px }
+#s-who .s8bfig { width:90px;height:90px;display:flex;align-items:flex-end;justify-content:center;animation:s8bFig .9s cubic-bezier(.3,1.6,.5,1) .3s both }
+@keyframes s8bFig { 0% { translate:0 30px;scale:.4;opacity:0 } 60% { rotate:-10deg } 100% { translate:0 0;scale:1;opacity:1;rotate:0deg } }
+#s-who .s8bn { font:800 30px/1.05 var(--display);color:#F6F1E7 }
+#s-who .s8bvs { display:flex;gap:10px;align-items:baseline;margin-top:6px;font:700 17px/1.1 var(--display);color:#cfc6ee }
+#s-who .s8bvs b { font:900 34px/1 var(--display);color:#FFB3B3;text-decoration:line-through;text-decoration-thickness:4px;text-decoration-color:#FF5C5C }
+#s-who .s8bvs i { font:900 34px/1 var(--display);font-style:normal;color:#7CF2B0 }
+#s-who .s8bcap { font:700 18px/1.2 var(--display);color:#FFB547;text-align:center;text-wrap:balance;animation:s8bCap .4s ease-out 1.1s both }
+@keyframes s8bCap { from { opacity:0;translate:0 8px } }
+#s-who .s8fire { opacity:1!important;width:auto!important;height:auto!important;margin:0!important;right:auto!important;bottom:auto!important;position:absolute;left:50%;top:-26px;translate:-50% 0;z-index:6;white-space:nowrap;padding:4px 12px;border-radius:999px;font:900 21px/1 var(--display);color:#fff;
+  background:linear-gradient(180deg,#FF9A3D,#E8402A);box-shadow:0 3px 0 #8a1e10,0 0 22px rgba(255,122,61,.75);animation:s8fIn .5s cubic-bezier(.3,1.8,.5,1) both,s8fGl 1s ease-in-out .5s infinite alternate }
+@keyframes s8fIn { 0% { scale:2.4;opacity:0 } 100% { scale:1;opacity:1 } }
+@keyframes s8fGl { to { box-shadow:0 3px 0 #8a1e10,0 0 34px rgba(255,180,61,.95) } }
+@media (prefers-reduced-motion:reduce){ #s-who .s8bom,#s-who .s8btag,#s-who .s8bfig,#s-who .s8fire{animation:none} }
+#s-who .fa:has(> .s8fire){position:relative;overflow:visible}
+#s-who .s8fire.tf{top:-16px;z-index:30;font-size:17px;padding:3px 10px}
 
 </style>
 <script id="spill8Js">
@@ -36990,6 +37017,8 @@ window.__s8hot = function (f, on) {
     if (game === 'svar' && (e === '🏆' || e === '💥')) { out.push('duell'); }
     if (game === 'svar' && e === '💔') { out.push('dtap'); }
     if (game === 'auk' && e === '🔨') { out.push('kjop'); }
+    if (e === '🔥') { out.push('treff'); }
+    if (e === '🤦') { out.push('bom'); }
     return out;
   }
   var lastM = null;
@@ -37013,6 +37042,7 @@ window.__s8hot = function (f, on) {
       if (KV.g[KV.g.length - 1] !== 'est') { KV.g.push('est'); } save();
     } catch (e) {}
   };
+  window.__kvAdd = function (k, w) { try { if (k) { add(k, w); save(); } } catch (e) {} };
   window.__kvRx = function (p) { try { if (p && p.k) { add(p.k, 'rx'); save(); } } catch (e) {} };
   // Priser: id, ikon, tittel, teller, minste tall, grunn(tall), replikk
   var PR = [
@@ -37023,8 +37053,8 @@ window.__s8hot = function (f, on) {
     ['torst', '🍺', 'Tørsteste gjest', 'chug', 1, function (x) { return 'Chugget ' + x + (x === 1 ? ' gang' : ' ganger'); }, ['Glasset ditt har sett mye i kveld.', 'Leveren din sender hilsen.']],
     ['heldig', '🍀', 'Heldigste gris', 'slapp', 3, function (x) { return 'Slapp unna chuggen ' + x + ' ganger'; }, ['Flaks er også et talent.', 'Neste gang er det din tur.']],
     ['mot', '🙃', 'Mot strømmen', 'mot', 2, function (x) { return 'I mindretall ' + x + ' ganger'; }, ['Du er enten et geni eller helt på jordet.', 'Rebell. Elgen respekterer det.']],
-    ['valgt', '👑', 'Rommets hovedperson', 'valgt', 2, function (x) { return 'Fikk flest stemmer ' + x + ' ganger'; }, ['Alle snakker om deg. Bare så du vet det.', 'Gjengen har bestemt seg.']],
-    ['kupp', '💰', 'Kveldens kuppmaker', 'kupp', 1, function (x) { return x + (x === 1 ? ' røverkjøp' : ' røverkjøp') + ' i auksjonen'; }, ['Elgen vil ha deg som rådgiver.', 'Kjøp lavt, smil høyt.']],
+    ['valgt', '👑', 'Alles blikkfang', 'valgt', 2, function (x) { return 'Fikk flest stemmer ' + x + ' ganger'; }, ['Alle snakker om deg. Bare så du vet det.', 'Gjengen har bestemt seg.']],
+    ['kupp', '💰', 'Kuppmakeren', 'kupp', 1, function (x) { return x + (x === 1 ? ' røverkjøp' : ' røverkjøp') + ' i auksjonen'; }, ['Elgen vil ha deg som rådgiver.', 'Kjøp lavt, smil høyt.']],
     ['oyemal', '📏', 'Kveldens øyemål', 'est1', 2, function (x) { return 'Nærmest i Gjettometer ' + x + ' ganger'; }, ['Du har en linjal i hodet.', 'Elgen vil låne øynene dine.']],
     ['blink', '🎯', 'Spikret det', 'spikret', 1, function (x) { return 'Traff blink i Gjettometer ' + (x === 1 ? 'én gang' : x + ' ganger'); }, ['Ren flaks. Eller?', 'Elgen tror ikke på deg.']],
     ['duell', '⚔️', 'Duellkongen', 'duell', 2, function (x) { return 'Vant ' + x + ' dueller i Svarduell'; }, ['Ordet er ditt våpen.', 'Morsomst i rommet. Offisielt.']],
@@ -37032,9 +37062,10 @@ window.__s8hot = function (f, on) {
     ['sabotor', '💣', 'Kveldens sabotør', 'sabok', 1, function (x) { return 'Sabotasjen virket ' + (x === 1 ? 'én gang' : x + ' ganger'); }, ['Hold øye med denne personen.', 'Kaos er en livsstil.']],
     ['shop', '🛍️', 'Shopaholic', 'kjop', 3, function (x) { return 'Kjøpte ' + x + ' ting på auksjonen'; }, ['Kortet ditt gråter.', 'Du trenger ikke alt du ser.']],
     ['tankbil', '🍻', 'Kveldens tankbil', 'slurk', 6, function (x) { return 'Tok ' + x + ' slurker i kveld'; }, ['Vann i morgen. Mye vann.', 'Respekt. Og litt bekymring.']],
-    ['heia', '📣', 'Kveldens heiagjeng', 'rx', 8, function (x) { return 'Sendte ' + x + ' reaksjoner'; }, ['Tommelen din trenger hvile.', 'Takk for stemningen. Seriøst.']],
-    ['treff', '🎯', 'Treffsikker', 'ok', 4, function (x) { return 'Traff ' + x + ' ganger'; }, ['Litt skummelt, egentlig.', 'Har du jukset? Elgen lurer.']],
-    ['uflaks', '🌧️', 'Uflaksens mester', 'nok', 4, function (x) { return 'Bommet ' + x + ' ganger'; }, ['Det kan bare bli bedre. Kanskje.', 'Du gjorde ditt beste. Antar vi.']]
+    ['bommert', '🤦', 'Kveldens bommert', 'bom', 2, function (x) { return 'Rundens bom ' + x + ' ganger'; }, ['Konsekvent. Det skal du ha.', 'Elgen har laget en egen tavle for deg.']],
+    ['heia', '📣', 'Heiagjengen', 'rx', 8, function (x) { return 'Sendte ' + x + (x === 1 ? ' reaksjon' : ' reaksjoner'); }, ['Tommelen din trenger hvile.', 'Takk for stemningen. Seriøst.']],
+    ['treff', '🎯', 'Treffsikker', 'ok', 4, function (x) { return 'Traff ' + x + (x === 1 ? ' gang' : ' ganger'); }, ['Litt skummelt, egentlig.', 'Har du jukset? Elgen lurer.']],
+    ['uflaks', '🌧️', 'Uflaksens mester', 'nok', 4, function (x) { return 'Bommet ' + x + (x === 1 ? ' gang' : ' ganger'); }, ['Det kan bare bli bedre. Kanskje.', 'Du gjorde ditt beste. Antar vi.']]
   ];
   // festmodus: drøyere replikker
   var FML = {
@@ -37096,6 +37127,85 @@ window.__s8hot = function (f, on) {
   window.__kveldNy = function () { KV = blank(); save(); };
 })();
 window.__kveldPriserReset = function () { if (window.__kveldNy) { window.__kveldNy(); } };
+// ---- del 17 (29.12 kveld): «Rundens bom» (Gjettometer + Tidslinja) og 🔥 på rad i Tidslinja ----
+(function () {
+  function fast() { return /fast/.test(location.hash); }
+  function el(t, c, x) { var e = document.createElement(t); if (c) { e.className = c; } if (x != null) { e.textContent = x; } return e; }
+  // o: { fig: element (.fa) å klone, n: navn, got: «trodde», fasit, cap }
+  window.__s8bom = function (o) {
+    try {
+      var sc = document.getElementById('s-who'); if (!sc || !o) { return 0; }
+      var old = sc.querySelector('.s8bom'); if (old) { old.remove(); }
+      var w = el('div', 's8bom'); w.setAttribute('aria-hidden', 'true');
+      w.appendChild(el('div', 's8btag', 'RUNDENS BOM'));
+      var row = el('div', 's8brow'), fg = el('div', 's8bfig');
+      if (o.fig) { var c = o.fig.cloneNode(true); c.style.cssText = 'position:relative;left:auto;top:auto;transform:none'; fg.appendChild(c); }
+      var tx = el('div'); tx.appendChild(el('div', 's8bn', o.n || '?'));
+      var vs = el('div', 's8bvs'); vs.appendChild(document.createTextNode(o.l1 || 'Trodde')); vs.appendChild(el('b', null, o.got)); vs.appendChild(document.createTextNode(o.l2 || 'Fasit')); vs.appendChild(el('i', null, o.fasit)); tx.appendChild(vs);
+      row.appendChild(fg); row.appendChild(tx); w.appendChild(row);
+      if (o.cap) { w.appendChild(el('div', 's8bcap', o.cap)); }
+      sc.appendChild(w);
+      try { var cc = fg.firstChild; if (cc) { var hh = cc.getBoundingClientRect().height / ((document.getElementById('stage').getBoundingClientRect().width / 1280) || 1); if (hh > 0) { cc.style.zoom = Math.min(1.3, 88 / hh).toFixed(2); } } } catch (e) {}
+      var E = window.__elg; try { if (E && E.SFX) { setTimeout(function () { E.SFX.play('buzz'); }, 80); setTimeout(function () { E.SFX.play('boing'); }, fast() ? 120 : 600); } } catch (e) {}
+      var ms = fast() ? 600 : 2900;
+      setTimeout(function () { w.classList.add('out'); setTimeout(function () { w.remove(); }, 380); }, ms);
+      return ms + 300;
+    } catch (e) { return 0; }
+  };
+  var CAP_T = ['Historiebøkene gråter.', 'Nær, men på feil århundre.', 'Tidsmaskinen din er ødelagt.', 'Elgen har en historiebok du kan låne.', 'Modig. Helt feil, men modig.'];
+  var CAP_E = ['Det er ikke engang i nærheten.', 'Øyemålet trenger briller.', 'Elgen ler fortsatt.', 'Modig gjetning. Helt feil.', 'Du må ha tenkt på noe annet.'];
+  function pk(a) { return a[Math.floor(Math.random() * a.length)]; }
+  window.__s8estBom = function (k, guess, fasit, unit, figs, P) {
+    // Gjettometer har allerede filmscenen «BOM!» (målebånd) – her bare telling til Kveldens priser
+    try { if (window.__kvAdd) { window.__kvAdd(k, 'bom'); } } catch (e) {} return 0;
+  };
+  // Gjettometer: 🔥 når samme person er nærmest flere runder på rad
+  window.__s8estFire = function (best, figs, E) {
+    try {
+      var H = window.__elg && window.__elg.H; if (!H) { return; }
+      var R = H.s8er && H.s8er.run === H.run ? H.s8er : (H.s8er = { run: H.run, k: null, n: 0 });
+      if (!best) { R.k = null; R.n = 0; return; }
+      if (R.k === best) { R.n++; } else { R.k = best; R.n = 1; }
+      if (R.n < 2) { return; }
+      var f = figs[best]; if (!f) { return; }
+      var o = f.querySelector('.s8fire'); if (o) { o.remove(); }
+      f.appendChild(el('div', 's8fire', '🔥 ' + R.n + ' på rad'));
+      var sub = document.getElementById('wSub'); if (sub && sub.textContent.indexOf('på rad') < 0) { sub.textContent += ' · 🔥 ' + R.n + ' på rad!'; }
+      if (window.__kvAdd) { window.__kvAdd(best, 'rekke'); }
+      try { window.__elg.SFX.play('ding'); } catch (e) {}
+    } catch (e) {}
+  };
+  // Tidslinja: kalles før myRes(tm). Endrer tm (mobilkort) og viser bom + 🔥 på TV. Returnerer ekstra ventetid (ms).
+  window.__s8tidBom = function (TL, ev, tm, figs, players, say) {
+    try {
+      var y = ev[0], st = TL.s8st || (TL.s8st = {}), worst = null, wm = 0, wtxt = '';
+      TL.s8n = (TL.s8n || 0) + 1;
+      players.forEach(function (p) {
+        var r = tm[p.k], ok = r && r[3] === 1 && r[0] === '📌';
+        st[p.k] = ok ? (st[p.k] || 0) + 1 : 0;
+        var f = figs[p.k]; if (f) { var of = f.querySelector('.s8fire'); if (of) { of.remove(); } }
+        if (ok && st[p.k] >= 3) {
+          if (f) { var b = el('div', 's8fire tf', '🔥 ' + st[p.k] + ' på rad'); (f.querySelector('.fa') || f).appendChild(b); }
+          r[0] = '🔥'; r[1] = st[p.k] + ' på rad!'; r[2] = 'Kortet er ditt. Du er varm nå.';
+        }
+        var a = TL.ans[p.k]; if (ok || a == null) { return; }
+        var s = (TL.tls[p.k] || []).slice().sort(function (u, v) { return u[0] - v[0]; });
+        var lo = a > 0 && s[a - 1] ? s[a - 1][0] : null, hi = a < s.length && s[a] ? s[a][0] : null, m = 0, t = '';
+        if (lo != null && y < lo) { m = lo - y; t = 'etter ' + lo; } else if (hi != null && y > hi) { m = y - hi; t = 'før ' + hi; }
+        if (m > wm) { wm = m; worst = p; wtxt = t; }
+      });
+      var anyOk = players.some(function (p) { return tm[p.k] && tm[p.k][3] === 1; });
+      if (!worst || wm < 10 || !anyOk) { return 0; } // ingen riktige = filmøyeblikket «ingen fikk den» tar over
+      if (TL.s8lb && TL.s8n - TL.s8lb < 2 && wm < 60) { return 0; }
+      TL.s8lb = TL.s8n;
+      if (tm[worst.k]) { tm[worst.k] = ['🤦', 'Rundens bom!', 'Du satte den ' + wtxt + '. Den skjedde i ' + y + '. ' + wm + ' år unna.', 0]; }
+      var f = figs[worst.k] && figs[worst.k].querySelector('.fa');
+      var go = function () { window.__s8bom({ fig: f, n: worst.n, l1: 'Satte den', got: wtxt, l2: 'Fasit', fasit: String(y), cap: wm + ' år unna. ' + pk(CAP_T) }); };
+      setTimeout(go, fast() ? 100 : 1600);
+      return fast() ? 700 : 3300;
+    } catch (e) { return 0; }
+  };
+})();
 
 </script>
 <!--/SPILL8-->
