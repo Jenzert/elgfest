@@ -15716,7 +15716,7 @@ await wait(900); if (kinoOk() && (!window.__s8km || window.__s8km(E.ans, q))) { 
 // distance lines + scoring
 var dist = {}; keys.forEach(function (k) { dist[k] = Math.abs(E.ans[k] - q[0]); });
 keys.forEach(function (k) { var a = px(E.ans[k]), b = px(q[0]), ln = h('div', 'eline'); ln.style.left = Math.min(a, b) + 'px'; ln.style.width = Math.max(2, Math.abs(a - b)) + 'px'; st.appendChild(ln); });
-var ranked = keys.slice().sort(function (a, b) { return dist[a] - dist[b]; }), PTS = [1000, 600, 300], best = null, nailed = []; E.res = null; var res0 = {}; ranked.forEach(function (k) { var r0 = ranked.filter(function (o) { return dist[o] < dist[k]; }).length, n0 = dist[k] <= Math.max(0.5, (hi - lo) * 0.01); res0[k] = [r0 + 1, E.ans[k], (PTS[r0] || 0) * mult + (n0 ? 500 * mult : 0), n0 ? 1 : 0]; }); E.res = res0; pushState();
+var ranked = keys.slice().sort(function (a, b) { return dist[a] - dist[b]; }), PTS = [1000, 600, 300], best = null, nailed = []; E.res = null; var res0 = {}; ranked.forEach(function (k) { var r0 = ranked.filter(function (o) { return dist[o] < dist[k]; }).length, n0 = dist[k] <= Math.max(0.5, (hi - lo) * 0.01); res0[k] = [r0 + 1, E.ans[k], (PTS[r0] || 0) * mult + (n0 ? 500 * mult : 0), n0 ? 1 : 0]; }); E.res = res0; /*KVPRIS*/ if (window.__kvEst) { try { window.__kvEst(res0); } catch (e) {} } pushState();
 for (var i = 0; i < ranked.length; i++) {
 var k = ranked[i], rk = ranked.filter(function (o) { return dist[o] < dist[k]; }).length, pts = (PTS[rk] || 0) * mult, nail = dist[k] <= Math.max(0.5, (hi - lo) * 0.01);
 if (nail) { pts += 500 * mult; nailed.push(k); }
@@ -37916,18 +37916,30 @@ window.__s8hot = function (f, on) {
     if (e === '👑') { out.push('valgt'); }
     if (e === '💰' && t === 'Røverkjøp!') { out.push('kupp'); }
     if (e === '🎨' && ok || e === '👕' || e === '📌') { out.push('treff'); }
+    if (game === 'svar' && (e === '🏆' || e === '💥')) { out.push('duell'); }
+    if (game === 'svar' && e === '💔') { out.push('dtap'); }
+    if (game === 'auk' && e === '🔨') { out.push('kjop'); }
     return out;
   }
-  var lastSig = '';
+  var lastM = null;
   window.__kvRes = function (m, game) {
     try {
-      if (!m || typeof m !== 'object') { return; }
+      if (!m || typeof m !== 'object' || m === lastM) { return; } lastM = m;
       var ks = Object.keys(m); if (!ks.length) { return; }
-      var sig = game + '|' + ks.map(function (k) { return k + (m[k] && m[k][1]); }).join(','); var now = Date.now();
-      if (sig === lastSig && now - (window.__kvRes.at || 0) < 1500) { return; } lastSig = sig; window.__kvRes.at = now;
       ks.forEach(function (k) { var v = m[k]; if (!v || !v.length) { return; } var r = rec(k); r.g[game] = 1; cls(v, game).forEach(function (w) { add(k, w); }); });
+      // Sabotasjequiz: sabotøren «lurte» offeret hvis offeret bommet
+      if (game === 'quiz') { var Q = window.__elg && window.__elg.H && window.__elg.H.qz; if (Q && Q.sab && Q.sab.by && Q.sab.k && Q.sab.kv !== 1) { Q.sab.kv = 1; add(Q.sab.by, 'sab'); var vv = m[Q.sab.k]; if (vv && vv[3] !== 1) { add(Q.sab.by, 'sabok'); add(Q.sab.by, 'lur'); } } }
       if (KV.g[KV.g.length - 1] !== game) { KV.g.push(game); }
       save();
+    } catch (e) {}
+  };
+  // Gjettometer bruker E.res (ikke myRes): [plass, svar, poeng, spikret]
+  var lastE = null;
+  window.__kvEst = function (res) {
+    try {
+      if (!res || res === lastE) { return; } lastE = res; var ks = Object.keys(res), n = ks.length;
+      ks.forEach(function (k) { var x = res[k]; var r = rec(k); r.g.est = 1; if (x[3]) { add(k, 'spikret'); } if (x[0] === 1) { add(k, 'est1'); add(k, 'ok'); } else if (n > 2 && x[0] === n) { add(k, 'nok'); } });
+      if (KV.g[KV.g.length - 1] !== 'est') { KV.g.push('est'); } save();
     } catch (e) {}
   };
   window.__kvRx = function (p) { try { if (p && p.k) { add(p.k, 'rx'); save(); } } catch (e) {} };
@@ -37942,15 +37954,39 @@ window.__s8hot = function (f, on) {
     ['mot', '🙃', 'Mot strømmen', 'mot', 2, function (x) { return 'I mindretall ' + x + ' ganger'; }, ['Du er enten et geni eller helt på jordet.', 'Rebell. Elgen respekterer det.']],
     ['valgt', '👑', 'Rommets hovedperson', 'valgt', 2, function (x) { return 'Fikk flest stemmer ' + x + ' ganger'; }, ['Alle snakker om deg. Bare så du vet det.', 'Gjengen har bestemt seg.']],
     ['kupp', '💰', 'Kveldens kuppmaker', 'kupp', 1, function (x) { return x + (x === 1 ? ' røverkjøp' : ' røverkjøp') + ' i auksjonen'; }, ['Elgen vil ha deg som rådgiver.', 'Kjøp lavt, smil høyt.']],
+    ['oyemal', '📏', 'Kveldens øyemål', 'est1', 2, function (x) { return 'Nærmest i Gjettometer ' + x + ' ganger'; }, ['Du har en linjal i hodet.', 'Elgen vil låne øynene dine.']],
+    ['blink', '🎯', 'Spikret det', 'spikret', 1, function (x) { return 'Traff blink i Gjettometer ' + (x === 1 ? 'én gang' : x + ' ganger'); }, ['Ren flaks. Eller?', 'Elgen tror ikke på deg.']],
+    ['duell', '⚔️', 'Duellkongen', 'duell', 2, function (x) { return 'Vant ' + x + ' dueller i Svarduell'; }, ['Ordet er ditt våpen.', 'Morsomst i rommet. Offisielt.']],
+    ['dtap', '💔', 'Evig nummer to', 'dtap', 3, function (x) { return 'Tapte ' + x + ' dueller i Svarduell'; }, ['Du var morsom. Bare ikke nok.', 'Neste år, kanskje.']],
+    ['sabotor', '💣', 'Kveldens sabotør', 'sabok', 1, function (x) { return 'Sabotasjen virket ' + (x === 1 ? 'én gang' : x + ' ganger'); }, ['Hold øye med denne personen.', 'Kaos er en livsstil.']],
+    ['shop', '🛍️', 'Shopaholic', 'kjop', 3, function (x) { return 'Kjøpte ' + x + ' ting på auksjonen'; }, ['Kortet ditt gråter.', 'Du trenger ikke alt du ser.']],
+    ['tankbil', '🍻', 'Kveldens tankbil', 'slurk', 6, function (x) { return 'Tok ' + x + ' slurker i kveld'; }, ['Vann i morgen. Mye vann.', 'Respekt. Og litt bekymring.']],
     ['heia', '📣', 'Kveldens heiagjeng', 'rx', 8, function (x) { return 'Sendte ' + x + ' reaksjoner'; }, ['Tommelen din trenger hvile.', 'Takk for stemningen. Seriøst.']],
     ['treff', '🎯', 'Treffsikker', 'ok', 4, function (x) { return 'Traff ' + x + ' ganger'; }, ['Litt skummelt, egentlig.', 'Har du jukset? Elgen lurer.']],
     ['uflaks', '🌧️', 'Uflaksens mester', 'nok', 4, function (x) { return 'Bommet ' + x + ' ganger'; }, ['Det kan bare bli bedre. Kanskje.', 'Du gjorde ditt beste. Antar vi.']]
   ];
+  // festmodus: drøyere replikker
+  var FML = {
+    lognhals: ['Lyver som en elg i jaktsesongen. Skål!', 'Alle du lurte skylder deg en slurk.'],
+    lettlurt: ['Du ville drukket vann hvis noen kalte det øl.', 'Ta en slurk for hver gang du gikk på det.'],
+    sovende: ['Var det glasset som tok all oppmerksomheten?', 'Våkn opp! Neste runde er din.'],
+    lynet: ['Like rask med tommelen som med glasset.', 'Raskest i kveld. Også i baren?'],
+    torst: ['Glasset ditt har sett mer enn de fleste i kveld.', 'Elgen bukker. Dypt.'],
+    heldig: ['Slapp unna nok en gang. Neste gang tar vi deg.', 'Fortjener du egentlig å være så edru?'],
+    mot: ['Uenig med alle. Det må være slurkene.', 'Rebellen skåler alene.'],
+    valgt: ['Alle pekte på deg. Det betyr noe.', 'Gjengen har talt. Skål for hovedpersonen.'],
+    tankbil: ['Vann i morgen. Mye vann.', 'Respekt. Og litt bekymring.'],
+    uflaks: ['Kvelden var ikke din. Glasset var.', 'Bommet på alt unntatt munnen.'],
+    duell: ['Morsomst i rommet. Ta en æresskål.', 'Ordet er ditt våpen. Glasset er ditt skjold.'],
+    sabotor: ['Kaos i glasset, kaos i quizen.', 'Hold drinken din unna denne personen.']
+  };
   window.__kveldPriser = function (max) {
     try {
       max = Math.max(4, Math.min(6, max || 6));
       var E = window.__elg, H = E && E.H, live = {};
       if (H && H.players) { H.players.forEach(function (p) { live[p.k] = 1; rec(p.k); }); }
+      var FM = E && E.FM; if (FM && FM.tot) { Object.keys(FM.tot).forEach(function (k) { if (KV.p[k] || live[k]) { rec(k).c.slurk = FM.tot[k] || 0; } }); }
+      var fest = !!(FM && FM.on);
       var ks = Object.keys(KV.p).filter(function (k) { return KV.p[k].n && (live[k] || Object.keys(KV.p[k].g).length); });
       if (ks.length < 2) { return []; }
       // kandidater per pris: sortert, med styrke = beste / snitt
@@ -37969,7 +38005,7 @@ window.__s8hot = function (f, on) {
         var pick = null; for (var i = 0; i < c.arr.length; i++) { if (!used[c.arr[i][0]]) { pick = c.arr[i]; break; } }
         if (!pick) { return; }
         if (pick !== c.arr[0] && pick[1] < c.arr[0][1]) { return; } // bare uavgjort: prisen må være sann
-        used[pick[0]] = 1; var d = c.d, L = d[6];
+        used[pick[0]] = 1; var d = c.d, L = fest && FML[d[0]] ? FML[d[0]] : d[6];
         out.push({ id: d[0], ico: d[1], tittel: d[2], k: pick[0], n: KV.p[pick[0]].n, grunn: d[5](pick[1]), tall: pick[1], linje: L[Math.floor(Math.random() * L.length)] });
       });
       // minst 4: fyll med de som har flest uten pris (treff/uflaks uten terskel)
