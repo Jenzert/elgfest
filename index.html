@@ -11379,7 +11379,7 @@ if (!FM.seg) { pl.filter(function (p) { return (p.gain || 0) === lo; }).forEach(
 var best = pl.filter(function (p) { return (p.gain || 0) === hi; }); if (best.length === 1) { fmGiveLater(best[0].k, 2, 'Beste runde'); }
 }
 }
-await slurk(title === 'Sluttstilling' ? 'Siste runde' : title === 'Stillingen' ? 'Halvveis' : String(title || '').replace(/^Stillingen etter runde/, 'Etter runde'), { card: !fin });
+await slurk(title === 'Sluttstilling' ? (window.MIKS && MIKS.active ? 'Etter etappe ' + MIKS.played.length : 'Siste runde') : title === 'Stillingen' ? 'Halvveis' : String(title || '').replace(/^Stillingen etter runde/, 'Etter runde'), { card: !fin || !!(window.MIKS && MIKS.active && MIKS.played.length < MIKS.n) });
 }
 // Kongla: dårligst vibe drikker, best vibe deler ut
 async function fmKongla() {
@@ -20262,7 +20262,7 @@ setTimeout(function () { say(LINES.lobby[li++]); }, 900);
   function chooser() {
     var pl = H.players.slice(); if (!pl.length) { return null; }
     if (MIKS.k === 0) { var hum = pl.filter(function (p) { return !p.bot; }); return pk(hum.length ? hum : pl); }
-    var lo = Math.min.apply(null, pl.map(totOf)); return pk(pl.filter(function (p) { return totOf(p) === lo; }));
+    var ex = pl.filter(function (p) { return p.k !== MIKS.lastBy && p.k !== MIKS.lastWin; }); if (ex.length) { pl = ex; } var lo = Math.min.apply(null, pl.map(totOf)); var cc = pk(pl.filter(function (p) { return totOf(p) === lo; })); MIKS.lastBy = cc.k; return cc;
   }
   function candidates() {
     var pool = shuffle(eligible().filter(function (id) { return MIKS.played.indexOf(id) < 0; }));
@@ -20363,8 +20363,8 @@ setTimeout(function () { say(LINES.lobby[li++]); }, 900);
     else if (cp) {
       H.mx.o = cand.slice(); H.mx.by = cp.k; H.mx.byN = cp.n; H.mx.ch = null;
       var ms = 16000; phase('mixvalg'); H.dur = T(ms); H.endsAt = Date.now() + T(ms); pushState();
-      say(fill2(MIKS.k === 0 ? LN.first : pk(LN.last), { n: cp.n }), 'lur', 3000);
-      who(cp, cp.n + ' velger', MIKS.k === 0 ? 'Velg første spill på mobilen' : 'Ligger sist · velger på mobilen', ms);
+      var cpLow = MIKS.k > 0 && !H.players.some(function (q) { return totOf(q) < totOf(cp); }); say(fill2(MIKS.k === 0 ? LN.first : cpLow ? pk(LN.last) : pk(['{n} har færrest poeng av dem som ikke valgte sist. Din tur!', '{n} får velge. Sistemann hadde forrige valg.']), { n: cp.n }), 'lur', 3000);
+      who(cp, cp.n + ' velger', MIKS.k === 0 ? 'Velg første spill på mobilen' : cpLow ? 'Ligger sist · velger på mobilen' : 'Bakerst i feltet · velger på mobilen', ms);
       if (cp.bot) { later(2600 + Math.random() * 2500, function () { if (H.mx && H.mx.ch == null) { H.mx.ch = Math.floor(Math.random() * cand.length); pushState(); } }); }
       await until(function () { return H.mx && H.mx.ch != null; }, ms);
       pick = H.mx.ch;
@@ -20408,7 +20408,7 @@ setTimeout(function () { say(LINES.lobby[li++]); }, 900);
   }
   if (typeof freshTake === 'function') { var oFT = freshTake; freshTake = function (list, n, key, total) { if (MIKS.active && CAP[key] && n > CAP[key]) { n = CAP[key]; } return oFT.call(this, list, n, key, total); }; }
   // ingen «Stillingen» midt i spillene i Elgmiks (bare sluttstilling), og ingen ekstra slurker/vibe check på Miks-tavla
-  if (typeof scores === 'function') { var oSC = scores; scores = function (title) { if (MIKS.active && !MIKS.board && /^Stillingen/.test(title || '')) { return Promise.resolve(); } return oSC.apply(this, arguments); }; }
+  if (typeof scores === 'function') { var oSC = scores; scores = function (title) { if (MIKS.active && !MIKS.board && /^Stillingen/.test(title || '')) { return Promise.resolve(); } if (MIKS.active && !MIKS.board && title === 'Sluttstilling') { return (async function () { await fmScores(title); if (H.vcRun !== H.run && Date.now() - (H.vcAt || 0) > (window.__vcGap || 720000) && Math.random() < 0.5) { await vibeCheck(); } awTrack(); H.players.forEach(function (p) { p.gain = 0; }); })(); } return oSC.apply(this, arguments); }; }
   if (typeof fmScores === 'function') { var oFS = fmScores; fmScores = function () { if (MIKS.board) { return Promise.resolve(); } return oFS.apply(this, arguments); }; }
 
   // ---------- etter hvert spill ----------
@@ -20442,7 +20442,9 @@ setTimeout(function () { say(LINES.lobby[li++]); }, 900);
         finish();
         return oES.apply(this, arguments);
       }
-      await board(res, 'Elgmiks · etter ' + MIKS.k + ' av ' + MIKS.n);
+      var bfin = MIKS.k === MIKS.n - 1; MIKS.lastWin = (function () { var hi = Math.max.apply(null, H.players.map(function (p) { return res[p.k] || 0; })), w = H.players.filter(function (p) { return res[p.k] === hi; }); return w.length === 1 ? w[0].k : null; })();
+      await board(res, bfin ? 'Elgmiks · før finalen' : 'Elgmiks · etter ' + MIKS.k + ' av ' + MIKS.n);
+      if (bfin && H.players.length > 1) { var sr = H.players.slice().sort(function (a, b) { return totOf(b) - totOf(a); }), gap = totOf(sr[0]) - totOf(sr[1]), can = sr.filter(function (p) { return totOf(sr[0]) - totOf(p) <= 20; }).length; mood('lur'); say(gap === 0 ? 'Helt likt på toppen før finalen. Finalen teller dobbelt. Alt avgjøres nå.' : sr[0].n + ' leder med ' + gap + ' poeng. Finalen gir opptil 20, så ' + (can >= H.players.length ? 'alle' : can) + ' av dere kan fortsatt vinne.', 'lur', 4200); await wait(4600); }
       return etappe();
     };
   }
