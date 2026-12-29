@@ -10976,7 +10976,7 @@ await wait(REDUCE ? 600 : 1700);
 // ---- ENTRÉ (djevel/entre): lyn i døra, lighteren, BOOM med pyrosøyler, lav følgekamera, navneplakat ----
 var VCN = window.__vcSeen = (window.__vcSeen || 0) + 1, EL = !REDUCE && VCN < 2; /*DØD1: fra andre vibe check i kveld er entréen kort*/
 function dvBolt() { var b = h('div', 'dvbolt'); hud.appendChild(b); later(800, function () { b.remove(); }); }
-S.cue('cam', { n: 'door', d: 0.01 }); await wait(EL ? 350 : 100);
+if (!EL && !window.__vcFull) { /*DØD5: fra andre vibe check i kveld: rett på dommen, ingen entré (window.__vcFull = true gir hele)*/ S.cue('cam', { n: 'wide', d: 0.01 }); SFX.play('boom'); SFX.play('devhit'); S.cue('l'); S.cue('r'); S.cue('d'); S.cue('amb', 0.05); S.cue('neon'); S.cue('glow'); S.cue('curtain'); S.cue('fov', 45); S.cue('follow', { x0: -0.9, x1: -1.1, y: 0.6, z: 8.4, ly: 3.25, lz: 0, in: 0.3 }); S.cue('walk', 0.6); S.kon('pose', { yaw: 0, shades: 1 }); later(300, function () { say(pick(VC_LINES.here), 'sjokk'); }); await wait(1500); S.cue('follow', false); S.cue('fov', 36); S.cue('cam', { n: 'take', d: 0.5 }); await wait(600); } else { S.cue('cam', { n: 'door', d: 0.01 }); await wait(EL ? 350 : 100);
 dvBolt(); S.cue('bolt', 1); SFX.play('thunder'); await wait(EL ? 1100 : 400); /*DØD2*/
 S.cue('cam', { n: 'door2', d: 0.01 }); dvBolt(); S.cue('bolt', 1.35); SFX.play('thunder', true); S.cue('shake', 0.18); await wait(EL ? 900 : 300);
 // i stummende mørke: en lighter klikker, flammen lyser opp et ansikt, gloen tennes og to røde øyne åpner seg
@@ -11009,7 +11009,7 @@ var dvs = h('div', 'stats'); [['Stil', 99], ['Røyk', 100], ['Pels', 100], ['Tå
 dv.appendChild(dvn); dv.appendChild(dvs); hud.appendChild(dv);
 await wait(420); dv.classList.add('on'); SFX.play('devhit'); S.kon('pose', { yaw: 0, shades: 1 });
 later(650, function () { Array.prototype.forEach.call(dvs.children, function (d, i) { later(i * 140, function () { d.querySelector('u').style.width = d.dataset.v + '%'; SFX.play('pluck'); }); }); });
-await wait(EL ? 2500 : 1200); dv.classList.add('out'); later(500, function () { dv.remove(); }); await wait(250);
+await wait(EL ? 2500 : 1200); dv.classList.add('out'); later(500, function () { dv.remove(); }); await wait(250); }
 S.kon('pose', { yaw: 0, shades: 0 }); S.cue('off', ['l', 'r', 'd', 'f']); S.cue('solo'); S.cue('amb', 0); S.cue('S'); SFX.play('devhit'); S.cue('cam', { n: 'take', d: 1.3 }); later(900, function () { S.cue('inhale'); SFX.play('inhale'); }); later(2600, function () { SFX.play('exhale'); });
 var title = h('div', 'vc2title'); title.appendChild(h('b', null, 'VIBE')); title.appendChild(h('b', null, 'CHECK')); hud.appendChild(title); SFX.play('neon');
 await wait(1500);
