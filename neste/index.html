@@ -13937,7 +13937,7 @@ async function ladyIntro(line) { show('s-title'); $('s-title').classList.remove(
 function floatReact(p, ei) { SFX.play('pop');
 var e = REACTS[ei] || REACTS[0]; if (!stage.animate) { return; }
 var d = h('div', 'rx'); d.appendChild(h('span', 'em', e)); d.appendChild(avaEl(p.a, 'happy', 30, p.c));
-var x = 1000 + Math.random() * 200; /*S8RX*/ var s8side = H && ((H.game === 'svar' && $('s-duel') && $('s-duel').classList.contains('on')) || H.game === 'slag'); if (s8side) { x = 1212 + Math.random() * 10; } d.style.left = x + 'px'; stage.appendChild(d);
+var x = 1000 + Math.random() * 200; /*S8RX*/ var s8side = H && ((H.game === 'svar' && $('s-duel') && $('s-duel').classList.contains('on')) || H.game === 'slag' || H.game === 'tid'); if (s8side) { x = 1212 + Math.random() * 10; } d.style.left = x + 'px'; stage.appendChild(d);
 var sw = (Math.random() < 0.5 ? -1 : 1) * (20 + Math.random() * 30); if (s8side) { sw = sw * 0.35; }
 var an = d.animate([{ transform: 'translate(0,0) scale(.3)', opacity: 0 }, { transform: 'translate(' + sw + 'px,-120px) scale(1.15)', opacity: 1, offset: 0.2 }, { transform: 'translate(' + (-sw) + 'px,-300px) scale(1)', opacity: 1, offset: 0.65 }, { transform: 'translate(' + sw + 'px,-460px) scale(.9)', opacity: 0 }], { duration: 2300, easing: 'ease-out' });
 an.onfinish = function () { d.remove(); };
@@ -32739,8 +32739,8 @@ html[data-kul=bar] #phone::before{background-image:url(/elgfest/studio/m-bar.jpg
       sfx('boing', 120); sfx('pluck', 500);
     } else if (kind === 'elg') {
       var ANT = '<svg viewBox="0 0 90 90"><path d="M44 88 C40 70 36 58 26 50 C18 44 8 42 4 30 C14 36 20 34 22 26 C24 36 30 40 34 34 C34 26 30 18 34 6 C40 16 40 26 42 32 C46 26 50 16 58 10 C56 22 50 32 50 42 C56 38 64 30 74 30 C68 40 58 46 52 54 C50 64 50 76 52 88 Z" fill="#c9a27a" stroke="#6b4a2a" stroke-width="3" stroke-linejoin="round"/></svg>';
-      html += '<div class="gg ggant" style="left:' + (q.x + 6) + 'px;top:' + (q.y - 74) + 'px;--fl:-1">' + ANT + '</div>';
-      html += '<div class="gg ggant" style="left:' + (q.x + q.w - 136) + 'px;top:' + (q.y - 112) + 'px;--fl:1">' + ANT + '</div>';
+      /*S8ANT: geviret vokser ut fra kortsidene nede, ikke over spørsmålet*/ html += '<div class="gg ggant" style="width:112px;height:112px;left:' + (q.x + 8 - 56) + 'px;top:' + (q.y + q.h * 0.74 - 112) + 'px;rotate:-74deg;--fl:-1">' + ANT + '</div>';
+      html += '<div class="gg ggant" style="width:112px;height:112px;left:' + (q.x + q.w - 8 - 56) + 'px;top:' + (q.y + q.h * 0.88 - 112) + 'px;rotate:74deg;--fl:1">' + ANT + '</div>';
       for (k = 0; k < 5; k++) { html += '<i class="gg gghrt" style="left:' + (q.x + q.w * (0.2 + k * 0.15)) + 'px;top:' + (q.y + 10) + 'px;--hx:' + (Math.random() * 60 - 30).toFixed(0) + 'px;animation-delay:' + (0.4 + k * 0.18).toFixed(2) + 's">♥</i>'; }
       sfx('pluck', 100); sfx('heart', 450);
     } else {
