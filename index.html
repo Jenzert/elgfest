@@ -20310,7 +20310,7 @@ if (typeof kinoLie === 'function') {
   window.kinoLie = kinoLie;
 }
 function porTop(q) { /*PORTOP1: øverste synlige rad i portrettet, så hodet havner øverst i rammen*/ var K = KW3, H = K && get(K, q); if (!H || !H.bk) { return 0; } if (H.bkTop == null) { H.bkTop = 0; try { var c = H.bk, d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data, W = c.width; for (var y = 0; y < c.height; y += 2) { var hit = false; for (var x = 0; x < W; x += 3) { if (d[(y * W + x) * 4 + 3] > 40) { hit = true; break; } } if (hit) { H.bkTop = y / c.height; break; } } } catch (e) { H.bkTop = 0; } } return H.bkTop; }
-function lognFace(q, cls, el) { var u = null; try { u = porUrl(q); } catch (e) {} var f = kqE(el, cls); if (u) { var im = document.createElement('img'); im.src = u; im.alt = ''; if (!window.__porTopOld) { try { var tp = porTop(q); if (tp > 0.02) { im.style.top = (-tp * (/kqfof/.test(cls) ? 150 : 176) + 5).toFixed(1) + '%'; } } catch (e) {} } f.appendChild(im); } else { try { f.appendChild(kqFig(q.a, 'idle', 150, q.c)); f.classList.add('fig'); } catch (e) {} } return f; }
+function lognFace(q, cls, el) { var u = null; try { u = window.__lognNoPor ? null : porUrl(q); } catch (e) {} var f = kqE(el, cls); if (u) { var im = document.createElement('img'); im.src = u; im.alt = ''; if (!window.__porTopOld) { try { var tp = porTop(q); if (tp > 0.02) { im.style.top = (-tp * (/kqfof/.test(cls) ? 150 : 176) + 5).toFixed(1) + '%'; } } catch (e) {} } f.appendChild(im); } else { /*PORFB1: uten 3D-portrett: stor forbokstav i spillerens farge (2D-figuren mistet hodet i små rammer)*/ f.classList.add('ini'); f.style.setProperty('--pc', q.c || '#FFD166'); kqE(f, 'kqini', String(q.n || '?').trim().charAt(0).toUpperCase()); } return f; }
 function lognDress(opts) {
   var w = document.getElementById('kqlie'); if (!w) { return; }
   opts = (opts || []).filter(function (o) { return o && o.x; }); var tr = opts.filter(function (o) { return o.truth; })[0]; if (!tr) { return; }
@@ -20337,7 +20337,7 @@ function lognDress(opts) {
     if (!w.isConnected) { return; } cd.classList.add('gone'); if (HD === 'row') { seq.forEach(function (o) { (o.by || []).forEach(function (k) { var q = P(k); if (q && liars.indexOf(q) < 0) { liars.push(q); } }); }); }
     if (!liars.length) { return; } var row = kqE(w, 'kqlgrow'); kqE(row, 'kqlgrh', liars.length > 1 ? 'Løgnerne' : 'Løgneren');
     liars.slice(0, 6).forEach(function (q, j) { var c = kqE(row, 'kqlgm', null, '--j:' + j); c.style.setProperty('--pc', q.c || '#FF8FA3'); lognFace(q, 'kqlgmf', c); kqE(c, 'kqlgmn', q.n); var nf = 0; seq.forEach(function (o) { if ((o.by || []).indexOf(q.k) >= 0 && o.fool) { nf += o.fool.length; } }); if (nf && !window.__lieFoolOld) { kqE(c, 'kqlgmb', 'lurte ' + nf); } c.__nf = nf; }); /*LGTOP1*/ if (!window.__lgTopOld) { var cs = Array.prototype.slice.call(row.querySelectorAll('.kqlgm')), mx = Math.max.apply(null, cs.map(function (c) { return c.__nf || 0; })); if (mx > 0 && cs.filter(function (c) { return c.__nf === mx; }).length === 1) { cs.forEach(function (c) { if (c.__nf === mx) { c.classList.add('top'); kqE(c, 'kqlgtop', 'Beste løgner'); } }); } }
-    void row.offsetWidth; row.classList.add('on');
+    void row.offsetWidth; row.classList.add('on'); w.classList.add('lgrow');
   }, HD === 'row' ? 100 : T(t0 + dur + 450));
 }
 window.__lognTest = function (n) { var ps = kqPlayers(); n = n || 4; var L = ['En pinnsvinfamilie', 'Ost', 'En gammel sykkel', 'Tre elger som spiller kort', 'Kongen']; var o = [{ x: L[0], truth: true, by: [] }]; for (var i = 1; i < n; i++) { o.push({ x: L[i], truth: false, fool: ps.slice(i % 3, i % 3 + (i - 1)).map(function (q) { return q.n; }), by: [ps[(i - 1) % ps.length].k].concat(i === 2 && ps.length > 3 ? [ps[3].k] : []) }); } return kinoLie(o); };
@@ -20375,6 +20375,9 @@ if (typeof kinoAppraise === 'function') {
   window.kinoAppraise = kinoAppraise;
 }
 window.__taksTest = function () { var ps = kqPlayers(); return kinoAppraise([{ k: ps[1].k, n: 'Elg i solnedgang', s: null }]); };
+// PORWARM1: portrettene (H.bk → PNG-dataURL + hodehøyde) lages på forhånd i rolige øyeblikk, én spiller om gangen, så Løgndetektoren, Fotofinish, Takseringen og spotlyset ikke må kode PNG midt i filmen. window.__porWarmOld = av.
+window.__kw3PorN = function () { var K = KW3; return K ? kqPlayers().filter(function (q) { var H = get(K, q); return H && H.bkUrl; }).length + '/' + kqPlayers().length : 'noK'; };
+setInterval(function () { try { if (window.__porWarmOld || document.hidden) { return; } if (window.__warmOk && !window.__warmOk()) { return; } if (document.querySelector('#stage > .kq, #stage .f3')) { return; } var ps = kqPlayers(), K = KW3; if (!K) { return; } for (var i = 0; i < ps.length; i++) { var H = get(K, ps[i]); if (H && H.bk && !H.bkUrl) { porUrl(ps[i]); porTop(ps[i]); return; } } } catch (e) {} }, 2500);
 })();
 
 /*KW3HERO-END*/
@@ -33135,6 +33138,16 @@ html[data-kul=bar] #phone::before{background-image:url(/elgfest/studio/m-bar.jpg
 .kq.lg1 .kqlgrow.on .kqlgm.top{animation:kqLgUp .35s calc(var(--j)*90ms + 120ms) cubic-bezier(.2,1.4,.4,1) both,kqLgTop .5s calc(var(--j)*90ms + 700ms) ease-out both}
 @keyframes kqLgTop{0%{scale:1}50%{scale:1.14}100%{scale:1.08}}
 .kq.lg1 .kqlgtop{position:absolute;left:50%;top:-24px;transform:translateX(-50%);padding:2px 8px;border-radius:10px;background:#ffd166;color:#1A1430;font:900 11px/16px var(--display);letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;box-shadow:0 3px 10px rgba(0,0,0,.5)}
+/*LGBIG1: «Sannheten er» løftes når løgnerne står på rekke, så de ikke overlapper*/
+.kq.lg1.lgrow .kqlibig{top:404px;transition:top .35s cubic-bezier(.2,1.2,.4,1),opacity .25s,transform .35s cubic-bezier(.2,1.6,.4,1)}
+/*PORFB1*/
+.kq .ini{background:radial-gradient(circle at 50% 38%,color-mix(in srgb,var(--pc) 55%,#fff 0%),color-mix(in srgb,var(--pc) 70%,#000) 100%)!important}
+.kq .ini .kqini{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:900 64px/1 var(--display);color:#fff;text-shadow:0 4px 14px rgba(0,0,0,.45)}
+.kq.lg1 .kqlgmf.ini .kqini{font-size:48px}
+.kq.kqfo .kqfof.ini .kqini{font-size:150px}
+.kq.kqfo .kqfof.ini{border-radius:50%;width:240px;height:240px;bottom:50px}
+/*LGBIG2: «Sannheten er» leselig over det hvite papiret*/
+.kq.lg1 .kqlibk{text-shadow:0 2px 10px rgba(0,0,0,.95),0 0 3px #000}
 
 </style>
 <script id="filmJs">
