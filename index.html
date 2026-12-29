@@ -29393,6 +29393,22 @@ body:has(> .skm.on) #phone .reacts{visibility:hidden}
 :is(#phone,#sideFrame) .ph:has(> .spcard) .pgrid .pbtn > .dgEtl::before{left:5%}
 :is(#phone,#sideFrame) .ph:has(> .spcard) .pgrid .pbtn > .dgEtl::after{right:5%}
 :is(#phone,#sideFrame) .ph:has(> .spcard) .pgrid .pbtn.pick{box-shadow:inset 0 0 0 3px #c8283a,0 0 22px rgba(200,40,58,.55),0 8px 16px rgba(0,0,0,.4)}
+/*HVR1*/
+:is(#phone,#sideFrame) .ph.dgBal > .pq.small{position:relative;padding-top:44px;border-radius:6px;background:linear-gradient(180deg,#fffdf7,#f2ecdd);box-shadow:0 1px 0 #e2d8c2,0 3px 0 #d4c8ad,0 12px 22px rgba(0,0,0,.4)}
+:is(#phone,#sideFrame) .ph.dgBal > .pq.small::before,:is(#phone,#sideFrame) .ph.dgBal > .pq.small::after{display:none}
+:is(#phone,#sideFrame) .ph.dgBal .dgBalH{position:absolute;left:0;right:0;top:0;height:32px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;border-radius:6px 6px 0 0;background:repeating-linear-gradient(90deg,#1f4fa8 0 18px,#2a5fc4 18px 36px);color:#fff;font-style:normal}
+:is(#phone,#sideFrame) .ph.dgBalG .dgBalH{background:repeating-linear-gradient(90deg,#6a2fb0 0 18px,#7b3cc8 18px 36px)}
+:is(#phone,#sideFrame) .ph.dgBal .dgBalH b{font:900 14px/1 ui-monospace,"Courier New",monospace;letter-spacing:.2em}
+:is(#phone,#sideFrame) .ph.dgBal .dgBalH em{font:700 12px/1 system-ui,sans-serif;font-style:normal;opacity:.85}
+:is(#phone,#sideFrame) .ph.dgBal .pgrid .pbtn{position:relative}
+:is(#phone,#sideFrame) .ph.dgBal .pgrid .pbtn > .dgBalC{position:absolute;right:12px;top:12px;width:30px;height:30px;border-radius:50%;border:3px solid rgba(255,255,255,.55);background:rgba(255,255,255,.06);pointer-events:none}
+:is(#phone,#sideFrame) .ph.dgBal .pgrid .pbtn.pick > .dgBalC{border-color:#fff;background:#fff}
+#phone .ph.dgBal .pgrid .pbtn.pick > .dgBalC::before,#phone .ph.dgBal .pgrid .pbtn.pick > .dgBalC::after,#sideFrame .ph.dgBal .pgrid .pbtn.pick > .dgBalC::before,#sideFrame .ph.dgBal .pgrid .pbtn.pick > .dgBalC::after{content:"";position:absolute;left:50%;top:50%;width:30px;height:5px;margin:-2.5px 0 0 -15px;border-radius:3px;background:#1f4fa8;transform-origin:50% 50%;transform:rotate(45deg) scaleX(0);animation:dgBalX .15s ease-out forwards}
+#phone .ph.dgBal .pgrid .pbtn.pick > .dgBalC::after,#sideFrame .ph.dgBal .pgrid .pbtn.pick > .dgBalC::after{transform:rotate(-45deg) scaleX(0);animation:dgBalX2 .15s .1s ease-out forwards}
+:is(#phone,#sideFrame) .ph.dgBalG .pgrid .pbtn.pick > .dgBalC::before,:is(#phone,#sideFrame) .ph.dgBalG .pgrid .pbtn.pick > .dgBalC::after{background:#6a2fb0}
+@keyframes dgBalX{to{transform:rotate(45deg) scaleX(1)}}
+@keyframes dgBalX2{to{transform:rotate(-45deg) scaleX(1)}}
+:is(#phone,#sideFrame) .ph.dgBal .pgrid .pbtn.pick{box-shadow:0 0 0 3px #fff,0 0 24px rgba(120,170,255,.55)}
 
 </style>
 <script id="studioJs">/* STUDIO: legger studio-lagene inn i #stage .bg og slår dem på utenfor lobbyen */
@@ -33457,6 +33473,14 @@ setInterval(function () { var b = document.querySelectorAll('.ph:has(> .spcard) 
   new MutationObserver(function (m) { for (var i = 0; i < m.length; i++) { for (var j = 0; j < m[i].addedNodes.length; j++) { var n = m[i].addedNodes[j]; if (n.classList && n.classList.contains('ptoast')) { fix(n); setTimeout(all, 400); } } } }).observe(document.body, { childList: true });
   vv.addEventListener('scroll', all); vv.addEventListener('resize', all);
 })();
+/*HVR1: Hvem i rommet mobil – stemmeseddel med avkrysningsringer*/
+setInterval(function () {
+  var S = window.__phS, ps = S && S.ps; if (!ps || (ps.ph !== 'wvote' && ps.ph !== 'wguess') || !ps.wq) { return; }
+  var ph = document.querySelector('.ph:has(> .pq.small + .pgrid):not(.dgBal)'); if (!ph) { return; }
+  var gs = ps.ph === 'wguess'; ph.classList.add('dgBal', gs ? 'dgBalG' : 'dgBalV');
+  var q = ph.querySelector(':scope > .pq.small'); if (q) { var hd = document.createElement('i'); hd.className = 'dgBalH'; hd.innerHTML = '<b>' + (gs ? 'PROGNOSE' : 'STEMMESEDDEL') + '</b><em>' + (gs ? 'Hvem fikk flest kryss?' : 'Ett kryss · hemmelig') + '</em>'; q.insertBefore(hd, q.firstChild); }
+  ph.querySelectorAll('.pgrid .pbtn').forEach(function (b) { var c = document.createElement('i'); c.className = 'dgBalC'; b.appendChild(c); });
+}, 150);
 
 </script>
 <style id="slikCss">/* Slik spiller du: forklaringsvideo før hvert spill (slik.js) */
