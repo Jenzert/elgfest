@@ -19490,10 +19490,25 @@ window.__kw3PlateDbg = function () { var K = KW3, f = K && K.heroI >= 0 && K.fig
 function elgLiv(K, t) { var e = K.e, eg = K.eg; if (!e || !eg || window.__elgLivOld) { return; }
   if (!K.__egSh && !window.__kw3ShadowOld) { K.__egSh = 1; try { eg.updateMatrixWorld(true); var bb = new THREE.Box3().setFromObject(eg), hh = bb.max.y - bb.min.y, ws = new THREE.Vector3(); eg.traverse(function (o) { if (!o.isMesh || !o.castShadow || !o.geometry) { return; } if (!o.geometry.boundingSphere) { o.geometry.computeBoundingSphere(); } o.getWorldScale(ws); if (o.geometry.boundingSphere.radius * Math.max(ws.x, ws.y, ws.z) < hh * 0.08) { o.castShadow = false; } }); } catch (e0) {} }
   if (!eg.visible) { return; }
+  elgInn(K, eg);
   var tf = null; if (K.heroI != null && K.heroI >= 0 && K.figs[K.heroI]) { tf = K.figs[K.heroI]; } else { K.figs.forEach(function (f) { if (f.win && !tf) { tf = f; } }); if (!tf && K.aimI >= 0) { tf = K.figs[K.aimI]; } }
   var want = tf ? Math.max(-1, Math.min(1, (tf.x - eg.position.x) / 7)) : 0.25; K.__egL = (K.__egL == null ? want : K.__egL + (want - K.__egL) * 0.08); try { e.set('lookAt', K.__egL); } catch (e1) {}
   if (K.won >= 0 && K.__egNod !== K.t0) { K.__egNod = K.t0; try { e.set('nodAt', performance.now()); } catch (e2) {} }
 }
+// ELG2: programlederelgen står ytterst til venstre, og i totalbildene ble geviret kuttet av bildekanten. Ved starten av hver scene måles hvor langt elgen stikker ut, og han flyttes inn akkurat nok (maks 1,8), en gang per scene, så han ikke glir. window.__elg2Old = gammel.
+function elgInn(K, eg) {
+  if (window.__elg2Old) { return; }
+  if (K.__eg2X0 == null) { K.__eg2X0 = eg.position.x; }
+  if (K.__eg2T === K.t0) { return; } K.__eg2T = K.t0;
+  eg.position.x = K.__eg2X0;
+  try {
+    eg.updateMatrixWorld(true); K.cam.updateMatrixWorld(); var bb = K.__eg2B || (K.__eg2B = new THREE.Box3()); bb.setFromObject(eg);
+    var v = new THREE.Vector3(), mn = 9, sl = 1, ys = [bb.max.y, (bb.max.y + bb.min.y) / 2], zs = [bb.min.z, bb.max.z];
+    ys.forEach(function (y) { zs.forEach(function (z) { v.set(bb.min.x, y, z).project(K.cam); if (v.z < 1 && v.x < mn) { var x0 = v.x; v.set(bb.min.x + 1, y, z).project(K.cam); mn = x0; sl = Math.max(0.01, v.x - x0); } }); });
+    var dx = mn < -0.98 ? Math.min(1.8, (-0.96 - mn) / sl) : 0; eg.position.x = K.__eg2X0 + dx; K.__eg2Dx = dx;
+  } catch (e) {}
+}
+window.__elg2Dbg = function () { var K = KW3; return K ? { dx: K.__eg2Dx, x0: K.__eg2X0, mode: K.mode } : null; };
 function koFx(K, t, want, Hs) { var KS = K.__ks; if (!KS) { return; }
   var on = (K.mode === 'ko' || (K.mode === 'sab' && !window.__sabLoftOld)) && K.koHit >= 0 && t > K.koHit && !window.__koLoftOld, Hl = null, fl = null;
   if (on) { K.figs.forEach(function (f2) { if (!f2.win) { var H2 = get(K, f2.p); if (H2 && H2.root.visible) { Hl = H2; fl = f2; } } }); }
