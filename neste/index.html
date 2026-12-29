@@ -11206,6 +11206,7 @@ if (pl.length) { return pl; }
 return [['demo0', 'Kari', 0, '#FF8FA3'], ['demo1', 'Ola', 1, '#7FD1FF'], ['demo2', 'Mina', 2, '#C9A7FF'], ['demo3', 'Ali', 3, '#9BE07A']].map(function (x) { return { k: x[0], n: x[1], a: x[2], c: x[3], s: 0, bot: true, demo: true }; });
 }
 function vcRandomOk(label) {
+if (!window.__vcMid) { return false; } /*VC1: Djevelelgen avbryter ikke midt i et spill (testkveld 29.12)*/
 if (!label || H.vc || H.phase === 'lobby' || H.phase === 'end' || H.phase === 'podium' || document.hidden) { return false; }
 if (H.vcRun === H.run) { return false; }
 var m = /^(Runde|Spørsmål|Kule|Kort|Tall|Dilemma|Signal|Skatt nr\.?|Tegning) (\d+)/.exec(label); /*DØD6: ikke midt i stafett-avsløringen*/ if (!m || +m[2] < 2) { return false; }
@@ -13911,7 +13912,7 @@ var bot0 = now[now.length - 1]; if (now.length > 2 && bot0 && bot0.s === 0 && Ma
 if (now[0]) { say(fill(pick(LINES.scores), { n: now[0].n }), 'chill'); }
 await wait(title === 'Sluttstilling' ? 4300 : 3200); /*DØD9: mellomstillingen 1,1 s kortere*/
 await fmScores(title);
-if (!H.vcAt) { H.vcAt0 = H.vcAt0 || Date.now(); } if (H.vcRun !== H.run && (H.vcAt || Date.now() - H.vcAt0 > (window.__vcFirst || 420000)) && Date.now() - (H.vcAt || 0) > (window.__vcGap || 720000) && Math.random() < (title === 'Sluttstilling' ? 0.5 : 0.3)) { await vibeCheck(); } /*DØD8b: samme 7-minuttersregel på poengtavla*/
+if (!H.vcAt) { H.vcAt0 = H.vcAt0 || Date.now(); } if (H.vcRun !== H.run && (H.vcAt || Date.now() - H.vcAt0 > (window.__vcFirst || 420000)) && Date.now() - (H.vcAt || 0) > (window.__vcGap || 720000) && Math.random() < (title === 'Sluttstilling' ? 0.65 : window.__vcMid ? 0.3 : 0)) { await vibeCheck(); } /*VC1: bare mellom spill*/ /*DØD8b: samme 7-minuttersregel på poengtavla*/
 awTrack(); H.players.forEach(function (p) { p.gain = 0; });
 }
 function awTrack() { H.players.forEach(function (p) { var a = p.aw || (p.aw = { best: 0, hits: 0, zero: 0, worst: 0, n: 0 }), rk = 1 + H.players.filter(function (o) { return o.s > p.s; }).length; a.n++; if (a.n === 1) { a.first = p.gain; } a.lastG = p.gain; if (p.gain > a.best) { a.best = p.gain; } if (p.gain > 0) { a.hits++; } else { a.zero++; } if (a.n > 1 && rk !== a.last) { a.sw = (a.sw || 0) + 1; } a.last = rk; if (rk > a.worst) { a.worst = rk; } }); }
