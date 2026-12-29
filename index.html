@@ -16854,7 +16854,7 @@ async function kinoFinale(label, sub) {
   void w.offsetWidth; w.classList.add('go');
   try { SFX.play('drum', 1.4); } catch (e) {}
   for (var k = 0; k < 12; k += 2) { (function (k) { later(100 + k * 90, function () { try { SFX.play('tick', k % 4 ? 1 : 0); } catch (e) {} }); })(k); }
-  later(1250, function () { if (!w.isConnected) { return; } w.classList.add('hit'); if (W3) { kw3Ko('hit'); } kqCue('siste'); try { SFX.play('bang'); SFX.play('sting'); SFX.play('kqcrowd', 0.9); } catch (e) {} if (typeof twHit === 'function') { twHit(w, 640, 330, ['#FF7A3D', '#FFD166', '#F6F1E7', '#E2453C']); } });
+  later(1250, function () { if (!w.isConnected) { return; } w.classList.add('hit'); if (W3) { kw3Ko('hit'); } if (window.__sisteMobOld) { kqCue('siste'); } else { try { /*SISTEMOB1*/ var smP = H.players.filter(function (q) { return q && !q.kon; }).slice().sort(function (x, y) { return (y.s || 0) - (x.s || 0); }), smL = smP[0]; kqCue('siste', smL && (smL.s || 0) > 0 ? smL.k : '', (/Dobbel/i.test(String(label) + ' ' + String(sub)) ? 'x2|' : '-|') + smP.map(function (q) { return q.k + ':' + Math.max(0, (smL.s || 0) - (q.s || 0)); }).join(','), smL ? smL.n : ''); } catch (e) { kqCue('siste'); } } try { SFX.play('bang'); SFX.play('sting'); SFX.play('kqcrowd', 0.9); } catch (e) {} if (typeof twHit === 'function') { twHit(w, 640, 330, ['#FF7A3D', '#FFD166', '#F6F1E7', '#E2453C']); } });
   later(1650, function () { try { SFX.play('stamp'); } catch (e) {} });
   try { await wait(2900); w.classList.add('out'); await wait(380); } finally { if (W3) { kw3Stop(); } setTimeout(function () { if (w.parentNode) { w.remove(); } }, 600); }
 }
@@ -24072,7 +24072,7 @@ function kqPhoneCue(root, ps, me) {
     ko: mine ? ['k', '🥊', 'KNOCKOUT!', 'Alle stemte på deg', [60, 40, 60, 40, 300]] : hit ? ['x', '💫', 'K.O.', 'Du ble slått ut', [450]] : ['k', '🥊', 'KNOCKOUT!', nm + ' tok alle stemmene', [80]],
     leder: mine ? ['l', '👑', 'Du leder!', 'Kronen er din', [60, 40, 60, 40, 260]] : hit ? ['x', '📉', 'Forbikjørt!', nm + ' tok ledelsen', [300]] : ['l', '👑', 'Ny leder!', nm, [90]],
     trailer: ['t', '🎬', nm || 'Neste spill', c.k2 || 'Se på TV-en!', [40]],
-    siste: ['s', '🔥', 'Siste runde', 'Dobbel poeng!', [100, 60, 100, 60, 100]],
+    siste: /^(x2|-)\|/.test(String(c.k2 || '')) ? (function () { var sp = String(c.k2).split('|'), x2 = sp[0] === 'x2', g = null; (sp[1] || '').split(',').forEach(function (z) { var a = z.split(':'); if (me && a[0] === me) { g = +a[1]; } }); if (mine) { return ['v', '👑', 'Du leder!', x2 ? 'Dobbel poeng nå. Hold unna!' : 'Hold unna i siste runde', [100, 60, 100, 60, 300]]; } return ['s', '🔥', 'Siste runde', (g === 0 && c.k ? 'Delt ledelse. Alt avgjøres nå' : g != null && c.k ? g + ' poeng bak ' + nm : 'Alt avgjøres nå') + (x2 ? ' · dobbel poeng!' : ''), [100, 60, 100, 60, 100]]; })() : ['s', '🔥', 'Siste runde', 'Dobbel poeng!', [100, 60, 100, 60, 100]],
     vinner: mine ? ['v', '🏆', 'Du vant!', 'Kveldens elg', [80, 50, 80, 50, 80, 50, 400]] : ['v', '🏆', nm + ' vant!', 'Kveldens elg', [120]],
     /*MOBCUE1*/ runde: mine ? ['l', '🏅', 'Rundens elg!', c.k2 || 'Runden var din', [60, 40, 60, 40, 260]] : ['l', '🏅', 'Rundens elg', nm, [90]],
     sab: mine ? ['k', '😈', 'Truffet!', 'Hevnen var søt', [60, 40, 220]] : hit ? ['x', '🎯', 'PANG!', nm + ' saboterte deg', [400]] : ['k', '🎯', 'Sabotasje!', nm + ' slo til', [80]],
