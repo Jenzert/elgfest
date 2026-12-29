@@ -19560,6 +19560,8 @@ function elgLiv(K, t) { var e = K.e, eg = K.eg; if (!e || !eg || window.__elgLiv
   if (!eg.visible) { return; }
   elgInn(K, eg); elgVert(K, e, t);
   var tf = null; if (K.heroI != null && K.heroI >= 0 && K.figs[K.heroI]) { tf = K.figs[K.heroI]; } else { K.figs.forEach(function (f) { if (f.win && !tf) { tf = f; } }); if (!tf && K.aimI >= 0) { tf = K.figs[K.aimI]; } }
+  /* ELG8: ved vekta grubler elgen mens brikkene faller, ser så på skåla som vant og ler (eller får sjokk ved helt likt) og nikker. window.__elg8Old = gammel. */
+  if (!window.__elg8Old && K.mode === 'scale' && K.pans && !(K.heroI != null && K.heroI >= 0)) { var m8 = 'tenke'; if (K.balEnd != null && K.balEnd >= 0 && t >= K.balEnd) { m8 = K.balWin >= 0 ? 'ler' : 'sjokk'; if (K.balWin >= 0 && K.pans[K.balWin]) { tf = { x: K.pans[K.balWin].g.position.x }; } if (K.__eg8N !== K.t0) { K.__eg8N = K.t0; try { e.set('nodAt', performance.now() + 200); } catch (e8) {} } } else if (t < 0.6) { m8 = ''; } if (m8 && K.__eg3M !== m8) { K.__eg3M = m8; try { e.set('mood', m8); } catch (e9) {} } }
   /* ELG6: i Tegnestafett følger elgen arket med blikket og nikker til hver som får det (før: stirret rett fram). window.__elg6Old = gammel. */
   if (!window.__elg6Old && K.mode === 'chain' && K.ch && K.ch.n != null && K.ch.n >= 0 && K.figs[K.ch.n] && !(K.heroI != null && K.heroI >= 0)) { tf = K.figs[K.ch.n]; if (K.__eg6N !== K.ch.n + ':' + K.t0) { K.__eg6N = K.ch.n + ':' + K.t0; try { e.set('nodAt', performance.now() + 120); } catch (e3) {} } }
   var want = tf ? Math.max(-1, Math.min(1, (tf.x - eg.position.x) / 7)) : 0.25; K.__egL = (K.__egL == null ? want : K.__egL + (want - K.__egL) * 0.08); try { e.set('lookAt', K.__egL); } catch (e1) {}
