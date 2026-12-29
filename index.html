@@ -30625,6 +30625,30 @@ html #dmBox .dmdots > span > b.dgTk{opacity:1!important}
 #dgPris.fast .dgPrIn{transition:none}
 /*AWV2: pristavlene på sluttscenen krymper litt, så de ikke dekker ansiktet til elgdama til venstre*/
 html #awBox{scale:.78;transform-origin:0 0;top:30px;left:28px}
+/*LOB1: stegstripe, større QR mens få er inne, ankomstbanner*/
+html.dgLbOn #s-lobby #joinTxt{display:none}
+#s-lobby #dgLbSteps{display:flex;gap:10px;margin:4px 0 8px;width:600px;animation:dgLbIn .5s ease both}
+@keyframes dgLbIn{from{opacity:0;transform:translateY(-6px)}}
+#dgLbSteps .st{flex:1;display:flex;align-items:center;gap:9px;padding:7px 10px;border-radius:14px;background:rgba(20,14,40,.72);border:1.5px solid rgba(255,255,255,.12);box-shadow:0 6px 16px rgba(0,0,0,.35);min-width:0}
+#dgLbSteps .st i{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:900 17px/1 var(--display,system-ui);font-style:normal;color:#1a1430;background:#3dd9c1;box-shadow:0 3px 0 #1d8f7e}
+#dgLbSteps .st:nth-child(2) i{background:#ffb547;box-shadow:0 3px 0 #b5781c}#dgLbSteps .st:nth-child(3) i{background:#ff8fa3;box-shadow:0 3px 0 #b54d61}
+#dgLbSteps .st span{display:flex;flex-direction:column;min-width:0}
+#dgLbSteps .st b{font:800 15px/1.15 var(--display,system-ui);color:#f6f1e7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#dgLbSteps .st small{font-size:11.5px;line-height:1.2;color:#cfc6ea;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#dgLbSteps .st.go{flex:2.2;border-color:rgba(255,211,107,.6);background:linear-gradient(90deg,rgba(70,48,10,.8),rgba(20,14,40,.72))}
+#dgLbSteps .st.go i{background:#ffd36b;box-shadow:0 3px 0 #a37a1a;font-size:16px}
+#dgLbSteps .st.sm i{background:rgba(255,255,255,.18);color:#fff;box-shadow:none}
+html.dgLbFew #s-lobby #qrJoin{transform:scale(1.28);transform-origin:50% 40%;z-index:4;transition:transform .5s cubic-bezier(.2,1.4,.4,1)}
+html.dgLbFew #s-lobby #qrJoin::after{content:"";position:absolute;inset:-6px;border-radius:14px;border:3px solid #3dd9c1;animation:dgQrRing 1.8s ease-out infinite;pointer-events:none}
+@keyframes dgQrRing{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(1.18)}}
+#s-lobby #qrJoin{transition:transform .5s ease}
+#s-lobby #dgLbHi{position:absolute;left:50%;top:438px;transform:translateX(-50%);z-index:30;display:flex;align-items:center;gap:10px;padding:10px 18px 10px 12px;border-radius:999px;background:#fffdf6;color:#1a1430;border:3px solid var(--pc);box-shadow:0 12px 30px rgba(0,0,0,.5),0 0 0 6px color-mix(in srgb,var(--pc) 30%,transparent);animation:dgHiIn .5s cubic-bezier(.2,1.6,.4,1) both;pointer-events:none;white-space:nowrap}
+#s-lobby #dgLbHi.out{animation:dgHiOut .45s ease both}
+@keyframes dgHiIn{from{opacity:0;transform:translateX(-50%) translateY(16px) scale(.7)}}@keyframes dgHiOut{to{opacity:0;transform:translateX(-50%) translateY(-12px) scale(.9)}}
+#dgLbHi .cf{font-size:24px}#dgLbHi b{font:900 20px/1 var(--display,system-ui)}#dgLbHi small{font-size:13px;font-weight:700;color:#5d5478;padding-left:8px;border-left:2px solid #e5dcc8}
+#dgLbSteps .st:first-child{flex:1.55}
+#dgLbSteps .st:nth-child(2),#dgLbSteps .st:nth-child(3){flex:1}
+#dgLbSteps .st b{font-size:14.5px}
 
 </style>
 <script id="studioJs">/* STUDIO: legger studio-lagene inn i #stage .bg og slår dem på utenfor lobbyen */
@@ -35641,6 +35665,47 @@ setInterval(function () {
     var tiles = sw.querySelectorAll('#wStage > .fig');
     /*kilden viser allerede KLAR! over den som har levert, så ingen egen konvolutt*/
   }, 300);
+})();
+/*LOB1: TV-lobbyen – «Slik blir du med» i tre steg i stedet for én liten tekstlinje, større QR med pulsring mens færre enn 3 gjester er inne,
+  Når nok er inne, sier stripa hvem som er sjef og hva hen trykker*/
+(function () {
+  var E = window.__elg; if (!E || !E.H) { return; }
+  var VIP = null, strip = null, seen = null, toastT = 0;
+  var oX = window.__psX; window.__psX = function (ps, H) { if (oX) { try { oX(ps, H); } catch (e) {} } try { VIP = ps.vip || null; } catch (e) {} };
+  function esc(t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function toast(p, n) {
+    var lb = document.getElementById('s-lobby'); if (!lb) { return; }
+    var t = document.getElementById('dgLbHi'); if (t) { t.remove(); }
+    t = document.createElement('div'); t.id = 'dgLbHi'; t.style.setProperty('--pc', p.c || '#3DD9C1');
+    t.innerHTML = '<span class="cf">🎉</span><b>' + esc(p.n) + ' er med!</b><small>' + n + ' av 8 plasser</small>'; lb.appendChild(t);
+    clearTimeout(toastT); toastT = setTimeout(function () { t.classList.add('out'); setTimeout(function () { t.remove(); }, 450); }, 3200);
+  }
+  setInterval(function () {
+    var H = E.H, lb = document.getElementById('s-lobby'), jt = document.getElementById('joinTxt'), html = document.documentElement;
+    var on = H.phase === 'lobby' && lb && lb.classList.contains('on') && jt;
+    if (!on) { html.classList.remove('dgLbFew', 'dgLbOn'); return; }
+    html.classList.add('dgLbOn');
+    var hum = H.players.filter(function (p) { return !p.bot; }), few = hum.length < 3;
+    html.classList.toggle('dgLbFew', few);
+    // ankomst
+    var ks = {}; H.players.forEach(function (p) { ks[p.k] = 1; });
+    /*kilden har eget «X er med!»-banner øverst, så ikke vårt eget i tillegg*/
+    seen = {}; hum.forEach(function (p) { seen[p.k] = 1; });
+    // stegstripe
+    if (!strip || !strip.isConnected) { strip = document.createElement('div'); strip.id = 'dgLbSteps'; jt.parentNode.insertBefore(strip, jt.nextSibling); }
+    var url = (jt.querySelector('b') || {}).textContent || '';
+    var vp = H.players.filter(function (p) { return p.k === VIP; })[0];
+    var key = (few ? 'f' : 'r') + url + (vp ? vp.n : '') + hum.length;
+    if (strip.dataset.k === key) { return; } strip.dataset.k = key;
+    if (few) {
+      strip.innerHTML = '<div class="st"><i>1</i><span><b>Skann QR-en</b><small>' + (url ? 'eller gå til ' + esc(url) : 'med mobilkameraet') + '</small></span></div>' +
+        '<div class="st"><i>2</i><span><b>Skriv navn</b><small>og velg figur</small></span></div>' +
+        '<div class="st"><i>3</i><span><b>👑 Sjef starter</b><small>' + (hum.length ? hum.length + ' inne · trenger 3' : 'første som kommer inn, blir sjef') + '</small></span></div>';
+    } else {
+      strip.innerHTML = '<div class="st go"><i>👑</i><span><b>' + (vp ? esc(vp.n) + ' er sjef' : 'Sjefen') + '</b><small>trykker «Alle er med!» på mobilen når alle har kommet</small></span></div>' +
+        '<div class="st sm"><i>+</i><span><b>Flere?</b><small>' + (url ? esc(url) : 'Skann QR-en') + '</small></span></div>';
+    }
+  }, 400);
 })();
 
 </script>
