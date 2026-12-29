@@ -15393,7 +15393,7 @@ var gw = h('div', 'pistol srxgun'); gw.innerHTML = PISTOL_SVG; stage.appendChild
 var fT1 = performance.now(); (function follow() { if (live && (!gw.isConnected || performance.now() - fT1 > 30000)) { live = false; try { gw.remove(); } catch (e) {} } if (!live) { return; } var q = elgHand(); gw.style.left = (q.x - 50) + 'px'; gw.style.top = (q.y - 78) + 'px'; gw.style.transform = 'rotate(' + (-4 - 30 * kick) + 'deg)'; kick *= 0.86; requestAnimationFrame(follow); })();
 await srW(400); gw.classList.add('on'); fig.classList.add('srxlook');
 if (fk) { fig = await srFakeOut(x, hero, fig, gw, cap2, fp, p); }
-await srW(900); SFX.play('tick'); x.classList.add('slow'); if (kinoOk()) { kinoTension(x); } say(pick(RAAD_LINES.last), 'lur');
+await srW(900); SFX.play('tick'); x.classList.add('slow'); if (kinoOk()) { kinoTension(x); if (!window.__mobCueOld) { try { kqCue('puls', p.k); } catch (e) {} } } say(pick(RAAD_LINES.last), 'lur');
 await srW(1900);
 // d) PANG i sakte film
 var g0 = stagePos(gw), m = { x: g0.x + g0.w * 0.96, y: g0.y + g0.h * 0.33 }, hq = stagePos(fig), hx = hq.x + hq.w * 0.5, hy = hq.y + hq.h * 0.26;
@@ -23542,6 +23542,7 @@ function kqPhoneCue(root, ps, me) {
     /*MOBCUE10*/ drum: (function () { var d = Math.max(400, Math.min(4000, +c.k2 || 1200)), vb = []; for (var tq = 0; tq < d; tq += 70) { vb.push(35, 35); } return ['s', '🥁', 'Spenning …', 'Trommevirvel på TV-en', vb, d + 200]; })(),
     /*MOBCUE11*/ lys: (function () { var d = Math.max(800, Math.min(5000, +c.k2 || 3080)), u = d / 3080, vb = [0, Math.round(500 * u)]; for (var q = 0; q < 5; q++) { vb.push(40, Math.round((q < 4 ? 380 : 860) * u)); } vb.push(450); return ['s', '🚦', 'Startlys', 'Gjør deg klar …', vb, d]; })(),
     /*MOBCUE12*/ kred: (function () { var L = String(c.k2 || '').split(','), r = me ? L.indexOf(me) : -1; return ['v', '🎬', 'Takk for i kveld!', r >= 0 ? 'Du endte på ' + (r + 1) + '. plass av ' + L.length : 'Se rulleteksten på TV-en', [80, 60, 80, 60, 300], 6000]; })(),
+    /*MOBCUE13*/ puls: mine ? ['x', '💓', 'Dunk dunk', 'Alle ser på deg', [70, 190, 70, 490, 70, 190, 70, 410, 70, 130, 70], 1900] : null,
     felt: mine ? ['f', '🫎', 'FELT', 'Du er ute av Skogsrådet', [500, 250, 500]] : ['f', '🫎', 'FELT', nm + ' er ute', [140]]
   }[c.t];
   if (!S) { return; }
