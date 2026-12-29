@@ -30741,6 +30741,9 @@ html .sfvg.many .sfvc .dgSfD canvas{width:76px;height:76px}
 html .sfvg.many .sfvc .dgSfD.n2 canvas{width:66px;height:66px}
 html .sfvg.many .sfvc .dgSfD.n2 canvas + canvas{margin-left:18px}
 html .sfvg.many .sfvc .vt{min-height:34px}
+/*DLM2b: Elgdilemma-banneret dekker hele bredden (sluttet midt i ringen, og «KVELDENS KAMP» stakk ut)*/
+#stage .bg #dgDmBand{width:100%;overflow:hidden}
+#stage .bg #dgDmBand b{overflow:hidden}
 
 </style>
 <script id="studioJs">/* STUDIO: legger studio-lagene inn i #stage .bg og slår dem på utenfor lobbyen */
@@ -35063,7 +35066,7 @@ setInterval(function () {
 setInterval(function () {
   var E = window.__elg, st = document.getElementById('stage'); if (!E || !E.H || !st) { return; }
   var want = E.H.game === 'dilem' && st.dataset.kulisse === 'arena' && E.H.phase !== 'lobby', bg = st.querySelector('.bg'), el = document.getElementById('dgDmBand');
-  if (want && bg && !el) { el = document.createElement('div'); el.id = 'dgDmBand'; el.innerHTML = '<b>ELGFEST <i>✦</i> ELGDILEMMA</b><b class="rf">ELGFEST <i>✦</i> ELGDILEMMA</b>'; bg.appendChild(el); }
+  if (want && bg && !el) { el = document.createElement('div'); el.id = 'dgDmBand'; var bt = 'ELGFEST <i>✦</i> ELGDILEMMA <i>✦</i> HVA VILLE DU HELST? <i>✦</i> ELGFEST <i>✦</i> ELGDILEMMA <i>✦</i> FLOKK ELLER EINSTØING? <i>✦</i> ELGFEST <i>✦</i> ELGDILEMMA'; el.innerHTML = '<b>' + bt + '</b><b class="rf">' + bt + '</b>'; /*DLM2b: hele bredden*/ bg.appendChild(el); }
   else if (!want && el) { el.remove(); }
 }, 400);
 /*SRV1: Skogsrådet TV – siste 10 s av avstemningen: klokka pulserer rødt, rød kant, ulveøyne i skogkanten*/
