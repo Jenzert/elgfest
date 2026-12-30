@@ -20014,6 +20014,8 @@ kw3HeroFrame = function (t, dt) {
   if (K.mode === 'ko' && K.eg && !window.__elgKoOld && !(K.heroI != null && K.heroI >= 0)) { K.eg.visible = true; if (K.eKey) { K.eKey.intensity = 3; } }
   /* ELGMP1: elgen er dommer ved målstreken i fotofinishen, etterforsker ved oppstillingen i Elgposter og står ved spilleautomaten i «Elgen blander» (før: ikke med, sto utenfor bildet). Går ut i blitsen idet vinneren/spionen avsløres (kameraet kjører da inn og ville kuttet ham). window.__elgMpOld = gammel. */
   if ((K.mode === 'pho' || (window.__elgMpModes || ['spy', 'slot', 'scale']).indexOf(K.mode) >= 0) && K.eg && !window.__elgMpOld && !(K.heroI != null && K.heroI >= 0) && K.cam) { if (K.mode !== 'pho' && K.__mpT !== K.t0) { K.__mpT = K.t0; K.eg.visible = true; try { elgInn(K, K.eg); } catch (e) {} } var mpV = K.__mpV || (K.__mpV = new THREE.Vector3()); K.eg.getWorldPosition(mpV); mpV.y += 1.2; mpV.project(K.cam); if (K.__mpHT !== K.t0) { K.__mpHT = K.t0; try { var mpB = new THREE.Box3().setFromObject(K.eg); K.__mpH = mpB.max.y - K.eg.getWorldPosition(new THREE.Vector3()).y; } catch (e) { K.__mpH = 3; } } var mpX = mpV.x; K.eg.getWorldPosition(mpV); mpV.y += K.__mpH || 3; mpV.project(K.cam); var mpIn = mpX > -0.9 && mpX < 0.9 && mpV.y < 0.96 && !(K.won >= 0 && t - K.won > 0.05 && (K.mode !== 'spy' || window.__elg9Old)); K.eg.visible = mpIn; if (K.eKey) { K.eKey.intensity = mpIn ? 3 : 0; } }
+  /* PULT1: programlederelgen står bak en konferansierpult (mørkt tre, gullkant). Før sto han i hel figur med lang, tynn kropp og jeans ved siden av de knubbete figurene, og i totalbildet var hodet bare ~60 px. Pulten følger elgen (ikke hoppet), elgen løftes litt og blir 12 % større. window.__pultOld = gammel. */
+  try { pultFrame(K); } catch (e) {}
   /* KRONE1: lederkronen var metall uten noe å speile (nesten svart). Nå gull som lyser av seg selv. window.__kroneOld = gammel. */
   if (K.crown && K.__crG == null) { K.__crG = 1; var gm = null; K.crown.traverse(function (o) { if (o.isMesh && o.material && o.material.metalness === 1) { gm = o.material; } }); if (gm) { K.__crM = gm; K.__crV = [gm.metalness, gm.roughness, gm.emissive.getHex(), gm.emissiveIntensity]; } }
   if (K.__crM) { var crO = !!window.__kroneOld, gm2 = K.__crM; if (K.__crO !== crO) { K.__crO = crO; if (crO) { gm2.metalness = K.__crV[0]; gm2.roughness = K.__crV[1]; gm2.emissive.setHex(K.__crV[2]); gm2.emissiveIntensity = K.__crV[3]; } else { gm2.metalness = 0.55; gm2.roughness = 0.3; gm2.emissive.setHex(0x8a5a10); gm2.emissiveIntensity = 0.75; } } }
@@ -20094,6 +20096,27 @@ function elgSay(K, eg, t) {
 }
 
 // ELG2: programlederelgen står ytterst til venstre, og i totalbildene ble geviret kuttet av bildekanten. Ved starten av hver scene måles hvor langt elgen stikker ut, og han flyttes inn akkurat nok (maks 1,8), en gang per scene, så han ikke glir. window.__elg2Old = gammel.
+function pultFrame(K) {
+  var eg = K.eg; if (!eg) { return; }
+  var off = !!window.__pultOld || ['pho', 'spy', 'slot', 'scale', 'gavel', 'ko', 'sab'].indexOf(K.mode) >= 0 || (K.__egR && !window.__egROld);
+  if (!K.__pult) { if (off) { return; }
+    var g = new THREE.Group(), wood = new THREE.MeshStandardMaterial({ color: 0x3b2116, roughness: 0.5, metalness: 0.05 }), dark = new THREE.MeshStandardMaterial({ color: 0x1c0f0a, roughness: 0.6, metalness: 0.05 }), gold = new THREE.MeshStandardMaterial({ color: 0xd6a646, roughness: 0.32, metalness: 0.6, emissive: 0x5a3a08, emissiveIntensity: 0.6 });
+    function bx(w, h, d, m, x, y, z) { var o = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); o.position.set(x, y, z); o.castShadow = false; o.receiveShadow = false; g.add(o); return o; }
+    var PH = window.__pultH || 2.25, PW = 2.0;
+    bx(PW, PH - 0.12, 0.8, wood, 0, (PH - 0.12) / 2, 0); bx(PW + 0.25, 0.12, 1.0, dark, 0, PH - 0.05, 0.05); bx(PW + 0.3, 0.05, 1.05, gold, 0, PH - 0.12, 0.05);
+    bx(PW - 0.4, PH * 0.56, 0.04, dark, 0, PH * 0.5, 0.42); bx(PW - 0.3, 0.05, 0.05, gold, 0, PH * 0.78 + 0.03, 0.44); bx(PW - 0.3, 0.05, 0.05, gold, 0, PH * 0.22 - 0.03, 0.44); bx(0.05, PH * 0.56 + 0.1, 0.05, gold, -(PW - 0.35) / 2, PH * 0.5, 0.44); bx(0.05, PH * 0.56 + 0.1, 0.05, gold, (PW - 0.35) / 2, PH * 0.5, 0.44);
+    bx(PW + 0.2, 0.12, 0.95, dark, 0, 0.06, 0); bx(0.42, 0.42, 0.06, gold, 0, PH * 0.5, 0.46).rotation.z = Math.PI / 4;
+    K.sc.add(g); K.__pult = g; K.__pultS = null;
+  }
+  var P = K.__pult, on = !off && eg.visible;
+  var inner = eg.children[0]; if (inner && K.__pultS == null) { K.__pultS = inner.scale.x; K.__pultY = inner.position.y; }
+  if (inner && K.__pultS != null) { var sc = on ? K.__pultS * 1.12 : K.__pultS; if (inner.scale.x !== sc) { inner.scale.setScalar(sc); inner.position.y = on ? K.__pultY * 1.12 : K.__pultY; } }
+  P.visible = on; if (!on) { return; }
+  var y0 = K.__egY0 != null ? K.__egY0 : eg.rotation.y, R1 = K.__egR && !window.__egROld, yw = R1 ? -y0 : y0;
+  if (K.__pultT !== K.t0 || K.__pultEx !== eg.position.x) { K.__pultT = K.t0; K.__pultEx = eg.position.x; try { var hy0 = eg.position.y; eg.position.y = 0; eg.updateMatrixWorld(true); var bb = new THREE.Box3(), vv = new THREE.Vector3(); eg.traverseVisible(function (o) { if (o.isMesh) { var b2 = new THREE.Box3().setFromObject(o); if (b2.max.y < 2.6 && b2.min.y > -0.2 && b2.max.x - b2.min.x < 1.4 && b2.max.z - b2.min.z < 1.4) { bb.union(b2); } } }); eg.position.y = hy0; if (!bb.isEmpty()) { bb.getCenter(vv); K.__pultC = [vv.x - eg.position.x, vv.z - eg.position.z, bb.max.z - eg.position.z]; } } catch (e) {} }
+  var C = K.__pultC || [0, 0, 0.4], cx = eg.position.x + C[0], cz = eg.position.z + C[1], CP = K.__pultCam || (K.__pultCam = [0.6, 16.7]); if (K.__pultT2 !== K.t0 && K.cam) { K.__pultT2 = K.t0; CP[0] = K.cam.position.x; CP[1] = K.cam.position.z; } var dx = CP[0] - cx, dz = CP[1] - cz, dl = Math.hypot(dx, dz) || 1, dd = Math.max(0.75, C[2] - C[1] + 0.45); dx /= dl; dz /= dl; P.rotation.y = Math.atan2(dx, dz); P.position.set(cx + dx * dd + 0.12, 0, cz + dz * dd);
+}
+
 function elgInn(K, eg) {
   if (window.__elg2Old) { return; }
   if (K.__eg2X0 == null) { K.__eg2X0 = eg.position.x; }
