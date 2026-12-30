@@ -30994,6 +30994,13 @@ html.dgAutoOn #pvBox{opacity:0!important;visibility:hidden!important}
 #s-lobby .row:has(> #dgPrBtn:not([hidden])) > .btn2{padding-left:13px;padding-right:13px;font-size:14.5px}
 #s-lobby .row:has(> #dgPrBtn:not([hidden])) > .btn{padding-left:20px;padding-right:20px}
 #s-lobby .row > #dgPrBtn{background:linear-gradient(180deg,#ffe08a,#e9b43c);color:#3a2604;border-color:#b98a1f;opacity:1}
+/*VELK2*/
+#stage > #dgTag{position:absolute;left:166px;top:27px;z-index:5;display:none;flex-direction:column;gap:3px;pointer-events:none;max-width:330px}
+#stage > #dgTag.on{display:flex;animation:dgVkT .5s ease both}
+#stage > #dgTag b{font:800 14.5px/1.2 var(--body,system-ui);color:#F6F1E7;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+#stage > #dgTag span{font:600 11.5px/1.3 var(--body,system-ui);color:#bfb4e0;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+#stage > #dgTag.hum span{display:none}
+@keyframes dgVkT{from{opacity:0;transform:translateX(-8px)}}
 
 </style>
 <script id="studioJs">/* STUDIO: legger studio-lagene inn i #stage .bg og slår dem på utenfor lobbyen */
@@ -36181,6 +36188,85 @@ window.__s8GT = Object.assign(window.__s8GT || {}, {
     window.addEventListener('resize', kick); kick();
   }
   hook();
+})();
+/*VELK1: helt ny person åpner lenken på mobilen uten kode (f.eks. fra traileren) – kort forklaring først: hva Elgfest er, at det trengs en stor skjerm, hvordan vennene blir med*/
+(function () {
+  if (window.__velkAv) { return; }
+  function seen() { try { return localStorage.getItem('elgfest-velk') || localStorage.getItem('elgfest-intro') || localStorage.getItem('elgLook'); } catch (e) { return 1; } }
+  var shown = (location.origin + location.pathname).replace(/^https?:\/\//, '').replace(/index\.html$/, '').replace(/\/$/, '');
+  var BASE = location.origin + location.pathname;
+  var css = document.createElement('style'); css.textContent = [
+    '#dgVelk{position:fixed;inset:0;z-index:9000;overflow:auto;-webkit-overflow-scrolling:touch;background:radial-gradient(120% 70% at 50% 0%,#3a2a66 0%,#1a1430 55%,#120e22 100%);color:#F6F1E7;font-family:var(--body,system-ui,sans-serif);display:flex;flex-direction:column;padding:max(18px,env(safe-area-inset-top)) 20px max(18px,env(safe-area-inset-bottom));box-sizing:border-box;animation:dgVkIn .35s ease both}',
+    '#dgVelk .lg{font:900 22px/1 var(--display,inherit);color:#FFD166;letter-spacing:.01em}',
+    '#dgVelk .hero{display:flex;justify-content:center;gap:10px;margin:14px 0 6px;font-size:44px;line-height:1}',
+    '#dgVelk .hero span{display:grid;place-items:center;width:64px;height:64px;border-radius:18px;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}',
+    '#dgVelk .hero span.tv{width:104px;font-size:50px;background:linear-gradient(160deg,#3DD9C1,#2a8f9f);box-shadow:0 6px 18px rgba(61,217,193,.35)}',
+    '#dgVelk h1{margin:12px 0 6px;font:900 27px/1.12 var(--display,inherit);letter-spacing:-.01em}',
+    '#dgVelk h1 em{font-style:normal;color:#3DD9C1}',
+    '#dgVelk p.sub{margin:0 0 14px;font-size:15.5px;line-height:1.4;color:#cfc6e8}',
+    '#dgVelk ol{list-style:none;margin:0 0 16px;padding:0;display:flex;flex-direction:column;gap:9px}',
+    '#dgVelk li{display:flex;gap:12px;align-items:center;padding:11px 13px;border-radius:16px;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);font-size:15px;line-height:1.3}',
+    '#dgVelk li i{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;font:900 15px/1 var(--display,inherit);font-style:normal;color:#1A1430;background:#FFD166}',
+    '#dgVelk li b{display:block;font-size:16px;color:#fff}',
+    '#dgVelk li u{text-decoration:none;color:#3DD9C1;font-weight:800;word-break:break-all}',
+    '#dgVelk .bt{margin-top:auto;display:flex;flex-direction:column;gap:10px;padding-top:6px}',
+    '#dgVelk button{font:800 17px var(--body,inherit);border:0;border-radius:999px;min-height:52px;padding:12px 18px;cursor:pointer}',
+    '#dgVelk button.a{background:#FFD166;color:#1A1430;box-shadow:0 5px 0 #c99a2e}',
+    '#dgVelk button.b{background:rgba(255,255,255,.1);color:#F6F1E7;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.22)}',
+    '#dgVelk small.ft{display:block;margin-top:10px;text-align:center;font-size:12.5px;color:#9f95c0}',
+    '@media (max-height:640px){#dgVelk .hero{margin-top:6px;font-size:36px}#dgVelk .hero span{width:52px;height:52px}#dgVelk .hero span.tv{width:84px}#dgVelk h1{font-size:23px;margin-top:8px}#dgVelk li{padding:8px 11px}#dgVelk p.sub{margin-bottom:10px}}',
+    '@keyframes dgVkIn{from{opacity:0;transform:translateY(10px)}}'
+  ].join('\n');
+  var shownNow = false;
+  function close(focus) {
+    try { localStorage.setItem('elgfest-velk', '1'); } catch (e) {}
+    var v = document.getElementById('dgVelk'); if (v) { v.remove(); }
+    if (focus) { var ci = document.getElementById('codeIn'); if (ci) { try { ci.focus(); } catch (e) {} } }
+  }
+  function show() {
+    if (document.getElementById('dgVelk')) { return; }
+    if (!css.parentNode) { (document.head || document.documentElement).appendChild(css); }
+    var v = document.createElement('div'); v.id = 'dgVelk'; v.setAttribute('role', 'dialog'); v.setAttribute('aria-label', 'Hva er Elgfest?');
+    v.innerHTML = '<div class="lg">Elgfest</div>' +
+      '<div class="hero"><span>📱</span><span class="tv">📺</span><span>📱</span></div>' +
+      '<h1>Festspill på <em>TV-en</em>.<br>Alle spiller på <em>mobilen</em>.</h1>' +
+      '<p class="sub">16 korte spill for 3–8 venner, med elgen som programleder. Ingen app og ingen konto.</p>' +
+      '<ol><li><i>1</i><span><b>Åpne Elgfest på en stor skjerm</b>PC, Mac eller TV med nettleser: <u>' + shown + '</u></span></li>' +
+      '<li><i>2</i><span><b>Vennene skanner QR-koden</b>med kameraet på mobilen, og skriver navnet sitt</span></li>' +
+      '<li><i>3</i><span><b>Elgen leder showet</b>Dere svarer, tegner og stemmer på mobilen</span></li></ol>' +
+      '<div class="bt"><button type="button" class="a">Jeg har en kode fra TV-en</button><button type="button" class="b">Send lenken til PC-en</button></div>' +
+      '<small class="ft">Er dere allerede i gang? Skann QR-koden på TV-en, så kommer du rett inn.</small>';
+    document.body.appendChild(v); shownNow = true;
+    var bs = v.querySelectorAll('button');
+    bs[0].addEventListener('click', function () { close(true); });
+    bs[1].addEventListener('click', function () {
+      var data = { title: 'Elgfest', text: 'Åpne Elgfest på PC-en eller TV-en:', url: BASE };
+      if (navigator.share) { navigator.share(data).catch(function () {}); return; }
+      try { navigator.clipboard.writeText(BASE).then(function () { bs[1].textContent = 'Lenke kopiert!'; }, function () { bs[1].textContent = shown; }); } catch (e) { bs[1].textContent = shown; }
+    });
+  }
+  function tick() {
+    if (shownNow) { var v = document.getElementById('dgVelk'); if (v && (/kode=/.test(location.hash) || !document.getElementById('codeIn'))) { v.remove(); } return; }
+    if (seen() || /kode=/.test(location.hash) || !/mobil|phone/.test(location.hash)) { return; }
+    var ci = document.getElementById('codeIn'); if (!ci || (ci.value || '').length) { return; }
+    show();
+  }
+  setInterval(tick, 600); setTimeout(tick, 200);
+  window.__velkVis = function () { try { localStorage.removeItem('elgfest-velk'); } catch (e) {} shownNow = false; show(); };
+})();
+/*VELK2: TV-lobbyen sier hva Elgfest er (ved logoen), og før noen har blitt med: at Mac/PC kan kobles til TV-en*/
+(function () {
+  var E = window.__elg; if (!E || !E.H) { return; }
+  var st = document.getElementById('stage'); if (!st) { return; }
+  var t = document.createElement('div'); t.id = 'dgTag';
+  t.innerHTML = '<b>Festspill på TV-en. Alle spiller på mobilen.</b><span>Mac eller PC? Koble den til TV-en med HDMI, eller trykk «Cast til TV».</span>';
+  st.appendChild(t);
+  setInterval(function () {
+    var H = E.H, on = document.documentElement.classList.contains('dgLbOn') && H.phase === 'lobby';
+    t.classList.toggle('on', !!on);
+    var hum = H.players.filter(function (p) { return !p.bot; }).length;
+    t.classList.toggle('hum', hum > 0);
+  }, 700);
 })();
 
 </script>
