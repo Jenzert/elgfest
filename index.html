@@ -7361,7 +7361,7 @@ m.customProgramCacheKey = function () { return 'dvfur'; };
 var sm = new THREE.Mesh(mesh.geometry, m); sm.castShadow = false; sm.receiveShadow = false; sm.renderOrder = i; mesh.add(sm); out.push(sm); })(i / N); }
 return out;
 }
-var COAT = { base: 0x0a0002, tip: 0x700012, len: 0.2, rep: [26, 18], n: 9, grav: 0.4 }, FLUFF = { base: 0x040304, tip: 0x34303c, len: 0.62, rep: [14, 10], n: 13, grav: 0.9, shag: 1 };
+var COAT = { base: 0x0a0002, tip: 0x700012, len: 0.2, rep: [26, 18], n: 9, grav: 0.4 }, FLUFF = { base: 0x040304, tip: window.__ikkeDvLiv ? 0x34303c : 0x8c8088, len: 0.62, rep: [14, 10], n: 13, grav: 0.9, shag: 1 };
 var knit = g('knitMat'), slv = g('sleeveMat'), cuff = g('cuffMat'), colO = g('collarOut'), colI = g('collarIn'), tt = g('topTube'), torso = null, coatMeshes = [], cuffMeshes = [];
 rig.traverse(function (o) { if (!o.isMesh || !o.material) { return; } if (o.material === knit || o.material === slv) { coatMeshes.push(o); } else if (o.material === cuff) { if (o.geometry && o.geometry.type === 'LatheGeometry') { o.visible = false; } else { cuffMeshes.push(o); } } if (o.material === knit && !torso) { torso = o; } });
 coatMeshes.forEach(function (o) { shells(o, o === torso ? COAT : { base: COAT.base, tip: COAT.tip, len: 0.18, rep: [10, 14], n: 9, grav: 0.3 }); });
@@ -7468,7 +7468,7 @@ var ew = g('eyeWhite'); if (ew) { ew.color.setHex(0xd9b49a); }
 function makeDevilStar(THREE, scene, R) {
 var dummyCam = new THREE.PerspectiveCamera(34, 16 / 9, 0.1, 100);
 var n0 = scene.children.length;
-var e = buildElg(THREE, null, 1280, 720, { host: { renderer: R, scene: scene, camera: dummyCam }, dress: function (P) { var r = devilDress(P); try { devilReal(P, r); } catch (e) { console.warn(e); } return r; }, yaw: 0 });
+var e = buildElg(THREE, null, 1280, 720, { host: { renderer: R, scene: scene, camera: dummyCam }, dress: function (P) { var r = devilDress(P); try { devilReal(P, r); } catch (e) { console.warn(e); }/*DVLIV-R*/ try { r.lv = { rh: P.get('rHang'), hd: P.get('head') }; } catch (e) {} /*DVLIV-R-END*/  return r; }, yaw: 0 });
 var added = scene.children.slice(n0), rig = added[0];
 var group = new THREE.Group(), inner = new THREE.Group(); group.add(inner);
 added.forEach(function (o) { scene.remove(o); inner.add(o); });
@@ -7508,14 +7508,24 @@ var MOOD = { idle: 'chill', pose: 'chill', walk: 'lur', dance: 'chill', scan: 't
   else if (m === 'point') { dvm = dvd < 0.8 ? 'lur' : 'ler'; } }
 e.set('mood', dvm); e.set('walk', walk ? 1 : 0); e.set('face', 0);
 e.set('talking', !!ko.talk); e.set('lookAt', m === 'scan' || m === 'point' ? -(ko.side || 0) * 0.9 : 0);
-e.tick(performance.now()); if (D.can) { D.can.visible = false; }
+/*DVLIV-P*/ var LV = D.lv, LA = e.__lvA; if (LA && LV) { LV.rh.rotation.x -= LA[0]; LV.rh.rotation.z -= LA[1]; LV.hd.rotation.x -= LA[2]; LV.hd.rotation.z -= LA[3]; e.__lvA = null; } /*DVLIV-P-END*/ e.tick(performance.now()); if (D.can) { D.can.visible = false; }
 // egne fakter oppå elgens: vugge i hoftene, peke, bukke
 var ph = T * 2.4;
 inner.rotation.set(0, 0, 0); if (walk) { inner.rotation.y = -1.15; } /* djevel/entre */
 if (m === 'dance') { inner.rotation.z = 0.05 * Math.sin(ph * 2); inner.rotation.y = 0.12 * Math.sin(ph); }
 if (m === 'bow') { inner.rotation.x = 0.22 * Math.min(1, (T % 100) * 2); }
 if (m === 'cross') { inner.rotation.y = -0.18; }
-if (m === 'shrug') { inner.rotation.z = 0.04 * Math.sin(T * 3); }
+if (m === 'shrug') { inner.rotation.z = 0.04 * Math.sin(T * 3); }/*DVLIV*/ if (!window.__ikkeDvLiv && LV && LV.rh && LV.hd && !walk) {
+  var cool = m === 'idle' || m === 'pose' || m === 'scan' || m === 'point' || m === 'dance', bt = T * 2.1;
+  e.__lvK = (e.__lvK || 0) + ((cool ? 1 : 0) - (e.__lvK || 0)) * 0.06; var kk = e.__lvK;
+  // vekt på ett bein: hofta ut, lener seg bakover, vugger sakte
+  inner.rotation.z += kk * (0.045 + 0.018 * Math.sin(T * 0.9)); inner.rotation.x += kk * -0.05; inner.rotation.y += kk * 0.1 * Math.sin(T * 0.45);
+  // den hengende armen litt ut fra kroppen og svinger sakte i takt med hofta
+  var hx = kk * ((window.__dvHx != null ? window.__dvHx : -0.08) + 0.06 * Math.sin(T * 0.9 + 1)), hz = kk * ((window.__dvHz != null ? window.__dvHz : -0.26) - 0.04 * Math.sin(T * 0.9));
+  // nikker i takt, legger hodet på skakke
+  var nx = kk * 0.06 * Math.pow(Math.max(0, Math.sin(bt)), 3), nz = kk * (0.09 + 0.03 * Math.sin(T * 0.7));
+  if (m === 'cross') { nz = -0.08; nx = 0.05; } if (m === 'jubel') { nx = -0.12 * Math.abs(Math.sin(T * 7)); }
+  LV.rh.rotation.x += hx; LV.rh.rotation.z += hz; LV.hd.rotation.x += nx; LV.hd.rotation.z += nz; e.__lvA = [hx, hz, nx, nz]; } /*DVLIV-END*/ 
 // hvor hodet er nå (til tekstbobler og lyskastere)
 if (cig && cig.parent) { cig.parent.parent.getWorldPosition(hp); }
 // røyk fra gloen hele tiden, større blås når han puster ut
@@ -7530,7 +7540,7 @@ var bt = T - blowAt; if (bt >= 0 && bt < 1.1 && blowN < 14) { if (bt > blowN * 0
 flame.visible = lighter > 0; if (lighter) { flame.position.copy(_v).add(new THREE.Vector3(0, -0.02, 0.05)); flame.scale.set(0.12 + 0.02 * Math.sin(T * 31), 0.26 + 0.05 * Math.sin(T * 23), 1); }
 flameL.position.copy(_v).add(new THREE.Vector3(0.1, -0.35, 0.5)); flameL.intensity = lighter ? 5.5 * (0.85 + 0.15 * Math.sin(T * 27) * Math.sin(T * 11)) : 0;
 }
-keyL.intensity += ((keyOn ? 1.9 : 0) - keyL.intensity) * 0.08; keyL.position.copy(hp).add(new THREE.Vector3(1.6, 0.6, 5.0)); faceL.intensity = keyL.intensity * 0.3; faceL.position.copy(hp).add(new THREE.Vector3(0.2, 0.2, 2.6)); rimL.intensity = keyL.intensity * 1.6; rimL.position.copy(hp).add(new THREE.Vector3(-2.5, 1.5, -2.5));
+keyL.intensity += ((keyOn ? 1.9 : 0) - keyL.intensity) * 0.08; keyL.position.copy(hp).add(new THREE.Vector3(1.6, 0.6, 5.0)); faceL.intensity = keyL.intensity * (window.__ikkeDvLiv ? 0.3 : 0.55); faceL.position.copy(hp).add(new THREE.Vector3(0.2, 0.2, 2.6)); rimL.intensity = keyL.intensity * 1.6; rimL.position.copy(hp).add(new THREE.Vector3(-2.5, 1.5, -2.5));
 eyeL.position.copy(hp).add(new THREE.Vector3(0, 0.15, 1.0)); eyeL.intensity = 0.9; /*DVREAK-L*/ if (!window.__ikkeDvReak && e.__dvT != null && (m === 'cross' || m === 'jubel' || m === 'point')) { var dfl = Math.max(0, 1 - (T - e.__dvT) / 1.5); dfl *= dfl; eyeL.intensity = 0.9 + 9 * dfl; eyeL.distance = 2.2 + 2.5 * dfl; eyeL.color.setHex(m === 'cross' ? 0xff2010 : 0xffb030); rimL.intensity += 12 * dfl; } else { eyeL.color.setHex(0xff2010); eyeL.distance = 2.2; }
 puffs.forEach(function (p) { if (!p.s.visible) { return; } var a = (T - p.t0) / p.life; if (a >= 1 || a < 0) { p.s.visible = false; return; } p.s.position.addScaledVector(p.v, dt); p.v.multiplyScalar(1 - 0.8 * dt); p.v.x += Math.sin(T * 1.3 + p.t0) * 0.02 * dt; var sc = p.s0 + (p.s1 - p.s0) * Math.sqrt(a); p.s.scale.set(sc, sc, 1); p.s.material.opacity = p.o * Math.min(1, a * 6) * (1 - a); p.s.material.rotation += dt * 0.3; });
 }
