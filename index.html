@@ -40257,7 +40257,7 @@ setInterval(function () { try { var H = window.__elg && window.__elg.H; if (H &&
   var nS = 0, coolT = 0, gotId = 0, MX = { k: '' }, rowSig = '';
   /* 30.12 16: MAS2 – enkel og trygg: rører ikke spillets venteliste (.pvi), ingen animasjon. Egen rad «🔔 Mas på …» under lista når du selv er ferdig.
      Gamle bjeller på .pvi veltet Safari (WebKit). På: /neste/ som standard, ellers window.__s8masPaa = true; av: window.__s8masPaa = false */
-  function masOn() { if (window.__s8masPaa === true) { return true; } if (window.__s8masPaa === false) { return false; } return /\/neste\//.test(location.pathname); }
+  function masOn() { if (window.__s8masPaa === true) { return true; } if (window.__s8masPaa === false) { return false; } return true; /* 30.12 kveld: på overalt etter testtrådens kveld (52 min, 0 krasj) */ }
   function pname(ps, k) { for (var i = 0; i < (ps.pl || []).length; i++) { if (ps.pl[i].k === k) { return ps.pl[i].n || '?'; } } return '?'; }
   setInterval(function () {
     var S = window.__phS, ps = S && S.ps; if (!ps) { return; }
@@ -40906,7 +40906,13 @@ window.__s8DES = {
           if (E.SFX) { try { E.SFX.play('tick'); } catch (e) {} }
         }
         if (H.s8sj && H.endsAt === H.s8sj && Date.now() > H.s8sj + 1200) { H.s8sj = 0; H.skip = true; }
-      } else if (H && H.s8sj && H.phase !== 'draw') { H.s8sj = 0; }
+      } else if (H && H.phase === 'vote' && H.game === 'svar' && H.cur && H.cur.votes && H.cur.p && H.endsAt && H.dur) {
+        /* Svarduell: alle unntatt én har stemt → 7 s igjen i stedet for opptil 24 s */
+        var m = H.cur, vk = 'v|' + H.run + '|' + m.id, vl = H.endsAt - Date.now(), el = H.dur - vl;
+        var vs = H.players.filter(function (p) { return m.p.indexOf(p.k) < 0 && !p.gone; }), miss = vs.filter(function (p) { return m.votes[p.k] == null; });
+        if (vs.length >= 2 && miss.length === 1 && done !== vk && vl > 9000 && el > 4000) { done = vk; H.endsAt = Date.now() + 7000; H.s8sj = H.endsAt; }
+        if (H.s8sj && H.endsAt === H.s8sj && Date.now() > H.s8sj + 600) { H.s8sj = 0; H.skip = true; }
+      } else if (H && H.s8sj && H.phase !== 'draw' && H.phase !== 'vote') { H.s8sj = 0; }
     } catch (e) {}
     /* mobil: send tegningen før tida er ute */
     try {
