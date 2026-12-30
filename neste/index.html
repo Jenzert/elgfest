@@ -20005,11 +20005,35 @@ function sync(K, f, H, t, hero) {
   var dm0 = Math.max(0, Math.min(1, s.material.color.r)) * (K.mode === 'f1' ? 0.45 : 1); var dm = Math.round(dm0 * 50) / 50; if (dm !== H.dim) { H.dim = dm; H.mats.forEach(function (o) { if (o.c) { o.m.color.copy(o.c).multiplyScalar(dm); } if (o.e) { o.m.emissive.copy(o.e).multiplyScalar(dm); } }); }
   H.root.visible = s.visible; s.material.visible = false; H.spr = s;
 }
+/* FILMLETT1: filmene på svake maskiner. Spillet måler bildetakten i hver film. Henger maskinen ikke med (median over 24 ms per bilde), går filmene over til en lettere utgave, og valget huskes til neste kveld (localStorage elgFilmLett):
+   nivå 1 = i gruppescener (3+ figurer) står bare helten og vinnerne som ekte 3D, de andre som 3D-rendret bilde av seg selv, og skyggene tegnes hvert 4. bilde; nivå 2 = i tillegg tegnes filmen i 960×540 og skaleres opp.
+   En rask maskin blir på nivå 0 og ser ingen endring. Går to filmer på rad i full fart (median under 18 ms), og høyst ett trinn opp per film. Må den opp igjen etter å ha gått ned, blir den stående der (elgFilmLettL), så filmene ikke veksler fram og tilbake, går nivået ett trinn ned igjen. window.__filmLettOld = gammel, window.__filmLettForce = 0|1|2 tvinger, window.__filmLettInfo() viser målingen. */
+var FL = { lv: 0, k: null, last: 0, t0: 0, d: [], all: [], good: 0, up: 0, log: [] };
+try { FL.lv = Math.max(0, Math.min(2, parseInt(localStorage.getItem('elgFilmLett'), 10) || 0)); FL.lock = localStorage.getItem('elgFilmLettL') === '1'; } catch (e) {}
+function flUp() { if (FL.down && !FL.lock) { FL.lock = true; try { localStorage.setItem('elgFilmLettL', '1'); } catch (e) {} } flSave(FL.lv + 1); FL.up++; }
+function flMed(a) { var b = a.slice().sort(function (x, y) { return x - y; }); return b.length ? b[b.length >> 1] : 0; }
+function flLv() { var f = window.__filmLettForce; if (f != null) { return +f; } return window.__filmLettOld ? 0 : FL.lv; }
+function flSave(v) { FL.lv = v; try { localStorage.setItem('elgFilmLett', String(v)); } catch (e) {} }
+window.__filmLettInfo = function () { return { lv: flLv(), lagret: FL.lv, opp: FL.up, med: Math.round(flMed(FL.all) * 10) / 10, n: FL.all.length, logg: FL.log.slice(-8) }; };
+function filmLett(K) {
+  var now = performance.now(), auto = window.__filmLettForce == null && !window.__filmLettOld;
+  if (FL.k !== K.t0) {
+    if (FL.k != null && FL.all.length >= 60) { var m = flMed(FL.all); FL.log.push([FL.mode, Math.round(m * 10) / 10, FL.lv]); if (auto && FL.lv > 0 && m < 18 && !FL.lock) { if (++FL.good >= 2) { flSave(FL.lv - 1); FL.good = 0; FL.down = 1; } } else { FL.good = 0; } }
+    FL.k = K.t0; FL.mode = K.mode; FL.d = []; FL.all = []; FL.last = 0; FL.t0 = now;
+    if (auto && FL.lv === 0 && window.__lett30 && !FL.l30) { FL.l30 = 1; flUp(); FL.stepK = K.t0; }
+    K.__flLv = flLv();
+  }
+  FL.seen = now;
+  if (!FL.raf) { FL.raf = 1; (function tk(ts) { var nw = performance.now(); if (nw - (FL.seen || 0) < 300) { if (FL.last) { var d = nw - FL.last; if (d < 250 && nw - FL.t0 > 600) { FL.d.push(d); FL.all.push(d); if (FL.d.length > 40) { FL.d.shift(); } } } FL.last = nw; if (window.__filmLettForce == null && !window.__filmLettOld && FL.lv < 2 && FL.stepK !== FL.k && FL.d.length >= 40 && flMed(FL.d) > 24) { flUp(); FL.d = []; FL.stepK = FL.k; } } else { FL.last = 0; } requestAnimationFrame(tk); })(0); }
+  var lv = flLv(), w = lv >= 2 ? 960 : 1280;
+  if (K.R && K.__flW == null) { K.__flW = K.R.domElement.width; }
+  if (K.R && K.__flW !== w) { K.__flW = w; K.R.setSize(w, w * 9 / 16, false); }
+}
 kw3HeroFrame = function (t, dt) {
   // kameraet kjørte inn mot helten uten stopp, så i lange scener (Kveldens elg) ble hodet kuttet. Kjøringen bremses mykt etter 2,2 s.
   var K0 = KW3, sh = 0; if (K0 && K0.heroI != null && K0.heroI >= 0 && !window.__kw3DollyOld) { var ov = t - K0.heroT - 2.2; if (ov > 0) { sh = ov - 0.5 * (1 - Math.exp(-ov / 0.5)); K0.heroT += sh; } }
   try { oHF(t, dt); } finally { if (sh) { K0.heroT -= sh; } }
-  var K = KW3; if (!K) { return; } if (!K.__ltOn) { ltInstall(K); }
+  var K = KW3; if (!K) { return; } if (!K.__ltOn) { ltInstall(K); } try { filmLett(K); } catch (e) {}
   /* ELGKO1: elgen står ringside i Knockout (før: ikke med), får sjokk ved slaget og ler etterpå. window.__elgKoOld = gammel. */
   if (K.mode === 'ko' && K.eg && !window.__elgKoOld && !(K.heroI != null && K.heroI >= 0)) { K.eg.visible = true; if (K.eKey) { K.eKey.intensity = 3; } }
   /* ELGMP1: elgen er dommer ved målstreken i fotofinishen, etterforsker ved oppstillingen i Elgposter og står ved spilleautomaten i «Elgen blander» (før: ikke med, sto utenfor bildet). Går ut i blitsen idet vinneren/spionen avsløres (kameraet kjører da inn og ville kuttet ham). window.__elgMpOld = gammel. */
@@ -20039,6 +20063,7 @@ kw3HeroFrame = function (t, dt) {
   var hi = K.heroI != null && K.heroI >= 0 && K.figs[K.heroI] ? K.heroI : -1;
   if (K.figs.length && (K.figs.length <= 2 ? /^(ko|sab|lead|win|gavel|spy|lin|trl|cat|meas|pho|scale)$/.test(K.mode) : K.figs.length <= (window.__kw3Max || 6) && /^(spy|lin|trl|f1|chain|pho|scale|win)$/.test(K.mode))) { K.figs.forEach(function (f, n) { want.push([f, n === hi]); }); }
   else if (hi >= 0) { want.push([K.figs[hi], true]); }
+  if (K.figs.length >= 3 && (window.__filmLettForce != null ? +window.__filmLettForce : K.__flLv) >= 1 && !window.__filmLettOld) { want = want.filter(function (w) { return w[1] || w[0].win; }); }
   var Hs = want.map(function (w) { return get(K, w[0].p); });
   if (Hs.some(function (H, n) { return H && Hs.indexOf(H) !== n; })) { release(); return; }
   if (window.__uten3dHelt) { release(); unswap(); return; }
@@ -20270,7 +20295,7 @@ var LT = { H: 1, S: 4, SS: 3, P: 2, D: 1 };
 function ltCat(o) { return o.isHemisphereLight ? 'H' : o.isSpotLight ? (o.castShadow ? 'SS' : 'S') : o.isPointLight ? (o.castShadow ? 'PS' : 'P') : o.isDirectionalLight ? (o.castShadow ? 'DS' : 'D') : null; }
 function ltNorm(K) {
   // LYS5: skyggekartene oppdateres annethvert bilde (figurene beveger seg rolig, forskjellen synes ikke, men det sparer to tunge passer)
-  if (K && K.R && !window.__kw3ShadowOld) { var SM = K.R.shadowMap; if (SM.autoUpdate) { SM.autoUpdate = false; SM.needsUpdate = true; K.__shF = 0; } K.__shF = (K.__shF || 0) + 1; if (K.__shF % 2 === 1) { SM.needsUpdate = true; } } else if (K && K.R && window.__kw3ShadowOld) { K.R.shadowMap.autoUpdate = true; }
+  if (K && K.R && !window.__kw3ShadowOld) { var SM = K.R.shadowMap; if (SM.autoUpdate) { SM.autoUpdate = false; SM.needsUpdate = true; K.__shF = 0; } K.__shF = (K.__shF || 0) + 1; if (K.__shF % (flLv() >= 1 ? 4 : 2) === 1) { SM.needsUpdate = true; } } else if (K && K.R && window.__kw3ShadowOld) { K.R.shadowMap.autoUpdate = true; }
   if (window.__kw3LysOld || !K || !K.sc) { if (K && K.__lf) { K.__lf.g.visible = false; } return; }
   var L = K.__lf; if (!L) { L = K.__lf = { g: new THREE.Group(), pool: {}, list: [], n: -1, fr: 0 }; L.g.name = 'lysfyll'; K.sc.add(L.g); }
   L.g.visible = true;
