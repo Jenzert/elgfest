@@ -31001,6 +31001,10 @@ html.dgAutoOn #pvBox{opacity:0!important;visibility:hidden!important}
 #stage > #dgTag span{font:600 11.5px/1.3 var(--body,system-ui);color:#bfb4e0;text-shadow:0 1px 6px rgba(0,0,0,.6)}
 #stage > #dgTag.hum span{display:none}
 @keyframes dgVkT{from{opacity:0;transform:translateX(-8px)}}
+/*FIRST1*/
+html.dgFirstEve #games .gcard[data-g="svar"]:not(.sel){box-shadow:0 0 0 2px #FFD166,0 0 14px rgba(255,209,102,.45)}
+#dgFirstR{flex:none;margin-left:12px;padding:3px 9px;border-radius:999px;background:#FFD166;color:#1A1430;font:900 12.5px/1.2 var(--body,system-ui);font-style:normal;white-space:nowrap}
+html.dgFirstEve #s-lobby .gcap:has(#dgFirstR) span{font-size:14px;letter-spacing:-.01em}
 
 </style>
 <script id="studioJs">/* STUDIO: legger studio-lagene inn i #stage .bg og slår dem på utenfor lobbyen */
@@ -36267,6 +36271,17 @@ window.__s8GT = Object.assign(window.__s8GT || {}, {
     var hum = H.players.filter(function (p) { return !p.bot; }).length;
     t.classList.toggle('hum', hum > 0);
   }, 700);
+})();
+/*FIRST1: før første spill i kveld – Svarduell merkes «Start her» i spillmenyen og i spill-linja (lettest å forstå, alle skriver og stemmer)*/
+(function () {
+  var E = window.__elg; if (!E || !E.H) { return; }
+  setInterval(function () {
+    var H = E.H, pd = window.__dgPlayed || {}, first = H.phase === 'lobby' && !Object.keys(pd).length && !window.__firstAv;
+    document.documentElement.classList.toggle('dgFirstEve', !!first);
+    var cap = document.querySelector('#s-lobby .gcap span'), r = document.getElementById('dgFirstR');
+    if (first && H.game === 'svar' && cap) { if (!r) { r = document.createElement('em'); r.id = 'dgFirstR'; r.textContent = '★ Start her'; cap.parentNode.appendChild(r); } }
+    else if (r) { r.remove(); }
+  }, 800);
 })();
 
 </script>
