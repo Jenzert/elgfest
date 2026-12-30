@@ -9423,7 +9423,45 @@ if (DYR_ON) { var h0 = dyrHead; dyrHead = function () { T = Date.now(); return h
 setInterval(function () { if (window.__ikkeFigLett || !T || Date.now() - T < 15000) { return; } T = 0; var ks = Object.keys(DYRH), n = 0; ks.forEach(function (k) { var e = DYRH[k]; delete DYRH[k]; try { e.w.traverse(function (o) { if (o.geometry) { o.geometry.dispose(); n++; } }); if (e.w.parent) { e.w.parent.remove(e.w); } } catch (er) {} });
   var rl = false; /* steg 3: rendereren beholdes – WebKit krasjet tidligere når konteksten ble kastet og laget på nytt (spørsmålstråden 30.12) */ if (R && window.__flKastGL) { try { R.dispose(); R.forceContextLoss(); } catch (er) {} R = null; if (ENV) { OLD.push(ENV); ENV = null; } rl = true; }
   (window.__figLettLog = window.__figLettLog || []).push({ heads: ks.length, geos: n, gl: rl, t: Math.round(performance.now() / 1000) }); }, 5000);
-})(); /*FIGLETT-END*/ /*DYR-HEAD-END*/
+})(); /*FIGLETT-END*/ /*FIGFJERN*/ (function () {
+function keyOf(a) { var t = a[0], i = a[1], L; if (t === 'h') { L = lookPad(a[3]); return 'h' + i + a[2] + L[0] + '.' + L[1] + '.' + L[6] + a[4]; } if (t === 'b') { L = lookPad(a[3]); return 'b' + i + a[2] + L[2] + '.' + L[3] + '.' + L[4] + '.' + L[6]; } if (t === 'a') { L = lookPad(a[4]); var hand = a[3] > 0 ? L[5] : 0; return 'a' + i + a[2] + a[3] + L[2] + '.' + hand + '.' + L[6]; } return null; }
+function okArgs(a) { if (!Array.isArray(a) || a.length > 6) { return false; } var t = a[0], i = a[1]; if ((t !== 'h' && t !== 'b' && t !== 'a') || typeof i !== 'number' || i !== (i | 0) || i < 0 || i > 7) { return false; } var L = t === 'a' ? a[4] : a[3], c = t === 'h' ? a[4] : a[2]; if (!Array.isArray(L) || L.length > 12 || L.some(function (x) { return typeof x !== 'number' || !isFinite(x); })) { return false; } if (typeof c !== 'string' || !/^#[0-9a-fA-F]{3,8}$/.test(c)) { return false; } if (t === 'h' && (typeof a[2] !== 'string' || !/^[a-z]{2,12}$/.test(a[2]))) { return false; } if (t === 'a' && a[3] !== 1 && a[3] !== -1) { return false; } return true; }
+var MOB = window.__flMob;
+if (!MOB) {
+  /* TV: svar på forespørsler fra mobilene */
+  var seen = {}, Q = [], inQ = {}, sentAt = {}, busy = false, st = window.__figTvS = { req: 0, sent: 0, bytes: 0 };
+  window.__figFq = function (k, pr) {
+    try { var f = pr && pr.fq; if (!f || typeof f.n !== 'number' || f.n <= (seen[k] || 0) || !Array.isArray(f.q)) { return; } seen[k] = f.n;
+      f.q.slice(-40).forEach(function (a) { if (!okArgs(a)) { return; } var key = keyOf(a); if (!key || inQ[key] || (sentAt[key] && Date.now() - sentAt[key] < 5000)) { return; } inQ[key] = 1; st.req++; Q.push({ a: a, k: key }); }); kick(); } catch (e) {} };
+  var kick = function () { if (busy || !Q.length) { return; } busy = true; (window.requestIdleCallback || function (f) { return setTimeout(f, 30); })(step, { timeout: 600 }); };
+  var step = function () { busy = false; var j = Q.shift(); if (!j) { return; } delete inQ[j.k]; var a = j.a, u = null;
+    try { u = a[0] === 'h' ? headURL(a[1], a[2], a[3], a[4]) : a[0] === 'b' ? bodyURL(a[1], a[2], a[3]) : armURL(a[1], a[2], a[3], a[4]); } catch (e) { u = null; }
+    var H = window.__elg && window.__elg.H; if (u && typeof u === 'string' && /^data:image\//.test(u) && H && H.room) { var n = Math.max(1, Math.ceil(u.length / 16000)); for (var p = 0; p < n; p++) { H.room.emit('fig', { code: H.code, k: j.k, i: p, n: n, p: u.slice(p * 16000, (p + 1) * 16000) }).catch(function () {}); } sentAt[j.k] = Date.now(); st.sent++; st.bytes += u.length; }
+    setTimeout(kick, 15); };
+  return;
+}
+if (window.__ikkeFigFjern) { return; }
+/* mobil: be TV-en om bilder i stedet for å tegne */
+var R0 = { on: true, sent: 0, got: 0, seq: 0, pend: {}, q: [], parts: {}, t0: 0 }; window.__figRemS = R0; window.__figRemote = function () { return R0.on; };
+var h0 = headURL, b0 = bodyURL, a0 = armURL;
+function req(a, k) { if (R0.pend[k]) { return; } R0.pend[k] = { a: a, t: Date.now() }; R0.q.push(a); if (R0.q.length > 40) { R0.q.splice(0, R0.q.length - 40); } R0.seq++; clearTimeout(R0.ft); R0.ft = setTimeout(flush, 40); }
+function flush() { try { if (window.__phSend) { window.__phSend({ fq: { n: R0.seq, q: R0.q.slice(-40) } }); R0.sent++; if (!R0.t0) { R0.t0 = Date.now(); } } } catch (e) {} }
+headURL = function (i, mood, L, c) { if (!R0.on) { return h0.apply(this, arguments); } var a = ['h', i, mood, lookPad(L), c], k = keyOf(a); if (cache[k] !== undefined) { return cache[k]; } req(a, k); return null; };
+bodyURL = function (i, c, L) { if (!R0.on) { return b0.apply(this, arguments); } var a = ['b', i, c, lookPad(L)], k = keyOf(a); if (cache[k] !== undefined) { return cache[k]; } req(a, k); return null; };
+armURL = function (i, c, side, L) { if (!R0.on) { return a0.apply(this, arguments); } var a = ['a', i, c, side > 0 ? 1 : -1, lookPad(L)], k = keyOf(a); if (cache[k] !== undefined) { return cache[k]; } req(a, k); return null; };
+/* «Bli med»-skjermen: mobilen er ikke koblet til TV-en ennå, så de tre figurene der er ferdige bilder i fig/ (dyr/spill/figfjern_join.js lager dem) */
+var JC = ['#FF8FA3', '#3DD9C1', '#FFD166', '#B69CFF', '#FF7A3D']; try { for (var ji = 0; ji < 8; ji++) { var jcol = JC[ji % 5], JL = lookPad(lookOf(jcol)); if (JL.join('.') !== '0.0.0.0.0.0.0') { continue; } [['b', ['b', ji, jcol, JL]], ['al', ['a', ji, jcol, -1, JL]], ['ar', ['a', ji, jcol, 1, JL]], ['h-idle', ['h', ji, 'idle', JL, jcol]], ['h-blink', ['h', ji, 'blink', JL, jcol]], ['h-happy', ['h', ji, 'happy', JL, jcol]]].forEach(function (x) { var k = keyOf(x[1]); if (cache[k] === undefined) { cache[k] = 'fig/j' + ji + '-' + x[0] + '.png'; } }); } } catch (e) {}
+window.__figRecv = function (d) { if (!d || typeof d.k !== 'string' || typeof d.p !== 'string' || typeof d.i !== 'number' || typeof d.n !== 'number' || d.n > 200 || d.k.length > 200) { return; } var P = R0.parts[d.k] || (R0.parts[d.k] = { n: d.n, a: [], c: 0 }); if (P.a[d.i] === undefined) { P.a[d.i] = d.p; P.c++; }
+  if (P.c >= P.n) { var u = P.a.join(''); delete R0.parts[d.k]; if (/^data:image\/png;base64,[A-Za-z0-9+\/=]+$/.test(u) && cache[d.k] === undefined) { cache[d.k] = u; } delete R0.pend[d.k]; R0.got++; clearTimeout(R0.swT); R0.swT = setTimeout(swapAll, 120); } };
+/* bilder som kommer, byttes inn i plassholderne med en gang (figurvelgeren tegner ikke på nytt av seg selv) */
+function swapAll() { try { var E = document.querySelectorAll('svg.fgph[data-fgk]'); for (var n = 0; n < E.length; n++) { var sv = E[n], el = sv.parentNode; if (!el || !el.classList || !el.classList.contains('figw')) { continue; } var p = sv.getAttribute('data-fgk').split('|'), i = +p[0], m = p[1], c = p[2], L = lookOf(c); if (window.__figHas(i, c, L) && window.__dyrHas(i, m, L, c) && (/^(happy|laugh|wink|tongue|love)$/.test(m) || window.__dyrHas(i, 'blink', L, c))) { el.innerHTML = figSVG(i, m, c); el.classList.add('fgin'); (function (el) { setTimeout(function () { el.classList.remove('fgin'); }, 700); })(el); } } } catch (e) {} }
+/* mens bildene kommer fra TV-en, skal figurene alltid gå via plassholder + kø (ellers faller de tilbake til de gamle 2D-figurene) */
+/* vakt: svarer ikke TV-en, tegner mobilen selv; forespørsler som ble borte sendes på nytt */
+function joined() { try { var S = window.__phS; return !!(S && S.key && S.ps && S.ps.pl && S.ps.pl.some(function (p) { return p.k === S.key; })); } catch (e) { return false; } }
+setInterval(function () { if (!R0.on) { return; } var now = Date.now(), ks = Object.keys(R0.pend); if (!joined()) { return; } if (!R0.tj) { R0.tj = now; if (ks.length) { ks.forEach(function (k) { R0.pend[k].t = now; }); R0.seq++; flush(); } return; } var old = ks.filter(function (k) { return now - R0.pend[k].t > 8000; });
+  if (old.length && !R0.got) { R0.on = false; ks.forEach(function (k, n) { var a = R0.pend[k].a; setTimeout(function () { try { if (a[0] === 'h') { h0(a[1], a[2], a[3], a[4]); } else if (a[0] === 'b') { b0(a[1], a[2], a[3]); } else { a0(a[1], a[2], a[3], a[4]); } } catch (e) {} }, 200 + n * 150); }); R0.pend = {}; R0.fallback = Date.now(); return; }
+  if (old.length) { old.forEach(function (k) { R0.pend[k].t = now; }); R0.seq++; flush(); } }, 2000);
+})(); /*FIGFJERN-END*/ /*DYR-HEAD-END*/
 var HEAD_BOX = [-12, 112, -34, 96];
 function headURL(i, mood, L, c) {
 L = lookPad(L); var k = 'h' + i + mood + L[0] + '.' + L[1] + '.' + L[6] + c; if (cache[k] !== undefined) { return cache[k]; }
@@ -9790,7 +9828,7 @@ function latStep() {
     else if (j.st === 1) { FIG3.arm(j.i, j.c, -1, j.L); FIG3.arm(j.i, j.c, 1, j.L); j.st = 2; }
     else if (j.st === 2) { if (!/^(happy|laugh|wink|tongue|love)$/.test(j.m) && !window.__dyrHas(j.i, 'blink', j.L, j.c)) { /*LATFIG-SYNCH*/ FIG3.head(j.i, 'blink', j.L, j.c); } j.st = 3; }
     else if (j.st === 3) { if (!window.__dyrHas(j.i, j.m, j.L, j.c)) { /*LATFIG-SYNCH2*/ FIG3.head(j.i, j.m, j.L, j.c); } j.st = 4; j.t4 = Date.now(); }
-    else { var ok = window.__dyrHas(j.i, j.m, j.L, j.c) && (/^(happy|laugh|wink|tongue|love)$/.test(j.m) || window.__dyrHas(j.i, 'blink', j.L, j.c)); if (ok || Date.now() - j.t4 > 3000) { LQ.shift(); delete LQk[j.k]; latSwap(j); /*LATFIG-H*/ if (!LQ.length) { window.__wHoldT = Math.max(window.__wHoldT || 0, Date.now() + 700); /*LATFIG-H3b*/ } /*LATFIG-H2*/ if (!ok) { LQbad[j.k] = 1; } } else { setTimeout(latKick, 80); return; } }
+    else { var ok = window.__dyrHas(j.i, j.m, j.L, j.c) && (/^(happy|laugh|wink|tongue|love)$/.test(j.m) || window.__dyrHas(j.i, 'blink', j.L, j.c)); if (ok || Date.now() - j.t4 > (window.__figRemote && window.__figRemote() ? 20000 : 3000)) { LQ.shift(); delete LQk[j.k]; latSwap(j); /*LATFIG-H*/ if (!LQ.length) { window.__wHoldT = Math.max(window.__wHoldT || 0, Date.now() + 700); /*LATFIG-H3b*/ } /*LATFIG-H2*/ if (!ok) { LQbad[j.k] = 1; } } else { setTimeout(latKick, 80); return; } }
   } catch (e) { LQ.shift(); delete LQk[j.k]; }
   setTimeout(latKick, 30);
 }
@@ -9799,7 +9837,7 @@ window.__latQ = function () { return LQ.length; }; /*LATFIG-W*/ window.__latWarm
 (function () { var st = document.createElement('style'); st.textContent = '.figw svg.fgph .fgphb{animation:fgphP 1.4s ease-in-out infinite}@keyframes fgphP{0%,100%{opacity:.6}50%{opacity:1}}.figw.fgin > svg{animation:fgIn .45s cubic-bezier(.3,1.5,.5,1) both}@keyframes fgIn{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:none}}@media (prefers-reduced-motion:reduce){.figw svg.fgph .fgphb,.figw.fgin > svg{animation:none}}'; (document.head || document.documentElement).appendChild(st); })();
 figSVG = function (i, mood, c) {
 i = ((i || 0) % 8 + 8) % 8; c = c || '#3DD9C1'; mood = mood || 'idle'; var L = lookOf(c);
-/*LATFIG*/ if (window.__figLazyNow && !window.__figNoLazy && !(c && PHOTO[c]) && window.__figHas && window.__dyrHas && !(window.__figHas(i, c, L) && window.__dyrHas(i, mood, L, c) && (/^(happy|laugh|wink|tongue|love)$/.test(mood) || window.__dyrHas(i, 'blink', L, c)))) { /*LATFIG-FB*/ var fbm = window.__figHas(i, c, L) ? latFb(i, c, L) : null; if (fbm) { latPh(i, mood, c, L); window.__figLazyNow = false; try { return figSVG(i, fbm, c).replace('<svg ', '<svg class="fgph fgfb" data-fgk="' + i + '|' + mood + '|' + c + '" '); } finally { window.__figLazyNow = true; } } /*LATFIG-LOB*/ var lob = (function () { try { var e = window.__elg; if (e && e.H) { return e.H.phase === 'lobby'; } var ps = window.__phS && window.__phS.ps; return !ps || ps.ph === 'lobby'; } catch (er) { return true; } })(); if (lob || window.__latMob()) { /*LATFIG-MOB*/ return latPh(i, mood, c, L); } }
+/*LATFIG*/ if ((window.__figLazyNow || (window.__figRemote && window.__figRemote())) && !window.__figNoLazy && !(c && PHOTO[c]) && window.__figHas && window.__dyrHas && !(window.__figHas(i, c, L) && window.__dyrHas(i, mood, L, c) && (/^(happy|laugh|wink|tongue|love)$/.test(mood) || window.__dyrHas(i, 'blink', L, c)))) { /*LATFIG-FB*/ var fbm = window.__figHas(i, c, L) ? latFb(i, c, L) : null; if (fbm) { latPh(i, mood, c, L); window.__figLazyNow = false; try { return figSVG(i, fbm, c).replace('<svg ', '<svg class="fgph fgfb" data-fgk="' + i + '|' + mood + '|' + c + '" '); } finally { window.__figLazyNow = true; } } /*LATFIG-LOB*/ var lob = (function () { try { var e = window.__elg; if (e && e.H) { return e.H.phase === 'lobby'; } var ps = window.__phS && window.__phS.ps; return !ps || ps.ph === 'lobby'; } catch (er) { return true; } })(); if (lob || window.__latMob()) { /*LATFIG-MOB*/ return latPh(i, mood, c, L); } }
 var bu = FIG3.body(i, c, L), al = FIG3.arm(i, c, -1, L), ar = FIG3.arm(i, c, 1, L), hs = headSVG(i, mood, L, c); if (!bu || !hs) { return oldFig(i, mood, c); }
 var AB = FIG3.AB;
 var stl = window.__ikkeStil ? 0 : ((window.__STIL_LEAN || [])[i] || 0); /*STIL-LEAN*/ return '<svg viewBox="0 0 100 140" aria-hidden="true"><ellipse class="shad" cx="50" cy="136" rx="25" ry="4" fill="#000" opacity=".3"/><g class="fb"><g transform="rotate(' + stl + ' 50 134)">' + img(bu, [4, 96, 60, 140]) + '<g class="fao"><ellipse cx="50" cy="82.8" rx="18" ry="6" fill="#1a0f22" opacity="0.1"/><ellipse cx="50" cy="82.4" rx="14" ry="4.6" fill="#1a0f22" opacity="0.13"/><ellipse cx="50" cy="82.0" rx="10" ry="3.2" fill="#1a0f22" opacity="0.17"/></g>' /* FIGUR-AO */ +
@@ -10654,7 +10692,7 @@ var wc = centerMsg(ph, null, 'Se på TV-en', S.wtx[wkey]); if (ps.ph === 'podium
 }
 function renderJoin() {
 var ph = shell('Bli med i Elgfest');
-var jh = h('div', 'jhero'); var jc = ['#FF8FA3', '#3DD9C1', '#FFD166', '#B69CFF', '#FF7A3D'], ja = shuffle([0, 1, 2, 3, 4, 5, 6, 7]); [0, 1, 2].forEach(function (q) { setTimeout(function () { if (!jh.isConnected) { return; } var f = figEl(ja[q], q === 1 ? 'happy' : 'idle', q === 1 ? 118 : 92, jc[(ja[q] + q) % jc.length]); if (q === 0) { jh.insertBefore(f, jh.firstChild); } else { jh.appendChild(f); } }, 120 + q * 160); }); ph.insertBefore(jh, ph.querySelector('h3'));
+var jh = h('div', 'jhero'); var jc = ['#FF8FA3', '#3DD9C1', '#FFD166', '#B69CFF', '#FF7A3D'], ja = shuffle([0, 1, 2, 3, 4, 5, 6, 7]); [0, 1, 2].forEach(function (q) { setTimeout(function () { if (!jh.isConnected) { return; } var f = figEl(ja[q], q === 1 ? 'happy' : 'idle', q === 1 ? 118 : 92, jc[(window.__figRemote && window.__figRemote() ? ja[q] : ja[q] + q) % jc.length]); if (q === 0) { jh.insertBefore(f, jh.firstChild); } else { jh.appendChild(f); } }, 120 + q * 160); }); ph.insertBefore(jh, ph.querySelector('h3'));
 ph.appendChild(h('p', null, opt.local ? 'Skriv navnet ditt, så er du med på TV-en ved siden av.' : (/kode=[A-Za-z]{4}/.test(location.hash) ? 'Koden er fylt inn. Skriv navnet ditt, så er du med!' : 'Skriv koden fra TV-en og navnet ditt.')));
 var code = null;
 if (!opt.local) { var lc = h('label', null, 'Romkode'); lc.htmlFor = 'codeIn'; ph.appendChild(lc); code = h('input', 'codeIn'); code.id = 'codeIn'; code.maxLength = 4; code.autocomplete = 'off'; code.autocapitalize = 'characters'; code.placeholder = '····'; code.setAttribute('aria-label', 'Romkode, fire bokstaver fra TV-en'); code.value = S.code; ph.appendChild(code); }
@@ -10834,7 +10872,7 @@ if (offState) { offState(); }
 var to = setTimeout(function () { ph.fail('Venter på TV-en med koden ' + code + ' … Er den midt i et spill, kommer du inn om litt. Sjekk ellers at koden stemmer.'); }, 8000);
 offState = nr.on('state', function (msg) { var d = msg && msg.data; if (!d || typeof d !== 'object' || d.code !== code || !Array.isArray(d.pl)) { return; } clearTimeout(to); ph.update(d); });
 nr.on('fp', function (msg) { var d = msg && msg.data; if (d && d.code === code) { ph.fp(d); } });
-if (offImg) { offImg(); } offImg = nr.on('img', function (msg) { var d = msg && msg.data; if (!d || typeof d !== 'object' || d.code !== code) { return; } ph.img(d); });
+if (offImg) { offImg(); } offImg = nr.on('img', function (msg) { var d = msg && msg.data; if (!d || typeof d !== 'object' || d.code !== code) { return; } ph.img(d); });/*FIGFJERN-RX*/ if (window.__offFig) { try { window.__offFig(); } catch (e) {} } window.__offFig = nr.on('fig', function (msg) { var d = msg && msg.data; if (d && typeof d === 'object' && d.code === code && window.__figRecv) { window.__figRecv(d); } }); /*FIGFJERN-RX-END*/ 
 var mine = null; function myPeer() { var ps = nr.peers(); for (var i = 0; i < ps.length; i++) { if (ps[i].sameTab) { return ps[i].peer; } } return null; }
 mine = myPeer();
 if (mine) { ok(mine); } else { var off = nr.onPeers(function () { var p = myPeer(); if (p) { off(); ok(p); } }); }
@@ -10986,7 +11024,7 @@ $('botBtn').disabled = H.players.length >= 8;
 // ---- input from phones (presence) and from the demo phone ----
 function vipKey() { for (var i = 0; i < H.players.length; i++) { if (!H.players[i].bot && !H.players[i].gone) { return H.players[i].k; } } return null; } /*GONE2: krona hopper over gjester som er borte; i lobbyen fjernes en gjest som har vært borte lenge (kommer tilbake via LOFT2 når mobilen kobler på)*/ window.__pushNow = function () { try { pushState(); } catch (e) {} }; window.__dropGone = function (k) { if (H.phase !== 'lobby') { return false; } for (var i = 0; i < H.players.length; i++) { if (H.players[i].k === k && !H.players[i].bot) { H.players.splice(i, 1); try { renderLobby(); pushState(); } catch (e) {} return true; } } return false; };
 function handleInput(k, pr) {
-if (!pr || pr.role !== 'p') { return; } if (window.__inX) { try { window.__inX(k, pr, H, vipKey()); } catch (e) {} } /*KVP1*/
+/*FIGFJERN-IN*/ if (pr && pr.fq && window.__figFq) { try { window.__figFq(k, pr); } catch (e) {} } /*FIGFJERN-IN-END*/ if (!pr || pr.role !== 'p') { return; } if (window.__inX) { try { window.__inX(k, pr, H, vipKey()); } catch (e) {} } /*KVP1*/
 if (H.phase === 'lobby' && !(P(k) || {}).bot) { try { var pj = JSON.stringify(pr), PL = window.__prLast = window.__prLast || {}; if (PL[k] !== pj) { PL[k] = pj; window.__warmHold && window.__warmHold(3000); } } catch (e) {} } /*JEVN12: mens gjestene trykker i lobbyen (navn, figur), venter forvarmingen*/
 var p = P(k);
 if (!p) { var n = clean(pr.n, 14); if (n) { try { window.__warmHold && window.__warmHold(8000); } catch (e) {} addPlayer(k, n, false, null, pr.lk && pr.lk.v); var np0 = P(k); if (np0 && pr.lk && typeof pr.lk.n === 'number') { np0.lkN = pr.lk.n; } } return; }
