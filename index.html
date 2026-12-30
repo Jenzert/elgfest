@@ -36015,7 +36015,7 @@ setInterval(function () {
     var on = H.phase === 'lobby' && lb && lb.classList.contains('on') && jt;
     if (!on) { html.classList.remove('dgLbFew', 'dgLbOn'); return; }
     html.classList.add('dgLbOn');
-    var hum = H.players.filter(function (p) { return !p.bot; }), few = hum.length < 3;
+    var hum = H.players.filter(function (p) { return !p.bot; }), few = hum.length < 3 && H.players.length < 5; /*LOB1c: stor QR bare når det er plass (ellers dekker den figurene)*/
     html.classList.toggle('dgLbFew', few);
     // ankomst
     var ks = {}; H.players.forEach(function (p) { ks[p.k] = 1; });
@@ -36030,7 +36030,7 @@ setInterval(function () {
     if (few) {
       strip.innerHTML = '<div class="st"><i>1</i><span><b>Skann QR-en</b><small>' + (url ? 'eller gå til ' + esc(url) : 'med mobilkameraet') + '</small></span></div>' +
         '<div class="st"><i>2</i><span><b>Skriv navn</b><small>og velg figur</small></span></div>' +
-        '<div class="st"><i>3</i><span><b>👑 Sjef starter</b><small>' + (hum.length ? hum.length + ' inne · trenger 3' : 'første som kommer inn, blir sjef') + '</small></span></div>';
+        '<div class="st"><i>3</i><span><b>👑 Sjef starter</b><small>' + (hum.length ? hum.length + ' inne · trenger 3' : 'første inne blir sjef') + '</small></span></div>';
     } else {
       strip.innerHTML = '<div class="st go"><i>👑</i><span><b>' + (vp ? esc(vp.n) + ' er sjef' : 'Sjefen') + '</b><small>trykker «Alle er med!» på mobilen når alle har kommet</small></span></div>' +
         '<div class="st sm"><i>+</i><span><b>Flere?</b><small>' + (url ? esc(url) : 'Skann QR-en') + '</small></span></div>';
