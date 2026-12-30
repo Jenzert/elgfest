@@ -7607,6 +7607,21 @@ try { if (document.fonts && document.fonts.load) { document.fonts.load('800 170p
 var neonM = new THREE.MeshBasicMaterial({ map: neonT, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false });
 var neon = new THREE.Mesh(new THREE.PlaneGeometry(7.6, 1.9), neonM); neon.position.set(0, DH + 1.9, DZ + 0.1); scene.add(neon);
 var neonL = new THREE.PointLight(0xff3a14, 0, 10, 1.5); neonL.position.set(0, DH + 1.6, DZ + 1.4); scene.add(neonL);
+/*DVNEON1*/ var dvNo = 0, dvBB = null, dvV = new THREE.Vector3(), dvBlobT = cvTex(128, 128, function (x, w, h) { var g = x.createRadialGradient(w / 2, h / 2, 2, w / 2, h / 2, w / 2); g.addColorStop(0, 'rgba(0,0,0,.85)'); g.addColorStop(0.45, 'rgba(0,0,0,.5)'); g.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = g; x.fillRect(0, 0, w, h); });
+var dvBlob = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 1.5), new THREE.MeshBasicMaterial({ map: dvBlobT, transparent: true, depthWrite: false, opacity: 0.8 })); dvBlob.rotation.x = -Math.PI / 2; dvBlob.renderOrder = 1; scene.add(dvBlob);
+function dvP(x, y, z) { dvV.set(x, y, z).project(cam); return [dvV.x, dvV.y]; }
+function dvNeonFx() { var old = window.__dvNeonOld; dvBlob.visible = !old && K.group.visible; var gp = K.group.position; dvBlob.position.set(gp.x, 0.03, gp.z + 0.1); var up = Math.min(1, gp.y / 1.2); dvBlob.scale.setScalar(1 - 0.45 * up); dvBlob.material.opacity = 0.8 * (1 - 0.6 * up);
+if (old) { neon.position.x = 0; return; }
+if (!dvBB && T > 1) { try { K.group.updateMatrixWorld(true); var bb = new THREE.Box3().setFromObject(K.group); if (isFinite(bb.max.y) && bb.max.y > 1) { dvBB = { l: bb.min.x - gp.x, r: bb.max.x - gp.x, t: bb.max.y - gp.y, z: Math.max(0, bb.max.z - gp.z) }; } } catch (e) {} }
+var want = 0; if (dvBB && K.group.visible && neonM.opacity > 0.02) { var fz = gp.z + dvBB.z * 0.6, tl = dvP(gp.x + dvBB.l, gp.y + dvBB.t, fz), tr = dvP(gp.x + dvBB.r, gp.y + dvBB.t, fz), lo = dvP(gp.x, gp.y + dvBB.t - 2.4, fz);
+var el = Math.min(tl[0], tr[0]), er = Math.max(tl[0], tr[0]), et = tl[1], eb = lo[1];
+var sy = DH + 1.9 - 0.1, a = dvP(-3.0, sy + 0.45, neon.position.z), b = dvP(3.0, sy - 0.45, neon.position.z), sw = b[0] - a[0], st0 = a[1], sb = b[1];
+var w1 = dvP(1, sy, neon.position.z)[0] - dvP(0, sy, neon.position.z)[0];
+if (sb < et && st0 > eb && w1 > 0) { var m = 0.09, cx = (a[0] + b[0]) / 2, nl = cx - sw / 2, nr = cx + sw / 2;
+if (nr > el - m && nl < er + m) { var dL = Math.max((el - m) - nr, -0.94 - nl), dR = Math.min((er + m) - nl, 0.5 - nr), oL = Math.max(0, nr + dL - (el - m)), oR = Math.max(0, (er + m) - (nl + dR));
+var d = oL < oR - 0.01 ? dL : oR < oL - 0.01 ? dR : (Math.abs(dL) < Math.abs(dR) ? dL : dR); want = d / w1; } } }
+var now = performance.now(), dt = Math.min(0.1, (now - (dvNeonFx.t || now)) / 1000); dvNeonFx.t = now; dvNo += (want - dvNo) * Math.min(1, dt * 8); if (Math.abs(dvNo) < 0.002) { dvNo = 0; } neon.position.x = dvNo; }
+
 
 // ---- the red carpet ----
 var CZ0 = DZ + 0.3, CZ1 = 8, CL = CZ1 - CZ0, CW = 2.7;
@@ -7905,7 +7920,7 @@ R.toneMappingExposure = st.lit ? Math.min(1.15, R.toneMappingExposure + 0.25) : 
 if (st.walkT0 >= 0 && st.mood === 'walk') { var wu = clamp((T - st.walkT0) / st.walkDur); st.kz = lerp(st.walkFrom, st.walkTo, wu); if (wu >= 1) { st.mood = 'idle'; } }
 K.group.position.set(st.kx, 0, st.kz);
 var ko = {}; for (var k in st.ko) { ko[k] = st.ko[k]; } ko.mood = st.mood; if (ko.yaw == null) { ko.yaw = 0; }
-ko.talk = T < (st.talkU || 0); K.pose(T, ko); fireFx(T);
+ko.talk = T < (st.talkU || 0); K.pose(T, ko); fireFx(T); try { dvNeonFx(); } catch (e) {}
 if (st.kick > 0) { var kk = T - st.kick; K.group.position.y = kk < 0.5 ? Math.sin(kk / 0.5 * Math.PI) * 0.8 : 0; }
 // sparkle
 if (st.sparkT0 >= 0) { var sdt = 0.016; SPV.forEach(function (p, i) { p.y -= p.vy * sdt; p.x += p.vx * sdt + Math.sin(T * 2 + p.ph) * 0.004; spP[i * 3] = p.x; spP[i * 3 + 1] = p.y; spP[i * 3 + 2] = p.z; }); sparkG.attributes.position.needsUpdate = true; }
@@ -20091,7 +20106,7 @@ function flMed(a) { var b = a.slice().sort(function (x, y) { return x - y; }); r
 function flLv() { var f = window.__filmLettForce; if (f != null) { return +f; } return window.__filmLettOld ? 0 : FL.lv; }
 function flSave(v) { FL.lv = v; try { localStorage.setItem('elgFilmLett', String(v)); } catch (e) {} }
 /* FILMLETT1 del 2: Skogsrådets 3D-scener (skuddet, lyn, gran, ulv) har eget lerret (KB3). Det følger samme nivå: 960×540 på nivå 1, 800×450 på nivå 2, bare når lerretet vises. */
-(function kb3Hook() { try { if (typeof KB3 !== 'undefined' && KB3 && KB3.R && !KB3.R.__fl) { var R = KB3.R, o = R.render, W0 = R.domElement.width; R.__fl = 1; R.render = function (sc, cam) { try { var cv = R.domElement; if (cv.isConnected) { var lv = window.__filmLettOld ? 0 : flLv(), w = Math.min(W0, lv >= 2 ? 800 : lv >= 1 ? 960 : W0); if (cv.width !== w) { R.setSize(w, Math.round(w * 9 / 16), false); } } } catch (e) {} return o.call(this, sc, cam); }; } } catch (e) {} setTimeout(kb3Hook, 2500); })();
+(function kb3Hook() { try { if (typeof KB3 !== 'undefined' && KB3 && KB3.R && !KB3.R.__fl) { var R = KB3.R, o = R.render, W0 = R.domElement.width; R.__fl = 1; R.render = function (sc, cam) { try { var cv = R.domElement; if (cv.isConnected) { var lv = window.__filmLettOld ? 0 : flLv(), w = Math.min(W0, lv >= 2 ? 800 : lv >= 1 ? 960 : W0); if (cv.width !== w) { if (!cv.style.width && !window.__flCssOld) { cv.style.width = cv.width + 'px'; cv.style.height = cv.height + 'px'; } R.setSize(w, Math.round(w * 9 / 16), false); } } } catch (e) {} return o.call(this, sc, cam); }; } } catch (e) {} setTimeout(kb3Hook, 2500); })();
 /* SRRYDD1: «Se animasjonene» → Bullet time avbrytes etter 30 s; da ble skogen (måne, trær, figuren) og 3D-bildet av den falne figuren liggende over alle de neste filmene. Tilbake til lobbyen rydder nå bort Skogsrådets filmrester. window.__srRyddOld = gammel. */
 (function () { try { var oB = window.backToLobby; if (typeof oB === 'function' && !oB.__sr) { var nB = function () { if (!window.__srRyddOld) { try { if (typeof srCineOff === 'function') { srCineOff(); } } catch (e) {} try { var K3 = typeof KB3 !== 'undefined' ? KB3 : null; if (K3 && K3.wrap && K3.wrap.parentNode) { K3.cont = false; if (K3.stopLoop) { K3.stopLoop(); } K3.wrap.remove(); K3.wrap.classList.remove('hvfall', 'hvend', 'out', 'go', 'hit'); K3.ready = false; K3.hvMode = null; } var kf = document.getElementById('kqfelt'); if (kf) { kf.remove(); } } catch (e) {} } return oB.apply(this, arguments); }; nB.__sr = 1; window.backToLobby = nB; } } catch (e) {} })();
 window.__filmLett = flLv; window.__filmLettInfo = function () { return { lv: flLv(), lagret: FL.lv, opp: FL.up, med: Math.round(flMed(FL.all) * 10) / 10, n: FL.all.length, logg: FL.log.slice(-8) }; };
@@ -20107,7 +20122,7 @@ function filmLett(K) {
   if (!FL.raf) { FL.raf = 1; (function tk(ts) { var nw = performance.now(); if (nw - (FL.seen || 0) < 300) { if (FL.last) { var d = nw - FL.last; if (d < 600 && nw - FL.t0 > 600) { FL.d.push(d); FL.all.push(d); if (FL.d.length > 40) { FL.d.shift(); } } } FL.last = nw; if (window.__filmLettForce == null && !window.__filmLettOld && FL.lv < 2 && FL.stepK !== FL.k && FL.d.length >= 40 && flMed(FL.d) > 24) { flUp(); FL.d = []; FL.stepK = FL.k; } } else { FL.last = 0; } requestAnimationFrame(tk); })(0); }
   var lv = flLv(), w = lv >= 2 ? 960 : 1280;
   if (K.R && K.__flW == null) { K.__flW = K.R.domElement.width; }
-  if (K.R && K.__flW !== w) { K.__flW = w; K.R.setSize(w, w * 9 / 16, false); }
+  if (K.R && K.__flW !== w) { K.__flW = w; /*FLCSS1: lerret uten egen CSS-størrelse (tittelfilmene .kqt) krympet til ¾ av skjermen når bufferen ble 960 */ var cvF = K.R.domElement; if (!cvF.style.width && !window.__flCssOld) { cvF.style.width = cvF.width + 'px'; cvF.style.height = cvF.height + 'px'; } K.R.setSize(w, w * 9 / 16, false); }
 }
 /* SPYFLAT1: i Elgposter-oppstillingen var alle som ikke sto som ekte 3D (7–8 spillere, eller lett utgave på svak maskin) svarte silhuetter. Nå vises figurbildet (3D-rendret bilde av figuren) i det grønne spionlyset, litt mørkere enn de ekte 3D-figurene; den som pekes på lyses opp, og ved avsløringen blir spionen helt lys mens de andre dempes. Bare farge, ingen ekstra tegning. window.__spyFlatOld = gammel. */
 var SFC = null;
