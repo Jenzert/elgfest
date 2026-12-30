@@ -4437,12 +4437,12 @@ D.buildHead = function (i, o) {
   var browM = phys(browC.getHex(), { roughness: 0.9, sheen: 1, sheenRoughness: 0.4, sheenColor: browC.clone().lerp(C(0xffffff), 0.3), bumpMap: D.tex.fur(), bumpScale: 0.035 }); D.tex.fur();
   var eyes = [];
   [-1, 1].forEach(function (sd) {
-    var r = E.r * 1.12, ex = sd * E.x, ey = E.y, eg = new THREE.Group(); front.place(eg, ex, ey, -r * E.sink, 0.55); g.add(eg);
+    /*NYANSIKT*/ var NYA = (!window.__ikkeNyAnsikt), r = E.r * (NYA ? (window.__nyaEye || 1.34) : 1.12), ex = sd * E.x * (NYA ? 1.04 : 1), ey = E.y, eg = new THREE.Group(); front.place(eg, ex, ey, -r * E.sink, 0.55); g.add(eg);
     var ball = new THREE.Mesh(new THREE.SphereGeometry(r, 32, 24), D.mats.eyeWhite()); eg.add(ball);
     var iris = new THREE.Group(); eg.add(iris);
     var ir = new THREE.Mesh(new THREE.SphereGeometry(r * 0.6, 24, 16), irisM); ir.position.z = r * 0.7; ir.scale.z = 0.5; iris.add(ir);
-    var pu = new THREE.Mesh(new THREE.SphereGeometry(r * 0.3, 16, 12), black); pu.position.z = r * 0.9; pu.scale.z = 0.4; if (E.horiz) { pu.scale.set(1.4, 0.75, 0.4); } iris.add(pu);
-    var gl1 = new THREE.Mesh(new THREE.SphereGeometry(r * 0.15, 10, 8), new THREE.MeshBasicMaterial({ color: 0xffffff })); gl1.position.set(-r * 0.22, r * 0.24, r * 0.985); gl1.scale.set(1.15, 1.15, 0.5); iris.add(gl1);
+    var pu = new THREE.Mesh(new THREE.SphereGeometry(r * (NYA ? 0.36 : 0.3), 16, 12), black); pu.position.z = r * 0.9; pu.scale.z = 0.4; if (E.horiz) { pu.scale.set(1.4, 0.75, 0.4); } iris.add(pu);
+    var gl1 = new THREE.Mesh(new THREE.SphereGeometry(r * (NYA ? 0.2 : 0.15), 10, 8), new THREE.MeshBasicMaterial({ color: 0xffffff })); gl1.position.set(-r * 0.22, r * 0.24, r * 0.985); gl1.scale.set(1.15, 1.15, 0.5); iris.add(gl1);
     var gl2 = new THREE.Mesh(new THREE.SphereGeometry(r * 0.07, 8, 8), gl1.material); gl2.position.set(r * 0.2, -r * 0.18, r * 0.975); iris.add(gl2);
     var lidG = new THREE.Group(); eg.add(lidG);
     var upper = new THREE.Mesh(new THREE.SphereGeometry(r * 1.075, 32, 16, 0, Math.PI * 2, 0, Math.PI / 2), lidM); lidG.add(upper);
@@ -4455,9 +4455,9 @@ D.buildHead = function (i, o) {
     var brow = new THREE.Group(), bw = (S.browW || 1) * r * 1.9;
     // one soft, thick brow (tapered towards the outer end) with a few hair strands combed on top
     var bcv = new THREE.CatmullRomCurve3([new V3(-bw * 0.5, -0.01, 0), new V3(-bw * 0.15, 0.035, 0.03), new V3(bw * 0.2, 0.04, 0.025), new V3(bw * 0.5, 0.0, -0.01)]);
-    brow.add(new THREE.Mesh(D.tube(bcv, 24, function (t) { return r * (0.5 - 0.26 * t) * (0.5 + 0.5 * Math.sin(Math.PI * Math.min(1, 0.15 + t))); }, 12, 0.6), browM));
+    brow.add(new THREE.Mesh(D.tube(bcv, 24, function (t) { return (NYA ? 1.45 : 1) * r * (0.5 - 0.26 * t) * (0.5 + 0.5 * Math.sin(Math.PI * Math.min(1, 0.15 + t))); }, 12, 0.6), browM));
     brow.scale.x = sd; g.add(brow); brow.visible = !!S.brow;
-    eyes.push({ sd: sd, g: eg, iris: iris, upper: upper, lower: lower, lidG: lidG, brow: brow, ex: ex, ey: ey, r: r, happy: happy });
+    eyes.push({ sd: sd, g: eg, iris: iris, upper: upper, lower: lower, lidG: lidG, brow: brow, ex: ex, ey: ey, r: r, happy: happy, pu: pu, gl1: gl1 }); if (NYA) { var nyT = new THREE.Mesh(new THREE.SphereGeometry(r * 0.26, 16, 12), phys(0x7fd4ff, { roughness: 0.05, clearcoat: 1, transmission: 0, transparent: true, opacity: 0.92, emissive: new THREE.Color(0x1a4a66) })); nyT.geometry.translate(0, -r * 0.1, 0); nyT.scale.set(0.8, 1.25, 0.5); front.place(nyT, ex + sd * r * 0.35, ey - r * 1.25, 0.03, 0.6); nyT.visible = false; g.add(nyT); eyes[eyes.length - 1].tear = nyT; var nyB = new THREE.Mesh(new THREE.CircleGeometry(r * 0.62, 24), new THREE.MeshBasicMaterial({ color: 0xff5a7a, transparent: true, opacity: 0, depthWrite: false })); nyB.scale.y = 0.62; front.place(nyB, ex + sd * r * 0.55, ey - r * 1.55, 0.015, 0.7); g.add(nyB); eyes[eyes.length - 1].blush = nyB; }
   });
   // ----- nose / beak -----
   var nose = new THREE.Group(); g.add(nose);
@@ -4584,6 +4584,18 @@ D.buildHead = function (i, o) {
     else if (m === 'tongue') { q.open = 0.4; q.tng = 1; q.smirk = 0.8; q.lid = [0.3, 0.3]; q.ear = [0.3, 0.3]; }
     else if (m === 'angry' || m === 'sur') { q.lid = [0.45, 0.45]; q.lidL = [0.25, 0.25]; q.brA = [-0.5, -0.5]; q.br = [-0.05, -0.05]; q.open = 0.06; q.smirk = 0; q.frown = 0.7; q.ear = [-0.9, -0.9]; q.pitch = 0.1; }
     else if (m === 'grin' || m === 'smirk') { q.open = 0.35; q.smirk = 1.4; q.lid = [u + 0.05, u]; }
+    /*NYANSIKT-MP*/ q.tear = 0; q.blush = 0; q.pu = 1; if (!window.__ikkeNyAnsikt && m && m !== 'idle') { var A = window.__nyaAmp || 1;
+      if (m === 'happy') { q.lid = [0.8, 0.8]; q.lidL = [0.75, 0.75]; q.open = 0.9; q.smirk = 0.5; q.specs = 1; q.squash = 0.6; q.br = [0.12, 0.12]; q.brA = [-0.05, -0.05]; q.ear = [0.5, 0.5]; q.pu = 1.12; q.blush = 0.35; q.pitch = -0.06; }
+      else if (m === 'laugh') { q.open = 1.15; q.blush = 0.55; q.br = [0.16, 0.16]; }
+      else if (m === 'sad') { q.lid = [0.14, 0.14]; q.lidL = [0.32, 0.32]; q.brA = [1.1 * A, 1.1 * A]; q.br = [0.16, 0.16]; q.frown = 1.7; q.open = 0.06; q.smirk = 0; q.look = [0, -0.06]; q.ear = [-1, -1]; q.pitch = 0.22; q.tear = 1; q.pu = 1.3; q.specs = 1; }
+      else if (m === 'angry' || m === 'sur') { q.lid = [0.22, 0.22]; q.lidL = [0.38, 0.38]; q.brA = [-1.35 * A, -1.35 * A]; q.br = [-0.24, -0.24]; q.frown = 1.5; q.open = 0.1; q.smirk = 0; q.look = [0, 0.02]; q.ear = [-1, -1]; q.pu = 0.72; q.pitch = 0.2; q.specs = 1; q.blush = 0.3; q.squash = 0.5; }
+      else if (m === 'wow' || m === 'open') { q.br = [0.34, 0.34]; q.brA = [-0.25, -0.25]; q.open = 1.0; q.pu = 0.62; q.ear = [1, 1]; q.squash = -1.4; }
+      else if (m === 'cheeky') { q.smirk = 2.4; q.brA = [0.25, -0.6]; q.br = [-0.06, 0.2]; q.lid = [0.58, 0.1]; q.pu = 1.05; }
+      else if (m === 'grin' || m === 'smirk') { q.smirk = 1.9; q.open = 0.45; q.br = [-0.04, 0.14]; q.brA = [0.2, -0.35]; }
+      else if (m === 'cool') { q.smirk = 1.6; q.brA = [0.2, -0.3]; }
+      else if (m === 'wink') { q.smirk = 2.0; q.blush = 0.25; }
+      else if (m === 'love' || m === 'heart') { q.blush = 1; q.pu = 1.25; q.brA = [0.5, 0.5]; }
+      else if (m === 'flau') { q.lid = [0.4, 0.4]; q.lidL = [0.3, 0.3]; q.look = [0.1, -0.1]; q.brA = [0.6, 0.6]; q.br = [0.06, 0.06]; q.open = 0.1; q.smirk = 0.5; q.blush = 1; q.ear = [-0.6, -0.6]; q.roll = 0.12; q.pitch = 0.12; q.specs = 1; } }
     return q;
   }
   function mixMP(a, b, k) { var r = {}; for (var key in a) { r[key] = Array.isArray(a[key]) ? a[key].map(function (v, j) { return lerp(v, b[key][j], k); }) : lerp(a[key], b[key], k); } return r; }
@@ -4603,7 +4615,7 @@ D.buildHead = function (i, o) {
     var sq = q.squash || 0, ls = g.userData.sq || 0, bs = g.scale.y / (1 - 0.05 * ls); g.scale.set(bs * (1 + 0.04 * sq), bs * (1 - 0.05 * sq), bs * (1 + 0.02 * sq)); g.userData.sq = sq;
     var sp = g.userData.slide; if (sp) { if (!sp.p0) { sp.p0 = sp.g.position.clone(); sp.r0 = sp.g.rotation.x; } var v = q.specs || 0; sp.g.position.set(sp.p0.x, sp.p0.y - (sp.dy || 0.36) * v, sp.p0.z + (sp.dz || 0.12) * v); sp.g.rotation.x = sp.r0 + (sp.rx || 0.2) * v; }
     if (g.userData.r0 == null) { g.userData.r0 = g.rotation.x; } g.rotation.x = g.userData.r0 + (q.pitch || 0); g.rotation.z = q.roll || 0;
-    if (mouth) { mouth(q.open, q.smirk, q.frown, q.tng > 0.5 && !(S.mouth && S.mouth.snout)); }
+    if (mouth) { mouth(q.open, q.smirk, q.frown, q.tng > 0.5 && !(S.mouth && S.mouth.snout)); } /*NYANSIKT-AP*/ eyes.forEach(function (e, j) { if (e.pu) { var ps = q.pu == null ? 1 : q.pu; e.pu.scale.x = (e.pu.userData.sx || (e.pu.userData.sx = e.pu.scale.x)) * ps; e.pu.scale.y = (e.pu.userData.sy || (e.pu.userData.sy = e.pu.scale.y)) * ps; } if (e.tear) { e.tear.visible = (q.tear || 0) > 0.5; } if (e.blush) { e.blush.material.opacity = 0.75 * (q.blush || 0); e.blush.visible = (q.blush || 0) > 0.02; } });
   }
   function setMood(m, t) {
     var q = MP(m); if (m === 'talk') { q.open = 0.3 + 0.3 * Math.abs(Math.sin((t || 0) * 9)); q.smirk = 0.9; }
@@ -9070,7 +9082,7 @@ return g;
 /*DYR-HEAD*/
 var DYRH = {}, DYR_ON = !!(window.DYR && DYR.buildHead) && !/[?&]gamlefig/.test(location.search), DYR_K = 23.5, DYR_Y = -3.5, DYR_KS = [1, 1, 1, 0.9, 0.97, 0.97, 1, 1], DYR_EXP = 0.62;
 var DYR_HAT = [[], [], [], ['headband'], ['beanie'], [/*FIGUR3-EK*/], [], []], DYR_SPEC = [[], ['shades'], ['roundSpecs'], [], [], [], ['ovalSpecs'], []], DYR_FACE = [['hoop', 'toothpick'], [], [], [], [], [], [], ['goldtooth']];
-var DYR_MOOD = { idle: 'idle', happy: 'happy', wow: 'wow', sad: 'sad', blink: 'blink', laugh: 'laugh', cool: 'cool', wink: 'wink', tongue: 'tongue', love: 'love', angry: 'angry', sur: 'angry', grin: 'grin', smirk: 'grin', cheeky: 'cheeky', talk: 'happy' };
+var DYR_MOOD = { flau: 'flau', lur: 'cheeky', idle: 'idle', happy: 'happy', wow: 'wow', sad: 'sad', blink: 'blink', laugh: 'laugh', cool: 'cool', wink: 'wink', tongue: 'tongue', love: 'love', angry: 'angry', sur: 'angry', grin: 'grin', smirk: 'grin', cheeky: 'cheeky', talk: 'happy' };
 function dyrKeep(o) { o.traverse(function (m) { m.userData.keep = 1; }); }
 function dyrSpec(H, i) { // the old hat()/specs() builders want a head spec: radius along a direction, eyes
 var S = H.S, E = S.eye, pr = S.prims;
@@ -9078,7 +9090,7 @@ function rad(d) { var lo = 0, hi = 2.6; for (var n = 0; n < 22; n++) { var m = (
 var ez = H.front && H.front.hz ? H.front.hz(E.x, E.y) : 0.9;
 return { R: DYR_K * DYR_KS[i], scl: [1, 1, 1], rad: rad, eyeDir: new V3(E.x, E.y, ez).normalize(), eyeR: E.r * 1.12 * DYR_K * DYR_KS[i], frog: i === 7, fur: 0 };
 }
-/*DYRHATT*/ var DYR_PERS = [{ happy: 'cheeky', sad: 'angry' }, { happy: 'grin', sad: 'angry' }, {}, { happy: 'laugh' }, {}, { happy: 'cheeky' }, {}, { happy: 'grin' }], DYR_OWNSPEC = { 2: 'shades', 3: 'roundSpecs', 4: 'starG', 5: 'heartG', 6: 'goggles', 7: 'nerd', 8: 'shutter', 9: 'monocle' }, DYR_OWNHAT = { 2: 'capF', 3: 'beanie', 4: 'crown', 5: 'party', 8: 'viking', 6: 'cowboy', 7: 'santa', 9: 'bucket', 10: 'flowers', 11: 'phonesH', 12: 'beerhat', 13: 'tiara', 14: 'antlers' }, DYR_HATC = { 2: 1, 3: 1, 5: 1, 9: 1, 11: 1 }, DYR_H2 = ['cowboy', 'bucket', 'capF', 'goggles', 'phonesH', 'flowers', 'santa', 'crown', 'party', 'viking', 'nerd', 'starG', 'heartG', 'shutter', 'monocle', 'beerhat', 'tiara', 'antlers'];
+/*DYRHATT*/ var DYR_PERS = (!window.__ikkeNyAnsikt) ? [{}, {}, {}, { happy: 'laugh' }, {}, {}, {}, {}] : [{ happy: 'cheeky', sad: 'angry' }, { happy: 'grin', sad: 'angry' }, {}, { happy: 'laugh' }, {}, { happy: 'cheeky' }, {}, { happy: 'grin' }], DYR_OWNSPEC = { 2: 'shades', 3: 'roundSpecs', 4: 'starG', 5: 'heartG', 6: 'goggles', 7: 'nerd', 8: 'shutter', 9: 'monocle' }, DYR_OWNHAT = { 2: 'capF', 3: 'beanie', 4: 'crown', 5: 'party', 8: 'viking', 6: 'cowboy', 7: 'santa', 9: 'bucket', 10: 'flowers', 11: 'phonesH', 12: 'beerhat', 13: 'tiara', 14: 'antlers' }, DYR_HATC = { 2: 1, 3: 1, 5: 1, 9: 1, 11: 1 }, DYR_H2 = ['cowboy', 'bucket', 'capF', 'goggles', 'phonesH', 'flowers', 'santa', 'crown', 'party', 'viking', 'nerd', 'starG', 'heartG', 'shutter', 'monocle', 'beerhat', 'tiara', 'antlers'];
 function dyrHat2(a, K) {
 var HD = K.head, S = HD.S, hg = HD.g, p0 = S.prims[0].e, R0 = p0[3] * 1.05, cy0 = p0[1], cz0 = p0[2], hat = new THREE.Group(); hg.add(hat);
 var V2 = THREE.Vector2;
