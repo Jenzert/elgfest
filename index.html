@@ -30893,6 +30893,18 @@ html.dgAutoOn #pvBox{opacity:0!important;visibility:hidden!important}
 #phone .dgLvP em{font-size:10px;letter-spacing:-.02em;white-space:normal;overflow-wrap:anywhere;line-height:1.1;text-align:center;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;max-height:2.3em}
 /*REF4: startlysene forsvinner raskt på stedet (ikke opp over «Øynene på TV-en»-teksten) når signalet kommer*/
 #s-who.rfscr #dgRfL.out{transform:scale(.94);transition:opacity .16s,transform .2s}
+/*PVFIT1: regelkortet i lobbyen – alle tre stegene skal synes (steg 3 «slik vinner du» ble kuttet i Hvem skrev?, Skogsrådet, Chug, Gjettometeret m.fl.)*/
+#pvBox .pvch{flex-wrap:nowrap;min-width:0}
+#pvBox .pvch span{padding:5px 8px;flex:none}
+#pvBox .pvch span:last-child{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
+#pvBox.dgPvT .pvtx{gap:5px}
+#pvBox.dgPvT .pvt{font-size:14px;line-height:1.2}
+#pvBox.dgPvT .pvst{gap:4px}
+#pvBox.dgPvT .pvst li{font-size:12.8px;line-height:1.2}
+#pvBox.dgPvT2 .pvn{font-size:28px}
+#pvBox.dgPvT2 .pvch span:last-child{display:none}
+/*PVFIT1b: sjangerlappen («Skriving · Avsløring») droppes heller enn å kuttes – spillere og tid holder*/
+#pvBox .pvch span:nth-child(n+3){display:none}
 
 </style>
 <script id="studioJs">/* STUDIO: legger studio-lagene inn i #stage .bg og slår dem på utenfor lobbyen */
@@ -36060,6 +36072,27 @@ window.__s8GT = Object.assign(window.__s8GT || {}, {
   raad: ['Ulvene vet hvem de andre ulvene er. Elgene må finne dem.', 'Lyv hvis du er ulv. Spør og press hvis du er elg.'],
   bloff: ['Løgnen din skal høres sann ut. Da lurer du flest.', 'Finn den sanne kula. Poeng for riktig og for hver du lurer.']
 });
+/*PVFIT1: krymp regelkortet i lobbyen trinnvis til alle stegene får plass*/
+(function () {
+  if (!document.getElementById('tv') && !/#tv/.test(location.hash)) { /* TV-siden har #pvBox; mobilen har den ikke */ }
+  var busy = false;
+  function fit() {
+    busy = false; var bx = document.getElementById('pvBox'); if (!bx) { return; }
+    var tx = bx.querySelector('.pvtx'), inn = bx.querySelector('.pvin'); if (!tx || !inn) { return; }
+    bx.classList.remove('dgPvT', 'dgPvT2');
+    var lim = inn.getBoundingClientRect().bottom - 6;
+    function over() { var li = tx.querySelectorAll('.pvst li'); var l = li[li.length - 1]; return l && l.getBoundingClientRect().bottom > lim; }
+    if (over()) { bx.classList.add('dgPvT'); if (over()) { bx.classList.add('dgPvT2'); } }
+    window.__pvFit = (bx.classList.contains('dgPvT2') ? 2 : bx.classList.contains('dgPvT') ? 1 : 0);
+  }
+  function kick() { if (!busy) { busy = true; requestAnimationFrame(function () { requestAnimationFrame(fit); }); } }
+  function hook() {
+    var bx = document.getElementById('pvBox'); if (!bx) { setTimeout(hook, 1500); return; }
+    new MutationObserver(function (m) { for (var i = 0; i < m.length; i++) { if (m[i].target !== bx || m[i].type === 'childList') { kick(); return; } } }).observe(bx, { childList: true, subtree: true, characterData: true });
+    window.addEventListener('resize', kick); kick();
+  }
+  hook();
+})();
 
 </script>
 <style id="slikCss">/* Slik spiller du: forklaringsvideo før hvert spill (slik.js) */
