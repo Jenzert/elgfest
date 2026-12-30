@@ -38671,6 +38671,7 @@ setInterval(function () { try { var H = window.__elg && window.__elg.H; if (H &&
   // mobil
   var nS = 0, coolT = 0, gotId = 0, MX = { k: '' };
   setInterval(function () {
+    if (window.__s8masAv === true) { return; } /* bryter: Mas helt av på mobilen */
     var S = window.__phS, ps = S && S.ps; if (!ps) { return; } if (MX.k && MX.k !== ps.ph) { MX = { k: '' }; }
     ['#phone .ph'].forEach(function (sel) {
       var ph = document.querySelector(sel); if (!ph) { return; }
@@ -39003,7 +39004,7 @@ window.__s8DES = {
   var cur = null, curPh = '', hideT = 0;
   function hide() { document.documentElement.classList.remove('s8hjOn'); if (cur) { var c = cur; cur = null; c.classList.remove('on'); setTimeout(function () { c.remove(); }, 300); } }
   function showHj(t) {
-    if (window.__s8hjPaa !== true) { return; } /* 30.12 06:20: AV på hovedlenken til rettelsen er testet 30+ ganger (mulig WebKit-krasj). Test: window.__s8hjPaa = true */
+    if (window.__s8hjAv === true) { return; } /* 30.12 08: PÅ igjen – A/B Svarduell 1/10 mot 0/10 før Mas, krasj er ikke kortet. Bryter: window.__s8hjAv = true */
     hide(); var d = document.createElement('div'); d.className = 's8hj'; d.setAttribute('role', 'status');
     var b = document.createElement('b'); b.textContent = 'Første gang?'; d.appendChild(b);
     var sp = document.createElement('span'); sp.textContent = t; d.appendChild(sp);
