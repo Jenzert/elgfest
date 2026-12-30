@@ -12602,7 +12602,7 @@ var others = shuffle(GAMES.filter(function (x) { return x.open && x.id !== g.id;
 var deck = h('div', 'nxdeck');
 others.forEach(function (x, i) { var c = h('div', 'nxc'); c.style.setProperty('--acc', x.acc); c.style.setProperty('--i', i); c.style.setProperty('--a', ((i - 2.5) * 13).toFixed(0) + 'deg'); var ic = h('div', 'nxi'); ic.innerHTML = GICON[x.id] || ''; c.appendChild(ic); c.appendChild(h('b', null, x.sh || x.name)); deck.appendChild(c); });
 var hero = h('div', 'nxc hero'); hero.style.setProperty('--acc', g.acc); var hi = h('div', 'nxi'); hi.innerHTML = GICON[g.id] || ''; hero.appendChild(hi); hero.appendChild(h('b', null, g.name)); hero.appendChild(h('small', null, g.tag)); deck.appendChild(hero);
-w.appendChild(deck); w.appendChild(h('div', 'nxsub', 'Neste spill'));
+w.appendChild(deck); var nxT = 'Neste spill'; /*NXCNT1*/ try { if (!window.__nxCntOld) { var nxP = window.__dgPlayed || {}, nxN = Object.keys(nxP).length + (nxP[g.id] ? 0 : 1); if (nxN >= 2) { nxT = 'Neste spill · kveldens ' + nxN + '.'; } } } catch (e) {} w.appendChild(h('div', 'nxsub', nxT));
 void w.offsetWidth; w.classList.add('go'); SFX.play('whoosh'); for (var k = 0; k < 6; k++) { later(250 + k * 90, function () { SFX.play('owclack'); }); } later(1000, function () { w.classList.add('pick'); SFX.play('sting'); var q = stagePos(hero); burst(q.x + q.w / 2, q.y + q.h / 2, 30, [g.acc, '#F6F1E7', '#FFD166'], 200); });
 return wait(2300).then(function () { w.classList.add('out'); later(700, function () { w.remove(); }); return wait(300); });
 }
@@ -33359,6 +33359,10 @@ html[data-kul=bar] #phone::before{background-image:url(/elgfest/studio/m-bar.jpg
 .kq.kqf .kqfintop{top:524px}
 .kq.kqf .kqfintop .kqfinc,.kq.kqf .kqfintop .kqfinpl,.kq.kqf .kqfintop .kqfint,.kq.kqf .kqfintop .kqfinn,.kq.kqf .kqfintop .kqfinp,.kq.kqf .kqfintop .kqfinf{position:relative;left:auto;top:auto}
 .kq.kqf .kqfintop .kqfinf{flex:none}
+/*NXCNT1: «Neste spill · kveldens 3.» vises også over 3D-kortstokken (før var teksten skjult i 3D)*/
+.ow.nxw.f3.go:not(.out) .nxsub{transition:none!important;animation:kqNxIn .35s .25s both;opacity:1!important;visibility:visible!important;display:block!important;z-index:6;top:92px;color:#F6F1E7;text-shadow:0 2px 12px rgba(0,0,0,.7)}
+
+@keyframes kqNxIn{from{translate:0 -14px;filter:blur(4px)}to{translate:0 0;filter:none}}
 
 </style>
 <script id="filmJs">
