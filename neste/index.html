@@ -37790,6 +37790,15 @@ html.nytt #fmw::after { content:"";position:absolute;inset:0;pointer-events:none
 /* innholdet glir ned mens hjelpen vises, så kortet aldri dekker oppgaven */
 /* #phone uten transition (30.12) */
 html.s8hjOn #phone{padding-top:calc(var(--s8hjH,80px) - 36px)} /* 30.12: padding i stedet for transform på hele mobilen (mulig WebKit-krasj ved faseskifte) */
+/* S8MEM (30.12): mobilen – filtre på animerte figurer/ikoner ga 300–450 MB mer minne i WebKit (krasj ved 1,5–2 GB). Fast skygge under føttene i stedet. Bare #phone, TV-en uendret. */
+#phone .figw,#phone .figw *,#phone svg.fgph,#phone .pava,#phone .pava > svg,#phone .kongle,.konph,#phone h3,#phone .pmed,#phone .pdfing,#phone .dvtvi i,#phone .tl.low b{filter:none!important}
+#phone .figw{background:radial-gradient(ellipse 36% 5.5% at 50% 96%,rgba(0,0,0,.36),rgba(0,0,0,0) 100%) no-repeat}
+#phone .center.dgGhost .pava{filter:grayscale(.9) brightness(1.2)!important}
+#phone .pbad .pstage .pava{opacity:.88}
+#phone .dvtvi i{animation:s8tvFlP 2.6s ease-in-out infinite!important}
+#phone .tl.low b{animation:s8tlP .8s ease-in-out infinite!important}
+@keyframes s8tvFlP{0%,100%{opacity:1}45%{opacity:.82}55%{opacity:.95}}
+@keyframes s8tlP{50%{opacity:.6}}
 
 </style>
 <script id="spill8Js">
