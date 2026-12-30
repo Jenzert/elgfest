@@ -31160,6 +31160,21 @@ html.dgVoteBig #wStage .fig > .fc{scale:1.45;transition:scale .25s cubic-bezier(
 html.dgVoteBig #wStage .fig.dgSpTop > .fc{scale:1.9;background:#FFD166;color:#1A1430;box-shadow:0 0 0 3px rgba(255,209,102,.35),0 0 18px rgba(255,209,102,.6)}
 #s-who.spy #wStage .fig > .dgSpM{position:absolute;left:50%;top:-6px;transform:translateX(-50%) rotate(-4deg);padding:3px 10px;border:3px solid #ff4f7a;border-radius:6px;color:#ff4f7a;background:rgba(20,10,20,.8);font:900 16px/1.1 ui-monospace,Menlo,monospace;letter-spacing:.14em;white-space:nowrap;z-index:6;animation:dgSpM .35s cubic-bezier(.2,1.6,.4,1) both;pointer-events:none}
 @keyframes dgSpM{from{opacity:0;transform:translateX(-50%) rotate(-4deg) scale(1.8)}}
+/*SPAA1*/
+.ph.vcp2 .dgVb{margin:14px auto 0;max-width:340px;padding:12px 12px 10px;border-radius:16px;background:rgba(20,6,10,.78);border:2px solid #FFD166;box-shadow:0 0 22px rgba(255,209,102,.35);text-align:center;color:#F6F1E7;position:relative;z-index:3;animation:dgVbIn .35s ease-out}
+.ph.vcp2 .dgVb>b{display:block;font-size:19px;color:#FFD166;letter-spacing:.02em}
+.ph.vcp2 .dgVb>small{display:block;font-size:13px;opacity:.85;margin:3px 0 9px;line-height:1.3}
+.ph.vcp2 .dgVb .g{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.ph.vcp2 .dgVb button{font:inherit;font-weight:800;font-size:15px;padding:11px 6px;border-radius:12px;border:0;color:#1a0d10;background:var(--pc);box-shadow:inset 0 -3px 0 rgba(0,0,0,.25);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ph.vcp2 .dgVb button:active{transform:scale(.95)}
+.ph.vcp2 .dgVbM{margin:12px auto 0;max-width:330px;padding:9px 12px;border-radius:12px;background:rgba(20,6,10,.75);border:1.5px solid rgba(255,209,102,.6);color:#FFD166;font-weight:800;font-size:15px;text-align:center;position:relative;z-index:3}
+.ph.vcp2 .dgVbM.y{background:#FFD166;color:#2a1206;border-color:#FFD166;animation:dgVbIn .4s ease-out}
+.ph.vcp2 .dgVbM.n{color:#F6F1E7;opacity:.85}
+@keyframes dgVbIn{from{opacity:0;transform:translateY(10px) scale(.96)}to{opacity:1;transform:none}}
+#stage .vc2 .dgVbC{position:absolute;left:26px;top:22px;z-index:30;padding:8px 14px;border-radius:999px;background:rgba(14,4,8,.72);border:1.5px solid rgba(255,209,102,.7);color:#FFD166;font:800 17px/1.2 system-ui,sans-serif;pointer-events:none}
+#stage .vc2 .dgVbT{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);z-index:30;display:flex;gap:12px;align-items:baseline;padding:10px 22px;border-radius:14px;background:#FFD166;color:#2a1206;font:800 22px/1.2 system-ui,sans-serif;box-shadow:0 8px 30px rgba(0,0,0,.5);animation:dgVbT .5s cubic-bezier(.2,1.4,.4,1) both;pointer-events:none;white-space:nowrap}
+#stage .vc2 .dgVbT b{font-size:17px;text-transform:uppercase;letter-spacing:.06em;opacity:.8}
+@keyframes dgVbT{from{opacity:0;transform:translate(-50%,30px) scale(.9)}to{opacity:1;transform:translateX(-50%)}}
 
 </style>
 <script id="studioJs">/* STUDIO: legger studio-lagene inn i #stage .bg og slår dem på utenfor lobbyen */
@@ -36451,6 +36466,68 @@ window.__s8GT = Object.assign(window.__s8GT || {}, {
     st.querySelectorAll('.fig').forEach(function (f) { var c = f.querySelector(':scope > .fc'), n = c ? parseInt(c.textContent, 10) || 0 : 0; if (n > bn) { bn = n; best = f; tie = false; } else if (n && n === bn) { tie = true; } });
     st.querySelectorAll('.fig').forEach(function (f) { var top = f === best && !tie && bn > 0, m = f.querySelector(':scope > .dgSpM'); f.classList.toggle('dgSpTop', top); if (top && !m && spy) { m = document.createElement('span'); m.className = 'dgSpM'; m.textContent = 'MISTENKT'; f.appendChild(m); } else if (!top && m) { m.remove(); } });
   }, 300);
+})();
+/*SPAA1: Djevelelgens vibe check – mens TV-en viser entréen (20–50 s der mobilene før bare sa «Se opp!») spår gjestene hvem som får «Kveldens vibe». Riktig spådom gir +50 midt i spill, og TV-en viser hvem som traff. Av: window.__spaaAv = true*/
+(function () {
+  var BONUS = 50, TV = /tv/.test(location.hash) || (!/mobil|phone/.test(location.hash) && !window.matchMedia('(max-width: 700px)').matches);
+  if (TV) {
+    var wait0 = setInterval(function () { if (!window.__elg || !window.__elg.H) { return; } clearInterval(wait0); tv(); }, 500);
+  } else { phone(); }
+  function tv() {
+    var E = window.__elg, H = E.H, B = window.__vcBet = {}, done = {}, botT = {};
+    var prevIn = window.__inX;
+    window.__inX = function (k, pr, H2, vk) {
+      if (prevIn) { try { prevIn(k, pr, H2, vk); } catch (e) {} }
+      try { var v = H.vc; if (window.__spaaAv || !v || v.old || !pr || !pr.vcb || pr.vcb.id !== v.id || (v.st !== 'dark' && v.st !== 'pick')) { return; } if (!H.players.some(function (p) { return p.k === pr.vcb.t; })) { return; } (B[v.id] = B[v.id] || {})[k] = pr.vcb.t; } catch (e) {}
+    };
+    var prevPs = window.__psX;
+    window.__psX = function (ps, H2) { if (prevPs) { try { prevPs(ps, H2); } catch (e) {} } try { var v = H2.vc; if (v && !v.old && !window.__spaaAv) { var b = B[v.id] || {}; ps.vcbt = { id: v.id, n: Object.keys(b).length, ok: done[v.id] ? done[v.id].ok : null, b: done[v.id] ? BONUS : 0 }; } } catch (e) {} };
+    setInterval(function () {
+      try {
+        var v = H.vc; if (!v || v.old || window.__spaaAv) { return; }
+        var b = B[v.id] = B[v.id] || {};
+        if (v.st === 'dark' || v.st === 'pick') { H.players.forEach(function (p) { if (p.bot && !b[p.k]) { if (!botT[v.id + p.k]) { botT[v.id + p.k] = Date.now() + 1500 + Math.random() * 6000; } if (Date.now() > botT[v.id + p.k]) { b[p.k] = H.players[Math.floor(Math.random() * H.players.length)].k; } } }); }
+        var ov = document.querySelector('#stage .vc2'), cnt = Object.keys(b).length;
+        if (ov && (v.st === 'dark' || v.st === 'pick') && cnt) { var c = ov.querySelector('.dgVbC'); if (!c) { c = document.createElement('div'); c.className = 'dgVbC'; ov.appendChild(c); } c.textContent = '🔮 ' + cnt + ' av ' + H.players.length + ' har spådd vinneren'; }
+        if (v.st === 'end' && v.w && !done[v.id]) {
+          var ok = Object.keys(b).filter(function (k) { return b[k] === v.w; }), inG = !!H.vcIn;
+          done[v.id] = { ok: ok };
+          if (inG) { ok.forEach(function (k) { var p = H.players.filter(function (q) { return q.k === k; })[0]; if (p) { p.s += BONUS; } }); }
+          var oc = ov && ov.querySelector('.dgVbC'); if (oc) { oc.remove(); }
+          if (ov && cnt) { var t = document.createElement('div'); t.className = 'dgVbT'; var nm = ok.map(function (k) { var p = H.players.filter(function (q) { return q.k === k; })[0]; return p ? p.n : ''; }).filter(Boolean); t.innerHTML = '<b>🔮 Spådde riktig</b><span></span>'; t.querySelector('span').textContent = nm.length ? nm.join(', ') + (inG ? '  +' + BONUS : '') : 'Ingen! Djevelelgen ler av dere.'; ov.appendChild(t); }
+          try { window.__pushNow && window.__pushNow(); } catch (e) {}
+        }
+      } catch (e) {}
+    }, 300);
+  }
+  function phone() {
+    var mine = {};
+    setInterval(function () {
+      try {
+        if (window.__spaaAv) { return; }
+        var S = window.__phS, ps = S && S.ps, v = ps && ps.vc; if (!v || v.old || !ps.vcbt || ps.vcbt.id !== v.id) { return; }
+        var ph = document.querySelector('#phone .ph.vcp2') || document.querySelector('.ph.vcp2'); if (!ph) { return; }
+        var my = mine[v.id], box = ph.querySelector('.dgVb');
+        var open = (v.st === 'dark' && ph.querySelector('.vcp-dark')) || (v.st === 'pick' && ph.querySelector('.vcp-wait'));
+        if (open && !my) {
+          if (box) { return; }
+          box = document.createElement('div'); box.className = 'dgVb';
+          box.innerHTML = '<b>🔮 Spå vinneren</b><small>Hvem får «Kveldens vibe» av Djevelelgen?' + (ps.ph !== 'lobby' ? ' Riktig gir +' + BONUS + '.' : '') + '</small><div class="g"></div>';
+          var g = box.querySelector('.g');
+          (ps.pl || []).forEach(function (p) { var bt = document.createElement('button'); bt.type = 'button'; bt.style.setProperty('--pc', p.c || '#FFD166'); bt.textContent = p.k === S.key ? p.n + ' (meg)' : p.n; bt.addEventListener('click', function () { if (mine[v.id]) { return; } mine[v.id] = { t: p.k, n: p.n }; try { window.__phSend({ vcb: { id: v.id, t: p.k } }); } catch (e) {} if (navigator.vibrate) { try { navigator.vibrate(20); } catch (e) {} } box.remove(); }); g.appendChild(bt); });
+          ph.appendChild(box); return;
+        }
+        if (box && (!open || my)) { box.remove(); box = null; }
+        if (my && !ph.querySelector('.dgVbM')) {
+          var m = document.createElement('div'); m.className = 'dgVbM';
+          var res = v.st === 'end' && ps.vcbt.ok ? (ps.vcbt.ok.indexOf(S.key) >= 0 ? 'y' : 'n') : '';
+          m.classList.toggle('y', res === 'y'); m.classList.toggle('n', res === 'n');
+          m.textContent = res === 'y' ? '🔮 Du spådde riktig: ' + my.n + (ps.vcbt.b && ps.ph !== 'lobby' ? '  +' + ps.vcbt.b : '') : res === 'n' ? '🔮 Bom. Du satset på ' + my.n + '.' : '🔮 Du satser på ' + my.n;
+          ph.appendChild(m);
+        }
+      } catch (e) {}
+    }, 250);
+  }
 })();
 
 </script>
