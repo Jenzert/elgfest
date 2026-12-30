@@ -14254,7 +14254,7 @@ slag: [15, 'Tegning · Skriving'], quiz: [8, 'Kunnskap · Fart'], auk: [15, 'Teg
 spion: [10, 'Bløff · Detektiv'], raad: [15, 'Hemmelige roller'], tid: [8, 'Kunnskap · Historie'], est: [8, 'Kunnskap · Gjetting'],
 skrev: [10, 'Skriving · Avsløring'], refleks: [5, 'Fart · Reflekser'], chug: [6, 'Drikkelek · Chugging'], dilem: [8, 'Valg · Gjetting'], selg: [10, 'Snakking · Salg'], lop: [15, 'Lag · Forklaring']
 })[id]; }
-var PV_SHORT = { raad: ['Alle får en hemmelig rolle på mobilen', 'Natt, diskusjon på tid, så stemmer alle ut én på mobilen', 'Elgene vinner når alle ulvene er ute. Lemenet vinner hvis det ryker i første runde'], est: ['Alle får samme tallspørsmål', 'Dra spaken på mobilen og lås svaret', 'Nærmest får mest. Blink gir bonus'], spion: ['Alle får et hemmelig ord, bortsett fra spionen', 'Gi et hint på ett ord', 'Stem ut spionen før hen gjetter ordet'], tid: ['Alle får samme hendelse', 'Plasser den på tidslinja di', 'Riktig plass: kortet er ditt'] };
+var PV_SHORT = { raad: ['Alle får en hemmelig rolle på mobilen', 'Natt, diskusjon på tid, så stemmer alle ut én på mobilen', 'Elgene vinner når alle ulvene er ute. Lemenet vinner hvis det ryker i første runde'], est: ['Alle får samme spørsmål. Svaret er et tall', 'Dra spaken på mobilen og lås svaret ditt', 'Nærmest fasiten får mest. Blink gir bonus'], spion: ['Alle får et hemmelig ord, bortsett fra spionen', 'Gi et hint på ett ord', 'Stem ut spionen før hen gjetter ordet'], tid: ['Alle får samme hendelse fra historien', 'Legg den før eller etter kortene på tidslinja di', 'Riktig plass: kortet er ditt. Flest kort vinner'] };
 var PV_STEPS = { chug: ['Hver runde er en ny drikkelek', 'Sistemann, lykkehjul, tidsbombe eller elgen bestemmer', 'Taperen chugger. De andre roper CHUG på mobilen'], selg: ['To selgere får samme produkt og kunde', 'Tretti sekunder hver. Midtveis kommer et VRI-kort', 'Kundene stemmer på mobilen'], lop: ['Lagene forklarer ord på tid', 'Hvert riktig ord flytter laget langs løypa', 'Første lag til hytta vinner'] };
 function pvMin(id) { var m = pvMeta(id); return m ? 'ca. ' + m[0] + ' min' : ''; }
 var PV_COL = ['#FF8FA3', '#7FD1FF', '#B69CFF', '#B6F07A', '#FFD166'];
@@ -14353,7 +14353,7 @@ H.game = id; renderGames(); pvShow(id, 'pick'); var sel = $('games').querySelect
 say(id === 'tegn' ? 'Elgtegning. Ta fram den indre kunstneren. Eller den ytre. Jeg er ikke kresen.' : id === 'bloff' ? 'Bløffbingo. Jeg forteller sannheten. Dere lyver. Som vanlig.' : id === 'hvem' ? 'Hvem i rommet. Nå får vi vite hva dere egentlig mener om hverandre.' : id === 'slag' ? 'Slagordfabrikken. Dere lager t-skjorter. Jeg bestemmer hva som er mote.' : id === 'quiz' ? 'Sabotasjequiz. Vit mye, svar fort, og pass deg for sistemann.' : id === 'auk' ? 'Auksjon i skogen. Dere tegner, dere byr, jeg tar provisjon.' : id === 'staf' ? 'Tegnestafett. Hviskeleken, bare med tusj og dårlige evner.' : id === 'tid' ? 'Tidslinja. Historietime med elgen. Jeg var der selv. Nesten.' : id === 'est' ? 'Gjettometeret. Tall. Mange tall. Gjett i vei.' : id === 'skrev' ? 'Hvem skrev? Nå blir vi kjent. Litt for godt kjent.' : id === 'dilem' ? 'Elgdilemma. Velg side. Og gjett hva de andre valgte.' : id === 'chug' ? 'Chug. Glassene opp. Dette er for dere som ikke har kommet i gang ennå.' : id === 'refleks' ? 'Elgreflekser. Raske fingre. Rolig hjerte.' : id === 'raad' ? 'Skogsrådet. Én natt. Noen av dere er ulver. Og jeg har pistolen.' : id === 'spion' ? 'Elgposter. Én av dere aner ingenting. Akkurat som meg på mandager.' : 'Svarduell. Det morsomste svaret vinner. Det er alltid meg.', 'chill');
 pushState();
 }
-var RULES = { dilem: ['Velg mellom to ting på mobilen', 'Gjett hva flertallet valgte', 'Riktig gjetning gir poeng'], refleks: ['Se på TV-en, ikke mobilen', 'Trykk samme farge og form på mobilen', 'Raskest får mest. Ikke trykk på Kongla!'], skrev: ['Svar ærlig på et spørsmål om deg selv', 'Ett og ett svar vises på TV-en', 'Gjett hvem som skrev det. Lur de andre!'], svar: ['Svar på to spørsmål på mobilen', 'To svar møtes i duell', 'Stem på det morsomste. Flest stemmer vinner'], tegn: ['Tegn en hemmelig setning', 'Finn på falske titler', 'Gjett den ekte. Poeng for riktig og for å lure'], bloff: ['Fyll hullet med en løgn', 'Finn den sanne kula', 'Poeng for å lure andre'], hvem: ['Stem på den som passer best', 'Gjett hvem som fikk flest', 'Riktig gjetning gir poeng'], slag: ['Tegn noe og skriv slagord', 'Elgen blander alt', 'Stem fram beste t-skjorte. Stemmer gir poeng'], quiz: ['Svar riktig på mobilen. Raskest får mest', 'Sistemann får sabotere', 'Siste spørsmål gir dobbelt'], auk: ['Tegn en skatt', 'By på de andres skatter', 'Elgen takserer. Rikest til slutt vinner'], staf: ['Skriv en rar setning', 'Neste tegner, neste gjetter', 'Se hvor galt det gikk. Treff og stemmer gir poeng'], tid: ['Alle får samme hendelse', 'Plasser den på tidslinja di på mobilen', 'Riktig plass: kortet er ditt. Flest kort vinner'], est: ['Alle får samme spørsmål med et tall som svar', 'Dra spaken på mobilen og lås svaret', 'Nærmest får mest. Treffer du blink, får du bonus'], raad: ['De fleste er elger. Noen er hemmelige ulver', 'Diskuter mens klokka går', 'Stem ut én på mobilen. Elgene vinner når alle ulvene er ute'], spion: ['Alle får et hemmelig ord, bortsett fra spionen', 'Gi et hint på ett ord', 'Stem ut spionen. Spionen kan redde seg ved å gjette ordet'] };
+var RULES = { dilem: ['Velg mellom to ting på mobilen', 'Gjett hva flertallet valgte', 'Riktig gjetning gir poeng'], refleks: ['Se på TV-en, ikke mobilen', 'Trykk samme farge og form på mobilen', 'Raskest får mest. Ikke trykk på Kongla!'], skrev: ['Svar ærlig på et spørsmål om deg selv', 'Ett og ett svar vises på TV-en', 'Gjett hvem som skrev det. Lur de andre!'], svar: ['Skriv morsomme svar på to spørsmål på mobilen', 'Svaret ditt møter et annet svar i duell', 'Alle stemmer på det morsomste. Stemmer gir poeng'], tegn: ['Tegn en hemmelig setning på mobilen', 'De andre dikter opp falske titler til tegningen', 'Gjett den ekte. Poeng for riktig og for å lure'], bloff: ['Fyll hullet med en løgn', 'Finn den sanne kula', 'Poeng for å lure andre'], hvem: ['Stem på den som passer best', 'Gjett hvem som fikk flest', 'Riktig gjetning gir poeng'], slag: ['Tegn noe og skriv slagord på mobilen', 'Elgen setter andres slagord på tegningen din', 'Stem fram beste t-skjorte. Stemmer gir poeng'], quiz: ['Svar på mobilen. Riktig og raskt gir mest poeng', 'Ligger du sist, sender du en sabotasje på noen', 'Siste spørsmål gir dobbelt. Alt kan snu'], auk: ['Tegn en skatt. De andre byr nøtter på den', 'Du får nøttene når skatten din blir solgt', 'Elgen takserer det du kjøpte. Rikest vinner'], staf: ['Skriv en rar setning', 'Neste tegner, neste gjetter', 'Se hvor galt det gikk. Treff og stemmer gir poeng'], tid: ['Alle får samme hendelse fra historien', 'Legg den før eller etter kortene på tidslinja di', 'Riktig plass: kortet er ditt. Flest kort vinner'], est: ['Alle får samme spørsmål. Svaret er et tall', 'Dra spaken på mobilen og lås svaret ditt', 'Nærmest fasiten får mest. Blink gir bonus'], raad: ['De fleste er elger. Noen er hemmelige ulver', 'Diskuter mens klokka går', 'Stem ut én på mobilen. Elgene vinner når alle ulvene er ute'], spion: ['Alle får et hemmelig ord, bortsett fra spionen', 'Gi et hint på ett ord', 'Stem ut spionen. Spionen kan redde seg ved å gjette ordet'] };
 async function ladyIntro(line) { show('s-title'); $('s-title').classList.remove('go'); $('titleBig').textContent = ''; $('titleSub').textContent = ''; $('titleRules').textContent = ''; if (window.MIKS && MIKS.active && (MIKS.played || []).length >= 2) { /*DØD7: Elgmiks fra andre spill – miksmaskinen har allerede presentert spillet, ingen damepause*/ setLayout('corner'); var tdM = say(line, 'chill', 2200); await wait(Math.min(2200, (tdM || 0) + 300)); return; } setLayout('wide'); withLadies(true); var LIN = window.__liN = (window.__liN || 0) + 1; /*DØD3/DØD4: fra andre spill i kveld uten hjerte-pausen, fra tredje kortere damepause*/ await wait(LIN > 1 ? 450 : 700); if (LIN < 2) { await loveBeat(); } else { mood('forelsket'); hearts(8); } /*ELGLIV-LADYW*/ var tdL = say(line, 'chill', 2600); await wait(Math.max(LIN > 2 ? 2800 : 4200, (tdL || 0) + (LIN > 2 ? 500 : 900))); withLadies(false); setLayout('corner'); await wait(500); }
 function floatReact(p, ei) { SFX.play('pop'); /*KVPRIS*/ if (window.__kvRx) { try { window.__kvRx(p, ei); } catch (e) {} }
 var e = REACTS[ei] || REACTS[0]; if (!stage.animate) { return; }
@@ -37461,6 +37461,14 @@ html.nyttP #phone::after { content:"";position:fixed;inset:0;pointer-events:none
 @keyframes s8nyTw { to { opacity:.25 } }
 html.nytt #fmw::before { content:"🥂 NYTTÅRSSKÅL · 2027 🥂";position:absolute;left:50%;top:154px;transform:translateX(-50%);z-index:5;padding:6px 18px;border-radius:999px;background:#2a1450;color:#FFE08A;font:900 15px/1 var(--display,inherit);letter-spacing:.12em;box-shadow:0 0 0 3px #FFD166,0 8px 20px rgba(0,0,0,.3);white-space:nowrap;pointer-events:none }
 html.nytt #fmw::after { content:"";position:absolute;inset:0;pointer-events:none;z-index:1;background:radial-gradient(5px 5px at 8% 30%,#FFD166,transparent 60%),radial-gradient(4px 4px at 92% 24%,#fff3c4,transparent 60%),radial-gradient(6px 6px at 18% 78%,#ffd166,transparent 60%),radial-gradient(4px 4px at 85% 70%,#fff,transparent 60%),radial-gradient(5px 5px at 50% 90%,#FFE08A,transparent 60%),radial-gradient(3px 3px at 70% 45%,#fff,transparent 60%);animation:s8nyTw 1.6s ease-in-out infinite alternate }
+/* del 28: hjelp første gang på mobilen – øverst over logolinja, aldri over knappene */
+.s8hj{position:fixed;left:10px;right:10px;top:8px;z-index:8900;display:flex;flex-direction:column;gap:2px;padding:9px 34px 10px 13px;border-radius:12px;background:#FFD166;color:#2a1f3d;box-shadow:0 6px 18px rgba(0,0,0,.35);font:700 14px/1.3 var(--body,system-ui);transform:translateY(-130%);opacity:0;transition:transform .35s cubic-bezier(.2,1.3,.4,1),opacity .25s}
+.s8hj.on{transform:none;opacity:1}
+.s8hj b{font:900 10.5px/1 var(--body,system-ui);letter-spacing:.14em;text-transform:uppercase;opacity:.7}
+.s8hj::after{content:'×';position:absolute;right:11px;top:7px;font:900 18px/1 var(--body,system-ui);opacity:.55}
+/* innholdet glir ned mens hjelpen vises, så kortet aldri dekker oppgaven */
+#phone{transition:transform .35s cubic-bezier(.2,1.1,.4,1)}
+html.s8hjOn #phone{transform:translateY(calc(var(--s8hjH,80px) - 36px))}
 
 </style>
 <script id="spill8Js">
@@ -38707,6 +38715,74 @@ setInterval(function () { try { var H = window.__elg && window.__elg.H; if (H &&
     } catch (e) {}
     return null;
   };
+})();
+
+/* ===== del 28 (30.12 natt): førstegangsspilleren – mobilregler (DES4-overstyring, avtalt med spilltråden) + hjelp første gang ===== */
+window.__s8DES = {
+  quiz: ['Svar på mobilen. Riktig og raskt gir mest poeng', 'Ligger du sist, sender du en sabotasje på noen', 'Siste spørsmål gir dobbelt. Alt kan snu'],
+  est: ['Alle får samme spørsmål. Svaret er et tall', 'Dra spaken på mobilen og lås svaret ditt', 'Nærmest fasiten får mest. Blink gir bonus'],
+  auk: ['Tegn en skatt. De andre byr nøtter på den', 'Du får nøttene når skatten din blir solgt', 'Elgen takserer det du kjøpte. Rikest vinner'],
+  svar: ['Skriv morsomme svar på to spørsmål på mobilen', 'Svaret ditt møter et annet svar i duell', 'Alle stemmer på det morsomste. Stemmer gir poeng'],
+  tegn: ['Tegn en hemmelig setning på mobilen', 'De andre dikter opp falske titler til tegningen', 'Gjett den ekte. Poeng for riktig og for å lure'],
+  tid: ['Alle får samme hendelse fra historien', 'Legg den før eller etter kortene på tidslinja di', 'Riktig plass: kortet er ditt. Flest kort vinner'],
+  slag: ['Tegn noe og skriv slagord på mobilen', 'Elgen setter andres slagord på tegningen din', 'Stem fram beste t-skjorte. Stemmer gir poeng']
+};
+(function () {
+  if (window.__elg) { return; } // bare mobilen
+  // [spill, fase, tekst, krav (regex mot mobilteksten, valgfri), aldri når (regex, valgfri)]
+  var HJ = [
+    ['quiz', 'qask', 'Trykk på svaret du tror er riktig. Jo raskere du svarer, jo flere poeng.'],
+    ['quiz', 'qsab', 'Du ligger sist. Velg et triks og hvem som skal få det. Klarer de svaret likevel, får de bonus.', /SABOTASJE/i],
+    ['est', 'eguess', 'Dra spaken til tallet du tror, og trykk Lås. Den som er nærmest fasiten, vinner runden.'],
+    ['auk', 'draw', 'Tegn det som står øverst. De andre skal by på tegningen din, og du får nøttene.'],
+    ['auk', 'abid', 'Trykk +50, +100 eller +250 for å by. Høyeste bud når tida er ute, kjøper skatten.', /\+50/],
+    ['chug', 'cplay', 'Gjør det elgen sier på TV-en, og trykk på mobilen så fort du kan. Sistemann chugger.'],
+    ['chug', 'cvote', 'Pek på den som passer best. Den som får flest pek, chugger.'],
+    ['chug', 'cbomb', 'Får du bomba, send den videre fort. Den som har den når den smeller, chugger.'],
+    ['svar', 'write', 'Skriv det morsomste du kommer på. Det trenger ikke være sant. Svaret ditt møter et annet i duell.'],
+    ['svar', 'vote', 'Trykk på svaret du synes er morsomst. Hver stemme gir poeng til den som skrev det.', null, /din duell/i],
+    ['tegn', 'draw', 'Tegn setningen øverst, uten bokstaver. De andre skal gjette hva det er.'],
+    ['tegn', 'lie', 'Skriv en falsk tittel som høres ekte ut. Hver som går på den, gir deg poeng.', null, /din tegning/i],
+    ['tegn', 'guess', 'Hvilken tittel er den ekte? Du får poeng for riktig. De andres løgner er feller.', null, /din tegning/i],
+    ['tid', 'tplace', 'Trykk på plassen der hendelsen passer, før eller etter kortene dine. Riktig plass: du får kortet.'],
+    ['slag', 'draw', 'Tegn noe som passer på en t-skjorte. Elgen trykker slagordet til noen andre på den.'],
+    ['slag', 'slog', 'Skriv et kort slagord. Det havner på tegningen til en annen.'],
+    ['slag', 'svote', 'Velg t-skjorta du helst vil ha. Stemmer gir poeng til både tegner og slagordskriver.']
+  ];
+  var DONE = /(Ferdig|levert|sendt|Sendt|låst|Låst|Plassert|Valgt!|Pekt|Trykket|Med fra neste spill)/;
+  var KEY = 'elgS8hj', seen = {};
+  try { seen = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) {}
+  window.__s8hjReset = function () { seen = {}; try { localStorage.removeItem(KEY); } catch (e) {} };
+  var cur = null, curPh = '', hideT = 0;
+  function hide() { document.documentElement.classList.remove('s8hjOn'); if (cur) { var c = cur; cur = null; c.classList.remove('on'); setTimeout(function () { c.remove(); }, 300); } }
+  function showHj(t) {
+    hide(); var d = document.createElement('div'); d.className = 's8hj'; d.setAttribute('role', 'status');
+    var b = document.createElement('b'); b.textContent = 'Første gang?'; d.appendChild(b);
+    var sp = document.createElement('span'); sp.textContent = t; d.appendChild(sp);
+    d.addEventListener('click', hide); document.body.appendChild(d); cur = d;
+    requestAnimationFrame(function () { d.classList.add('on'); document.documentElement.style.setProperty('--s8hjH', (d.offsetHeight + 4) + 'px'); document.documentElement.classList.add('s8hjOn'); });
+    clearTimeout(hideT); hideT = setTimeout(hide, 9000);
+  }
+  setInterval(function () {
+    try {
+      var S = window.__phS, ps = S && S.ps; if (!ps || !ps.ph) { return; }
+      var ph = ps.ph, g = ps.g || '';
+      if (ph !== curPh) { curPh = ph; hide(); }
+      if (cur) { var tx0 = (document.querySelector('#phone') || {}).innerText || ''; if (DONE.test(tx0)) { hide(); } return; }
+      for (var i = 0; i < HJ.length; i++) {
+        var h = HJ[i]; if (h[0] !== g || h[1] !== ph) { continue; }
+        var id = g + ':' + ph; if (seen[id]) { return; }
+        var root = document.querySelector('#phone'); if (!root) { return; }
+        var tx = root.innerText || '';
+        if (DONE.test(tx)) { return; }
+        if (h[3] && !h[3].test(tx)) { return; }
+        if (h[4] && h[4].test(tx)) { return; }
+        if (!root.querySelector('button:not([disabled]), textarea, input, canvas')) { return; }
+        seen[id] = 1; try { localStorage.setItem(KEY, JSON.stringify(seen)); } catch (e) {}
+        showHj(h[2]); return;
+      }
+    } catch (e) {}
+  }, 500);
 })();
 
 </script>
