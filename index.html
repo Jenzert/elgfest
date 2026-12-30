@@ -7468,7 +7468,7 @@ var ew = g('eyeWhite'); if (ew) { ew.color.setHex(0xd9b49a); }
 function makeDevilStar(THREE, scene, R) {
 var dummyCam = new THREE.PerspectiveCamera(34, 16 / 9, 0.1, 100);
 var n0 = scene.children.length;
-var e = buildElg(THREE, null, 1280, 720, { host: { renderer: R, scene: scene, camera: dummyCam }, dress: function (P) { var r = devilDress(P); try { devilReal(P, r); } catch (e) { console.warn(e); }/*DVLIV-R*/ try { r.lv = { rh: P.get('rHang'), hd: P.get('head') }; } catch (e) {} /*DVLIV-R-END*/  return r; }, yaw: 0 });
+var e = buildElg(THREE, null, 1280, 720, { host: { renderer: R, scene: scene, camera: dummyCam }, dress: function (P) { var r = devilDress(P); try { devilReal(P, r); } catch (e) { console.warn(e); }/*DVLIV-R*/ try { r.lv = { rh: P.get('rHang'), hd: P.get('head'), lp: P.get('legPiv') }; } catch (e) {} /*DVLIV-R-END*/  return r; }, yaw: 0 });
 var added = scene.children.slice(n0), rig = added[0];
 var group = new THREE.Group(), inner = new THREE.Group(); group.add(inner);
 added.forEach(function (o) { scene.remove(o); inner.add(o); });
@@ -7527,7 +7527,8 @@ if (m === 'shrug') { inner.rotation.z = 0.04 * Math.sin(T * 3); }/*DVLIV*/ if (!
   if (m === 'cross') { nz = -0.08; nx = 0.05; } if (m === 'jubel') { nx = -0.12 * Math.abs(Math.sin(T * 7)); }
   LV.rh.rotation.x += hx; LV.rh.rotation.z += hz; LV.hd.rotation.x += nx; LV.hd.rotation.z += nz; e.__lvA = [hx, hz, nx, nz]; } /*DVLIV-END*/ 
 // hvor hodet er nå (til tekstbobler og lyskastere)
-if (cig && cig.parent) { cig.parent.parent.getWorldPosition(hp); }
+/*DVBEIN*/ if (!window.__ikkeDvBein) { try { var LP = e.__lp || (e.__lp = (function () { var P0 = e.dress && e.dress.lv && e.dress.lv.lp; return P0 || []; })()); var BW = window.__dvBw || [1.42, 1.3, 1.3], BH = window.__dvBh || 1.4, BX = window.__dvBx || 1.6;
+  LP.forEach(function (L) { L.hip.scale.set(BW[0], BW[1], BW[2]); L.hip.position.x = L.sd * BX; if (L.hoof) { L.hoof.scale.setScalar(BH); } }); } catch (er) {} } /*DVBEIN-END*/ if (cig && cig.parent) { cig.parent.parent.getWorldPosition(hp); }
 // røyk fra gloen hele tiden, større blås når han puster ut
 if (cig) {
 cig.updateWorldMatrix(true, false); _v.copy(cig.userData.tip); cig.localToWorld(_v);
