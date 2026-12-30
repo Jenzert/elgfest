@@ -11627,7 +11627,7 @@ var picks = players.map(function (p) { return H.vc.v[p.k]; }).filter(Boolean);
 if (!picks.length) { cap(pick(VC_LINES.nobody)); await wait(1200); } else if (n > 2 && picks.length === n && picks.every(function (x) { return x === picks[0]; })) { cap(pick(VC_LINES.same)); S.kon('shrug', { yaw: 0 }); await wait(1500); }
 // the check itself
 H.vc.st = 'check'; pushState(); S.cue('p'); S.cue('flash', 0);
-var order = players.slice(), per = (n > 6 ? 1900 : n > 4 ? 2200 : 2700) * (VCN > 1 ? 0.75 : 1), best = null; /*DØD1*/ H.vcWorst = null;
+var order = players.slice(), per = (n > 6 ? 1900 : n > 4 ? 2200 : 2700) * (VCN > 1 ? 0.75 : 1), best = null; /*VCKORT1*/ var VK = !window.__vcKortOld; if (VK) { per = Math.max(1500, Math.min(per, 11000 / Math.max(1, n))); } /*DØD1*/ H.vcWorst = null;
 for (var ci = 0; ci < order.length; ci++) {
 var p = order[ci], sl = slots[p.k], v = H.vc.v[p.k] || null, side = sl.left ? -1 : 1, jd = vcJudge(p, v, taste, ctx);
 H.vc.cur = p.k; pushState();
@@ -11656,11 +11656,11 @@ H.vc.st = 'end'; H.vc.w = best ? best.k : null; H.vcBest = best ? best.k : null;
 if (wp) { var ws = slots[wp.k]; S.cue('aim', { x: (ws.x - 640) / 640 * 6.5, z: 4.6 }); S.kon('point', { yaw: 0, side: ws.left ? -1 : 1, shades: 0, mouth: 'grin' }); ws.el.classList.add('win'); figMood(ws.f, 'happy');
 if (inGame && P(wp.k)) { var pp = P(wp.k); pp.s += VC_BONUS; pp.gain = (pp.gain || 0) + VC_BONUS; }
 cap(fill(pick(VC_LINES.win), { n: wp.n }), { top: 330 }); var ban = h('div', 'vc2win'); ban.appendChild(h('small', null, 'Kveldens vibe')); ban.appendChild(h('b', null, wp.n)); if (inGame) { ban.appendChild(h('span', 'vc2plus', '+' + VC_BONUS + ' poeng')); } ban.appendChild(h('em', null, 'Djevelelgen var i ' + vibeOf(taste)[1] + '-humør i dag.')); hud.appendChild(ban);
-pushState(); SFX.play('drum', 0.8); await wait(900); SFX.play('fanfare'); S.cue('spark'); S.cue('kick'); S.cue('cam', { n: 'judge', d: 0.9 }); S.cue('pyro', 'all'); S.cue('shake', 0.3); S.kon('jubel', { yaw: 0, mouth: 'grin' }); var wq = stagePos(ws.f); burst(wq.x + wq.w / 2, wq.y + 30, 40, ['#FFD166', '#FF8FA3', '#3DD9C1', '#F6F1E7'], 220); S.cue('flash', 1.2);
-await wait(2700);
+pushState(); SFX.play('drum', 0.8); await wait(900); SFX.play('fanfare'); S.cue('spark'); S.cue('kick'); S.cue('cam', { n: 'judge', d: 0.9 }); S.cue('pyro', 'all'); S.cue('shake', 0.3); S.kon('jubel', { yaw: 0, mouth: 'grin' }); var wq = stagePos(ws.f); /*VCKORT1-W*/ burst(wq.x + wq.w / 2, wq.y + 30, 40, ['#FFD166', '#FF8FA3', '#3DD9C1', '#F6F1E7'], 220); S.cue('flash', 1.2);
+await wait(VK ? 2000 : 2700);
 } else { pushState(); await wait(1200); }
 // melding til hele gjengen: slapp stemning, gutta må på
-if (players.length > 1) { S.cue('faceCam', { dist: 3.4, d: 0.5, up: 0.7 }); S.kon('point', { yaw: 0 }); hud.appendChild(h('div', 'dvvig')); SFX.play('heart'); later(800, function () { SFX.play('heart'); }); later(1600, function () { SFX.play('heart'); }); later(2400, function () { SFX.play('heart'); }); hud.querySelectorAll('.vc2win,.vc2cap').forEach(function (c) { c.style.transition = 'opacity .3s'; c.style.opacity = 0; later(320, function () { c.remove(); }); });
+if (players.length > 1 && (!VK || VCN <= 1)) { S.cue('faceCam', { dist: 3.4, d: 0.5, up: 0.7 }); S.kon('point', { yaw: 0 }); hud.appendChild(h('div', 'dvvig')); SFX.play('heart'); later(800, function () { SFX.play('heart'); }); later(1600, function () { SFX.play('heart'); }); later(2400, function () { SFX.play('heart'); }); hud.querySelectorAll('.vc2win,.vc2cap').forEach(function (c) { c.style.transition = 'opacity .3s'; c.style.opacity = 0; later(320, function () { c.remove(); }); });
 var stw = pick([['SLAPP', 'STEMNING'], ['OPP Å', 'NIKKE!'], ['MER', 'TRØKK!'], ['GUTTA', 'MÅ PÅ!']]), stp = h('div', 'dvstep'); stp.appendChild(h('small', null, 'Djevelelgen melder')); stp.appendChild(h('b', null, stw[0])); stp.appendChild(h('b', null, stw[1])); hud.appendChild(stp); SFX.play('devhit'); await wait(350); cap(pick(VC_LINES.step)); await wait(2500); stp.classList.add('out'); hud.querySelectorAll('.dvvig').forEach(function (v) { v.remove(); }); S.cue('cam', { n: 'judge', d: 1.1 }); later(450, function () { stp.remove(); }); }
 // Festmodus: Djevelelgen tvinger de underkjente til å chugge (stor nedtelling på TV og mobil)
 H.vcChug = null;
@@ -11687,13 +11687,13 @@ Object.keys(slots).forEach(function (k) { slots[k].el.classList.remove('dim', 'o
 // lights out, then an iris closes on Djevelelgen and the game comes back
 // utgang (djevel/scener): siste blås, knips, helvetesporten åpner seg i gulvet og han synker ned i flammene
 S.cue('flash', 0); S.cue('cam', { n: 'exit', d: 1.2 }); S.kon('pose', { yaw: 0, shades: 1 }); hud.querySelectorAll('.vc2cap,.vc2win').forEach(function (c) { c.remove(); }); cap(pick(['Takk for meg. Djevelelgen er ute.', 'Det var alt. Prøv å ikke kjede meg neste gang.', 'Jeg har sett nok.'])); S.cue('inhale'); SFX.play('inhale'); await wait(REDUCE ? 400 : 1500);
-S.cue('blow'); SFX.play('exhale'); await wait(REDUCE ? 200 : 700);
-SFX.play('snap'); S.cue('hell'); SFX.play('rumble', 3.4); S.cue('shake', 0.22); await wait(REDUCE ? 300 : 900);
+S.cue('blow'); SFX.play('exhale'); await wait(REDUCE ? 200 : VK ? 500 : 700);
+SFX.play('snap'); S.cue('hell'); SFX.play('rumble', 3.4); S.cue('shake', 0.22); await wait(REDUCE ? 300 : VK ? 700 : 900);
 hud.querySelectorAll('.vc2cap').forEach(function (c) { c.remove(); }); var bye = h('div', 'dvbye'); bye.appendChild(document.createTextNode(pick(['Vi ses i helvete.', 'Hold stemningen oppe.', 'Jeg kommer tilbake.', 'Ikke gjør meg skuffet.']))); bye.appendChild(h('small', null, 'Djevelelgen er ute')); hud.appendChild(bye);
-var hd = S.konHead(); S.kon('bow', { yaw: 0 }); S.cue('sink', 2.0); SFX.play('fire'); S.cue('shake', 0.4); await wait(REDUCE ? 600 : 2300);
-hud.classList.add('fade'); S.cue('off', ['p', 'l', 'S', 'f']); SFX.play('clunk'); await wait(300); S.cue('off', ['r', 'd']); SFX.play('clunk'); await wait(REDUCE ? 200 : 650);
+var hd = S.konHead(); S.kon('bow', { yaw: 0 }); S.cue('sink', 2.0); SFX.play('fire'); S.cue('shake', 0.4); await wait(REDUCE ? 600 : VK ? 1500 : 2300);
+hud.classList.add('fade'); S.cue('off', ['p', 'l', 'S', 'f']); SFX.play('clunk'); await wait(300); S.cue('off', ['r', 'd']); SFX.play('clunk'); await wait(REDUCE ? 200 : VK ? 450 : 650);
 vcElk(false); ov.style.setProperty('--ix', hd.x + 'px'); ov.style.setProperty('--iy', (hd.y + 40) + 'px'); ov.classList.add('iris'); SFX.play('swoon');
-await wait(REDUCE ? 300 : 1250);
+await wait(REDUCE ? 300 : VK ? 950 : 1250);
 cleanup(); mood('chill'); var wn = wp && inGame ? wp.n : null; later(250, function () { say(wn && Math.random() < 0.6 ? fill(pick(VC_LINES.backW), { n: wn }) : pick(VC_LINES.back), 'himle'); });
 } catch (e) { cleanup(); throw e; }
 function cap(txt, o) { o = o || {}; var old = hud.querySelector('.vc2cap'); if (old) { old.remove(); } var c = h('div', 'vc2cap'); c.appendChild(h('i', null, 'Djevelelgen')); c.appendChild(document.createTextNode(txt)); /*ELGLIV-DJEVEL*/ try { var vd_ = 0; try { var ST_ = typeof STEMME !== 'undefined' ? STEMME : (window.__elg && window.__elg.STEMME); if (ST_ && ST_.has && ST_.has(txt)) { vd_ = ST_.play(txt) || 0; } } catch (e2) {} S.talk(vd_ ? vd_ + 0.1 : Math.min(2.6, 0.5 + txt.length * 0.05)); } catch (e) {} var hd2 = S.konHead(); if (o.away > 0) { c.classList.add('l'); c.style.right = Math.min(1000, Math.max(40, 1280 - (hd2.x - 70))) + 'px'; } else { c.style.left = Math.min(1000, Math.max(40, hd2.x + 70)) + 'px'; } c.style.top = Math.max(o.top || 16, hd2.y - 40) + 'px'; hud.appendChild(c); SFX.play('pluck'); later(2600, function () { c.classList.add('out'); later(400, function () { c.remove(); }); }); }
@@ -20122,6 +20122,8 @@ function flLv() { var f = window.__filmLettForce; if (f != null) { return +f; } 
 function flSave(v) { FL.lv = v; try { localStorage.setItem('elgFilmLett', String(v)); } catch (e) {} }
 /* FILMLETT1 del 2: Skogsrådets 3D-scener (skuddet, lyn, gran, ulv) har eget lerret (KB3). Det følger samme nivå: 960×540 på nivå 1, 800×450 på nivå 2, bare når lerretet vises. */
 (function kb3Hook() { try { if (typeof KB3 !== 'undefined' && KB3 && KB3.R && !KB3.R.__fl) { var R = KB3.R, o = R.render, W0 = R.domElement.width; R.__fl = 1; R.render = function (sc, cam) { try { var cv = R.domElement; if (cv.isConnected) { var lv = window.__filmLettOld ? 0 : flLv(), w = Math.min(W0, lv >= 2 ? 800 : lv >= 1 ? 960 : W0); if (cv.width !== w) { R.setSize(w, Math.round(w * 9 / 16), false); } } } catch (e) {} return o.call(this, sc, cam); }; } } catch (e) {} setTimeout(kb3Hook, 2500); })();
+/* SRRYDD1: «Se animasjonene» → Bullet time avbrytes etter 30 s; da ble skogen (måne, trær, figuren) og 3D-bildet av den falne figuren liggende over alle de neste filmene. Tilbake til lobbyen rydder nå bort Skogsrådets filmrester. window.__srRyddOld = gammel. */
+(function () { try { var oB = window.backToLobby; if (typeof oB === 'function' && !oB.__sr) { var nB = function () { if (!window.__srRyddOld) { try { if (typeof srCineOff === 'function') { srCineOff(); } } catch (e) {} try { var K3 = typeof KB3 !== 'undefined' ? KB3 : null; if (K3 && K3.wrap && K3.wrap.parentNode) { K3.cont = false; if (K3.stopLoop) { K3.stopLoop(); } K3.wrap.remove(); K3.wrap.classList.remove('hvfall', 'hvend', 'out', 'go', 'hit'); K3.ready = false; K3.hvMode = null; } var kf = document.getElementById('kqfelt'); if (kf) { kf.remove(); } } catch (e) {} } return oB.apply(this, arguments); }; nB.__sr = 1; window.backToLobby = nB; } } catch (e) {} })();
 window.__filmLett = flLv; window.__filmLettInfo = function () { return { lv: flLv(), lagret: FL.lv, opp: FL.up, med: Math.round(flMed(FL.all) * 10) / 10, n: FL.all.length, logg: FL.log.slice(-8) }; };
 function filmLett(K) {
   var now = performance.now(), auto = window.__filmLettForce == null && !window.__filmLettOld;
@@ -20149,6 +20151,13 @@ function spyFlat(K, t) {
     var gt = f.win && won >= 0 ? Math.min(1, won / 0.35) : 0;
     SFC.setRGB(a * (0.74 + 0.26 * gt), a, a * (0.64 + 0.36 * gt)); m.color.copy(SFC); });
 }
+/* HEVN1: «Hevnen» (sabotasjen) åpnet nesten i mørke: teppet var svart og de to figurene sto i svake flekker de første 1,5 sekundene, til kula lyste opp scenen. Nå er det duellys fra start: teppet vaskes i dyp rødlilla, og spotlysene på sabotøren (rødt) og offeret (blått) er sterkere. Etter treffet roer lyset seg som før. Bare lysstyrker, ingen nye lys. window.__hevn1Old = gammel. */
+function hevnLys(K, t) {
+  if (K.mode !== 'sab' || window.__hevn1Old || !K.wash) { return; }
+  var hit = K.koHit != null && K.koHit >= 0 ? t - K.koHit : -1, e = hit < 0 ? 1 : Math.max(0, 1 - hit / 1.2);
+  K.wash.color.setHex(0xc0306a); K.wash.intensity = 5 + 6 * e;
+  (K.spots || []).forEach(function (sp) { if (sp.L) { sp.L.intensity *= 1 + 0.7 * e; } if (sp.cone && sp.cone.material) { sp.cone.material.opacity *= 1 + 0.6 * e; } });
+}
 kw3HeroFrame = function (t, dt) {
   // kameraet kjørte inn mot helten uten stopp, så i lange scener (Kveldens elg) ble hodet kuttet. Kjøringen bremses mykt etter 2,2 s.
   var K0 = KW3, sh = 0; if (K0 && K0.heroI != null && K0.heroI >= 0 && !window.__kw3DollyOld) { var ov = t - K0.heroT - 2.2; if (ov > 0) { sh = ov - 0.5 * (1 - Math.exp(-ov / 0.5)); K0.heroT += sh; } }
@@ -20163,7 +20172,7 @@ kw3HeroFrame = function (t, dt) {
   /* NAVN3D1: når en spiller står som ekte 3D-figur, forsvant navnelappen (den ligger bare i pappfigurens tekstur). I «Og vinneren er …», «Ny leder!» og prisutdelingen kunne en ekte spiller derfor stå uten navn mens botene hadde sitt. Nå samme lapp under 3D-figuren, borte i nærbildet. window.__navn3dOld = gammel. */
   try { navn3d(K, t); } catch (e) {}
   /* SPYFACE1: den avslørte spionen i Elgposter gliste (tomgangshodet til noen dyr ler, f.eks. haren). Nå får hun et eget ansikt: sjokk (wow), og «flau» der de nye ansiktene finnes (window.__nyaE, /neste/). Hodet bygges på forhånd i rolige stunder mens Elgposter spilles, aldri midt i filmen. window.__spyFaceOld = gammel. */
-  try { spyFace(K, t); } catch (e) {} try { spyFlat(K, t); } catch (e) {}
+  try { spyFace(K, t); } catch (e) {} try { spyFlat(K, t); } catch (e) {} try { hevnLys(K, t); } catch (e) {}
   /* KRONE1: lederkronen var metall uten noe å speile (nesten svart). Nå gull som lyser av seg selv. window.__kroneOld = gammel. */
   if (K.crown && K.__crG == null) { K.__crG = 1; var gm = null; K.crown.traverse(function (o) { if (o.isMesh && o.material && o.material.metalness === 1) { gm = o.material; } }); if (gm) { K.__crM = gm; K.__crV = [gm.metalness, gm.roughness, gm.emissive.getHex(), gm.emissiveIntensity]; } }
   if (K.__crM) { var crO = !!window.__kroneOld, gm2 = K.__crM; if (K.__crO !== crO) { K.__crO = crO; if (crO) { gm2.metalness = K.__crV[0]; gm2.roughness = K.__crV[1]; gm2.emissive.setHex(K.__crV[2]); gm2.emissiveIntensity = K.__crV[3]; } else { gm2.metalness = 0.55; gm2.roughness = 0.3; gm2.emissive.setHex(0x8a5a10); gm2.emissiveIntensity = 0.75; } } }
