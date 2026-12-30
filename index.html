@@ -40162,7 +40162,7 @@ window.__s8DES = {
   var QZ = {
     'Hvor mange spillere har et fotballag på banen?': ['Hvilket land spiser mest frossenpizza per innbygger?', 'Norge', ['Italia', 'USA', 'Tyskland']],
     'Hvilket land kommer champagne fra?': ['Hvilket bær spretter som en ball når det er modent?', 'Tranebæret', ['Blåbæret', 'Bringebæret', 'Tyttebæret']],
-    'Hvor mange minutter varer en håndballkamp (uten pause)?': ['Hvor mange øyne har en bie?', 'Fem', ['To', 'Åtte', 'Hundre']],
+    'Hvor mange minutter varer en håndballkamp (uten pause)?': ['Hvor mange hjerter har en meitemark?', 'Fem', ['Ett', 'To', 'Ingen']],
     'Hvilken by kalles «Den evige stad»?': ['Hva het Google før det het Google?', 'BackRub', ['Googol', 'SearchMe', 'Larry']],
     'Hvilken gass tar planter opp når de lager næring av sollys?': ['Hvilke mygg er det som stikker deg?', 'Bare hunnene', ['Bare hannene', 'Begge', 'Bare de gamle']],
     'Hvilket metall er flytende ved romtemperatur?': ['Hvem er teddybjørnen oppkalt etter?', 'En amerikansk president', ['En sirkusbjørn', 'En dansk prins', 'Et barn i London']],
@@ -40173,7 +40173,7 @@ window.__s8DES = {
     'Hva er hovedingrediensen i tzatziki, ved siden av yoghurt?': ['Hvem er hamburgerkjeden Wendy\u2019s oppkalt etter?', 'Grunnleggerens datter', ['Grunnleggerens kone', 'Grunnleggerens mor', 'Grunnleggerens hund']],
     'Hvor mange minutter varer én omgang i fotball?': ['Hva får omtrent hver fjerde person til å nyse?', 'Å se rett mot sterkt lys', ['Å høre høy musikk', 'Å spise sjokolade', 'Å klø seg i øret']],
     'Hvor mange spillere har et volleyballag på banen?': ['Hva kom først, lighteren eller fyrstikken?', 'Lighteren', ['Fyrstikken', 'Samme år', 'Ingen vet']],
-    'Hvilken sport forbinder du med Wimbledon?': ['Hvor gammel ble verdens eldste dokumenterte menneske?', '122 år', ['108 år', '115 år', '131 år']],
+    'Hvilken sport forbinder du med Wimbledon?': ['Hvilken farge har «svetten» til en flodhest?', 'Rødoransje', ['Blå', 'Grønn', 'Helt klar']],
     /* faktasjekk: «balde» er ikke gammelengelsk, ordet betydde hvitflekket */
     'Hva betyr «balde», som i bald eagle, egentlig på gammelengelsk?': ['Hva betydde «bald», som i bald eagle, opprinnelig?', 'Hvitflekket', ['Skallet', 'Stor', 'Konge']],
     /* kan misforstås: Norge og Sverige teller øyer ulikt */
@@ -40193,6 +40193,17 @@ window.__s8DES = {
     }
   } catch (e) {}
   window.__s8quiz30 = { n: n, skip: skip };
+})();
+
+/* del 30b: Gjettometer – tvilsomt tall ut, enhet rettet */
+(function () {
+  try {
+    for (var i = 0; i < EST_Q.length; i++) {
+      var x = EST_Q[i];
+      if (x && x[1] === 'Hvor mange dager kan et dovendyr skrike for å finne en partner?') { EST_Q[i] = [70000, 'Hvor mange kilometer flyr en rødnebbterne på ett år, cirka?', 1000, 500000, 'km']; }
+      if (x && x[1] === 'Hvor mange pukler har en dromedar?') { x[4] = 'pukkel'; }
+    }
+  } catch (e) {}
 })();
 
 </script>
