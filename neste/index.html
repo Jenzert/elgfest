@@ -38869,5 +38869,43 @@ window.__s8DES = {
   window.__s8fyll = out;
 })();
 
+/* ===== del 30 (30.12 natt): faktasjekk av quizen + 14 kjedelige skolespørsmål byttet med morsomme fakta ===== */
+(function () {
+  var QZ = {
+    'Hvor mange spillere har et fotballag på banen?': ['Hvilket land spiser mest frossenpizza per innbygger?', 'Norge', ['Italia', 'USA', 'Tyskland']],
+    'Hvilket land kommer champagne fra?': ['Hvilket bær spretter som en ball når det er modent?', 'Tranebæret', ['Blåbæret', 'Bringebæret', 'Tyttebæret']],
+    'Hvor mange minutter varer en håndballkamp (uten pause)?': ['Hvor mange øyne har en bie?', 'Fem', ['To', 'Åtte', 'Hundre']],
+    'Hvilken by kalles «Den evige stad»?': ['Hva het Google før det het Google?', 'BackRub', ['Googol', 'SearchMe', 'Larry']],
+    'Hvilken gass tar planter opp når de lager næring av sollys?': ['Hvilke mygg er det som stikker deg?', 'Bare hunnene', ['Bare hannene', 'Begge', 'Bare de gamle']],
+    'Hvilket metall er flytende ved romtemperatur?': ['Hvem er teddybjørnen oppkalt etter?', 'En amerikansk president', ['En sirkusbjørn', 'En dansk prins', 'Et barn i London']],
+    'Hva er det største dyret som har levd på jorda?': ['Hvilket engelsk tall har bokstavene i alfabetisk rekkefølge?', 'Forty', ['Seven', 'Eight', 'Three']],
+    'Hva er verdens største fugl?': ['Hvilken farge har «den svarte boksen» i et fly?', 'Oransje', ['Svart', 'Rød', 'Sølv']],
+    'Hvem skrev «Romeo og Julie»?': ['Hva var Oscar-statuettene laget av under andre verdenskrig?', 'Malt gips', ['Tre', 'Sjokolade', 'Papp']],
+    'Hvem malte «Mona Lisa»?': ['Hvor ble pizza med ananas funnet opp?', 'I Canada', ['På Hawaii', 'I Italia', 'I Sverige']],
+    'Hva er hovedingrediensen i tzatziki, ved siden av yoghurt?': ['Hvem er hamburgerkjeden Wendy\u2019s oppkalt etter?', 'Grunnleggerens datter', ['Grunnleggerens kone', 'Grunnleggerens mor', 'Grunnleggerens hund']],
+    'Hvor mange minutter varer én omgang i fotball?': ['Hva får omtrent hver fjerde person til å nyse?', 'Å se rett mot sterkt lys', ['Å høre høy musikk', 'Å spise sjokolade', 'Å klø seg i øret']],
+    'Hvor mange spillere har et volleyballag på banen?': ['Hva kom først, lighteren eller fyrstikken?', 'Lighteren', ['Fyrstikken', 'Samme år', 'Ingen vet']],
+    'Hvilken sport forbinder du med Wimbledon?': ['Hvor gammel ble verdens eldste dokumenterte menneske?', '122 år', ['108 år', '115 år', '131 år']],
+    /* faktasjekk: «balde» er ikke gammelengelsk, ordet betydde hvitflekket */
+    'Hva betyr «balde», som i bald eagle, egentlig på gammelengelsk?': ['Hva betydde «bald», som i bald eagle, opprinnelig?', 'Hvitflekket', ['Skallet', 'Stor', 'Konge']],
+    /* kan misforstås: Norge og Sverige teller øyer ulikt */
+    'Hvilket land har flest øyer i verden?': ['Hvilket land oppgir det høyeste antallet øyer?', 'Sverige', ['Indonesia', 'Hellas', 'Danmark']],
+    /* kjempe- og kolossblekksprut er begge «kjempeblekksprut» */
+    'Hvilket dyr har de største øynene i verden?': ['Hvilket dyr har de største øynene i verden?', 'En kjempestor blekksprut', ['Blåhval', 'Struts', 'Elefant']]
+  };
+  var n = 0, skip = [];
+  try {
+    var V = (typeof STEMME_MAP !== 'undefined' && STEMME_MAP.c) || {};
+    var kf = function (t) { return String(t).toLowerCase().replace(/[^a-z0-9æøåäöüéèáàóò]+/g, ' ').trim(); };
+    for (var i = 0; i < QUIZ.length; i++) {
+      var q = QUIZ[i] && QUIZ[i][0], r = q && QZ[q];
+      if (!r) { continue; }
+      if (V[kf(q)]) { skip.push(q); continue; }
+      QUIZ[i] = r; n++;
+    }
+  } catch (e) {}
+  window.__s8quiz30 = { n: n, skip: skip };
+})();
+
 </script>
 <!--/SPILL8-->
