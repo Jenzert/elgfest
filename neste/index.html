@@ -7592,7 +7592,7 @@ OPT = OPT || {};
 var W = OPT.w || 1280, H = OPT.h || 720;
 if (THREE.ColorManagement) { THREE.ColorManagement.legacyMode = false; }
 var R = (window.__vcR && window.__vcR.domElement === canvas) ? window.__vcR : new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: false, powerPreference: 'high-performance', preserveDrawingBuffer: !!OPT.keep }); if (canvas && canvas === window.__vcCv) { window.__vcR = R; } /*LAGG2 vc*/
-R.setPixelRatio(OPT.pr || 1); R.setSize(W, H, false);
+R.setPixelRatio(OPT.pr || 1); R.setSize(W, H, false); /*VCLETT1*/ if (!R.__vcl) { R.__vcl = 1; var vclO = R.render; R.render = function (sc, ca) { try { var cv = R.domElement; if (!window.__vcLettOld && cv === window.__vcCv) { var lv = typeof window.__filmLett === 'function' ? window.__filmLett() : 0, w = lv >= 2 ? 800 : (lv >= 1 || document.documentElement.classList.contains('lett')) ? 960 : 1280; w = Math.min(w, R.__vcW0 || (R.__vcW0 = cv.width)); if (cv.width !== w) { R.setSize(w, Math.round(w * 9 / 16), false); } } } catch (e) {} return vclO.apply(this, arguments); }; }
 R.outputEncoding = THREE.sRGBEncoding; R.toneMapping = THREE.ACESFilmicToneMapping; R.toneMappingExposure = 1.15;
 R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap; R.setClearColor(0x030207, 1);
 var scene = new THREE.Scene(); scene.fog = new THREE.FogExp2(0x030207, 0.028);
