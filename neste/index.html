@@ -211,7 +211,7 @@ html.castRecv .castbtn,html.castRecv #castExit,html.castRecv #fsBtn{display:none
   function hostJoin(name) {
     return new Promise(function (res, rej) {
       var ev = Emitter(), peers = {}, conns = [], last = {}, peer, done = false;
-      function live(k) { var q = peers[k]; return !!(q && q.c && q.c.open && !(q.hb && Date.now() - (q.seen || 0) > 30000)); } /*GONE3: bare tilkoblede peers regnes som online (lukket kanal, eller ingen livstegn på 30 s fra en mobil som sender hb)*/ function list() { return Object.keys(peers).filter(live).map(function (k) { return { peer: k, presence: peers[k].presence, sameTab: false, kind: 'viewer' }; }); }
+      function live(k) { var q = peers[k]; return !!(q && q.c && q.c.open && !(q.hb && Date.now() - (q.seen || 0) > 30000)); } /*GONE3: bare tilkoblede peers regnes som online (lukket kanal, eller ingen livstegn på 30 s fra en mobil som sender hb)*/ function list() { return Object.keys(peers).filter(live).map(function (k) { return { peer: k, presence: peers[k].presence, sameTab: false, kind: 'viewer', seen: peers[k].seen || 0 }; /*FLOW1c: seen = siste melding (hb hvert 5. s)*/ }); }
       function send(c, m) { try { if (c.open) { c.send(m); } } catch (e) {} }
       function start() {
         peer = makePeer(PFX + name);
@@ -34864,10 +34864,10 @@ window.__dgQ = function (t) { t = String(t == null ? '' : t).trim(); if (/^«[^�
   window.__waitX = function (wc, ps, key, S) {
     if (prev) { try { prev(wc, ps, key, S); } catch (e) {} }
     try {
-      if (!ps || (ps.ph !== 'title' && ps.ph !== 'intro') || !R[ps.g]) { return; }
+      var RR = (window.__s8DES && window.__s8DES[ps && ps.g]) || (ps && R[ps.g]); /*DES4b: window.__s8DES[spill] = [3 tekster] overstyrer*/ if (!ps || (ps.ph !== 'title' && ps.ph !== 'intro') || !RR) { return; }
       var gm = wc.querySelector('.dgGm'); if (!gm || gm.querySelector('.dgGmR')) { return; }
       var ol = document.createElement('ol'); ol.className = 'dgGmR';
-      R[ps.g].forEach(function (t, i) { var li = document.createElement('li'); li.style.setProperty('--i', i); li.textContent = t; ol.appendChild(li); });
+      RR.forEach(function (t, i) { var li = document.createElement('li'); li.style.setProperty('--i', i); li.textContent = t; ol.appendChild(li); });
       gm.appendChild(ol); gm.classList.add('dgGmHasR');
     } catch (e) {}
   };
@@ -35952,10 +35952,12 @@ setInterval(function () {
   var prevIn = window.__inX;
   window.__inX = function (k, pr, H2, vk) {
     if (prevIn) { try { prevIn(k, pr, H2, vk); } catch (e) {} }
-    try { if (H.phase === 'end' && k === vk && pr && pr.eb && !window.__ikkeAutoStart) { A = { a: pr.eb.a, g0: H.game, at: Date.now(), t: 0 }; } } catch (e) {}
+    try { if (H.phase === 'end' && k === vk && pr && pr.eb && !window.__ikkeAutoStart) { A = { a: pr.eb.a, g0: H.game, at: Date.now(), t: 0, vk: k, nx: nxId() }; } } catch (e) {}
   };
   var prevPs = window.__psX;
   window.__psX = function (ps, H2) { if (prevPs) { try { prevPs(ps, H2); } catch (e) {} } if (A && A.t && H2.phase === 'lobby') { var g = E.gameById && E.gameById(H2.game); ps.dga = { s: Math.max(0, Math.ceil((A.t - Date.now()) / 1000)), n: g ? g.name : '' }; } };
+  var IDS = ['svar','tegn','bloff','hvem','slag','quiz','auk','staf','spion','raad','tid','est','skrev','refleks','dilem','chug'];
+  function nxId() { try { var t = (document.getElementById('nextBtn') || {}).textContent || ''; for (var i = 0; i < IDS.length; i++) { var g = E.gameById(IDS[i]); if (g && t.indexOf(g.name) >= 0 && IDS[i] !== H.game) { return IDS[i]; } } } catch (e) {} return null; }
   var box = null;
   function hide() { document.documentElement.classList.remove('dgAutoOn'); if (box) { box.remove(); box = null; } }
   setInterval(function () {
@@ -35963,10 +35965,10 @@ setInterval(function () {
       if (!A) { hide(); return; }
       if (Date.now() - A.at > 60000) { A = null; hide(); return; }
       if (H.phase !== 'lobby') { if (A.t) { A = null; hide(); } return; }
-      if (!A.t) { A.t = Date.now() + SECS * 1000; A.g = H.game; }
+      if (!A.t) { if (A.a === 'next' && A.nx && H.game === A.g0 && E.pickGame) { try { E.pickGame(A.nx); } catch (e) {} } A.t = Date.now() + SECS * 1000; A.g = H.game; } /*FLOW1c: «Neste» skal alltid gi neste spill, også om overgangen ble avbrutt*/
       if (H.game !== A.g) { A.g = H.game; A.t = Date.now() + SECS * 1000; } // sjefen byttet spill: start nedtellingen på nytt
       var n = H.players.filter(function (p) { return !p.gone; }).length, left = Math.ceil((A.t - Date.now()) / 1000), g = E.gameById && E.gameById(H.game);
-      if (n < 3) { A = null; hide(); return; }
+      var vp = H.players.filter(function (p) { return p.k === A.vk; })[0]; if (n < 3 || !vp || vp.gone || (function () { try { if (!H.room || !H.room.peers) { return false; } return !H.room.peers().some(function (pe) { return pe.peer === A.vk && (!pe.seen || Date.now() - pe.seen < 8000); }); } catch (e) { return false; } })()) { A = null; hide(); return; } /*FLOW1c: avbryt hvis for få, eller sjefens mobil ikke lenger er koblet til TV-en*/
       var st = document.getElementById('stage') || document.body;
       if (!box) { box = document.createElement('div'); box.id = 'dgAuto'; st.appendChild(box); document.documentElement.classList.add('dgAutoOn'); }
       var t = '<small>' + (A.a === 'again' ? 'EN RUNDE TIL' : 'NESTE SPILL') + '</small><b>' + (g ? g.name : '') + '</b><em>starter om</em><i>' + Math.max(0, left) + '</i><span>Kom inn nå, alle sammen! Sjefen kan bytte spill på mobilen.</span>';
