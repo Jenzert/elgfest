@@ -30915,6 +30915,9 @@ html.dgAutoOn #pvBox{opacity:0!important;visibility:hidden!important}
 #pvBox.dgPvT2 .pvch span:last-child{display:none}
 /*PVFIT1b: sjangerlappen («Skriving · Avsløring») droppes heller enn å kuttes – spillere og tid holder*/
 #pvBox .pvch span:nth-child(n+3){display:none}
+/*SPY7: i det lille mappekortet (stemmefasen) dekket HEMMELIG-stempelet slutten av ordet på smale mobiler («Netfli[HEMMELIG]») – stempelet flyttes opp på mappekanten*/
+:is(#phone,#sideFrame) .ph .spcard.mini::after{bottom:auto;top:-11px;right:10px;font-size:10px;padding:0 6px;border-width:2px;background:#e9cf94;transform:rotate(6deg)}
+:is(#phone,#sideFrame) .ph .spcard.mini.spy::after{background:#2a1216}
 
 </style>
 <script id="studioJs">/* STUDIO: legger studio-lagene inn i #stage .bg og slår dem på utenfor lobbyen */
