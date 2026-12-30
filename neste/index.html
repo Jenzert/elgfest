@@ -16141,12 +16141,12 @@ stopTimer();
 if (Q.sab) {
 var tp = P(Q.sab.k), sx = SABOT.filter(function (x) { return x.id === Q.sab.e; })[0], ce = cEl[Q.sab.e];
 Object.keys(cEl).forEach(function (id) { cEl[id].classList.add(id === Q.sab.e ? 'chosen' : 'gone'); });
-ht.lastChild.textContent = by.n + ' → ' + tp.n; figMood(ba, 'happy'); ba.classList.add('cheer');
+ht.lastChild.textContent = by.n + ' → ' + tp.n; figMood(ba, 'happy'); ba.classList.add('cheer'); /*NYAF-SAB1*/ try { if (window.__nyaE) { figMood(ba, 'lur'); ba.classList.add('cheer'); } } catch (e) {}
 /*S8HEVN*/ try { if (window.__s8hevn) { window.__s8hevn(Q, by, tp); } } catch (e) {} say(fill(QUIZ_LINES.hit, { a: by.n, b: tp.n }), 'ler'); if (kinoOk()) { await kinoSab(by, tp, sx); } else { await wait(1300); }
 var tw = qwEl(tp.k);
 if (tw && ce && ce.animate) { var a1 = stagePos(ce), a2 = stagePos(tw); ce.animate([{ transform: 'none' }, { transform: 'translate(' + (a2.x + a2.w / 2 - a1.x - a1.w / 2) + 'px,' + (a2.y - a1.y - a1.h / 2) + 'px) scale(.25) rotate(540deg)', opacity: 0.2 }], { duration: T(650), easing: 'cubic-bezier(.5,0,.8,.4)', fill: 'forwards' }); }
 await wait(650);
-if (tw) { tw.classList.add('hit'); var twq = stagePos(tw); twHit(stage, twq.x + twq.w / 2, twq.y + 30); tw.querySelector('em').textContent = sx.e; figMood(tw.firstChild, 'sad'); var q2 = stagePos(tw); burst(q2.x + q2.w / 2, q2.y + 30, 18, ['#B69CFF', '#F6F1E7', '#FF7A3D'], 120); shake(tw, 8); }
+if (tw) { tw.classList.add('hit'); /*NYAF-SAB2*/ try { if (window.__nyaE) { var nyV = tw.querySelector('.figw'); if (nyV) { figMood(nyV, 'sur'); } } } catch (e) {} var twq = stagePos(tw); twHit(stage, twq.x + twq.w / 2, twq.y + 30); tw.querySelector('em').textContent = sx.e; figMood(tw.firstChild, 'sad'); var q2 = stagePos(tw); burst(q2.x + q2.w / 2, q2.y + 30, 18, ['#B69CFF', '#F6F1E7', '#FF7A3D'], 120); shake(tw, 8); }
 /*S8HEVNb*/ try { if (window.__s8hevnShow) { await wait(window.__s8hevnShow() || 0); } } catch (e) {}
 await wait(1200);
 } else { ht.lastChild.textContent = by.n + ' tilga alle. Denne gangen.'; await wait(1500); }
