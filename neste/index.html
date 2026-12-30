@@ -31010,6 +31010,11 @@ html.dgFirstEve #s-lobby .gcap:has(#dgFirstR) span{font-size:14px;letter-spacing
 #dgVelk .bt{position:sticky;bottom:calc(-1 * max(18px,env(safe-area-inset-bottom)));margin-left:-20px;margin-right:-20px;padding:12px 20px max(14px,env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(18,14,34,0),#120e22 26%)}
 /*SPY8b: «SPIONEN REDDET SEG!»-linja under ordene kolliderte med undertittelen («… Ordet var: Tunge») – RIKTIG/FEIL-lappen og elgen sier det allerede*/
 #s-who #dgSpOpt.res .lb{display:none}
+/*SPY9*/
+#s-who.spy #wStage .fig > .fc{scale:1.45;transition:scale .25s cubic-bezier(.2,1.6,.4,1)}
+#s-who.spy #wStage .fig.dgSpTop > .fc{scale:1.9;background:#FFD166;color:#1A1430;box-shadow:0 0 0 3px rgba(255,209,102,.35),0 0 18px rgba(255,209,102,.6)}
+#s-who.spy #wStage .fig > .dgSpM{position:absolute;left:50%;top:-6px;transform:translateX(-50%) rotate(-4deg);padding:3px 10px;border:3px solid #ff4f7a;border-radius:6px;color:#ff4f7a;background:rgba(20,10,20,.8);font:900 16px/1.1 ui-monospace,Menlo,monospace;letter-spacing:.14em;white-space:nowrap;z-index:6;animation:dgSpM .35s cubic-bezier(.2,1.6,.4,1) both;pointer-events:none}
+@keyframes dgSpM{from{opacity:0;transform:translateX(-50%) rotate(-4deg) scale(1.8)}}
 
 </style>
 <script id="studioJs">/* STUDIO: legger studio-lagene inn i #stage .bg og slår dem på utenfor lobbyen */
@@ -36287,6 +36292,18 @@ window.__s8GT = Object.assign(window.__s8GT || {}, {
     if (first && H.game === 'svar' && cap) { if (!r) { r = document.createElement('em'); r.id = 'dgFirstR'; r.textContent = '★ Start her'; cap.parentNode.appendChild(r); } }
     else if (r) { r.remove(); }
   }, 800);
+})();
+/*SPY9: Elgposter – når stemmene faller, blir stemmetallene store og den mest mistenkte får «MISTENKT» over seg, så det synes fra sofaen*/
+(function () {
+  var E = window.__elg; if (!E || !E.H) { return; }
+  setInterval(function () {
+    var H = E.H, on = H.game === 'spion' && H.phase === 'spreveal', st = document.querySelector('#s-who.spy #wStage');
+    if (!on) { document.querySelectorAll('#wStage .fig.dgSpTop').forEach(function (f) { f.classList.remove('dgSpTop'); }); document.querySelectorAll('#wStage .dgSpM').forEach(function (m) { m.remove(); }); }
+    if (!on || !st) { return; }
+    var best = null, bn = 0, tie = false;
+    st.querySelectorAll('.fig').forEach(function (f) { var c = f.querySelector(':scope > .fc'), n = c ? parseInt(c.textContent, 10) || 0 : 0; if (n > bn) { bn = n; best = f; tie = false; } else if (n && n === bn) { tie = true; } });
+    st.querySelectorAll('.fig').forEach(function (f) { var top = f === best && !tie && bn > 0, m = f.querySelector(':scope > .dgSpM'); f.classList.toggle('dgSpTop', top); if (top && !m) { m = document.createElement('span'); m.className = 'dgSpM'; m.textContent = 'MISTENKT'; f.appendChild(m); } else if (!top && m) { m.remove(); } });
+  }, 300);
 })();
 
 </script>
