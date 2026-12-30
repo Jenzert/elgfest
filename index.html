@@ -6779,9 +6779,41 @@ kon.pose(t, { mood: km === 'hand' ? 'wave' : 'dance', yaw: 0.1, shadow: false })
 }
 }
 gunFrame();
-/*ELGSPILL-CALL*/ if (GEST) { try { GEST(performance.now() / 1000, typeof it !== 'undefined' ? it : -1); } catch (e) {} } /*ELGSPILL-CALL-END*/ /*ELGROLLE-ARM*/ if (RARM) { try { RARM(performance.now() / 1000); } catch (e) {} } if (HOST) { return; } /*ELGLIV-SKJULT*/ if (elgCov(now)) { window.__elgSkip = (window.__elgSkip || 0) + 1; raf = requestAnimationFrame(frame); return; } renderer.render(scene, camera); raf = requestAnimationFrame(frame); }
+/*ELGLETT-CALL*/ if (LETT) { try { LETT(); } catch (e) { LETT = null; } } /*ELGLETT-CALL-END*/ /*ELGSPILL-CALL*/ if (GEST) { try { GEST(performance.now() / 1000, typeof it !== 'undefined' ? it : -1); } catch (e) {} } /*ELGSPILL-CALL-END*/ /*ELGROLLE-ARM*/ if (RARM) { try { RARM(performance.now() / 1000); } catch (e) {} } if (HOST) { return; } /*ELGLIV-SKJULT*/ if (elgCov(now)) { window.__elgSkip = (window.__elgSkip || 0) + 1; raf = requestAnimationFrame(frame); return; } renderer.render(scene, camera); raf = requestAnimationFrame(frame); }
 var covT = 0, covV = false, covIO = null, covIn = null, covA = 0; /*ELGCOV*/ function elgCov(now) { if (!window.__elgLiv || window.__elgAlltid || !canvas || OPT.noAdapt) { return false; } if (!window.__ikkeElgCov) { if (!covIO && window.IntersectionObserver) { covIO = new IntersectionObserver(function (es) { var en = es[es.length - 1], br = en.boundingClientRect; covIn = en.isIntersecting && br.width >= 2 && br.height >= 2; if (covIn) { covT = 0; } }); covIO.observe(canvas); } if (covIn === false) { covV = true; return covV; } if (now - covT < (covV ? 300 : 700)) { return covV; } if (!covV && now - covT < 1200) { if (now - covA < 250) { return covV; } covA = now; if (window.__animNow && window.__animNow()) { return covV; } } /*ELGCOV4*/ } else if (now - covT < 300) { return covV; } /*ELGCOV2*/ covT = now; covV = false; try { var r = canvas.getBoundingClientRect(); if (r.width < 2 || r.height < 2) { covV = true; return covV; } var box = canvas.parentNode, cs = getComputedStyle(canvas); if (cs.pointerEvents === 'none' || (box && getComputedStyle(box).pointerEvents === 'none')) { return covV; } var op = 1, e = box; for (var q = 0; e && q < 4; q++) { op *= +getComputedStyle(e).opacity; e = e.parentElement; } if (op < 0.02) { covV = true; return covV; } var pts = [[0.5, 0.3], [0.35, 0.55], [0.65, 0.55], [0.5, 0.8]], seen = 0, inside = 0; for (var n = 0; n < pts.length; n++) { var x = r.left + r.width * pts[n][0], y = r.top + r.height * pts[n][1]; if (x < 0 || y < 0 || x > innerWidth || y > innerHeight) { continue; } inside++; var el = document.elementFromPoint(x, y); if (!el || el === canvas || (box && box.contains(el)) || (el.closest && el.closest('#bubble, .bubble'))) { seen++; } } covV = inside > 0 && seen === 0; } catch (er) { covV = false; } return covV; }
-/*ELGSPILL-FN*/ var GEST = null; if (!HOST && !LADY && !OPT.dress) { try { (function () {
+/*ELGLETT-FN*/ var LETT = null; if (!window.__ikkeElgLett) { (function () {
+var n = 0, obs = null, OBS0 = HOST ? 12 : 90, OBS1 = HOST ? 60 : 240, MG = [], wn = 0;
+/* passer på: blir en original skjult/flyttet senere, løses gruppen opp igjen */
+function watch() { ++wn; for (var i = MG.length - 1; i >= 0; i--) { var g = MG[i], bad = window.__ikkeElgLett; for (var j = 0; !bad && j < g.L.length; j++) { var m = g.L[j]; if (!m.visible || m.parent !== g.M.parent || m.material !== g.M.material || (wn % 4 === 0 && sig(m) !== m.userData.lettS)) { bad = true; } } if (bad) { (window.__elgLettUndo = window.__elgLettUndo || []).push(g.L.length + ':' + (g.M.material.color ? g.M.material.color.getHexString() : '')); g.L.forEach(function (m) { m.layers.mask = m.userData.lettL; }); if (g.M.parent) { g.M.parent.remove(g.M); } g.M.geometry.dispose(); MG.splice(i, 1); } } if (!MG.length) { LETT = null; } }
+function sig(m) { var e = m.matrix.elements; m.updateMatrix(); return (m.visible ? 1 : 0) + ',' + e[0].toFixed(4) + ',' + e[5].toFixed(4) + ',' + e[10].toFixed(4) + ',' + e[12].toFixed(4) + ',' + e[13].toFixed(4) + ',' + e[14].toFixed(4) + ',' + e[1].toFixed(4) + ',' + e[4].toFixed(4); }
+function flip(g) { Object.keys(g.attributes).forEach(function (nm) { var A = g.attributes[nm], a = A.array, k = A.itemSize, t; for (var i = 0; i + 3 * k <= a.length; i += 3 * k) { for (var j = 0; j < k; j++) { t = a[i + k + j]; a[i + k + j] = a[i + 2 * k + j]; a[i + 2 * k + j] = t; } } }); }
+function vis(o) { while (o) { if (!o.visible) { return false; } o = o.parent; } return true; }
+LETT = function () {
+  n++; if (n < OBS0) { return; }
+  if (n === OBS0) { obs = []; rig.traverse(function (m) { if (m.isMesh && !m.isSkinnedMesh && !m.isInstancedMesh && m.children.length === 0 && m.geometry && !(m.geometry.morphAttributes && Object.keys(m.geometry.morphAttributes).length) && !Array.isArray(m.material) && (HOST || vis(m))) { obs.push({ m: m, s: sig(m), still: true, ob: m.onBeforeRender }); } }); return; }
+  if (n < OBS1) { if (n % 3 === 0) { for (var i = 0; i < obs.length; i++) { var o = obs[i]; if (o.still && (sig(o.m) !== o.s || o.m.onBeforeRender !== o.ob)) { o.still = false; } } } return; }
+  LETT = null; var tm0 = performance.now();
+  var G = {}, merged = 0, groups = 0, noSh = 0, V3 = rig.position.constructor;
+  obs.forEach(function (o) { var m = o.m; if (!o.still || !vis(m)) { return; }
+    var k = m.parent.uuid + '|' + m.material.uuid + '|' + m.renderOrder + '|' + (m.castShadow ? 1 : 0) + (m.receiveShadow ? 1 : 0) + '|' + Object.keys(m.geometry.attributes).sort().join(',');
+    (G[k] = G[k] || []).push(m); });
+  Object.keys(G).forEach(function (k) { var L = G[k]; if (L.length < 4) { return; }
+    var gs = [], ok = true; L.forEach(function (m) { if (!ok) { return; } var g = m.geometry.index ? m.geometry.toNonIndexed() : m.geometry.clone(); m.updateMatrix(); g.applyMatrix4(m.matrix); if (m.matrix.determinant() < 0) { flip(g); } gs.push(g); });
+    var names = Object.keys(gs[0].attributes), out = new THREE.BufferGeometry();
+    names.forEach(function (nm) { var tot = 0, isz = gs[0].attributes[nm].itemSize, Ctor = gs[0].attributes[nm].array.constructor; gs.forEach(function (g) { if (!g.attributes[nm] || g.attributes[nm].itemSize !== isz) { ok = false; } else { tot += g.attributes[nm].array.length; } }); if (!ok) { return; } var arr = new Ctor(tot), off = 0; gs.forEach(function (g) { arr.set(g.attributes[nm].array, off); off += g.attributes[nm].array.length; }); out.setAttribute(nm, new THREE.BufferAttribute(arr, isz, gs[0].attributes[nm].normalized)); });
+    gs.forEach(function (g) { g.dispose(); });
+    if (!ok) { out.dispose(); return; }
+    out.computeBoundingSphere(); out.computeBoundingBox();
+    var M = new THREE.Mesh(out, L[0].material); M.castShadow = L[0].castShadow; M.receiveShadow = L[0].receiveShadow; M.renderOrder = L[0].renderOrder; M.frustumCulled = L[0].frustumCulled; M.name = 'elgLett';
+    L[0].parent.add(M); L.forEach(function (m) { m.userData.lettL = m.layers.mask; m.userData.lettS = sig(m); m.layers.set(31); }); MG.push({ M: M, L: L, k: L.length + ':' + L[0].geometry.type + ':' + (L[0].material.color ? L[0].material.color.getHexString() : '') + ':' + (L[0].parent.name || L[0].parent.type) }); merged += L.length; groups++; });
+  if (MG.length) { LETT = watch; }
+  window.__elgLettGroups = function () { return MG.map(function (g) { return g.k; }); }; window.__elgLettSwap = function () { MG.forEach(function (g) { var on = g.M.visible; g.M.visible = !on; g.L.forEach(function (m) { if (on) { m.layers.mask = m.userData.lettL; } else { m.layers.set(31); } }); }); };
+  var ws = new V3(), rs = new V3(); rig.updateMatrixWorld(true); rig.getWorldScale(rs); var rsk = Math.max(rs.x, rs.y, rs.z) || 1;
+  rig.traverse(function (m) { if (m.isMesh && m.castShadow && m.visible && m.geometry) { if (!m.geometry.boundingSphere) { m.geometry.computeBoundingSphere(); } m.getWorldScale(ws); if (m.geometry.boundingSphere.radius * Math.max(ws.x, ws.y, ws.z) / rsk < 0.12) { m.castShadow = false; noSh++; } } });
+  (window.__elgLettLog = window.__elgLettLog || []).push({ lady: LADY, host: !!HOST, dress: !!OPT.dress, merged: merged, groups: groups, noShadow: noSh, ms: Math.round(performance.now() - tm0) });
+};
+})(); }
+/*ELGLETT-FN-END*/ /*ELGSPILL-FN*/ var GEST = null; if (!HOST && !LADY && !OPT.dress) { try { (function () {
 if (!window.__elgSayNow) { window.__elgSayNow = function (txt, dur) { window.__elgSay = { txt: String(txt || ''), dur: Math.max(0.8, +dur || 2), t0: performance.now() / 1000, id: (window.__elgSay ? window.__elgSay.id : 0) + 1 }; }; }
 var KW = [
   ['win', /^(vinn|vinner|vinneren|poeng|poenget|dobbelt|best|beste|seier|mest|flest)$/],
