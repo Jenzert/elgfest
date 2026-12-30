@@ -38831,6 +38831,12 @@ window.__s8sip = function (k, why) { try { if (window.__s8fm() && k && window.__
   function fast() { return /fast/.test(location.hash); }
   window.__s8shm = function (shm, va, vb, wi) {
     try { var ko = (va + vb) >= 2 && (va === 0 || vb === 0);
+      /*S8LIKT (30.12): likt antall stemmer – TV-en trekker vinner, mobilen sier det ærlig */
+      if (va === vb && va > 0 && !window.__s8liktAv) { Object.keys(shm).forEach(function (k) { var r = shm[k]; if (!r) { return; }
+        var g = (String(r[2] || '').match(/\+(\d+) poeng/) || [])[1];
+        if (r[0] === '👕') { shm[k] = ['🤝', 'Helt likt!', va + (va === 1 ? ' stemme' : ' stemmer') + ' hver. Elgen kastet mynt, og skjorta di vant.' + (g ? ' +' + g + ' poeng.' : ''), 1]; }
+        else if (r[0] === '🧵') { shm[k] = ['🤝', 'Helt likt!', va + (va === 1 ? ' stemme' : ' stemmer') + ' hver. Elgen kastet mynt, og den andre vant.' + (g ? ' Du får likevel +' + g + ' poeng.' : ''), 1]; }
+        else { shm[k] = ['🤝', 'Helt likt', 'Like mange stemmer på begge. Elgen kastet mynt.', 1]; } }); return; }
       Object.keys(shm).forEach(function (k) { var r = shm[k]; if (!r) { return; }
         if (r[0] === '🧵') { r[0] = '🫠'; r[1] = ko ? 'Knockout. Skjorta di falt ned' : 'Skjorta di falt ned!'; if (ko && window.__s8sip && window.__s8sip(k, 'Knockout i Slagord')) { r[2] = (r[2] || '') + ' 🍺 +1 slurk.'; } }
         else if (r[0] === '👕' && ko) { r[0] = '🥊'; r[1] = 'KNOCKOUT!'; r[2] = 'Alle stemte på skjorta di. ' + r[2]; } });
@@ -39770,6 +39776,59 @@ window.__s8DES = {
     bag(TID_LINES, 'year', ['Året var {y}!', 'Fasiten: {y}!', 'Det var {y}. Hvem visste?']);
     bag(TID_LINES, 'some', ['{c} traff. Kortet er i boks.', '{c} plasserte den riktig.', '{c} kan historie. Resten improviserer.', 'Kortet går til {c}.']);
   } catch (e) {}
+})();
+/* ===== del 37 (30.12 kveld): MOBILTEKST – det gjestene leser på mobilen (logget 10 spill, 3 og 8 spillere).
+   Utdeleren selv så «Kari deler ut 2 – Se pent på Kari. Kanskje du slipper.» etter å ha delt ut. ===== */
+(function () {
+  setInterval(function () {
+    try {
+      var S = window.__phS, ps = S && S.ps, R = ps && ps.sr;
+      if (!R || !S.key || R.giver !== S.key || (R.st !== 'give' && R.st !== 'gave')) { return; }
+      var c = document.querySelector('#phone .ph .center'); if (!c || c.dataset.s8giv) { return; }
+      var ok = false;
+      Array.prototype.forEach.call(c.querySelectorAll('*'), function (e) {
+        if (e.children.length) { return; }
+        var t = e.textContent || '';
+        if (/ deler ut \d+$/.test(t)) { e.textContent = 'Du har delt ut ' + (R.gn || ''); ok = true; }
+        else if (/^Se pent på |^Du har fått /.test(t)) { e.textContent = 'Se på TV-en. Nå får de vite hvem som drikker.'; }
+      });
+      if (ok) { c.dataset.s8giv = '1'; var w = document.querySelector('#phone .ph .fmmode, #phone .ph [class*="fmmode"]'); if (w && /IKKE DRIKK/.test(w.textContent)) { w.style.display = 'none'; } }
+    } catch (e) {}
+  }, 300);
+})();
+/* del 37b: tipsene på ventesidene passer til det som skjer nå (før: «Du kan ikke stemme i din egen duell» midt i slurk-runden,
+   skrivetips mens man stemmer, regeltips på pallen) */
+(function () {
+  var base = window.__s8tip; if (!base) { return; }
+  var WR = /(Frekt|frekt|svaret|svar varer|Bruk navnet|pølse|Første tanke|Kortere slagord|Rim er lov)/;
+  var REGEL = /(stemme i din egen duell|siste spørsmål gir dobbelt|Ligger du sist|Riktig og raskt|tegner og slagordskriver|nøttene|Den som nettopp chugget|Flest kort vinner|før eller etter|Nærmest fasiten|blink|løgnen din|god løgn|Hver stemme gir poeng)/;
+  var SKRIVFASE = /^(write|fwrite|slog|lie|draw|hwrite|swrite)$/;
+  var SLUTT = /^(slurk|scores|podium|end|lobby)$/;
+  window.__s8tip = function (arr, i) {
+    var t = base(arr, i);
+    try {
+      var S = window.__phS, ph = S && S.ps && S.ps.ph || '';
+      var gtAll = []; try { var G2 = window.__s8GT || {}; Object.keys(G2).forEach(function (k) { gtAll = gtAll.concat(G2[k] || []); }); } catch (e) {}
+      var bad = function (x) { return (!SKRIVFASE.test(ph) && WR.test(x)) || ((SLUTT.test(ph) || /^(intro|title)$/.test(ph)) && (REGEL.test(x) || gtAll.indexOf(x) >= 0)) || (/stemme i din egen duell/.test(x) && !/^(duel|vote)$/.test(ph)); };
+      if (!bad(t)) { return t; }
+      for (var j = 1; j < arr.length; j++) { var u = arr[(i + j) % arr.length]; if (!bad(u)) { return u; } }
+    } catch (e) {}
+    return t;
+  };
+})();
+/* del 37c: «🍺 8 slurker i kveld» på sluttskjermen teller bare dette spillet → si det; «Pust ut. Ta en slurk.» bare med festmodus på */
+(function () {
+  setInterval(function () {
+    try {
+      var S = window.__phS, ps = S && S.ps; if (!ps) { return; }
+      var sm = document.querySelector('#phone .fmendp small');
+      if (sm && /i kveld$/.test(sm.textContent)) { sm.textContent = sm.textContent.replace(/i kveld$/, 'i dette spillet'); }
+      if (!(ps.fm && ps.fm.on)) {
+        var c = document.querySelector('#phone .ph .center');
+        if (c) { Array.prototype.forEach.call(c.querySelectorAll('p, small, div'), function (e) { if (!e.children.length && e.textContent === 'Pust ut. Ta en slurk.') { e.textContent = 'Pust ut. Strekk på beina.'; } }); }
+      }
+    } catch (e) {}
+  }, 400);
 })();
 
 </script>
