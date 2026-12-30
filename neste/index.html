@@ -38495,7 +38495,7 @@ setInterval(function () { try { var H = window.__elg && window.__elg.H; if (H &&
     window.__psX = function (ps, H) {
       if (pX) { try { pX(ps, H); } catch (e) {} }
       try {
-        if (!ps.dn && !/^(qask|eguess|tplace)$/.test(H.phase)) { var C = cur(H); /* 30.12: ikke ventelista med figurer i quiz/est/tid – mulig WebKit-krasj qask→qrev (testgjesten) */ if (C && H.players.length >= 3) { var A = C.A; ps.dn = H.players.filter(function (p) { return C.skip.indexOf(p.k) < 0; }).map(function (p) { return [p.k, A[p.k] != null ? 1 : 0]; }); if (ps.dn.length < 2) { delete ps.dn; } } }
+        if (window.__s8masInj === true && !ps.dn && !/^(qask|eguess|tplace)$/.test(H.phase)) { var C = cur(H); /* 30.12 04:50: AV – ventelista som Mas la til ga WebKit-krasj (Hvem i rommet wvote, quiz qask). Mas virker der spillet selv sender ps.dn */ /* 30.12: ikke ventelista med figurer i quiz/est/tid – mulig WebKit-krasj qask→qrev (testgjesten) */ if (C && H.players.length >= 3) { var A = C.A; ps.dn = H.players.filter(function (p) { return C.skip.indexOf(p.k) < 0; }).map(function (p) { return [p.k, A[p.k] != null ? 1 : 0]; }); if (ps.dn.length < 2) { delete ps.dn; } } }
         if (M && Date.now() - M.t < 4000 && ps.dn) { ps.s8mas = { id: M.id, f: M.fn, t: M.to }; }
       } catch (e) {}
     };
