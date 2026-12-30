@@ -39275,6 +39275,12 @@ html.s8hjOn #phone{padding-top:calc(var(--s8hjH,80px) - 36px)} /* 30.12: padding
 @keyframes s8tvFlP{0%,100%{opacity:1}45%{opacity:.82}55%{opacity:.95}}
 @keyframes s8tlP{50%{opacity:.6}}
 
+/* MAS2 (30.12): enkel Mas-rad under ventelista på mobilen – ingen animasjon, ingen filter */
+#phone .s8masR{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:8px auto 0;max-width:340px}
+#phone .s8masR .s8masB{font:700 13px/1.2 var(--body,inherit);padding:7px 11px;border-radius:999px;border:0;background:#FFD166;color:#1A1430;cursor:pointer}
+#phone .s8masR .s8masB:disabled{opacity:.45}
+.s8masP.s8masP2{animation:none!important;transition:none!important}
+
 </style>
 <script id="spill8Js">
 /* SPILL8 (29.12): egne høydepunkter i Gjettometeret og Tidslinja. Rører ikke spillflyten: lytter på klasser/DOM i spillets egen skjerm. */
@@ -40245,37 +40251,48 @@ setInterval(function () { try { var H = window.__elg && window.__elg.H; if (H &&
     return;
   }
   // mobil
-  var nS = 0, coolT = 0, gotId = 0, MX = { k: '' };
+  var nS = 0, coolT = 0, gotId = 0, MX = { k: '' }, rowSig = '';
+  /* 30.12 16: MAS2 – enkel og trygg: rører ikke spillets venteliste (.pvi), ingen animasjon. Egen rad «🔔 Mas på …» under lista når du selv er ferdig.
+     Gamle bjeller på .pvi veltet Safari (WebKit). På: /neste/ som standard, ellers window.__s8masPaa = true; av: window.__s8masPaa = false */
+  function masOn() { if (window.__s8masPaa === true) { return true; } if (window.__s8masPaa === false) { return false; } return /\/neste\//.test(location.pathname); }
+  function pname(ps, k) { for (var i = 0; i < (ps.pl || []).length; i++) { if (ps.pl[i].k === k) { return ps.pl[i].n || '?'; } } return '?'; }
   setInterval(function () {
-    if (window.__s8masPaa !== true) { return; } /* 30.12 15: Mas AV på mobilen som standard – WebKit krasjet fortsatt i Slagord draw med bjellene (1/3 mot 0/4 uten). Test: window.__s8masPaa = true */
-    var S = window.__phS, ps = S && S.ps; if (!ps) { return; } if (MX.k && MX.k !== ps.ph) { MX = { k: '' }; }
-    ['#phone .ph'].forEach(function (sel) {
-      var ph = document.querySelector(sel); if (!ph) { return; }
-      var box = ph.querySelector('.pven');
-      if (box && ps.dn && !box.classList.contains('all')) {
-        Array.prototype.forEach.call(box.querySelectorAll('.pvi'), function (it) {
-          var k = it.dataset.k, rk = ps.ph; if (MX.k !== rk) { MX = { k: rk, n: {} }; } var can = k !== S.key && !it.classList.contains('ok') && (MX.n[k] || 0) < 3;
-          it.classList.toggle('s8bell', can);
-          if (can && !it.__s8b) { it.__s8b = 1; it.setAttribute('role', 'button');
-            it.addEventListener('click', function () {
-              if (!it.classList.contains('s8bell') || Date.now() < coolT || typeof window.__phSend !== 'function') { return; }
-              coolT = Date.now() + 3500; nS++; MX.n[k] = (MX.n[k] || 0) + 1; window.__phSend({ s8mas: { k: k, n: nS } });
-              it.classList.add('s8rung'); setTimeout(function () { it.classList.remove('s8rung'); }, 1500); box.classList.add('s8cool'); setTimeout(function () { box.classList.remove('s8cool'); }, 3500);
-              try { navigator.vibrate && navigator.vibrate(20); } catch (e) {}
-            }); }
+    var S = window.__phS, ps = S && S.ps; if (!ps) { return; }
+    var ph = document.querySelector('#phone .ph'); if (!ph) { return; }
+    if (MX.k !== ps.ph) { MX = { k: ps.ph, n: {} }; }
+    var box = ph.querySelector('.pven'), want = [];
+    if (masOn() && box && Array.isArray(ps.dn) && S.key && !box.classList.contains('all')) {
+      var mine = false; ps.dn.forEach(function (d) { if (d && d[0] === S.key && d[1]) { mine = true; } });
+      if (mine) { ps.dn.forEach(function (d) { if (d && d[0] !== S.key && !d[1] && (MX.n[d[0]] || 0) < 3) { want.push(d[0]); } }); }
+    }
+    var row = ph.querySelector('.s8masR');
+    if (!want.length) { if (row) { row.remove(); } rowSig = ''; }
+    else {
+      var cool = Date.now() < coolT, sig = want.join(',') + (cool ? '|c' : '');
+      if (!row || sig !== rowSig) {
+        if (!row) { row = el('div', 's8masR'); box.parentNode.insertBefore(row, box.nextSibling); }
+        while (row.firstChild) { row.removeChild(row.firstChild); }
+        want.slice(0, 6).forEach(function (k) {
+          var bt = el('button', 's8masB', '🔔 Mas på ' + pname(ps, k)); bt.type = 'button'; bt.disabled = cool;
+          bt.addEventListener('click', function () {
+            if (Date.now() < coolT || typeof window.__phSend !== 'function') { return; }
+            coolT = Date.now() + 3500; nS++; MX.n[k] = (MX.n[k] || 0) + 1; rowSig = '';
+            window.__phSend({ s8mas: { k: k, n: nS } });
+            try { navigator.vibrate && navigator.vibrate(20); } catch (e) {}
+          });
+          row.appendChild(bt);
         });
-        if (!box.querySelector('.s8masH') && box.querySelector('.s8bell')) { box.appendChild(el('div', 's8masH', '🔔 Trykk på en som nøler for å mase')); }
-        var hh = box.querySelector('.s8masH'); if (hh && !box.querySelector('.s8bell')) { hh.remove(); }
+        rowSig = sig;
       }
-      var M = ps.s8mas;
-      if (M && M.t === S.key && M.id !== gotId) {
-        gotId = M.id; var o = ph.querySelector('.s8masP'); if (o) { o.remove(); }
-        var c = el('div', 's8masP'); c.appendChild(el('div', 'h', '🔔 ' + M.f + ' maser på deg!')); c.appendChild(el('div', 'q', 'Alle venter. Skynd deg litt.'));
-        document.body.appendChild(c); try { navigator.vibrate && navigator.vibrate([60, 50, 60, 50, 120]); } catch (e) {}
-        setTimeout(function () { c.classList.add('out'); setTimeout(function () { c.remove(); }, 300); }, 2600);
-      }
-    });
-  }, 300);
+    }
+    var M = ps.s8mas;
+    if (masOn() && M && M.t === S.key && M.id !== gotId) {
+      gotId = M.id; var o = document.querySelector('.s8masP'); if (o) { o.remove(); }
+      var c = el('div', 's8masP s8masP2'); c.appendChild(el('div', 'h', '🔔 ' + M.f + ' maser på deg!')); c.appendChild(el('div', 'q', 'Alle venter. Skynd deg litt.'));
+      document.body.appendChild(c); try { navigator.vibrate && navigator.vibrate([60, 50, 60]); } catch (e) {}
+      setTimeout(function () { if (c.parentNode) { c.parentNode.removeChild(c); } }, 2800);
+    }
+  }, 400);
 })();
 // ---- del 24 (29.12 kveld): Nyttårspakken på mobilen og slurkerunden – 🎆 2027-bånd på mobilen, nyttårstips mens man venter, nyttårsskål på slurkeskjermen (bare /neste/, bare når pakken er på) ----
 (function () {
