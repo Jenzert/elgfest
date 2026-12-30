@@ -31346,7 +31346,7 @@ html[data-kul=bar] #phone::before{background-image:url(/elgfest/studio/m-bar.jpg
   }
   /*FMW4: når et spill er valgt og overgangene til spillet ikke er varmet ennå (lobbyen var for kort), varmes de også i tittelfasen (regelkortet), tre mesher om gangen, i stedet for å kompileres idet de spilles. window.__fmw4Old = gammel. */
   var fmGW0 = { bloff: ['bb'], auk: ['ak'], hvem: ['st'], staf: ['bt', 'br'], skrev: ['ev'], quiz: ['fl'], spion: ['sp'], est: ['gg'], dilem: ['dm'], tid: ['cl'], svar: ['vs', 'bu', 'x2'], tegn: ['br'], slag: ['br'], chug: ['wh'] };
-  function fmGW() { var gm = ''; try { gm = window.__elg && window.__elg.H ? window.__elg.H.game : ''; } catch (e) {} return fmGW0[gm] || []; }
+  function fmGW() { var gm = ''; try { gm = window.__elg && window.__elg.H ? window.__elg.H.game : ''; } catch (e) {} /*FMW6: med lobbyens nedtelling (9 s) rekker ikke lobbyen alltid å varme de vanligste overgangene; trommevirvelen kompilerte da ~0,5 s midt i første avsløring. Tittelfasen varmer nå også wipe, medaljong, knockout, trommevirvel og poengtavla. window.__fmw6Old = gammel. */ return (fmGW0[gm] || []).concat(window.__fmw6Old || !gm ? [] : ['dr', 'fp', 'sw', 'wp', 'kn']); }
   function fmPri0() { try { var H = window.__elg && window.__elg.H; return !window.__fmw4Old && !!H && H.phase === 'title'; } catch (e) { return false; } }
   function fmPri() { return fmPri0() && !document.querySelector('#stage > .kq, .f3') && !(window.__wHoldT && Date.now() < window.__wHoldT); }
   function fmChunk(k, g, done) {
