@@ -41028,6 +41028,34 @@ window.__s8DES = {
     } catch (e) {}
   }, 300);
 })();
+/* ===== del 36 (30.12 kveld): ELGKVELD – replikker som gikk igjen i én og samme kveld (logget 10 spill på rad).
+   Svarduell: bare 5 vinnersetninger til ~13 dueller → «{n} tar duellen. Mamma blir stolt.» 3 ganger i ett spill. ===== */
+(function () {
+  var A = function (o, k, l) { try { if (o && Array.isArray(o[k])) { l.forEach(function (x) { if (o[k].indexOf(x) < 0) { o[k].push(x); } }); } } catch (e) {} };
+  try {
+    A(LINES, 'win', ['{n} vant. Applaus, takk.', 'Poengene går til {n}. Fortjent.', 'Seier til {n}. Ta en bukk.', '{n} knuste den. Stille i salen.', 'Folket har talt: {n}.', '{n} vinner. Jeg ler fortsatt.', '{n} tar poengene. Ingen klager. Høyt.', 'Den gikk til {n}. Selvfølgelig.', 'Noen skylder {n} en high five.', '{n} vant. Skrivekarrieren starter i kveld.', 'Ren seier. {n}, du er farlig.', '{n} tok den hjem. Pakk den inn.']);
+  } catch (e) {}
+})();
+/* del 36b: faste setninger som kom hver runde – nå en pose å trekke fra (originalen er med) */
+(function () {
+  var bag = function (o, k, extra) {
+    try {
+      if (!o || typeof o[k] !== 'string') { return; }
+      var all = [o[k]].concat(extra), r = [];
+      Object.defineProperty(o, k, { configurable: true, enumerable: true, get: function () {
+        var x, t = 0; do { x = all[Math.floor(Math.random() * all.length)]; t++; } while (r.indexOf(x) >= 0 && t < 14);
+        r.push(x); while (r.length > all.length - 1) { r.shift(); } return x;
+      }, set: function (v) { all = [v]; } });
+    } catch (e) {}
+  };
+  try {
+    bag(QUIZ_LINES, 'hit', ['{a} går løs på {b}. Uff.', 'Sabotasje! {a} har valgt {b}.', '{b}, pass deg. {a} er ute etter deg.', '{a} sikter på {b}. Ingen overraskelse.', 'Hevnen rammer {b}. Hilsen {a}.']);
+    bag(DRAW_LINES, 'fooledOne', ['{c} gikk rett i fella til {n}.', '{n} lurte {c}. Sånn gjøres det.', '{c} trodde på {n}. Søtt.', 'Én ble lurt: {c}. Takk, {n}.']);
+    bag(DRAW_LINES, 'fooled', ['{n} lurte {c}. Det var pent gjort.', '{c} falt for {n}. Frekt.', '{n} løy, og {c} trodde på det.']);
+    bag(TID_LINES, 'year', ['Året var {y}!', 'Fasiten: {y}!', 'Det var {y}. Hvem visste?']);
+    bag(TID_LINES, 'some', ['{c} traff. Kortet er i boks.', '{c} plasserte den riktig.', '{c} kan historie. Resten improviserer.', 'Kortet går til {c}.']);
+  } catch (e) {}
+})();
 
 </script>
 <!--/SPILL8-->
