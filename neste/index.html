@@ -39640,18 +39640,40 @@ window.__s8DES = {
       var E = window.__elg, H = E && E.H;
       if (H && H.phase === 'draw' && /^(tegn|auk|slag)$/.test(H.game) && H.endsAt && H.dur) {
         var key = H.run + '|' + H.game + '|' + H.round + '|' + H.dur, lft = H.endsAt - Date.now();
-        if (H.waitK && done !== key && lft > MIN) {
-          done = key; var end = Date.now() + CUT; H.endsAt = end; H.s8sj = end;
+        /* én igjen: spillets egen H.waitK, eller direkte fra H.dg.items (waitK kommer først etter 6 s og via TV-flisene) */
+        var one = !!H.waitK;
+        try { if (!one && H.dg && Array.isArray(H.dg.items)) { var liv = H.dg.items.filter(function (it) { return H.players.some(function (p) { return p.k === it.k && !p.gone; }); }); one = liv.length >= 3 && liv.filter(function (it) { return it.s == null; }).length === 1 && H.dur - lft > 3000; } } catch (e) {}
+        if (one && done !== key && lft > MIN) {
+          /* sistemann får likevel minst 35 s totalt (en god tegning tar tid) */
+          done = key; var end = Math.max(Date.now() + CUT, H.endsAt - H.dur + 35000); if (end >= H.endsAt - 3000) { end = 0; } if (end) { H.endsAt = end; H.s8sj = end; }
           if (E.SFX) { try { E.SFX.play('tick'); } catch (e) {} }
         }
-        if (H.s8sj && H.endsAt === H.s8sj && Date.now() > H.s8sj + 1200) { H.s8sj = 0; H.skip = true; }
+        if (H.s8sj && H.endsAt === H.s8sj && Date.now() > H.s8sj + 700) { H.s8sj = 0; H.skip = true; }
+      } else if (H && /^(slog|write)$/.test(H.phase) && ((H.phase === 'slog' && H.game === 'slag') || (H.phase === 'write' && H.game === 'svar')) && H.endsAt && H.dur) {
+        /* skrivefasene: når én igjen → 15 s igjen, men minst 40 s totalt */
+        var wkey = 'w|' + H.run + '|' + H.phase + '|' + H.round + '|' + H.dur, wl = H.endsAt - Date.now(), wliv = H.players.filter(function (p) { return !p.gone; }), wmiss = [];
+        if (H.phase === 'slog' && H.dg && H.dg.slog) { wmiss = wliv.filter(function (p) { return Object.keys(H.dg.slog[p.k] || {}).length < 2; }); }
+        if (H.phase === 'write' && Array.isArray(H.matchups)) { wmiss = wliv.filter(function (p) { return H.matchups.some(function (m) { return m.p && m.p.indexOf(p.k) >= 0 && m.ans && m.ans[p.k] == null; }); }); }
+        if (wliv.length >= 3 && wmiss.length === 1 && done !== wkey && wl > MIN) {
+          done = wkey; var wend = Math.max(Date.now() + CUT, H.endsAt - H.dur + 40000);
+          if (wend < H.endsAt - 3000) { H.endsAt = wend; H.s8sj = wend; }
+        }
+        if (H.s8sj && H.endsAt === H.s8sj && Date.now() > H.s8sj + 700) { H.s8sj = 0; H.skip = true; }
       } else if (H && H.phase === 'vote' && H.game === 'svar' && H.cur && H.cur.votes && H.cur.p && H.endsAt && H.dur) {
         /* Svarduell: alle unntatt én har stemt → 7 s igjen i stedet for opptil 24 s */
         var m = H.cur, vk = 'v|' + H.run + '|' + m.id, vl = H.endsAt - Date.now(), el = H.dur - vl;
         var vs = H.players.filter(function (p) { return m.p.indexOf(p.k) < 0 && !p.gone; }), miss = vs.filter(function (p) { return m.votes[p.k] == null; });
         if (vs.length >= 2 && miss.length === 1 && done !== vk && vl > 9000 && el > 4000) { done = vk; H.endsAt = Date.now() + 7000; H.s8sj = H.endsAt; }
         if (H.s8sj && H.endsAt === H.s8sj && Date.now() > H.s8sj + 600) { H.s8sj = 0; H.skip = true; }
-      } else if (H && H.s8sj && H.phase !== 'draw' && H.phase !== 'vote') { H.s8sj = 0; }
+      } else if (H && H.s8sj && !/^(draw|vote|slog|write)$/.test(H.phase)) { H.s8sj = 0; }
+    } catch (e) {}
+    /* mobil: send påbegynt slagord/svar før tida er ute (Slagordfabrikken, Svarduell) */
+    try {
+      var S2 = window.__phS, p2 = S2 && S2.ps;
+      if (p2 && /^(slog|write)$/.test(p2.ph) && p2.left) {
+        var l2 = p2.left - (Date.now() - (S2.got || Date.now()));
+        if (l2 > 0 && l2 < 2500) { var ta = document.querySelector('#phone .ph textarea[id^="ans-"]:not([disabled])'); if (ta && ta.value.trim()) { var sb2 = ta.parentNode.querySelector('button.send'); if (sb2 && !sb2.disabled && !ta.dataset.s8auto) { ta.dataset.s8auto = '1'; sb2.click(); } } }
+      }
     } catch (e) {}
     /* mobil: send tegningen før tida er ute */
     try {
@@ -39659,13 +39681,42 @@ window.__s8DES = {
       if (ps && ps.ph === 'draw' && pad && pad.send && pad.st && pad.st.length && !(S.sent && S.sent[pad.id]) && ps.left) {
         var l = ps.left - (Date.now() - (S.got || Date.now()));
         var phd = document.querySelector('#phone .ph.drawing');
-        if (l > 0 && l < 1800 && phd) { pad.send(); }
+        if (l > 0 && l < 2500 && phd) { pad.send(); }
         else if (phd && ps.wk === S.key && !phd.querySelector('.s8sjM')) {
           var sb = phd.querySelector('button.send'), m = document.createElement('div'); m.className = 's8sjM';
           m.textContent = 'Alle venter på deg! Tegningen sendes av seg selv når tida er ute.';
           if (sb) { phd.insertBefore(m, sb); } else { phd.appendChild(m); }
         }
       }
+    } catch (e) {}
+  }, 300);
+})();
+/* ===== del 35 (30.12 kveld): SLURKRASK – slurk-kortet venter ikke 15 s på én som glemmer å trykke «Drukket».
+   Når alle unntatt én har trykket (minst to skal drikke) og det er over 6 s igjen → 5 s igjen.
+   Pek-kortet: når alle unntatt én har pekt og det er over 5 s igjen → 4 s igjen. Etter 8 s uansett → 3 s igjen
+   (maks ~11 s i stedet for 14–15 s). Tidsbaren på TV-en følger med.
+   Av: window.__s8srAv = true. ===== */
+(function () {
+  var done = '';
+  function bar(ms) { try { var b = document.querySelector('#fmw .fmtime b'); if (!b) { return; } var cur = b.getBoundingClientRect().width, all = b.parentNode.getBoundingClientRect().width || 1; b.style.transition = 'none'; b.style.width = (100 * cur / all).toFixed(1) + '%'; void b.offsetWidth; b.style.transition = 'width ' + ms + 'ms linear'; b.style.width = '0%'; } catch (e) {} }
+  setInterval(function () {
+    if (window.__s8srAv) { return; }
+    try {
+      var E = window.__elg, H = E && E.H, R = H && H.sr;
+      if (!H || H.phase !== 'slurk' || !R || !H.endsAt || !H.dur) { return; }
+      var lft = H.endsAt - Date.now(), el = H.dur - lft, key = null, to = 0;
+      var live = function (k) { return H.players.some(function (p) { return p.k === k && !p.gone; }); };
+      if (R.st === 'show' && R.list) {
+        var hit = Object.keys(R.list).filter(live), miss = hit.filter(function (k) { return !(R.ok && R.ok[k]); });
+        if (hit.length >= 2 && miss.length === 1 && el > 3000 && lft > 6000) { key = R.id + 's'; to = 5000; }
+        else if (miss.length && el > 8000 && lft > 4500) { key = R.id + 's8'; to = 3000; }
+      } else if (R.st === 'point' && R.pv) {
+        var pl = H.players.filter(function (p) { return !p.gone; }), pm = pl.filter(function (p) { return !R.pv[p.k]; });
+        if (pl.length >= 3 && pm.length === 1 && el > 3000 && lft > 5000) { key = R.id + 'p'; to = 4000; }
+        else if (pm.length && el > 8000 && lft > 4500) { key = R.id + 'p8'; to = 3000; }
+      }
+      if (key && done.indexOf('|' + key + '|') < 0 && !(H.s8sr && H.endsAt === H.s8sr)) { done += '|' + key + '|'; if (done.length > 400) { done = done.slice(-200); } H.endsAt = Date.now() + to; H.s8sr = H.endsAt; bar(to); }
+      if (H.s8sr && H.endsAt === H.s8sr && Date.now() > H.s8sr + 300) { H.s8sr = 0; H.skip = true; }
     } catch (e) {}
   }, 300);
 })();
