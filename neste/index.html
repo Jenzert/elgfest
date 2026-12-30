@@ -20046,6 +20046,8 @@ function flUp() { if (FL.down && !FL.lock) { FL.lock = true; try { localStorage.
 function flMed(a) { var b = a.slice().sort(function (x, y) { return x - y; }); return b.length ? b[b.length >> 1] : 0; }
 function flLv() { var f = window.__filmLettForce; if (f != null) { return +f; } return window.__filmLettOld ? 0 : FL.lv; }
 function flSave(v) { FL.lv = v; try { localStorage.setItem('elgFilmLett', String(v)); } catch (e) {} }
+/* FILMLETT1 del 2: Skogsrådets 3D-scener (skuddet, lyn, gran, ulv) har eget lerret (KB3). Det følger samme nivå: 960×540 på nivå 1, 800×450 på nivå 2, bare når lerretet vises. */
+(function kb3Hook() { try { if (typeof KB3 !== 'undefined' && KB3 && KB3.R && !KB3.R.__fl) { var R = KB3.R, o = R.render, W0 = R.domElement.width; R.__fl = 1; R.render = function (sc, cam) { try { var cv = R.domElement; if (cv.isConnected) { var lv = window.__filmLettOld ? 0 : flLv(), w = Math.min(W0, lv >= 2 ? 800 : lv >= 1 ? 960 : W0); if (cv.width !== w) { R.setSize(w, Math.round(w * 9 / 16), false); } } } catch (e) {} return o.call(this, sc, cam); }; } } catch (e) {} setTimeout(kb3Hook, 2500); })();
 window.__filmLett = flLv; window.__filmLettInfo = function () { return { lv: flLv(), lagret: FL.lv, opp: FL.up, med: Math.round(flMed(FL.all) * 10) / 10, n: FL.all.length, logg: FL.log.slice(-8) }; };
 function filmLett(K) {
   var now = performance.now(), auto = window.__filmLettForce == null && !window.__filmLettOld;
