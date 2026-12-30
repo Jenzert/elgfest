@@ -17365,7 +17365,7 @@ async function kinoRunway(C) {
   var fl = kqE(w, 'kqrwflashes'), flashes = []; for (var f = 0; f < 10; f++) { flashes.push(kqE(fl, 'kqrwfx', null, 'left:' + (f % 2 ? kqRnd(940, 1240) : kqRnd(20, 340)).toFixed(0) + 'px;top:' + kqRnd(260, 640).toFixed(0) + 'px')); }
   for (var q = 0; q < 9; q++) { kqE(cr, 'kqrwph', null, 'left:' + (q % 2 ? kqRnd(1010, 1220) : kqRnd(40, 250)).toFixed(0) + 'px;top:' + kqRnd(300, 520).toFixed(0) + 'px;--d:' + kqRnd(0.3, 1.6).toFixed(2) + 's'); }
   kqE(w, 'kqrwspot a'); kqE(w, 'kqrwspot b');
-  var mag = kqE(w, 'kqrwmag'); kqE(mag, 'kqrwmh', 'ELGUE'); kqE(mag, 'kqrwiss', 'Nr. 12 · Julebord-utgaven'); kqE(mag, 'kqrwbar', '99,-');
+  var mag = kqE(w, 'kqrwmag'); kqE(mag, 'kqrwmh', 'ELGUE'); kqE(mag, 'kqrwiss', 'Nr. 12 · Julebord-utgaven'); kqE(mag, 'kqrwbar', '99,-'); /*CATCOVER1*/ if (!window.__catCoverOld) { try { mag.classList.add('cv1'); var cvA = P(C.d && C.d.k), cvB = P(C.w); var c1 = kqE(mag, 'kqrwcl l'); kqE(c1, 'kqrwck', 'Eksklusivt'); kqE(c1, 'kqrwct', cvA ? cvA.n + ' forteller alt' : 'Designeren forteller alt'); var c2 = kqE(mag, 'kqrwcl r'); kqE(c2, 'kqrwck', 'Årets'); kqE(c2, 'kqrwct', 'look'); var c3 = kqE(mag, 'kqrwcl l2'); kqE(c3, 'kqrwct', cvB ? '«Ordene var mine» – ' + cvB.n : 'Slagordet alle snakker om'); kqE(mag, 'kqrwbc'); kqE(mag, 'kqrwgl'); } catch (e) {} }
   var mdl = kqE(w, 'kqrwmodel'); kqE(mdl, 'kqrwhanger');
   try { var sh = makeShirt(C, C.c); sh.classList.add('kqrwshirt'); mdl.appendChild(sh); } catch (e) { mdl.appendChild(h('div', 'kqrwfall', '👕')); }
   kqE(w, 'kqvig'); kqE(w, 'kqbar t'); kqE(w, 'kqbar b'); kqE(w, 'kqflash');
@@ -17873,7 +17873,7 @@ async function kinoScale(q, cnt, pick) {
     later(t, function () { if (!w.isConnected) { return; } var j = pick[k], p = P(k), pn = pans[j]; if (!p || !pn) { return; } var tk = (typeof avaEl === 'function' ? avaEl(p.a, 'happy', 44, p.c) : h('div', null, '●')); tk.classList.add('kqsctok'); pn.pile.appendChild(tk); if (W3) { kw3ScaleAdd(j, p); } pn.n++; pn.num.textContent = pn.n; tgt = Math.max(-16, Math.min(16, (pans[1].n - pans[0].n) / tot * 26)); vel += (j ? 1 : -1) * 18; try { SFX.play('pop'); } catch (e) {} });
     t += step;
   });
-  later(t + 350, function () { if (!w.isConnected) { return; } var a = pans[0].n, b = pans[1].n; w.classList.add('end'); if (W3) { kw3ScaleEnd(a === b ? -1 : a > b ? 0 : 1); } if (!window.__mobCueOld) { try { var mj = a === b ? null : (a > b ? 0 : 1); kqCue('vekt', '', mj == null ? '=' : ks.filter(function (k) { return pick[k] === mj; }).join(','), mj == null ? '-' : ks.filter(function (k) { return pick[k] !== mj; }).join(',') || '-'); } catch (e) {} } if (a === b) { res.textContent = 'Helt likt!'; w.classList.add('tie'); vel += 40; try { SFX.play('boing'); } catch (e) {} } else { var m = a > b ? 0 : 1; pans[m].el.classList.add('win'); pans[1 - m].el.classList.add('lose'); res.textContent = 'Skogen har valgt'; try { SFX.play('thud'); SFX.play('sting'); } catch (e) {} } });
+  later(t + 350, function () { if (!w.isConnected) { return; } var a = pans[0].n, b = pans[1].n; w.classList.add('end'); /*VEKTWIN1*/ if (W3 && a !== b && !window.__vektWinOld) { try { var vwT = String(q[a > b ? 0 : 1] || ''); if (vwT) { kqE(w, 'kqscwin', vwT.length > 92 ? vwT.slice(0, 90).replace(/\s+\S*$/, '') + ' …' : vwT); w.classList.add('vw'); } } catch (e) {} } if (W3) { kw3ScaleEnd(a === b ? -1 : a > b ? 0 : 1); } if (!window.__mobCueOld) { try { var mj = a === b ? null : (a > b ? 0 : 1); kqCue('vekt', '', mj == null ? '=' : ks.filter(function (k) { return pick[k] === mj; }).join(','), mj == null ? '-' : ks.filter(function (k) { return pick[k] !== mj; }).join(',') || '-'); } catch (e) {} } if (a === b) { res.textContent = 'Helt likt!'; w.classList.add('tie'); vel += 40; try { SFX.play('boing'); } catch (e) {} } else { var m = a > b ? 0 : 1; pans[m].el.classList.add('win'); pans[1 - m].el.classList.add('lose'); res.textContent = 'Skogen har valgt'; try { SFX.play('thud'); SFX.play('sting'); } catch (e) {} } });
   try { await wait(t + 2100); w.classList.add('out'); await wait(420); } finally { live = false; if (W3) { kw3Stop(); } setTimeout(function () { if (w.parentNode) { w.remove(); } }, 600); }
 }
 window.kinoScale = kinoScale;
@@ -33783,6 +33783,29 @@ html[data-kul=bar] #phone::before{background-image:url(/elgfest/studio/m-bar.jpg
 .ow.nxw.f3.go:not(.out) .nxsub{transition:none!important;animation:kqNxIn .35s .25s both;opacity:1!important;visibility:visible!important;display:block!important;z-index:6;top:92px;color:#F6F1E7;text-shadow:0 2px 12px rgba(0,0,0,.7)}
 
 @keyframes kqNxIn{from{translate:0 -14px;filter:blur(4px)}to{translate:0 0;filter:none}}
+/* VEKTWIN1: når vekta tippet, sank vinnerskåla så langt at vinnersvaret havnet under bildekanten. Nå løftes vinnersvaret fram i gull under «Skogen har valgt», og tapersvaret dempes. Av: window.__vektWinOld */
+.kqsc .kqscwin{left:50%;top:168px;transform:translateX(-50%);width:max-content;max-width:780px;text-align:center;padding:12px 26px;border-radius:16px;font:800 32px/1.15 var(--display);color:#FFD166;background:rgba(40,22,4,.84);box-shadow:0 0 0 2px #FFD166,0 0 34px rgba(255,209,102,.5),0 10px 26px rgba(0,0,0,.6);text-shadow:0 2px 8px rgba(0,0,0,.7);z-index:8;animation:kqVwIn .5s cubic-bezier(.2,1.5,.4,1) both}
+.kqsc.k3.end.vw .kqscpan.win .kqsclab{opacity:0!important;transition:opacity .25s}
+.kqsc.k3.end.vw .kqscpan:not(.win) .kqsclab{opacity:.5!important;transition:opacity .4s}
+@keyframes kqVwIn{0%{transform:translateX(-50%) translateY(18px) scale(.7);opacity:0}100%{transform:translateX(-50%) scale(1);opacity:1}}
+/* CATCOVER1: ELGUE-forsiden som ekte motemagasin */
+.kqrw .kqrwmag.cv1{overflow:hidden}
+.kqrw.tit .kqrwmag.cv1{border:0!important;box-shadow:0 0 0 2px rgba(255,209,102,.95),0 0 0 8px rgba(12,6,20,.55),0 0 0 9px rgba(255,209,102,.45),0 24px 60px rgba(0,0,0,.6)}
+.kqrw .kqrwmag.cv1 .kqrwmh{background:linear-gradient(180deg,#fff 0%,#ffe9b8 55%,#f2b94a 100%);-webkit-background-clip:text;background-clip:text;color:transparent;opacity:1;filter:drop-shadow(0 6px 16px rgba(0,0,0,.55))}
+.kqrw .kqrwcl{position:absolute;width:150px;font:800 17px/1.15 var(--display);color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.85);opacity:0}
+.kqrw .kqrwcl.l{left:16px;top:196px;text-align:left}
+.kqrw .kqrwcl.r{right:16px;top:214px;text-align:right}
+.kqrw .kqrwcl.l2{left:16px;bottom:56px;width:200px;font-size:15px;text-align:left}
+.kqrw .kqrwck{position:relative!important;display:block;color:#FFD166;letter-spacing:.14em;text-transform:uppercase;font-size:13px;margin-bottom:3px}
+.kqrw .kqrwcl.r .kqrwck{font-size:17px;letter-spacing:.06em}
+.kqrw .kqrwcl.r .kqrwct{display:block;font:900 34px/0.95 var(--display);font-style:italic;color:#fff}
+.kqrw .kqrwct{position:relative!important;display:block}
+.kqrw.tit .kqrwcl{opacity:1;transition:opacity .4s .25s}
+.kqrw .kqrwbc{position:absolute;left:18px;bottom:16px;width:74px;height:30px;background:#fff repeating-linear-gradient(90deg,#120d22 0 2px,transparent 2px 4px,#120d22 4px 5px,transparent 5px 8px,#120d22 8px 11px,transparent 11px 12px);background-clip:content-box;padding:3px 4px;opacity:0}
+.kqrw.tit .kqrwbc{opacity:.92;transition:opacity .4s .3s}
+.kqrw .kqrwgl{position:absolute;top:-20%;bottom:-20%;width:38%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.28) 45%,rgba(255,255,255,.06) 60%,transparent);transform:skewX(-12deg);pointer-events:none}
+.kqrw.tit .kqrwgl{animation:kqCvGl 1.3s .2s ease-out both}
+@keyframes kqCvGl{to{left:130%}}
 
 </style>
 <script id="filmJs">
