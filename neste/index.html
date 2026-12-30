@@ -38921,5 +38921,49 @@ window.__s8DES = {
   } catch (e) {}
 })();
 
+/* ===== del 31 (30.12 natt): Bløffbingo – fakta som også står i quizen samme kveld tas ut, nye fakta inn ===== */
+(function () {
+  var UT = [
+    'Blekkspruten har tre ___.', 'Under den hvite pelsen har isbjørnen ___ hud.', 'På Venus varer ett døgn lenger enn ett ___.',
+    'Ostehøvelen ble oppfunnet av en ___.', 'Strutsen har øyne som er større enn ___ sin.', 'Haier fantes på jorda før det fantes ___.',
+    'Rotter ___ når du kiler dem.', 'Kleopatra levde nærmere månelandingen enn byggingen av ___.', 'Sjøoter holder hverandre i ___ når de sover.',
+    'Sommerfugler smaker med ___.', 'Arkeologer har funnet spiselig ___ i egyptiske graver.', 'Elefanter er blant de få pattedyrene som ikke kan ___.',
+    'Delfiner sover med ett ___ åpent.', 'Eiffeltårnet blir noen centimeter høyere om ___.', 'Koalaen har fingeravtrykk som ligner på ___.',
+    'Bananer er litt ___.', 'En sjiraff har like mange nakkevirvler som et ___.', 'Kråker kan bære ___ mot mennesker i årevis.',
+    'Blekkspruten har blått ___.', 'Ketchup ble i sin tid solgt som ___.', 'Gulrøtter var opprinnelig ___.',
+    'De første basketballkampene ble spilt med en ___ som kurv.', 'Plateselskapet til John Fogerty saksøkte ham for å høres for mye ut som ___.',
+    'LEGO kommer fra danske «leg godt», som betyr ___.', 'En snøleopard kan ikke ___.', 'Koalaen kan sove rundt ___ timer i døgnet.'
+  ];
+  var NY = [
+    ['Kong Harald har deltatt i OL i ___.', 'Seiling', ['Curling', 'Skiskyting', 'Bryting']],
+    ['Verdens korteste rutefly går mellom to øyer i ___ og tar under to minutter.', 'Skottland', ['Norge', 'Hellas', 'Japan']],
+    ['Fanta ble laget i ___ under andre verdenskrig.', 'Tyskland', ['Italia', 'USA', 'Sverige']],
+    ['Det hawaiiske alfabetet har bare ___ bokstaver.', '13', ['5', '19', '22']],
+    ['Den eneste bokstaven som ikke finnes i det periodiske systemet, er ___.', 'J', ['Q', 'X', 'W']],
+    ['Ordet «muskel» kommer fra latin og betyr liten ___.', 'Mus', ['Okse', 'Stein', 'Slange']],
+    ['Kiwifuglen har neseborene ytterst på ___.', 'Nebbet', ['Vingene', 'Halen', 'Føttene']],
+    ['Tunga til en blåhval veier omtrent like mye som en ___.', 'Elefant', ['Sykkel', 'Elg', 'Sofa']],
+    ['Det første barnetoget på 17. mai gikk i år ___.', '1870', ['1814', '1905', '1945']],
+    ['Ifølge legenden ble kaffen oppdaget da en gjeter så at ___ hans ble hyperaktive.', 'Geitene', ['Kuene', 'Hundene', 'Barna']],
+    ['Bananplanten er egentlig en kjempestor ___.', 'Urt', ['Kaktus', 'Palme', 'Busk']],
+    ['Mens dinosaurene levde, var et døgn på jorda bare rundt ___ timer.', '23', ['12', '18', '30']],
+    ['Det mest høylytte dyret i verden er ___.', 'Spermhvalen', ['Brøleapen', 'Løven', 'Elgen']],
+    ['Månelyset bruker rundt ___ sekund ned til jorda.', 'Ett', ['Ti', 'Tretti', 'Seksti']]
+  ];
+  var r = { ut: 0, ny: 0 };
+  try {
+    var V = (typeof STEMME_MAP !== 'undefined' && STEMME_MAP.c) || {};
+    var kf = function (t) { return String(t).toLowerCase().replace(/[^a-z0-9æøåäöüéèáàóò]+/g, ' ').trim(); };
+    var ut = {}; UT.forEach(function (t) { ut[t] = 1; });
+    for (var i = BINGO.length - 1; i >= 0; i--) {
+      var q = BINGO[i] && BINGO[i][0];
+      if (q && ut[q] && !V[kf(q)]) { BINGO.splice(i, 1); r.ut++; }
+    }
+    var have = {}; BINGO.forEach(function (x) { have[x[0]] = 1; });
+    NY.forEach(function (x) { if (!have[x[0]]) { BINGO.push(x); r.ny++; } });
+  } catch (e) {}
+  window.__s8bingo31 = r;
+})();
+
 </script>
 <!--/SPILL8-->
