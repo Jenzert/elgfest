@@ -31144,6 +31144,11 @@ html.dgVoteBig #wStage .fig.dgSpTop > .fc{scale:1.9;background:#FFD166;color:#1A
 #stage .vc2 .dgVbT{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);z-index:30;display:flex;gap:12px;align-items:baseline;padding:10px 22px;border-radius:14px;background:#FFD166;color:#2a1206;font:800 22px/1.2 system-ui,sans-serif;box-shadow:0 8px 30px rgba(0,0,0,.5);animation:dgVbT .5s cubic-bezier(.2,1.4,.4,1) both;pointer-events:none;white-space:nowrap}
 #stage .vc2 .dgVbT b{font-size:17px;text-transform:uppercase;letter-spacing:.06em;opacity:.8}
 @keyframes dgVbT{from{opacity:0;transform:translate(-50%,30px) scale(.9)}to{opacity:1;transform:translateX(-50%)}}
+/*SPAA1b: «Spå vinneren» får plass på lave mobiler (iPhone SE: knappene lå under kanten)*/
+.ph.vcp2:has(.dgVb) .vcp-dark{padding-top:22px}
+.ph.vcp2:has(.dgVb) .vcp-dark b{font-size:50px}
+.ph.vcp2:has(.dgVb) .vcp-dark p{margin-bottom:4px}
+@media (max-height:700px){.ph.vcp2:has(.dgVb) .vcp-dark{padding-top:6px}.ph.vcp2:has(.dgVb) .vcp-dark b{display:none}.ph.vcp2:has(.dgVb) .vcp-dark h2{font-size:24px;margin:2px 0}.ph.vcp2:has(.dgVb) .vcp-dark p{font-size:14px}.ph.vcp2 .dgVb{margin-top:8px;padding:9px 10px 8px}.ph.vcp2 .dgVb>small{margin:2px 0 7px}.ph.vcp2 .dgVb button{padding:9px 6px;font-size:14px}}
 
 </style>
 <script id="studioJs">/* STUDIO: legger studio-lagene inn i #stage .bg og slår dem på utenfor lobbyen */
