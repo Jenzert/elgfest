@@ -30769,6 +30769,30 @@ html .sfvg.many .sfvc .vt{min-height:34px}
 /*DLM2b: Elgdilemma-banneret dekker hele bredden (sluttet midt i ringen, og «KVELDENS KAMP» stakk ut)*/
 #stage .bg #dgDmBand{width:100%;overflow:hidden}
 #stage .bg #dgDmBand b{overflow:hidden}
+/*FLOW1: nedtelling til neste spill (TV-lobby + mobil)*/
+#dgAuto{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:60;min-width:460px;padding:22px 34px 20px;border-radius:26px;text-align:center;background:linear-gradient(180deg,rgba(40,26,74,.96),rgba(24,15,46,.97));border:3px solid #FFD166;box-shadow:0 24px 60px rgba(0,0,0,.6),0 0 0 8px rgba(255,209,102,.16);animation:dgAuIn .5s cubic-bezier(.2,1.5,.4,1) both;pointer-events:none}
+@keyframes dgAuIn{from{opacity:0;transform:translate(-50%,-50%) scale(.7)}}
+#dgAuto small{display:block;font:800 15px/1 var(--display,system-ui);letter-spacing:.3em;color:#FFD166}
+#dgAuto b{display:block;margin-top:8px;font:900 46px/1.05 var(--display,system-ui);color:#FFF6E0}
+#dgAuto em{display:block;margin-top:10px;font:700 18px/1 var(--display,system-ui);font-style:normal;color:#c9bde8}
+#dgAuto i{display:block;font:900 92px/1 var(--display,system-ui);font-style:normal;color:#FFD166;text-shadow:0 6px 0 #7a4a10;animation:dgAuT 1s ease-in-out infinite}
+@keyframes dgAuT{0%{transform:scale(1.15)}40%,100%{transform:scale(1)}}
+#dgAuto span{display:block;margin-top:8px;font:600 16px/1.3 system-ui;color:#b9add8}
+#dgAutoP{margin:0 0 12px;padding:12px 14px;border-radius:18px;text-align:center;background:linear-gradient(180deg,#3a2668,#241744);border:2px solid #FFD166;box-shadow:0 8px 22px rgba(0,0,0,.4)}
+#dgAutoP small{display:block;font-size:11px;font-weight:800;letter-spacing:.25em;color:#FFD166}
+#dgAutoP b{display:block;font-size:24px;font-weight:900;color:#FFF6E0;margin-top:2px}
+#dgAutoP em{display:block;font-style:normal;font-size:15px;color:#d6cbf2;margin-top:2px}
+#dgAutoP em i{font-style:normal;font-weight:900;color:#FFD166;font-size:20px}
+#dgAutoP span{display:block;font-size:13px;color:#b9add8;margin-top:4px}
+#dgAuto{left:auto;right:96px;top:232px;transform:none;min-width:420px;animation-name:dgAuIn2}
+@keyframes dgAuIn2{from{opacity:0;transform:scale(.7)}}
+#dgAuto{right:auto;left:885px;top:250px;transform:translateX(-50%);box-shadow:0 24px 60px rgba(0,0,0,.6),0 0 0 8px rgba(255,209,102,.16),0 0 0 2400px rgba(10,6,22,.62);animation-name:dgAuIn3}
+@keyframes dgAuIn3{from{opacity:0;transform:translateX(-50%) scale(.7)}}
+#dgAuto{z-index:500}
+html.dgAutoOn #pvBox{opacity:0!important;visibility:hidden!important}
+/*FLOW1b: QR-koden skal synes under nedtellingen (sene gjester), så boksen står til høyre for den og demper ikke resten*/
+#dgAuto{left:1085px;top:236px;min-width:0;width:330px;padding:16px 18px 16px;box-shadow:0 24px 60px rgba(0,0,0,.6),0 0 0 8px rgba(255,209,102,.16)}
+#dgAuto b{font-size:38px}#dgAuto i{font-size:80px}#dgAuto span{font-size:15px}
 
 </style>
 <script id="studioJs">/* STUDIO: legger studio-lagene inn i #stage .bg og slår dem på utenfor lobbyen */
@@ -35878,6 +35902,50 @@ setInterval(function () {
       if (bar.dataset.t !== txt) { bar.dataset.t = txt; bar.innerHTML = txt; }
     } else if (bar) { bar.remove(); bar = null; }
   }, 400);
+})();
+/*FLOW1: mellom spillene – når sjefen trykker «Neste: X →» eller «Spill igjen» på sluttskjermen, starter spillet av seg selv etter en kort nedtelling i lobbyen
+  (før måtte sjefen trykke «Alle er med!» en gang til, og «Spill igjen» sendte bare alle til lobbyen). Nedtellingen kan avbrytes ved å bytte spill; nye gjester kan bli med imens. window.__ikkeAutoStart=true slår av*/
+(function () {
+  if (!window.__elg || !window.__elg.H) {
+    // mobil: vis nedtellingen i lobbyen
+    setInterval(function () {
+      try {
+        var S = window.__phS, ps = S && S.ps, ph = document.querySelector('#phone .ph'); var el = document.getElementById('dgAutoP');
+        var on = ps && ps.ph === 'lobby' && ps.dga && ps.dga.s > 0 && ph && !document.querySelector('#phone #nameIn');
+        if (!on) { if (el) { el.remove(); } return; }
+        if (!el || !el.isConnected) { el = document.createElement('div'); el.id = 'dgAutoP'; var cn = ph.querySelector('.center') || ph; cn.insertBefore(el, cn.firstChild); }
+        var t = '<small>NESTE SPILL</small><b>' + ps.dga.n + '</b><em>starter om <i>' + ps.dga.s + '</i></em>' + (ps.vip === S.key ? '<span>Vil du bytte? Bla til et annet spill under.</span>' : '');
+        if (el.dataset.t !== t) { el.dataset.t = t; el.innerHTML = t; }
+      } catch (e) {}
+    }, 300);
+    return;
+  }
+  var E = window.__elg, H = E.H, A = null, SECS = 9;
+  var prevIn = window.__inX;
+  window.__inX = function (k, pr, H2, vk) {
+    if (prevIn) { try { prevIn(k, pr, H2, vk); } catch (e) {} }
+    try { if (H.phase === 'end' && k === vk && pr && pr.eb && !window.__ikkeAutoStart) { A = { a: pr.eb.a, g0: H.game, at: Date.now(), t: 0 }; } } catch (e) {}
+  };
+  var prevPs = window.__psX;
+  window.__psX = function (ps, H2) { if (prevPs) { try { prevPs(ps, H2); } catch (e) {} } if (A && A.t && H2.phase === 'lobby') { var g = E.gameById && E.gameById(H2.game); ps.dga = { s: Math.max(0, Math.ceil((A.t - Date.now()) / 1000)), n: g ? g.name : '' }; } };
+  var box = null;
+  function hide() { document.documentElement.classList.remove('dgAutoOn'); if (box) { box.remove(); box = null; } }
+  setInterval(function () {
+    try {
+      if (!A) { hide(); return; }
+      if (Date.now() - A.at > 60000) { A = null; hide(); return; }
+      if (H.phase !== 'lobby') { if (A.t) { A = null; hide(); } return; }
+      if (!A.t) { A.t = Date.now() + SECS * 1000; A.g = H.game; }
+      if (H.game !== A.g) { A.g = H.game; A.t = Date.now() + SECS * 1000; } // sjefen byttet spill: start nedtellingen på nytt
+      var n = H.players.filter(function (p) { return !p.gone; }).length, left = Math.ceil((A.t - Date.now()) / 1000), g = E.gameById && E.gameById(H.game);
+      if (n < 3) { A = null; hide(); return; }
+      var st = document.getElementById('stage') || document.body;
+      if (!box) { box = document.createElement('div'); box.id = 'dgAuto'; st.appendChild(box); document.documentElement.classList.add('dgAutoOn'); }
+      var t = '<small>' + (A.a === 'again' ? 'EN RUNDE TIL' : 'NESTE SPILL') + '</small><b>' + (g ? g.name : '') + '</b><em>starter om</em><i>' + Math.max(0, left) + '</i><span>Kom inn nå, alle sammen! Sjefen kan bytte spill på mobilen.</span>';
+      if (box.dataset.t !== t) { box.dataset.t = t; box.innerHTML = t; if (window.__pushNow) { window.__pushNow(); } }
+      if (left <= 0) { A = null; hide(); var sb = document.getElementById('startBtn'); if (sb && !sb.disabled) { sb.click(); } }
+    } catch (e) {}
+  }, 250);
 })();
 
 </script>
