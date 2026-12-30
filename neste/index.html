@@ -15352,7 +15352,7 @@ await wait(700);
 var best = 0; Object.keys(cnt).forEach(function (k) { best = Math.max(best, cnt[k]); });
 var top = Object.keys(cnt).filter(function (k) { return cnt[k] === best; }), caught = top.length === 1 && top[0] === spy, sp = P(spy);
 if (kinoOk() && sp) { say('Spionen var …', 'chill'); await kinoSpy(sp, caught); } else { SFX.play('drum'); say('Spionen var …', 'chill'); kinoDrum(1800, '#9BE15D'); await wait(1800); }
-s.classList.add('on-w'); var sf = figs[spy]; if (sf) { sf.classList.add('win', 'spyme'); sf.querySelector('.col').appendChild(h('div', 'crownE', '🕵️')); var q2 = stagePos(sf.querySelector('.fa')); burst(q2.x + q2.w / 2, q2.y + 30, 30, ['#9BE15D', '#F6F1E7'], 200); }
+s.classList.add('on-w'); var sf = figs[spy]; if (sf) { sf.classList.add('win', 'spyme'); /*NYAF-SPY*/ try { if (window.__nyaE && window.__esFigOf) { var nyS = window.__esFigOf(sf); if (nyS) { figMood(nyS, caught ? 'flau' : 'lur'); } } } catch (e) {} sf.querySelector('.col').appendChild(h('div', 'crownE', '🕵️')); var q2 = stagePos(sf.querySelector('.fa')); burst(q2.x + q2.w / 2, q2.y + 30, 30, ['#9BE15D', '#F6F1E7'], 200); }
 Object.keys(figs).forEach(function (k) { if (k !== spy) { figs[k].classList.add('lose'); } });
 $('wSub').textContent = 'Ordet var: ' + word; shake(s, 8); SFX.play(caught ? 'fanfare' : 'boing');
 var right = Object.keys(X.votes).filter(function (k) { return k !== spy && X.votes[k] === spy && P(k); });
@@ -15901,7 +15901,7 @@ var tm = {};
 R.order.forEach(function (k) { var p = P(k), f = R.figs[k]; if (!p || !f) { return; } var tw = srTeam(R.roles[k]), won = !!w[tw], pts = 0;
 if (won) { pts = R.roles[k] === 'lemen' ? 1500 : 1000; } if (R.alive[k] && won && tw !== 'ulv') { pts += 250; }
 if (pts) { p.s += pts; p.gain += pts; f.querySelector('.fg').appendChild(h('div', 'ok', '+' + pts)); }
-f.classList.add(won ? 'win' : 'lose');
+f.classList.add(won ? 'win' : 'lose'); /*NYAF-SR*/ try { if (window.__nyaE && window.__esFigOf) { var nyF = window.__esFigOf(f); if (nyF) { figMood(nyF, won ? (tw === 'ulv' ? 'lur' : 'happy') : 'sur'); } } } catch (e) {}
 if (typeof sip === 'function') { if (R.outAll.indexOf(k) >= 0 && R.roles[k] !== 'lemen') { sip(k, 2, 'Jaget ut av skogen'); } else if (!won) { sip(k, 1, 'Tapte i Skogsrådet'); } }
 var o = SR_ROLES[R.orig[k]] || SR_ROLES.elg; tm[k] = won ? [o.i, 'Du vant!', 'Du var ' + o.n + '. ' + (pts ? '+' + pts + ' poeng.' : ''), 1, R.orig[k]] : [o.i, 'Du tapte', 'Du var ' + o.n + '. Bedre lykke neste gang.', 0, R.orig[k]];
 });
