@@ -38022,6 +38022,10 @@ html.s8hjOn #phone{padding-top:calc(var(--s8hjH,80px) - 36px)} /* 30.12: padding
 
 /* SISTE15 (30.12): melding til sistemann i tegnefasen – ingen animasjon */
 #phone .ph.drawing .s8sjM{margin:6px 0 2px;padding:7px 10px;border-radius:12px;background:#FFD166;color:#1A1430;font:700 13px/1.25 var(--body,inherit);text-align:center}
+/* SLURKKLAR (30.12): hvorfor du drikker skal kunne leses fra sofaen */
+#stage #fmw .fmt .fmwhy{font-size:16px;font-weight:800;color:#4a2800;line-height:1.15}
+#stage #fmw .fmt.zero .fmwhy{font-size:14px;font-weight:700;color:#8a5a1a}
+#stage #fmw .s8pq{font:800 24px/1.15 var(--display,inherit);color:#4a2800;text-align:center;margin:-4px auto 10px;max-width:760px}
 
 </style>
 <script id="spill8Js">
@@ -39678,6 +39682,14 @@ window.__s8DES = {
     /* mobil: send tegningen før tida er ute */
     try {
       var S = window.__phS, ps = S && S.ps, pad = S && S.pad;
+      /* Auksjon: tom tegneflate ved fristen → «mystisk skatt» (?) så gjesten fortsatt er med i auksjonen */
+      if (ps && ps.ph === 'draw' && pad && pad.send && pad.st && !pad.st.length && /^a/.test(String(pad.id)) && !(S.sent && S.sent[pad.id]) && ps.left) {
+        var l0 = ps.left - (Date.now() - (S.got || Date.now()));
+        if (l0 > 0 && l0 < 2500 && document.querySelector('#phone .ph.drawing')) {
+          pad.st.push({ c: 0, w: 1, p: [33, 30, 37, 22, 45, 18, 54, 20, 59, 27, 58, 35, 51, 42, 46, 48, 45, 56, 45, 60] }, { c: 0, w: 1, p: [45, 69, 46, 70, 45, 71] });
+          window.__s8mystisk = (window.__s8mystisk || 0) + 1; pad.send();
+        }
+      }
       if (ps && ps.ph === 'draw' && pad && pad.send && pad.st && pad.st.length && !(S.sent && S.sent[pad.id]) && ps.left) {
         var l = ps.left - (Date.now() - (S.got || Date.now()));
         var phd = document.querySelector('#phone .ph.drawing');
@@ -39717,6 +39729,17 @@ window.__s8DES = {
       }
       if (key && done.indexOf('|' + key + '|') < 0 && !(H.s8sr && H.endsAt === H.s8sr)) { done += '|' + key + '|'; if (done.length > 400) { done = done.slice(-200); } H.endsAt = Date.now() + to; H.s8sr = H.endsAt; bar(to); }
       if (H.s8sr && H.endsAt === H.s8sr && Date.now() > H.s8sr + 300) { H.s8sr = 0; H.skip = true; }
+    } catch (e) {}
+  }, 300);
+})();
+/* del 35b: pek-kortet viser spørsmålet på TV-en også (før sto bare «Pek på mobilen!») */
+(function () {
+  setInterval(function () {
+    try {
+      var H = window.__elg && window.__elg.H, R = H && H.sr;
+      if (!R || R.st !== 'point' || !R.card || !R.card.d) { return; }
+      var hint = document.querySelector('#fmw .fmstage .fmbig'); if (!hint || (hint.nextElementSibling && hint.nextElementSibling.classList.contains('s8pq'))) { return; }
+      var q = document.createElement('div'); q.className = 's8pq'; q.textContent = R.card.d; hint.parentNode.insertBefore(q, hint.nextSibling);
     } catch (e) {}
   }, 300);
 })();
