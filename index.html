@@ -10592,11 +10592,11 @@ ph.appendChild(h('p', null, opt.local ? 'Skriv navnet ditt, så er du med på TV
 var code = null;
 if (!opt.local) { var lc = h('label', null, 'Romkode'); lc.htmlFor = 'codeIn'; ph.appendChild(lc); code = h('input', 'codeIn'); code.id = 'codeIn'; code.maxLength = 4; code.autocomplete = 'off'; code.autocapitalize = 'characters'; code.placeholder = '····'; code.setAttribute('aria-label', 'Romkode, fire bokstaver fra TV-en'); code.value = S.code; ph.appendChild(code); }
 var ln = h('label', null, 'Navn'); ln.htmlFor = 'nameIn'; ph.appendChild(ln);
-var nm = h('input'); nm.id = 'nameIn'; nm.maxLength = 14; nm.autocomplete = 'nickname'; nm.placeholder = 'F.eks. Jens'; ph.appendChild(nm);
+var nm = h('input'); nm.id = 'nameIn'; nm.maxLength = 32; /*NAVN1: lengre navn kortes ved ordskille («Anne-Marthe K.»)*/ nm.autocomplete = 'nickname'; nm.placeholder = 'F.eks. Jens'; ph.appendChild(nm);
 var err = h('p', 'err', S.err); ph.appendChild(err);
 var b = h('button', 'send', 'Bli med'); b.type = 'button'; ph.appendChild(b);
 function go() {
-var n = clean(nm.value, 14); var c = code ? clean(code.value, 4).toUpperCase() : S.code;
+var n = (function (v) { v = clean(v, 32).replace(/\s+/g, ' ').trim(); if (v.length <= 14) { return v; } var w = v.split(' '); var o = w[0]; if (o.length > 14) { return o.slice(0, 13) + '.'; } if (w.length > 1 && (o + ' ' + w[w.length - 1].charAt(0) + '.').length <= 14) { return o + ' ' + w[w.length - 1].charAt(0).toUpperCase() + '.'; } return o; })(nm.value); var c = code ? clean(code.value, 4).toUpperCase() : S.code;
 if (code && !/^[A-Z]{4}$/.test(c)) { err.textContent = 'Koden har fire bokstaver.'; code.focus(); return; }
 if (!n) { err.textContent = 'Skriv et navn.'; nm.focus(); return; }
 S.name = n; S.code = c; S.err = ''; S.joined = true; S.pres = { role: 'p', n: n }; if (!S.look) { try { var sl = JSON.parse(localStorage.getItem('elgLook') || 'null'); if (lookOk(sl)) { S.look = sl; } } catch (e) {} } if (S.look) { S.lkN = (S.lkN || 0) + 1; S.pres.lk = { n: S.lkN, v: S.look }; }
@@ -30864,6 +30864,10 @@ html.dgAutoOn #pvBox{opacity:0!important;visibility:hidden!important}
 /*FLOW1b: QR-koden skal synes under nedtellingen (sene gjester), så boksen står til høyre for den og demper ikke resten*/
 #dgAuto{left:1085px;top:236px;min-width:0;width:330px;padding:16px 18px 16px;box-shadow:0 24px 60px rgba(0,0,0,.6),0 0 0 8px rgba(255,209,102,.16)}
 #dgAuto b{font-size:38px}#dgAuto i{font-size:80px}#dgAuto span{font-size:15px}
+/*FLOW1d: beskjed når nedtellingen avbrytes*/
+#dgAutoX{position:absolute;left:885px;top:300px;transform:translateX(-50%);z-index:500;max-width:520px;padding:16px 22px;border-radius:18px;background:rgba(30,18,52,.96);border:2px solid #ff9e7a;color:#FFF6E0;font:800 22px/1.3 var(--display,system-ui);text-align:center;box-shadow:0 18px 40px rgba(0,0,0,.5);animation:dgAuIn3 .4s cubic-bezier(.2,1.5,.4,1) both;pointer-events:none}
+/*DES10c: mini-stillingen – navn på inntil to linjer og litt mindre skrift, så «Mohammed» ikke blir «Moham…» på små mobiler*/
+#phone .dgLvP em{font-size:10px;letter-spacing:-.02em;white-space:normal;overflow-wrap:anywhere;line-height:1.1;text-align:center;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;max-height:2.3em}
 
 </style>
 <script id="studioJs">/* STUDIO: legger studio-lagene inn i #stage .bg og slår dem på utenfor lobbyen */
@@ -36011,7 +36015,7 @@ setInterval(function () {
       if (!A.t) { if (A.a === 'next' && A.nx && H.game === A.g0 && E.pickGame) { try { E.pickGame(A.nx); } catch (e) {} } A.t = Date.now() + SECS * 1000; A.g = H.game; } /*FLOW1c: «Neste» skal alltid gi neste spill, også om overgangen ble avbrutt*/
       if (H.game !== A.g) { A.g = H.game; A.t = Date.now() + SECS * 1000; } // sjefen byttet spill: start nedtellingen på nytt
       var n = H.players.filter(function (p) { return !p.gone; }).length, left = Math.ceil((A.t - Date.now()) / 1000), g = E.gameById && E.gameById(H.game);
-      var vp = H.players.filter(function (p) { return p.k === A.vk; })[0]; if (n < 3 || !vp || vp.gone || (function () { try { if (!H.room || !H.room.peers) { return false; } return !H.room.peers().some(function (pe) { return pe.peer === A.vk && (!pe.seen || Date.now() - pe.seen < 8000); }); } catch (e) { return false; } })()) { A = null; hide(); return; } /*FLOW1c: avbryt hvis for få, eller sjefens mobil ikke lenger er koblet til TV-en*/
+      var vp = H.players.filter(function (p) { return p.k === A.vk; })[0]; if (n < 3 || !vp || vp.gone || (function () { try { if (!H.room || !H.room.peers) { return false; } return !H.room.peers().some(function (pe) { return pe.peer === A.vk && (!pe.seen || Date.now() - pe.seen < 8000); }); } catch (e) { return false; } })()) { var why = n < 3 ? 'For få spillere igjen. Få med en til, så kan sjefen starte.' : 'Sjefen datt ut. Den nye sjefen trykker «Alle er med!», eller trykk Start på TV-en.'; A = null; hide(); try { var nt = document.createElement('div'); nt.id = 'dgAutoX'; nt.textContent = why; (document.getElementById('stage') || document.body).appendChild(nt); setTimeout(function () { nt.remove(); }, 5000); } catch (e) {} return; } /*FLOW1c: avbryt hvis for få, eller sjefens mobil ikke lenger er koblet til TV-en*/
       var st = document.getElementById('stage') || document.body;
       if (!box) { box = document.createElement('div'); box.id = 'dgAuto'; st.appendChild(box); document.documentElement.classList.add('dgAutoOn'); }
       var t = '<small>' + (A.a === 'again' ? 'EN RUNDE TIL' : 'NESTE SPILL') + '</small><b>' + (g ? g.name : '') + '</b><em>starter om</em><i>' + Math.max(0, left) + '</i><span>Kom inn nå, alle sammen! Sjefen kan bytte spill på mobilen.</span>';
