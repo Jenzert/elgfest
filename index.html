@@ -9838,7 +9838,7 @@ function T(ms) { return FAST ? Math.max(80, Math.round(ms * 0.12)) : ms; }
 var WRITE_MS = 80000, VOTE_MS = 16000, FWRITE_MS = 70000, FVOTE_MS = 22000;
 function $(id) { return document.getElementById(id); }
 function h(tag, cls, txt) { var e = document.createElement(tag); if (cls) { e.className = cls; } if (txt != null) { e.textContent = txt; } return e; }
-function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
+function pick(a) { /*S8PICK*/ var n = a ? a.length : 0; if (n < 3 || typeof a !== 'object') { return a[Math.floor(Math.random() * n)]; } try { var M = pick.m || (pick.m = new WeakMap()); var r = M.get(a); if (!r) { r = []; M.set(a, r); } var lim = n - 1, x, t = 0; do { x = a[Math.floor(Math.random() * n)]; t++; } while (r.indexOf(x) >= 0 && t < 14); r.push(x); while (r.length > lim) { r.shift(); } return x; } catch (e) { return a[Math.floor(Math.random() * n)]; } }
 function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
 function fill(s, o) { if (Array.isArray(s)) { s = pick(s); } return s.replace(/\{(\w)\}/g, function (_, k) { return o[k] != null ? o[k] : ''; }); }
 function clean(s, n) { return String(s == null ? '' : s).replace(/[\u0000-\u001f\u007f­​-‏‪-‮⁠-⁯﻿]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, n || 80); }
@@ -40396,6 +40396,40 @@ window.__s8DES = {
     for (var j = 0; j < QUIZ.length; j++) {
       if (QUIZ[j] && QUIZ[j][0] === 'Hvor mange år kan en grønlandshai bli?') { QUIZ[j] = ['Hva heter en pinnsvinunge på engelsk?', 'Hoglet', ['Spikelet', 'Pinny', 'Hedgie']]; }
     }
+  } catch (e) {}
+})();
+
+/* ===== del 33 (30.12 natt): flere replikker der elgen sier det samme hver runde ===== */
+(function () {
+  var A = function (o, k, l) { try { if (o && Array.isArray(o[k])) { l.forEach(function (x) { if (o[k].indexOf(x) < 0) { o[k].push(x); } }); } } catch (e) {} };
+  try {
+    A(TID_LINES, 'place', ['Historie! Faget elgen sov gjennom.', 'Plasser kortet. Tidsmaskinen venter ikke.', 'Stol på magefølelsen. Den har heller aldri hatt historie.', 'Dra kortet dit det hører hjemme. Eller dit du håper.']);
+    A(EST_LINES, 'ask', ['Ingen vet. Alle gjetter. Sånn er livet.', 'Aner du ikke? Gjett med selvtillit.', 'Lås svaret. Ingen angring.']);
+    A(QUIZ_LINES, 'ask', ['Fire svar. Ett er riktig. Lykke til.', 'Ikke se på naboen. Naboen vet ingenting.', 'Raskt og riktig gir mest. Raskt og feil gir latter.']);
+    A(SHIRT_LINES, 'vote', ['Stem! Moteuka i Paris følger med.', 'Den ene er kunst. Den andre også. Velg.', 'Hvilken skjorte vil du se på neste julebord?']);
+    A(DRAW_LINES, 'guess', ['Én er sann. Resten er løgn. Typisk fest.', 'Se på tegningen. Se på titlene. Velg.', 'Kunstneren ser på deg. Ikke tråkk feil.']);
+    A(DRAW_LINES, 'lie', ['Skriv en falsk tittel som høres ekte ut.', 'Lyv. Elgen ser ingenting. Nesten.']);
+  } catch (e) {}
+})();
+/* del 33b: flere stemmesetninger i Svarduell, trommevirvel i Gjettometer, og faste setninger som sa det samme hver runde */
+(function () {
+  var A = function (o, k, l) { try { if (o && Array.isArray(o[k])) { l.forEach(function (x) { if (o[k].indexOf(x) < 0) { o[k].push(x); } }); } } catch (e) {} };
+  var bag = function (o, k, extra) {
+    try {
+      if (!o || typeof o[k] !== 'string') { return; }
+      var all = [o[k]].concat(extra), r = [];
+      Object.defineProperty(o, k, { configurable: true, enumerable: true, get: function () {
+        var x, t = 0; do { x = all[Math.floor(Math.random() * all.length)]; t++; } while (r.indexOf(x) >= 0 && t < 14);
+        r.push(x); while (r.length > all.length - 1) { r.shift(); } return x;
+      }, set: function (v) { all = [v]; } });
+    } catch (e) {}
+  };
+  try {
+    A(LINES, 'vote', ['Hvem vant duellen? Dere bestemmer.', 'Ett trykk. Ingen vennskap blir ødelagt. Kanskje.', 'Stem på det som fikk deg til å le høyest.', 'To svar. Én vinner. Ingen nåde.', 'Stem fort. Elgen er utålmodig.', 'Det morsomste vinner. Ikke den du liker best.', 'Stem nå. Taperen får ikke trøst.', 'Hvem fortjener poengene? Trykk.']);
+    A(EST_LINES, 'drum', ['Pust inn. Svaret er …', 'Og fasiten, mine damer og herrer …', 'Sannhetens øyeblikk …']);
+    A(DRAW_LINES, 'look', ['Kunstneren ba meg si at dette er med vilje.', 'Jeg ser … noe. Det er i hvert fall noe.']);
+    bag(SHIRT_LINES, 'win', ['Den vant. Klesbutikkene ringer i morgen.', 'Videre! Den skjorta har stjernestatus.', 'Den går videre. Den andre går i fillesekken.', 'Seier! Den skal på catwalken.']);
+    bag(QUIZ_LINES, 'sab', ['{n} ligger sist. Nå kommer hevnen.', '{n} er sist og får sabotere noen. Pass dere.', 'Sistemann {n} har fått makt. Det er farlig.']);
   } catch (e) {}
 })();
 
