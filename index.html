@@ -30943,6 +30943,17 @@ html.dgAutoOn #pvBox{opacity:0!important;visibility:hidden!important}
 /*SPY8: RIKTIG/FEIL-lappen på spionens gjett og «Ordet var …» større (10/12 → 13/14 px), det er rundens svar*/
 #s-who #dgSpOpt .o u{font-size:13px;padding:4px 8px;top:-13px}
 #s-who #dgSpOpt .lb{font-size:14px}
+/*LOB3: når «Kveldens priser» vises, skjules «Se demo» (trengs ikke når kvelden er i gang) så knappene får plass på én rad og ikke dytter teksten under kanten*/
+#s-lobby .row:has(> #dgPrBtn:not([hidden])) > button:not([id]){display:none}
+#s-lobby .row:has(> #dgPrBtn:not([hidden])){flex-wrap:nowrap}
+#s-lobby .row > #dgPrBtn{white-space:nowrap}
+/*LOFT1b: medaljelappen sitter lavere og mindre, så den ikke dekker små figurer når mange står på rad*/
+#s-lobby .pf > .dgKvB{bottom:15px;padding:2px 7px;font-size:14px;gap:2px}
+#s-lobby .pf > .dgKvB b{font-size:11px}
+#s-lobby .row:has(> #dgPrBtn:not([hidden])) > button{white-space:nowrap;flex:none}
+#s-lobby .row:has(> #dgPrBtn:not([hidden])) > .btn2{padding-left:13px;padding-right:13px;font-size:14.5px}
+#s-lobby .row:has(> #dgPrBtn:not([hidden])) > .btn{padding-left:20px;padding-right:20px}
+#s-lobby .row > #dgPrBtn{background:linear-gradient(180deg,#ffe08a,#e9b43c);color:#3a2604;border-color:#b98a1f;opacity:1}
 
 </style>
 <script id="studioJs">/* STUDIO: legger studio-lagene inn i #stage .bg og slår dem på utenfor lobbyen */
@@ -36015,7 +36026,7 @@ setInterval(function () {
     var on = H.phase === 'lobby' && lb && lb.classList.contains('on') && jt;
     if (!on) { html.classList.remove('dgLbFew', 'dgLbOn'); return; }
     html.classList.add('dgLbOn');
-    var hum = H.players.filter(function (p) { return !p.bot; }), few = hum.length < 3 && H.players.length < 5; /*LOB1c: stor QR bare når det er plass (ellers dekker den figurene)*/
+    var hum = H.players.filter(function (p) { return !p.bot; }), few = hum.length < 3 && H.players.length < 4; /*LOB1c: stor QR bare når det er plass (ellers dekker den figurene)*/
     html.classList.toggle('dgLbFew', few);
     // ankomst
     var ks = {}; H.players.forEach(function (p) { ks[p.k] = 1; });
