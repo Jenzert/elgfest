@@ -37918,8 +37918,8 @@ html.lett #s-shirt #shStage:has(.shirt.champ)::before { animation:none }
 @keyframes s8mIn { from { opacity:0;transform:translateX(-50%) scale(.6) } to { opacity:1;transform:translateX(-50%) scale(1) } }
 @keyframes s8ring { 0%,100% { transform:rotate(0) } 25% { transform:rotate(-22deg) } 75% { transform:rotate(22deg) } }
 .pven .pvi.s8bell { cursor:pointer;opacity:.9;filter:none }
-.pven .pvi.s8bell:after { content:"🔔";position:absolute;right:-2px;top:-2px;font-size:15px;line-height:1;animation:s8ring 1.6s ease-in-out infinite }
-.pven .pvi.s8rung { animation:s8ring .45s ease-in-out 2 }
+.pven .pvi.s8bell:after { content:"🔔";position:absolute;right:-2px;top:-2px;font-size:15px;line-height:1 } /* 30.12: ingen rotasjon – Safari krasjet ved trykk (bjelle-animasjon) */
+.pven .pvi.s8rung:after { content:"📣" }
 .pven.s8cool .pvi.s8bell { opacity:.45 }
 .pven .s8masH { margin-top:8px;text-align:center;font:700 13px/1.2 var(--body,inherit);color:#FFD166;opacity:.9 }
 .s8masP { position:fixed;left:12px;right:12px;top:calc(10px + env(safe-area-inset-top,0px));z-index:9000;margin:0;padding:10px 12px;border-radius:14px;background:linear-gradient(180deg,#FFE08A,#FFB547);color:#1A1430;text-align:center;box-shadow:0 6px 18px rgba(0,0,0,.4);animation:s8mIn2 .35s cubic-bezier(.3,1.6,.5,1) both }
@@ -38936,7 +38936,7 @@ setInterval(function () { try { var H = window.__elg && window.__elg.H; if (H &&
             it.addEventListener('click', function () {
               if (!it.classList.contains('s8bell') || Date.now() < coolT || typeof window.__phSend !== 'function') { return; }
               coolT = Date.now() + 3500; nS++; MX.n[k] = (MX.n[k] || 0) + 1; window.__phSend({ s8mas: { k: k, n: nS } });
-              it.classList.remove('s8rung'); void it.offsetWidth; it.classList.add('s8rung'); box.classList.add('s8cool'); setTimeout(function () { box.classList.remove('s8cool'); }, 3500);
+              it.classList.add('s8rung'); setTimeout(function () { it.classList.remove('s8rung'); }, 1500); box.classList.add('s8cool'); setTimeout(function () { box.classList.remove('s8cool'); }, 3500);
               try { navigator.vibrate && navigator.vibrate(20); } catch (e) {}
             }); }
         });
