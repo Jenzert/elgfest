@@ -9387,8 +9387,38 @@ return e.w;
 // the old bodies (hands, tails, neck fur) take their fur colours from the new heads, so head and body match
 if (DYR_ON) { try { for (var pi_ = 0; pi_ < 8; pi_++) { for (var pv_ = 0; pv_ < PAL[pi_].length; pv_++) { var dp_ = DYR.palette(pi_, pv_); ['h', 'm', 'd'].forEach(function (kk) { var cc = dp_[kk.toUpperCase()]; if (cc) { PAL[pi_][pv_][kk] = '#' + cc.clone().multiplyScalar(DYR_EXP / 1.3).convertLinearToSRGB().getHexString(); } }); } } } catch (er) {} }
 // build the heads that don't depend on the player's colour while the lobby is quiet
-if (DYR_ON) { setTimeout(function () { var q = [0, 1, 2, 3, 6, 7]; (function nx() { if (!q.length) { return; } (window.requestIdleCallback || function (f) { return setTimeout(f, 200); })(function () { if (window.__warmOk && !__warmOk()) { setTimeout(nx, 800); return; } var i = q.shift(), L = lookPad(null); if (!DYRH[i + '.0.0.0.']) { try { dyrHead(i, 'idle', L, '#3DD9C1'); } catch (er) {} } setTimeout(nx, 300); }, { timeout: 4000 }); })(); }, 5000); }
-/*DYR-HEAD-END*/
+if (DYR_ON) { setTimeout(function () { var q = window.__flMob && !window.__ikkeFigLett ? [] : [0, 1, 2, 3, 6, 7]; (function nx() { if (!q.length) { return; } (window.requestIdleCallback || function (f) { return setTimeout(f, 200); })(function () { if (window.__warmOk && !__warmOk()) { setTimeout(nx, 800); return; } var i = q.shift(), L = lookPad(null); if (!DYRH[i + '.0.0.0.']) { try { dyrHead(i, 'idle', L, '#3DD9C1'); } catch (er) {} } setTimeout(nx, 300); }, { timeout: 4000 }); })(); }, 5000); }
+/*FIGLETT*/ window.__lettAttach = function (root, tag) { var drv = null, best = -1, n = 0, lastF = -1, obs = null, MG = [], wn = 0, O0 = 12, O1 = 60;
+function sig(m) { m.updateMatrix(); var e = m.matrix.elements; return (m.visible ? 1 : 0) + ',' + e[0].toFixed(4) + ',' + e[5].toFixed(4) + ',' + e[10].toFixed(4) + ',' + e[12].toFixed(4) + ',' + e[13].toFixed(4) + ',' + e[14].toFixed(4) + ',' + e[1].toFixed(4) + ',' + e[4].toFixed(4); }
+function vis(o) { while (o) { if (!o.visible) { return false; } o = o.parent; } return true; }
+function flip(g) { Object.keys(g.attributes).forEach(function (nm) { var A = g.attributes[nm], a = A.array, k = A.itemSize, t; for (var i = 0; i + 3 * k <= a.length; i += 3 * k) { for (var j = 0; j < k; j++) { t = a[i + k + j]; a[i + k + j] = a[i + 2 * k + j]; a[i + 2 * k + j] = t; } } }); }
+function leaf(m) { return m.isMesh && !m.isSkinnedMesh && !m.isInstancedMesh && m.children.length === 0 && m.geometry && !(m.geometry.morphAttributes && Object.keys(m.geometry.morphAttributes).length) && !Array.isArray(m.material) && !m.onBeforeRender.__own; }
+root.traverse(function (m) { if (m.isMesh && m.geometry && m.geometry.attributes.position) { var c = m.geometry.attributes.position.count; if (c > best && !m.userData.keep && vis(m) && !m.material.transparent) { best = c; drv = m; } } });
+if (!drv) { return; }
+function merge() { var G = {}, merged = 0;
+  obs.forEach(function (o) { var m = o.m; if (!o.still || !vis(m) || m.parent === null) { return; } var k = m.parent.uuid + '|' + m.material.uuid + '|' + m.renderOrder + '|' + (m.castShadow ? 1 : 0) + (m.receiveShadow ? 1 : 0) + '|' + Object.keys(m.geometry.attributes).sort().join(','); (G[k] = G[k] || []).push(m); });
+  Object.keys(G).forEach(function (k) { var L = G[k]; if (L.length < 3) { return; } var gs = [], ok = true;
+    L.forEach(function (m) { var g = m.geometry.index ? m.geometry.toNonIndexed() : m.geometry.clone(); m.updateMatrix(); g.applyMatrix4(m.matrix); if (m.matrix.determinant() < 0) { flip(g); } gs.push(g); });
+    var names = Object.keys(gs[0].attributes), out = new THREE.BufferGeometry();
+    names.forEach(function (nm) { var tot = 0, isz = gs[0].attributes[nm].itemSize, C = gs[0].attributes[nm].array.constructor; gs.forEach(function (g) { if (!g.attributes[nm] || g.attributes[nm].itemSize !== isz) { ok = false; } else { tot += g.attributes[nm].array.length; } }); if (!ok) { return; } var arr = new C(tot), off = 0; gs.forEach(function (g) { arr.set(g.attributes[nm].array, off); off += g.attributes[nm].array.length; }); out.setAttribute(nm, new THREE.BufferAttribute(arr, isz, gs[0].attributes[nm].normalized)); });
+    gs.forEach(function (g) { g.dispose(); }); if (!ok) { out.dispose(); return; }
+    out.computeBoundingSphere(); out.computeBoundingBox();
+    var M = new THREE.Mesh(out, L[0].material); M.castShadow = L[0].castShadow; M.receiveShadow = L[0].receiveShadow; M.renderOrder = L[0].renderOrder; M.frustumCulled = L[0].frustumCulled; M.name = 'figLett';
+    L[0].parent.add(M); L.forEach(function (m) { m.userData.lettL = m.layers.mask; m.userData.lettS = sig(m); m.layers.set(31); }); MG.push({ M: M, L: L }); merged += L.length; });
+  (window.__figLettLog = window.__figLettLog || []).push({ fig: tag, merged: merged, groups: MG.length }); }
+function unmerge(i) { var g = MG[i]; g.L.forEach(function (m) { m.layers.mask = m.userData.lettL; }); if (g.M.parent) { g.M.parent.remove(g.M); } g.M.geometry.dispose(); MG.splice(i, 1); }
+var ob0 = drv.onBeforeRender, hook = function (r) { try { var f = r && r.info ? r.info.render.frame : n + 1; if (f !== lastF) { lastF = f; step(); } } catch (e) {} return ob0.apply(this, arguments); }; hook.__own = 1; drv.onBeforeRender = hook;
+function step() { if (window.__ikkeFigLett) { while (MG.length) { unmerge(MG.length - 1); } return; } n++;
+  if (n === O0) { obs = []; root.traverse(function (m) { if (leaf(m)) { obs.push({ m: m, s: sig(m), still: true }); } }); return; }
+  if (n > O0 && n < O1) { if (n % 3 === 0) { obs.forEach(function (o) { if (o.still && sig(o.m) !== o.s) { o.still = false; } }); } return; }
+  if (n === O1) { merge(); obs = null; return; }
+  if (n > O1 && MG.length) { wn++; for (var i = MG.length - 1; i >= 0; i--) { var g = MG[i], bad = false; for (var j = 0; !bad && j < g.L.length; j++) { var m = g.L[j]; if (!m.visible || m.parent !== g.M.parent || m.material !== g.M.material || (wn % 4 === 0 && sig(m) !== m.userData.lettS)) { bad = true; } } if (bad) { unmerge(i); } } } }
+};
+(function wrapF3(t) { var F = window.FIG3; if (F && F.full3d) { if (!F.full3d.__fl) { var f0 = F.full3d, f1 = function (i) { var r = f0.apply(this, arguments); if (r && r.g && !window.__ikkeFigLett) { try { window.__lettAttach(r.g, 'fig' + i); } catch (e) {} } return r; }; f1.__fl = 1; F.full3d = f1; } return; } if ((t || 0) < 120) { setTimeout(function () { wrapF3((t || 0) + 1); }, 500); } })();
+(function () { var MOB = /mobil|phone/.test(location.hash) || (!/tv/.test(location.hash) && window.matchMedia && matchMedia('(max-width: 700px)').matches); window.__flMob = MOB; if (!MOB || !DYR_ON) { return; }
+var T = 0, h0 = dyrHead; dyrHead = function () { T = Date.now(); return h0.apply(this, arguments); };
+setInterval(function () { if (window.__ikkeFigLett || !T || Date.now() - T < 15000) { return; } var ks = Object.keys(DYRH); T = 0; if (!ks.length) { return; } var n = 0; ks.forEach(function (k) { var e = DYRH[k]; delete DYRH[k]; try { e.w.traverse(function (o) { if (o.geometry) { o.geometry.dispose(); n++; } }); if (e.w.parent) { e.w.parent.remove(e.w); } } catch (er) {} }); (window.__figLettLog = window.__figLettLog || []).push({ heads: ks.length, geos: n, t: Math.round(performance.now() / 1000) }); }, 5000);
+})(); /*FIGLETT-END*/ /*DYR-HEAD-END*/
 var HEAD_BOX = [-12, 112, -34, 96];
 function headURL(i, mood, L, c) {
 L = lookPad(L); var k = 'h' + i + mood + L[0] + '.' + L[1] + '.' + L[6] + c; if (cache[k] !== undefined) { return cache[k]; }
