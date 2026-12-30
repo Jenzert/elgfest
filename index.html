@@ -13979,7 +13979,7 @@ function fr(now) { var dt = last ? (now - last) / 1000 : 0; last = now; if (dt >
 raf = requestAnimationFrame(fr);
 }
 function konPeek() {
-if (!KON.ok() || H.vc || document.hidden || document.body.classList.contains('srcineOn') || (typeof stage !== 'undefined' && stage && stage.classList.contains('srxOn'))) { return; }
+if (!KON.ok() || H.vc || (window.__kvMinneT && Date.now() - window.__kvMinneT < 6500) /*S8MINNE*/ || document.hidden || document.body.classList.contains('srcineOn') || (typeof stage !== 'undefined' && stage && stage.classList.contains('srxOn'))) { return; }
 var figs = Array.prototype.filter.call(stage.querySelectorAll('.figw'), function (f) { var r = f.getBoundingClientRect(); return r.width > 30 && f.offsetParent && !f.closest('.vcov'); });
 var roll = Math.random();
 if (roll < 0.15 && elg && layout !== 'wide') { var where = Math.random() < 0.5 ? 'antler' : 'hand'; M(function (e) { e.set('kon', where); }); if (Math.random() < 0.7) { say(pick(where === 'hand' ? KON_LINES.pocket : KON_LINES.antler), 'ler'); } setTimeout(function () { M(function (e) { e.set('kon', null); }); }, where === 'hand' ? 4200 : 9000); return; }
@@ -14013,7 +14013,7 @@ now.forEach(function (p, i) { var row = rows[p.k], was = prev.indexOf(p); if (wa
 if (now[0] && prev[0] && now[0] !== prev[0] && now[0].s > 0) { say(now[0].n + ' tar over ledelsen!', 'jubel'); await wait(1800); }
 else { var clim = now.filter(function (p, i) { return prev.indexOf(p) - i >= 2; })[0]; if (clim) { say(pick(['Se på {n}! Rett opp.', '{n} klatrer som en geit.', 'Hva skjedde med {n}? Raketten!']).replace('{n}', clim.n), 'sjokk'); await wait(1900); } }
 var bot0 = now[now.length - 1]; if (now.length > 2 && bot0 && bot0.s === 0 && Math.random() < 0.6) { say(pick(['{n} har null poeng. Jeg er skuffa.', 'Null poeng, {n}? Seriøst?', '{n}. Null. Gjør noe.']).replace('{n}', bot0.n), 'sur'); await wait(2600); }
-if (now[0]) { say(fill(pick(LINES.scores), { n: now[0].n }), 'chill'); }
+if (now[0]) { var kvm = null; try { kvm = window.__kvMinne && window.__kvMinne('scores', title); } catch (e) {} /*S8MINNE*/ say(kvm || fill(pick(LINES.scores), { n: now[0].n }), 'chill'); }
 await wait(title === 'Sluttstilling' ? 4300 : 3200); /*DØD9: mellomstillingen 1,1 s kortere*/
 await fmScores(title);
 if (!H.vcAt) { H.vcAt0 = H.vcAt0 || Date.now(); } if (H.vcRun !== H.run && (H.vcAt || Date.now() - H.vcAt0 > (window.__vcFirst || 420000)) && Date.now() - (H.vcAt || 0) > (window.__vcGap || 720000) && Math.random() < (title === 'Sluttstilling' ? 0.65 : window.__vcMid ? 0.3 : 0)) { await vibeCheck(); } /*VC1: bare mellom spill*/ /*DØD8b: samme 7-minuttersregel på poengtavla*/
@@ -20774,7 +20774,7 @@ ab.addEventListener('click', function () { if (H.phase !== 'lobby') { return; } 
 })();
 $('ctrl').classList.add('hide');
 renderGames(); renderLobby(); STEMME.build();
-var lastLL = ''; function lobbyLine() { var n = H.players.length, pool = LINES.lobby.slice(1); pool = pool.concat(n < 3 ? LINES.lobbyFew : LINES.lobbyFull.concat(LINES.lobbyFull)); if (n === 4) { pool.push(LINES.lobbyFour); } var l = pick(pool); if (l === lastLL) { l = pick(pool); } lastLL = l; return l.replace('{k}', n); }
+var lastLL = ''; function lobbyLine() { var n = H.players.length, pool = LINES.lobby.slice(1); pool = pool.concat(n < 3 ? LINES.lobbyFew : LINES.lobbyFull.concat(LINES.lobbyFull)); if (n === 4) { pool.push(LINES.lobbyFour); } var l = pick(pool); if (l === lastLL) { l = pick(pool); } try { var kvl = window.__kvMinne && window.__kvMinne('lobby'); if (kvl) { l = kvl; } } catch (e) {} /*S8MINNE*/ lastLL = l; return l.replace('{k}', n); }
 var li = 0; setInterval(function () { if (H.phase === 'lobby' && !H.vc && Date.now() - H.lastJoin > 6000 && !bubble.classList.contains('on')) { say(lobbyLine()); } }, 9000);
 setTimeout(function () { say(LINES.lobby[li++]); }, 900);
 /*MIKS-TV-START*/
@@ -39742,6 +39742,114 @@ setInterval(function () { try { var H = window.__elg && window.__elg.H; if (H &&
       tid: swap(typeof TID_EV !== 'undefined' ? TID_EV : null, 1, TD)
     };
   } catch (e) {}
+})();
+
+/* ===== del 27 (29.12 natt): elgen husker kvelden – vennlig erting i snakkeboblen, ut fra Kveldens priser-dataene =====
+   Steder (KILDE-merke S8MINNE): siste replikk på mellomstillingen («Stillingen …», ikke i Skogsrådet/Elgposter/Bløffbingo)
+   og første lobbyreplikk etter et ferdig spill. Høyst én gang per spill, bare sanne tall, aldri roller eller svar. */
+(function () {
+  if (!window.__kveldData) { return; }
+  var ORD = ['null', 'én', 'to', 'tre', 'fire', 'fem', 'seks', 'sju', 'åtte', 'ni', 'ti', 'elleve', 'tolv'];
+  var NTE = ['', 'første', 'andre', 'tredje', 'fjerde', 'femte', 'sjette', 'sjuende', 'åttende', 'niende', 'tiende', 'ellevte', 'tolvte'];
+  function tall(x) { return ORD[x] || String(x); }
+  function nte(x) { return NTE[x] || x + '.'; }
+  // [teller, minst, replikker]  {n} navn, {x} antall i ord, {X} med stor forbokstav, {o} ordenstall
+  var F = [
+    ['lur', 3, ['{n} har lurt gjengen {x} ganger i kveld. Tror dere fortsatt på {n}?', '{X} ganger i kveld har {n} lurt dere. Jeg sier bare det.', '{n} har løyet {x} ganger i kveld. Og dere stoler fortsatt på {n}?']],
+    ['lurt', 3, ['{n} har gått på det {x} ganger i kveld. Jeg har en bru å selge deg, {n}.', '{X} ganger i kveld har noen lurt {n}. Det er nesten søtt.', '{n}, du har blitt lurt {x} ganger i kveld. Stol på ingen.']],
+    ['sen', 2, ['Det er {o} gang i kveld at {n} ikke rekker å svare. Mobilen er der, {n}.', '{n} har sovnet på svaret {x} ganger i kveld. Våkn opp!', '{X} ganger i kveld har vi ventet på {n}. Vi venter fortsatt.']],
+    ['rask', 3, ['{n} har vært først ute {x} ganger i kveld. Tenker du i det hele tatt?', '{X} ganger raskest i kveld. {n} har lynet i tommelen.']],
+    ['chug', 2, ['{n} har chugget {x} ganger i kveld. Hjulet har funnet favoritten sin.', '{X} chugger i kveld for {n}. Glasset ditt har sett mye.']],
+    ['slapp', 3, ['{n} har sluppet unna chuggen {x} ganger. Flaksen tar slutt en gang.', '{X} ganger i kveld har {n} sluppet unna. Mistenkelig.']],
+    ['mot', 3, ['{n} har vært uenig med alle {x} ganger i kveld. Rebell.', '{X} ganger i mindretall i kveld. {n} går sin egen vei.']],
+    ['valgt', 3, ['Rommet har pekt på {n} {x} ganger i kveld. Bare så du vet det.', '{X} ganger i kveld har gjengen valgt {n}. Dere har tydeligvis bestemt dere.']],
+    ['est1', 2, ['{n} har vært nærmest i Gjettometer {x} ganger i kveld. Linjal i hodet.', '{X} ganger nærmest i kveld. Elgen vil låne øynene til {n}.']],
+    ['spikret', 1, ['{n} har truffet blink i Gjettometer i kveld. Elgen er fortsatt imponert.', 'Husker dere da {n} spikret svaret i Gjettometer? Elgen gjør det.']],
+    ['duell', 2, ['{n} har vunnet {x} dueller i kveld. Morsomst i rommet, så langt.', '{X} seire i Svarduell for {n} i kveld. Ordet er et våpen.']],
+    ['dtap', 3, ['{n} har tapt {x} dueller i kveld. Du var morsom, bare ikke nok.', '{X} tapte dueller for {n}. Neste gang, kanskje.']],
+    ['bom', 2, ['{n} har hatt rundens bom {x} ganger i kveld. Konsekvent, det skal du ha.', '{X} ganger rundens bom. {n} har fått sin egen tavle.']],
+    ['krig', 2, ['{n} har havnet i budkrig {x} ganger i kveld. Stolthet koster nøtter.', '{X} budkriger i kveld. {n} gir seg aldri.']],
+    ['kjop', 4, ['{n} har kjøpt {x} ting på auksjon i kveld. Kortet ditt gråter.', '{X} kjøp i kveld. {n} trenger ikke alt man ser.']],
+    ['hevn', 1, ['{n} har tatt hevn i quizen i kveld. Elgen tar seg i akt.', 'Ikke tirr {n}. {n} tar hevn. Vi har sett det i kveld.']],
+    ['mas', 3, ['{n} har mast på de andre {x} ganger i kveld. Tålmodighet er ikke din greie.', '{X} mas i kveld fra {n}. Vi hører deg.']],
+    ['null', 2, ['{n} har fått null stemmer {x} ganger i kveld. Sirissene elsker deg.', '{X} ganger null stemmer. Stille i salen for {n}.']],
+    ['ugj', 2, ['Ingen har kjent igjen tegningene til {n} {x} ganger i kveld. Misforstått kunstner.', '{X} tegninger i kveld som ingen skjønte. {n}, Picasso slet også.']],
+    ['rx', 15, ['{n} har sendt {x} reaksjoner i kveld. Takk for stemningen.', '{n} har trykket på reaksjonene {x} ganger. Tommelen trenger hvile.']],
+    ['vant', 2, ['{n} har vunnet {x} spill i kveld. Kan noen stoppe {n}?', '{X} seire i kveld for {n}. Resten av dere må skjerpe dere.']],
+    ['sist', 2, ['Det er {o} gang i kveld at {n} havner sist. Elgen heier på deg.', '{n} har vært sist {x} ganger i kveld. Det kan bare gå oppover.']]
+  ];
+  var BAD = /^(raad|spion|bloff)$/;
+  function E() { return window.__elg; }
+  function kv() { return window.__kveldData(); }
+  // vinnere og sisteplass per ferdig spill
+  var doneRun = null;
+  setInterval(function () {
+    try {
+      var H = E() && E().H; if (!H || !/^(podium|end)$/.test(H.phase) || H.run == null || H.run === doneRun) { return; }
+      doneRun = H.run; var K = kv(); K.ng = (K.ng || 0) + 1;
+      var pl = H.players.slice().sort(function (a, b) { return b.s - a.s; }); if (pl.length < 2) { return; }
+      if (pl[0].s > 0 && pl[0].s > pl[1].s) { window.__kvAdd(pl[0].k, 'vant'); var r = K.p[pl[0].k]; if (r) { r.lw = K.ng; r.fw = r.fw || K.ng; } }
+      var z = pl[pl.length - 1]; if (pl.length >= 3 && z.s < pl[pl.length - 2].s) { window.__kvAdd(z.k, 'sist'); }
+      pl.forEach(function (p) { var r = K.p[p.k]; if (r) { r.ig = (r.ig || 0) + 1; } });
+      window.__kvAdd(pl[0].k, '_'); // lagre
+    } catch (e) {}
+  }, 1000);
+  function fill(t, n, x) {
+    return t.replace(/\{n\}/g, n).replace(/\{x\}/g, tall(x)).replace(/\{X\}/g, function () { var w = tall(x); return w.charAt(0).toUpperCase() + w.slice(1); }).replace(/\{o\}/g, nte(x));
+  }
+  var lastK = '', lastRun = null, lobbyRun = null;
+  function cands(H, K) {
+    var out = [], live = {};
+    H.players.forEach(function (p) { live[p.k] = p.n; });
+    var said = K.said || (K.said = {});
+    Object.keys(live).forEach(function (k) {
+      var r = K.p[k]; if (!r || !r.c) { return; } var n = live[k];
+      F.forEach(function (f) {
+        var x = r.c[f[0]] || 0; if (x < f[1]) { return; }
+        var sm = 0, nn = 0; Object.keys(live).forEach(function (q) { if (q !== k) { sm += (K.p[q] && K.p[q].c && K.p[q].c[f[0]]) || 0; nn++; } }); var av = nn ? sm / nn : 0; if (x < av * 1.5 || x - av < 1) { return; } // bare det som skiller seg ut
+        var id = k + '|' + f[0] + '|' + x; if (said[id]) { return; }
+        out.push({ k: k, id: id, f: f[0], w: x / Math.max(f[1], av + 0.5) + Math.random() * 0.8 - (k === lastK ? 1.5 : 0), t: function () { var L = f[2]; return fill(L[Math.floor(Math.random() * L.length)], n, x); } });
+      });
+      // vant det første spillet, ikke siden (minst 3 spill senere)
+      if (r.fw === 1 && r.lw === 1 && (K.ng || 0) >= 4 && !said[k + '|fw']) {
+        var g = K.ng - 1;
+        out.push({ k: k, id: k + '|fw', f: 'fw', w: 1.6 + Math.random() * 0.5, t: function () { return pick2(['{n} vant det første spillet i kveld. Og siden? Ingenting. ' + cap(tall(g)) + ' spill på rad.', '{n} har ikke vunnet siden første spill. Det er ' + tall(g) + ' spill siden. Elgen savner den gamle {n}.']).replace(/\{n\}/g, n); } });
+      }
+      // har ikke vunnet i kveld (minst 4 spill med)
+      if (!r.c.vant && (r.ig || 0) >= 4 && !said[k + '|ingen'] && (K.nIngen || 0) < 2) {
+        var ig = r.ig;
+        out.push({ k: k, id: k + '|ingen', f: 'ingen', w: 1.1 + Math.random() * 0.5, t: function () { return pick2(['{n} har spilt ' + tall(ig) + ' spill i kveld uten å vinne. Ennå. Elgen har troen.', 'Fortsatt ingen seier for {n} i kveld. Det er nå eller aldri.']).replace(/\{n\}/g, n); } });
+      }
+    });
+    return out;
+  }
+  function cap(w) { return w.charAt(0).toUpperCase() + w.slice(1); }
+  function pick2(a) { return a[Math.floor(Math.random() * a.length)]; }
+  function choose(H, K) {
+    var c = cands(H, K); if (!c.length) { return null; }
+    c.sort(function (a, b) { return b.w - a.w; });
+    var it = c[Math.floor(Math.random() * Math.min(3, c.length))];
+    K.said[it.id] = 1; if (it.f === 'ingen') { K.nIngen = (K.nIngen || 0) + 1; } lastK = it.k; window.__kvAdd(it.k, '_'); setTimeout(function () { try { if (window.__esPoke) { var pp = H.players.filter(function (q) { return q.k === it.k; })[0]; if (pp) { window.__esPoke(pp, 'ert'); } } } catch (e) {} }, 350);
+    var line = it.t(); window.__kvMinneSist = line; window.__kvMinneT = Date.now(); (window.__kvMinneLog = window.__kvMinneLog || []).push([H.game, H.phase, line]); return line;
+  }
+  // where: 'scores' (title) | 'lobby'
+  window.__kvMinne = function (where, title) {
+    try {
+      if (window.__kvMinneAv) { return null; }
+      var H = E() && E().H, K = kv(); if (!H || !K || !H.players || H.players.length < 2) { return null; }
+      if (where === 'scores') {
+        if (!/^Stillingen/.test(title || '') || BAD.test(H.game || '') || H.run === lastRun) { return null; }
+        if ((K.ng || 0) < 1 && (K.g || []).length < 2) { return null; } // først når kvelden har en historie
+        if (Math.random() > (window.__kvMinneP || 0.6)) { return null; }
+        var l = choose(H, K); if (l) { lastRun = H.run; } return l;
+      }
+      if (where === 'lobby') {
+        if (!(K.ng >= 1) || doneRun == null || lobbyRun === doneRun) { return null; }
+        lobbyRun = doneRun; return choose(H, K);
+      }
+    } catch (e) {}
+    return null;
+  };
 })();
 
 </script>
