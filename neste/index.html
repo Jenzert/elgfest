@@ -38932,7 +38932,7 @@ setInterval(function () { try { var H = window.__elg && window.__elg.H; if (H &&
   // mobil
   var nS = 0, coolT = 0, gotId = 0, MX = { k: '' };
   setInterval(function () {
-    if (window.__s8masAv === true) { return; } /* bryter: Mas helt av på mobilen */
+    if (window.__s8masPaa !== true) { return; } /* 30.12 15: Mas AV på mobilen som standard – WebKit krasjet fortsatt i Slagord draw med bjellene (1/3 mot 0/4 uten). Test: window.__s8masPaa = true */
     var S = window.__phS, ps = S && S.ps; if (!ps) { return; } if (MX.k && MX.k !== ps.ph) { MX = { k: '' }; }
     ['#phone .ph'].forEach(function (sel) {
       var ph = document.querySelector(sel); if (!ph) { return; }
