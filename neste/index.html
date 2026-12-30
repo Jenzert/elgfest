@@ -37592,8 +37592,8 @@ html.nytt #fmw::after { content:"";position:absolute;inset:0;pointer-events:none
 .s8hj b{font:900 10.5px/1 var(--body,system-ui);letter-spacing:.14em;text-transform:uppercase;opacity:.7}
 .s8hj::after{content:'×';position:absolute;right:11px;top:7px;font:900 18px/1 var(--body,system-ui);opacity:.55}
 /* innholdet glir ned mens hjelpen vises, så kortet aldri dekker oppgaven */
-#phone{transition:transform .35s cubic-bezier(.2,1.1,.4,1)}
-html.s8hjOn #phone{transform:translateY(calc(var(--s8hjH,80px) - 36px))}
+/* #phone uten transition (30.12) */
+html.s8hjOn #phone{padding-top:calc(var(--s8hjH,80px) - 36px)} /* 30.12: padding i stedet for transform på hele mobilen (mulig WebKit-krasj ved faseskifte) */
 
 </style>
 <script id="spill8Js">
@@ -38899,6 +38899,7 @@ window.__s8DES = {
   var cur = null, curPh = '', hideT = 0;
   function hide() { document.documentElement.classList.remove('s8hjOn'); if (cur) { var c = cur; cur = null; c.classList.remove('on'); setTimeout(function () { c.remove(); }, 300); } }
   function showHj(t) {
+    if (window.__s8hjPaa !== true) { return; } /* 30.12 06:20: AV på hovedlenken til rettelsen er testet 30+ ganger (mulig WebKit-krasj). Test: window.__s8hjPaa = true */
     hide(); var d = document.createElement('div'); d.className = 's8hj'; d.setAttribute('role', 'status');
     var b = document.createElement('b'); b.textContent = 'Første gang?'; d.appendChild(b);
     var sp = document.createElement('span'); sp.textContent = t; d.appendChild(sp);
