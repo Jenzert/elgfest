@@ -39281,6 +39281,9 @@ html.s8hjOn #phone{padding-top:calc(var(--s8hjH,80px) - 36px)} /* 30.12: padding
 #phone .s8masR .s8masB:disabled{opacity:.45}
 .s8masP.s8masP2{animation:none!important;transition:none!important}
 
+/* SISTE15 (30.12): melding til sistemann i tegnefasen – ingen animasjon */
+#phone .ph.drawing .s8sjM{margin:6px 0 2px;padding:7px 10px;border-radius:12px;background:#FFD166;color:#1A1430;font:700 13px/1.25 var(--body,inherit);text-align:center}
+
 </style>
 <script id="spill8Js">
 /* SPILL8 (29.12): egne høydepunkter i Gjettometeret og Tidslinja. Rører ikke spillflyten: lytter på klasser/DOM i spillets egen skjerm. */
@@ -40884,6 +40887,42 @@ window.__s8DES = {
     bag(SHIRT_LINES, 'win', ['Den vant. Klesbutikkene ringer i morgen.', 'Videre! Den skjorta har stjernestatus.', 'Den går videre. Den andre går i fillesekken.', 'Seier! Den skal på catwalken.']);
     bag(QUIZ_LINES, 'sab', ['{n} ligger sist. Nå kommer hevnen.', '{n} er sist og får sabotere noen. Pass dere.', 'Sistemann {n} har fått makt. Det er farlig.']);
   } catch (e) {}
+})();
+/* ===== del 34 (30.12 kveld): SISTE15 – tegnefasene (Elgtegning, Auksjon, Slagordfabrikken) venter ikke 75 s på én.
+   Når alle unntatt én har levert (spillets egen H.waitK) og det er mer enn 20 s igjen, kuttes klokka til 15 s.
+   Mobilen sender tegningen av seg selv like før tida er ute (før gikk en uferdig tegning tapt).
+   Av: window.__s8sjAv = true. Ingen animasjon på mobilen. ===== */
+(function () {
+  var CUT = 15000, MIN = 20000, done = '';
+  setInterval(function () {
+    if (window.__s8sjAv) { return; }
+    /* TV */
+    try {
+      var E = window.__elg, H = E && E.H;
+      if (H && H.phase === 'draw' && /^(tegn|auk|slag)$/.test(H.game) && H.endsAt && H.dur) {
+        var key = H.run + '|' + H.game + '|' + H.round + '|' + H.dur, lft = H.endsAt - Date.now();
+        if (H.waitK && done !== key && lft > MIN) {
+          done = key; var end = Date.now() + CUT; H.endsAt = end; H.s8sj = end;
+          if (E.SFX) { try { E.SFX.play('tick'); } catch (e) {} }
+        }
+        if (H.s8sj && H.endsAt === H.s8sj && Date.now() > H.s8sj + 1200) { H.s8sj = 0; H.skip = true; }
+      } else if (H && H.s8sj && H.phase !== 'draw') { H.s8sj = 0; }
+    } catch (e) {}
+    /* mobil: send tegningen før tida er ute */
+    try {
+      var S = window.__phS, ps = S && S.ps, pad = S && S.pad;
+      if (ps && ps.ph === 'draw' && pad && pad.send && pad.st && pad.st.length && !(S.sent && S.sent[pad.id]) && ps.left) {
+        var l = ps.left - (Date.now() - (S.got || Date.now()));
+        var phd = document.querySelector('#phone .ph.drawing');
+        if (l > 0 && l < 1800 && phd) { pad.send(); }
+        else if (phd && ps.wk === S.key && !phd.querySelector('.s8sjM')) {
+          var sb = phd.querySelector('button.send'), m = document.createElement('div'); m.className = 's8sjM';
+          m.textContent = 'Alle venter på deg! Tegningen sendes av seg selv når tida er ute.';
+          if (sb) { phd.insertBefore(m, sb); } else { phd.appendChild(m); }
+        }
+      }
+    } catch (e) {}
+  }, 300);
 })();
 
 </script>
