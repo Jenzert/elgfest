@@ -9970,7 +9970,7 @@ tl.classList.toggle('low', l < T(10000));
 }
 var WAIT_TIPS = window.__s8WT = ['Mens du venter: øv på seiersdansen.', 'Den som ler mest nå, har garantert skrevet noe frekt.', 'Djevelelgen kan dukke opp når som helst. Følg med.', 'Ikke kikk på mobilen til naboen. Elgen ser alt.', 'Det er lov å dømme de andre. Høyt, hvis du tør.', 'Visste du? En ekte elg løper 55 km/t. Vår elg gjør ikke det.', 'Mens du venter: se ut som du vet hva du driver med.', 'Elgdamene følger med på hvem som er morsomst.', 'Tips: Frekt er ofte morsomt. Elgen er enig.', 'Pust ut. Du har gjort ditt beste. Kanskje.', 'Tips: Det første svaret er ofte det morsomste.', 'Elgen har glemt navnet ditt. Han later som ikke.', 'Mens du venter: finn ut hvem som jukser.', 'Hold mobilen fast. Elgen har sett ting.', 'Visste du? Elger kan svømme langt. Vår elg flyter mest.', 'Tips: Pek på den som ler mest. Det er alltid noen.', 'Drikk vann innimellom. Elgen sier det, ikke mamma.', 'Mens du venter: øv på pokerfjeset.', 'Elgdamene har allerede valgt en favoritt. Det er kanskje deg.', 'Noen her skriver «pølse» på alt. Du vet hvem.'];
 WAIT_TIPS.push('Elgen øver på stemmen sin. Ikke si noe.', 'Visste du? En ekte elg feller geviret hver vinter. Vår elg nekter.', 'Skjermen er ikke et speil. Slutt å sjekke håret.', 'Kongla har aldri tapt. Den har heller aldri spilt.', 'Visste du? Elger dykker etter planter. Vår elg dykker bare etter snacks.', 'Det beste svaret er ofte det første du tenker på. Eller det andre.', 'Se rundt deg. Hvem ser skyldig ut?', 'Visste du? En elgokse kan veie over 600 kilo. Vår elg veier mest i stil.', 'Elgen sier: et godt svar varer evig. Et dårlig svar varer lenger.', 'Tips: Bruk navnet til noen i rommet. Det funker nesten alltid.');
-function tipLine(c) { var t = h('p', 'ptip'); var i = Math.floor(Math.random() * WAIT_TIPS.length); function nx() { if (!t.isConnected && t._st) { clearInterval(t._iv); return; } t._st = 1; i = (i + 1) % WAIT_TIPS.length; t.classList.remove('in'); void t.offsetWidth; t.textContent = WAIT_TIPS[i]; t.classList.add('in'); } nx(); t._iv = setInterval(nx, 5200); c.appendChild(t); return t; }
+function tipLine(c) { var t = h('p', 'ptip'); var i = Math.floor(Math.random() * WAIT_TIPS.length); function nx() { if (!t.isConnected && t._st) { clearInterval(t._iv); return; } t._st = 1; i = (i + 1) % WAIT_TIPS.length; t.classList.remove('in'); void t.offsetWidth; t.textContent = window.__s8tip ? window.__s8tip(WAIT_TIPS, i) : WAIT_TIPS[i]; /*S8TIP*/ t.classList.add('in'); } nx(); t._iv = setInterval(nx, 5200); c.appendChild(t); return t; }
 function centerMsg(ph, big, title, txt) {
 var c = h('div', 'center'), mm = S.ps ? me() : null; if (big && mm && /[^\u0000-\u00ff]/.test(big)) { var stg = h('div', 'pstage'); var fv = figEl(mm.a, 'happy', 168, mm.c); fv.classList.add('pava'); stg.appendChild(fv); stg.appendChild(h('span', 'pbadge', big)); c.appendChild(stg); if (title !== 'Rommet er fullt' && title !== 'Spillet er i gang') { setTimeout(function () { if (c.isConnected) { tipLine(c); } }, 30); } } else if (big) { c.appendChild(h('div', 'big', big)); } if (title) { var dvh3 = h('h3', null, title); if (/TV-en/.test(title)) { dvh3.classList.add('dvtvh'); var dvti = h('span', 'dvtvi'); dvti.innerHTML = '<i></i><b></b>'; dvh3.insertBefore(dvti, dvh3.firstChild); } c.appendChild(dvh3); } if (txt) { c.appendChild(h('p', null, txt)); } ph.appendChild(c); return c;
 }
@@ -38783,6 +38783,34 @@ window.__s8DES = {
       }
     } catch (e) {}
   }, 500);
+})();
+// del 28b: ventetips som passer spillet – skrivetips bare i skrivespill, og påminnelser om reglene i mine 8
+(function () {
+  var WR = /(Frekt|frekt|svaret|svar varer|Bruk navnet|pølse)/;
+  var SKRIV = /^(svar|slag|tegn|skrev|staf|bloff)$/;
+  var GT = {
+    quiz: ['Husk: siste spørsmål gir dobbelt poeng.', 'Ligger du sist, får du sabotere noen neste runde.', 'Riktig og raskt gir mest. Feil gir null, men aldri minus.'],
+    est: ['Nærmest fasiten vinner runden, selv om alle bommer.', 'Treffer du helt blink, får du bonus.'],
+    auk: ['Du får nøttene når skatten din blir solgt.', 'Kjøp billig. Elgen takserer alt til slutt.', 'Til slutt teller både nøttene og det du eier.'],
+    chug: ['Den som nettopp chugget, har fri neste runde.', 'Hør etter hva elgen sier. Leken bytter hver runde.'],
+    svar: ['Svaret trenger ikke være sant. Bare morsomt.', 'Du kan ikke stemme i din egen duell.', 'Hver stemme gir poeng til den som skrev svaret.'],
+    tegn: ['En god løgn høres ut som en ekte tittel.', 'Du får poeng hver gang noen går på løgnen din.'],
+    tid: ['Du trenger ikke vite året. Bare om det var før eller etter.', 'Riktig plass: kortet er ditt. Flest kort vinner.'],
+    slag: ['Kortere slagord er ofte morsommere.', 'Både tegner og slagordskriver får poeng for stemmene.']
+  };
+  var n = 0;
+  window.__s8tip = function (arr, i) {
+    try {
+      var S = window.__phS, g = S && S.ps && S.ps.g || ''; var t = arr[i]; n++;
+      var gt = (window.__s8GT && window.__s8GT[g]) || GT[g];
+      if (gt && n % 3 === 1) { return gt[Math.floor(n / 3) % gt.length]; }
+      if (!SKRIV.test(g) && WR.test(t)) {
+        if (gt) { return gt[n % gt.length]; }
+        for (var j = 1; j < arr.length; j++) { var u = arr[(i + j) % arr.length]; if (!WR.test(u)) { return u; } }
+      }
+      return t;
+    } catch (e) { return arr[i]; }
+  };
 })();
 
 </script>
