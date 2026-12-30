@@ -20014,7 +20014,7 @@ function flUp() { if (FL.down && !FL.lock) { FL.lock = true; try { localStorage.
 function flMed(a) { var b = a.slice().sort(function (x, y) { return x - y; }); return b.length ? b[b.length >> 1] : 0; }
 function flLv() { var f = window.__filmLettForce; if (f != null) { return +f; } return window.__filmLettOld ? 0 : FL.lv; }
 function flSave(v) { FL.lv = v; try { localStorage.setItem('elgFilmLett', String(v)); } catch (e) {} }
-window.__filmLettInfo = function () { return { lv: flLv(), lagret: FL.lv, opp: FL.up, med: Math.round(flMed(FL.all) * 10) / 10, n: FL.all.length, logg: FL.log.slice(-8) }; };
+window.__filmLett = flLv; window.__filmLettInfo = function () { return { lv: flLv(), lagret: FL.lv, opp: FL.up, med: Math.round(flMed(FL.all) * 10) / 10, n: FL.all.length, logg: FL.log.slice(-8) }; };
 function filmLett(K) {
   var now = performance.now(), auto = window.__filmLettForce == null && !window.__filmLettOld;
   if (FL.k !== K.t0) {
@@ -20024,10 +20024,22 @@ function filmLett(K) {
     K.__flLv = flLv();
   }
   FL.seen = now;
-  if (!FL.raf) { FL.raf = 1; (function tk(ts) { var nw = performance.now(); if (nw - (FL.seen || 0) < 300) { if (FL.last) { var d = nw - FL.last; if (d < 250 && nw - FL.t0 > 600) { FL.d.push(d); FL.all.push(d); if (FL.d.length > 40) { FL.d.shift(); } } } FL.last = nw; if (window.__filmLettForce == null && !window.__filmLettOld && FL.lv < 2 && FL.stepK !== FL.k && FL.d.length >= 40 && flMed(FL.d) > 24) { flUp(); FL.d = []; FL.stepK = FL.k; } } else { FL.last = 0; } requestAnimationFrame(tk); })(0); }
+  if (!FL.raf) { FL.raf = 1; (function tk(ts) { var nw = performance.now(); if (nw - (FL.seen || 0) < 300) { if (FL.last) { var d = nw - FL.last; if (d < 600 && nw - FL.t0 > 600) { FL.d.push(d); FL.all.push(d); if (FL.d.length > 40) { FL.d.shift(); } } } FL.last = nw; if (window.__filmLettForce == null && !window.__filmLettOld && FL.lv < 2 && FL.stepK !== FL.k && FL.d.length >= 40 && flMed(FL.d) > 24) { flUp(); FL.d = []; FL.stepK = FL.k; } } else { FL.last = 0; } requestAnimationFrame(tk); })(0); }
   var lv = flLv(), w = lv >= 2 ? 960 : 1280;
   if (K.R && K.__flW == null) { K.__flW = K.R.domElement.width; }
   if (K.R && K.__flW !== w) { K.__flW = w; K.R.setSize(w, w * 9 / 16, false); }
+}
+/* SPYFLAT1: i Elgposter-oppstillingen var alle som ikke sto som ekte 3D (7–8 spillere, eller lett utgave på svak maskin) svarte silhuetter. Nå vises figurbildet (3D-rendret bilde av figuren) i det grønne spionlyset, litt mørkere enn de ekte 3D-figurene; den som pekes på lyses opp, og ved avsløringen blir spionen helt lys mens de andre dempes. Bare farge, ingen ekstra tegning. window.__spyFlatOld = gammel. */
+var SFC = null;
+function spyFlat(K, t) {
+  if (K.mode !== 'spy' || window.__spyFlatOld || !K.figs) { return; }
+  if (!SFC) { SFC = new THREE.Color(); }
+  var won = K.won != null && K.won >= 0 ? t - K.won : -1;
+  K.figs.forEach(function (f, i) { var m = f.s && f.s.material; if (!m || m.visible === false || !m.map) { return; }
+    var a, lit = K.aimI === i && won < 0;
+    if (won < 0) { a = lit ? 0.75 : 0.46; } else if (f.win) { a = 0.46 + 0.54 * Math.min(1, won / 0.35); } else { a = 0.46 - 0.33 * Math.min(1, won / 0.5); }
+    var gt = f.win && won >= 0 ? Math.min(1, won / 0.35) : 0;
+    SFC.setRGB(a * (0.74 + 0.26 * gt), a, a * (0.64 + 0.36 * gt)); m.color.copy(SFC); });
 }
 kw3HeroFrame = function (t, dt) {
   // kameraet kjørte inn mot helten uten stopp, så i lange scener (Kveldens elg) ble hodet kuttet. Kjøringen bremses mykt etter 2,2 s.
@@ -20043,7 +20055,7 @@ kw3HeroFrame = function (t, dt) {
   /* NAVN3D1: når en spiller står som ekte 3D-figur, forsvant navnelappen (den ligger bare i pappfigurens tekstur). I «Og vinneren er …», «Ny leder!» og prisutdelingen kunne en ekte spiller derfor stå uten navn mens botene hadde sitt. Nå samme lapp under 3D-figuren, borte i nærbildet. window.__navn3dOld = gammel. */
   try { navn3d(K, t); } catch (e) {}
   /* SPYFACE1: den avslørte spionen i Elgposter gliste (tomgangshodet til noen dyr ler, f.eks. haren). Nå får hun et eget ansikt: sjokk (wow), og «flau» der de nye ansiktene finnes (window.__nyaE, /neste/). Hodet bygges på forhånd i rolige stunder mens Elgposter spilles, aldri midt i filmen. window.__spyFaceOld = gammel. */
-  try { spyFace(K, t); } catch (e) {}
+  try { spyFace(K, t); } catch (e) {} try { spyFlat(K, t); } catch (e) {}
   /* KRONE1: lederkronen var metall uten noe å speile (nesten svart). Nå gull som lyser av seg selv. window.__kroneOld = gammel. */
   if (K.crown && K.__crG == null) { K.__crG = 1; var gm = null; K.crown.traverse(function (o) { if (o.isMesh && o.material && o.material.metalness === 1) { gm = o.material; } }); if (gm) { K.__crM = gm; K.__crV = [gm.metalness, gm.roughness, gm.emissive.getHex(), gm.emissiveIntensity]; } }
   if (K.__crM) { var crO = !!window.__kroneOld, gm2 = K.__crM; if (K.__crO !== crO) { K.__crO = crO; if (crO) { gm2.metalness = K.__crV[0]; gm2.roughness = K.__crV[1]; gm2.emissive.setHex(K.__crV[2]); gm2.emissiveIntensity = K.__crV[3]; } else { gm2.metalness = 0.55; gm2.roughness = 0.3; gm2.emissive.setHex(0x8a5a10); gm2.emissiveIntensity = 0.75; } } }
@@ -31638,7 +31650,9 @@ html[data-kul=bar] #phone::before{background-image:url(/elgfest/studio/m-bar.jpg
     F.beams.forEach(function (b, i) { var s = i - 1; b.material.color.setHex(col); b.rotation.z = s * (0.35 + 0.12 * Math.sin(t * 1.3 + i)) * sweep; b.material.opacity = (i === 1 ? 0.2 : 0.13) * Math.min(1, t * 3); F.spots[i].color.setHex(col); F.spots[i].target.position.set(s * 6 + Math.sin(b.rotation.z) * 14, 0, -3); });
     var dp = F.dP; for (var j = 1; j < dp.length; j += 3) { dp[j] += 0.002 * Math.sin(j * 1.7 + t); } F.dust.geometry.attributes.position.needsUpdate = true;
   }
-  function render() { F.R.render(F.sc, F.cam); }
+  /* FMLETT1: overgangene følger filmenes lette utgave. Lerretet ble laget i 1280×720 hvis maskinen virket rask i lobbyen (fullAuto), og ble der selv om spillet senere gikk tilbake til lett modus. Nå tegnes overgangen i 960×540 når lett modus er på igjen eller filmene er på nivå 1, og 800×450 på nivå 2 (window.__filmLett fra kw3hero). Aldri større enn lerretet ble laget. window.__fmLettOld = gammel. */
+  function fmSize() { var cv = F.R.domElement; if (!F.W0) { F.W0 = cv.width; } var w = F.W0; if (!window.__fmLettOld) { var lv = typeof window.__filmLett === 'function' ? window.__filmLett() : 0; if (lv >= 2) { w = 800; } else if (lv >= 1 || document.documentElement.classList.contains('lett')) { w = 960; } w = Math.min(w, F.W0); } if (cv.width !== w) { F.R.setSize(w, Math.round(w * 9 / 16), false); } }
+  function render() { try { fmSize(); } catch (e) {} F.R.render(F.sc, F.cam); }
   var HIT = { bb: 0.75, gg: 0.9, bt: 0.7, cl: 0.9, ak: 0.72, ev: 0.65, sp: 0.76, dm: 0.56, fl: 0.7, st: 0.8 };
   function frame(t) {
     var P = PROPS[LIVE.id]; Object.keys(F.props).forEach(function (k) { F.props[k].visible = k === LIVE.id; }); if (F.cam.aspect !== 16 / 9) { F.cam.aspect = 16 / 9; F.cam.updateProjectionMatrix(); }
