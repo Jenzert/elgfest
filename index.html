@@ -14105,7 +14105,7 @@ mood('jubel'); var tops = now.filter(function (q) { return q.s === now[0].s; });
 // taunt time: the players on the podium show off from their phones
 var tb = h('div', 'ptbar', 'Dere på pallen: vis dere fram fra mobilen!'); st.appendChild(tb); H.podTaunt = true; pushState(); say(pick(['Vis dere fram! Dans, flex, hva som helst.', 'Pallen har ordet. Vis oss litt stil.']), 'chill');
 H.players.forEach(function (p) { if (p.bot && H.pod.indexOf(p.k) >= 0) { for (var b = 0; b < 3; b++) { later(900 + Math.random() * 6500, function () { podTaunt(p.k, Math.floor(Math.random() * TAUNTS.length)); }); } } });
-await wait(8500); H.podTaunt = false; tb.remove(); pushState();
+/*PODT1: vis-fram-tiden er 4–8,5 s i stedet for faste 8,5: slutter når ingen på pallen har trykket på 2,5 s (bare boter: 4 s)*/ var ptT0 = Date.now(), ptHum = H.pod.filter(function (k) { var q = P(k); return q && !q.bot; }); while (Date.now() - ptT0 < T(8500)) { await wait(250); var ptE = Date.now() - ptT0; if (!ptHum.length) { if (ptE >= T(4000)) { break; } continue; } if (ptE < T(4500)) { continue; } var ptL = Math.max.apply(null, ptHum.map(function (k) { var q = P(k); return q && q.tauntT ? q.tauntT : 0; })); if (performance.now() - ptL > T(2500)) { break; } } H.podTaunt = false; tb.remove(); pushState();
 await walkTo(1500);
 } finally { fpPodBubbleOff(); H.podTaunt = false; stage.classList.remove('podwalk'); box.style.transition = ''; box.style.left = ''; M(function (e) { e.set('full', false); e.set('walk', 0); e.resize(420, 560); }); layout = ''; }
 }
