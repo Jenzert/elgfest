@@ -14300,13 +14300,13 @@ var mx = -380;
 async function walkTo(cx) { var x = cx - 180, d = Math.abs(x - mx), ms = Math.max(PF < 1 ? 350 : 500, d * 2.6 * PF); M(function (e) { e.set('face', x > mx ? 1 : -1); e.set('walk', 1); }); box.style.transition = 'left ' + T(ms) + 'ms linear'; box.style.left = x + 'px'; fpPodBubble(cx, T(ms)); mx = x; await wait(ms); M(function (e) { e.set('walk', 0); }); }
 function land(r) { var c = cols[r], pp = now[r]; if (!c) { return; } c.classList.add('up'); later(500, function () { c.classList.add('land'); var fq = c.querySelector('.figw'); figMood(fq, r === 0 ? 'happy' : r === 1 ? 'wow' : 'idle'); if (pp.s === now[0].s) { fq.classList.add('cheer'); figMood(fq, 'happy'); c.classList.add('p1'); var cw = h('span', 'pcrown', '👑'); c.querySelector('.ptop').insertBefore(cw, c.querySelector('.ptop').firstChild); } var q = stagePos(c.querySelector('.ptop')); burst(q.x + q.w / 2, q.y + 50, r === 0 ? 50 : 20, r === 0 ? ['#FFD166', '#F6F1E7', pp.c] : [pp.c, '#F6F1E7'], r === 0 ? 300 : 140); if (r === 0) { shake(s, 12); SFX.play('fanfare'); } else { SFX.play('boing'); } }); }
 try {
-say('Pallen! Kom, vi tar en runde.', 'chill', 1400);
+if (PF === 1 || Math.random() < 0.25) { say('Pallen! Kom, vi tar en runde.', 'chill', 1400); } /*GJENTA1*/
 if (cols[2]) { await walkTo(1030); say((now[2].s === now[0].s ? 'Delt førsteplass … ' : now[2].s === now[1].s ? 'Delt andreplass … ' : pick(['På tredjeplass … ', 'Bronse går til … ', 'Tredje: '])) + now[2].n + '!', 'chill'); await wait(700 * PF); land(2); await wait(1500 * PF); }
 await walkTo(510); say((now[1].s === now[0].s ? 'Delt førsteplass … ' : pick(['Andreplass … ', 'Sølv. Nesten. ', 'På andreplass: '])) + now[1].n + '!', 'lur'); await wait(700 * PF); land(1); await wait(1500 * PF);
-await walkTo(770); SFX.play('drum', 1.6); say('Og vinneren er …', 'tenke'); await wait(900 * (PF < 1 ? 0.8 : 1)); /*PALLELG2*/ await walkTo(1185); land(0); if (KON.ok() && Math.random() < 0.35 && cols[0]) { var kj = KON.el(150, 'jubel'); kj.classList.add('kpod'); cols[0].appendChild(kj); H.konT = Date.now(); } await wait(700 * PF);
+await walkTo(770); SFX.play('drum', 1.6); if (PF === 1 || Math.random() < 0.4) { say('Og vinneren er …', 'tenke'); } /*GJENTA1*/ await wait(900 * (PF < 1 ? 0.8 : 1)); /*PALLELG2*/ await walkTo(1185); land(0); if (KON.ok() && Math.random() < 0.35 && cols[0]) { var kj = KON.el(150, 'jubel'); kj.classList.add('kpod'); cols[0].appendChild(kj); H.konT = Date.now(); } await wait(700 * PF);
 mood('jubel'); var tops = now.filter(function (q) { return q.s === now[0].s; }); say(tops.length > 1 ? 'Delt seier! ' + (window.elgNavn ? elgNavn(tops.map(function (q) { return q.n; }), H.players.length) : tops.map(function (q) { return q.n; }).join(' og ')) + '. Rettferdig. Kjedelig, men rettferdig.' : now[0].n + '! Selvfølgelig.', 'jubel'); await wait(2200 * (PF < 1 ? 0.75 : 1)); mood('chill');
 // taunt time: the players on the podium show off from their phones
-var tb = h('div', 'ptbar', 'Dere på pallen: vis dere fram fra mobilen!'); st.appendChild(tb); H.podTaunt = true; pushState(); say(pick(['Vis dere fram! Dans, flex, hva som helst.', 'Pallen har ordet. Vis oss litt stil.']), 'chill');
+var tb = h('div', 'ptbar', 'Dere på pallen: vis dere fram fra mobilen!'); st.appendChild(tb); H.podTaunt = true; pushState(); (function () { var o = ['Vis dere fram! Dans, flex, hva som helst.', 'Pallen har ordet. Vis oss litt stil.'], x = o[(window.__ptN = (window.__ptN || 0) + 1) % 2]; if (PF === 1 || Math.random() < 0.6) { say(x, 'chill'); } })(); /*GJENTA1*/
 H.players.forEach(function (p) { if (p.bot && H.pod.indexOf(p.k) >= 0) { for (var b = 0; b < 3; b++) { later(900 + Math.random() * 6500, function () { podTaunt(p.k, Math.floor(Math.random() * TAUNTS.length)); }); } } });
 /*PODT1: vis-fram-tiden er 4–8,5 s i stedet for faste 8,5: slutter når ingen på pallen har trykket på 2,5 s (bare boter: 4 s)*/ var ptT0 = Date.now(), ptHum = H.pod.filter(function (k) { var q = P(k); return q && !q.bot; }); while (Date.now() - ptT0 < T(8500)) { await wait(250); var ptE = Date.now() - ptT0; if (!ptHum.length) { if (ptE >= T(4000)) { break; } continue; } if (ptE < T(4500)) { continue; } var ptL = Math.max.apply(null, ptHum.map(function (k) { var q = P(k); return q && q.tauntT ? q.tauntT : 0; })); if (performance.now() - ptL > T(2500)) { break; } } H.podTaunt = false; tb.remove(); pushState();
 await walkTo(1500);
@@ -14463,7 +14463,7 @@ async function lobbyOut() { pvHide(true);
 var lb = $('s-lobby'); if (!lb.classList.contains('on')) { return; }
 lb.classList.add('launch'); var g = gameById(H.game);
 var sel = $('games').querySelector('.sel'); if (sel) { var q = stagePos(sel); burst(q.x + q.w / 2, q.y + q.h / 2, 30, [g.acc, '#F6F1E7', '#FFB547'], 220); }
-say(pick(['Da kjører vi!', 'Sett dere godt til rette.', 'Mobilene fram. Nå skjer det.']), 'ler');
+(function () { var o = ['Da kjører vi!', 'Sett dere godt til rette.', 'Mobilene fram. Nå skjer det.'].filter(function (x) { return x !== window.__loLast; }), x = pick(o); window.__loLast = x; say(x, 'ler'); })(); /*GJENTA1: ikke samme replikk to ganger på rad*/
 Array.prototype.forEach.call(lb.querySelectorAll('.pf:not(.ghost) .figw'), function (f, i) { setTimeout(function () { f.classList.remove('act-hop'); void f.offsetWidth; f.classList.add('act-hop'); }, i * 110); });
 await wait(1300); lb.classList.remove('launch');
 }
@@ -14824,7 +14824,7 @@ H.players.forEach(function (p) { if (p.bot) { later(1500 + Math.random() * 7000,
 await until(function () { return H.players.every(function (p) { return W.votes[p.k] != null; }); }, WVOTE_MS);
 stopTimer();
 // guess
-W.st = 'g'; phase('wguess'); whoProgress(); timer('wTimer', 'wSecs', WGUESS_MS); say(WHO_LINES.guess);
+W.st = 'g'; phase('wguess'); whoProgress(); timer('wTimer', 'wSecs', WGUESS_MS); if (H.__wgR !== H.run) { H.__wgR = H.run; say(WHO_LINES.guess); } /*GJENTA1: bare første runde i spillet*/
 H.players.forEach(function (p) { if (p.bot) { later(1200 + Math.random() * 5000, function () { if (H.phase === 'wguess' && H.wr === W && W.guesses[p.k] == null) { W.guesses[p.k] = pick(H.players).k; whoProgress(); pushState(); } }); } });
 await until(function () { return H.players.every(function (p) { return W.guesses[p.k] != null; }); }, WGUESS_MS);
 stopTimer(); s.classList.remove('on-v');
@@ -14896,7 +14896,7 @@ H.players.forEach(function (p) { if (p.bot) { later(1200 + Math.random() * 6000,
 await until(function () { return H.players.every(function (p) { return D.pick[p.k] != null; }); }, DM_PICK_MS);
 stopTimer();
 // guess
-D.st = 'g'; phase('dguess'); dmProgress(); timer('wTimer', 'wSecs', DM_GUESS_MS); say(DM_LINES.guess, 'lur');
+D.st = 'g'; phase('dguess'); dmProgress(); timer('wTimer', 'wSecs', DM_GUESS_MS); if (H.__dgR !== H.run) { H.__dgR = H.run; say(DM_LINES.guess, 'lur'); } /*GJENTA1*/
 H.players.forEach(function (p) { if (p.bot) { later(900 + Math.random() * 4500, function () { if (H.dm === D && H.phase === 'dguess' && D.guess[p.k] == null) { D.guess[p.k] = Math.random() < 0.65 ? (D.pick[p.k] != null ? D.pick[p.k] : 0) : Math.round(Math.random()); dmProgress(); pushState(); } }); } });
 await until(function () { return H.players.every(function (p) { return D.guess[p.k] != null; }); }, DM_GUESS_MS);
 stopTimer();
