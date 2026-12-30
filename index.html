@@ -9421,7 +9421,7 @@ var T = 0, OLD = [], r0 = renderer, s0 = shot; renderer = function () { T = Date
 shot = function (sc) { if (OLD.length && !window.__ikkeFigLett) { var ne = env(); if (ne) { if (OLD.indexOf(sc.environment) >= 0) { sc.environment = ne; } sc.traverse(function (o) { if (o.material) { (Array.isArray(o.material) ? o.material : [o.material]).forEach(function (m) { if (m.envMap && OLD.indexOf(m.envMap) >= 0) { m.envMap = ne; } }); } }); } } return s0.apply(this, arguments); };
 if (DYR_ON) { var h0 = dyrHead; dyrHead = function () { T = Date.now(); return h0.apply(this, arguments); }; }
 setInterval(function () { if (window.__ikkeFigLett || !T || Date.now() - T < 15000) { return; } T = 0; var ks = Object.keys(DYRH), n = 0; ks.forEach(function (k) { var e = DYRH[k]; delete DYRH[k]; try { e.w.traverse(function (o) { if (o.geometry) { o.geometry.dispose(); n++; } }); if (e.w.parent) { e.w.parent.remove(e.w); } } catch (er) {} });
-  var rl = false; if (R) { try { R.dispose(); R.forceContextLoss(); } catch (er) {} R = null; if (ENV) { OLD.push(ENV); ENV = null; } rl = true; }
+  var rl = false; /* steg 3: rendereren beholdes – WebKit krasjet tidligere når konteksten ble kastet og laget på nytt (spørsmålstråden 30.12) */ if (R && window.__flKastGL) { try { R.dispose(); R.forceContextLoss(); } catch (er) {} R = null; if (ENV) { OLD.push(ENV); ENV = null; } rl = true; }
   (window.__figLettLog = window.__figLettLog || []).push({ heads: ks.length, geos: n, gl: rl, t: Math.round(performance.now() / 1000) }); }, 5000);
 })(); /*FIGLETT-END*/ /*DYR-HEAD-END*/
 var HEAD_BOX = [-12, 112, -34, 96];
