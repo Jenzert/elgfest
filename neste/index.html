@@ -31005,6 +31005,9 @@ html.dgAutoOn #pvBox{opacity:0!important;visibility:hidden!important}
 html.dgFirstEve #games .gcard[data-g="svar"]:not(.sel){box-shadow:0 0 0 2px #FFD166,0 0 14px rgba(255,209,102,.45)}
 #dgFirstR{flex:none;margin-left:12px;padding:3px 9px;border-radius:999px;background:#FFD166;color:#1A1430;font:900 12.5px/1.2 var(--body,system-ui);font-style:normal;white-space:nowrap}
 html.dgFirstEve #s-lobby .gcap:has(#dgFirstR) span{font-size:14px;letter-spacing:-.01em}
+/*VELK1b (testtråden, iPhone SE): knappene festes nederst, lenken brytes bare ved skråstrek*/
+#dgVelk li u{word-break:normal;overflow-wrap:normal;white-space:normal}
+#dgVelk .bt{position:sticky;bottom:calc(-1 * max(18px,env(safe-area-inset-bottom)));margin-left:-20px;margin-right:-20px;padding:12px 20px max(14px,env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(18,14,34,0),#120e22 26%)}
 
 </style>
 <script id="studioJs">/* STUDIO: legger studio-lagene inn i #stage .bg og slår dem på utenfor lobbyen */
@@ -36235,7 +36238,7 @@ window.__s8GT = Object.assign(window.__s8GT || {}, {
       '<div class="hero"><span>📱</span><span class="tv">📺</span><span>📱</span></div>' +
       '<h1>Festspill på <em>TV-en</em>.<br>Alle spiller på <em>mobilen</em>.</h1>' +
       '<p class="sub">16 korte spill for 3–8 venner, med elgen som programleder. Ingen app og ingen konto.</p>' +
-      '<ol><li><i>1</i><span><b>Åpne Elgfest på en stor skjerm</b>PC, Mac eller TV med nettleser: <u>' + shown + '</u></span></li>' +
+      '<ol><li><i>1</i><span><b>Åpne Elgfest på en stor skjerm</b>PC, Mac eller TV med nettleser: <u>' + shown.replace(/\//g, '/<wbr>') + '</u></span></li>' +
       '<li><i>2</i><span><b>Vennene skanner QR-koden</b>med kameraet på mobilen, og skriver navnet sitt</span></li>' +
       '<li><i>3</i><span><b>Elgen leder showet</b>Dere svarer, tegner og stemmer på mobilen</span></li></ol>' +
       '<div class="bt"><button type="button" class="a">Jeg har en kode fra TV-en</button><button type="button" class="b">Send lenken til PC-en</button></div>' +
