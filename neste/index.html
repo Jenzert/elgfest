@@ -39967,6 +39967,32 @@ window.__s8DES = {
   } catch (e) { r.err = String(e); }
   window.__s8fun1 = r;
 })();
+/* del 38b FUN1 (31.12, bare /neste/): festmodus hadde bare ett pekekort (Pekeleken), som er det kortet hele rommet er med på.
+   12 nye pekekort med spørsmål folk diskuterer, og «Sist hjem» blir et ekte pekekort. */
+(function () {
+  if (!/\/neste\//.test(location.pathname) || window.__s8fun1Av) { return; }
+  try {
+    var A = window.__elg && window.__elg.S8A, L = A && A.FM_CARDS; if (!L) { return; }
+    var C = [
+      ['f1hjerte', '💘', 'Hjertetyven', 'Pek på den som har knust flest hjerter.'],
+      ['f1eks', '📱', 'Fylletelefonen', 'Pek på den som mest sannsynlig ringer eksen i natt.'],
+      ['f1forsett', '🎆', 'Nyttårsforsettet', 'Pek på den som bryter nyttårsforsettet først.'],
+      ['f1sladder', '🗣️', 'Sladrehanken', 'Pek på den som er dårligst til å holde på en hemmelighet.'],
+      ['f1dans', '🕺', 'Dansegulvet', 'Pek på den som danser først i kveld.'],
+      ['f1drama', '🎭', 'Dramakortet', 'Pek på den som lager mest drama.'],
+      ['f1sov', '😴', 'Sjusovern', 'Pek på den som sovner først i kveld.'],
+      ['f1sjarm', '😏', 'Sjarmøren', 'Pek på den som kunne sjarmert seg forbi enhver dørvakt.'],
+      ['f1vits', '😂', 'Egen vits', 'Pek på den som ler høyest av sine egne vitser.'],
+      ['f1bort', '🧭', 'Bortkommen', 'Pek på den som mest sannsynlig går seg bort på vei hjem.'],
+      ['f1chat', '💬', 'Gruppechatten', 'Pek på den som skriver mest i gruppechatten.'],
+      ['f1lov', '🚨', 'Mistenkt nr. 1', 'Pek på den som har gjort noe ulovlig i år.']
+    ];
+    var n = 0;
+    C.forEach(function (c) { if (L.some(function (y) { return y.id === c[0]; })) { return; } L.push({ id: c[0], e: c[1], t: c[2], d: c[3] + ' Flest pek tar 2.', w: 2, point: 1 }); n++; });
+    L.forEach(function (y) { if (y.id === 'p25sist' && !y.point) { y.point = 1; y.d = 'Pek på den som drar sist hjem i kveld. Flest pek tar 2.'; n++; } });
+    if (window.__s8fun1) { window.__s8fun1.pek = n; }
+  } catch (e) {}
+})();
 
 </script>
 <!--/SPILL8-->
