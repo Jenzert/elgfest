@@ -39993,6 +39993,40 @@ window.__s8DES = {
     if (window.__s8fun1) { window.__s8fun1.pek = n; }
   } catch (e) {}
 })();
+/* del 38c FUN1 (31.12, bare /neste/): Chug-kommandoer som sto to ganger (robotdans, hjerte, grimase, baklengs …) byttet */
+(function () {
+  if (!/\/neste\//.test(location.pathname) || window.__s8fun1Av) { return; }
+  try {
+    var L = window.__s8CC; if (!Array.isArray(L)) { return; }
+    var V = (typeof STEMME_MAP !== 'undefined' && STEMME_MAP.c) || {};
+    var kf = function (t) { return String(t).toLowerCase().replace(/[^a-z0-9æøåäöüéèáàóò]+/g, ' ').trim(); };
+    var M = { 'Gjør en robot-dans!': 'Gi den til høyre et kompliment!', 'Lag en hjerteform til elgen!': 'Lat som du er DJ!', 'Lag en sur grimase!': 'Gjør ditt beste modellblikk!',
+      'Si «elg» baklengs!': 'Lat som du åpner en champagneflaske!', 'Klapp fem ganger!': 'Gi naboen en albuehilsen!', 'Lag gevir og brøl!': 'Gå catwalk til døra og tilbake!', 'Rop «HEI ELG»!': 'Syng første linje av «Hurra for deg»!' };
+    var n = 0;
+    for (var i = 0; i < L.length; i++) { var t = L[i]; if (M[t] && !V[kf(t)] && L.indexOf(M[t]) < 0) { L[i] = M[t]; n++; } }
+    if (window.__s8fun1) { window.__s8fun1.chug = n; }
+  } catch (e) {}
+})();
+/* del 38d FUN1 (31.12, bare /neste/): de tørreste skolespørsmålene i Sabotasjequiz (elver, fjorder, flagg) byttet med fakta folk sier «hæ?» til */
+(function () {
+  if (!/\/neste\//.test(location.pathname) || window.__s8fun1Av) { return; }
+  try {
+    var V = (typeof STEMME_MAP !== 'undefined' && STEMME_MAP.c) || {};
+    var kf = function (t) { return String(t).toLowerCase().replace(/[^a-z0-9æøåäöüéèáàóò]+/g, ' ').trim(); };
+    var M = {
+      'Hva er Norges lengste elv?': ['Hvilket dyr er utnevnt til ridder i Kongens garde?', 'En pingvin', ['En elg', 'En hest', 'En isbjørn']],
+      'Hva er Norges største innsjø?': ['Hva ble oppfunnet etter at en sjokolade smeltet i lomma ved en radar?', 'Mikrobølgeovnen', ['Kjøleskapet', 'Brødristeren', 'Vaffeljernet']],
+      'Hva heter Norges lengste fjord?': ['Hvilket land har fått null poeng i Eurovision-finalen flest ganger?', 'Norge', ['Sverige', 'Finland', 'Storbritannia']],
+      'Hvilket hav ligger mellom Norge og Island?': ['Hva heter plastbiten på enden av skolissa på engelsk?', 'Aglet', ['Tipplet', 'Lacecap', 'Snubbin']],
+      'Hvilket land har et lønneblad i flagget?': ['Hva kalles en flokk kråker på engelsk?', 'A murder', ['A party', 'A crime', 'A choir']],
+      'Hva heter elva som renner gjennom Paris?': ['Hvilket dyr er trent til å snuse opp landminer?', 'Rotta', ['Katta', 'Kaninen', 'Pinnsvinet']],
+      'Hvor mange land er det i Norden?': ['Hvilket dyr kan ikke gå baklengs?', 'Kenguruen', ['Elgen', 'Hesten', 'Grisen']]
+    };
+    var n = 0, have = {}; QUIZ.forEach(function (x) { have[x && x[0]] = 1; });
+    for (var i = 0; i < QUIZ.length; i++) { var q = QUIZ[i] && QUIZ[i][0]; if (M[q] && !V[kf(q)] && !have[M[q][0]]) { QUIZ[i] = M[q]; n++; } }
+    if (window.__s8fun1) { window.__s8fun1.quiz = n; }
+  } catch (e) {}
+})();
 
 </script>
 <!--/SPILL8-->
