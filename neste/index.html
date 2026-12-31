@@ -9841,7 +9841,7 @@ st.textContent = '.figw .arm.l{transform-origin:36px 93px}.figw .arm.r{transform
 '#s-lobby #lobbyPlayers{margin-top:-22px}#lobbyPlayers .pf{width:80px}#lobbyPlayers .figw{height:104px!important;width:75px!important}#lobbyPlayers .pf.ghost .gsil{height:72px;width:50px}' +
 '.lked .lkprev{position:sticky;top:0;z-index:2}.lkrow.lkdyr{background:linear-gradient(160deg,#3a2a6a,#211845);border-color:rgba(255,209,102,.45)}';
 (document.head || document.documentElement).appendChild(st);
-function img(u, b) { return '<image href="' + u + '" x="' + b[0] + '" y="' + b[2] + '" width="' + (b[1] - b[0]) + '" height="' + (b[3] - b[2]) + '"/>'; }
+function img(u, b) { /*FIGNULL*/ if (!u) { return ''; } /*FIGNULL-END*/ return '<image href="' + u + '" x="' + b[0] + '" y="' + b[2] + '" width="' + (b[1] - b[0]) + '" height="' + (b[3] - b[2]) + '"/>'; }
 function photoHead(c) { var id = 'ph' + (++PH_N); return '<defs><clipPath id="' + id + '"><circle cx="50" cy="60" r="29"/></clipPath><radialGradient id="' + id + 'g" cx="35%" cy="28%" r="70%"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".25"/></radialGradient></defs><circle cx="50" cy="61.5" r="32" fill="#000" opacity=".25"/><image href="' + PHOTO[c] + '" x="21" y="31" width="58" height="58" preserveAspectRatio="xMidYMid slice" clip-path="url(#' + id + ')"/><circle cx="50" cy="60" r="29" fill="url(#' + id + 'g)"/><circle cx="50" cy="60" r="30" fill="none" stroke="' + c + '" stroke-width="4"/>'; }
 function headSVG(i, mood, L, c) {
 if (c && PHOTO[c]) { return photoHead(c); }
