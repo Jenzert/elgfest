@@ -10989,14 +10989,17 @@ if (Array.isArray(txt)) { txt = pick(txt); }
 var tk = ++sayTok, wasOn = bubble.classList.contains('on'); bubble.textContent = ''; bubble.setAttribute('aria-label', txt); bubble.classList.add('on'); if (wasOn) { bubble.classList.remove('swap'); requestAnimationFrame(function () { requestAnimationFrame(function () { if (tk === sayTok) { bubble.classList.add('swap'); } }); }); } /*JEVN2: ingen tvungen omberegning av hele siden*/
 var ci = 0, bv = document.createTextNode(''), br = document.createElement('span'); br.className = 'brest'; br.textContent = txt; bubble.textContent = ''; bubble.appendChild(bv); bubble.appendChild(br);
 (function type() { if (tk !== sayTok) { return; } ci = Math.min(txt.length, ci + 2); bv.data = txt.slice(0, ci); if (ci < txt.length) { br.firstChild.data = txt.slice(ci); setTimeout(type, 28); } else { bubble.textContent = txt; } })(); /*JEVN3: skriver i eksisterende tekstnoder i stedet for å bygge nye 35 ganger i sekundet*/
-M(function (e) { e.set('talking', true); if (mood) { e.set('mood', mood); } });
+M(function (e) { e.set('talking', true); }); /*MOODHOLD-SAY*/ if (mood) { if (window.__mhSet && !window.__ikkeMoodHold) { window.__mhSet(mood); } else { M(function (e) { e.set('mood', mood); }); } } /*MOODHOLD-SAY-END*/
 var talk = Math.min(5200, 600 + txt.length * 55);
 var vd = typeof STEMME !== 'undefined' ? STEMME.play(txt) : 0; if (vd) { talk = Math.max(talk * 0.5, vd * 1000 + 120); }
 setTimeout(function () { if (tk === sayTok) { M(function (e) { e.set('talking', false); }); } }, talk);
 setTimeout(function () { if (tk === sayTok) { bubble.classList.remove('on'); } }, talk + (hold || 2600));
 /*ELGSPILL-SAY*/ try { if (window.__elgSayNow) { window.__elgSayNow(txt, talk / 1000); } } catch (e) {} /*ELGSPILL-SAY-END*/ /*ELGLIV-SAYT*/ return talk;
 }
-function mood(m) { M(function (e) { e.set('mood', m); }); }
+function mood(m) { /*MOODHOLD*/ if (window.__ikkeMoodHold || typeof performance === 'undefined') { M(function (e) { e.set('mood', m); }); return; } var MH = window.__mh || (window.__mh = { m: 'chill', t: 0, tm: 0, tk: 0, n: 0, d: 0 }); var now = performance.now(), dt = now - MH.t; clearTimeout(MH.tm); var tk = ++MH.tk;
+  var ap = function () { if (tk !== MH.tk) { return; } MH.m = m; MH.t = performance.now(); M(function (e) { e.set('mood', m); }); }; MH.n++;
+  var need = MH.m === m ? 0 : MH.m === 'chill' ? 0 : m === 'chill' ? 1000 : 450;
+  if (dt >= need) { ap(); } else { MH.d++; MH.tm = setTimeout(ap, need - dt); } } window.__mhSet = mood; window.__mhLog = function () { var MH = window.__mh || {}; return { calls: MH.n, delayed: MH.d }; }; /*MOODHOLD-END*/
 // the moose reacts to what happens: glance at a side, nod, short quips; other modules can call elgReact too
 var lookTk = 0;
 function elgReact(kind, d) {
