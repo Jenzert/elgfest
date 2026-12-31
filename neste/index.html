@@ -40056,6 +40056,52 @@ window.__s8DES = {
     if (window.__s8fun1) { window.__s8fun1.quiz = n; }
   } catch (e) {}
 })();
+/* ===== del 39 FUN2 (31.12 kveld): runde 2. Auksjon: vage «magiske» ting og ting som sto flere ganger byttet med
+   gjenstander alle kjenner fra eget liv. Gjettometer: tall alle kan (7 dverger, 100 grader) byttet med tall man faktisk må gjette.
+   Foreløpig BARE på /neste/. Av: window.__s8fun2Av=true ===== */
+(function () {
+  if (!/\/neste\//.test(location.pathname) || window.__s8fun2Av) { return; }
+  var r = { auk: 0, est: 0, skip: [] };
+  try {
+    var V = (typeof STEMME_MAP !== 'undefined' && STEMME_MAP.c) || {};
+    var kf = function (t) { return String(t).toLowerCase().replace(/[^a-z0-9æøåäöüéèáàóò]+/g, ' ').trim(); };
+    var A = {
+      'En antikk gaffel': 'Eksens hettegenser, aldri levert tilbake',
+      'En lykkestein': 'Et nyttårsforsett, nesten ubrukt',
+      'En sjelden elgefjær': 'Sjefens julebordtale, skrevet på servietter',
+      'En nøkkel som passer overalt': 'Den siste ladekabelen på festen',
+      'Et egg fra en ukjent fugl': 'En talemelding på 14 minutter',
+      'En sykkel med fem hjul': 'Et årskort på treningssenteret, brukt én gang',
+      'Verdens tyngste fjær': 'Gruppechatten fra russetida, skrevet ut',
+      'En pute fylt med drømmer': 'En Tinder-match som aldri svarte',
+      'En snømann som aldri smelter': 'Et pinlig bilde fra ungdomsskolen',
+      'En flaske med lukten av sommer': 'En IKEA-skrue som ble til overs',
+      'En forhekset tekanne': 'Pappas grillforkle med «Sjefen» på',
+      'Hattens hatt': 'Fjernkontrollen fra hytta, med teip',
+      'En sokk som finner makkeren sin selv': 'Mammas første Facebook-innlegg',
+      'Trollets ødelagte solbriller': 'Et Vipps-krav på 12 kroner fra 2019',
+      'Et kart over hytta til nissen': 'Naboens wifi-passord',
+      'En ostehøvel med to blad': 'Den siste pinnekjøttbiten'
+    };
+    var E = {
+      'Ved hvor mange grader koker vann ved havnivå?': [12, 'Hvor mange sekunder varte brødrene Wrights første flytur?', 1, 300, 'sekunder'],
+      'Hva er vanlig kroppstemperatur hos et menneske?': [1665, 'Hvor mange trappetrinn er det til toppen av Eiffeltårnet?', 100, 5000, 'trinn'],
+      'Hvor mange dalmatinere er det i den kjente Disney-filmen?': [60, 'Hvor mange prosent av kroppen din er vann, cirka?', 10, 95, '%'],
+      'Hvor mange dverger bor sammen med Snøhvit?': [10000, 'Hvor mange smaksløker har tunga di, cirka?', 100, 50000, 'smaksløker'],
+      'Hvor mange liv har en katt, ifølge ordtaket?': [80, 'Hvor gammel var den eldste som har besteget Mount Everest?', 40, 100, 'år'],
+      'Hvor mange røvere er det i eventyret om Ali Baba?': [100000, 'Hvor mange ganger slår hjertet ditt i døgnet, cirka?', 1000, 1000000, 'slag'],
+      'Hvor mange netter er det i den kjente eventyrsamlingen fra Arabia?': [3, 'Hvor mange meter høyt kan en kenguru hoppe, cirka?', 1, 10, 'meter'],
+      'Hvor mange kort er det i en kortstokk uten jokere?': [8, 'Hvor mange liter vann kan en elefant suge opp i snabelen, cirka?', 1, 50, 'liter'],
+      'Hvor mange hull har en vanlig golfbane?': [4, 'Hvor mange år brukte Michelangelo på taket i Det sixtinske kapell?', 1, 30, 'år'],
+      'Hvor mange juledager synger de om i den engelske julesangen?': [120, 'Hvor mange tonn tomater blir kastet på La Tomatina-festivalen, cirka?', 1, 500, 'tonn']
+    };
+    var have = {}; AUK_DRAW.forEach(function (x) { have[x] = 1; });
+    for (var i = 0; i < AUK_DRAW.length; i++) { var a = AUK_DRAW[i]; if (A[a] && !have[A[a]]) { if (V[kf(a)]) { r.skip.push(a); continue; } AUK_DRAW[i] = A[a]; have[A[a]] = 1; r.auk++; } }
+    var hq = {}; EST_Q.forEach(function (x) { hq[x && x[1]] = 1; });
+    for (var j = 0; j < EST_Q.length; j++) { var q = EST_Q[j] && EST_Q[j][1]; if (E[q] && !hq[E[q][1]]) { if (V[kf(q)]) { r.skip.push(q); continue; } EST_Q[j] = E[q]; hq[E[q][1]] = 1; r.est++; } }
+  } catch (e) { r.err = String(e); }
+  window.__s8fun2 = r;
+})();
 
 </script>
 <!--/SPILL8-->
