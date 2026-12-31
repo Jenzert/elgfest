@@ -41116,5 +41116,132 @@ window.__s8DES = {
   }, 400);
 })();
 
+/* ===== del 38 FUN1 (31.12): de flateste spørsmålene og dilemmaene byttet med noe folk ler av eller diskuterer.
+   Foreløpig BARE på /neste/ (fjern sperra under når testtråden har kjørt en hel kveld uten feil). Av: window.__s8fun1Av=true ===== */
+(function () {
+  if (!/\/neste\//.test(location.pathname) || window.__s8fun1Av) { return; }
+  var D = {
+    'Bare ha sommer|Bare ha vinter': ['Alltid måtte si ja til nachspiel', 'Aldri få bli med på nachspiel'],
+    'Ha en butler|Ha en sjåfør': ['Ha en butler som sladrer til mamma', 'Ha en sjåfør som bare spiller danseband'],
+    'Ha et hus i skogen|Ha et hus ved havet': ['La eksen din velge alle klærne dine i et år', 'La mamma velge alle datene dine i et år'],
+    'Bo i en iglo|Bo i en trehytte': ['Bo et år i en iglo med noen du ikke liker', 'Bo et år i en trehytte med noen som aldri slutter å prate'],
+    'Våkne i en ørken|Våkne i en snøstorm': ['Våkne på Gardermoen uten å vite hvor du skal', 'Våkne på et cruise uten å vite hvordan du kom dit'],
+    'Være en dør|Være et vindu': ['At alle eksene dine møtes og blir bestevenner', 'At alle sjefene dine møtes og sammenligner notater'],
+    'Ha en personlig kokk|Ha en personlig sjåfør': ['Få betalt for å sove', 'Få betalt for å krangle på nettet'],
+    'Aldri måtte stå i kø igjen|Aldri måtte vente på bussen igjen': ['Alltid få det siste ordet i en krangel', 'Alltid få det siste pizzastykket'],
+    'Kunne puste under vann|Kunne se i mørket': ['Vite hva alle her egentlig synes om deg', 'Aldri få vite det'],
+    'Bo på Svalbard resten av livet|Bo i Sahara resten av livet': ['Bo på Svalbard med vennene dine', 'Bo i Oslo sentrum helt alene'],
+    'Aldri kunne kjøre bil igjen|Aldri kunne fly igjen': ['Aldri kunne si nei til en drikkelek', 'Aldri få være med på en drikkelek'],
+    'Alltid vite hva klokka er uten å se|Alltid vite hvor nordover er': ['Alltid vite når noen lyver', 'Alltid klare å lyve uten å bli tatt'],
+    'Være 2 meter høy|Være 1,50 meter høy': ['Ha en knapp som skifter sang på alle fester', 'Ha en knapp som får alle til å danse i ti sekunder'],
+    'Kunne snakke med planter|Kunne snakke med maskiner': ['Bli venn med alle på festen', 'Bli husket av alle på festen'],
+    'Bo i en fyrlykt|Bo i et tre': ['At mamma finner Tinder-profilen din', 'At sjefen finner TikTok-kontoen din'],
+    'Bare spise frokost resten av livet|Bare spise middag resten av livet': ['Bare kunne spise mat fra bensinstasjonen', 'Bare kunne spise flymat'],
+    'Være verdens beste kokk|Være verdens beste danser': ['Alltid være den som havner på nachspiel', 'Alltid være den som sovner før vorset er over'],
+    'Leve 200 år som en skilpadde|Leve 20 år som en ørn': ['Ha bursdag på nyttårsaften', 'Ha bursdag på julaften'],
+    'Bo på en hytte uten naboer|Bo midt i sentrum': ['Kunne spole tilbake fem minutter én gang hver kveld', 'Kunne slette ett bilde fra alles mobiler hver kveld'],
+    'Gratis taxi hjem for alltid|Gratis pizza for alltid': ['Være på vors med bare kollegaer', 'Være på vors med bare familien'],
+    'Ha en elg som nabo|Ha svigermor som nabo': ['Holde tale i bryllupet til eksen', 'Være forlover for en du ikke liker'],
+    'Leve med hikke hver morgen|Leve med nysing hver kveld': ['At alt du synger i dusjen blir lagt ut', 'At alle talemeldingene dine blir spilt høyt på jobben'],
+    'Alltid ha sand i skoene|Alltid ha én våt sokk': ['Glemme navnet på den du klinte med', 'At den du klinte med glemmer ditt'],
+    'Gå med våte sokker en hel dag|Ha sand i skoene en hel dag': ['Ha 10 000 følgere som hater deg', 'Ha 10 følgere som elsker deg'],
+    'Ha mobilen på 1 % for alltid|Ha en sneglete PC for alltid': ['Vinne en Grammy, men alle tror den er kjøpt', 'Aldri vinne noe, men alle synes du er rå'],
+    'Ha mobilen på 5 % hele tiden|Ha bare 3G resten av livet': ['Gi sjefen passordet ditt', 'Gi mamma passordet ditt'],
+    'Alltid lukte litt brunost|Alltid lukte litt bålrøyk': ['Bli kjent som den som alltid gråter på fest', 'Bli kjent som den som alltid krangler på fest'],
+    'At alle hører tankene dine ett minutt hver dag|At alle ser nettleserhistorikken din én gang i året': ['Få se hvem som har stalket profilen din', 'Aldri bli tatt i å stalke noen'],
+    'Synge alt du sier|Danse hver gang du går': ['Være kjæresten til en kjendis ingen liker', 'Være singel og helt ukjent'],
+    'Bare kunne høre på dansebandmusikk|Bare kunne høre på rap fra 1999': ['Alltid måtte velge musikken på fest', 'Aldri få velge musikken på fest'],
+    'Leve uten musikk|Leve uten film og serier': ['Ha et bilde fra russetida på storskjerm', 'Ha et bilde fra ungdomsskolen på storskjerm'],
+    'Alltid være litt for varm|Alltid være litt for kald': ['Være den eneste som kom i kostyme', 'Være den eneste som ikke kom i kostyme'],
+    'Aldri kunne bruke mobilen igjen|Aldri kunne se på TV igjen': ['Miste mobilen på hver fest', 'Alltid måtte låne mobilen til mamma']
+  };
+  var W = {
+    'Hvem ville klart seg best som spion?': 'Hvem har en skjermdump de aldri burde vist noen?',
+    'Hvem blir en god pensjonist?': 'Hvem i gjengen får barn først?',
+    'Hvem ville vunnet en gåtefestival?': 'Hvem ville giftet seg med den første som sa ja?',
+    'Hvem ville blitt borgermester i en liten bygd?': 'Hvem havner i Facebook-gruppa til borettslaget etter i kveld?',
+    'Hvem ville lært seg kinesisk på en sommer?': 'Hvem pynter mest på historiene sine?',
+    'Hvem ville vært den beste naboen?': 'Hvem er den verste å ha vegg i vegg med?',
+    'Hvem ville bodd på en båt hvis de kunne?': 'Hvem ender opp med eksen sin igjen?',
+    'Hvem bestiller alltid det samme på restaurant?': 'Hvem sender maten tilbake på restaurant?',
+    'Hvem gir de beste gavene?': 'Hvem har gitt bort en gave de selv har fått, til den som ga den?',
+    'Hvem ville vært den beste programlederen?': 'Hvem ville blitt kastet ut av en TV-quiz for juks?',
+    'Hvem ville vunnet Mesternes mester?': 'Hvem har grått på fest bare fordi noen var snille?',
+    'Hvem ville vunnet «Skal vi danse»?': 'Hvem har en dansemove de tror er mye bedre enn den er?',
+    'Hvem ville skrevet den beste julesangen?': 'Hvem bryter nyttårsforsettet sitt før 2. januar?',
+    'Hvem ville vunnet en duell i sjakk med elgen?': 'Hvem jukser i brettspill og nekter for det?',
+    'Hvem ville blitt beste venn med elgen?': 'Hvem kysser en tilfeldig person når klokka slår tolv?',
+    'Hvem ville blitt forfremmet i hæren hvis hen var en bjørn?': 'Hvem har latet som de var syke for å slippe en fest?',
+    'Hvem ville blitt saksøkt for å være for lik seg selv?': 'Hvem har sagt «jeg elsker deg» altfor tidlig?',
+    'Hvem har tatt flest selfies i dag?': 'Hvem har redigert et bilde så mye at de ikke ligner seg selv?',
+    'Hvem har flest åpne faner i nettleseren?': 'Hvem har sagt «jeg er ikke sjalu» og vært sjalu?',
+    'Hvem sender talemeldinger som varer over fem minutter?': 'Hvem sier «jeg er ikke full» mest overbevisende?',
+    'Hvem har den rareste tingen i vesken eller lomma akkurat nå?': 'Hvem har vippset for noe de skammer seg over?',
+    'Hvem har mest sannsynlig en hemmelig konto bare for kattebilder?': 'Hvem har et hemmelig crush i dette rommet?',
+    'Hvem ville kjøpt noe dumt på et nattlig impulskjøp?': 'Hvem har kranglet med fremmede i et kommentarfelt?'
+  };
+  var P = {
+    'En ny norsk tradisjon': ['Det du egentlig lover deg selv i nyttårsforsettet', ['«Jeg skal begynne å jogge.» Nei.', 'Drikke mindre. Fra 2. januar.', 'Svare på meldinger. Kanskje.']],
+    'Navnet på et skikkelig dårlig band': ['Det du sier når klokka slår tolv og du ikke har noen å kysse', ['«Jeg kysser bare elgen, jeg.»', '«Godt nytt år, kjøleskap.»', '«Jeg er så glad i fyrverkeri.»']],
+    'Et dårlig navn på et nytt parfymemerke': ['Den verste raketten du kan kjøpe på bensinstasjonen', ['«Nabokrangel 3000».', 'Den som bare piper.', '«Bare røyk og skam».']],
+    'Et dårlig navn på en ny julebrus': ['Det verste å si når noen viser deg kjæresten sin', ['«Å. Han igjen.»', '«Hun ligner jo eksen din.»', '«Hvor lenge har dere vært sammen?» … «Ok, da.»']],
+    'En ny regel som burde gjelde på alle vors': ['Det sjefen ikke må få vite om i kveld', ['At vi drakk vinen hans.', 'Alt. Absolutt alt.', 'At jeg er syk i morgen.']],
+    'En dårlig ting å si i et frieri': ['Det verste å rope når alle skåler ved midnatt', ['«Skål for eksen min!»', '«Hvem tok rakettene mine?»', '«Jeg har en kunngjøring …»']],
+    'Det din gamle Nokia egentlig savner': ['Det mobilen din tenker når du åpner Tinder klokka tre', ['«Ikke igjen.»', '«Jeg slår meg av nå. For din skyld.»', '«Batteriet er tomt. Moralen også.»']],
+    'Det verste du kan si til frisøren mens hen klipper': ['Det du sier for å få folk til å gå hjem fra vorset ditt', ['«Naboen har ringt politiet. Igjen.»', '«Jeg har tidligvakt. I fjøset.»', '«Skal vi ta en rask runde med støvsugeren?»']],
+    'Det verste å skrive i gjesteboka på hytta': ['Den verste måten å slå opp på', ['Talemelding på tolv minutter.', 'Endret Facebook-status først.', 'Sendte elgen.']],
+    'Den egentlige grunnen til at dinosaurene døde ut': ['Den verste personen å sitte ved siden av på flyet', ['En som har med seg surstrømming.', 'En som viser deg alle feriebildene.', 'Eksen din. Med ny kjæreste.']],
+    'Det verste å høre fra naboen gjennom veggen': ['Det bestemor egentlig mener med «Har du fått deg kjæreste?»', ['«Jeg vil ha oldebarn. Nå.»', '«Ikke han samme som i fjor, håper jeg.»', '«Du blir ikke yngre, vennen.»']],
+    'Det verste du kan si når du møter svigerforeldrene for første gang': ['Det eneste du husker fra forrige nyttårsaften', ['En rakett. Og en ambulanse.', 'At jeg kysset en lyktestolpe.', 'Ingenting. Absolutt ingenting.']]
+  };
+  var S = {
+    'Hvilken lyd hater du mest?': ['Hva er det mest pinlige du har gjort på nyttårsaften?', ['Gråt da klokka slo tolv', 'Sovnet før midnatt', 'Kysset feil person', 'Sendte «godt nytt år» til eksen']],
+    'Hva gjør deg sur på en mandag?': ['Hvilket nyttårsforsett har du aldri klart å holde?', ['Slutte å snuse', 'Trene tre ganger i uka', 'Svare på meldinger', 'Legge meg før midnatt']],
+    'Hva er ditt mest brukte emoji?': ['Hva løy du sist om i en melding?', ['«Er på vei!»', '«Haha, så morsomt»', '«Så den akkurat nå»', '«Mobilen var død»']],
+    'Hva er den siste sangen du hørte på?': ['Hva tenkte du først om noen i dette rommet?', ['At hen var skummel', 'At hen var kjedelig', 'At vi aldri ville bli venner', 'At hen var full']],
+    'Hva er det første du merker hos et nytt menneske?': ['Hva er det dummeste du har sagt for å virke smart?', ['At jeg leser Dostojevskij', 'At jeg skjønner krypto', 'At jeg liker jazz', 'At jeg har bodd i Paris']],
+    'Hvilken app bruker du altfor mye?': ['Hva er det kleineste du har gjort i et Teams-møte?', ['Glemte å slå av kameraet på do', 'Snakket om sjefen med lyden på', 'Sovnet', 'Spiste taco foran hele avdelingen']],
+    'Hva skulle du ønske noen ga deg til jul?': ['Hva er det største du har tapt på et veddemål?', ['Hele lønna', 'Håret mitt', 'Måtte gå i kjole på jobb', 'Bilen til pappa']],
+    'Hva var drømmeyrket ditt som barn?': ['Hva er den dårligste ideen du har sagt ja til?', ['Å dra på Syden med eksen', 'Å klippe meg selv', 'Å kjøpe en båt', 'Å bli med på maraton']],
+    'Hva ville du gjort med en million?': ['Hva har du gjort som du håper ingen her vet?', ['Lest dagboka til søsteren min', 'Kastet opp i en blomsterpotte her', 'Snakket stygt om noen her', 'Likt et gammelt bilde av noen her']],
+    'Hva ville du gjort hvis du var konge i en dag?': ['Hva er det mest bortskjemte du fortsatt gjør?', ['Mamma vasker klærne mine', 'Jeg kan ikke koke egg', 'Pappa betaler mobilen min', 'Jeg har aldri vasket et vindu']],
+    'Hvilken kjendis ville du helst vært bestevenn med?': ['Hva er den dyreste fyllefeilen du har gjort?', ['Kjøpte flybillett til Spania', 'Mistet mobilen i et vann', 'Taxi til Lillehammer', 'Bestilte en trampoline på nett']],
+    'Hva ville du døpt en båt?': ['Hva er det mest irriterende en venn har gjort mot deg?', ['Spoilet slutten på en serie', 'Leste meldingene mine', 'Datet eksen min', 'Spiste maten min i kjøleskapet']],
+    'Hvis du var et pålegg, hva ville du vært?': ['Hva er den verste meldingen du har fått?', ['«Vi må snakke.»', '«Ring meg. Nå.»', '«Hvem er dette?»', '«Mamma har lært seg emojier»']],
+    'Hvilken lyd ville du sagt hvis du var et dyr?': ['Hva har du sagt til en dørvakt for å komme inn?', ['At jeg kjenner eieren', 'At kjæresten min er der inne', 'At jeg er DJ-en', 'At jeg bare skal hente jakka']],
+    'Hva er det beste rådet du har fått?': ['Hva er det første du gjør når du våkner med bakrus?', ['Sjekker hva jeg har sendt', 'Ber alle om unnskyldning', 'Spiser en hel pizza', 'Later som jeg er syk']],
+    'Hvilken film kan du se hundre ganger?': ['Hvilken serie later du som du ikke ser på?', ['Paradise Hotel', 'Ex on the Beach', 'Farmen', 'Gift ved første blikk']]
+  };
+  var R = {
+    'Den som sjekker mobilen utenom spillet, tar 1. Elgen ser deg.': 'Den som nevner eksen sin før neste slurkerunde, tar 2.',
+    'Ingen får si «jeg». Si «denne elgen» i stedet. Feil koster 1.': 'Alle snakker om seg selv i tredjeperson til neste slurkerunde. Feil koster 1.',
+    'Den som sier et tall høyt, tar 1. Bruk fingrene.': 'Får du en melding før neste slurkerunde, må du lese den høyt eller ta 2.',
+    'Alle må snakke med lav stemme. Den som roper, tar 1.': 'Alle må stå når de drikker. Den som drikker sittende, tar 1 til.',
+    'Bare tommel og lillefinger på glasset. Feil grep koster 1.': 'Alle må gi noen et kompliment før de drikker. Glemmer du det, tar du 1.'
+  };
+  var r = { dilem: 0, who: 0, prompts: 0, skrev: 0, regler: 0, skip: [], dup: [] };
+  try {
+    var V = (typeof STEMME_MAP !== 'undefined' && STEMME_MAP.c) || {};
+    var kf = function (t) { return String(t).toLowerCase().replace(/[^a-z0-9æøåäöüéèáàóò]+/g, ' ').trim(); };
+    var sw = function (arr, map, get, key, txt) {
+      if (!Array.isArray(arr)) { return; }
+      var have = {}; arr.forEach(function (x) { have[txt(x)] = 1; });
+      for (var i = 0; i < arr.length; i++) {
+        var q = get(arr[i]); if (!q || !map[q]) { continue; }
+        var vq = txt(arr[i]); if (V[kf(vq)]) { r.skip.push(vq); continue; }
+        var nw = map[q], nt = txt(nw); if (have[nt]) { r.dup.push(nt); continue; }
+        arr[i] = nw; have[nt] = 1; r[key]++; delete map[q];
+      }
+    };
+    var id = function (x) { return x; }, f0 = function (x) { return x && x[0]; };
+    sw(DILEM, D, function (x) { return x && x[0] + '|' + x[1]; }, 'dilem', f0);
+    sw(WHO_Q, W, id, 'who', id);
+    sw(PROMPTS, P, f0, 'prompts', f0);
+    sw(SKREV_Q, S, f0, 'skrev', f0);
+    var A = window.__elg && window.__elg.S8A; if (A) { sw(A.FM_RULES, R, id, 'regler', id); }
+  } catch (e) { r.err = String(e); }
+  window.__s8fun1 = r;
+})();
+
 </script>
 <!--/SPILL8-->
