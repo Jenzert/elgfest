@@ -10736,7 +10736,7 @@ dq.o.forEach(function (x, n) { if (mine3 && normT(x) === mine3) { return; } var 
 timeline(ph); return;
 }
 ph = shell(); var rk = rank();
-if (ps.ph === 'end' && rk) { var ce = centerMsg(ph, null, rk[0] === 1 ? (S.ps.pl.filter(function (q) { return q.s === rk[1]; }).length > 1 ? 'Delt førsteplass!' : 'Du vant ' + ((typeof GAMES !== 'undefined' && GAMES.filter(function (g) { return g.id === S.ps.g; })[0] || {}).name || 'spillet') + '!') : /*RES1*/ rk[0] === 2 ? 'Sølv! Så nære.' : rk[0] === 3 ? 'Bronse! Du er på pallen.' : rk[0] === rk[2] ? 'Sist, men med stil.' : 'Midt i flokken.', rk[1] + ' poeng. Se på TV-en.'); ce.classList.add('pend', 'pr' + Math.min(rk[0], 4)); var ea = figEl(m.a, rk[0] === 1 ? 'happy' : rk[0] === rk[2] ? 'sad' : 'wow', 202, m.c); ea.classList.add('pava'); if (rk[0] === 1) { ea.classList.add('act-hop'); } var med = h('div', 'pmed ' + (rk[0] <= 3 ? 'pmedm' : 'pmedn'), rk[0] <= 3 ? ['🥇', '🥈', '🥉'][rk[0] - 1] : rk[0] + '.'); ce.insertBefore(med, ce.firstChild); ce.insertBefore(ea, ce.firstChild); if (window.__endBoard) { try { window.__endBoard(ce, S.ps, S.key); } catch (e) {} }
+if (ps.ph === 'end' && rk) { var ce = centerMsg(ph, null, rk[0] === 1 ? (S.ps.pl.filter(function (q) { return q.s === rk[1]; }).length > 1 ? 'Delt førsteplass!' : 'Du vant ' + ((typeof GAMES !== 'undefined' && GAMES.filter(function (g) { return g.id === S.ps.g; })[0] || {}).name || 'spillet') + '!') : /*RES1*/ rk[0] > 1 && rk[2] >= 4 && rk[1] === Math.min.apply(null, S.ps.pl.map(function (q) { return q.s; })) ? 'Sist, men med stil.' /*SOFA1: delt sisteplass er ikke «bronse på pallen»*/ : rk[0] === 2 ? 'Sølv! Så nære.' : rk[0] === 3 ? 'Bronse! Du er på pallen.' : rk[0] === rk[2] ? 'Sist, men med stil.' : 'Midt i flokken.', rk[1] + ' poeng. Se på TV-en.'); ce.classList.add('pend', 'pr' + Math.min(rk[0], 4)); var ea = figEl(m.a, rk[0] === 1 ? 'happy' : rk[0] === rk[2] ? 'sad' : 'wow', 202, m.c); ea.classList.add('pava'); if (rk[0] === 1) { ea.classList.add('act-hop'); } var lastM = rk[0] > 1 && rk[2] >= 4 && rk[1] === Math.min.apply(null, S.ps.pl.map(function (q) { return q.s; })), med = h('div', 'pmed ' + (rk[0] <= 3 && !lastM ? 'pmedm' : 'pmedn'), rk[0] <= 3 && !lastM ? ['🥇', '🥈', '🥉'][rk[0] - 1] : rk[0] + '.'); /*SOFA1*/ ce.insertBefore(med, ce.firstChild); ce.insertBefore(ea, ce.firstChild); if (window.__endBoard) { try { window.__endBoard(ce, S.ps, S.key); } catch (e) {} }
  if (ps.vip === S.key) { var eb = h('div', 'vipb vipe'); eb.appendChild(h('div', 'vipt', '👑 Sjefen bestemmer')); var er = h('div', 'viper'); [['again', 'Spill igjen'], ['next', ps.nxn ? 'Neste: ' + ps.nxn + '\u00a0→' : 'Neste spill\u00a0→']].forEach(function (x, xi) { var bt = h('button', xi ? 'send vipgo' : 'btn2', x[1]); bt.type = 'button'; bt.addEventListener('click', function () { S.ebN = (S.ebN || 0) + 1; send({ eb: { n: S.ebN, a: x[0] } }); Array.prototype.forEach.call(er.children, function (c) { c.disabled = true; }); }); er.appendChild(bt); }); eb.appendChild(er); ce.appendChild(eb); }
  if (rk[0] === rk[2] && rk[2] > 2) { ce.appendChild(h('p', 'pnext', 'Elgen syns du kjempet godt. Nesten.')); }
  (ps.aw || []).forEach(function (x) { if (x.k !== S.key) { return; } var aw = h('div', 'paw'); aw.appendChild(h('span', null, x.e)); var at = h('div'); at.appendChild(h('b', null, 'Du vant prisen ' + x.t + '!')); at.appendChild(h('small', null, x.d)); aw.appendChild(at); ce.appendChild(aw); if (navigator.vibrate) { try { navigator.vibrate([30, 60, 30]); } catch (e) {} } });
@@ -14293,7 +14293,7 @@ function awPick() { var used = {}, out = [], pl = H.players.filter(function (p) 
  var defs = shuffle([['⚡', 'Lynstarten', function (a) { return a.n > 1 ? a.first || 0 : 0; }, 0, function (v) { return '+' + v + ' i første runde'; }], ['🏁', 'Sluttspurten', function (a) { return a.n > 1 ? a.lastG || 0 : 0; }, 0, function (v) { return '+' + v + ' i siste runde'; }]]).concat([['🚀', 'Rakettrunden', function (a) { return a.best; }, 0, function (v) { return '+' + v + ' poeng på én runde'; }], ['📈', 'Comebacket', function (a) { return a.n > 1 ? a.worst - a.last : 0; }, 0, function (v) { return 'Klatret ' + v + (v === 1 ? ' plass' : ' plasser'); }], ['🎯', 'Stødig som en elg', function (a) { return a.hits + a.hits / 100; }, 0.5, function (v) { v = Math.floor(v); return 'Poeng i ' + v + (v === 1 ? ' runde' : ' runder'); }], ['🌲', 'Konglejegeren', function (a, p) { return p.kfc || 0; }, 0, function (v) { return v === 1 ? 'Fant kongla' : 'Fant kongla ' + v + ' ganger'; }], ['🪀', 'Jojo-elgen', function (a) { return a.sw || 0; }, 2, function (v) { return 'Byttet plass ' + v + ' ganger'; }], ['🥈', 'Så nære', function (a, p) { if (a.last !== 2) { return 0; } var w = Math.max.apply(null, H.players.map(function (o) { return o.s; })), g = w - p.s; return g > 0 && g <= 800 ? 100000 - g : 0; }, 0, function (v) { return 'Bare ' + (100000 - v) + ' poeng fra seieren'; }], ['🧊', 'Kald som is', function (a) { return a.zero; }, 0, function (v) { return v === 1 ? 'Én runde uten poeng' : v + ' runder uten poeng'; }]]); defs = shuffle(defs.filter(function (d) { return d[1] !== 'Kald som is'; })).concat(defs.filter(function (d) { return d[1] === 'Kald som is'; }));
  var AWL = window.__awLast || {}; defs = defs.filter(function (d) { return !AWL[d[1]]; }).concat(defs.filter(function (d) { return AWL[d[1]]; })); /*AWV1: priser fra forrige spill bakerst, så de ikke går igjen*/
  defs.forEach(function (d) { if (out.length >= Math.min(3, pl.length)) { return; } var r = top(d[2], d[3]); if (r) { out.push({ k: r.p.k, e: d[0], t: d[1], d: d[4](r.v) }); } }); window.__awLast = {}; out.forEach(function (o) { window.__awLast[o.t] = 1; }); return out; }
-async function awards() { var box = $('awBox'); box.textContent = ''; var list = awPick(); H.awd = list; if (!list.length) { return; } pushState(); if (kinoOk()) { try { await kinoAwards(list); } catch (e) { if (e === 'stop') { return; } } if (H.phase !== 'end') { return; } } box.appendChild(h('div', 'awh', 'Kveldens priser')); for (var i = 0; i < list.length; i++) { if (H.phase !== 'end') { return; } var x = list[i], p = P(x.k); if (!p) { continue; } var c = h('div', 'awc'); c.style.setProperty('--pc', p.c); c.appendChild(h('span', 'awe', x.e)); var fa = figEl(p.a, 'happy', 58, p.c); fa.classList.add('awa'); c.appendChild(fa); var tx = h('div', 'awt'); tx.appendChild(h('b', null, x.t)); tx.appendChild(h('span', 'awn', p.n)); tx.appendChild(h('small', null, x.d)); c.appendChild(tx); box.appendChild(c); SFX.play('sting'); await wait(900); } }
+async function awards() { var box = $('awBox'); box.textContent = ''; var list = awPick(); H.awd = list; if (!list.length) { return; } pushState(); if (kinoOk()) { try { await kinoAwards(list); } catch (e) { if (e === 'stop') { return; } } if (H.phase !== 'end') { return; } } box.appendChild(h('div', 'awh', 'Priser · ' + (gameById(H.game) || {}).name)); /*SOFA1: prisene gjelder bare dette spillet*/ for (var i = 0; i < list.length; i++) { if (H.phase !== 'end') { return; } var x = list[i], p = P(x.k); if (!p) { continue; } var c = h('div', 'awc'); c.style.setProperty('--pc', p.c); c.appendChild(h('span', 'awe', x.e)); var fa = figEl(p.a, 'happy', 58, p.c); fa.classList.add('awa'); c.appendChild(fa); var tx = h('div', 'awt'); tx.appendChild(h('b', null, x.t)); tx.appendChild(h('span', 'awn', p.n)); tx.appendChild(h('small', null, x.d)); c.appendChild(tx); box.appendChild(c); SFX.play('sting'); await wait(900); } }
 function countNum(el, from, to, ms) { var t0 = performance.now(); (function f(t) { var u = Math.max(0, Math.min(1, (t - t0) / T(ms))); el.textContent = Math.round(from + (to - from) * (1 - Math.pow(1 - u, 3))); if (u < 1) { requestAnimationFrame(f); } })(t0); }
 async function curtain(label, sub) { var c = $('curtain'); c.querySelector('b').textContent = label || ''; c.querySelector('small').textContent = sub || ''; c.classList.remove('lab'); c.classList.add('shut'); SFX.play('whoosh'); await wait(800); if (label) { c.classList.add('lab'); SFX.play('drum', 1.4); if (KON.ok() && Math.random() < 0.3) { H.konT = Date.now(); var kc = KON.el(280, 'wave'); kc.classList.add('kcurt'); c.appendChild(kc); setTimeout(function () { kc.remove(); }, 3100); } await wait(1700); SFX.play('sting'); await wait(700); } }
 function curtainOpen() { kinoWinnerOut(); var c = $('curtain'); c.classList.remove('lab'); c.classList.remove('shut'); SFX.play('whoosh'); }
@@ -31250,6 +31250,14 @@ html.dgVoteBig #wStage .fig.dgSpTop > .fc{scale:1.9;background:#FFD166;color:#1A
 /*LOB2c*/
 html.dgVipBarOn #phone{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 @media (max-width:360px){#dgVipBar.go{padding:11px 10px 11px 12px;gap:8px}#dgVipBar.go span{font-size:22px}#dgVipBar.go b{font-size:16px;white-space:nowrap}#dgVipBar.go small.dgVbSw{font-size:12px;padding:6px 8px}}
+/*SOFA2*/
+#phone .vipb.vipe .dgEbPick{display:block;width:100%;margin-top:10px;padding:10px 8px;border:0;border-radius:12px;background:transparent;color:#FFD166;font:inherit;font-weight:800;font-size:15px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+#phone .vipb.vipe .dgEbPick span{opacity:.6;text-decoration:none;display:inline-block;margin:0 4px}
+#phone .vipb.vipe .dgEbPick:disabled{opacity:.45}
+/*SOFA1: per-spill-prisene på TV-ens sluttskjerm leses fra sofaen*/
+#awBox{scale:.88}
+#awBox .awt small{font-size:14.5px;opacity:.85;line-height:1.2}
+#awBox .awn{font-size:16px}
 
 </style>
 <script id="studioJs">/* STUDIO: legger studio-lagene inn i #stage .bg og slår dem på utenfor lobbyen */
@@ -36633,6 +36641,26 @@ window.__s8GT = Object.assign(window.__s8GT || {}, {
       } catch (e) {}
     }, 250);
   }
+})();
+/*SOFA2: sjefens sluttskjerm – i tillegg til «Spill igjen» og «Neste» en tydelig vei til et annet spill eller kveldens slutt («☰ Velg annet spill · Kveldens priser»): TV-en går til lobbyen uten auto-start*/
+(function () {
+  var TV = /tv/.test(location.hash) || (!/mobil|phone/.test(location.hash) && !window.matchMedia('(max-width: 700px)').matches);
+  if (TV) {
+    var w0 = setInterval(function () { if (!window.__elg || !window.__elg.H) { return; } clearInterval(w0);
+      var prev = window.__inX; window.__inX = function (k, pr, H, vk) { if (pr && pr.eb && pr.eb.a === 'pick' && H.phase === 'end' && k === vk) { var p = H.players.filter(function (q) { return q.k === k; })[0]; if (p && typeof pr.eb.n === 'number' && pr.eb.n > (p.ebN || 0)) { if (!window.__sofa2Hold) { window.__sofa2Hold = 1; window.__ikkeAutoStart0 = window.__ikkeAutoStart; window.__ikkeAutoStart = true; var iv = setInterval(function () { if (H.phase !== 'end') { clearInterval(iv); setTimeout(function () { window.__ikkeAutoStart = window.__ikkeAutoStart0; window.__sofa2Hold = 0; }, 3000); } }, 300); } } } if (prev) { prev(k, pr, H, vk); } };
+    }, 500);
+    return;
+  }
+  setInterval(function () {
+    try {
+      if (window.__sofa2Av) { return; }
+      var S = window.__phS, ps = S && S.ps; if (!ps || ps.ph !== 'end' || ps.vip !== S.key) { return; }
+      var eb = document.querySelector('#phone .vipb.vipe'); if (!eb || eb.querySelector('.dgEbPick')) { return; }
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'dgEbPick'; b.innerHTML = '☰ Velg annet spill <span>·</span> Kveldens priser';
+      b.addEventListener('click', function () { S.ebN = (S.ebN || 0) + 1; try { window.__phSend({ eb: { n: S.ebN, a: 'pick' } }); } catch (e) {} [].forEach.call(eb.querySelectorAll('button'), function (c) { c.disabled = true; }); });
+      eb.appendChild(b);
+    } catch (e) {}
+  }, 400);
 })();
 
 </script>
