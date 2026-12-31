@@ -31263,6 +31263,8 @@ html.dgVipBarOn #phone{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px
 /*AUKR1: lange skattenavn på kvitteringen brytes over linjer i stedet for å kuttes*/
 .dgAuR{align-items:baseline}
 .dgAuR b{white-space:normal;overflow:visible;text-overflow:clip;max-width:68%;overflow-wrap:anywhere;hyphens:auto}
+/*DLM6: på lave mobiler (SE) får eget valg alle linjene, det andre kortet holdes på to*/
+@media (max-height:620px){.dgDmC.me b{-webkit-line-clamp:4;font-size:12.5px}}
 
 </style>
 <script id="studioJs">/* STUDIO: legger studio-lagene inn i #stage .bg og slår dem på utenfor lobbyen */
