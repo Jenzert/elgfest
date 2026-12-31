@@ -10949,14 +10949,17 @@ if (Array.isArray(txt)) { txt = pick(txt); }
 var tk = ++sayTok, wasOn = bubble.classList.contains('on'); bubble.textContent = ''; bubble.setAttribute('aria-label', txt); bubble.classList.add('on'); if (wasOn) { bubble.classList.remove('swap'); requestAnimationFrame(function () { requestAnimationFrame(function () { if (tk === sayTok) { bubble.classList.add('swap'); } }); }); } /*JEVN2: ingen tvungen omberegning av hele siden*/
 var ci = 0, bv = document.createTextNode(''), br = document.createElement('span'); br.className = 'brest'; br.textContent = txt; bubble.textContent = ''; bubble.appendChild(bv); bubble.appendChild(br);
 (function type() { if (tk !== sayTok) { return; } ci = Math.min(txt.length, ci + 2); bv.data = txt.slice(0, ci); if (ci < txt.length) { br.firstChild.data = txt.slice(ci); setTimeout(type, 28); } else { bubble.textContent = txt; } })(); /*JEVN3: skriver i eksisterende tekstnoder i stedet for å bygge nye 35 ganger i sekundet*/
-M(function (e) { e.set('talking', true); if (mood) { e.set('mood', mood); } });
+M(function (e) { e.set('talking', true); }); /*MOODHOLD-SAY*/ if (mood) { if (window.__mhSet && !window.__ikkeMoodHold) { window.__mhSet(mood); } else { M(function (e) { e.set('mood', mood); }); } } /*MOODHOLD-SAY-END*/
 var talk = Math.min(5200, 600 + txt.length * 55);
 var vd = typeof STEMME !== 'undefined' ? STEMME.play(txt) : 0; if (vd) { talk = Math.max(talk * 0.5, vd * 1000 + 120); }
 setTimeout(function () { if (tk === sayTok) { M(function (e) { e.set('talking', false); }); } }, talk);
 setTimeout(function () { if (tk === sayTok) { bubble.classList.remove('on'); } }, talk + (hold || 2600));
 /*ELGSPILL-SAY*/ try { if (window.__elgSayNow) { window.__elgSayNow(txt, talk / 1000); } } catch (e) {} /*ELGSPILL-SAY-END*/ /*ELGLIV-SAYT*/ return talk;
 }
-function mood(m) { M(function (e) { e.set('mood', m); }); }
+function mood(m) { /*MOODHOLD*/ if (window.__ikkeMoodHold || typeof performance === 'undefined') { M(function (e) { e.set('mood', m); }); return; } var MH = window.__mh || (window.__mh = { m: 'chill', t: 0, tm: 0, tk: 0, n: 0, d: 0 }); var now = performance.now(), dt = now - MH.t; clearTimeout(MH.tm); var tk = ++MH.tk;
+  var ap = function () { if (tk !== MH.tk) { return; } MH.m = m; MH.t = performance.now(); M(function (e) { e.set('mood', m); }); }; MH.n++;
+  var need = MH.m === m ? 0 : MH.m === 'chill' ? 0 : m === 'chill' ? 1000 : 450;
+  if (dt >= need) { ap(); } else { MH.d++; MH.tm = setTimeout(ap, need - dt); } } window.__mhSet = mood; window.__mhLog = function () { var MH = window.__mh || {}; return { calls: MH.n, delayed: MH.d }; }; /*MOODHOLD-END*/
 // the moose reacts to what happens: glance at a side, nod, short quips; other modules can call elgReact too
 var lookTk = 0;
 function elgReact(kind, d) {
@@ -11003,6 +11006,29 @@ function erTick() {
   var tr = document.querySelector('#s-bingo .ball.truth, #s-draw .dopt.truth, #s-draw .dopt.sant, .vt.lurt, .bfool'); if (tr && !ER.tru) { ER.tru = 1; setTimeout(function () { erRun([['sjokk', 700], ['ler', 1800]], 'bloff', null, 6000); }, 400); } else if (!tr) { ER.tru = 0; }
 }
 if (!erPH) { setInterval(function () { try { erTick(); } catch (e) { window.__erErr = String(e && e.message); } }, 500); }
+/*ELGFOLG*/ var EF = { ph: '', t: 0, n: 0, end: 0, seen: [], log: [] };
+function efSet() { var out = [], all = document.querySelectorAll('#stage .figw[data-c]'); for (var q = 0; q < all.length; q++) { var e = all[q]; if (e.closest('#sideFrame, #phone, #s-lobby')) { continue; } if (e.classList.contains('pz') || e.querySelector('.pzk') || (e._pzT && e._pzT > (ER.phT || 0))) { out.push(e); } } return out; }
+function efX(e) { var r = e.getBoundingClientRect(); return r.width > 10 ? Math.max(-1, Math.min(1, ((r.left + r.width / 2) / innerWidth - 0.5) * 2.2)) : 0; }
+function efRun(seq, why) { var ok = erRun(seq, why); if (ok) { EF.log.push([Math.round(performance.now() / 100) / 10, H.phase, why]); if (EF.log.length > 60) { EF.log.shift(); } } return ok; }
+window.__efLog = function () { return EF.log.slice(); }; window.__efTest = function (k) { ER.next = 0; var S = { tenk: [['tenke', 4000]], svar: [['lur', 4000]], tid: [['sjokk', 4000]], alle: [['jubel', 4000]] }[k]; if (k === 'svar') { elgReact('look', 0.6); elgReact('nod'); } return S ? erRun(S, 'test-' + k) : false; };
+function efTick() {
+  if (erPH || window.__ikkeElgFolg || window.__ikkeElgReak || document.hidden || !H || !H.players || H.players.length < 2) { return; }
+  var now = Date.now(), ph = H.phase;
+  if (INPUT_PH.indexOf(ph) < 0 || ph === 'rnight' || ph === 'rplay') { EF.ph = ph; return; }
+  if (ph !== EF.ph) { EF.ph = ph; EF.t = now; EF.n = 0; EF.end = 0; EF.seen = efSet(); return; }
+  if (now - EF.t < 2500) { EF.seen = efSet(); return; }
+  var cur = efSet(), fresh = null; cur.forEach(function (e) { if (EF.seen.indexOf(e) < 0) { fresh = e; } }); EF.seen = cur;
+  var nP = H.players.length, left = H.endsAt ? H.endsAt - now : 1e9;
+  if (fresh && erQuiet() && now >= ER.next) { EF.n = now; elgReact('look', efX(fresh)); elgReact('nod');
+    if (cur.length >= nP) { efRun([['jubel', 1400]], 'folg-alle'); }
+    else if (Math.random() < 0.55) { efRun([[['lur', 'tunge', 'ler'][Math.floor(Math.random() * 3)], 1000]], 'folg-svar'); }
+    else { ER.next = now + 1800; EF.log.push([Math.round(performance.now() / 100) / 10, ph, 'folg-nikk']); }
+    return; }
+  if (!EF.end && left < 5200 && left > 900 && cur.length < nP) { if (efRun([['sjokk', 600], ['tenke', 1700]], 'folg-tid')) { EF.end = 1; } return; }
+  if (now - Math.max(EF.n, EF.t) > 6000 && left > 7500 && cur.length < nP) { if (efRun(Math.random() < 0.5 ? [['tenke', 2400]] : [['lur', 800], ['tenke', 1600]], 'folg-tenk')) { EF.n = now; elgReact('look', (Math.random() * 2 - 1) * 0.8); } }
+}
+if (!erPH) { setInterval(function () { try { efTick(); } catch (e) { window.__efErr = String(e && e.message); } }, 500); }
+/*ELGFOLG-END*/
 /*ELGREAK-END*/
 
 // ---- host state ----
