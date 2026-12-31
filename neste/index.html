@@ -31265,6 +31265,9 @@ html.dgVipBarOn #phone{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px
 .dgAuR b{white-space:normal;overflow:visible;text-overflow:clip;max-width:68%;overflow-wrap:anywhere;hyphens:auto}
 /*DLM6: på lave mobiler (SE) får eget valg alle linjene, det andre kortet holdes på to*/
 @media (max-height:620px){.dgDmC.me b{-webkit-line-clamp:4;font-size:12.5px}}
+/*SOFA2b: lav mobil (SE) – sjefens sluttskjerm, figuren og medaljen tar mindre plass så alle tre valgene synes*/
+@media (max-height:620px){#phone .ph:has(.vipe) .pend .pava{max-height:120px;width:auto!important}#phone .ph:has(.vipe) .pend .pava canvas,#phone .ph:has(.vipe) .pend .pava img,#phone .ph:has(.vipe) .pend .pava svg{max-height:120px;width:auto}#phone .ph:has(.vipe) .pend .pmed{font-size:34px;margin:0}#phone .ph:has(.vipe) .pend h2{font-size:24px;margin:2px 0}#phone .vipb.vipe{margin-top:6px}#phone .vipb.vipe .dgEbPick{margin-top:4px;padding:6px}}
+@media (max-width:360px){#phone .vipb.vipe .dgEbPick{font-size:13.5px;white-space:nowrap}#phone .vipb.vipe .dgEbPick span{margin:0 2px}}
 
 </style>
 <script id="studioJs">/* STUDIO: legger studio-lagene inn i #stage .bg og slår dem på utenfor lobbyen */
@@ -36668,6 +36671,14 @@ window.__s8GT = Object.assign(window.__s8GT || {}, {
       eb.appendChild(b);
     } catch (e) {}
   }, 400);
+})();
+/*VERN1: TV-en spør før fanen lastes på nytt eller lukkes midt i et spill (F5/Cmd+R ved et uhell nullstiller runden). Av: window.__vernAv = true*/
+(function () {
+  if (!/#tv/.test(location.hash) && (/mobil|phone/.test(location.hash) || window.matchMedia('(max-width: 700px)').matches)) { return; }
+  if (/tv-?kino|demo/.test(location.hash)) { return; }
+  window.addEventListener('beforeunload', function (e) {
+    try { var H = window.__elg && window.__elg.H; if (window.__vernAv || !H || !H.phase || /^(lobby|end|podium)$/.test(H.phase)) { return; } if (!H.players || H.players.filter(function (p) { return !p.bot; }).length < 1) { return; } e.preventDefault(); e.returnValue = 'Spillet pågår. Laster du siden på nytt, starter runden på nytt.'; return e.returnValue; } catch (x) {}
+  });
 })();
 
 </script>
